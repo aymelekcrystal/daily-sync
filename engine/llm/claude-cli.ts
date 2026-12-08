@@ -41,7 +41,8 @@ export class ClaudeCli implements Llm {
   }
 
   async text(prompt: string, tier: Tier): Promise<string> {
-    const token = process.env.CLAUDE_CODE_OAUTH_TOKEN;
+    // a token copied from a narrow terminal can carry line breaks; tokens never contain whitespace
+    const token = process.env.CLAUDE_CODE_OAUTH_TOKEN?.replace(/\s+/g, "");
     if (!token) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
     const cwd = mkdtempSync(join(tmpdir(), "llm-"));
     try {
