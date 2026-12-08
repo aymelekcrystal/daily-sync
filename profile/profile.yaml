@@ -1,0 +1,29 @@
+# Personal profile. Lives only in the private repo. The engine reads it through engine/core/config.ts.
+person:
+  firstName: Crystal
+  lastName: Aymelek
+  email: aymelek.crystal@gmail.com
+  phone: { digits: "9196355077", display: "(919) 635-5077", type: mobile }
+  city: Raleigh
+  state: NC
+  country: United States
+  linkedin: https://www.linkedin.com/in/crystal-a-
+
+pdf:
+  fileStem: Crystal_Aymelek
+  locationLine: "Raleigh, NC. US Citizen"
+  phone: "(919) 635-5077"
+
+feed:
+  jobsUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/jobs.json
+  descUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/desc.json
+  appliedEncUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/data/applied.enc
+  kinds: [ok, ece]
+
+limits:
+  dailyCap: 30          # December; raise to 35-50 from January
+  tailorPerRun: 12      # full (model) tailorings per run; fast-path resumes do not count
+  minutesStop: 1800     # of the 2,000 free Actions minutes per month
+  maxAgeDays: 45
+
+phase: A                # A: every application waits for her approval in Slack

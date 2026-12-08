@@ -1,0 +1,88 @@
+import { z } from "zod";
+
+/** One posting as job-radar publishes it in docs/jobs.json (only the fields the engine uses). */
+export const FeedJob = z.object({
+  id: z.string(),
+  ats: z.string(),
+  board: z.string().default(""),
+  title: z.string(),
+  company: z.string(),
+  location: z.string().default(""),
+  url: z.string(),
+  posted: z.string(),
+  first_seen: z.string().default(""),
+  salary: z.string().default(""),
+  kind: z.string(),
+  why: z.string().default(""),
+  ai: z.boolean().default(false),
+  via: z.string().default("direct"),
+  direct_link: z.boolean().default(false),
+  stale: z.boolean().default(false),
+});
+export type FeedJob = z.infer<typeof FeedJob>;
+
+/** Life of one job inside the engine. Each job lives in exactly one state. */
+export const JOB_STATES = [
+  "picked",
+  "tailored",
+  "prepared",
+  "posted",
+  "approved",
+  "skipped",
+  "submitting",
+  "submitted",
+  "failed",
+  "unsure",
+  "manual", // "do it yourself": CAPTCHA, unsupported form, ID check ...
+] as const;
+export type JobState = (typeof JOB_STATES)[number];
+
+/** Allowed moves. Anything else is a bug and throws. */
+export const TRANSITIONS: Record<JobState, readonly JobState[]> = {
+  picked: ["tailored", "manual", "skipped", "failed"],
+  tailored: ["prepared", "manual", "skipped", "failed"],
+  prepared: ["posted", "manual", "skipped", "failed"],
+  posted: ["approved", "skipped", "prepared", "manual"], // back to prepared when the form changed
+  approved: ["submitting", "posted", "manual", "skipped"], // back to posted when new questions appear
+  skipped: [],
+  submitting: ["submitted", "unsure", "failed", "manual"],
+  submitted: [],
+  failed: ["picked"], // only a person can retry, by hand
+  unsure: ["submitted", "manual"],
+  manual: ["submitted"],
+};
+
+export interface JobRecord {
+  id: string;
+  state: JobState;
+  job: FeedJob;
+  /** Plain text description from job-radar desc.json. */
+  description: string;
+  history: { state: JobState; at: string; note?: string }[];
+  /** Filled by later steps. */
+  tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[] };
+  form?: { fieldsHash: string; questions: Question[] };
+  slack?: { channel: string; ts: string };
+  answers?: Record<string, string>;
+  result?: { confirmation: "page" | "email" | "none"; note?: string };
+}
+
+export interface Question {
+  key: string;
+  label: string;
+  type: "text" | "textarea" | "select" | "multiselect" | "checkbox" | "radio" | "file" | "date" | "number" | "email" | "phone" | "url";
+  required: boolean;
+  options?: string[];
+}
+
+export interface LedgerEntry {
+  /** job-radar id when known (e.g. "greenhouse:acme:123"). */
+  id?: string;
+  company: string;
+  title: string;
+  url?: string;
+  /** Requisition id from the ATS when it can be read from the id or url. */
+  reqId?: string;
+  appliedAt: string;
+  source: "autoapply" | "qa-job-finder" | "job-radar-telegram" | "manual";
+}

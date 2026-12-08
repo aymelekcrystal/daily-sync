@@ -1,0 +1,100 @@
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+import { z } from "zod";
+
+/**
+ * Everything personal lives in profile/. The engine only reads it through these schemas, so a missing or
+ * malformed value stops the run at start with a clear message instead of failing halfway through a form.
+ */
+
+const Money = z.number().int().positive();
+
+export const ProfileSchema = z.object({
+  person: z.object({
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    email: z.string().email(),
+    phone: z.object({ digits: z.string().regex(/^\d{10}$/), display: z.string(), type: z.enum(["mobile", "home", "work"]) }),
+    city: z.string(),
+    state: z.string().length(2),
+    zip: z.string().optional(),
+    country: z.string().default("United States"),
+    linkedin: z.string().url().optional(),
+  }),
+  pdf: z.object({ fileStem: z.string(), locationLine: z.string(), phone: z.string() }),
+  feed: z.object({
+    jobsUrl: z.string().url(),
+    descUrl: z.string().url(),
+    appliedEncUrl: z.string().url(),
+    /** Which job-radar tabs feed the engine. */
+    kinds: z.array(z.string()).nonempty(),
+  }),
+  limits: z.object({
+    /** Max new jobs picked per calendar day (US Eastern). */
+    dailyCap: z.number().int().positive(),
+    /** Max full (model) tailorings per run; the rest wait for the next run. */
+    tailorPerRun: z.number().int().positive(),
+    /** Stop new work past this many Actions minutes in the month. */
+    minutesStop: z.number().int().positive(),
+    maxAgeDays: z.number().int().positive(),
+  }),
+  phase: z.enum(["A", "B"]).default("A"),
+});
+export type Profile = z.infer<typeof ProfileSchema>;
+
+export const AnswersSchema = z.object({
+  salary: z.object({
+    rangeMin: Money,
+    rangeMax: Money,
+    single: Money,
+    /** true: when the posting gives a range, answer its midpoint (also when below rangeMin). */
+    usePostingMidpoint: z.boolean(),
+  }),
+  startDate: z.object({ text: z.string(), daysFromToday: z.number().int().nonnegative() }),
+  workAuthorization: z.object({ authorized: z.boolean(), needsSponsorship: z.boolean(), citizenship: z.string() }),
+  relocation: z.string(),
+  links: z.object({ linkedinOnlyWhenRequired: z.boolean(), githubRequired: z.literal("manual") }),
+  eeo: z.object({
+    gender: z.string(),
+    race: z.string(),
+    hispanicOrLatino: z.boolean(),
+    veteran: z.string(),
+    disability: z.string(),
+  }),
+  /** Learned answers: normalized question text -> answer. Filled from her Slack replies. */
+  learned: z.record(z.string(), z.string()).default({}),
+});
+export type Answers = z.infer<typeof AnswersSchema>;
+
+function readYaml(path: string): unknown {
+  if (!existsSync(path)) throw new Error(`Missing config file: ${path}`);
+  return parse(readFileSync(path, "utf8"));
+}
+
+function validated<S extends z.ZodTypeAny>(schema: S, data: unknown, path: string): z.output<S> {
+  const r = schema.safeParse(data);
+  if (!r.success) {
+    const issues = r.error.issues.map((i) => `  ${i.path.join(".") || "(root)"}: ${i.message}`).join("\n");
+    throw new Error(`Invalid config ${path}:\n${issues}`);
+  }
+  return r.data;
+}
+
+export interface Config {
+  root: string;
+  profileDir: string;
+  profile: Profile;
+  answers: Answers;
+}
+
+export function loadConfig(root = process.cwd(), profileDir = join(root, "profile")): Config {
+  const pPath = join(profileDir, "profile.yaml");
+  const aPath = join(profileDir, "answers.yaml");
+  return {
+    root,
+    profileDir,
+    profile: validated(ProfileSchema, readYaml(pPath), pPath),
+    answers: validated(AnswersSchema, readYaml(aPath), aPath),
+  };
+}

@@ -1,0 +1,70 @@
+import type { FeedJob, LedgerEntry } from "../core/types.js";
+import { ageDays } from "../core/time.js";
+import type { Ledger } from "./ledger.js";
+
+export interface PickOptions {
+  kinds: readonly string[];
+  maxAgeDays: number;
+  /** How many more jobs may be picked today. */
+  room: number;
+  /** Ids already known to the engine (any state). */
+  known: ReadonlySet<string>;
+  ledger: Ledger;
+  extraApplied: LedgerEntry[];
+  now?: Date;
+}
+
+export interface PickResult {
+  picked: FeedJob[];
+  reasons: Record<string, number>;
+}
+
+/** Remote / Raleigh tier: job-radar marks Raleigh-area postings with why "Raleigh area". */
+export function isRaleigh(j: FeedJob): boolean {
+  return /raleigh/i.test(j.why);
+}
+
+/**
+ * Order: postings up to 30 days old first (remote, then Raleigh area), then 31-45 days (remote, then Raleigh);
+ * newest first inside each tier.
+ */
+export function rank(jobs: FeedJob[], now = new Date()): FeedJob[] {
+  const tier = (j: FeedJob) => (ageDays(j.posted, now) > 30 ? 2 : 0) + (isRaleigh(j) ? 1 : 0);
+  return [...jobs].sort((a, b) => tier(a) - tier(b) || Date.parse(b.posted) - Date.parse(a.posted));
+}
+
+export function eligible(j: FeedJob, o: PickOptions): string | null {
+  const now = o.now ?? new Date();
+  if (o.known.has(j.id)) return "known";
+  if (j.kind === "platform") {
+    if (!j.direct_link) return "platform without company link";
+  } else if (!o.kinds.includes(j.kind)) return `kind ${j.kind}`;
+  if (j.stale) return "unknown age";
+  if (ageDays(j.posted, now) > o.maxAgeDays) return "too old";
+  if (/linkedin\.com|indeed\.com/i.test(j.url)) return "platform apply link";
+  const d = o.ledger.check(j, o.extraApplied);
+  if (d === "duplicate") return "already applied";
+  if (d === "uncertain") return "maybe applied";
+  return null;
+}
+
+export function pick(jobs: FeedJob[], o: PickOptions): PickResult {
+  const reasons: Record<string, number> = {};
+  const picked: FeedJob[] = [];
+  const seen: LedgerEntry[] = [];
+  for (const j of rank(jobs, o.now)) {
+    const why = eligible(j, { ...o, extraApplied: [...o.extraApplied, ...seen] });
+    if (why) {
+      reasons[why] = (reasons[why] ?? 0) + 1;
+      continue;
+    }
+    if (picked.length >= o.room) {
+      reasons["daily cap"] = (reasons["daily cap"] ?? 0) + 1;
+      continue;
+    }
+    picked.push(j);
+    // the same role posted twice in one feed (two boards) must not be picked twice
+    seen.push({ id: j.id, company: j.company, title: j.title, url: j.url, appliedAt: "", source: "autoapply" });
+  }
+  return { picked, reasons };
+}

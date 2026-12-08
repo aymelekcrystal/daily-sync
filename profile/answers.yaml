@@ -1,0 +1,30 @@
+# Fixed answers (design section 9) + learned answers from her Slack replies.
+salary:
+  rangeMin: 95000
+  rangeMax: 115000
+  single: 105000
+  usePostingMidpoint: true
+
+startDate:
+  text: Within 2 weeks
+  daysFromToday: 14
+
+workAuthorization:
+  authorized: true
+  needsSponsorship: false
+  citizenship: US citizen
+
+relocation: Yes, open to relocate
+
+links:
+  linkedinOnlyWhenRequired: true
+  githubRequired: manual
+
+eeo:
+  gender: Female
+  race: White
+  hispanicOrLatino: false
+  veteran: I am not a protected veteran
+  disability: No, I do not have a disability
+
+learned: {}
