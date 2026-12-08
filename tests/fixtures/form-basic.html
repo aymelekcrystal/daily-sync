@@ -1,0 +1,26 @@
+<!doctype html><html><body>
+<form id="application-form">
+  <div><label for="first_name">First Name<span>*</span></label><input id="first_name" name="first_name" type="text" aria-required="true"></div>
+  <div><label for="last_name">Last Name<span>*</span></label><input id="last_name" type="text" required></div>
+  <div><label for="email">Email<span>*</span></label><input id="email" type="email" required></div>
+  <div><label for="phone">Phone</label><input id="phone" type="tel"></div>
+  <div><label for="resume">Resume/CV<span>*</span></label><input id="resume" type="file" style="display:none" required></div>
+  <div><label for="li">LinkedIn Profile</label><input id="li" type="url"></div>
+  <div><label for="why">Why do you want to work here?<span>*</span></label><textarea id="why" required></textarea></div>
+  <fieldset><legend>Are you legally authorized to work in the United States?*</legend>
+    <label><input type="radio" name="auth" value="1"> Yes</label>
+    <label><input type="radio" name="auth" value="0"> No</label>
+  </fieldset>
+  <div><label for="spons">Will you now or in the future require sponsorship?*</label>
+    <select id="spons" required><option>Select...</option><option>Yes</option><option>No</option></select></div>
+  <div><label for="gender">Gender</label><select id="gender"><option></option><option>Male</option><option>Female</option><option>Decline To Self Identify</option></select></div>
+  <div><label for="loc">Location (City)</label>
+    <div role="combobox" id="loc" tabindex="0" aria-label="Location (City)" style="border:1px solid;height:20px" onclick="document.getElementById('lb').style.display='block'"></div>
+    <ul id="lb" role="listbox" style="display:none">
+      <li role="option" onclick="document.getElementById('loc').textContent=this.textContent;this.parentNode.style.display='none'">Raleigh, NC</li>
+      <li role="option" onclick="document.getElementById('loc').textContent=this.textContent;this.parentNode.style.display='none'">Durham, NC</li>
+    </ul></div>
+  <div><label><input type="checkbox" id="terms" required> I agree to the privacy policy</label></div>
+  <input type="hidden" name="token" value="x">
+  <button type="submit" onclick="window.__submitted=true;return false">Submit application</button>
+</form></body></html>

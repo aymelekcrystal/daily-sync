@@ -1,0 +1,69 @@
+/**
+ * Per-ATS knowledge: how to reach the application form and whether an account is needed (design 6).
+ * Everything else (reading and filling fields) is generic, in dom.ts.
+ */
+import type { Page } from "playwright-core";
+import type { FeedJob } from "../core/types.js";
+
+export interface Adapter {
+  ats: string;
+  /** Account and email verification needed before the form (Workday, Oracle, ...): handled by the account flow. */
+  needsAccount: boolean;
+  applyUrl(url: string): string;
+}
+
+const plain = (ats: string, needsAccount = false, applyUrl = (u: string) => u): Adapter => ({ ats, needsAccount, applyUrl });
+const suffix = (s: string) => (u: string) => (u.replace(/\/+$/, "").endsWith(s) ? u : u.replace(/\/+$/, "") + s);
+
+export const ADAPTERS: Record<string, Adapter> = {
+  greenhouse: plain("greenhouse"),
+  ashby: plain("ashby", false, suffix("/application")),
+  lever: plain("lever", false, suffix("/apply")),
+  workable: plain("workable"),
+  manatal: plain("manatal"),
+  jazzhr: plain("jazzhr"),
+  rippling: plain("rippling"),
+  join: plain("join"),
+  breezy: plain("breezy"),
+  recruitee: plain("recruitee"),
+  bamboohr: plain("bamboohr"),
+  zoho_recruit: plain("zoho_recruit"),
+  smartrecruiters: plain("smartrecruiters"),
+  oracle: plain("oracle", true),
+  workday: plain("workday", true),
+  phenom: plain("phenom", true),
+  successfactors: plain("successfactors", true),
+  icims: plain("icims", true),
+};
+
+/** The ATS that actually hosts the form: platform postings link to the employer's ATS. */
+export function formTarget(job: FeedJob): { ats: string; url: string } | null {
+  if (job.via === "direct" || !job.via) return { ats: job.ats, url: job.url };
+  if (job.direct_link && job.link_ats) return { ats: job.link_ats, url: job.url };
+  return null;
+}
+
+const APPLY_RE = /^\s*(apply( now| for this (job|position|role))?|i'?m interested|start application)\s*$/i;
+
+/** Open the posting and get to the form: when the page has no form yet, click its Apply button once or twice. */
+export async function openForm(page: Page, url: string): Promise<{ reached: boolean; captcha: boolean }> {
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+  for (let i = 0; i < 2 && !(await hasForm(page)); i++) {
+    const btn = page.getByRole("button", { name: APPLY_RE }).or(page.getByRole("link", { name: APPLY_RE })).first();
+    if (!(await btn.count())) break;
+    await btn.click({ timeout: 5000 }).catch(() => {});
+    await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+  }
+  return { reached: await hasForm(page), captcha: await hasCaptcha(page) };
+}
+
+async function hasForm(page: Page): Promise<boolean> {
+  const files = await page.locator('input[type="file"]').count();
+  const texts = await page.locator('input[type="email"], input[type="text"], input[type="tel"]').count();
+  return files > 0 && texts >= 2;
+}
+
+export async function hasCaptcha(page: Page): Promise<boolean> {
+  return (await page.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="challenges.cloudflare"], .g-recaptcha, .h-captcha, [data-sitekey]').count()) > 0;
+}

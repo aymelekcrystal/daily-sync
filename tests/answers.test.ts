@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import { loadConfig } from "../engine/core/config.js";
+import { answerFor, questionKey } from "../engine/forms/answers.js";
+import { midpoint, parsePay } from "../engine/forms/salary.js";
+import type { Question } from "../engine/core/types.js";
+import { root } from "./helpers.js";
+
+const cfg = loadConfig(root);
+const job = { id: "g:a:1", ats: "greenhouse", board: "a", title: "QA", company: "Acme", location: "", url: "u", posted: "2026-12-08", first_seen: "", salary: "", kind: "ok", why: "", ai: false, via: "direct", direct_link: false, stale: false };
+const ctx = (salary = "") => ({ profile: cfg.profile, answers: cfg.answers, job: { ...job, salary }, now: new Date("2026-12-08T12:00:00Z") });
+const q = (label: string, extra: Partial<Question> = {}): Question => ({ key: "k", label, type: "text", required: true, ...extra });
+const val = (a: ReturnType<typeof answerFor>) => (a.kind === "value" ? a.value : a.kind);
+
+describe("salary from the posting", () => {
+  it("parses ranges in many shapes", () => {
+    expect(parsePay("$75,000 – $95,000")).toEqual({ min: 75000, max: 95000, unit: "year" });
+    expect(parsePay("$185K - $230K")).toEqual({ min: 185000, max: 230000, unit: "year" });
+    expect(parsePay("$100 – $150 / hour")).toEqual({ min: 100, max: 150, unit: "hour" });
+    expect(parsePay("Competitive")).toBeNull();
+    expect(midpoint(parsePay("$107,756.75 - $118,822.01")!)).toBe(113000);
+  });
+  it("uses the posting midpoint even below her range, else her range", () => {
+    expect(val(answerFor(q("What are your salary expectations?"), ctx("$53,477 – $92,500")))).toBe("$73,000");
+    expect(val(answerFor(q("Desired salary", { type: "number" }), ctx("")))).toBe("105000");
+    expect(val(answerFor(q("Desired salary"), ctx("")))).toBe("$95,000 - $115,000");
+    expect(answerFor(q("Desired salary", { type: "number" }), ctx("$100 – $150 / hour")).kind).toBe("ask");
+  });
+});
+
+describe("form answers", () => {
+  it("fills identity and contact from the profile", () => {
+    expect(val(answerFor(q("First Name *"), ctx()))).toBe("Crystal");
+    expect(val(answerFor(q("Last Name"), ctx()))).toBe("Aymelek");
+    expect(val(answerFor(q("Phone", { type: "phone" }), ctx()))).toBe("9196355077");
+    expect(val(answerFor(q("Resume/CV", { type: "file" }), ctx()))).toBe("file");
+  });
+  it("LinkedIn only when required, GitHub required means do it yourself", () => {
+    expect(val(answerFor(q("LinkedIn Profile", { required: false }), ctx()))).toBe("skip");
+    expect(val(answerFor(q("LinkedIn Profile"), ctx()))).toBe("https://www.linkedin.com/in/crystal-a-");
+    expect(val(answerFor(q("GitHub URL"), ctx()))).toBe("manual");
+  });
+  it("work authorization, sponsorship, relocation and start date", () => {
+    const yn = ["Yes", "No"];
+    expect(val(answerFor(q("Are you legally authorized to work in the United States?", { options: yn }), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Will you now or in the future require sponsorship for employment visa status?", { options: yn }), ctx()))).toBe("No");
+    expect(val(answerFor(q("Are you open to relocation?"), ctx()))).toBe("Yes, open to relocate");
+    expect(val(answerFor(q("Earliest start date", { type: "date" }), ctx()))).toBe("2026-12-22");
+  });
+  it("EEO from her answers, matched to the form's own options", () => {
+    expect(val(answerFor(q("Gender", { options: ["Male", "Female", "Decline To Self Identify"] }), ctx()))).toBe("Female");
+    expect(val(answerFor(q("Are you Hispanic/Latino?", { options: ["Yes", "No", "Decline To Self Identify"] }), ctx()))).toBe("No");
+    expect(val(answerFor(q("Veteran Status", { options: ["I am a veteran", "I am not a protected veteran", "I don't wish to answer"] }), ctx()))).toBe("I am not a protected veteran");
+    expect(val(answerFor(q("Disability Status", { options: ["Yes, I have a disability (or previously had a disability)", "No, I do not have a disability and have not had one in the past", "I do not want to answer"] }), ctx()))).toMatch(/^No, I do not/);
+  });
+  it("never guesses: new required questions are asked, optional ones left empty, learned answers reused", () => {
+    expect(answerFor(q("Why do you want to work at Acme?", { type: "textarea" }), ctx()).kind).toBe("ask");
+    expect(answerFor(q("How did you hear about us?", { required: false }), ctx()).kind).toBe("skip");
+    const c = ctx();
+    c.answers = { ...c.answers, learned: { [questionKey("How did you hear about us?")]: "LinkedIn" } };
+    expect(val(answerFor(q("How did you hear about us? *", { options: ["Indeed", "LinkedIn", "Other"] }), c))).toBe("LinkedIn");
+  });
+  it("asks when the options do not clearly match", () => {
+    expect(answerFor(q("Gender", { options: ["Option A", "Option B"] }), ctx()).kind).toBe("ask");
+  });
+});

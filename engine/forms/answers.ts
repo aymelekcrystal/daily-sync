@@ -1,0 +1,124 @@
+/**
+ * Form question -> answer, in code (design 6 and 9). Never guesses: anything not covered by her fixed answers,
+ * her profile or an answer she gave before (learned) comes back as "ask", and the job waits for her in Slack.
+ */
+import type { Answers, Profile } from "../core/config.js";
+import type { FeedJob, Question } from "../core/types.js";
+import { addDays } from "../core/time.js";
+import { fmtMoney, midpoint, parsePay } from "./salary.js";
+
+export type Answer =
+  | { kind: "value"; value: string | string[]; source: string }
+  | { kind: "file"; file: "resume" | "cover" }
+  | { kind: "skip"; reason: string } // optional field she leaves empty
+  | { kind: "ask"; reason: string } // asked in Slack, saved to learned
+  | { kind: "manual"; reason: string }; // do-it-yourself (e.g. required GitHub)
+
+export interface AnswerContext {
+  profile: Profile;
+  answers: Answers;
+  job: FeedJob;
+  now: Date;
+}
+
+/** Key used for learned answers: lowercase words only, so small wording changes still match. */
+export function questionKey(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/\*|\(required\)|\(optional\)/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const n = (s: string) => questionKey(s);
+
+/** Pick the option that means `want`; null when none clearly does (then we ask, never guess). */
+export function chooseOption(options: string[] | undefined, want: RegExp[]): string | null {
+  if (!options?.length) return null;
+  for (const re of want) {
+    const hits = options.filter((o) => re.test(n(o)));
+    if (hits.length === 1) return hits[0]!;
+  }
+  return null;
+}
+
+const YES = [/^yes\b/, /^y$/, /^true$/];
+const NO = [/^no\b/, /^n$/, /^false$/];
+
+function yesNo(q: Question, yes: boolean, source: string, text?: string): Answer {
+  if (q.options?.length) {
+    const o = chooseOption(q.options, yes ? YES : NO);
+    return o ? { kind: "value", value: o, source } : { kind: "ask", reason: "options do not match yes/no" };
+  }
+  if (q.type === "checkbox") return yes ? { kind: "value", value: "true", source } : { kind: "skip", reason: "unchecked" };
+  return { kind: "value", value: text ?? (yes ? "Yes" : "No"), source };
+}
+
+function choice(q: Question, value: string, want: RegExp[], source: string): Answer {
+  if (!q.options?.length) return { kind: "value", value, source };
+  const o = chooseOption(q.options, want);
+  return o ? { kind: "value", value: o, source } : { kind: "ask", reason: `no option matches "${value}"` };
+}
+
+type Rule = [RegExp, (q: Question, c: AnswerContext) => Answer];
+
+const RULES: Rule[] = [
+  // files
+  [/\b(resume|cv|curriculum vitae)\b/, (q) => (q.type === "file" || /attach|upload/.test(n(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" })],
+  [/\bcover letter\b/, (q) => (q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" })],
+  // identity
+  [/^(legal )?first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
+  [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
+  [/^(full |legal )?name$|^full legal name$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
+  [/^(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
+  [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
+  [/^(current )?(location|city)( city)?$|where are you (currently )?(located|based)/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+  [/^state( province)?$|^province$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
+  [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/], "profile")],
+  [/\b(zip|postal)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
+  [/\b(street|address line|mailing address)\b/, (q) => (q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
+  // links (her rule: LinkedIn only when required; no GitHub/portfolio)
+  [/\blinkedin\b/, (q, c) => (q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" })],
+  [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
+  // fixed answers
+  [/\b(salary|compensation|pay)\b.*\b(expect|requirement|desired|range)|\b(expected|desired) (salary|compensation|pay)\b/, (q, c) => salary(q, c)],
+  [/\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
+    q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
+  [/\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
+  [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
+  [/\b(us |u s )?citizen(ship)?\b/, (q) => yesNo(q, true, "fixed")],
+  [/\brelocat/, (q, c) => yesNo(q, true, "fixed", c.answers.relocation)],
+  [/\b(18|eighteen) (years|yrs)\b.*\b(age|old)\b|\bat least 18\b|\bover 18\b/, (q) => yesNo(q, true, "fixed")],
+  // EEO (her own answers)
+  [/\bgender\b|\bsex\b/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
+  [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo"))],
+  [/\brace\b|\bethnicity\b/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white\b/], "eeo")],
+  [/\bveteran\b/, (q, c) => choice(q, c.answers.eeo.veteran, [/not a protected veteran/, /\bnot a veteran\b/, /^no\b/, /^i am not\b/], "eeo")],
+  [/\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b/, /^no\b/], "eeo")],
+];
+
+function salary(q: Question, c: AnswerContext): Answer {
+  const s = c.answers.salary;
+  const pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
+  if (pay) {
+    const mid = midpoint(pay);
+    if (q.type === "number") return pay.unit === "year" ? { kind: "value", value: String(mid), source: "posting midpoint" } : { kind: "ask", reason: "hourly posting, number field" };
+    return { kind: "value", value: pay.unit === "hour" ? `${fmtMoney(mid)} per hour` : fmtMoney(mid), source: "posting midpoint" };
+  }
+  if (q.type === "number") return { kind: "value", value: String(s.single), source: "fixed" };
+  if (q.options?.length) return { kind: "ask", reason: "salary bands to choose from" };
+  return { kind: "value", value: `${fmtMoney(s.rangeMin)} - ${fmtMoney(s.rangeMax)}`, source: "fixed" };
+}
+
+export function answerFor(q: Question, c: AnswerContext): Answer {
+  const key = questionKey(q.label);
+  const learned = c.answers.learned[key];
+  if (learned !== undefined) {
+    if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
+    const o = q.options.find((x) => n(x) === n(learned));
+    if (o) return { kind: "value", value: o, source: "learned" };
+  }
+  for (const [re, f] of RULES) if (re.test(key)) return f(q, c);
+  if (!q.required) return { kind: "skip", reason: "optional, not in her answers" };
+  return { kind: "ask", reason: "new question" };
+}

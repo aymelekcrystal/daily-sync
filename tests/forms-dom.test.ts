@@ -1,0 +1,55 @@
+import { describe, expect, it, beforeAll, afterAll } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { chromium, type Browser } from "playwright-core";
+import { readFields, fillField } from "../engine/forms/dom.js";
+
+const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const run = existsSync(CHROME) ? describe : describe.skip;
+const url = "file://" + join(import.meta.dirname, "fixtures", "form-basic.html");
+
+run("generic form reader", () => {
+  let browser: Browser;
+  beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] }); });
+  afterAll(async () => { await browser?.close(); });
+
+  it("reads labels, types, required flags and options like a person sees them", async () => {
+    const page = await browser.newPage();
+    await page.goto(url);
+    const f = await readFields(page);
+    const by = (l: string) => f.find((x) => x.label.startsWith(l))!;
+    expect(by("First Name")).toMatchObject({ type: "text", required: true });
+    expect(by("Phone")).toMatchObject({ type: "phone", required: false });
+    expect(by("Resume/CV")).toMatchObject({ type: "file", required: true });
+    expect(by("Why do you want")).toMatchObject({ type: "textarea", required: true });
+    expect(by("Are you legally authorized")).toMatchObject({ type: "radio", required: true, options: ["Yes", "No"] });
+    expect(by("Will you now")).toMatchObject({ type: "select", options: ["Yes", "No"] });
+    expect(by("Location")).toMatchObject({ combobox: true, options: ["Raleigh, NC", "Durham, NC"] });
+    expect(by("I agree")).toMatchObject({ type: "checkbox", required: true });
+    expect(f.find((x) => /token/.test(x.label))).toBeUndefined();
+    await page.close();
+  });
+
+  it("fills every kind of field and never submits", async () => {
+    const page = await browser.newPage();
+    await page.goto(url);
+    const f = await readFields(page);
+    const by = (l: string) => f.find((x) => x.label.startsWith(l))!;
+    const errs = [
+      await fillField(page, { field: by("First Name"), value: "Crystal" }),
+      await fillField(page, { field: by("Are you legally authorized"), value: "Yes" }),
+      await fillField(page, { field: by("Will you now"), value: "No" }),
+      await fillField(page, { field: by("Location"), value: "Raleigh, NC" }),
+      await fillField(page, { field: by("I agree"), value: "true" }),
+      await fillField(page, { field: by("Resume/CV"), file: url.replace("file://", "") }),
+    ];
+    expect(errs).toEqual([null, null, null, null, null, null]);
+    expect(await page.inputValue("#first_name")).toBe("Crystal");
+    expect(await page.isChecked('input[name="auth"][value="1"]')).toBe(true);
+    expect(await page.locator("#spons").inputValue()).toBe("No");
+    expect(await page.textContent("#loc")).toBe("Raleigh, NC");
+    expect(await page.isChecked("#terms")).toBe(true);
+    expect(await page.evaluate(() => (window as unknown as { __submitted?: boolean }).__submitted)).toBeUndefined();
+    await page.close();
+  });
+});
