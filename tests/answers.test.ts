@@ -89,3 +89,13 @@ describe("salary bands", () => {
     expect(val(answerFor(q("What base salary range are you targeting?", { type: "select", options: o }), ctx()))).toBe("$100,001 - $120,000");
   });
 });
+
+describe("more dry run wordings", () => {
+  it("answers residence and name variants from her profile", () => {
+    expect(val(answerFor(q("Where do you currently reside? (City/State)?"), ctx()))).toBe("Raleigh, NC");
+    expect(val(answerFor(q("Do you currently reside full time in the United States?", { options: ["Yes", "No"] }), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("What is your full legal name as it appears on a government-issued ID?"), ctx()))).toBe("Crystal Aymelek");
+    expect(val(answerFor(q("What is your preferred name?"), ctx()))).toBe("Crystal");
+    expect(val(answerFor(q("cResume", { type: "file" }), ctx()))).toBe("file");
+  });
+});
