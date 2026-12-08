@@ -64,7 +64,7 @@ type Rule = [RegExp, (q: Question, c: AnswerContext) => Answer];
 
 const RULES: Rule[] = [
   // honesty: questions about automated / AI applicants are never answered by the system
-  [/\b(automated applicant|ai agent|bot|automated (tool|system|software)|auto apply)\b/, () => ({ kind: "ask", reason: "asks whether the application is automated: her decision, never answered by code" })],
+  [/\b(automated applicant|ai agent|bot|automated (tool|system|software)|auto apply)\b/, () => ({ kind: "manual", reason: "form asks if the application is automated: she applies herself (her choice, 2026-12-08)" })],
   // files
   [/(resume|curriculum vitae)|\bcv\b/, (q) => (q.type === "file" || /attach|upload/.test(n(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" })],
   [/\bcover letter\b/, (q) => (q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" })],
