@@ -37,8 +37,30 @@ function readInPage(): PageField[] {
     const al = clean(el.getAttribute("aria-label"));
     if (al) return al;
     const wrap = el.closest("label");
-    if (wrap && clean(wrap.textContent)) return clean(wrap.textContent);
+    if (wrap) {
+      // text of the label without the control itself (Lever puts the select and its options inside the label)
+      const c = wrap.cloneNode(true) as HTMLElement;
+      c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach((x) => x.remove());
+      if (clean(c.textContent)) return clean(c.textContent);
+    }
+    const near = nearbyLabel(el);
+    if (near) return near;
     return clean(el.getAttribute("placeholder")) || clean(el.getAttribute("name"));
+  };
+  /** Question text in a nearby container (custom question cards without label[for]). */
+  const nearbyLabel = (el: HTMLElement): string => {
+    let p = el.parentElement;
+    for (let i = 0; p && i < 5; i++, p = p.parentElement) {
+      const cands = Array.from(p.querySelectorAll<HTMLElement>('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4'));
+      for (const cand of cands) {
+        if (cand.contains(el) || cand.querySelector("input,select,textarea")) continue;
+        if (cand.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) continue; // label must come before the field
+        const t = clean(cand.textContent);
+        if (t && t.length < 400) return t;
+      }
+      if (p.querySelectorAll("input:not([type=hidden]),select,textarea").length > 6) break; // reached the whole form
+    }
+    return "";
   };
   const groupLabel = (el: HTMLElement): string => {
     const fs = el.closest("fieldset");
@@ -58,13 +80,14 @@ function readInPage(): PageField[] {
     return clean(el.getAttribute("name"));
   };
   const isReq = (el: HTMLElement, label: string) =>
-    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /\*|\(required\)/i.test(label);
+    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label);
   const tag = (el: Element) => {
     const k = `f${n++}`;
     el.setAttribute("data-aa-key", k);
     return k;
   };
-  const strip = (l: string) => l.replace(/\s*\*\s*$/, "").replace(/\s*\(required\)\s*$/i, "").trim();
+  // "First Name | Prénom" -> "First Name"; drop required markers
+  const strip = (l: string) => l.split(" | ")[0]!.replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim();
 
   const groups = new Map<string, HTMLInputElement[]>();
   const els = Array.from(document.querySelectorAll<HTMLElement>("input, textarea, select, [role=combobox]"));
@@ -80,8 +103,20 @@ function readInPage(): PageField[] {
       continue;
     }
     if (t !== "file" && !visible(el)) continue; // file inputs are often hidden behind a button
+    // helper inputs of custom selects (react-select keeps a hidden required input for validation)
+    if (el.getAttribute("aria-hidden") === "true" || (el.tabIndex === -1 && el.tagName === "INPUT" && t !== "file" && !el.getAttribute("role"))) continue;
     if (el.getAttribute("role") === "combobox" && el.tagName === "INPUT" && el.closest("[role=combobox]") !== el) continue;
-    const label = labelOf(el);
+    let label = labelOf(el);
+    if (t === "file" && !/resume|cv|cover/i.test(label)) {
+      let p = el.parentElement;
+      for (let i = 0; p && i < 5; i++, p = p.parentElement) {
+        const m = /(resume\s*\/\s*cv|resume|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent ?? "");
+        if (m) {
+          label = m[1]! + (/[*✱]/.test(p.textContent ?? "") && /\b(required)\b|[*✱]/.test(label + (p.querySelector("label")?.textContent ?? "")) ? " *" : "");
+          break;
+        }
+      }
+    }
     const type: Question["type"] =
       el.tagName === "TEXTAREA" ? "textarea"
       : el.tagName === "SELECT" ? ((el as HTMLSelectElement).multiple ? "multiselect" : "select")
@@ -116,15 +151,21 @@ export async function readFields(page: Page): Promise<PageField[]> {
   return fields;
 }
 
-async function comboOptions(page: Page, key: string): Promise<string[]> {
+async function openCombo(page: Page, key: string): Promise<void> {
   const el = page.locator(`[data-aa-key="${key}"]`);
+  // react-select style inputs are tiny or covered: focus and use the keyboard like a person would
+  await el.click({ timeout: 1500 }).catch(() => el.focus());
+  await page.keyboard.press("ArrowDown").catch(() => {});
+}
+
+async function comboOptions(page: Page, key: string): Promise<string[]> {
   try {
-    await el.click({ timeout: 3000 });
+    await openCombo(page, key);
     const opts = page.locator('[role="option"]');
     await opts.first().waitFor({ timeout: 2000 });
-    const texts = (await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const texts = [...new Set((await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean))];
     await page.keyboard.press("Escape");
-    return texts;
+    return texts.length > 300 ? [] : texts; // huge lists (countries, cities) are searched by typing instead
   } catch {
     await page.keyboard.press("Escape").catch(() => {});
     return [];
@@ -162,9 +203,23 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       return null;
     }
     if (f.combobox) {
-      await loc(f.key).click();
-      await page.keyboard.type(vals[0]!, { delay: 20 });
-      await page.locator('[role="option"]', { hasText: vals[0]! }).first().click({ timeout: 3000 });
+      const want = vals[0]!;
+      const exact = f.options?.find((o) => o === want);
+      // a place like "Raleigh, NC": search by the city, then take the option in the right state
+      const city = !exact && want.includes(",") ? want.split(",")[0]!.trim() : want;
+      await openCombo(page, f.key);
+      await page.keyboard.type(city, { delay: 30 });
+      const opts = page.locator('[role="option"]');
+      await opts.first().waitFor({ timeout: 6000 }); // location boxes search as you type
+      const texts = (await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
+      let i = texts.findIndex((t) => t === want);
+      if (i < 0 && city !== want) i = texts.findIndex((t) => t.startsWith(city) && placeMatches(t, want));
+      if (i < 0 && city === want) i = texts.findIndex((t) => t.toLowerCase().startsWith(want.toLowerCase()));
+      if (i < 0) {
+        await page.keyboard.press("Escape");
+        return `no option matches "${want}"`;
+      }
+      await opts.nth(i).click({ timeout: 3000 });
       return null;
     }
     if (f.type === "select" || f.type === "multiselect") {
@@ -176,4 +231,14 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
   } catch (e) {
     return (e as Error).message.split("\n")[0]!.slice(0, 160);
   }
+}
+
+const STATES: Record<string, string> = { NC: "north carolina", CA: "california", NY: "new york", TX: "texas", VA: "virginia", SC: "south carolina", GA: "georgia", FL: "florida" };
+
+/** "Raleigh, North Carolina, United States" matches "Raleigh, NC". */
+export function placeMatches(option: string, want: string): boolean {
+  const o = option.toLowerCase();
+  const st = want.split(",")[1]?.trim() ?? "";
+  if (!st) return true;
+  return new RegExp(`\\b${st.toLowerCase()}\\b`).test(o) || (STATES[st.toUpperCase()] ? o.includes(STATES[st.toUpperCase()]!) : false);
 }

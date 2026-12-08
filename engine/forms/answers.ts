@@ -36,7 +36,7 @@ const n = (s: string) => questionKey(s);
 export function chooseOption(options: string[] | undefined, want: RegExp[]): string | null {
   if (!options?.length) return null;
   for (const re of want) {
-    const hits = options.filter((o) => re.test(n(o)));
+    const hits = [...new Set(options.filter((o) => re.test(n(o))))];
     if (hits.length === 1) return hits[0]!;
   }
   return null;
@@ -63,13 +63,15 @@ function choice(q: Question, value: string, want: RegExp[], source: string): Ans
 type Rule = [RegExp, (q: Question, c: AnswerContext) => Answer];
 
 const RULES: Rule[] = [
+  // honesty: questions about automated / AI applicants are never answered by the system
+  [/\b(automated applicant|ai agent|bot|automated (tool|system|software)|auto apply)\b/, () => ({ kind: "ask", reason: "asks whether the application is automated: her decision, never answered by code" })],
   // files
   [/\b(resume|cv|curriculum vitae)\b/, (q) => (q.type === "file" || /attach|upload/.test(n(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" })],
   [/\bcover letter\b/, (q) => (q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" })],
   // identity
   [/^(legal )?first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
   [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
-  [/^(full |legal )?name$|^full legal name$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
+  [/^(full |legal )?name$|^(what is your )?full legal name$|^your name$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
   [/^(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
   [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
   [/^(current )?(location|city)( city)?$|where are you (currently )?(located|based)/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
@@ -81,13 +83,14 @@ const RULES: Rule[] = [
   [/\blinkedin\b/, (q, c) => (q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" })],
   [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
   // fixed answers
-  [/\b(salary|compensation|pay)\b.*\b(expect|requirement|desired|range)|\b(expected|desired) (salary|compensation|pay)\b/, (q, c) => salary(q, c)],
+  [/\b(current|previous|last) (salary|compensation|pay)\b/, () => ({ kind: "ask", reason: "current salary" })],
+  [/\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)/, (q, c) => salary(q, c)],
   [/\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
   [/\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
   [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
   [/\b(us |u s )?citizen(ship)?\b/, (q) => yesNo(q, true, "fixed")],
-  [/\brelocat/, (q, c) => yesNo(q, true, "fixed", c.answers.relocation)],
+  [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => yesNo(q, true, "fixed", c.answers.relocation)],
   [/\b(18|eighteen) (years|yrs)\b.*\b(age|old)\b|\bat least 18\b|\bover 18\b/, (q) => yesNo(q, true, "fixed")],
   // EEO (her own answers)
   [/\bgender\b|\bsex\b/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],

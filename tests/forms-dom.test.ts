@@ -53,3 +53,12 @@ run("generic form reader", () => {
     await page.close();
   });
 });
+
+import { placeMatches } from "../engine/forms/dom.js";
+describe("place options", () => {
+  it("matches a city option in the right state", () => {
+    expect(placeMatches("Raleigh, North Carolina, United States", "Raleigh, NC")).toBe(true);
+    expect(placeMatches("Raleigh, NC, USA", "Raleigh, NC")).toBe(true);
+    expect(placeMatches("Raleigh, Mississippi, United States", "Raleigh, NC")).toBe(false);
+  });
+});
