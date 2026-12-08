@@ -97,12 +97,13 @@ describe("pick", () => {
       job({ id: "3", posted: "2026-10-01T00:00:00Z", company: "C" }),
       job({ id: "4", stale: true, company: "D" }),
       job({ id: "5", kind: "platform", company: "E" }),
-      job({ id: "6", kind: "platform", direct_link: true, company: "F", url: "https://jobs.lever.co/f/x" }),
+      job({ id: "6", kind: "platform", direct_link: true, link_ats: "lever", loc: "ok", company: "F", url: "https://jobs.lever.co/f/x" }),
+      job({ id: "6b", kind: "platform", direct_link: true, link_ats: "lever", loc: "check", company: "F2", url: "https://jobs.lever.co/f2/x" }),
       job({ id: "7", company: "G", url: "https://job-boards.greenhouse.io/g/jobs/7" }),
     ];
     const r = pick(jobs, { ...base, room: 2 });
     expect(r.picked.map((j) => j.id)).toEqual(["1", "6"]);
-    expect(r.reasons).toMatchObject({ "kind check": 1, "too old": 1, "unknown age": 1, "platform without company link": 1, "daily cap": 1 });
+    expect(r.reasons).toMatchObject({ "kind check": 1, "too old": 1, "unknown age": 1, "platform without company link": 1, "platform location unsure": 1, "daily cap": 1 });
   });
 
   it("never picks the same role twice from one feed", () => {
@@ -116,6 +117,6 @@ describe("pick", () => {
     const r = pick(feed.jobs, base);
     expect(r.picked.length).toBeGreaterThan(0);
     expect(r.picked.length).toBeLessThanOrEqual(30);
-    expect(r.picked.every((j) => j.kind === "ok" || j.kind === "ece" || j.direct_link)).toBe(true);
+    expect(r.picked.every((j) => j.kind === "ok" || j.kind === "ece")).toBe(true); // feed from before link_ats existed
   });
 });

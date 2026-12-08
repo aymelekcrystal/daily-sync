@@ -37,7 +37,8 @@ export function eligible(j: FeedJob, o: PickOptions): string | null {
   const now = o.now ?? new Date();
   if (o.known.has(j.id)) return "known";
   if (j.kind === "platform") {
-    if (!j.direct_link) return "platform without company link";
+    if (!j.direct_link || !j.link_ats) return "platform without company link";
+    if (j.loc !== "ok") return "platform location unsure";
   } else if (!o.kinds.includes(j.kind)) return `kind ${j.kind}`;
   if (j.stale) return "unknown age";
   if (ageDays(j.posted, now) > o.maxAgeDays) return "too old";

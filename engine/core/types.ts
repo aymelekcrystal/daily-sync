@@ -17,6 +17,10 @@ export const FeedJob = z.object({
   ai: z.boolean().default(false),
   via: z.string().default("direct"),
   direct_link: z.boolean().default(false),
+  /** Platform postings: the employer's career system the link leads to (job-radar wide.ats_of), else null. */
+  link_ats: z.string().nullish(),
+  /** Location verdict (ok / check), kept also for platform postings. */
+  loc: z.string().optional(),
   stale: z.boolean().default(false),
 });
 export type FeedJob = z.infer<typeof FeedJob>;
