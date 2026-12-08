@@ -12,7 +12,7 @@ import { log } from "../core/log.js";
 import { analysisPrompt, bulletsPrompt, mergedPrompt, mustPrompt, repairPrompt, summaryFixPrompt, summaryPrompt } from "./prompts.js";
 import { Session, type Learned, type Pick, type RawAnalysis, type FinalResume } from "./session.js";
 import type { BankBullet, Resume } from "./resume.js";
-import { fmtTitle } from "./text.js";
+import { cleanTitle, fmtTitle } from "./text.js";
 import { buildFittedPdf, pdfBytes, type Header } from "./pdf.js";
 import { checkPdf } from "./pdfcheck.js";
 import { fastPath, type FixedSummaries } from "./fastpath.js";
@@ -58,7 +58,8 @@ export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> 
   const raw = await json<RawAnalysis>(llm, analysisPrompt(inp.jd, inp.company, inp.title), "quick");
   if (!raw || !Array.isArray(raw.must)) throw new Error("analysis came back without must-haves");
   // 2.3 the feed's title and company are known; the posting's own wording wins only when the feed has none
-  raw.title = inp.title || raw.title;
+  // the role name only (3.12): the feed title carries locations, tags and second languages
+  raw.title = cleanTitle(String(inp.title || raw.title || ""));
   raw.company = inp.company || raw.company;
   const A = Session.vetAnalysis(raw, inp.jd, inp.base, inp.learn);
   if (!A.title) throw new Error("posting has no job title");

@@ -51,3 +51,14 @@ describe("skills line spacing", () => {
     expect(atsSafe("React, .NET").replace(/,(\S)/g, ", $1")).toBe("React, .NET");
   });
 });
+
+import { cleanTitle } from "../engine/tailor/text.js";
+describe("resume title from the posting title", () => {
+  it("keeps only the role name", () => {
+    expect(cleanTitle("Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE")).toBe("Quality Assurance Engineer");
+    expect(cleanTitle("Senior Software Engineer, Agentic Automation & Test | Ingénieur·e logiciel senior·e")).toBe("Senior Software Engineer");
+    expect(fmtTitle(cleanTitle("Junior SDET, Trading Platform"))).toBe("Junior SDET");
+    expect(cleanTitle("Sr. Software Integration and Test Engineer")).toBe("Sr. Software Integration and Test Engineer");
+    expect(cleanTitle("QA Automation Engineer - Remote")).toBe("QA Automation Engineer");
+  });
+});

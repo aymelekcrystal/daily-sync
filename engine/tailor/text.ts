@@ -51,6 +51,19 @@ export function caseGeneric(t: string): string {
 
 const TITLE_SMALL = new Set(["in", "of", "and", "for", "the", "to", "on", "at", "with"]);
 /** 8.10 title case fix: "Qa Automation Engineer" -> "QA Automation Engineer". */
+/**
+ * The role name only, as a resume title: "Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE"
+ * -> "Quality Assurance Engineer"; "Junior SDET, Trading Platform" -> "Junior SDET"; bilingual "A | B" -> "A".
+ */
+export function cleanTitle(t: string): string {
+  let x = String(t || "").split(/\s+\|\s+/)[0]!;
+  x = x.replace(/\([^)]*\)|\[[^\]]*\]/g, " ");
+  x = x.split(/\s*,\s*|\s+[-–—]\s+/)[0]!;
+  x = x.replace(/\b(us|usa|u\.s\.|can|us\/can|remote|hybrid|on-?site|onsite|contract|full[- ]time|part[- ]time|w2|1099)\b\.?/gi, " ");
+  x = x.replace(/[\/]+\s*$/, "").replace(/\s+/g, " ").trim();
+  return x || String(t || "").trim();
+}
+
 export function fmtTitle(t: string): string {
   return String(t || "")
     .trim()
@@ -58,7 +71,7 @@ export function fmtTitle(t: string): string {
     .map((w, i) =>
       i > 0 && TITLE_SMALL.has(w.toLowerCase())
         ? w.toLowerCase()
-        : ACRONYM[w.toLowerCase()] ?? (w === w.toLowerCase() || (w === w.toUpperCase() && w.length > 3) ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w),
+        : ACRONYM[w.toLowerCase()] ?? (ACRONYM[w.toLowerCase().replace(/[^a-z]+$/, "")] ? ACRONYM[w.toLowerCase().replace(/[^a-z]+$/, "")]! + w.slice(w.toLowerCase().replace(/[^a-z]+$/, "").length) : null) ?? (w === w.toLowerCase() || (w === w.toUpperCase() && w.length > 3) ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w),
     )
     .join(" ")
     .trim();
