@@ -122,7 +122,7 @@ Ana resume metni ayri dosyada: `base_resume.md`.
 34. **Tum "high" maddeler ve diger maddelerin en az %75'i bullet'larda gecmeli.** Eksik varsa ilana hicbir sey katmayan bir bullet'in yerine o madde icin yeni bullet yazdirilir (kodla kontrol).
 35. Must-have **tool'lar** Teladoc veya Allstate bullet'inda gecer; en onemlileri Teladoc'un ilk 3 bullet'inda.
 36. Must-have tool'lar bir Pendo bullet'inda da gecer ki kac yil kullanildigi gorunsun (altyapi tool'lari haric).
-37. Ilan alternatif verdiginde ("Playwright or Cypress", "Java, Python or C#") Ece'nin Skills listesinde olani secilir (yoksa ilki), digerleri hicbir yere yazilmaz. Not: "CI/CD tools like GitHub Actions, Jenkins" gibi orneklerde de birini secer; ikisinin de yazilmasi istenirse kural daraltilacak (karar bekliyor).
+37. Ilan alternatif verdiginde ("Playwright or Cypress", "Java, Python or C#") Ece'nin Skills listesinde olani secilir (yoksa ilki), digerleri hicbir yere yazilmaz. "CI/CD tools like GitHub Actions, Jenkins" veya "such as" ile verilen ornekler alternatif sayilmaz: hepsi yazilir (Ece karari, 2026-12-08). Sadece "or" ile verilenlerden biri secilir.
 
 ### AI kurali
 38. **Ilan AI istemiyorsa:** tam olarak bir Teladoc bullet'inda AI gecer (AI powered self healing veya AI assisted test writing). Baska hicbir iste AI yok. Model dusurursa kod geri ekler ("self healing" -> "AI powered self healing").
@@ -224,7 +224,7 @@ Ana resume metni ayri dosyada: `base_resume.md`.
 10. Summary "ana stack" icerir -> summary'de tool ismi yok.
 
 ## 14. Acik sorular (Ece'nin karari bekleniyor)
-1. "CI/CD tools like GitHub Actions, Jenkins" gibi orneklerde biri mi secilsin, ikisi de mi yazilsin?
+1. (Karar verildi 2026-12-08: "like/such as" ornekleri ikisi de yazilir, bkz. 6.37.)
 2. Plan adimi kaldirilsin mi?
 3. Teladoc unvaninin ilan unvaniyla degismesi korunsun mu? (Arka plan kontrolu riski konusuldu, karar degismedi.)
 4. Gercek rakamlar (varsa) bullet'larda kullanilsin mi? (Su an rakam yasak.)

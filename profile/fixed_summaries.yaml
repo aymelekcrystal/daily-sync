@@ -1,0 +1,5 @@
+# Fast path summaries (design 5). Used ONLY after she approves both: set approved: true.
+# {title} is replaced in code by the posting's title.
+approved: false
+ai: "{title} with 7+ years of experience in test automation for web applications, APIs and databases, covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and integrates testing into CI/CD pipelines. Brings experience in AI testing and AI powered self healing automation, and works with development teams from requirements through release."
+noAi: "{title} with 7+ years of experience in test automation for web applications, APIs and databases, covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test strategy, defect tracking and reporting."

@@ -8,6 +8,8 @@ import { loadConfig } from "./core/config.js";
 import { log } from "./core/log.js";
 import { JobStore } from "./core/store.js";
 import { pickStep } from "./steps/pick.js";
+import { tailorStep } from "./steps/tailor.js";
+import { ClaudeCli } from "./llm/claude-cli.js";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -20,8 +22,12 @@ async function main(): Promise<void> {
     case "pick":
       await pickStep(cfg, store, { dryRun });
       break;
+    case "tailor":
+      if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
+      await tailorStep(cfg, store, new ClaudeCli({ models: cfg.profile.tailor.models }));
+      break;
     default:
-      console.log("steps: pick");
+      console.log("steps: pick, tailor");
   }
 }
 

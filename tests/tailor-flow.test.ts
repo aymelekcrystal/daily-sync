@@ -53,6 +53,19 @@ describe("full tailoring with a scripted model", () => {
     expect(r.problems.filter((p) => /PDF/.test(p))).toEqual([]);
   });
 
+  it("one-call variant asks for bullets and summary in a single writing call", async () => {
+    const m = new ScriptedLlm([
+      [/^Analyze this job posting/, () => M.analysis],
+      [/SECOND TASK IN THE SAME REPLY/, () => ({ ...M.bullets, summary: M.summary })],
+      [/^Fix this resume summary/, () => M.summary.final],
+      [/^You are polishing a tailored resume/, () => ({ fixes: [] })],
+      [/^Rewrite each listed resume bullet/, () => ({ bullets: [] })],
+    ]);
+    const r = await tailor(m, { jd: JD, company: "Topstep", title: "Junior SDET", base: base(), learn: learned(), bank: bank(), header, usePlan: true, oneCall: true });
+    expect(m.prompts.filter((p) => /^You write the 3 sentence summary/.test(p.prompt))).toHaveLength(0);
+    expect(r.resume.summary).toMatch(/^Junior SDET with 7\+ years/);
+  });
+
   it("a rate limit stops the tailoring and is thrown to the caller", async () => {
     const { RateLimited } = await import("../engine/llm/llm.js");
     const m = new ScriptedLlm([[/./, () => { throw new RateLimited(); }]]);

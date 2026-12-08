@@ -26,4 +26,8 @@ limits:
   minutesStop: 1800     # of the 2,000 free Actions minutes per month
   maxAgeDays: 45
 
+tailor:
+  models: { write: sonnet, quick: haiku }   # Claude Code CLI aliases, her own subscription
+  usePlan: true         # decided by the side-by-side test she reviews
+
 phase: A                # A: every application waits for her approval in Slack

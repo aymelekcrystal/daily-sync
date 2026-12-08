@@ -216,3 +216,16 @@ ${s.jd.slice(0, 7000)}`;
 }
 
 export type { Analysis };
+
+/**
+ * One-call variant for the side-by-side test only (design 5: bullets and summary are merged into one call only if
+ * the test shows no quality loss). Same two prompts, one reply.
+ */
+export function mergedPrompt(s: Session, usePlan: boolean): string {
+  const sum = summaryPrompt(s, s.r.title).replace(/\nReply with JSON only:[^\n]*$/, "");
+  return `${bulletsPrompt(s, usePlan)}
+
+SECOND TASK IN THE SAME REPLY. ${sum}
+
+Reply with ONE JSON object only: the bullets shape above plus a "summary" key holding {"job":string,"duties":[string],"drafts":[string,string,string],"problems":[string],"final":string}.`;
+}

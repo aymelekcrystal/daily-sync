@@ -9,7 +9,7 @@
  */
 import { json, type Llm } from "../llm/llm.js";
 import { log } from "../core/log.js";
-import { analysisPrompt, bulletsPrompt, mustPrompt, repairPrompt, summaryFixPrompt, summaryPrompt } from "./prompts.js";
+import { analysisPrompt, bulletsPrompt, mergedPrompt, mustPrompt, repairPrompt, summaryFixPrompt, summaryPrompt } from "./prompts.js";
 import { Session, type Learned, type Pick, type RawAnalysis, type FinalResume } from "./session.js";
 import type { BankBullet, Resume } from "./resume.js";
 import { fmtTitle } from "./text.js";
@@ -29,6 +29,18 @@ export interface TailorInput {
   usePlan: boolean;
   /** Her two approved fixed summaries; fast path is off until she approves them. */
   fixedSummaries?: FixedSummaries;
+  /** Per-run cap reached: use the fast path or stop with NeedsFull before any writing call. */
+  onlyFast?: boolean;
+  /** Side-by-side test only: bullets and summary in one writing call. */
+  oneCall?: boolean;
+}
+
+/** The job needs full tailoring but this run has no writing calls left; it stays "picked". */
+export class NeedsFull extends Error {
+  constructor() {
+    super("needs full tailoring");
+    this.name = "NeedsFull";
+  }
 }
 
 export interface TailorResult {
@@ -56,8 +68,9 @@ export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> 
 
   let fast = false;
   if (inp.fixedSummaries) fast = fastPath(s, inp.fixedSummaries);
+  if (!fast && inp.onlyFast) throw new NeedsFull();
   if (!fast) {
-    const [sum, bullets] = await Promise.all([composeSummary(llm, s), json<{ jobs?: unknown[][] }>(llm, bulletsPrompt(s, inp.usePlan), "write")]);
+    const [sum, bullets] = inp.oneCall ? await oneCall(llm, s, inp.usePlan) : await Promise.all([composeSummary(llm, s), json<{ jobs?: unknown[][] }>(llm, bulletsPrompt(s, inp.usePlan), "write")]);
     if (!bullets || !Array.isArray(bullets.jobs)) throw new Error("bullets came back in the wrong shape");
     s.r.skills = s.buildSkills();
     s.setPicks(bullets.jobs);
@@ -79,9 +92,16 @@ export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> 
 }
 
 /** 5.24 one call: analysis, 3 drafts, critique, final; code picks the cleanest; one targeted fix if needed. */
-export async function composeSummary(llm: Llm, s: Session): Promise<string> {
+type SummaryReply = { job?: string; duties?: string[]; drafts?: string[]; final?: string };
+
+async function oneCall(llm: Llm, s: Session, usePlan: boolean): Promise<[string, { jobs?: unknown[][] }]> {
+  const res = await json<{ jobs?: unknown[][]; summary?: SummaryReply }>(llm, mergedPrompt(s, usePlan), "write");
+  return [await composeSummary(llm, s, res?.summary ?? {}), res];
+}
+
+export async function composeSummary(llm: Llm, s: Session, given?: SummaryReply): Promise<string> {
   const title = s.r.title;
-  const res = await json<{ job?: string; duties?: string[]; drafts?: string[]; final?: string }>(llm, summaryPrompt(s, title), "write");
+  const res = given ?? (await json<SummaryReply>(llm, summaryPrompt(s, title), "write"));
   const score = (v: string) => s.summaryAllIssues(v).length;
   const cands = [...new Set([res?.final, ...(res?.drafts ?? [])].filter((x): x is string => typeof x === "string").map((x) => s.cleanSummary(x)).filter(Boolean))];
   let best = cands.slice().sort((x, y) => score(x) - score(y))[0];
