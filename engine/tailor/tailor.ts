@@ -1,0 +1,155 @@
+/**
+ * The tailoring flow (rules section 2), the same steps the Resume tailor page runs, without a browser:
+ *   1. analysis (quick model) -> code filter
+ *   2. fast path check (code only, her 80% rule) -> or bullets + summary (two writing calls, run together)
+ *   3. skills in code
+ *   4. repair rounds (at most 2) for whatever the code checks still flag; must haves, AI counts, Skills sync in code
+ *   5. final gate: every code check + PDF read back (one page, words intact). Anything left -> "please check".
+ * A rate limit error stops here and is thrown to the caller: the job stays "picked" for the next run.
+ */
+import { json, type Llm } from "../llm/llm.js";
+import { log } from "../core/log.js";
+import { analysisPrompt, bulletsPrompt, mustPrompt, repairPrompt, summaryFixPrompt, summaryPrompt } from "./prompts.js";
+import { Session, type Learned, type Pick, type RawAnalysis, type FinalResume } from "./session.js";
+import type { BankBullet, Resume } from "./resume.js";
+import { fmtTitle } from "./text.js";
+import { buildFittedPdf, pdfBytes, type Header } from "./pdf.js";
+import { checkPdf } from "./pdfcheck.js";
+import { fastPath, type FixedSummaries } from "./fastpath.js";
+
+export interface TailorInput {
+  jd: string;
+  company: string;
+  title: string;
+  base: Resume;
+  learn: Learned;
+  bank: BankBullet[];
+  header: Omit<Header, "title">;
+  /** Plan step on/off (rules 11.2); decided by the side-by-side test. */
+  usePlan: boolean;
+  /** Her two approved fixed summaries; fast path is off until she approves them. */
+  fixedSummaries?: FixedSummaries;
+}
+
+export interface TailorResult {
+  session: Session;
+  resume: FinalResume;
+  pdf: Uint8Array;
+  fastPath: boolean;
+  /** Empty = every check passed. Otherwise the job goes to Slack as "please check", never sent silently. */
+  problems: string[];
+  modelCalls: number;
+}
+
+export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> {
+  const calls0 = llm.usage.calls;
+  const raw = await json<RawAnalysis>(llm, analysisPrompt(inp.jd, inp.company, inp.title), "quick");
+  if (!raw || !Array.isArray(raw.must)) throw new Error("analysis came back without must-haves");
+  // 2.3 the feed's title and company are known; the posting's own wording wins only when the feed has none
+  raw.title = inp.title || raw.title;
+  raw.company = inp.company || raw.company;
+  const A = Session.vetAnalysis(raw, inp.jd, inp.base, inp.learn);
+  if (!A.title) throw new Error("posting has no job title");
+  const s = new Session(inp.base, inp.jd, A, inp.learn, inp.bank);
+  s.r.title = fmtTitle(A.title);
+  s.r.company = A.company;
+
+  let fast = false;
+  if (inp.fixedSummaries) fast = fastPath(s, inp.fixedSummaries);
+  if (!fast) {
+    const [sum, bullets] = await Promise.all([composeSummary(llm, s), json<{ jobs?: unknown[][] }>(llm, bulletsPrompt(s, inp.usePlan), "write")]);
+    if (!bullets || !Array.isArray(bullets.jobs)) throw new Error("bullets came back in the wrong shape");
+    s.r.skills = s.buildSkills();
+    s.setPicks(bullets.jobs);
+    s.r.summary = sum || s.R.summary.replace(/^[^,.]*?with 7\+ years/i, s.r.title + " with 7+ years");
+    s.r.skills = s.orderSkills(s.r.skills);
+    await repair(llm, s, 1);
+  }
+
+  const resume = s.finalResume();
+  const header: Header = { ...inp.header, title: s.r.title };
+  const fitted = buildFittedPdf(resume, header);
+  const pdf = pdfBytes(fitted.doc, { title: [header.name, s.r.title, s.r.company].join(", "), subject: `Resume for ${s.r.title} at ${s.r.company}`, author: header.name });
+  const problems = finalProblems(s, fitted.resume);
+  const pc = await checkPdf(pdf, fitted.resume);
+  if (pc.pages !== 1) problems.push(`PDF has ${pc.pages} pages`);
+  if (pc.missing.length) problems.push(`PDF text check failed for ${pc.missing.length} line(s) (words merged or split)`);
+  if (fitted.dropped) log.info("pdf fit dropped bullets", { dropped: fitted.dropped });
+  return { session: s, resume: fitted.resume, pdf, fastPath: fast, problems, modelCalls: llm.usage.calls - calls0 };
+}
+
+/** 5.24 one call: analysis, 3 drafts, critique, final; code picks the cleanest; one targeted fix if needed. */
+export async function composeSummary(llm: Llm, s: Session): Promise<string> {
+  const title = s.r.title;
+  const res = await json<{ job?: string; duties?: string[]; drafts?: string[]; final?: string }>(llm, summaryPrompt(s, title), "write");
+  const score = (v: string) => s.summaryAllIssues(v).length;
+  const cands = [...new Set([res?.final, ...(res?.drafts ?? [])].filter((x): x is string => typeof x === "string").map((x) => s.cleanSummary(x)).filter(Boolean))];
+  let best = cands.slice().sort((x, y) => score(x) - score(y))[0];
+  if (best && score(best)) {
+    const fix = s.cleanSummary(await llm.text(summaryFixPrompt(s, title, best, res?.job ?? "", res?.duties ?? []), "write"));
+    if (fix && score(fix) < score(best)) best = fix;
+  }
+  return best ?? "";
+}
+
+/** fixRepetition + ensureMustInBullets + forceMissingIntoSkills from the page; at most 2 rounds. */
+export async function repair(llm: Llm, s: Session, round: number): Promise<void> {
+  const probs = s.findProblems();
+  const miss = s.missingTerms();
+  s.enforceAiInCode();
+  s.syncBulletTools();
+  if (!probs.size && !miss.length && !s.mustMissingInBullets().length && !s.pendoToolGap().length && !s.coverageNeed().length) return;
+  const live = s.picks.slice();
+  const res = await json<{ fixes?: { i: number; text: string }[] }>(llm, repairPrompt(s, probs), "quick");
+  for (const f of res?.fixes ?? []) {
+    const p = live[Number(f.i)];
+    if (p && f.text) s.setText(p, String(f.text));
+  }
+  await ensureMust(llm, s);
+  s.forceMissingIntoSkills();
+  s.enforceAiInCode();
+  s.syncBulletTools();
+  if (round === 1 && s.findProblems().size) return repair(llm, s, 2);
+}
+
+/** Every must have tool in a Teladoc or Allstate bullet, and also in a Pendo bullet (6.35, 6.36). */
+export async function ensureMust(llm: Llm, s: Session): Promise<number> {
+  const free = (jis: number[]) => s.picks.filter((p) => jis.includes(p.ji));
+  const groups = () => [
+    { slots: [...free([0]), ...free([1])], miss: s.mustMissingIn([0, 1]) },
+    { slots: free([2]), miss: s.mustMissingIn([2]).filter((t) => s.toolMust().includes(t)) },
+  ];
+  const plan = new Map<Pick, string[]>();
+  groups().forEach((g) => {
+    if (!g.slots.length) return;
+    g.miss.forEach((t, i) => {
+      const p = g.slots[Math.min(Math.floor(i / 2), g.slots.length - 1)]!;
+      if (!plan.has(p)) plan.set(p, []);
+      plan.get(p)!.push(t);
+    });
+  });
+  if (!plan.size) return 0;
+  const list = [...plan.keys()];
+  const res = await json<{ bullets?: { i: number; text: string }[] }>(llm, mustPrompt(s, list, plan), "quick");
+  let fixed = 0;
+  for (const b of res?.bullets ?? []) {
+    const p = list[Number(b.i)];
+    if (p && b.text && s.setText(p, String(b.text))) fixed++;
+  }
+  return fixed;
+}
+
+/** What still fails after repair, in plain words for the Slack "please check" note. */
+export function finalProblems(s: Session, R: FinalResume): string[] {
+  const out: string[] = [];
+  const counts = R.jobs.map((j) => j.bullets.length);
+  [6, 5, 6, 4].forEach((n, i) => {
+    if ((counts[i] ?? 0) < Math.min(n, 2)) out.push(`${R.jobs[i]?.company ?? "job " + (i + 1)} has ${counts[i] ?? 0} bullets`);
+  });
+  for (const [p, why] of s.findProblems()) out.push(`${s.R.jobs[p.ji]!.company}: "${p.text.slice(0, 60)}..." ${why.join("; ")}`);
+  s.summaryAllIssues(s.r.summary).forEach((w) => out.push(`summary ${w}`));
+  if (s.mustMissingInBullets().length) out.push(`must haves not in Teladoc/Allstate bullets: ${s.mustMissingInBullets().join(", ")}`);
+  if (s.pendoToolGap().length) out.push(`must have tools not in a Pendo bullet: ${s.pendoToolGap().join(", ")}`);
+  if (s.coverageNeed().length) out.push(`posting items not shown: ${s.coverageNeed().map((c) => c.item).join(", ")}`);
+  return out;
+}

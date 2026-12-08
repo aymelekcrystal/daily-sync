@@ -1,0 +1,203 @@
+{
+ "analysis": {
+  "company": "Topstep",
+  "title": "Junior SDET",
+  "domain": "real-time futures trading platform",
+  "tools": [
+   "TypeScript",
+   "Playwright",
+   "JavaScript",
+   "Cypress",
+   "Selenium",
+   "Git",
+   "GitHub Actions",
+   "SQL",
+   "React",
+   "C#",
+   ".NET",
+   "WebSocket"
+  ],
+  "must": [
+   "TypeScript",
+   "Playwright",
+   "API testing",
+   "end-to-end tests",
+   "REST APIs",
+   "Git",
+   "pull requests",
+   "test design"
+  ],
+  "nice": [
+   "CI/CD",
+   "GitHub Actions",
+   "WebSocket",
+   "SQL",
+   "AI-assisted development"
+  ],
+  "requirements": [
+   "Strong programming skills in TypeScript or JavaScript.",
+   "Hands-on experience writing automated tests with Playwright, Cypress, Selenium, or similar."
+  ],
+  "alternatives": [
+   [
+    "TypeScript",
+    "JavaScript"
+   ],
+   [
+    "Playwright",
+    "Cypress",
+    "Selenium"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Automate API, UI and end to end tests",
+    "terms": [
+     "end-to-end tests",
+     "Playwright"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI test generation",
+    "terms": [
+     "AI tooling",
+     "generate tests"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Triage CI failures and flaky tests",
+    "terms": [
+     "flaky tests",
+     "CI failures"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Report defects",
+    "terms": [
+     "reproduction steps"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Code review through pull requests",
+    "terms": [
+     "pull requests"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test data and documentation",
+    "terms": [
+     "test data",
+     "test documentation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "REST API testing",
+    "terms": [
+     "REST APIs"
+    ],
+    "importance": "high"
+   }
+  ],
+  "responsibilities": [
+   "write and maintain API, UI, and end-to-end tests",
+   "direct AI test generation",
+   "triage CI failures",
+   "report defects precisely",
+   "turn manual cases into automation",
+   "submit test code through pull requests",
+   "maintain test documentation and test data"
+  ]
+ },
+ "summary": {
+  "job": "Test automation for a trading platform",
+  "duties": [
+   "API and UI tests"
+  ],
+  "drafts": [
+   "Junior SDET with 7+ years of experience in test automation for web applications and APIs, covering UI, API and end to end testing. Builds and maintains automated checks in code, triages CI failures and flaky tests, and reviews test code through pull requests. Uses AI tooling to generate test code, checks its output against expected behavior, and works with developers on defect reproduction."
+  ],
+  "problems": [],
+  "final": "Junior SDET with 7+ years of experience in test automation for web applications and APIs, covering UI, API and end to end testing. Builds and maintains automated checks in code, triages CI failures and flaky tests, and reviews test code through pull requests. Uses AI tooling to generate test code, checks its output against expected behavior, and works with developers on defect reproduction."
+ },
+ "bullets": {
+  "jobs": [
+   [
+    {
+     "new": "Build and maintain API, UI and end to end tests in TypeScript and Playwright with page objects, custom fixtures and reusable API helpers for scheduling and visit flows."
+    },
+    {
+     "new": "Generate draft Playwright tests with AI tooling, then review, correct and prune the generated code against acceptance criteria before merging it into the shared suite."
+    },
+    {
+     "new": "Triage CI failures in existing GitHub Actions pipelines, separating product defects from flaky tests and environment issues by reading traces, logs and network captures."
+    },
+    {
+     "new": "Test REST APIs at the service layer, validating response schemas, status codes, authentication and error handling, and cross check results with SQL queries on the backing database."
+    },
+    {
+     "new": "Submit test code through pull requests with Git, act on reviewer feedback and review teammates' tests for locator strategy, assertions and test data setup."
+    },
+    {
+     "new": "Apply AI powered self healing to unstable locators and keep test documentation and seeded test data current for patient and clinician workflows."
+    }
+   ],
+   [
+    {
+     "new": "Wrote end to end tests for quoting and policy flows in a shared Selenium framework with Java and Cucumber, covering edge and error cases from acceptance criteria."
+    },
+    {
+     "new": "Drafted regression tests with GitHub Copilot for claims workflows and reviewed every generated step definition for correct assertions before it entered the shared suite."
+    },
+    {
+     "new": "Validated insurance web services with REST Assured and Karate, checking payloads, status codes and backend integration behavior for policy and billing endpoints."
+    },
+    {
+     "new": "Converted high value manual quoting scenarios into automated checks and documented reproduction steps, evidence and expected behavior for each defect found during regression."
+    },
+    {
+     "new": "Evaluated AI generated test cases for quote calculations against expected premiums and removed duplicate or weak scenarios before adding them to nightly regression runs."
+    }
+   ],
+   [
+    {
+     "new": "Implemented a Selenium framework with reusable page components for analytics dashboards and executed Playwright tests across browsers during regression testing."
+    },
+    {
+     "new": "Designed detailed test cases with preconditions, test data and expected results from Jira user stories, keeping traceability from requirements to tests."
+    },
+    {
+     "new": "Validated REST endpoints with REST Assured and Karate by checking status codes, payload content and service behavior for product analytics features."
+    },
+    {
+     "new": "Produced defect reports with reproduction steps, screenshots, severity and environment details, and joined triage discussions with developers and product managers."
+    },
+    {
+     "new": "Created JMeter scenarios to measure response times of analytics workflows under different user loads and shared findings with the engineering team."
+    },
+    {
+     "new": "Reviewed web and mobile user stories with product owners to confirm functional behavior against documented specifications before each release."
+    }
+   ],
+   [
+    {
+     "new": "Executed functional and cross browser test cases for customer facing lending workflows and logged defects with clear reproduction steps."
+    },
+    {
+     "new": "Performed regression testing on payment and loan application flows to confirm existing behavior after each application change."
+    },
+    {
+     "new": "Queried Oracle SQL data to reconcile backend loan records with application behavior and reporting results during release testing."
+    },
+    {
+     "new": "Built early UI automation with Java, Selenium and Cucumber by converting stable manual lending scenarios into reusable tests."
+    }
+   ]
+  ]
+ }
+}

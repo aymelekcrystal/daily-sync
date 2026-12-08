@@ -1,0 +1,20 @@
+# Learned from her edits on the claude.ai Resume tailor page (resume_tailor_rules.md 5.21, 7.14, 9.5).
+# Exported 2026-12-08 from the rules file. The page's own database (deleted summary phrases) could not be read
+# from here; add phrases below when known.
+rules:
+  - Write the summary as a concise resume profile, not a cover letter, with no first person statements of intent and no direct appeals to the employer.
+  - Write the summary in plain, natural language that does not sound like AI generated text.
+  - Tailor the summary to the target job description.
+  - Write cross functional, customer facing, self healing and risk based without hyphens everywhere, including skills.
+  - Write CI/CD without spelling out Continuous Integration.
+  - When a past job bullet names an AI coding tool, name GitHub Copilot.
+  - Keep the summary to three sentences.
+  - Do not list the same skill in more than one skill group.
+  - Do not list soft skills such as problem solving or analytical skills in the skills section.
+  - Keep skills as short comma separated lines grouped by category.
+  - Use CI/CD Pipelines rather than CI Pipelines in skills.
+coverRules: []
+# Skills she removed by hand twice: never added (7.14).
+blockedSkills: [Selenium Grid, Maven, Pull Requests, Cypress, Twilio, Telephony, VoIP, Locust, Zephyr, Argo CD, Mentoring, Traceability]
+# Runs of 3+ words she deleted from summaries (5.21).
+phrases: []

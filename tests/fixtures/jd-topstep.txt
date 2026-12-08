@@ -1,0 +1,45 @@
+Summary
+Topstep is hiring a Junior SDET to build and maintain automated tests for TopstepX, the real-time futures trading platform that tens of thousands of traders rely on every day. Correctness matters here: a defect in order handling, market data, or a balance or P&L calculation can cost a trader real money.
+You'll own automated coverage for the features you're assigned, working alongside Senior SDETs who review your code and set framework direction. We lean heavily on AI-assisted test generation, and we expect you to direct it well and hold its output to the same bar as your own code. Topstep moves fast: priorities shift with trader and business needs, and we expect you to take initiative and grow quickly.
+Key Responsibilities
+• Automate coverage: write and maintain API, UI, and end-to-end tests in TypeScript and Playwright for your features.
+• Direct AI test generation: use our AI tooling to generate tests, then curate, correct, and prune what it produces.
+• Own the signal: triage CI failures fast, separate product defects from flaky tests and environment issues, and fix flaky tests in your areas.
+• Report defects precisely: reproduction steps, evidence, and expected vs. actual behavior.
+• Automate what matters: Turn the highest-value manual cases into automation.
+• Ship through review: submit test code through pull requests, act on feedback, and review teammates' tests.
+• Learn the domain: understand the platform's high-risk paths (order lifecycle, positions, balances, market data) well enough to test them deeply.
+• Keep it current: maintain test documentation and test data for your areas.
+Required Qualifications and Key Competencies
+• 0-2 years of experience in software development or test automation, through professional work, internships, or substantial projects.
+• Bachelor's degree in Computer Science or a related field, or equivalent practical experience.
+• Strong programming skills in TypeScript or JavaScript.
+• Hands-on experience writing automated tests with Playwright, Cypress, Selenium, or similar.
+• Solid grasp of test design: test levels (unit, integration, end-to-end), coverage choices, and edge and error cases.
+• Experience testing or building against REST APIs.
+• Fluency with Git and pull-request workflows.
+• Strong debugging skills with browser developer tools and logs.
+• Clear, precise written communication.
+• Acts on feedback quickly and raises blockers early.
+Preferred
+• CI/CD experience, especially GitHub Actions.
+• WebSocket or other real-time / streaming systems.
+• SQL for data validation.
+• AI-assisted development and test-generation tools.
+• React/TypeScript front ends or C#/.NET services.
+• Trading, fintech, or financial markets.
+Company Culture & Perks
+• Topstep is an engaging working environment that ranges from fully remote to hybrid. We foster a culture of collaboration by keeping cameras on during meetings and maintaining a robust Slack environment for communication.
+• Seven Company-paid Holidays and generous Family Leave. Paid time off is front-loaded.
+• Competitive 401(k) matching, health, dental, and vision insurance are offered for full-time employees.
+• Vacations are encouraged with a bonus for taking 5 consecutive days. Topstep offers a food and groceries budget and contributes towards health and wellness.
+New Hire Base Salary Range
+• $75,000 - $95,000 annually.
+• The compensation offered will take into account the internal compensation structure and may vary depending on the candidate's geographic region, job-related knowledge, skills, and experience, among other factors.
+• This position is eligible for a performance-based bonus as provided by the plan terms and governing documents.
+Equal Opportunity Employer
+Topstep is an Equal Opportunity Employer. We are committed to fostering an inclusive environment where all employees and applicants are valued. All qualified candidates will receive consideration for employment without regard to race, color, religion, gender, gender identity or expression, sexual orientation, national origin, age, disability, or veteran status, in compliance with applicable federal, state, and local laws.
+Interested in the role? Apply today with your resume!
+The collection, use, and handling of your data provided in response to this job posting is described further in our Privacy Policy. If you are a California resident, please review our California Notice at Collection.
+Notice of Use of Artificial Intelligence in Recruitment and Hiring: Notice Pursuant to 775 ILCS 5/2-102(L). Topstep LLC uses artificial intelligence ("AI") in connection with its recruitment and hiring process. Examples include, but are not limited to, AI tools used to improve job descriptions, generate interview questions, draft communications, assist with scheduling, and source candidates, as well as AI features built into third-party platforms such as LinkedIn, Indeed, and Glassdoor. Topstep will not use AI that has the effect of subjecting employees or applicants to discrimination on the basis of any protected class under the Illinois Human Rights Act.
+The collection, use, and handling of your data provided in response to this job posting is described further in our Privacy Policy . If you are a California resident, please review our California Notice at Collection .
