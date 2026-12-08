@@ -43,9 +43,12 @@ function readInPage(): PageField[] {
       c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach((x) => x.remove());
       if (clean(c.textContent)) return clean(c.textContent);
     }
+    const ph = clean(el.getAttribute("placeholder"));
+    const genericPh = !ph || /^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);
+    if (!genericPh && el.closest("fieldset, [class*=address], [class*=Address]")) return ph; // "City", "Zip" inside an address block
     const near = nearbyLabel(el);
     if (near) return near;
-    return clean(el.getAttribute("placeholder")) || clean(el.getAttribute("name"));
+    return ph || clean(el.getAttribute("name"));
   };
   /** Question text in a nearby container (custom question cards without label[for]). */
   const nearbyLabel = (el: HTMLElement): string => {
@@ -71,6 +74,8 @@ function readInPage(): PageField[] {
       const t = byIds(g.getAttribute("aria-labelledby")) || clean(g.getAttribute("aria-label"));
       if (t) return t;
     }
+    const near = nearbyLabel(el);
+    if (near) return near;
     // nearest ancestor with a label-like child that is not one of the options
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
@@ -151,18 +156,24 @@ export async function readFields(page: Page): Promise<PageField[]> {
   return fields;
 }
 
+/** Options of custom dropdowns: ARIA role, or react-select's class/id names (Greenhouse, Ashby). */
+export const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
+
 async function openCombo(page: Page, key: string): Promise<void> {
   const el = page.locator(`[data-aa-key="${key}"]`);
-  // react-select style inputs are tiny or covered: focus and use the keyboard like a person would
-  await el.click({ timeout: 1500 }).catch(() => el.focus());
+  // react-select inputs are tiny or covered: click the control around them, else focus and use the keyboard
+  const control = el.locator('xpath=ancestor::*[contains(@class,"control")][1]');
+  if (await control.count()) await control.first().click({ timeout: 1500 }).catch(() => {});
+  else await el.click({ timeout: 1500 }).catch(() => {});
+  await el.focus().catch(() => {});
   await page.keyboard.press("ArrowDown").catch(() => {});
 }
 
 async function comboOptions(page: Page, key: string): Promise<string[]> {
   try {
     await openCombo(page, key);
-    const opts = page.locator('[role="option"]');
-    await opts.first().waitFor({ timeout: 2000 });
+    const opts = page.locator(OPTION).filter({ visible: true });
+    await opts.first().waitFor({ timeout: 2500 });
     const texts = [...new Set((await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean))];
     await page.keyboard.press("Escape");
     return texts.length > 300 ? [] : texts; // huge lists (countries, cities) are searched by typing instead
@@ -209,7 +220,7 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       const city = !exact && want.includes(",") ? want.split(",")[0]!.trim() : want;
       await openCombo(page, f.key);
       await page.keyboard.type(city, { delay: 30 });
-      const opts = page.locator('[role="option"]');
+      const opts = page.locator(OPTION).filter({ visible: true });
       await opts.first().waitFor({ timeout: 6000 }); // location boxes search as you type
       const texts = (await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
       let i = texts.findIndex((t) => t === want);
@@ -223,10 +234,10 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       return null;
     }
     if (f.type === "select" || f.type === "multiselect") {
-      await loc(f.key).selectOption(vals.map((label) => ({ label })));
+      await loc(f.key).selectOption(vals.map((label) => ({ label })), { timeout: 5000 });
       return null;
     }
-    await loc(f.key).fill(vals.join(", "));
+    await loc(f.key).fill(vals.join(", "), { timeout: 5000 });
     return null;
   } catch (e) {
     return (e as Error).message.split("\n")[0]!.slice(0, 160);

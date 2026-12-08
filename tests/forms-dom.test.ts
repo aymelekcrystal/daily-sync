@@ -30,6 +30,16 @@ run("generic form reader", () => {
     await page.close();
   });
 
+  it("reads question cards, labels wrapping selects and address parts", async () => {
+    const page = await browser.newPage();
+    await page.goto(url.replace("form-basic", "form-cards"));
+    const f = await readFields(page);
+    expect(f.map((x) => x.label)).toEqual(expect.arrayContaining(["Why this company?", "Gender", "Address", "City", "Postal Code", "Do you have experience with Playwright?"]));
+    expect(f.find((x) => x.label === "Do you have experience with Playwright?")).toMatchObject({ type: "radio", required: true, options: ["Yes", "No"] });
+    expect(f.find((x) => x.label === "Why this company?")!.required).toBe(true);
+    await page.close();
+  });
+
   it("fills every kind of field and never submits", async () => {
     const page = await browser.newPage();
     await page.goto(url);

@@ -43,17 +43,18 @@ export function formTarget(job: FeedJob): { ats: string; url: string } | null {
   return null;
 }
 
-const APPLY_RE = /^\s*(apply( now| for this (job|position|role))?|i'?m interested|start application)\s*$/i;
+const APPLY_RE = /^\s*(apply( now| here| online)?|apply for this (job|position|role|opening)|apply to (this )?(position|job|role)|i'?m interested|start (your )?application)\s*$/i;
 
 /** Open the posting and get to the form: when the page has no form yet, click its Apply button once or twice. */
 export async function openForm(page: Page, url: string): Promise<{ reached: boolean; captcha: boolean }> {
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   for (let i = 0; i < 2 && !(await hasForm(page)); i++) {
-    const btn = page.getByRole("button", { name: APPLY_RE }).or(page.getByRole("link", { name: APPLY_RE })).first();
+    const btn = page.getByRole("button", { name: APPLY_RE }).or(page.getByRole("link", { name: APPLY_RE })).filter({ visible: true }).first();
     if (!(await btn.count())) break;
     await btn.click({ timeout: 5000 }).catch(() => {});
     await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+    await page.locator('input[type="file"]').first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {}); // single page apps
   }
   return { reached: await hasForm(page), captcha: await hasCaptcha(page) };
 }
@@ -65,5 +66,6 @@ async function hasForm(page: Page): Promise<boolean> {
 }
 
 export async function hasCaptcha(page: Page): Promise<boolean> {
-  return (await page.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="challenges.cloudflare"], .g-recaptcha, .h-captcha, [data-sitekey]').count()) > 0;
+  if (/^just a moment/i.test(await page.title())) return true; // Cloudflare bot check
+  return (await page.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="challenges.cloudflare"], iframe[src*="captcha-delivery"], .g-recaptcha, .h-captcha, [data-sitekey]').count()) > 0;
 }

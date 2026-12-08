@@ -105,12 +105,22 @@ function salary(q: Question, c: AnswerContext): Answer {
   const pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
   if (pay) {
     const mid = midpoint(pay);
+    if (q.options?.length) return band(q, mid) ?? { kind: "ask", reason: "no salary band fits the posting midpoint" };
     if (q.type === "number") return pay.unit === "year" ? { kind: "value", value: String(mid), source: "posting midpoint" } : { kind: "ask", reason: "hourly posting, number field" };
     return { kind: "value", value: pay.unit === "hour" ? `${fmtMoney(mid)} per hour` : fmtMoney(mid), source: "posting midpoint" };
   }
   if (q.type === "number") return { kind: "value", value: String(s.single), source: "fixed" };
-  if (q.options?.length) return { kind: "ask", reason: "salary bands to choose from" };
+  if (q.options?.length) return band(q, s.single) ?? { kind: "ask", reason: "no salary band fits" };
   return { kind: "value", value: `${fmtMoney(s.rangeMin)} - ${fmtMoney(s.rangeMax)}`, source: "fixed" };
+}
+
+/** Salary dropdowns: the band that contains the amount. */
+function band(q: Question, amount: number): Answer | null {
+  for (const o of q.options ?? []) {
+    const p = parsePay(o);
+    if (p && p.unit === "year" && amount >= p.min && amount <= p.max) return { kind: "value", value: o, source: "salary band" };
+  }
+  return null;
 }
 
 export function answerFor(q: Question, c: AnswerContext): Answer {

@@ -81,3 +81,11 @@ describe("dry run findings", () => {
     expect(val(answerFor(q("Race", { options: ["White (Not Hispanic or Latino)", "White (Not Hispanic or Latino)", "Asian"] }), ctx()))).toBe("White (Not Hispanic or Latino)");
   });
 });
+
+describe("salary bands", () => {
+  it("picks the band containing the posting midpoint", () => {
+    const o = ["$70,000 - $85,000", "$85,001 - $100,000", "$100,001 - $120,000"];
+    expect(val(answerFor(q("What base salary range are you targeting?", { type: "select", options: o }), ctx("$80,000 - $100,000")))).toBe("$85,001 - $100,000");
+    expect(val(answerFor(q("What base salary range are you targeting?", { type: "select", options: o }), ctx()))).toBe("$100,001 - $120,000");
+  });
+});
