@@ -76,7 +76,7 @@ const RULES: Rule[] = [
   [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
   [/^(current )?(location|city)( city)?$|where are you (currently )?(located|based)/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
-  [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/], "profile")],
+  [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
   [/\b(zip|postal)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
   [/\b(street|address line|mailing address)\b/, (q) => (q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)

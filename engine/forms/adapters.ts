@@ -49,6 +49,7 @@ const APPLY_RE = /^\s*(apply( now| here| online)?|apply for this (job|position|r
 export async function openForm(page: Page, url: string): Promise<{ reached: boolean; captcha: boolean }> {
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+  await acceptCookies(page);
   for (let i = 0; i < 2 && !(await hasForm(page)); i++) {
     const btn = page.getByRole("button", { name: APPLY_RE }).or(page.getByRole("link", { name: APPLY_RE })).filter({ visible: true }).first();
     if (!(await btn.count())) break;
@@ -61,11 +62,19 @@ export async function openForm(page: Page, url: string): Promise<{ reached: bool
 
 async function hasForm(page: Page): Promise<boolean> {
   const files = await page.locator('input[type="file"]').count();
-  const texts = await page.locator('input[type="email"], input[type="text"], input[type="tel"]').count();
+  const texts = await page.locator('input:not([type]), input[type="email"], input[type="text"], input[type="tel"], textarea').count();
   return files > 0 && texts >= 2;
 }
 
 export async function hasCaptcha(page: Page): Promise<boolean> {
   if (/^just a moment/i.test(await page.title())) return true; // Cloudflare bot check
   return (await page.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="challenges.cloudflare"], iframe[src*="captcha-delivery"], .g-recaptcha, .h-captcha, [data-sitekey]').count()) > 0;
+}
+
+const COOKIE_RE = /^\s*(accept( all)?( cookies)?|allow all( cookies)?|i agree|agree|got it|ok(ay)?)\s*$/i;
+
+/** Cookie banners cover the Apply button on some boards (Workable). Only cookie buttons, nothing else. */
+async function acceptCookies(page: Page): Promise<void> {
+  const b = page.getByRole("button", { name: COOKIE_RE }).filter({ visible: true }).first();
+  if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {});
 }
