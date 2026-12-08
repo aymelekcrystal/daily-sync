@@ -59,7 +59,8 @@ async function main(): Promise<void> {
         const o = await openForm(page, a.applyUrl(t.url));
         if (o.captcha) s.captcha++;
         if (!o.reached) {
-          detail.push(`- ${ats} ${t.job.company}: form not reached ${t.url}`);
+          const why = await page.evaluate(`(() => ({ title: document.title, url: location.href, inputs: document.querySelectorAll("input,textarea,select").length, files: document.querySelectorAll("input[type=file]").length, iframes: Array.from(document.querySelectorAll("iframe")).map((f) => f.src.slice(0, 60)).slice(0, 3), buttons: Array.from(document.querySelectorAll("button,a,[role=button]")).map((b) => (b.textContent || "").trim().replace(/\\s+/g, " ")).filter((t) => /apply|interest|submit|continue/i.test(t)).slice(0, 6) }))()`);
+          detail.push(`- ${ats} ${t.job.company}: form not reached ${t.url} ${JSON.stringify(why)}`);
           await page.screenshot({ path: join(out, `${ats}-${i + 1}-noform.png`), fullPage: true });
           continue;
         }

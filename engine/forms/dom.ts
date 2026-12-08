@@ -110,7 +110,8 @@ function readInPage(): PageField[] {
 }
 
 export async function readFields(page: Page): Promise<PageField[]> {
-  const fields = await page.evaluate(readInPage);
+  // tsx/esbuild wrap named functions with __name(); that helper does not exist inside the page
+  const fields = (await page.evaluate(`(() => { var __name = (f) => f; return (${readInPage.toString()})(); })()`)) as PageField[];
   for (const f of fields.filter((x) => x.combobox)) f.options = await comboOptions(page, f.key);
   return fields;
 }
