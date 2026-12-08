@@ -95,7 +95,7 @@ async function main(): Promise<void> {
   await browser.close();
   const top = [...asks].sort((x, y) => y[1] - x[1]).map(([l, c]) => `- (${c}) ${l}`);
   writeFileSync(join(out, "report.md"), ["# Form dry run (nothing submitted)", "", ...rows, "", "## Questions to ask her (most common first)", ...top, "", "## Detail", ...detail].join("\n"));
-  console.log(rows.join("\n"));
+  console.log(readFileSync(join(out, "report.md"), "utf8"));
 }
 
 main().catch((e: unknown) => {
