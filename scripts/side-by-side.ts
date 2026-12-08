@@ -75,7 +75,7 @@ async function main(): Promise<void> {
       writeFileSync(join(root, "report.md"), report.join("\n"));
     }
   }
-  console.log(`side-by-side: ${jobs.length} postings written to side-by-side/`);
+  console.log(report.join("\n"));
 }
 
 main().catch((e: unknown) => {
