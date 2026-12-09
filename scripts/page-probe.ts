@@ -11,13 +11,12 @@ if (await tab.count()) await tab.click().catch(() => {});
 await page.waitForTimeout(3000);
 for (const n of needles) {
   const html = await page.evaluate((needle) => {
-    const all = Array.from(document.querySelectorAll("label, legend, p, span, div"));
-    const hit = all.find((e) => e.children.length < 4 && (e.textContent || "").includes(needle));
+    const all = Array.from(document.querySelectorAll("body *")).filter((e) => (e.textContent || "").includes(needle));
+    const hit = all.reverse().find((e) => !Array.from(e.children).some((c) => (c.textContent || "").includes(needle)));
     if (!hit) return "(not found)";
     let box: Element = hit;
-    for (let i = 0; i < 6 && box.parentElement && (box.textContent || "").length < 400 && box.querySelectorAll("input,button,select,textarea").length < 2; i++) box = box.parentElement;
-    if (box.parentElement && box.querySelectorAll("input,button,select,textarea").length < 2) box = box.parentElement;
-    return box.outerHTML.replace(/\s+/g, " ").slice(0, 6000);
+    for (let i = 0; i < 8 && box.parentElement && !box.querySelector("input,button,select,textarea,[role=combobox],[role=radio]"); i++) box = box.parentElement;
+    return box.outerHTML.replace(/\s+/g, " ").slice(0, 5000);
   }, n);
   console.log(`=== ${n}\n${html}\n`);
 }
