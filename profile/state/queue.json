@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:53:33.834Z",
+ "updated": "2026-12-09T17:09:49.717Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -130,52 +130,65 @@
    "items": [
     {
      "n": 1,
+     "label": "Are you located in either Canada or the United States?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 2,
+     "label": "Do you require sponsorship to work in your country of hire?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 3,
      "label": "resume",
      "type": "file",
      "required": false,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 2,
+     "n": 4,
      "label": "First Name",
      "type": "text",
      "required": true,
      "answer": "Crystal"
     },
     {
-     "n": 3,
+     "n": 5,
      "label": "Last Name",
      "type": "text",
      "required": true,
      "answer": "Aymelek"
     },
     {
-     "n": 4,
+     "n": 6,
      "label": "Email",
      "type": "email",
      "required": true,
      "answer": "aymelek.crystal@gmail.com"
     },
     {
-     "n": 5,
+     "n": 7,
      "label": "Phone Number",
      "type": "phone",
      "required": false,
      "answer": "9196355077"
     },
     {
-     "n": 6,
+     "n": 8,
      "label": "Resume",
      "type": "file",
      "required": true,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 7,
+     "n": 9,
      "label": "Why are you interested in joining Plotly?",
      "type": "textarea",
      "required": true,
-     "answer": "I'm drawn to Plotly because your software runs in places you can't see, from open-source libraries downloaded millions of times a day to Dash Enterprise inside customers' own Kubernetes clusters, and that makes reliability matter in a very real way. Over seven years in QA automation I've built Playwright and TypeScript frameworks, wired suites into Jenkins CI/CD, and used AI-powered self-healing to cut down flaky tests, so the idea of building agentic CI and release tooling feels like a natural next step. I also like that the role starts with owning test infrastructure, because I enjoy finding the root cause of flaky runs rather than patching symptoms. I've mentored QA engineers and worked closely with developers and product, and I'd like to help raise the quality bar at a company that takes it this seriously."
+     "answer": "I'm drawn to Plotly because the role is about making CI/CD more reliable through agentic automation, and that is where my work has been heading. At Teladoc I architect a TypeScript and Playwright framework, run suites in Jenkins, and apply AI powered self-healing to diagnose flaky tests, so I've seen how much time better tooling can give back to a team. I like that Plotly's software runs inside customers' own infrastructure through Dash Enterprise, because that raises the bar for quality in a way I care about. Over 7 years in QA automation I've mentored engineers and owned QA from requirements through reporting, and I'd like to bring that to a team whose open-source libraries and Dash are used by so many developers. I'm eager to grow toward the agent orchestration and infrastructure side of the work."
     }
    ]
   },
@@ -269,95 +282,102 @@
    "items": [
     {
      "n": 1,
+     "label": "Is your most recent country of (1) citizenship or (2) permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 2,
      "label": "resume",
      "type": "file",
      "required": false,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 2,
+     "n": 3,
      "label": "Name",
      "type": "text",
      "required": true,
      "answer": "Crystal Aymelek"
     },
     {
-     "n": 3,
+     "n": 4,
      "label": "Preferred first name",
      "type": "text",
      "required": false,
      "answer": "Crystal"
     },
     {
-     "n": 4,
+     "n": 5,
      "label": "Email",
      "type": "email",
      "required": true,
      "answer": "aymelek.crystal@gmail.com"
     },
     {
-     "n": 5,
+     "n": 6,
      "label": "Phone",
      "type": "phone",
      "required": true,
      "answer": "9196355077"
     },
     {
-     "n": 6,
+     "n": 7,
      "label": "Current or most recent employer",
      "type": "text",
      "required": true
     },
     {
-     "n": 7,
+     "n": 8,
      "label": "Resume",
      "type": "file",
      "required": true,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 8,
+     "n": 9,
      "label": "Location",
      "type": "select",
-     "required": false,
+     "required": true,
      "answer": "Raleigh, NC"
     },
     {
-     "n": 9,
+     "n": 10,
      "label": "Phone",
      "type": "radio",
-     "required": false,
+     "required": true,
      "answer": "(919) 635-5077"
     },
     {
-     "n": 10,
+     "n": 11,
      "label": "Are you currently authorized to work for any employer in the United States?",
      "type": "radio",
      "required": false
     },
     {
-     "n": 11,
+     "n": 12,
      "label": "Will you now, or in the future, require employer immigration sponsorship (e.g., H-1B)?",
      "type": "radio",
      "required": false,
      "answer": "No"
     },
     {
-     "n": 12,
+     "n": 13,
      "label": "Gender",
      "type": "radio",
      "required": false,
      "answer": "Female"
     },
     {
-     "n": 13,
+     "n": 14,
      "label": "Race",
      "type": "radio",
      "required": false,
      "answer": "White (Not Hispanic or Latino)"
     },
     {
-     "n": 14,
+     "n": 15,
      "label": "Veteran Status",
      "type": "radio",
      "required": false,
@@ -375,92 +395,98 @@
    "items": [
     {
      "n": 1,
+     "label": "May we contact references, including a manager from your most recent role?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 2,
      "label": "resume",
      "type": "file",
      "required": false,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 2,
+     "n": 3,
      "label": "Full Name",
      "type": "text",
      "required": true,
      "answer": "Crystal Aymelek"
     },
     {
-     "n": 3,
+     "n": 4,
      "label": "Email",
      "type": "email",
      "required": true,
      "answer": "aymelek.crystal@gmail.com"
     },
     {
-     "n": 4,
+     "n": 5,
      "label": "LinkedIn",
      "type": "text",
      "required": true,
      "answer": "https://www.linkedin.com/in/crystal-a-"
     },
     {
-     "n": 5,
+     "n": 6,
      "label": "Resume",
      "type": "file",
      "required": false,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 6,
+     "n": 7,
      "label": "What was the problem?",
      "type": "textarea",
      "required": true
     },
     {
-     "n": 7,
+     "n": 8,
      "label": "What did you specifically do?",
      "type": "textarea",
      "required": true
     },
     {
-     "n": 8,
+     "n": 9,
      "label": "What measurable outcome did it produce?",
      "type": "textarea",
      "required": true
     },
     {
-     "n": 9,
+     "n": 10,
      "label": "If you were removed from that system today, what would materially degrade?",
      "type": "textarea",
      "required": true
     },
     {
-     "n": 10,
+     "n": 11,
      "label": "Provide any evidence of exceptional ability",
      "type": "textarea",
      "required": true
     },
     {
-     "n": 11,
+     "n": 12,
      "label": "What is the minimum annual base compensation you would accept for this role",
      "type": "number",
      "required": true,
      "answer": "105000"
     },
     {
-     "n": 12,
+     "n": 13,
      "label": "What base compensation would make this an easy 'yes' for you?",
      "type": "number",
      "required": true,
      "answer": "105000"
     },
     {
-     "n": 13,
+     "n": 14,
      "label": "What is your current country, city, and timezone?",
      "type": "text",
      "required": true,
      "answer": "United States, Raleigh, NC, Eastern Time (ET)"
     },
     {
-     "n": 14,
+     "n": 15,
      "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
      "type": "textarea",
      "required": false
@@ -477,62 +503,76 @@
    "items": [
     {
      "n": 1,
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 2,
+     "label": "Will you now or in the future require sponsorship for work authorization?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 3,
      "label": "resume",
      "type": "file",
      "required": false,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 2,
+     "n": 4,
      "label": "Name",
      "type": "text",
      "required": true,
      "answer": "Crystal Aymelek"
     },
     {
-     "n": 3,
+     "n": 5,
      "label": "Email",
      "type": "email",
      "required": true,
      "answer": "aymelek.crystal@gmail.com"
     },
     {
-     "n": 4,
+     "n": 6,
      "label": "Resume",
      "type": "file",
      "required": true,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 5,
+     "n": 7,
      "label": "Location",
      "type": "select",
-     "required": false,
+     "required": true,
      "answer": "Raleigh, NC"
     },
     {
-     "n": 6,
+     "n": 8,
      "label": "What are your targets for Total Cash Compensation (base salary + bonus)? Note that not all roles offer a bonus",
      "type": "number",
      "required": true,
      "answer": "105000"
     },
     {
-     "n": 7,
+     "n": 9,
      "label": "Gender",
      "type": "radio",
      "required": false,
      "answer": "Female"
     },
     {
-     "n": 8,
+     "n": 10,
      "label": "Race",
      "type": "radio",
      "required": false,
      "answer": "White (Not Hispanic or Latino)"
     },
     {
-     "n": 9,
+     "n": 11,
      "label": "Veteran Status",
      "type": "radio",
      "required": false,
@@ -554,7 +594,7 @@
      "label": "Cover Letter",
      "type": "file",
      "required": true,
-     "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright asks for test plans, automated tests, and help for the Product team with manual testing before release. That mix is how I have..."
+     "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright matches the work I do every day. Your online, statewide college serves working adults with little spare time, so a broken rele..."
     },
     {
      "n": 2,
@@ -1187,7 +1227,7 @@
      "label": "Cover Letter",
      "type": "textarea",
      "required": true,
-     "answer": "The QA & Verifications Specialist role at Codekeeper stands out because it is built around verification itself: reading technical documentation, getting builds to run, and confirming software does what the requirements say. Software escrow depends on that work being right, since a customer who needs the escrowed code one day must be able to build it and trust it. I already hold this exact title at Teladoc, and I want to apply that discipline where verification is the product.\n\nThe posting asks for build work across languages, and my resume shows it. At Teladoc I verify telehealth builds against technical documentation on Linux, Windows and Mac, using paths, permissions and dependency versions to diagnose build problems. At Allstate I ran PHP policy services with Composer, traced failures to dependency conflicts and missing extensions, and wrote up the fixes for developers and QA. I have also loaded seed data into MongoDB, queried MySQL and Oracle, and worked in Git every day. For testing, I combine manual and automated methods in Playwright, Selenium, Pytest and Postman, and I file bug reports with logs, payloads and clear reproduction steps.\n\nIn my first months, I would learn your escrow verification process and the build environments your customers use. Then I would document the build steps and dependency pitfalls I find, so each verification is faster and easier to repeat. I would also add automated checks where they cut manual effort, and keep clients updated with plain, written findings. I work well with developers and product owners, and I can start contributing quickly."
+     "answer": "I am applying for the QA & Verifications Specialist role at Codekeeper. Software escrow depends on one promise: the code a customer deposits can be built and run when it is needed. That makes verification the core of the product, and it is the work I do now. I like that this role centers on reading technical documentation, getting builds to succeed, and checking software against stated requirements, and that Codekeeper is remote-first.\n\nMy 7+ years in QA match the work in your posting closely. At Teladoc, I verify telehealth software builds against technical documentation on Linux, Windows and Mac, and I use paths, permissions and dependency versions to diagnose build issues. At Allstate, I ran PHP policy services with Composer, traced failures to dependency conflicts and missing extensions, and documented fixes for developers and QA. I also loaded seed data into MongoDB and checked connection settings and collections against the documented setup. Across these roles I have tested manually and with automation, using Playwright, Selenium, Python, Java, and NodeJS, and managed code in Git. My bug reports include reproduction steps, logs, and request and response payloads, so developers can act on them quickly.\n\nIn my first months, I would learn how your customers' deposits are structured and build a clear picture of the languages and build tools they use. I would then write down repeatable verification steps for each build type, so results stay consistent and easy to hand off. I would also add automated checks where they save time and keep manual attention on the complex cases. I communicate findings plainly and early, and I am ready to start contributing to your team."
     },
     {
      "n": 11,
