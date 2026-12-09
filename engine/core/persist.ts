@@ -9,11 +9,12 @@ export function gitPersist(root: string) {
     git("-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "commit", "-q", "-m", `state: ${why}`);
     for (let i = 0; i < 3; i++) {
       try {
-        git("pull", "-q", "--rebase");
+        git("pull", "-q", "--rebase", "--autostash");
         git("push", "-q");
         return;
       } catch (e) {
-        if (i === 2) throw new Error(`state push failed: ${(e as Error).message.split("\n")[0]}`);
+        try { git("rebase", "--abort"); } catch { /* no rebase in progress */ }
+        if (i === 2) throw new Error(`state push failed: ${String((e as { stderr?: Buffer }).stderr ?? (e as Error).message).trim().slice(0, 300)}`);
       }
     }
   };
