@@ -39,13 +39,13 @@
     if (m) {
       const id = decodeURIComponent(m[1]);
       const j = data.jobs.find((x) => x.id === id);
-      if (j) { try { sessionStorage.setItem("ds-job", id); } catch (e) {} return j; }
+      if (j) { try { sessionStorage.setItem("ds-job", id); } catch { /* private mode */ } return j; }
     }
     let saved = null;
-    try { saved = sessionStorage.getItem("ds-job"); } catch (e) {}
+    try { saved = sessionStorage.getItem("ds-job"); } catch { /* private mode */ }
     if (saved) { const j = data.jobs.find((x) => x.id === saved); if (j) return j; }
     const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
-    return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch (e) { return false; } }) || null;
+    return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch { return false; } }) || null;
   }
 
   function answerFor(f) {
@@ -64,7 +64,7 @@
   function setNative(e, v) {
     const proto = e.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const d = Object.getOwnPropertyDescriptor(proto, "value");
-    d && d.set ? d.set.call(e, v) : (e.value = v);
+    if (d && d.set) d.set.call(e, v); else e.value = v;
     e.dispatchEvent(new Event("input", { bubbles: true }));
     e.dispatchEvent(new Event("change", { bubbles: true }));
   }
@@ -77,7 +77,7 @@
   async function fillCombo(e, v) {
     const control = e.closest('[class*="control"]') || e.parentElement;
     e.focus();
-    control && control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    if (control) control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
     setNative(e, v);
     for (let i = 0; i < 10; i++) {
       await sleep(250);
@@ -183,7 +183,7 @@
     }
     let done = 0;
     for (const f of fields) {
-      try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch (e) {}
+      try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
     }
     await sleep(500);
     fields = self.__dsRead();
