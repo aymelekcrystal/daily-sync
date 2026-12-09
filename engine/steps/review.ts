@@ -3,7 +3,7 @@
  * posted -> approved / skipped (her reaction; corrections and new answers from her thread replies).
  * New answers she gives are saved to answers.yaml "learned" and reused on later forms (design 6, answer bank).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseDocument } from "yaml";
 import type { Config } from "../core/config.js";
@@ -12,6 +12,8 @@ import type { JobStore } from "../core/store.js";
 import type { JobRecord } from "../core/types.js";
 import { questionKey } from "../forms/answers.js";
 import type { Slack } from "../slack/client.js";
+import { isDraftable } from "../forms/draft.js";
+import { shotPath } from "./prepare.js";
 import { corrections, decision, readyToSubmit, reviewText, type ReviewJob } from "../slack/review.js";
 
 export function reviewJob(rec: JobRecord): ReviewJob {
@@ -42,6 +44,8 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
       const bytes = readFileSync(join(cfg.root, rec.tailor.pdfPath));
       await slack.upload(s.applications, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, bytes, `Resume for ${rec.job.company}`);
     }
+    const shot = shotPath(cfg.root, rec.id);
+    if (existsSync(shot)) await slack.upload(s.applications, ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)");
     store.move(rec, "posted");
     n++;
   }
@@ -70,7 +74,7 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
     for (const item of rec.form?.items ?? []) {
       const f = fixes.get(item.n);
       if (f === undefined) continue;
-      if (item.answer === undefined && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
+      if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
       item.answer = f;
       item.need = undefined;
     }
@@ -99,4 +103,28 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
   learnAnswers(join(cfg.profileDir, "answers.yaml"), learned);
   log.info("poll step", out);
   return out;
+}
+
+/**
+ * Redo the review of jobs still waiting for her (new message format, screenshots, drafts): deletes the old
+ * message and its thread replies from the bot, and sends the job back through prepare -> post.
+ * Jobs she already reacted to or answered in the thread are left alone.
+ */
+export async function repostStep(cfg: Config, store: JobStore, slack: Slack): Promise<number> {
+  const s = slackCfg(cfg);
+  let n = 0;
+  for (const rec of store.inState("posted")) {
+    if (!rec.slack) continue;
+    const msg = await slack.message(rec.slack.channel, rec.slack.ts);
+    if (decision(msg, s.owner) !== "waiting") continue;
+    const replies = await slack.replies(rec.slack.channel, rec.slack.ts);
+    if (replies.some((r) => r.user === s.owner)) continue; // she already wrote in the thread
+    for (const r of replies.slice().reverse()) await slack.remove(rec.slack.channel, r.ts).catch(() => {});
+    await slack.remove(rec.slack.channel, rec.slack.ts).catch(() => {});
+    rec.slack = undefined;
+    store.move(rec, "tailored", "review redone");
+    n++;
+  }
+  log.info("repost step", { reset: n });
+  return n;
 }

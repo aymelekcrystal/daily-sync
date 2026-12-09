@@ -46,7 +46,7 @@ export const TRANSITIONS: Record<JobState, readonly JobState[]> = {
   picked: ["tailored", "manual", "skipped", "failed"],
   tailored: ["prepared", "manual", "skipped", "failed"],
   prepared: ["posted", "manual", "skipped", "failed"],
-  posted: ["approved", "skipped", "prepared", "manual"], // back to prepared when the form changed
+  posted: ["approved", "skipped", "prepared", "tailored", "manual"], // back when the form changed or the review is redone
   approved: ["submitting", "posted", "manual", "skipped"], // back to posted when new questions appear
   skipped: [],
   submitting: ["submitted", "unsure", "failed", "manual"],

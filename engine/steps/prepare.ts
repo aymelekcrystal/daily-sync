@@ -3,14 +3,18 @@
  * saves the field hash. Anything the system must not do (bot check, account site for now, required GitHub)
  * becomes a "do it yourself" note; the job is still posted so she has the resume and link ready.
  */
-import { chromium, type Browser } from "playwright-core";
+import { mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium, type Browser, type Page } from "playwright-core";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import type { JobRecord, Question } from "../core/types.js";
 import { ADAPTERS, formTarget, openForm } from "../forms/adapters.js";
 import { answerFor } from "../forms/answers.js";
-import { readFields, type PageField } from "../forms/dom.js";
+import { fillField, readFields, type PageField } from "../forms/dom.js";
+import { draftAnswers, isDraftable } from "../forms/draft.js";
+import type { Llm } from "../llm/llm.js";
 import { fieldsHash } from "../forms/hash.js";
 import type { ReviewItem } from "../slack/review.js";
 
@@ -35,7 +39,40 @@ export function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now
   return { items, manual };
 }
 
-export async function prepareStep(cfg: Config, store: JobStore, now = new Date()): Promise<number> {
+/** Where the filled-form screenshot of a job goes (not committed: .tmp is ignored; posted in the same run). */
+export const shotPath = (root: string, id: string) => join(root, ".tmp", "shots", `${id}.png`);
+
+/** Fill the form like it would be sent (never submits) and take a full-page screenshot for her review. */
+async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[], resume: string | undefined, out: string): Promise<number> {
+  const byLabel = new Map(items.map((i) => [i.label, i]));
+  let errs = 0;
+  for (const f of fields) {
+    const it = byLabel.get(f.label);
+    if (!it) continue;
+    let err: string | null = null;
+    if (f.type === "file") err = resume && it.answer?.startsWith("tailored resume") ? await fillField(page, { field: f, file: resume }) : null;
+    else if (it.answer !== undefined) err = await fillField(page, { field: f, value: it.answer });
+    if (err) errs++;
+  }
+  mkdirSync(join(out, ".."), { recursive: true });
+  await page.screenshot({ path: out, fullPage: true, timeout: 20000 });
+  return errs;
+}
+
+export interface PrepareOptions {
+  /** Claude, for drafting open-ended answers; without it those questions go to her. */
+  llm?: Llm;
+  now?: Date;
+}
+
+export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOptions = {}): Promise<number> {
+  const now = opts.now ?? new Date();
+  let resumeText = "";
+  try {
+    resumeText = readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8");
+  } catch {
+    /* no drafting without her resume */
+  }
   const jobs = store.inState("tailored");
   if (!jobs.length) return 0;
   let browser: Browser | undefined;
@@ -60,7 +97,25 @@ export async function prepareStep(cfg: Config, store: JobStore, now = new Date()
             const fields: PageField[] = await readFields(page);
             const qs: Question[] = fields.map(({ key, label, type, required, options }) => ({ key, label, type, required, options }));
             const r = reviewItems(qs, cfg, rec, now);
+            // open-ended questions: drafted by Claude from the posting and her resume, marked as drafts
+            const open = r.items.filter((i) => i.answer === undefined && !r.manual && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
+            if (open.length && opts.llm && resumeText && rec.description.trim()) {
+              const drafts = await draftAnswers(opts.llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText).catch((e: unknown) => {
+                log.warn("draft failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
+                return [] as (string | undefined)[];
+              });
+              open.forEach((i, k) => {
+                if (drafts[k]) Object.assign(i, { answer: drafts[k], drafted: true, need: undefined });
+              });
+            }
             rec.form = { ...base, url: a.applyUrl(t.url), fieldsHash: fieldsHash(qs), questions: qs, items: r.items, manual: r.manual };
+            if (!r.manual) {
+              const errs = await fillAndShoot(page, fields, r.items, rec.tailor?.pdfPath ? join(cfg.root, rec.tailor.pdfPath) : undefined, shotPath(cfg.root, rec.id)).catch((e: unknown) => {
+                log.warn("screenshot failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
+                return -1;
+              });
+              if (errs > 0) log.warn("some fields could not be filled in the preview", { id: rec.id, errs });
+            }
           }
         } catch (e) {
           rec.form = { ...base, manual: "the form could not be read" };

@@ -17,6 +17,8 @@ export interface ReviewItem {
   answer?: string;
   /** "eeo" and salary answers are shown as standard answers unless she asks. */
   standard?: boolean;
+  /** Written by Claude for an open-ended question: shown as a draft for her to check. */
+  drafted?: boolean;
   /** Why it needs her (new question, do-it-yourself reason). */
   need?: string;
 }
@@ -35,17 +37,24 @@ export interface ReviewJob {
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function reviewText(j: ReviewJob): string {
-  const lines = [`*${esc(j.title)}* at *${esc(j.company)}*`, `<${j.url}|Posting>  ·  ${esc(j.why || "fits your criteria")}`];
-  if (j.manual) lines.push(`:raised_hand: *Do it yourself:* ${esc(j.manual)}. The resume is ready below.`);
-  if (!j.checksPassed) lines.push(`:warning: *Please check the resume:* ${esc(j.problems.slice(0, 5).join("; "))}`);
+  const lines = [`*${esc(j.title)}*  ·  ${esc(j.company)}`, `<${j.url}|Open the posting>  ·  ${esc(j.why || "fits your criteria")}`, ""];
   const open = j.items.filter((i) => i.answer === undefined && i.required);
-  if (open.length) lines.push(`:question: *Needs your answer:* ${open.map((i) => i.n).join(", ")} (reply in the thread: \`3: your answer\`)`);
-  lines.push("", "*Questions*");
-  for (const i of j.items) {
-    const a = i.answer === undefined ? `_${esc(i.need ?? "your answer needed")}_` : i.standard ? "_standard answer_" : esc(i.answer);
-    lines.push(`${i.n}. ${esc(i.label)}${i.required ? " *" : ""}: ${a}`);
+  const drafts = j.items.filter((i) => i.drafted);
+  if (j.manual) lines.push(`:raised_hand: *Do it yourself:* ${esc(j.manual)}. Your tailored resume is in the thread.`);
+  else if (open.length) lines.push(`:question: *Needs your answer:* question ${open.map((i) => i.n).join(", ")}. Reply in the thread like \`${open[0]!.n}: your answer\``);
+  else lines.push(`:white_check_mark: *Ready to send.* Every answer is filled; the screenshot of the filled form is in the thread.`);
+  if (drafts.length) lines.push(`:writing_hand: *Written for this job, please read:* question ${drafts.map((i) => i.n).join(", ")}`);
+  if (!j.checksPassed) lines.push(`:warning: *Please check the resume:* ${esc(j.problems.slice(0, 5).join("; "))}`);
+  if (j.items.length) {
+    lines.push("", "*What goes on the form*");
+    for (const i of j.items) {
+      const label = `\`${i.n}\` ${esc(i.label)}${i.required ? " *" : ""}`;
+      if (i.answer === undefined) lines.push(`${label}  →  :question: _${esc(i.need ?? "your answer needed")}_`);
+      else if (i.drafted) lines.push(`${label}  →  :writing_hand: _draft:_`, `>${esc(i.answer).replace(/\n+/g, " ")}`);
+      else lines.push(`${label}  →  ${esc(i.answer)}${i.standard ? "  _(standard answer)_" : ""}`);
+    }
   }
-  lines.push("", ":white_check_mark: send   :x: skip   ·   corrections in the thread: `3: new answer`");
+  lines.push("", j.manual ? ":x: hide this job" : ":white_check_mark: send   ·   :x: skip   ·   change an answer: reply `3: new answer`");
   return lines.join("\n");
 }
 

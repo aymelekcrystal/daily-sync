@@ -51,6 +51,13 @@ export async function openForm(page: Page, url: string): Promise<{ reached: bool
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   await acceptCookies(page);
   for (let i = 0; i < 2 && !(await hasForm(page)); i++) {
+    // Ashby and others: an "Application" tab next to "Overview" on the right of the posting
+    const tab = page.getByRole("tab", { name: /^\s*application\s*$/i }).or(page.getByRole("link", { name: /^\s*application\s*$/i })).filter({ visible: true }).first();
+    if (await tab.count()) {
+      await tab.click({ timeout: 5000 }).catch(() => {});
+      await page.locator('input[type="file"]').first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
+      if (await hasForm(page)) break;
+    }
     const btn = page.getByRole("button", { name: APPLY_RE }).or(page.getByRole("link", { name: APPLY_RE })).filter({ visible: true }).first();
     if (!(await btn.count())) break;
     await btn.click({ timeout: 5000 }).catch(() => {});

@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "run = full run, check = setup check only"
+        description: "run = full run, check = setup check, repost = redo waiting Slack reviews"
         required: false
         default: "run"
         type: choice
-        options: [run, check]
+        options: [run, check, repost]
 permissions:
   contents: write
 concurrency:

@@ -47,6 +47,11 @@ export class Slack {
     await this.call("chat.update", { channel, ts, text });
   }
 
+  /** Delete one of the bot's own messages (its thread files stay unless deleted too). */
+  async remove(channel: string, ts: string): Promise<void> {
+    await this.call("chat.delete", { channel, ts });
+  }
+
   /** Upload a file into a thread. */
   async upload(channel: string, thread_ts: string, filename: string, bytes: Uint8Array, title?: string): Promise<void> {
     const u = await this.call<{ upload_url: string; file_id: string }>("files.getUploadURLExternal", { filename, length: bytes.length }, true);

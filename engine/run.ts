@@ -16,7 +16,7 @@ import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { prepareStep } from "./steps/prepare.js";
-import { pollStep, postStep } from "./steps/review.js";
+import { pollStep, postStep, repostStep } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { submitStep } from "./steps/submit.js";
 import { tailorStep } from "./steps/tailor.js";
@@ -80,7 +80,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await persist("pick");
     await tailorStep(cfg, store, claude(cfg));
     await persist("tailor");
-    await prepareStep(cfg, store);
+    await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
@@ -98,6 +98,16 @@ async function main(): Promise<void> {
     case "run":
       await scheduledRun(cfg, store);
       break;
+    case "repost": {
+      const sl = slack();
+      await repostStep(cfg, store, sl);
+      await gitPersist(cfg.root)("repost");
+      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
+      await gitPersist(cfg.root)("prepare");
+      await postStep(cfg, store, sl);
+      await gitPersist(cfg.root)("post");
+      break;
+    }
     case "check":
       if (!(await checkStep(cfg))) process.exitCode = 1;
       break;
@@ -108,7 +118,7 @@ async function main(): Promise<void> {
       await tailorStep(cfg, store, claude(cfg));
       break;
     case "prepare":
-      await prepareStep(cfg, store);
+      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
       break;
     case "post":
       await postStep(cfg, store, slack());
