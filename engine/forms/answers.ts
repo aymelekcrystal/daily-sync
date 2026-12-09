@@ -32,6 +32,25 @@ export function questionKey(label: string): string {
 
 const n = (s: string) => questionKey(s);
 
+const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
+const words = (k: string) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
+
+/** A learned answer for the same question asked in other words: most of the meaningful words shared. */
+export function similarKey(key: string, keys: string[]): string | undefined {
+  const a = words(key);
+  if (a.size < 2) return undefined;
+  let best: string | undefined;
+  let score = 0;
+  for (const k of keys) {
+    const b = words(k);
+    if (b.size < 2) continue;
+    const inter = [...a].filter((w) => b.has(w)).length;
+    const s = inter / new Set([...a, ...b]).size;
+    if (s > score) [best, score] = [k, s];
+  }
+  return score >= 0.75 ? best : undefined;
+}
+
 /** Pick the option that means `want`; null when none clearly does (then we ask, never guess). */
 export function chooseOption(options: string[] | undefined, want: RegExp[]): string | null {
   if (!options?.length) return null;
@@ -153,7 +172,7 @@ function band(q: Question, amount: number): Answer | null {
 
 export function answerFor(q: Question, c: AnswerContext): Answer {
   const key = questionKey(q.label);
-  const learned = c.answers.learned[key];
+  const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
   if (learned !== undefined) {
     if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
     const o = matchOption(q.options, learned);

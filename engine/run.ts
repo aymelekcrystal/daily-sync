@@ -18,6 +18,7 @@ import { pickStep } from "./steps/pick.js";
 import { prepareStep } from "./steps/prepare.js";
 import { actionStep, pollStep, postStep, repostStep, showOutcome } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
+import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
 import { tailorStep } from "./steps/tailor.js";
 
@@ -37,6 +38,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
   const slack = cfg.profile.slack && process.env.SLACK_BOT_TOKEN ? new Slack() : undefined;
   try {
     if (slack) {
+      await processInbox(cfg, store, slack); // what she sent herself from the browser
       await pollStep(cfg, store, slack);
       await persist("poll");
       await submitStep(cfg, store, { slack, persist });
@@ -85,6 +87,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await postStep(cfg, store, slack);
     await persist("post");
   } finally {
+    writeQueue(cfg, store); // what her Chrome extension can fill
     minutes.add(Date.now() - t0 + 60_000); // + setup time before node starts
     await persist("minutes").catch((e: unknown) => log.error("final state push failed", { error: (e as Error).message.slice(0, 120) }));
   }
@@ -105,6 +108,7 @@ async function main(): Promise<void> {
       await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
       await gitPersist(cfg.root)("prepare");
       await postStep(cfg, store, sl);
+      writeQueue(cfg, store);
       await gitPersist(cfg.root)("post");
       break;
     }
@@ -131,6 +135,7 @@ async function main(): Promise<void> {
       // her click or reply in Slack: read it and send what she approved (no new jobs, no tailoring)
       const sl = slack();
       const persist = gitPersist(cfg.root);
+      await processInbox(cfg, store, sl);
       await pollStep(cfg, store, sl);
       await persist("poll");
       // a button she pressed (Gönder / Atla), relayed by the watcher
@@ -142,6 +147,8 @@ async function main(): Promise<void> {
       await submitStep(cfg, store, { slack: sl, persist });
       await persist("submit");
       if (act.job) await showOutcome(store, sl, act.job);
+      writeQueue(cfg, store);
+      await persist("queue");
       break;
     }
     case "submit":
