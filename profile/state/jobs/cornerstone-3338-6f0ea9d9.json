@@ -1,6 +1,6 @@
 {
  "id": "cornerstone:3338",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "cornerstone:3338",
   "ats": "cornerstone",
@@ -80,6 +80,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T05:11:42.019Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T05:12:48.240Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -101,9 +106,5 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796793101.805829"
  }
 }

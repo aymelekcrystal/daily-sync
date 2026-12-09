@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coinbase:7964406",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:coinbase:7964406",
   "ats": "greenhouse",
@@ -80,6 +80,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T05:11:42.238Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T05:12:48.932Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -103,9 +108,5 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796793102.041679"
  }
 }
