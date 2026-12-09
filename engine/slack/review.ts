@@ -40,7 +40,7 @@ export interface ReviewJob {
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function reviewText(j: ReviewJob): string {
+export function reviewText(j: ReviewJob, footer = true): string {
   const lines = [`*${esc(j.title)}*  ·  ${esc(j.company)}`, `<${j.url}|Open the application>  ·  ${esc(j.why || "fits your criteria")}`, ""];
   const open = j.items.filter((i) => i.answer === undefined && i.required);
   // only what is new for this job is listed: questions that need her and answers written for this job;
@@ -64,7 +64,7 @@ export function reviewText(j: ReviewJob): string {
   }
   const known = j.items.length - fresh.length;
   if (!j.manual && known > 0) lines.push("", `_${known} other answer${known > 1 ? "s" : ""} filled from your saved answers: see the screenshot._`);
-  lines.push("", j.manual ? "*Düzelt* opens the application in your Chrome, filled by the extension." : "*Gönder* sends it now  ·  *Düzelt* opens it filled in your Chrome  ·  change an answer: reply `3: new answer`");
+  if (footer) lines.push("", j.manual ? "*Düzelt* opens the application in your Chrome, filled by the extension." : "*Gönder* sends it now  ·  *Düzelt* opens it filled in your Chrome  ·  change an answer: reply `3: new answer`");
   return lines.join("\n");
 }
 
@@ -104,8 +104,8 @@ export function fixUrl(url: string, id: string): string {
 }
 
 /** The review message as Slack blocks: the text in sections (3000-character limit each) and the buttons. */
-export function reviewBlocks(j: ReviewJob, id: string): unknown[] {
-  const text = reviewText(j);
+export function reviewBlocks(j: ReviewJob, id: string, footer = true): unknown[] {
+  const text = reviewText(j, footer);
   const chunks: string[] = [];
   let cur = "";
   for (const line of text.split("\n")) {
@@ -122,8 +122,19 @@ export function reviewBlocks(j: ReviewJob, id: string): unknown[] {
   return [...chunks.map((c) => ({ type: "section", text: { type: "mrkdwn", text: c } })), { type: "actions", block_id: "ds_actions", elements: buttons }];
 }
 
-/** After a decision: the same text, the buttons replaced by what happened. */
-export function decidedBlocks(j: ReviewJob, status: string): unknown[] {
-  const b = reviewBlocks(j, "x").filter((x) => (x as { type: string }).type !== "actions");
-  return [...b, { type: "context", elements: [{ type: "mrkdwn", text: status }] }];
+/** After a decision: the same text, the buttons replaced by what happened.
+ *  With `stillOpen` (not sent, she has to finish it) Düzelt and Atla stay under it. */
+export function decidedBlocks(j: ReviewJob, status: string, stillOpen?: string): unknown[] {
+  const b = reviewBlocks(j, stillOpen ?? "x", false).filter((x) => (x as { type: string }).type !== "actions");
+  const out: unknown[] = [...b, { type: "section", text: { type: "mrkdwn", text: status } }];
+  if (stillOpen)
+    out.push({
+      type: "actions",
+      block_id: "ds_actions",
+      elements: [
+        { type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, style: "primary", url: fixUrl(j.url, stillOpen), value: stillOpen },
+        { type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Atla" }, style: "danger", value: stillOpen },
+      ],
+    });
+  return out;
 }

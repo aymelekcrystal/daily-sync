@@ -13,7 +13,7 @@ import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import type { JobRecord } from "../core/types.js";
 import { ADAPTERS, openForm } from "../forms/adapters.js";
-import { fillField, readFields, type PageField } from "../forms/dom.js";
+import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
 import { fieldsHash } from "../forms/hash.js";
 import { Ledger } from "../pick/ledger.js";
 import type { Slack } from "../slack/client.js";
@@ -79,7 +79,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         const o = a ? await openForm(page, form.url) : { reached: false, captcha: false };
         if (!o.reached) {
           store.move(rec, "manual", "form not reached at submit");
-          await tell(d, rec, ":raised_hand: The form did not open this time. Please apply yourself; the resume is above.");
+          await tell(d, rec, ":raised_hand: Not sent: the form did not open for me this time. Press *Düzelt* on the message above to open it filled in your Chrome.");
           continue;
         }
         const fields = await readFields(page);
@@ -92,36 +92,54 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           continue;
         }
         const match = matchFields(rec, fields);
-        const errors: string[] = [];
+        // only required boxes can stop a send: an optional box that will not take its answer is left empty
+        const stuck: string[] = [];
+        const skippedOptional: string[] = [];
+        const fail = (it: { n: number; label: string; required: boolean }, why: string) => {
+          if (it.required) stuck.push(it.label);
+          else skippedOptional.push(`${it.n} ${it.label}: ${why}`);
+        };
         for (const it of form.items) {
           const f = match.get(it.n);
           if (!f) {
-            if (it.required) errors.push(`${it.n} not found`);
+            if (it.required) stuck.push(it.label);
             continue;
           }
           if (f.type === "file") {
             if (/resume|cv/i.test(f.label) && rec.tailor?.pdfPath) {
               const e = await fillField(page, { field: f, file: join(cfg.root, rec.tailor.pdfPath) });
-              if (e) errors.push(`${it.n}: ${e}`);
+              if (e) fail(it, e);
             } else if (/cover/i.test(f.label) && rec.form?.coverPath) {
               const e = await fillField(page, { field: f, file: join(cfg.root, rec.form.coverPath) });
-              if (e) errors.push(`${it.n}: ${e}`);
-            } else if (it.required) errors.push(`${it.n}: no file for "${f.label}"`);
+              if (e) fail(it, e);
+            } else if (it.required) stuck.push(it.label);
             continue;
           }
-          if (it.answer === undefined) continue;
+          if (it.answer === undefined) {
+            if (it.required) stuck.push(it.label);
+            continue;
+          }
           const e = await fillField(page, { field: f, value: it.answer });
-          if (e) errors.push(`${it.n}: ${e}`);
+          if (e) fail(it, e);
         }
-        if (errors.length) {
-          store.move(rec, "manual", `fill errors: ${errors.slice(0, 3).join("; ")}`);
-          await tell(d, rec, `:raised_hand: I could not fill everything (${errors.length} field(s)), so nothing was sent. Please apply yourself; the resume is above.`);
+        if (skippedOptional.length) log.warn("optional boxes left empty", { id: rec.id, fields: skippedOptional.join("; ").slice(0, 300) });
+        // what the page really shows: a required box that looks filled in our notes but is empty on the page stops it too
+        const required = fields.filter((f) => f.required);
+        for (const key of await emptyFields(page, required).catch(() => [] as string[])) {
+          const f = required.find((x) => x.key === key);
+          if (f && !stuck.includes(f.label)) stuck.push(f.label);
+        }
+        if (stuck.length) {
+          const names = [...new Set(stuck)].slice(0, 6).join(", ");
+          rec.result = { confirmation: "none", note: names };
+          store.move(rec, "manual", `required boxes not filled: ${names}`);
+          await tell(d, rec, `:raised_hand: Not sent: I could not fill *${names}* on the page. Press *Düzelt* on the message above: the page opens with everything else filled; finish the yellow boxes and press Submit there.`);
           continue;
         }
         const btn = page.getByRole("button", { name: SUBMIT_RE }).filter({ visible: true }).first();
         if (!(await btn.count())) {
           store.move(rec, "manual", "no submit button found");
-          await tell(d, rec, ":raised_hand: I could not find the submit button. Please apply yourself.");
+          await tell(d, rec, ":raised_hand: Not sent: I could not find the submit button. Press *Düzelt* on the message above: everything is filled there, you only press Submit.");
           continue;
         }
         store.move(rec, "submitting");

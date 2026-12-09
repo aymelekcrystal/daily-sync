@@ -163,8 +163,8 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
     log.warn("button pressed by someone else: ignored", { job: a.job });
     return false;
   }
-  const rec = store.inState("posted").find((r) => r.id === a.job);
-  if (!rec?.slack) {
+  const rec = store.inState("posted", "manual").find((r) => r.id === a.job);
+  if (!rec?.slack || (rec.state === "manual" && a.action !== "ds_skip")) {
     log.info("button for a job that is not waiting", { job: a.job, action: a.action });
     return false;
   }
@@ -189,7 +189,14 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
 export async function showOutcome(store: JobStore, slack: Slack, id: string): Promise<void> {
   const rec = store.all().find((r) => r.id === id);
   if (!rec?.slack) return;
-  const label: Record<string, string> = { submitted: ":white_check_mark: Sent", unsure: ":warning: Maybe sent, please check your email", manual: ":raised_hand: Not sent: please finish it in your browser (see the thread)", posted: ":arrows_counterclockwise: The form changed; it will come back for review", approved: ":hourglass_flowing_sand: Waiting to send" };
+  const why = rec.result?.note ? `I could not fill *${rec.result.note}* on the page.` : "I could not finish it automatically.";
+  const label: Record<string, string> = {
+    submitted: ":white_check_mark: *Sent*",
+    unsure: ":warning: *Maybe sent*, please check your email",
+    manual: `:raised_hand: *Not sent yet.* ${why} Press *Düzelt*: it opens with everything else filled; finish the yellow boxes and press Submit.`,
+    posted: ":arrows_counterclockwise: The form changed; it will come back for review",
+    approved: ":hourglass_flowing_sand: Waiting to send",
+  };
   const st = label[rec.state];
-  if (st) await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), st)).catch(() => {});
+  if (st) await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), st, rec.state === "manual" ? rec.id : undefined)).catch(() => {});
 }

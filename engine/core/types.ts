@@ -53,7 +53,7 @@ export const TRANSITIONS: Record<JobState, readonly JobState[]> = {
   submitted: [],
   failed: ["picked"], // only a person can retry, by hand
   unsure: ["submitted", "manual"],
-  manual: ["submitted"],
+  manual: ["submitted", "skipped"], // she sends it herself (extension) or presses Atla
 };
 
 export interface JobRecord {

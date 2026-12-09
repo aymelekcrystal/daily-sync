@@ -61,4 +61,14 @@ run("submit step", () => {
     expect(r.submitted).toBe(0);
     expect(store.inState("posted")).toHaveLength(1);
   }, 60000);
+  it("a required box it cannot fill stops it and names the box; nothing is clicked", async () => {
+    const { cfg, store } = setup(fieldsHash(QS));
+    const rec = store.all()[0]!;
+    rec.form!.items[0] = { n: 1, label: "First Name", type: "text", required: true };
+    store.save(rec);
+    const r = await submitStep(cfg, store, { persist: async () => { throw new Error("must not be called"); } });
+    expect(r.submitted).toBe(0);
+    const out = store.inState("manual")[0]!;
+    expect(out.result?.note).toBe("First Name");
+  }, 60000);
 });
