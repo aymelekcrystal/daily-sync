@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -90,6 +90,10 @@
    "state": "prepared",
    "at": "2026-12-09T05:12:51.302Z",
    "note": "7 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T05:14:32.829Z"
   }
  ],
  "tailor": {
@@ -225,5 +229,9 @@
     "drafted": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796793271.817939"
  }
 }
