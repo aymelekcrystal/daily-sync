@@ -1,0 +1,27 @@
+name: quick
+# Started by the watcher when she clicks or replies in Slack: reads her decision and sends what she approved.
+# No Claude, no new jobs, so it stays short (a minute or two).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: run
+  cancel-in-progress: false
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Read Slack and send approved
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
+        run: npx tsx engine/run.ts quick

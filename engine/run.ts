@@ -127,6 +127,16 @@ async function main(): Promise<void> {
       await pollStep(cfg, store, slack());
       await gitPersist(cfg.root)("poll");
       break;
+    case "quick": {
+      // her click or reply in Slack: read it and send what she approved (no new jobs, no tailoring)
+      const sl = slack();
+      const persist = gitPersist(cfg.root);
+      await pollStep(cfg, store, sl);
+      await persist("poll");
+      await submitStep(cfg, store, { slack: sl, persist });
+      await persist("submit");
+      break;
+    }
     case "submit":
       await submitStep(cfg, store, { slack: slack(), persist: gitPersist(cfg.root) });
       break;
