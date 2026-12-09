@@ -64,7 +64,20 @@ export async function openForm(page: Page, url: string): Promise<{ reached: bool
     await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await page.locator('input[type="file"]').first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {}); // single page apps
   }
+  if (await hasForm(page)) await settle(page);
   return { reached: await hasForm(page), captcha: await hasCaptcha(page) };
+}
+
+/** React forms (BambooHR, ...) render their boxes in stages: wait until the number of boxes stops changing (max ~10 s). */
+async function settle(page: Page): Promise<void> {
+  const count = () => page.locator("input, textarea, select, [role=combobox], [role=radio]").count().catch(() => 0);
+  let last = await count();
+  for (let i = 0, same = 0; i < 20 && same < 3; i++) {
+    await page.waitForTimeout(500);
+    const n = await count();
+    same = n === last ? same + 1 : 0;
+    last = n;
+  }
 }
 
 async function hasForm(page: Page): Promise<boolean> {
