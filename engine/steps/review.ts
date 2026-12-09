@@ -72,6 +72,8 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
     if (!rec.slack) continue;
     const msg = await slack.message(rec.slack.channel, rec.slack.ts);
     const d = decision(msg, s.owner);
+    if (msg?.reactions?.length) log.info("reactions", { id: rec.id, seen: msg.reactions.map((r) => `${r.name}${r.users.includes(s.owner) ? "(her)" : `(${r.users.length} other)`}`).join(" "), d });
+    else if (!msg) log.warn("review message not found", { id: rec.id });
     // older reviews get the ready-made ✅ / ❌ too (no-op when already there or the scope is missing)
     if (d === "waiting" && !(msg?.reactions ?? []).some((r) => r.name === "x")) {
       for (const r of rec.form?.manual ? ["x"] : ["white_check_mark", "x"]) await slack.react(rec.slack.channel, rec.slack.ts, r).catch(() => {});
