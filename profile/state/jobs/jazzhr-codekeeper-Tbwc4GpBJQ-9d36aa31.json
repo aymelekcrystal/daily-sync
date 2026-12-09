@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
   "ats": "jazzhr",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-09T15:51:50.590Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T15:58:36.254Z",
+   "note": "26 questions"
   }
  ],
  "tailor": {
@@ -388,7 +393,7 @@
     "type": "textarea",
     "label": "Cover Letter",
     "required": true,
-    "answer": "I am applying for the QA & Verifications Specialist role at Codekeeper because software escrow only works if the deposited code actually builds and matches its documentation. That is what stands out in your posting: verifying customer software against provided technical documentation, with a working build as the proof. It is careful, practical work that protects clients who depend on third-party software. I have spent 7+ years testing and verifying software, and this role puts that experience to direct use.\n\nMy current work at Teladoc is close to what you describe. I verify software builds against technical documentation on Linux, Windows and Mac, and I use paths, permissions and dependency versions to diagnose why a build fails. At Allstate, I ran PHP builds with Composer, traced failures to dependency conflicts and missing extensions, and wrote up the fixes for developers. I also loaded seed data into MongoDB and checked connection settings against the documented setup. At Pendo, I installed software from specification sheets on all three operating systems and ran NodeJS and PHP sample services locally. I write Python and Java, work in Git, and report bugs with logs, payloads and clear reproduction steps.\n\nIn my first months, I would learn your customers' stacks and build procedures, then turn each one into a clear, repeatable verification checklist. I would document build issues and their fixes so the next verification goes faster, and add automated checks where a manual step keeps repeating. I give teammates and clients plain, direct updates. I expect to contribute on real verifications early.",
+    "answer": "The QA & Verifications Specialist role at Codekeeper stands out because it is built around verification itself: reading technical documentation, getting builds to run, and confirming software does what the requirements say. Software escrow depends on that work being right, since a customer who needs the escrowed code one day must be able to build it and trust it. I already hold this exact title at Teladoc, and I want to apply that discipline where verification is the product.\n\nThe posting asks for build work across languages, and my resume shows it. At Teladoc I verify telehealth builds against technical documentation on Linux, Windows and Mac, using paths, permissions and dependency versions to diagnose build problems. At Allstate I ran PHP policy services with Composer, traced failures to dependency conflicts and missing extensions, and wrote up the fixes for developers and QA. I have also loaded seed data into MongoDB, queried MySQL and Oracle, and worked in Git every day. For testing, I combine manual and automated methods in Playwright, Selenium, Pytest and Postman, and I file bug reports with logs, payloads and clear reproduction steps.\n\nIn my first months, I would learn your escrow verification process and the build environments your customers use. Then I would document the build steps and dependency pitfalls I find, so each verification is faster and easier to repeat. I would also add automated checks where they cut manual effort, and keep clients updated with plain, written findings. I work well with developers and product owners, and I can start contributing quickly.",
     "drafted": true
    },
    {

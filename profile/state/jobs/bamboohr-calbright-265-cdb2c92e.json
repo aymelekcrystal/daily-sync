@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:calbright:265",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:calbright:265",
   "ats": "bamboohr",
@@ -113,6 +113,11 @@
    "state": "tailored",
    "at": "2026-12-09T15:50:53.596Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T15:58:36.254Z",
+   "note": "2 questions"
   }
  ],
  "tailor": {
@@ -151,7 +156,7 @@
     "type": "file",
     "label": "Cover Letter",
     "required": true,
-    "answer": "cover letter written for this job (PDF in the thread): I am applying for the QA Engineer role at Calbright. The posting asks for test plans that serve both manual and automated testing, with the automation built fro...",
+    "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright asks for test plans, automated tests, and help for the Product team with manual testing before release. That mix is how I have...",
     "drafted": true
    },
    {

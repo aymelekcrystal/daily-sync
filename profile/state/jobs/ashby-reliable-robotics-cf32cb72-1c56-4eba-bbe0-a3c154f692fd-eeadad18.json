@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -113,6 +113,11 @@
    "state": "tailored",
    "at": "2026-12-09T15:50:51.469Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T15:58:36.254Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -337,7 +342,7 @@
     "type": "textarea",
     "label": "Please describe what interests you about working at Reliable Robotics.",
     "required": true,
-    "answer": "What draws me to Reliable Robotics is the goal of making aviation safer through automated systems, and the idea of watching verified software actually fly an aircraft. My background is in test automation, where I have spent over seven years building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures to find root causes. I have not worked on embedded or flight software, so I see this role as a chance to bring my habits around test strategy, traceability and careful defect reporting into a field where the stakes are higher. I like reviewing requirements from a test perspective and mentoring other engineers, and it is encouraging that your teams are mission-driven and work closely together on verification. I would be glad to learn the safety-critical side from people who have done it.",
+    "answer": "What draws me to Reliable Robotics is the idea of automated aviation systems making air transportation safer, and the fact that your engineers get to watch their verified software fly an aircraft. I like work where testing matters and a missed defect has real consequences, and that is how I think about quality. My background is in test automation, building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures and flaky behavior to find root causes. I have not worked on embedded or flight software yet, so I would be learning that side, but I am comfortable reviewing requirements from a test perspective and mentoring other engineers on test design. I would be glad to bring that discipline to a team that treats verification as central to bringing the aircraft to life.",
     "drafted": true
    },
    {

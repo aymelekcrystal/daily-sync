@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:khanacademy:8438617",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:khanacademy:8438617",
   "ats": "greenhouse",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-09T15:51:39.358Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T15:58:36.254Z",
+   "note": "20 questions"
   }
  ],
  "tailor": {
@@ -676,7 +681,8 @@
     "label": "How many years have you worked in quality assurance for consumer mobile apps?",
     "required": true,
     "answer": "(919) 635-5077",
-    "standard": false
+    "standard": false,
+    "fillFailed": true
    },
    {
     "n": 16,
