@@ -28,6 +28,7 @@ limits:
 
 tailor:
   models: { write: sonnet, quick: haiku }   # Claude Code CLI aliases, her own subscription
-  usePlan: true         # decided by the side-by-side test she reviews
+  usePlan: true         # side-by-side 2026-12-08: plan stays (method C, her choice)
+  oneCall: true         # bullets + summary in one call (method C)
 
 phase: A                # A: every application waits for her approval in Slack

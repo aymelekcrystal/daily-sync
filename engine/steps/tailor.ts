@@ -75,6 +75,7 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
         bank: assets.bank,
         header,
         usePlan: profile.tailor.usePlan,
+        oneCall: profile.tailor.oneCall,
         fixedSummaries: assets.fixed,
         onlyFast: full >= profile.limits.tailorPerRun,
       });
