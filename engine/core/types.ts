@@ -65,8 +65,17 @@ export interface JobRecord {
   history: { state: JobState; at: string; note?: string }[];
   /** Filled by later steps. */
   tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[] };
-  form?: { fieldsHash: string; questions: Question[] };
-  slack?: { channel: string; ts: string };
+  form?: {
+    ats: string;
+    url: string;
+    fieldsHash: string;
+    questions: Question[];
+    /** What she reviews in Slack: numbered questions with drafted answers. */
+    items: import("../slack/review.js").ReviewItem[];
+    /** Set when the system cannot submit (bot check, account, GitHub link...): she applies herself. */
+    manual?: string;
+  };
+  slack?: { channel: string; ts: string; askedOpen?: boolean };
   answers?: Record<string, string>;
   result?: { confirmation: "page" | "email" | "none"; note?: string };
 }

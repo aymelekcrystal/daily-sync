@@ -49,6 +49,10 @@ export const ProfileSchema = z.object({
       oneCall: z.boolean().default(true),
     })
     .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true }),
+  /** Slack channel ids and her member id (not secrets); the bot token is the SLACK_BOT_TOKEN secret. */
+  slack: z
+    .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })
+    .optional(),
   phase: z.enum(["A", "B"]).default("A"),
 });
 export type Profile = z.infer<typeof ProfileSchema>;
