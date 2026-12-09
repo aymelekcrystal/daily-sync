@@ -12,7 +12,7 @@ import type { JobStore } from "../core/store.js";
 import type { JobRecord, Question } from "../core/types.js";
 import { ADAPTERS, formTarget, openForm } from "../forms/adapters.js";
 import { answerFor } from "../forms/answers.js";
-import { fillField, readFields, type PageField } from "../forms/dom.js";
+import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
 import { draftAnswers, isDraftable } from "../forms/draft.js";
 import type { Llm } from "../llm/llm.js";
 import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
@@ -58,6 +58,14 @@ async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[]
     }
     else if (it.answer !== undefined) err = await fillField(page, { field: f, value: it.answer });
     if (err) errs++;
+  }
+  // check the page itself: a required box that is still empty is never "ready", whatever we meant to type
+  const empty = new Set(await emptyFields(page, fields.filter((f) => f.required)).catch(() => [] as string[]));
+  let n = items.reduce((m, i) => Math.max(m, i.n), 0);
+  for (const f of fields.filter((x) => empty.has(x.key))) {
+    const it = byLabel.get(f.label);
+    if (it && it.answer !== undefined) Object.assign(it, { fillFailed: true });
+    else if (!it) items.push({ n: ++n, type: f.type, label: f.label, required: true, need: "required, not filled" });
   }
   mkdirSync(join(out, ".."), { recursive: true });
   await page.screenshot({ path: out, fullPage: true, timeout: 20000 });

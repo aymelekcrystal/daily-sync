@@ -256,3 +256,36 @@ export function placeMatches(option: string, want: string): boolean {
   if (!st) return true;
   return new RegExp(`\\b${st.toLowerCase()}\\b`).test(o) || (STATES[st.toUpperCase()] ? o.includes(STATES[st.toUpperCase()]!) : false);
 }
+
+/**
+ * After filling: which of these fields are still empty on the page (as a person would see it)? Used to never
+ * call a form "ready" when a required box stayed blank (custom dropdowns, uploads that did not take...).
+ */
+export async function emptyFields(page: Page, fields: PageField[]): Promise<string[]> {
+  const spec = fields.map((f) => ({ key: f.key, type: f.type, combobox: !!f.combobox, optionKeys: f.optionKeys ? Object.values(f.optionKeys) : [] }));
+  return (await page.evaluate(`(() => {
+    var spec = ${JSON.stringify(spec)};
+    var el = function (k) { return document.querySelector('[data-aa-key="' + k + '"]'); };
+    var out = [];
+    spec.forEach(function (f) {
+      var e = el(f.key);
+      if (f.optionKeys.length) {
+        if (!f.optionKeys.some(function (k) { var x = el(k); return x && x.checked; })) out.push(f.key);
+        return;
+      }
+      if (!e) return;
+      if (f.type === "file") { if (!(e.files && e.files.length)) out.push(f.key); return; }
+      if (f.combobox) {
+        var box = e.closest('[class*="control"]') || e.closest('[class*="container"]') || e.parentElement;
+        var v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
+        var t = (box ? box.innerText : "").replace(/\\s+/g, " ").trim();
+        if (!v && !(e.value || "").trim() && (!t || /^(select|choose|start typing|search|type)/i.test(t))) out.push(f.key);
+        return;
+      }
+      if (e.tagName === "SELECT") { var o = e.options[e.selectedIndex]; if (!e.value || (o && /^(select|choose|please|--)/i.test(o.text.trim()))) out.push(f.key); return; }
+      if (f.type === "checkbox") { if (!e.checked) out.push(f.key); return; }
+      if (!(e.value || "").trim()) out.push(f.key);
+    });
+    return out;
+  })()`)) as string[];
+}

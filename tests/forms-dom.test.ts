@@ -2,7 +2,7 @@ import { describe, expect, it, beforeAll, afterAll } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Browser } from "playwright-core";
-import { readFields, fillField } from "../engine/forms/dom.js";
+import { readFields, fillField, emptyFields } from "../engine/forms/dom.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const run = existsSync(CHROME) ? describe : describe.skip;
@@ -10,7 +10,7 @@ const url = "file://" + join(import.meta.dirname, "fixtures", "form-basic.html")
 
 run("generic form reader", () => {
   let browser: Browser;
-  beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] }); });
+  beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] }); }, 30000);
   afterAll(async () => { await browser?.close(); });
 
   it("reads labels, types, required flags and options like a person sees them", async () => {
@@ -55,6 +55,11 @@ run("generic form reader", () => {
       await fillField(page, { field: by("Resume/CV"), file: url.replace("file://", "") }),
     ];
     expect(errs).toEqual([null, null, null, null, null, null]);
+    const left = await emptyFields(page, f.filter((x) => x.required));
+    const label = (k: string) => f.find((x) => x.key === k)!.label;
+    expect(left.map(label)).not.toContain(by("First Name").label);
+    expect(left.map(label)).not.toContain(by("Resume/CV").label);
+    expect(left.map(label)).toContain(by("Why do you want").label); // never filled here
     expect(await page.inputValue("#first_name")).toBe("Crystal");
     expect(await page.isChecked('input[name="auth"][value="1"]')).toBe(true);
     expect(await page.locator("#spons").inputValue()).toBe("No");

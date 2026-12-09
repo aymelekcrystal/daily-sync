@@ -17,6 +17,8 @@ export interface ReviewItem {
   answer?: string;
   /** "eeo" and salary answers are shown as standard answers unless she asks. */
   standard?: boolean;
+  /** We have the answer but the page box stayed empty after filling (custom widget): she fixes it in the browser. */
+  fillFailed?: boolean;
   /** Her last reply that matched none of the options (asked once to pick). */
   askedPick?: string;
   /** Written by Claude for an open-ended question: shown as a draft for her to check. */
@@ -87,5 +89,5 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
 /** Approval only counts when nothing required is still unanswered. */
 export function readyToSubmit(j: ReviewJob, fixes: Map<number, string>): boolean {
   if (j.manual) return false;
-  return j.items.every((i) => !i.required || i.answer !== undefined || fixes.has(i.n));
+  return j.items.every((i) => !i.required || ((i.answer !== undefined || fixes.has(i.n)) && !i.fillFailed));
 }
