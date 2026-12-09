@@ -406,6 +406,7 @@
     }
   }
 
-  chrome.runtime.onMessage.addListener((m) => { if (m.type === "fill-now") start(true); });
+  window.__dsFillNow = () => start(true); // toolbar button (the page code may run as a user script: no onMessage there)
+  if (chrome.runtime.onMessage) chrome.runtime.onMessage.addListener((m) => { if (m.type === "fill-now") start(true); });
   start(false);
 })();

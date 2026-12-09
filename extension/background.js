@@ -48,24 +48,89 @@ async function inbox(msg) {
   return true;
 }
 
-chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  (async () => {
-    try {
-      // which job a tab is on (kept in session storage: the worker sleeps between messages)
-      if (msg.type === "tabjob") { if (sender.tab) await chrome.storage.session.set({ ["tab" + sender.tab.id]: msg.id }); return reply({ ok: true }); }
-      if (msg.type === "tabjob?") { const k = sender.tab ? "tab" + sender.tab.id : ""; const v = k ? (await chrome.storage.session.get(k))[k] : null; return reply({ ok: true, data: v || null }); }
-      if (msg.type === "queue") return reply({ ok: true, data: await queue(msg.force) });
-      if (msg.type === "file") return reply({ ok: true, data: await file(msg.path) });
-      if (msg.type === "inbox") return reply({ ok: true, data: await inbox(msg.body) });
-      reply({ ok: false, error: "unknown" });
-    } catch (e) {
-      reply({ ok: false, error: String(e.message || e) });
+// ---- self-update: the page code (read.js + content.js) comes from the repo, so fixes need nothing from her ----
+// Chrome runs code strings only through the userScripts API ("Allow User Scripts" on the extension's details page).
+// Without it the copy shipped in this folder runs instead.
+const PAGE_FILES = ["extension/read.js", "extension/content.js"];
+
+function userScriptsOn() {
+  try { chrome.userScripts.getScripts(); return true; } catch { return false; }
+}
+
+async function bundled() {
+  const parts = [];
+  for (const f of ["read.js", "content.js"]) parts.push(await (await fetch(chrome.runtime.getURL(f))).text());
+  return parts.join("\n;\n");
+}
+
+async function latest() {
+  const parts = [];
+  for (const f of PAGE_FILES) parts.push(await (await gh(`contents/${f}?ref=main`, {}, true)).text());
+  return parts.join("\n;\n");
+}
+
+async function install() {
+  if (userScriptsOn()) {
+    let code = null;
+    try { code = await latest(); } catch { code = (await chrome.storage.local.get("pageCode")).pageCode || null; }
+    if (!code) code = await bundled();
+    const have = (await chrome.storage.local.get("pageCode")).pageCode;
+    const reg = await chrome.userScripts.getScripts({ ids: ["ds"] });
+    if (code !== have || !reg.length) {
+      await chrome.userScripts.configureWorld({ messaging: true });
+      if (reg.length) await chrome.userScripts.unregister({ ids: ["ds"] });
+      await chrome.userScripts.register([{ id: "ds", matches: ["<all_urls>"], js: [{ code }], allFrames: true, runAt: "document_idle", world: "USER_SCRIPT" }]);
+      await chrome.storage.local.set({ pageCode: code, pageAt: new Date().toISOString() });
     }
-  })();
+    const local = await chrome.scripting.getRegisteredContentScripts({ ids: ["ds-local"] });
+    if (local.length) await chrome.scripting.unregisterContentScripts({ ids: ["ds-local"] });
+    return { mode: "auto", at: (await chrome.storage.local.get("pageAt")).pageAt };
+  }
+  const local = await chrome.scripting.getRegisteredContentScripts({ ids: ["ds-local"] });
+  if (!local.length) await chrome.scripting.registerContentScripts([{ id: "ds-local", matches: ["<all_urls>"], js: ["read.js", "content.js"], allFrames: true, runAt: "document_idle" }]);
+  return { mode: "local" };
+}
+
+let installing = null;
+const ensure = () => (installing ??= install().finally(() => { installing = null; }));
+chrome.runtime.onInstalled.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); });
+chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === "update") ensure().catch(() => {}); });
+
+async function handle(msg, sender) {
+  // which job a tab is on (kept in session storage: the worker sleeps between messages)
+  if (msg.type === "tabjob") { if (sender.tab) await chrome.storage.session.set({ ["tab" + sender.tab.id]: msg.id }); return { ok: true }; }
+  if (msg.type === "tabjob?") { const k = sender.tab ? "tab" + sender.tab.id : ""; const v = k ? (await chrome.storage.session.get(k))[k] : null; return { ok: true, data: v || null }; }
+  if (msg.type === "queue") {
+    // "Allow User Scripts" was just turned on (or the page code is missing): switch to the self-updating copy
+    // and look for a newer page code at most every 10 minutes (it applies from the next page she opens)
+    if (userScriptsOn()) {
+      const { checkedAt = 0 } = await chrome.storage.local.get("checkedAt");
+      const missing = !(await chrome.userScripts.getScripts({ ids: ["ds"] })).length;
+      if (missing || Date.now() - checkedAt > 600_000) {
+        await chrome.storage.local.set({ checkedAt: Date.now() });
+        ensure().catch(() => {});
+      }
+    }
+    return { ok: true, data: await queue(msg.force) };
+  }
+  if (msg.type === "file") return { ok: true, data: await file(msg.path) };
+  if (msg.type === "inbox") return { ok: true, data: await inbox(msg.body) };
+  if (msg.type === "install") return { ok: true, data: await install() };
+  return { ok: false, error: "unknown" };
+}
+
+function listener(msg, sender, reply) {
+  handle(msg, sender).then(reply, (e) => reply({ ok: false, error: String(e.message || e) }));
   return true;
-});
+}
+chrome.runtime.onMessage.addListener(listener);
+if (chrome.runtime.onUserScriptMessage) chrome.runtime.onUserScriptMessage.addListener(listener);
 
 // toolbar button: fill the current page even if it is not in the queue (answer bank only)
-chrome.action.onClicked.addListener((tab) => {
-  if (tab.id) chrome.tabs.sendMessage(tab.id, { type: "fill-now" }).catch(() => {});
+chrome.action.onClicked.addListener(async (tab) => {
+  if (!tab.id) return;
+  if (userScriptsOn() && chrome.userScripts.execute) {
+    chrome.userScripts.execute({ target: { tabId: tab.id }, js: [{ code: "window.__dsFillNow && window.__dsFillNow()" }], world: "USER_SCRIPT" }).catch(() => {});
+  } else chrome.tabs.sendMessage(tab.id, { type: "fill-now" }).catch(() => {});
 });
