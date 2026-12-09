@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:48:17.317Z",
+ "updated": "2026-12-09T16:52:47.625Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -51,6 +51,72 @@
      "type": "select",
      "required": false,
      "answer": "US Citizen"
+    }
+   ]
+  },
+  {
+   "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
+   "state": "manual",
+   "company": "Inovalon",
+   "title": "Staff Software Test Engineer",
+   "url": "https://jobs.ashbyhq.com/Inovalon/594279db-cb90-4657-bf04-88179c6ed866/application",
+   "resume": "profile/state/pdf/ashby_inovalon_594279db-cb90-4657-bf04-88179c6ed866/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Legal Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 6,
+     "label": "Phone Number",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location",
+     "type": "select",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Phone Number",
+     "type": "radio",
+     "required": false,
+     "answer": "(919) 635-5077"
     }
    ]
   },
@@ -110,6 +176,86 @@
      "type": "textarea",
      "required": true,
      "answer": "I'm drawn to Plotly because your software runs in places you can't see, from open-source libraries downloaded millions of times a day to Dash Enterprise inside customers' own Kubernetes clusters, and that makes reliability matter in a very real way. Over seven years in QA automation I've built Playwright and TypeScript frameworks, wired suites into Jenkins CI/CD, and used AI-powered self-healing to cut down flaky tests, so the idea of building agentic CI and release tooling feels like a natural next step. I also like that the role starts with owning test infrastructure, because I enjoy finding the root cause of flaky runs rather than patching symptoms. I've mentored QA engineers and worked closely with developers and product, and I'd like to help raise the quality bar at a company that takes it this seriously."
+    }
+   ]
+  },
+  {
+   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
+   "state": "manual",
+   "company": "Reliable Robotics",
+   "title": "Sr. Software Integration and Test Engineer",
+   "url": "https://jobs.ashbyhq.com/reliable-robotics/cf32cb72-1c56-4eba-bbe0-a3c154f692fd/application",
+   "resume": "profile/state/pdf/ashby_reliable-robotics_cf32cb72-1c56-4eba-bbe0-a3c154f692fd/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Current location",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 5,
+     "label": "Phone",
+     "type": "phone",
+     "required": false,
+     "answer": "9196355077"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "Please describe what interests you about working at Reliable Robotics.",
+     "type": "textarea",
+     "required": true,
+     "answer": "What draws me to Reliable Robotics is the idea of automated aviation systems making air transportation safer, and the fact that your engineers get to watch their verified software fly an aircraft. I like work where testing matters and a missed defect has real consequences, and that is how I think about quality. My background is in test automation, building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures and flaky behavior to find root causes. I have not worked on embedded or flight software yet, so I would be learning that side, but I am comfortable reviewing requirements from a test perspective and mentoring other engineers on test design. I would be glad to bring that discipline to a team that treats verification as central to bringing the aircraft to life."
+    },
+    {
+     "n": 8,
+     "label": "Gender",
+     "type": "radio",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 9,
+     "label": "Race",
+     "type": "radio",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 10,
+     "label": "Veteran Status",
+     "type": "radio",
+     "required": false,
+     "answer": "I am not a protected veteran"
     }
    ]
   },
