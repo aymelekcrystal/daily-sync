@@ -1,6 +1,6 @@
 {
  "id": "ashby:allwyn-corp:011bdf60-cc15-4f49-8351-5831de031ae2",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:allwyn-corp:011bdf60-cc15-4f49-8351-5831de031ae2",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:12:13.759Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "manual: the form could not be opened"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Affirm: \"Reviewed Postman API responses for payment and repayment ser...\" repeats the phrase \"application behavior and\"",
    "summary repeats the verb \"tests\""
   ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/allwyn-corp/011bdf60-cc15-4f49-8351-5831de031ae2",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form could not be opened"
  }
 }

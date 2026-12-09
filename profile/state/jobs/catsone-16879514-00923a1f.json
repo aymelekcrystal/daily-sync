@@ -1,6 +1,6 @@
 {
  "id": "catsone:16879514",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "catsone:16879514",
   "ats": "catsone",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:35:35.064Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Executed Playwright tests across Chromium and Firefox during...\" \"playwright\" already appears in two other bullets",
    "posting items not shown: Java web application projects"
   ]
+ },
+ "form": {
+  "ats": "catsone",
+  "url": "https://newgentechnologies.catsone.com/careers/52695/jobs/16879514",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:17:28.219Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -46,6 +51,122 @@
    "Pendo: \"Developed test harnesses for B2B analytics workflows in Pyth...\" \"kubernetes\" already appears in Teladoc, rewrite this bullet without it",
    "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, performance analysis",
    "posting items not shown: Release engineering automation, Test architecture for distributed products"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/plotly/b4996190-f3fd-4628-8cce-a858f52ed7ee/application",
+  "fieldsHash": "090f837b26b2b76b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Why are you interested in joining Plotly?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "I agree",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "Why are you interested in joining Plotly?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

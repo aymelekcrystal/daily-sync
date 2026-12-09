@@ -1,6 +1,6 @@
 {
  "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:14:27.121Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "5 questions"
   }
  ],
  "tailor": {
@@ -41,6 +46,83 @@
    "Teladoc: \"Design a participant study for the symptom checker, writing ...\" replace this bullet with one that shows a key posting requirement not covered yet: Study design (key words, natural wording allowed: Design studies, no-AI baselines, participant consent), described as real QA work in your own words",
    "Teladoc: \"Maintain AI regression tests in existing Jenkins CI/CD pipel...\" replace this bullet with one that shows a key posting requirement not covered yet: Model API use at scale (key words, natural wording allowed: model APIs at scale), described as real QA work in your own words",
    "posting items not shown: Study design, Model API use at scale"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Clera/258ffedf-8fa6-466f-861c-1d0216582f6c/application",
+  "fieldsHash": "29d66ee81751d284",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "LinkedIn",
+    "type": "url",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "url",
+    "label": "LinkedIn",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   }
   ]
  }
 }

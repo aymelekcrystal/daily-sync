@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3722341",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "careerplug:3722341",
   "ats": "careerplug",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:32:10.891Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "problems": [
    "Affirm: \"Performed regression testing after payment and loan applicat...\" repeats the phrase \"fixes with developers\""
   ]
+ },
+ "form": {
+  "ats": "careerplug",
+  "url": "https://kentech-consulting-inc.careerplug.com/jobs/3722341",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

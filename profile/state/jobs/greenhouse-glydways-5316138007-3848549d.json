@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:glydways:5316138007",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:glydways:5316138007",
   "ats": "greenhouse",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:44:37.535Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -37,6 +42,170 @@
   "checksPassed": false,
   "problems": [
    "summary copies words from the posting (\"7 years of experience in system level testing\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://job-boards.greenhouse.io/glydways/jobs/5316138007",
+  "fieldsHash": "782e849b0effe557",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Country",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f10",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f11",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": []
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "select",
+    "label": "Country",
+    "required": true,
+    "answer": "United States",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "LinkedIn Profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

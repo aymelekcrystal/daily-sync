@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:22:32.759Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "14 questions"
   }
  ],
  "tailor": {
@@ -43,6 +48,258 @@
    "Teladoc: \"Own the review operation for visit uploads, routing disputed...\" replace this bullet with one that shows a key posting requirement not covered yet: Quality standards per data type (key words, natural wording allowed: acceptance criteria, checklists, edge cases), described as real QA work in your own words",
    "Teladoc: \"Review AI generated test drafts for file checks from Claude ...\" replace this bullet with one that shows a key posting requirement not covered yet: Consent and provenance checks (key words, natural wording allowed: consent record, clear origin), described as real QA work in your own words",
    "posting items not shown: Quality standards per data type, Consent and provenance checks"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/rwazi/5bd84902-9aca-48b4-9cfe-ac06fd66240c/application",
+  "fieldsHash": "2ba3dd5807cc9427",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "LinkedIn",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Other Portfolio Link",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "What was the problem?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "What did you specifically do?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "What measurable outcome did it produce?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "If you were removed from that system today, what would materially degrade?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Provide any evidence of exceptional ability",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Option A — First 30 Days",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Option B — Fast Leverage",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "Option C — Problem Ownership",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Option D — Operating Under Constraints",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "What is the minimum annual base compensation you would accept for this role",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "What base compensation would make this an easy 'yes' for you?",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "What is your current country, city, and timezone?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f19",
+    "label": "How do you weigh cash vs. equity?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Cash-heavy",
+     "Balanced",
+     "Equity-heavy"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "If you were to receive an offer from us today, how soon can you start?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Tomorrow",
+     "Within 7 days",
+     "Within 14 days",
+     "Within 1 month",
+     "Within 2 months",
+     "More than 2 months"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "LinkedIn",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "What was the problem?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "What did you specifically do?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "What measurable outcome did it produce?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "If you were removed from that system today, what would materially degrade?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Provide any evidence of exceptional ability",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "number",
+    "label": "What is the minimum annual base compensation you would accept for this role",
+    "required": true,
+    "answer": "105000",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "number",
+    "label": "What base compensation would make this an easy 'yes' for you?",
+    "required": true,
+    "answer": "105000",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "What is your current country, city, and timezone?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "textarea",
+    "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   }
   ]
  }
 }

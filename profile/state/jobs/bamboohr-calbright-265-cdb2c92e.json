@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:calbright:265",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:calbright:265",
   "ats": "bamboohr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:29:26.308Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "2 questions"
   }
  ],
  "tailor": {
@@ -36,5 +41,46 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://calbright.bamboohr.com/careers/265",
+  "fieldsHash": "9add356993131add",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Link to This Job",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Cover Letter",
+    "required": true,
+    "need": "cover letter needed"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
  }
 }

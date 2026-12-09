@@ -1,6 +1,6 @@
 {
  "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
   "ats": "ashby",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:26:14.030Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "9 questions"
   }
  ],
  "tailor": {
@@ -44,6 +49,160 @@
    "Pendo: \"Developed test strategies and traceability matrices from pro...\" \"azure\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
    "Allstate: \"Built integration tests with REST Assured and Karate that va...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: Automated test strategy"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/sovra/c7f61f46-b533-448c-94ec-7da3554d1b8b/application",
+  "fieldsHash": "4c954a2eb425cdce",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Location",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f5",
+    "label": "What are your targets for Total Cash Compensation (base salary + bonus)? Note that not all roles offer a bonus",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "number",
+    "label": "What are your targets for Total Cash Compensation (base salary + bonus)? Note that not all roles offer a bonus",
+    "required": true,
+    "answer": "105000",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "cornerstone:3338",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "cornerstone:3338",
   "ats": "cornerstone",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:37:52.978Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Pendo: \"Tested registration system updates for new account setup and...\" repeats the phrase \"across supported browsers\"",
    "Teladoc: \"Own operational support for QA on each release, from require...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "cornerstone",
+  "url": "https://cod.csod.com/ux/ats/careersite/4/home/requisition/3338?c=cod",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

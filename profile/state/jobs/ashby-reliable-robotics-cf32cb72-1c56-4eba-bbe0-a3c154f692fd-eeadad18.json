@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:19:49.641Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,247 @@
   "problems": [
    "summary has 4 sentences, needs exactly 3",
    "summary copies words from the posting (\"sr software integration and test engineer\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/reliable-robotics/cf32cb72-1c56-4eba-bbe0-a3c154f692fd/application",
+  "fieldsHash": "4d75b071e6480dc4",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Additional information",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "LinkedIn",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "GitHub",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Portfolio",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Other",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Please describe what interests you about working at Reliable Robotics.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "If other, please specify:",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "If relocating, estimated time needed for relocation",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "How did you hear about us?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Linkedin",
+     "Referral",
+     "Betterteam",
+     "Google Jobs",
+     "Indeed",
+     "Glassdoor",
+     "University Event",
+     "Other"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Are you available to work on-site at our Mountain View location?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No, but I intend to relocate to the area",
+     "No"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f29",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f37",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "Please describe what interests you about working at Reliable Robotics.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

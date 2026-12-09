@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coinbase:7964406",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:coinbase:7964406",
   "ats": "greenhouse",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T04:41:26.939Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T04:52:00.199Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Pendo: \"Translated business and technical requirements in Jira into ...\" \"terraform\" already appears in Teladoc, rewrite this bullet without it",
    "posting items not shown: End-to-end system ownership"
   ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.coinbase.com/careers/positions/7964406?gh_jid=7964406",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }
