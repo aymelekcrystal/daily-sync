@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3722341",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3722341",
   "ats": "careerplug",
@@ -94,6 +94,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T05:14:39.099Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T05:19:57.175Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -111,9 +116,5 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796793278.506659"
  }
 }

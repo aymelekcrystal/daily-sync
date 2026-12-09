@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -95,6 +95,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T05:14:35.488Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T05:19:55.185Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -361,9 +366,5 @@
     "need": "your non-compete / covenant situation"
    }
   ]
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796793274.160339"
  }
 }
