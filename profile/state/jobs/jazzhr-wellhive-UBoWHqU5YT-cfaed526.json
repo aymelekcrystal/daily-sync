@@ -1,0 +1,29 @@
+{
+ "id": "jazzhr:wellhive:UBoWHqU5YT",
+ "state": "picked",
+ "job": {
+  "id": "jazzhr:wellhive:UBoWHqU5YT",
+  "ats": "jazzhr",
+  "board": "jazzhr/wellhive",
+  "title": "Quality Assurance Analyst",
+  "company": "WellHive",
+  "location": "Remote",
+  "url": "https://wellhive.applytojob.com/apply/UBoWHqU5YT/Quality-Assurance-Analyst",
+  "posted": "2026-12-02T00:00:00+00:00",
+  "first_seen": "2026-12-02T21:00:01+00:00",
+  "salary": "",
+  "kind": "ece",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Summary\nAs the QA Analyst, you own test-case design, execution, and defect verification for WellHive's VAEPS (VHA Enterprise Patient Scheduling) integrations as they move through the Alpha → Beta → GA release-management gate. You build and run the test cases and per-tester pass/fail sheets that make up the Alpha Testing Packet and Beta Testing Packet. You ensure quality testing documentation so every gate reviewer can trust the results in front of them.\nYou sit inside Customer Service and Delivery (CD&P) and partner with the Release Manager, Training Manager, Solution Engineers, Customer Delivery Managers, Product Owners, and Deloitte/SI stakeholders.\nVAEPS testing touches VA patient scheduling data and you are expected to treat sensitivity labeling and PHI handling as a core part of the job, not an afterthought.\nResponsibilities\n• Design, write, and execute test cases for VAEPS scheduling features and integrations producing the per-tester pass/fail sheets required for each Activation Packet.\n• Execute and document UAT scripts and scenarios for VAEPS pilot sites (e.g., Atlanta, Dallas, San Diego), coordinating with site stakeholders and testing members.\n• Participate in daily defect triage during Alpha and Beta testing windows, logging and prioritizing defects per the ServiceNow Impact × Urgency model and driving P1/P2/P3 items toward resolution ahead of each gate review.\n• Support the Beta-stage volume/load testing exercise, confirming in-scope VAEPS integrations sustain projected full-user-base load (≥ 1.5× safety factor, ≥ 4-hour sustained run plus a 2× spike) before GA advancement.\n• Verify defect-priority exit criteria are met (no open P1/P2/P3) ahead of every Alpha→Beta and Beta→GA go/no-go review, and flag any at-risk items early.\n• Handle VA MPI-derived test-patient data (name/DOB/ICN and similar identifiers) strictly per WellHive's PHI handling policy, and ensure sensitivity labeling is applied to every resulting test artifact.\n• Track the VAEPS integration points under test, including PartnerPatient/VHA MPI-E, PartnerValueSet/Group, Healthcare Services, and SSO/IDP configuration (VA SSO Entra plus WellHive Corporate), and flag configuration or environment issues that block testing.\n• Maintain living test documentation, including test scripts, scenario libraries, pass/fail sheets, and a known-issues log, so testing status is always current and auditable for gate reviewers.\n• Partner with the Release Manager to ensure the Alpha Testing Packet, Beta Testing Packet, and GA Activation Packet each contain complete, accurate test cases and results before go/no-go review.\n• Collaborate with CSE squad engineers, Product Owners, and VAEPS backlog owners to validate that change requests and delivered features match acceptance criteria before they enter test.\n• Cross-reference VAEPS delivery against the ISS feature-parity catalog (385 features) to confirm test coverage keeps pace with replacement scope.\n• Escalate test-blocking issues (environment instability, data gaps, dependency outages) to the Release Manager and CSE leadership with enough lead time to protect gate dates.\n• Support knowledge transfer to CSE squad members and Customer Delivery Managers on test procedures, known issues, and site-specific scheduling nuances (e.g., schedule-overlap false blocks, first-available slot logic).\n• Contribute to the continuous improvement of WellHive's test-case libraries as the Alpha and Beta Testing Strategy evolves.\nMinimum Qualifications\n• 5+ years of experience working with federal or large scale health systems (Department of Veterans Affairs preferred)\n• 5+ years of experience working with health system scheduling systems (Department of Veterans Affairs preferred)\n• 3+ years of experience auditing medical scheduling workflows and policy compliance (Department of Veterans Affairs preferred)\n• Comfort handling PHI-sensitive test data under strict data-handling and sensitivity-labeling policies; HIPAA awareness required\n• Understanding of scheduling authentication and authorization concepts sufficient to troubleshoot access issues\n• Excellent written communication skills, with the ability to produce clear, audience-appropriate test documentation for engineering, release management, and SI/customer stakeholders",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-09T08:53:12.237Z"
+  }
+ ]
+}
