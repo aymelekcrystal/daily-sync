@@ -72,3 +72,27 @@ export async function newMail(o: ImapOptions, stateDir: string, max = 50): Promi
   writeFileSync(file, JSON.stringify(st) + "\n");
   return out;
 }
+
+/** Every mail in the inbox since a date (read only, does not move the watcher's position). */
+export async function mailSince(o: ImapOptions, since: Date, max = 800): Promise<Mail[]> {
+  const client = new ImapFlow({ host: o.host ?? "imap.gmail.com", port: 993, secure: true, auth: { user: o.user, pass: o.pass }, logger: false });
+  await client.connect();
+  const out: Mail[] = [];
+  try {
+    const lock = await client.getMailboxLock("INBOX", { readOnly: true });
+    try {
+      const uids = ((await client.search({ since }, { uid: true })) || []).slice(-max);
+      for (const uid of uids) {
+        const msg = await client.fetchOne(String(uid), { source: true, internalDate: true }, { uid: true });
+        if (!msg || !msg.source) continue;
+        const p = await simpleParser(msg.source);
+        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "" });
+      }
+    } finally {
+      lock.release();
+    }
+  } finally {
+    await client.logout().catch(() => {});
+  }
+  return out;
+}

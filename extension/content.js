@@ -6,7 +6,7 @@
 
   const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
   const SUBMIT_RE = /^\s*(submit( application)?|apply( now)?|send( application)?|complete application|finish)\s*$/i;
-  const CONFIRM_RE = /thank you for (applying|your (application|interest))|application (has been |was )?(received|submitted)|we('ve| have) received your application|successfully (submitted|applied)/i;
+  const CONFIRM_RE = /thank(s| you) for (applying|your (application|interest|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
   const NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|licen[cs]e number|passport/i;
   const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
 
@@ -416,13 +416,34 @@
       const b = ev.target && ev.target.closest && ev.target.closest('button, input[type="submit"], [role="button"], a');
       if (!b) return;
       const t = (b.innerText || b.value || b.getAttribute("aria-label") || "").trim();
-      if (b.type === "submit" || SUBMIT_RE.test(t)) onSubmit();
+      if (b.type === "submit" || SUBMIT_RE.test(t)) { markPending(); onSubmit(); }
     }, true);
-    document.addEventListener("submit", () => onSubmit(), true);
+    document.addEventListener("submit", () => { markPending(); onSubmit(); }, true);
   }
 
   function robotCheck() {
     return [...document.querySelectorAll("iframe")].some((f) => /recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(f.src || "") && f.getBoundingClientRect().width > 100 && f.getBoundingClientRect().height > 100 && getComputedStyle(f).visibility !== "hidden");
+  }
+
+  // many sites load a new "thank you" page after Submit, which stops this script before it can report:
+  // the next page (same site, same tab) finishes the report
+  function markPending() {
+    if (!state.job) return;
+    try { sessionStorage.setItem("ds-pending", JSON.stringify({ job: state.job.id, at: Date.now(), url: location.href })); } catch { /* private mode */ }
+  }
+  async function checkPending() {
+    let p = null;
+    try { p = JSON.parse(sessionStorage.getItem("ds-pending") || "null"); } catch { /* none */ }
+    if (!p || Date.now() - p.at > 15 * 60 * 1000) return;
+    for (let i = 0; i < 10; i++) {
+      if (CONFIRM_RE.test(document.body.innerText || "")) {
+        try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ }
+        const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, answers: [] } });
+        if (window.top === window) { state.job = state.job || { id: p.job, company: "" }; panel(r.ok ? "Sent. Saved as applied." : `Could not save: ${esc(r.error)}`); }
+        return;
+      }
+      await sleep(1000);
+    }
   }
 
   async function onSubmit() {
@@ -460,6 +481,7 @@
       return;
     }
     state.learnSent = sent;
+    if (sent) { try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ } }
     const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, answers } });
     panel(r.ok ? (sent ? "Sent. Saved as applied" + (answers.length ? ` and learned ${answers.length} new answer(s).` : ".") : `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).`) : `Could not save: ${esc(r.error)}`);
   }
@@ -492,5 +514,6 @@
 
   window.__dsFillNow = () => start(true); // toolbar button (the page code may run as a user script: no onMessage there)
   if (chrome.runtime.onMessage) chrome.runtime.onMessage.addListener((m) => { if (m.type === "fill-now") start(true); });
+  checkPending();
   start(false);
 })();

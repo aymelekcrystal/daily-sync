@@ -11,7 +11,7 @@ import { log } from "./core/log.js";
 import { gitPersist } from "./core/persist.js";
 import { JobStore } from "./core/store.js";
 import { MinutesGuard } from "./guards/minutes.js";
-import { classify, interviewText, newMail } from "./mail/watch.js";
+import { classify, interviewText, mailSince, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
@@ -140,6 +140,39 @@ async function main(): Promise<void> {
       });
       writeQueue(cfg, store);
       await gitPersist(cfg.root)("drafts");
+      break;
+    }
+    case "mailcheck":
+    case "mailback": {
+      // interview mail since a date into #interviews (mailcheck only lists what it would post)
+      const since = new Date(process.env.MAIL_SINCE || "2026-12-01T00:00:00-05:00");
+      const mails = await mailSince({ user: process.env.GMAIL_USER!.trim(), pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s+/g, "") }, since);
+      const sendersFile = join(cfg.profileDir, "state", "interview-senders.json");
+      const senders = new Set<string>(existsSync(sendersFile) ? (JSON.parse(readFileSync(sendersFile, "utf8")) as string[]) : []);
+      const postedFile = join(cfg.profileDir, "state", "interview-posted.json");
+      const posted = new Set<string>(existsSync(postedFile) ? (JSON.parse(readFileSync(postedFile, "utf8")) as string[]) : []);
+      const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
+      const kinds: Record<string, number> = {};
+      const sl = step === "mailback" ? slack() : undefined;
+      for (const m of mails.sort((a, b) => a.date.getTime() - b.date.getTime())) {
+        let k = classify(m);
+        if (k === "other" && senders.has(addr(m.from))) k = "interview";
+        kinds[k] = (kinds[k] ?? 0) + 1;
+        if (k !== "interview") continue;
+        const id = `${m.date.toISOString()}|${addr(m.from)}|${m.subject}`.slice(0, 300);
+        console.log(`interview: ${m.date.toISOString().slice(0, 16)} | ${m.from.replace(/<.*>/, "").trim().slice(0, 40)} | ${m.subject.slice(0, 90)}`);
+        senders.add(addr(m.from));
+        if (sl && !posted.has(id)) {
+          await sl.post(cfg.profile.slack!.interviews, interviewText(m));
+          posted.add(id);
+        }
+      }
+      log.info("mail since", { since: since.toISOString(), total: mails.length, ...kinds });
+      if (sl) {
+        writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
+        writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
+        await gitPersist(cfg.root)("mail backfill");
+      }
       break;
     }
     case "redraft": {
