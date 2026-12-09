@@ -2,10 +2,10 @@ name: run
 # Twice a day (design 2), at :17 past the hour because full hours are delayed most often.
 on:
   schedule:
-    - cron: "17 3 * * *"
-      timezone: "America/New_York"
-    - cron: "17 15 * * *"
-      timezone: "America/New_York"
+    # UTC: 08:17 and 20:17 = 3:17 AM / 3:17 PM New York in winter (4:17 / 4:17 in summer).
+    # (A timezone key did not fire on 2026-12-09.)
+    - cron: "17 8 * * *"
+    - cron: "17 20 * * *"
   workflow_dispatch:
     inputs:
       step:

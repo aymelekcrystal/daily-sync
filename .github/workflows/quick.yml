@@ -5,20 +5,34 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
+# own group: a queued quick run must never replace a queued scheduled run (same group = only one waits)
 concurrency:
-  group: run
+  group: quick
   cancel-in-progress: false
 jobs:
   quick:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Skip while a full run is going (it reads Slack itself)
+        id: busy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/run.yml/runs?status=in_progress" --jq .total_count)
+          q=$(gh api "repos/${{ github.repository }}/actions/workflows/run.yml/runs?status=queued" --jq .total_count)
+          if [ "$((n + q))" -gt 0 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "full run active: skipping"; fi
+      - if: steps.busy.outputs.skip != '1'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: main }
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - if: steps.busy.outputs.skip != '1'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: npm }
-      - run: npm ci --ignore-scripts
+      - if: steps.busy.outputs.skip != '1'
+        run: npm ci --ignore-scripts
       - name: Read Slack and send approved
+        if: steps.busy.outputs.skip != '1'
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
