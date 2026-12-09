@@ -1,6 +1,6 @@
 {
  "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
- "state": "unsure",
+ "state": "manual",
  "job": {
   "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
   "ats": "ashby",
@@ -76,6 +76,11 @@
    "state": "unsure",
    "at": "2026-12-09T16:48:13.484Z",
    "note": "no confirmation page"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-09T16:52:01.476Z",
+   "note": "robot check after submit (seen on the after-submit screenshot)"
   }
  ],
  "tailor": {
@@ -215,5 +220,9 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796832186.211749"
+ },
+ "result": {
+  "confirmation": "none",
+  "note": "The site showed a robot check (pick the pictures) when I pressed Submit, so it did not go."
  }
 }

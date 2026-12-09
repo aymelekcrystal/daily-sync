@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "unsure",
+ "state": "manual",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -136,6 +136,11 @@
    "state": "unsure",
    "at": "2026-12-09T16:47:30.469Z",
    "note": "found in submitting at start"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-09T16:52:01.519Z",
+   "note": "robot check after submit (seen on the after-submit screenshot)"
   }
  ],
  "tailor": {
@@ -392,5 +397,9 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796832187.966729"
+ },
+ "result": {
+  "confirmation": "none",
+  "note": "The site showed a robot check (pick the pictures) when I pressed Submit, so it did not go."
  }
 }
