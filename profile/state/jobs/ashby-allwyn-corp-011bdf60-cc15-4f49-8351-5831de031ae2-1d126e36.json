@@ -1,6 +1,6 @@
 {
  "id": "ashby:allwyn-corp:011bdf60-cc15-4f49-8351-5831de031ae2",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:allwyn-corp:011bdf60-cc15-4f49-8351-5831de031ae2",
   "ats": "ashby",
@@ -48,6 +48,10 @@
    "state": "prepared",
    "at": "2026-12-09T05:01:54.687Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T05:03:23.618Z"
   }
  ],
  "tailor": {
@@ -163,5 +167,9 @@
     "need": "options do not match yes/no"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796792602.911599"
  }
 }

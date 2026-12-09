@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:glydways:5316138007",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:glydways:5316138007",
   "ats": "greenhouse",
@@ -48,6 +48,10 @@
    "state": "prepared",
    "at": "2026-12-09T05:01:54.687Z",
    "note": "10 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T05:03:30.448Z"
   }
  ],
  "tailor": {
@@ -478,5 +482,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796792609.584109"
  }
 }

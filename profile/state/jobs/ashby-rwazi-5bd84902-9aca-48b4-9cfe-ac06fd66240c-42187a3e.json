@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -49,6 +49,10 @@
    "state": "prepared",
    "at": "2026-12-09T05:01:54.687Z",
    "note": "14 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T05:03:26.624Z"
   }
  ],
  "tailor": {
@@ -315,5 +319,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796792605.952869"
  }
 }
