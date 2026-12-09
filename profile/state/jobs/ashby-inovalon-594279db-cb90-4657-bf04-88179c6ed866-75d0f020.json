@@ -1,6 +1,6 @@
 {
  "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
- "state": "manual",
+ "state": "approved",
  "job": {
   "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
   "ats": "ashby",
@@ -62,6 +62,11 @@
    "state": "manual",
    "at": "2026-12-09T16:40:57.324Z",
    "note": "fill errors: 7: locator.waitFor: Timeout 6000ms exceeded.; 8: option \"(919) 635-5077\" not on the form"
+  },
+  {
+   "state": "approved",
+   "at": "2026-12-09T16:46:50.378Z",
+   "note": "retry after fix (her Gönder 16:40Z; only optional boxes had failed)"
   }
  ],
  "tailor": {
