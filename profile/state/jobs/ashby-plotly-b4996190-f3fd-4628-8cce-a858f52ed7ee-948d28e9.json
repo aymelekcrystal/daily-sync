@@ -241,7 +241,7 @@
     "type": "radio",
     "label": "Are you located in either Canada or the United States?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes"
    },
    {
     "n": 2,

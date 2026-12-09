@@ -376,28 +376,28 @@
     "type": "text",
     "label": "Address",
     "required": true,
-    "need": "new question"
+    "answer": "Old Coach Road"
    },
    {
     "n": 6,
     "type": "text",
     "label": "Address",
     "required": true,
-    "need": "new question"
+    "answer": "Old Coach Road"
    },
    {
     "n": 7,
     "type": "text",
     "label": "Address",
     "required": true,
-    "need": "new question"
+    "answer": "Old Coach Road"
    },
    {
     "n": 8,
     "type": "text",
     "label": "Address",
     "required": true,
-    "need": "new question"
+    "answer": "Old Coach Road"
    },
    {
     "n": 9,
@@ -427,14 +427,14 @@
     "type": "text",
     "label": "What languages do you speak fluently?",
     "required": true,
-    "need": "new question"
+    "answer": "English"
    },
    {
     "n": 13,
     "type": "select",
     "label": "Confirm your primary working timezone by selecting the region that best applies to you:",
     "required": true,
-    "need": "new question"
+    "answer": "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo."
    },
    {
     "n": 14,
@@ -449,84 +449,84 @@
     "type": "select",
     "label": "What type of device are you using (laptop, MacBook, etc.)?",
     "required": true,
-    "need": "new question"
+    "answer": "Windows"
    },
    {
     "n": 16,
     "type": "text",
     "label": "Please indicate the specific device you have.",
     "required": true,
-    "need": "new question"
+    "answer": "Dell"
    },
    {
     "n": 17,
     "type": "select",
     "label": "Development/DevOps experience",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 18,
     "type": "select",
     "label": "Experience with Linux, Windows, and Mac environment fundamentals",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 19,
     "type": "select",
     "label": "Understanding of popular backend languages (Python, Java, NodeJS, PHP)",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 20,
     "type": "select",
     "label": "Database and server configuration (e.g., MongoDB, SQL, MySQL)",
     "required": true,
-    "need": "new question"
+    "answer": "4"
    },
    {
     "n": 21,
     "type": "select",
     "label": "Understanding of Git",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 22,
     "type": "select",
     "label": "Front-end languages (HTML, CSS, JavaScript)",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 23,
     "type": "select",
     "label": "Knowledge of AWS technologies",
     "required": true,
-    "need": "new question"
+    "answer": "4"
    },
    {
     "n": 24,
     "type": "select",
     "label": "API configuration",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 25,
     "type": "select",
     "label": "Build tools like msbuild, webpack, maven, etc.",
     "required": true,
-    "need": "new question"
+    "answer": "5"
    },
    {
     "n": 26,
     "type": "select",
     "label": "Windows Server Setup",
     "required": true,
-    "need": "new question"
+    "answer": "4"
    }
   ]
  },

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T18:26:55.846Z",
+ "updated": "2026-12-09T18:56:36.252Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -8,6 +8,7 @@
    "company": "Allwyn Corp",
    "title": "QA Automation Engineer",
    "url": "https://jobs.ashbyhq.com/allwyn-corp/011bdf60-cc15-4f49-8351-5831de031ae2/application",
+   "salary": "",
    "resume": "profile/state/pdf/ashby_allwyn-corp_011bdf60-cc15-4f49-8351-5831de031ae2/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -60,6 +61,7 @@
    "company": "Inovalon",
    "title": "Staff Software Test Engineer",
    "url": "https://jobs.ashbyhq.com/Inovalon/594279db-cb90-4657-bf04-88179c6ed866/application",
+   "salary": "$144.9K - $181K",
    "resume": "profile/state/pdf/ashby_inovalon_594279db-cb90-4657-bf04-88179c6ed866/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -126,13 +128,15 @@
    "company": "Plotly",
    "title": "Senior Software Engineer, Agentic Automation & Test | Ingénieur·e logiciel senior·e en automatisation agentique et test",
    "url": "https://jobs.ashbyhq.com/plotly/b4996190-f3fd-4628-8cce-a858f52ed7ee/application",
+   "salary": "",
    "resume": "profile/state/pdf/ashby_plotly_b4996190-f3fd-4628-8cce-a858f52ed7ee/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
      "n": 1,
      "label": "Are you located in either Canada or the United States?",
      "type": "radio",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 2,
@@ -199,6 +203,7 @@
    "company": "Reliable Robotics",
    "title": "Sr. Software Integration and Test Engineer",
    "url": "https://jobs.ashbyhq.com/reliable-robotics/cf32cb72-1c56-4eba-bbe0-a3c154f692fd/application",
+   "salary": "$185K - $230K",
    "resume": "profile/state/pdf/ashby_reliable-robotics_cf32cb72-1c56-4eba-bbe0-a3c154f692fd/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -280,6 +285,7 @@
    "company": "Rivianvw.Tech",
    "title": "ADAS Vehicle Integration Test Engineer",
    "url": "https://jobs.ashbyhq.com/rivianvw.tech/1364b719-88f8-4b34-85a9-9faed5b8cb24/application",
+   "salary": "$132.1K - $181.6K",
    "resume": "profile/state/pdf/ashby_rivianvw_tech_1364b719-88f8-4b34-85a9-9faed5b8cb24/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -328,7 +334,8 @@
      "n": 7,
      "label": "Current or most recent employer",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 8,
@@ -393,6 +400,7 @@
    "company": "Rwazi",
    "title": "Quality Assurance Manager (AI Datasets)",
    "url": "https://jobs.ashbyhq.com/rwazi/5bd84902-9aca-48b4-9cfe-ac06fd66240c/application",
+   "salary": "",
    "resume": "profile/state/pdf/ashby_rwazi_5bd84902-9aca-48b4-9cfe-ac06fd66240c/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -440,19 +448,25 @@
      "n": 7,
      "label": "What was the problem?",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "The problem I would point to is from my current work at Teladoc, where flaky automated UI tests made it hard for the team to trust a failing result. A red build could mean a real defect or just a timing issue, a fragile locator, or a test data dependency. That slowed release decisions and pulled attention from real risks. I think this connects to Rwazi's goal of data clients stop re-checking, because checks only help when people trust their verdicts.",
+     "drafted": true
     },
     {
      "n": 8,
      "label": "What did you specifically do?",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "I started by diagnosing each flaky test, looking at timing, locators, test data dependencies, and application behavior, rather than just rerunning it. I applied AI powered self-healing where locators were the cause, and I built and maintain a TypeScript and Playwright framework using Page Object Model so the fixes live in reusable components. I connected the suites to Jenkins so results arrive continuously, and I worked with developers and product during refinement to clarify acceptance criteria and set automation scope. I also mentored other QA engineers on debugging and risk-based testing so the approach did not depend on me alone.",
+     "drafted": true
     },
     {
      "n": 9,
      "label": "What measurable outcome did it produce?",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "My resume does not carry a percentage for this, and I will not quote one I cannot back up. What I can say is that the automated suites now run in Jenkins and give the team continuous feedback, and failures are traced to a cause instead of being rerun and ignored. Rwazi's three numbers, client rejection rate, review turnaround, and share of submissions checked automatically, are the kind of measures I like to work against, and I would want baselines for each set in writing in the first weeks. I would be glad to walk through the specific before and after in an interview.",
+     "drafted": true
     },
     {
      "n": 10,
@@ -466,7 +480,9 @@
      "n": 11,
      "label": "Provide any evidence of exceptional ability",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "My strongest evidence is a seven year path from manual tester at Affirm to owning QA from requirements through reporting at Teladoc, with automation work across UI, API, and database layers at Affirm, Pendo, Allstate, and Teladoc. At Allstate I improved a Selenium framework shared by several product teams and documented coverage and known gaps for stakeholders. At Pendo I built traceability matrices and wrote defect reports with reproduction steps, evidence, and severity, which is close to the actionable rejection reasons this role calls for. I have not yet worked on AI training data directly, but turning a written spec into rules an engineer can automate is work I have done for years, and I use SQL, Java, Python, and JavaScript or TypeScript to do it.",
+     "drafted": true
     },
     {
      "n": 12,
@@ -503,6 +519,7 @@
    "company": "Sovra",
    "title": "Technical Leader, Software QA",
    "url": "https://jobs.ashbyhq.com/sovra/c7f61f46-b533-448c-94ec-7da3554d1b8b/application",
+   "salary": "",
    "resume": "profile/state/pdf/ashby_sovra_c7f61f46-b533-448c-94ec-7da3554d1b8b/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -590,6 +607,7 @@
    "company": "Calbright",
    "title": "QA Engineer",
    "url": "https://calbright.bamboohr.com/careers/265",
+   "salary": "$107,756.75 - $118,822.01",
    "resume": "profile/state/pdf/bamboohr_calbright_265/Crystal_Aymelek_Resume.pdf",
    "cover": "profile/state/pdf/bamboohr_calbright_265/Crystal_Aymelek_Calbright_Cover_Letter.pdf",
    "items": [
@@ -624,6 +642,7 @@
    "company": "Stealth Solutions, Inc.",
    "title": "Web Application QA Tester",
    "url": "https://stealth-solutions-inc.careerplug.com/jobs/3719293/apps/new",
+   "salary": "$80,000 – $105,000",
    "resume": "profile/state/pdf/careerplug_3719293/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -633,6 +652,7 @@
    "company": "Kentech Consulting Inc",
    "title": "QA TESTER",
    "url": "https://kentech-consulting-inc.careerplug.com/jobs/3722341/apps/new",
+   "salary": "",
    "resume": "profile/state/pdf/careerplug_3722341/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -642,6 +662,7 @@
    "company": "NewGen Technologies",
    "title": "Test Automation Engineer",
    "url": "https://newgentechnologies.catsone.com/careers/52695/jobs/16879514-Test-Automation-Engineer/apply",
+   "salary": "",
    "resume": "profile/state/pdf/catsone_16879514/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -651,6 +672,7 @@
    "company": "College of DuPage",
    "title": "Remote Testing Specialist (FT), CFRN20155TEST",
    "url": "https://cod.csod.com/ux/ats/careersite/4/requisition/3338/application?c=cod&jobboardid=0#1",
+   "salary": "",
    "resume": "profile/state/pdf/cornerstone_3338/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -660,6 +682,7 @@
    "company": "Koniag Government Services",
    "title": "Senior IT Accessibility Specialist (REMOTE)",
    "url": "https://jobs.dayforcehcm.com/en-US/kgs/CANDIDATEPORTAL/jobs/16862",
+   "salary": "",
    "resume": "profile/state/pdf/dayforce_kgs_CANDIDATEPORTAL_16862/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -669,6 +692,7 @@
    "company": "Netflix",
    "title": "Software Engineer 5 - TV Test Infrastructure",
    "url": "https://explore.jobs.netflix.net/careers/apply?pid=790319836457",
+   "salary": "$388,000 – $558,000",
    "resume": "profile/state/pdf/eightfold_JR43923/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -678,6 +702,7 @@
    "company": "Coinbase",
    "title": "Senior Software Engineer, Test Infrastructure",
    "url": "https://www.coinbase.com/careers/positions/7964406?gh_jid=7964406",
+   "salary": "$186,065 – $218,900",
    "resume": "profile/state/pdf/greenhouse_coinbase_7964406/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -687,6 +712,7 @@
    "company": "Fanatics Collectibles",
    "title": "Senior QA Engineer (Remote)",
    "url": "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4516670009",
+   "salary": "$125,000 – $150,000",
    "resume": "profile/state/pdf/greenhouse_fanaticscollectibles_4516670009/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -749,7 +775,8 @@
      "n": 9,
      "label": "Are you over the age of 18 ?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 10,
@@ -838,6 +865,7 @@
    "company": "Glydways",
    "title": "System Test Lead",
    "url": "https://job-boards.greenhouse.io/glydways/jobs/5316138007",
+   "salary": "",
    "resume": "profile/state/pdf/greenhouse_glydways_5316138007/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -918,6 +946,7 @@
    "company": "Halcyon",
    "title": "Senior Agent Test Automation Engineer",
    "url": "https://job-boards.greenhouse.io/halcyon/jobs/6280118004",
+   "salary": "$170,000 – $205,000",
    "resume": "profile/state/pdf/greenhouse_halcyon_6280118004/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -1012,6 +1041,7 @@
    "company": "Khan Academy",
    "title": "Senior Quality Analyst, Khan Kids (12 month contract, 40 hours/week, $55/hour)",
    "url": "https://job-boards.greenhouse.io/khanacademy/jobs/8438617",
+   "salary": "",
    "resume": "profile/state/pdf/greenhouse_khanacademy_8438617/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -1067,7 +1097,8 @@
      "n": 8,
      "label": "Legal Name (First and Last)",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Crystal Aymelek"
     },
     {
      "n": 9,
@@ -1156,6 +1187,7 @@
    "company": "Itcfederal",
    "title": "Junior/Journeyman Manual Tester",
    "url": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job?mobile=false&width=1134&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "salary": "",
    "resume": "profile/state/pdf/icims_careers-itcfederal_icims_com_1808/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -1165,6 +1197,7 @@
    "company": "Inabia Software & Consulting Inc.",
    "title": "OA-ESO – IT Support & Quality Analyst",
    "url": "https://inabia.applytojob.com/apply/jobs",
+   "salary": "",
    "resume": "profile/state/pdf/jazzhr_InWw8EgKsV/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
@@ -1174,6 +1207,7 @@
    "company": "Codekeeper",
    "title": "QA & Verifications Specialist",
    "url": "https://codekeeper.applytojob.com/apply/Tbwc4GpBJQ/QA-Verifications-Specialist",
+   "salary": "",
    "resume": "profile/state/pdf/jazzhr_codekeeper_Tbwc4GpBJQ/Crystal_Aymelek_Resume.pdf",
    "items": [
     {
@@ -1208,25 +1242,29 @@
      "n": 5,
      "label": "Address",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Old Coach Road"
     },
     {
      "n": 6,
      "label": "Address",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Old Coach Road"
     },
     {
      "n": 7,
      "label": "Address",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Old Coach Road"
     },
     {
      "n": 8,
      "label": "Address",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Old Coach Road"
     },
     {
      "n": 9,
@@ -1254,13 +1292,15 @@
      "n": 12,
      "label": "What languages do you speak fluently?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "English"
     },
     {
      "n": 13,
      "label": "Confirm your primary working timezone by selecting the region that best applies to you:",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo."
     },
     {
      "n": 14,
@@ -1273,73 +1313,85 @@
      "n": 15,
      "label": "What type of device are you using (laptop, MacBook, etc.)?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Windows"
     },
     {
      "n": 16,
      "label": "Please indicate the specific device you have.",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Dell"
     },
     {
      "n": 17,
      "label": "Development/DevOps experience",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 18,
      "label": "Experience with Linux, Windows, and Mac environment fundamentals",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 19,
      "label": "Understanding of popular backend languages (Python, Java, NodeJS, PHP)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 20,
      "label": "Database and server configuration (e.g., MongoDB, SQL, MySQL)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "4"
     },
     {
      "n": 21,
      "label": "Understanding of Git",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 22,
      "label": "Front-end languages (HTML, CSS, JavaScript)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 23,
      "label": "Knowledge of AWS technologies",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "4"
     },
     {
      "n": 24,
      "label": "API configuration",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 25,
      "label": "Build tools like msbuild, webpack, maven, etc.",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "5"
     },
     {
      "n": 26,
      "label": "Windows Server Setup",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "4"
     }
    ]
   }
@@ -1359,6 +1411,7 @@
   "location": "Raleigh, NC",
   "linkedin": "https://www.linkedin.com/in/crystal-a-",
   "linkedin profile": "https://www.linkedin.com/in/crystal-a-",
+  "current or most recent employer": "Teladoc Health",
   "work authorization": "US Citizen",
   "what is the most impressive thing you ve personally built or automated with ai describe exactly what you did how it worked and the measurable outcome": "I’m developing several projects using Claude Code and others to turn ideas into working features. I define the requirements, guide implementation, test the results, and use AI to review code and investigate problems. My biggest achievement has been creating a repeatable workflow that helps me build independently and move from an idea to something I can test and improve.",
   "address": "Old Coach Road",
@@ -1370,6 +1423,114 @@
   "address zip": "27616",
   "zip": "27616",
   "zip code": "27616",
-  "postal code": "27616"
+  "postal code": "27616",
+  "development devops experience": "5",
+  "experience with linux windows and mac environment fundamentals": "5",
+  "understanding of popular backend languages python java nodejs php": "5",
+  "database and server configuration e g mongodb sql mysql": "4",
+  "understanding of git": "5",
+  "front end languages html css javascript": "5",
+  "knowledge of aws technologies": "4",
+  "api configuration": "5",
+  "build tools like msbuild webpack maven etc": "5",
+  "windows server setup": "4",
+  "what languages do you speak fluently": "English",
+  "confirm your primary working timezone by selecting the region that best applies to you": "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo.",
+  "what type of device are you using laptop macbook etc": "Windows",
+  "please indicate the specific device you have": "Dell",
+  "are you legally authorized to work in the united states": "Yes",
+  "will you now or in the future require sponsorship for employment visa status e g h 1b visa status": "No",
+  "it is required that a successful candidate be a california resident or someone who is willing to relocate to california if you are not in california are you willing to relocate": "Yes",
+  "do you have any relatives working at calbright college": "No",
+  "calbright is a public community college with a mission of closing equity gaps for working adults who lack access to traditional forms of higher education please describe your experiences working with diverse groups of people students staff and or community members in one or more of the following areas a education training b community involvement c professional experience": "N/a",
+  "website": "https://www.linkedin.com/in/crystal-a-",
+  "number": "+1 919 635-5077",
+  "zip postal code": "27616",
+  "email login": "aymelek.crystal@gmail.com"
+ },
+ "ctx": {
+  "profile": {
+   "person": {
+    "firstName": "Crystal",
+    "lastName": "Aymelek",
+    "email": "aymelek.crystal@gmail.com",
+    "phone": {
+     "digits": "9196355077",
+     "display": "(919) 635-5077",
+     "type": "mobile"
+    },
+    "city": "Raleigh",
+    "state": "NC",
+    "country": "United States",
+    "linkedin": "https://www.linkedin.com/in/crystal-a-"
+   }
+  },
+  "answers": {
+   "salary": {
+    "rangeMin": 95000,
+    "rangeMax": 115000,
+    "single": 105000,
+    "usePostingMidpoint": true
+   },
+   "startDate": {
+    "text": "Within 2 weeks",
+    "daysFromToday": 14
+   },
+   "workAuthorization": {
+    "authorized": true,
+    "needsSponsorship": false,
+    "citizenship": "US citizen"
+   },
+   "relocation": "Yes, open to relocate",
+   "links": {
+    "linkedinOnlyWhenRequired": true,
+    "githubRequired": "manual"
+   },
+   "eeo": {
+    "gender": "Female",
+    "race": "White",
+    "hispanicOrLatino": false,
+    "veteran": "I am not a protected veteran",
+    "disability": "No, I do not have a disability"
+   },
+   "learned": {
+    "current or most recent employer": "Teladoc Health",
+    "work authorization": "US Citizen",
+    "what is the most impressive thing you ve personally built or automated with ai describe exactly what you did how it worked and the measurable outcome": "I’m developing several projects using Claude Code and others to turn ideas into working features. I define the requirements, guide implementation, test the results, and use AI to review code and investigate problems. My biggest achievement has been creating a repeatable workflow that helps me build independently and move from an idea to something I can test and improve.",
+    "address": "Old Coach Road",
+    "address street": "Old Coach Road",
+    "street": "Old Coach Road",
+    "street address": "Old Coach Road",
+    "address city": "Raleigh",
+    "address state": "North Carolina",
+    "address zip": "27616",
+    "zip": "27616",
+    "zip code": "27616",
+    "postal code": "27616",
+    "development devops experience": "5",
+    "experience with linux windows and mac environment fundamentals": "5",
+    "understanding of popular backend languages python java nodejs php": "5",
+    "database and server configuration e g mongodb sql mysql": "4",
+    "understanding of git": "5",
+    "front end languages html css javascript": "5",
+    "knowledge of aws technologies": "4",
+    "api configuration": "5",
+    "build tools like msbuild webpack maven etc": "5",
+    "windows server setup": "4",
+    "what languages do you speak fluently": "English",
+    "confirm your primary working timezone by selecting the region that best applies to you": "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo.",
+    "what type of device are you using laptop macbook etc": "Windows",
+    "please indicate the specific device you have": "Dell",
+    "are you legally authorized to work in the united states": "Yes",
+    "will you now or in the future require sponsorship for employment visa status e g h 1b visa status": "No",
+    "it is required that a successful candidate be a california resident or someone who is willing to relocate to california if you are not in california are you willing to relocate": "Yes",
+    "do you have any relatives working at calbright college": "No",
+    "calbright is a public community college with a mission of closing equity gaps for working adults who lack access to traditional forms of higher education please describe your experiences working with diverse groups of people students staff and or community members in one or more of the following areas a education training b community involvement c professional experience": "N/a",
+    "website": "https://www.linkedin.com/in/crystal-a-",
+    "number": "+1 919 635-5077",
+    "zip postal code": "27616",
+    "email login": "aymelek.crystal@gmail.com"
+   }
+  }
  }
 }

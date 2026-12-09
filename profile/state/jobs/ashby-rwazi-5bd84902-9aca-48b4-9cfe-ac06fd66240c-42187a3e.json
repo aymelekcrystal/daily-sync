@@ -358,21 +358,24 @@
     "type": "textarea",
     "label": "What was the problem?",
     "required": true,
-    "need": "new question"
+    "answer": "The problem I would point to is from my current work at Teladoc, where flaky automated UI tests made it hard for the team to trust a failing result. A red build could mean a real defect or just a timing issue, a fragile locator, or a test data dependency. That slowed release decisions and pulled attention from real risks. I think this connects to Rwazi's goal of data clients stop re-checking, because checks only help when people trust their verdicts.",
+    "drafted": true
    },
    {
     "n": 8,
     "type": "textarea",
     "label": "What did you specifically do?",
     "required": true,
-    "need": "new question"
+    "answer": "I started by diagnosing each flaky test, looking at timing, locators, test data dependencies, and application behavior, rather than just rerunning it. I applied AI powered self-healing where locators were the cause, and I built and maintain a TypeScript and Playwright framework using Page Object Model so the fixes live in reusable components. I connected the suites to Jenkins so results arrive continuously, and I worked with developers and product during refinement to clarify acceptance criteria and set automation scope. I also mentored other QA engineers on debugging and risk-based testing so the approach did not depend on me alone.",
+    "drafted": true
    },
    {
     "n": 9,
     "type": "textarea",
     "label": "What measurable outcome did it produce?",
     "required": true,
-    "need": "new question"
+    "answer": "My resume does not carry a percentage for this, and I will not quote one I cannot back up. What I can say is that the automated suites now run in Jenkins and give the team continuous feedback, and failures are traced to a cause instead of being rerun and ignored. Rwazi's three numbers, client rejection rate, review turnaround, and share of submissions checked automatically, are the kind of measures I like to work against, and I would want baselines for each set in writing in the first weeks. I would be glad to walk through the specific before and after in an interview.",
+    "drafted": true
    },
    {
     "n": 10,
@@ -387,7 +390,8 @@
     "type": "textarea",
     "label": "Provide any evidence of exceptional ability",
     "required": true,
-    "need": "new question"
+    "answer": "My strongest evidence is a seven year path from manual tester at Affirm to owning QA from requirements through reporting at Teladoc, with automation work across UI, API, and database layers at Affirm, Pendo, Allstate, and Teladoc. At Allstate I improved a Selenium framework shared by several product teams and documented coverage and known gaps for stakeholders. At Pendo I built traceability matrices and wrote defect reports with reproduction steps, evidence, and severity, which is close to the actionable rejection reasons this role calls for. I have not yet worked on AI training data directly, but turning a written spec into rules an engineer can automate is work I have done for years, and I use SQL, Java, Python, and JavaScript or TypeScript to do it.",
+    "drafted": true
    },
    {
     "n": 12,
