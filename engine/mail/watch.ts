@@ -18,6 +18,16 @@ export interface Mail {
   subject: string;
   date: Date;
   text: string;
+  /** Opens this conversation in Gmail (in the application account), so she can reply from Slack in one click. */
+  link?: string;
+}
+
+/** Gmail web link: the conversation by its Gmail thread id, else a search for the mail's Message-ID. */
+export function gmailLink(user: string, threadId?: string, messageId?: string): string | undefined {
+  const base = `https://mail.google.com/mail/u/?authuser=${encodeURIComponent(user)}`;
+  if (threadId && /^\d+$/.test(threadId)) return `${base}#all/${BigInt(threadId).toString(16)}`;
+  if (messageId) return `${base}#search/${encodeURIComponent(`rfc822msgid:${messageId.replace(/^<|>$/g, "")}`)}`;
+  return undefined;
 }
 
 const INTERVIEW = /\b(interview|phone screen|screening call|schedule (a|some) time|availability for a (call|chat)|next steps?|move forward with your (application|candidacy)|speak with you|chat with you|calendly\.com|goodtime\.io|meet with (our|the) (team|hiring manager)|technical assessment|take[- ]home|coding (challenge|assessment))\b/i;
@@ -46,7 +56,8 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
 /** Short Slack text for #interviews. */
 export function interviewText(m: Mail): string {
   const snippet = m.text.replace(/\s+/g, " ").trim().slice(0, 400);
-  return `:calendar: *${m.subject.replace(/[<>&]/g, "")}*\nFrom: ${m.from.replace(/[<>&]/g, "")}\n> ${snippet.replace(/[<>&]/g, "")}\nOpen it in the application Gmail to reply.`;
+  const open = m.link ? `<${m.link}|:envelope_with_arrow: Open in Gmail to reply>` : "Open it in the application Gmail to reply.";
+  return `:calendar: *${m.subject.replace(/[<>&]/g, "")}*\nFrom: ${m.from.replace(/[<>&]/g, "")}\n> ${snippet.replace(/[<>&]/g, "")}\n${open}`;
 }
 
 interface WatchState {
@@ -65,10 +76,10 @@ export async function newMail(o: ImapOptions, stateDir: string, max = 50): Promi
       let uids = (await client.search(st.lastUid ? { uid: `${st.lastUid + 1}:*` } : { since: new Date(Date.now() - 2 * 86400_000) }, { uid: true })) || [];
       uids = uids.filter((u) => u > st.lastUid).slice(-max);
       for (const uid of uids) {
-        const msg = await client.fetchOne(String(uid), { source: true, internalDate: true }, { uid: true });
+        const msg = await client.fetchOne(String(uid), { source: true, internalDate: true, threadId: true }, { uid: true });
         if (!msg || !msg.source) continue;
         const p = await simpleParser(msg.source);
-        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "" });
+        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "", link: gmailLink(o.user, msg.threadId, p.messageId) });
         st.lastUid = Math.max(st.lastUid, uid);
       }
     } finally {
@@ -91,10 +102,10 @@ export async function mailSince(o: ImapOptions, since: Date, max = 800): Promise
     try {
       const uids = ((await client.search({ since }, { uid: true })) || []).slice(-max);
       for (const uid of uids) {
-        const msg = await client.fetchOne(String(uid), { source: true, internalDate: true }, { uid: true });
+        const msg = await client.fetchOne(String(uid), { source: true, internalDate: true, threadId: true }, { uid: true });
         if (!msg || !msg.source) continue;
         const p = await simpleParser(msg.source);
-        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "" });
+        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "", link: gmailLink(o.user, msg.threadId, p.messageId) });
       }
     } finally {
       lock.release();

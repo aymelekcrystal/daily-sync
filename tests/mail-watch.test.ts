@@ -16,3 +16,13 @@ describe("mail sorting", () => {
     expect(classify({ subject: "Verify your email", text: "Your verification code is 123456" })).toBe("verification");
   });
 });
+
+describe("Gmail link in #interviews", () => {
+  it("links the conversation in the application account", async () => {
+    const { gmailLink, interviewText } = await import("../engine/mail/watch.js");
+    expect(gmailLink("a.b@gmail.com", "1784928374659012345")).toBe(`https://mail.google.com/mail/u/?authuser=a.b%40gmail.com#all/${BigInt("1784928374659012345").toString(16)}`);
+    expect(gmailLink("a@gmail.com", undefined, "<x1@mail.acme.com>")).toBe("https://mail.google.com/mail/u/?authuser=a%40gmail.com#search/rfc822msgid%3Ax1%40mail.acme.com");
+    const t = interviewText({ uid: 1, from: "Acme <r@acme.com>", subject: "Interview", date: new Date(), text: "hi", link: "https://mail.google.com/mail/u/?authuser=a#all/1" });
+    expect(t).toContain("<https://mail.google.com/mail/u/?authuser=a#all/1|:envelope_with_arrow: Open in Gmail to reply>");
+  });
+});
