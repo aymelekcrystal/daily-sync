@@ -118,7 +118,7 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
             const cl = r.items.find((i) => i.answer === undefined && /cover letter/i.test(i.need ?? ""));
             if (cl && !r.manual && opts.llm && rec.tailor?.pdfPath && rec.description.trim()) {
               try {
-                const resumeNow = (await extractText(readFileSync(join(cfg.root, rec.tailor.pdfPath)))).text;
+                const resumeNow = (await extractText(new Uint8Array(readFileSync(join(cfg.root, rec.tailor.pdfPath))))).text;
                 const body = await draftCover(opts.llm, rulesSection10(readFileSync(join(cfg.profileDir, "rules.md"), "utf8")), resumeNow, rec.description, rec.job.company, rec.job.title);
                 if (body && cl.type !== "file") Object.assign(cl, { answer: body, drafted: true, need: undefined });
                 else if (body) {
