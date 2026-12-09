@@ -44,6 +44,7 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
       const bytes = readFileSync(join(cfg.root, rec.tailor.pdfPath));
       await slack.upload(s.applications, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, bytes, `Resume for ${rec.job.company}`);
     }
+    if (rec.form?.coverPath) await slack.upload(s.applications, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
     const shot = shotPath(cfg.root, rec.id);
     if (existsSync(shot)) await slack.upload(s.applications, ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)");
     store.move(rec, "posted");

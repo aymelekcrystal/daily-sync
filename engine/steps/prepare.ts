@@ -3,8 +3,8 @@
  * saves the field hash. Anything the system must not do (bot check, account site for now, required GitHub)
  * becomes a "do it yourself" note; the job is still posted so she has the resume and link ready.
  */
-import { mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { chromium, type Browser, type Page } from "playwright-core";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
@@ -15,6 +15,8 @@ import { answerFor } from "../forms/answers.js";
 import { fillField, readFields, type PageField } from "../forms/dom.js";
 import { draftAnswers, isDraftable } from "../forms/draft.js";
 import type { Llm } from "../llm/llm.js";
+import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
+import { extractText } from "../tailor/pdfcheck.js";
 import { fieldsHash } from "../forms/hash.js";
 import type { ReviewItem } from "../slack/review.js";
 
@@ -43,14 +45,17 @@ export function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now
 export const shotPath = (root: string, id: string) => join(root, ".tmp", "shots", `${id}.png`);
 
 /** Fill the form like it would be sent (never submits) and take a full-page screenshot for her review. */
-async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[], resume: string | undefined, out: string): Promise<number> {
+async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[], resume: string | undefined, out: string, cover?: string): Promise<number> {
   const byLabel = new Map(items.map((i) => [i.label, i]));
   let errs = 0;
   for (const f of fields) {
     const it = byLabel.get(f.label);
     if (!it) continue;
     let err: string | null = null;
-    if (f.type === "file") err = resume && it.answer?.startsWith("tailored resume") ? await fillField(page, { field: f, file: resume }) : null;
+    if (f.type === "file") {
+      if (resume && it.answer?.startsWith("tailored resume")) err = await fillField(page, { field: f, file: resume });
+      else if (cover && it.answer?.startsWith("cover letter")) err = await fillField(page, { field: f, file: cover });
+    }
     else if (it.answer !== undefined) err = await fillField(page, { field: f, value: it.answer });
     if (err) errs++;
   }
@@ -108,9 +113,29 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
                 if (drafts[k]) Object.assign(i, { answer: drafts[k], drafted: true, need: undefined });
               });
             }
-            rec.form = { ...base, url: a.applyUrl(t.url), fieldsHash: fieldsHash(qs), questions: qs, items: r.items, manual: r.manual };
+            // required cover letter: written by Claude from the tailored resume (rules section 10), shown in Slack
+            let coverPath: string | undefined;
+            const cl = r.items.find((i) => i.answer === undefined && /cover letter/i.test(i.need ?? ""));
+            if (cl && !r.manual && opts.llm && rec.tailor?.pdfPath && rec.description.trim()) {
+              try {
+                const resumeNow = (await extractText(readFileSync(join(cfg.root, rec.tailor.pdfPath)))).text;
+                const body = await draftCover(opts.llm, rulesSection10(readFileSync(join(cfg.profileDir, "rules.md"), "utf8")), resumeNow, rec.description, rec.job.company, rec.job.title);
+                if (body && cl.type !== "file") Object.assign(cl, { answer: body, drafted: true, need: undefined });
+                else if (body) {
+                  const p = cfg.profile;
+                  const file = join(cfg.root, dirname(rec.tailor.pdfPath), `${p.pdf.fileStem}_${rec.job.company.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40)}_Cover_Letter.pdf`);
+                  const doc = coverPdf(body, { name: `${p.person.firstName} ${p.person.lastName}`, location: `${p.person.city}, ${p.person.state}`, phone: p.pdf.phone, email: p.person.email }, now);
+                  writeFileSync(file, Buffer.from(doc.output("arraybuffer")));
+                  coverPath = relative(cfg.root, file);
+                  Object.assign(cl, { answer: `cover letter written for this job (PDF in the thread): ${body.split(/\n\n/)[0]!.slice(0, 160)}...`, drafted: true, need: undefined });
+                }
+              } catch (e) {
+                log.warn("cover letter failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
+              }
+            }
+            rec.form = { ...base, url: a.applyUrl(t.url), fieldsHash: fieldsHash(qs), questions: qs, items: r.items, manual: r.manual, ...(coverPath ? { coverPath } : {}) };
             if (!r.manual) {
-              const errs = await fillAndShoot(page, fields, r.items, rec.tailor?.pdfPath ? join(cfg.root, rec.tailor.pdfPath) : undefined, shotPath(cfg.root, rec.id)).catch((e: unknown) => {
+              const errs = await fillAndShoot(page, fields, r.items, rec.tailor?.pdfPath ? join(cfg.root, rec.tailor.pdfPath) : undefined, shotPath(cfg.root, rec.id), coverPath ? join(cfg.root, coverPath) : undefined).catch((e: unknown) => {
                 log.warn("screenshot failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
                 return -1;
               });

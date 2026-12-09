@@ -72,6 +72,8 @@ export interface JobRecord {
     questions: Question[];
     /** What she reviews in Slack: numbered questions with drafted answers. */
     items: import("../slack/review.js").ReviewItem[];
+    /** Cover letter PDF written for this job (only when the form requires one), repo-relative. */
+    coverPath?: string;
     /** Set when the system cannot submit (bot check, account, GitHub link...): she applies herself. */
     manual?: string;
   };

@@ -103,7 +103,10 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
             if (/resume|cv/i.test(f.label) && rec.tailor?.pdfPath) {
               const e = await fillField(page, { field: f, file: join(cfg.root, rec.tailor.pdfPath) });
               if (e) errors.push(`${it.n}: ${e}`);
-            }
+            } else if (/cover/i.test(f.label) && rec.form?.coverPath) {
+              const e = await fillField(page, { field: f, file: join(cfg.root, rec.form.coverPath) });
+              if (e) errors.push(`${it.n}: ${e}`);
+            } else if (it.required) errors.push(`${it.n}: no file for "${f.label}"`);
             continue;
           }
           if (it.answer === undefined) continue;
