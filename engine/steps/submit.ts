@@ -43,13 +43,30 @@ export function matchFields(rec: JobRecord, fields: PageField[]): Map<number, Pa
   return out;
 }
 
-async function confirmed(page: Page): Promise<boolean> {
+/** After the click: "sent" (confirmation text), "robot" (an image/robot check popped up: it did not go) or "none". */
+async function confirmed(page: Page): Promise<"sent" | "robot" | "none"> {
   for (let i = 0; i < 10; i++) {
     const text = await page.locator("body").innerText().catch(() => "");
-    if (CONFIRM_RE.test(text)) return true;
+    if (CONFIRM_RE.test(text)) return "sent";
+    if (await robotCheck(page)) return "robot";
     await page.waitForTimeout(1500);
   }
-  return false;
+  return "none";
+}
+
+/** A visible reCAPTCHA / hCaptcha / Turnstile challenge. We never solve these. */
+export async function robotCheck(page: Page): Promise<boolean> {
+  return page
+    .evaluate(() =>
+      Array.from(document.querySelectorAll("iframe")).some((f) => {
+        const src = f.src || "";
+        if (!/recaptcha\/api2\/bframe|recaptcha\/enterprise\/bframe|hcaptcha\.com.*(challenge|frame=challenge)|challenges\.cloudflare\.com/.test(src)) return false;
+        const r = f.getBoundingClientRect();
+        const st = getComputedStyle(f);
+        return r.width > 100 && r.height > 100 && st.visibility !== "hidden" && st.display !== "none";
+      }),
+    )
+    .catch(() => false);
 }
 
 async function tell(d: SubmitDeps, rec: JobRecord, text: string): Promise<void> {
@@ -131,7 +148,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         }
         if (stuck.length) {
           const names = [...new Set(stuck)].slice(0, 6).join(", ");
-          rec.result = { confirmation: "none", note: names };
+          rec.result = { confirmation: "none", note: `I could not fill *${names}* on the page.` };
           store.move(rec, "manual", `required boxes not filled: ${names}`);
           await tell(d, rec, `:raised_hand: Not sent: I could not fill *${names}* on the page. Press *Düzelt* on the message above: the page opens with everything else filled; finish the yellow boxes and press Submit there.`);
           continue;
@@ -145,7 +162,15 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         store.move(rec, "submitting");
         await d.persist(`submitting ${rec.id}`); // throws if the state cannot be pushed: nothing is clicked
         await btn.click({ timeout: 10000 });
-        if (await confirmed(page)) {
+        const res = await confirmed(page);
+        if (res === "robot") {
+          rec.result = { confirmation: "none", note: "The site showed a robot check (pick the pictures) when I pressed Submit, so it did not go." };
+          store.move(rec, "manual", "robot check after submit");
+          await page.screenshot({ path: join(cfg.root, `${rec.tailor?.pdfPath ?? rec.id}.after-submit.png`), fullPage: true }).catch(() => {});
+          await tell(d, rec, ":raised_hand: Not sent: the site showed a robot check when I pressed Submit. Press *Düzelt* on the message above: it opens filled in your Chrome; press Submit there.");
+          continue;
+        }
+        if (res === "sent") {
           store.move(rec, "submitted");
           ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: (d.now ?? new Date()).toISOString(), source: "autoapply" });
           ledger.save();

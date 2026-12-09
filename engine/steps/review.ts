@@ -189,7 +189,7 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
 export async function showOutcome(store: JobStore, slack: Slack, id: string): Promise<void> {
   const rec = store.all().find((r) => r.id === id);
   if (!rec?.slack) return;
-  const why = rec.result?.note ? `I could not fill *${rec.result.note}* on the page.` : "I could not finish it automatically.";
+  const why = rec.result?.note ?? "I could not finish it automatically.";
   const label: Record<string, string> = {
     submitted: ":white_check_mark: *Sent*",
     unsure: ":warning: *Maybe sent*, please check your email",

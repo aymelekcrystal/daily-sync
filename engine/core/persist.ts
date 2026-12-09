@@ -3,10 +3,12 @@ import { execFileSync } from "node:child_process";
 /** Commit the profile state and push; throws when the push fails (callers then do nothing irreversible). */
 export function gitPersist(root: string) {
   return async (why: string): Promise<void> => {
-    const git = (...a: string[]) => execFileSync("git", a, { cwd: root, stdio: "pipe" }).toString();
+    // identity on every call: a pull with --autostash commits a stash too
+    const id = ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com"];
+    const git = (...a: string[]) => execFileSync("git", [...id, ...a], { cwd: root, stdio: "pipe" }).toString();
     git("add", "profile");
     if (!git("status", "--porcelain", "profile").trim()) return;
-    git("-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "commit", "-q", "-m", `state: ${why}`);
+    git("commit", "-q", "-m", `state: ${why}`);
     for (let i = 0; i < 3; i++) {
       try {
         git("pull", "-q", "--rebase", "--autostash");
