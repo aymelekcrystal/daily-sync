@@ -1,15 +1,15 @@
 /** Read-only: open a page (clicking an "Application" tab when there is one) and print the HTML around given texts. Never submits. */
 import { chromium } from "playwright-core";
 import { emptyFields, fillField, readFields } from "../engine/forms/dom.js";
+import { openForm } from "../engine/forms/adapters.js";
 
 const [url, ...needles] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const page = await browser.newPage();
-await page.goto(url!, { waitUntil: "domcontentloaded", timeout: 45000 });
-await page.waitForTimeout(4000);
-const tab = page.getByRole("tab", { name: /^application$/i }).or(page.getByRole("link", { name: /^application$/i })).first();
-if (await tab.count()) await tab.click().catch(() => {});
+const reach = await openForm(page, url!); // same path prepare uses (Application tab / Apply button)
+console.log("reached:", JSON.stringify(reach), page.url());
 await page.waitForTimeout(3000);
+console.log("fields:", JSON.stringify((await readFields(page)).map((f) => [f.label, f.type, f.required])));
 for (const n of needles) {
   const fl = /^fill:(.+?)=(.+)$/.exec(n);
   if (fl) {
