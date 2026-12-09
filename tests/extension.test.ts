@@ -1,0 +1,63 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { chromium, type Browser } from "playwright-core";
+
+const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const run = existsSync(CHROME) ? describe : describe.skip;
+const page0 = "file://" + join(import.meta.dirname, "fixtures", "form-basic.html");
+const ext = (f: string) => readFileSync(join(import.meta.dirname, "..", "extension", f), "utf8");
+
+// the extension's page script with a fake chrome.runtime: queue, files and inbox are answered here
+const stub = (queue: unknown) => `
+  window.__inbox = [];
+  window.chrome = { runtime: {
+    onMessage: { addListener() {} },
+    sendMessage(msg, cb) {
+      setTimeout(() => {
+        if (msg.type === "queue") cb({ ok: true, data: ${JSON.stringify(queue)} });
+        else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
+        else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
+        else cb({ ok: true, data: null });
+      }, 5);
+    } } };`;
+
+run("chrome extension (page side)", () => {
+  let browser: Browser;
+  beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] }); }, 30000);
+  afterAll(async () => { await browser?.close(); });
+
+  it("fills the prepared job from the Düzelt link, attaches the resume, marks what is empty, learns on submit", async () => {
+    const queue = {
+      resumeStem: "Crystal_Aymelek",
+      jobs: [{ id: "greenhouse:acme:1", company: "Acme", title: "QA", url: "https://example.com/x", resume: "profile/state/pdf/x/Crystal_Aymelek_Resume.pdf",
+        items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Will you now or in the future require sponsorship?", answer: "No" }, { n: 3, label: "Are you legally authorized to work in the United States?", answer: "Yes" }] }],
+      bank: { "last name": "Aymelek", email: "a@b.c", "linkedin profile": "https://linkedin.com/in/x" },
+    };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0 + "#ds=" + encodeURIComponent("greenhouse:acme:1"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (document.getElementById("first_name") as HTMLInputElement).value === "Crystal", undefined, { timeout: 10000 });
+    await page.waitForTimeout(1500);
+    expect(await page.inputValue("#last_name")).toBe("Aymelek");
+    expect(await page.inputValue("#email")).toBe("a@b.c");
+    expect(await page.locator("#spons").inputValue()).toBe("No");
+    expect(await page.isChecked('input[name="auth"][value="1"]')).toBe(true);
+    expect(await page.evaluate(() => (document.getElementById("resume") as HTMLInputElement).files?.[0]?.name)).toBe("Crystal_Aymelek_Resume.pdf");
+    expect(await page.inputValue("#honey-pot")).toBe(""); // bot trap untouched
+    expect(await page.evaluate(() => document.querySelectorAll("[data-ds-mark]").length)).toBeGreaterThan(0); // "why" stays yellow
+    // she types the missing answer and presses Submit: the answer is learned (not sent: no confirmation page)
+    await page.fill("#why", "I like the product.");
+    await page.fill("#phone", "9195551234");
+    await page.click("text=Submit application");
+    await page.waitForFunction(() => (window as unknown as { __inbox: unknown[] }).__inbox.length > 0, undefined, { timeout: 20000 });
+    const inbox = await page.evaluate(() => (window as unknown as { __inbox: { sent: boolean; job: string; answers: { label: string; value: string }[] }[] }).__inbox[0]!);
+    expect(inbox.job).toBe("greenhouse:acme:1");
+    expect(inbox.sent).toBe(false);
+    expect(inbox.answers.map((a) => a.value)).toEqual(expect.arrayContaining(["I like the product.", "9195551234"]));
+    expect(inbox.answers.map((a) => a.value)).not.toContain("Crystal"); // ours, unchanged
+    await page.close();
+  }, 40000);
+});

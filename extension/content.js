@@ -1,0 +1,293 @@
+// Daily Sync extension, page side: finds the prepared application for this page, fills it (answers, tailored
+// resume, cover letter), marks what is still empty, and when she presses Submit, saves the answers she typed.
+(() => {
+  if (window.__dsLoaded) return;
+  window.__dsLoaded = true;
+
+  const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
+  const SUBMIT_RE = /^\s*(submit( application)?|apply( now)?|send( application)?|complete application|finish)\s*$/i;
+  const CONFIRM_RE = /thank you for (applying|your (application|interest))|application (has been |was )?(received|submitted)|we('ve| have) received your application|successfully (submitted|applied)/i;
+  const NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|licen[cs]e number|passport/i;
+  const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
+
+  const send = (msg) => new Promise((res) => chrome.runtime.sendMessage(msg, (r) => res(r || { ok: false, error: chrome.runtime.lastError?.message })));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const key = (l) => (l || "").toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  const words = (k) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
+  const norm = (t) => (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const el = (k) => document.querySelector(`[data-aa-key="${k}"]`);
+  const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+
+  let state = { job: null, data: null, filled: {}, fields: [], panel: null, learnSent: false };
+
+  function similar(k, keys) {
+    const a = words(k);
+    if (a.size < 2) return undefined;
+    let best, score = 0;
+    for (const x of keys) {
+      const b = words(x);
+      if (b.size < 2) continue;
+      const inter = [...a].filter((w) => b.has(w)).length;
+      const s = inter / new Set([...a, ...b]).size;
+      if (s > score) { best = x; score = s; }
+    }
+    return score >= 0.75 ? best : undefined;
+  }
+
+  function findJob(data) {
+    const m = /[#&]ds=([^&]+)/.exec(location.hash);
+    if (m) {
+      const id = decodeURIComponent(m[1]);
+      const j = data.jobs.find((x) => x.id === id);
+      if (j) { try { sessionStorage.setItem("ds-job", id); } catch (e) {} return j; }
+    }
+    let saved = null;
+    try { saved = sessionStorage.getItem("ds-job"); } catch (e) {}
+    if (saved) { const j = data.jobs.find((x) => x.id === saved); if (j) return j; }
+    const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
+    return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch (e) { return false; } }) || null;
+  }
+
+  function answerFor(f) {
+    const job = state.job;
+    if (job) {
+      const it = job.items.find((i) => key(i.label) === key(f.label));
+      if (it && it.answer != null && !/^tailored resume|^cover letter written/.test(it.answer)) return it.answer;
+    }
+    const bank = state.data.bank || {};
+    const k = key(f.label);
+    if (bank[k] != null) return bank[k];
+    const s = similar(k, Object.keys(bank));
+    return s ? bank[s] : undefined;
+  }
+
+  function setNative(e, v) {
+    const proto = e.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const d = Object.getOwnPropertyDescriptor(proto, "value");
+    d && d.set ? d.set.call(e, v) : (e.value = v);
+    e.dispatchEvent(new Event("input", { bubbles: true }));
+    e.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function pick(options, want) {
+    const w = norm(want);
+    return options.find((o) => norm(o.t) === w) || options.find((o) => norm(o.t).startsWith(w)) || options.find((o) => w && norm(o.t).includes(w)) || options.find((o) => /^yes|^no/.test(w) && norm(o.t).startsWith(w.slice(0, 2) === "ye" ? "yes" : "no"));
+  }
+
+  async function fillCombo(e, v) {
+    const control = e.closest('[class*="control"]') || e.parentElement;
+    e.focus();
+    control && control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    setNative(e, v);
+    for (let i = 0; i < 10; i++) {
+      await sleep(250);
+      const opts = [...document.querySelectorAll(OPTION)].filter(visible).map((o) => ({ o, t: o.innerText }));
+      const hit = pick(opts, v);
+      if (hit) {
+        hit.o.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+        hit.o.click();
+        return true;
+      }
+    }
+    e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    return false;
+  }
+
+  async function attach(input, path, name) {
+    const r = await send({ type: "file", path });
+    if (!r.ok) return false;
+    const bin = atob(r.data);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const dt = new DataTransfer();
+    dt.items.add(new File([bytes], name, { type: "application/pdf" }));
+    input.files = dt.files;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  async function fillOne(f) {
+    const e = el(f.key);
+    if (f.type === "file") {
+      if (!e || !state.job) return false;
+      if (/cover/i.test(f.label)) return state.job.cover ? attach(e, state.job.cover, state.job.cover.split("/").pop()) : false;
+      if (/resume|cv/i.test(f.label) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
+      return false;
+    }
+    if (NEVER.test(f.label)) return false;
+    const v = answerFor(f);
+    if (v == null || v === "") return false;
+    if (f.optionKeys) {
+      const opts = Object.entries(f.optionKeys).map(([t, k]) => ({ t, k }));
+      const want = String(v).split(/,\s*/);
+      let any = false;
+      for (const w of want) {
+        const o = pick(opts, w);
+        const x = o && el(o.k);
+        if (x && !x.checked) { x.click(); any = true; } else if (x) any = true;
+      }
+      return any;
+    }
+    if (!e) return false;
+    if (f.combobox) return fillCombo(e, String(v));
+    if (e.tagName === "SELECT") {
+      const o = pick([...e.options].map((o) => ({ o, t: o.text })), String(v));
+      if (!o) return false;
+      e.value = o.o.value;
+      e.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }
+    if (f.type === "checkbox") { if (/^(true|yes)$/i.test(String(v)) && !e.checked) e.click(); return true; }
+    if ((e.value || "").trim()) return true; // never overwrite what is already there
+    setNative(e, String(v));
+    return true;
+  }
+
+  function isEmpty(f) {
+    const e = el(f.key);
+    if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => el(k) && el(k).checked);
+    if (!e) return false;
+    if (f.type === "file") return !(e.files && e.files.length);
+    if (f.combobox) {
+      const box = e.closest('[class*="control"]') || e.parentElement;
+      const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
+      return !v && !(e.value || "").trim();
+    }
+    if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return !e.value || (o && /^(select|choose|please|--)/i.test(o.text.trim())); }
+    if (f.type === "checkbox") return !e.checked;
+    return !(e.value || "").trim();
+  }
+
+  function valueOf(f) {
+    const e = el(f.key);
+    if (f.optionKeys) return Object.entries(f.optionKeys).filter(([, k]) => el(k) && el(k).checked).map(([t]) => t).join(", ");
+    if (!e || f.type === "file") return "";
+    if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
+    if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return o && !/^(select|choose|please|--)/i.test(o.text.trim()) ? o.text.trim() : ""; }
+    if (f.type === "checkbox") return "";
+    return (e.value || "").trim();
+  }
+
+  async function fill() {
+    let fields = [];
+    for (let i = 0; i < 20; i++) {
+      fields = self.__dsRead();
+      if (fields.length >= 2) break;
+      await sleep(1000);
+    }
+    state.fields = fields;
+    if (fields.length < 2) {
+      if (window.top !== window) return;
+      return panel(document.querySelector("iframe") ? "If the form is inside the page frame it is being filled there. Otherwise press Apply on the page, then <b>Fill</b>." : "No form on this page yet. Press Apply on the page, then <b>Fill</b>.");
+    }
+    let done = 0;
+    for (const f of fields) {
+      try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch (e) {}
+    }
+    await sleep(500);
+    fields = self.__dsRead();
+    state.fields = fields;
+    const empty = fields.filter((f) => f.required && isEmpty(f));
+    document.querySelectorAll("[data-ds-mark]").forEach((x) => { x.style.outline = ""; x.removeAttribute("data-ds-mark"); });
+    for (const f of empty) {
+      const e = el(f.key) || (f.optionKeys && el(Object.values(f.optionKeys)[0]));
+      if (e) { const t = e.closest("fieldset, [class*='field'], [class*='question']") || e; t.style.outline = "3px solid #f5c400"; t.setAttribute("data-ds-mark", "1"); }
+    }
+    const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
+    panel(`Filled ${done} of ${fields.length}.${left}`);
+    watchSubmit();
+  }
+
+  const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+  function panel(html) {
+    if (window.top !== window) return; // one panel, in the top page
+    if (!state.panel) {
+      const host = document.createElement("div");
+      host.style.cssText = "position:fixed;top:12px;right:12px;z-index:2147483647";
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = `<style>.b{font:13px system-ui;background:#fff;color:#111;border:2px solid #1f3a6b;border-radius:10px;padding:10px 12px;width:290px;box-shadow:0 4px 16px #0003}.h{font-weight:600;color:#1f3a6b;margin-bottom:4px}button,a{font:12px system-ui;margin:6px 4px 0 0;padding:4px 8px;border:1px solid #1f3a6b;border-radius:6px;background:#eef2fa;color:#1f3a6b;cursor:pointer;text-decoration:none;display:inline-block}</style><div class="b"><div class="h"></div><div class="m"></div><div class="a"></div></div>`;
+      document.documentElement.appendChild(host);
+      state.panel = root;
+      const a = root.querySelector(".a");
+      const mk = (label, fn) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; a.appendChild(b); };
+      mk("Fill", () => fill());
+      if (state.job && state.job.resume) mk("Resume PDF", () => download(state.job.resume, `${state.data.resumeStem}_Resume.pdf`));
+      if (state.job && state.job.cover) mk("Cover letter", () => download(state.job.cover, state.job.cover.split("/").pop()));
+      mk("Close", () => host.remove());
+    }
+    state.panel.querySelector(".h").textContent = state.job ? `Daily Sync · ${state.job.company}` : "Daily Sync";
+    state.panel.querySelector(".m").innerHTML = html;
+  }
+
+  async function download(path, name) {
+    const r = await send({ type: "file", path });
+    if (!r.ok) return;
+    const a = document.createElement("a");
+    a.href = "data:application/pdf;base64," + r.data;
+    a.download = name;
+    a.click();
+  }
+
+  // Submit pressed: remember what she typed (and, once the page confirms, that it was sent)
+  function watchSubmit() {
+    if (state.watching) return;
+    state.watching = true;
+    document.addEventListener("click", (ev) => {
+      const b = ev.target && ev.target.closest && ev.target.closest('button, input[type="submit"], [role="button"], a');
+      if (!b) return;
+      const t = (b.innerText || b.value || b.getAttribute("aria-label") || "").trim();
+      if (b.type === "submit" || SUBMIT_RE.test(t)) onSubmit();
+    }, true);
+    document.addEventListener("submit", () => onSubmit(), true);
+  }
+
+  async function onSubmit() {
+    if (state.learnSent) return;
+    const fields = self.__dsRead();
+    const answers = [];
+    for (const f of fields) {
+      if (f.type === "file" || NEVER.test(f.label)) continue;
+      const v = valueOf(f);
+      if (!v || v.length > 500) continue;
+      const k = key(f.label);
+      if (state.filled[k] === v) continue; // ours, unchanged
+      answers.push({ label: f.label, key: k, value: v });
+    }
+    const startUrl = location.href;
+    // wait for the site to confirm before telling the system it was sent
+    let sent = false;
+    for (let i = 0; i < 15 && !sent; i++) {
+      await sleep(1000);
+      sent = CONFIRM_RE.test(document.body.innerText || "") || (location.href !== startUrl && self.__dsRead().length < 2);
+    }
+    if (!sent && !answers.length) return;
+    state.learnSent = sent;
+    const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, answers } });
+    panel(r.ok ? (sent ? "Sent. Saved as applied" + (answers.length ? ` and learned ${answers.length} new answer(s).` : ".") : `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).`) : `Could not save: ${esc(r.error)}`);
+  }
+
+  async function start(force) {
+    const r = await send({ type: "queue", force: !!force });
+    if (!r.ok) { if (force) panel(`Not connected: ${esc(r.error)}. Open the extension options.`); return; }
+    state.data = r.data;
+    state.job = findJob(r.data);
+    // embedded forms (iframes on company sites) belong to the job the top page found
+    if (window.top === window && state.job) send({ type: "tabjob", id: state.job.id });
+    if (window.top !== window && !state.job) {
+      for (let i = 0; i < 5 && !state.job; i++) {
+        const t = await send({ type: "tabjob?" });
+        if (t.ok && t.data) state.job = r.data.jobs.find((j) => j.id === t.data) || null;
+        if (!state.job) await sleep(1000);
+      }
+    }
+    if (state.job || force) {
+      if (window.top === window) panel(state.job ? "Filling..." : "Filling from your saved answers...");
+      fill();
+    }
+  }
+
+  chrome.runtime.onMessage.addListener((m) => { if (m.type === "fill-now") start(true); });
+  start(false);
+})();

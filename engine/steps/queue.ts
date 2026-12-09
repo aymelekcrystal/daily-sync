@@ -55,6 +55,8 @@ const Inbox = z.object({
   job: z.string().default(""),
   url: z.string().default(""),
   submittedAt: z.string(),
+  /** true only when the site showed its confirmation after she pressed Submit */
+  sent: z.boolean().default(false),
   answers: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
 });
 
@@ -78,7 +80,7 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
         learned[questionKey(a.label)] = v;
       }
       const rec = store.all().find((r) => r.id === m.job);
-      if (rec && ["posted", "approved", "manual"].includes(rec.state)) {
+      if (m.sent && rec && ["posted", "approved", "manual"].includes(rec.state)) {
         if (rec.state === "posted" || rec.state === "approved") store.move(rec, "manual", "she finished it in her browser");
         store.move(rec, "submitted", "sent by her (extension)");
         ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: m.submittedAt, source: "manual" });

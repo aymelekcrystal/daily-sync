@@ -16,7 +16,7 @@ export interface PageField extends Question {
 }
 
 /** Runs in the page. Kept dependency free: Playwright serializes it. */
-function readInPage(): PageField[] {
+export function readInPage(): PageField[] {
   const out: PageField[] = [];
   let n = 0;
   const clean = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
