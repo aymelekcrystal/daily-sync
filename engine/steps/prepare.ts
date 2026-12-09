@@ -196,6 +196,21 @@ export async function redraftStep(cfg: Config, store: JobStore, llm: Llm, onChan
   let n = 0;
   for (const rec of store.inState("posted", "manual")) {
     const items = rec.form?.items ?? [];
+    // answers added to the rules or learned since the job was prepared (e.g. "over the age of 18")
+    let answered = false;
+    for (const i of items) {
+      if (i.answer !== undefined || i.type === "file") continue;
+      const q = rec.form?.questions.find((x) => x.label === i.label) ?? { key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required };
+      const a = answerFor(q, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now: new Date() });
+      if (a.kind === "value") {
+        Object.assign(i, { answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, need: undefined });
+        answered = true;
+      }
+    }
+    if (answered) {
+      store.save(rec);
+      await onChange(rec.id);
+    }
     const open = items.filter((i) => i.answer === undefined && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
     if (!open.length || !rec.description.trim()) continue;
     const drafts = await draftAnswers(llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText, examples).catch(() => [] as (string | undefined)[]);
