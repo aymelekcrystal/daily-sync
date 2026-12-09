@@ -18,7 +18,7 @@ import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
-import { actionStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
+import { actionStep, expireStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { mailStep } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -48,6 +48,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     if (slack) {
       await processInbox(cfg, store, slack); // what she sent herself from the browser
       await pollStep(cfg, store, slack);
+      await expireStep(cfg, store, slack);
       await persist("poll");
       await submitStep(cfg, store, { slack, persist });
       await persist("submit");

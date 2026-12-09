@@ -174,6 +174,24 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
   await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":x: Skipped (Atla)")).catch(() => {});
 }
 
+/** Reviews (and do-it-yourself jobs) she has not touched for `expireDays` close by themselves: the posting is
+ *  likely gone and #applications stays short. The message says so and loses its buttons. */
+export async function expireStep(cfg: Config, store: JobStore, slack: Slack, now = new Date()): Promise<number> {
+  const days = cfg.profile.limits.expireDays;
+  if (!days) return 0;
+  let n = 0;
+  for (const rec of store.inState("posted", "manual")) {
+    const since = Date.parse(rec.history.findLast((h) => h.state === "posted")?.at ?? rec.history.at(-1)?.at ?? "");
+    if (!(now.getTime() - since > days * 86_400_000)) continue;
+    store.move(rec, "skipped", `expired after ${days} days`, now);
+    if (rec.slack && !rec.slack.applied)
+      await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), `:hourglass: Closed: not sent or skipped within ${days} days.`)).catch(() => {});
+    n++;
+  }
+  if (n) log.info("expired", { jobs: n });
+  return n;
+}
+
 /** Rewrite a waiting review message in place (current text and buttons), keeping its thread. */
 export async function refreshMessage(store: JobStore, slack: Slack, id: string): Promise<void> {
   const rec = store.inState("posted").find((r) => r.id === id);

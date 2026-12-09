@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../engine/core/config.js";
 import { JobStore } from "../engine/core/store.js";
-import { pollStep } from "../engine/steps/review.js";
+import { expireStep, pollStep } from "../engine/steps/review.js";
 import type { Slack, SlackMessage } from "../engine/slack/client.js";
 import { root } from "./helpers.js";
 
@@ -54,5 +54,19 @@ describe("review poll", () => {
     const f = fake([{ name: "x", users: [ME], count: 1 }], []);
     expect((await pollStep(cfg, store, f.s)).skipped).toBe(1);
     expect(store.inState("skipped")).toHaveLength(1);
+  });
+});
+
+describe("expire", () => {
+  it("closes reviews left alone past expireDays, keeps fresh ones", async () => {
+    const { cfg, store } = setup();
+    const updates: string[] = [];
+    const s = { update: async (_c: string, _t: string, _x: string, b: unknown[]) => { updates.push(JSON.stringify(b)); } } as unknown as Slack;
+    const posted = Date.parse(store.get("g:a:1")!.history.at(-1)!.at);
+    expect(await expireStep(cfg, store, s, new Date(posted + 6 * 86_400_000))).toBe(0);
+    expect(await expireStep(cfg, store, s, new Date(posted + 8 * 86_400_000))).toBe(1);
+    expect(store.get("g:a:1")!.state).toBe("skipped");
+    expect(updates[0]).toContain("Closed: not sent or skipped within 7 days");
+    expect(updates[0]).not.toContain("ds_skip");
   });
 });

@@ -38,6 +38,8 @@ export const ProfileSchema = z.object({
     /** Stop new work past this many Actions minutes in the month. */
     minutesStop: z.number().int().positive(),
     maxAgeDays: z.number().int().positive(),
+    /** Reviews she has not touched (no send, no Atla) close by themselves after this many days; 0 = never. */
+    expireDays: z.number().int().nonnegative().default(7),
   }),
   tailor: z
     .object({
