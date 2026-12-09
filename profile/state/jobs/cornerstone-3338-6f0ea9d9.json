@@ -1,6 +1,6 @@
 {
  "id": "cornerstone:3338",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "cornerstone:3338",
   "ats": "cornerstone",
@@ -99,6 +99,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:19:57.868Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:20:00.078Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -115,7 +120,7 @@
  },
  "form": {
   "ats": "cornerstone",
-  "url": "https://cod.csod.com/ux/ats/careersite/4/home/requisition/3338?c=cod",
+  "url": "https://cod.csod.com/ux/ats/careersite/4/requisition/3338/application?c=cod&jobboardid=0#1",
   "fieldsHash": "",
   "questions": [],
   "items": [],

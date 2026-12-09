@@ -1,6 +1,6 @@
 {
  "id": "catsone:16879514",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "catsone:16879514",
   "ats": "catsone",
@@ -99,6 +99,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:19:57.527Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:20:00.078Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -114,7 +119,7 @@
  },
  "form": {
   "ats": "catsone",
-  "url": "https://newgentechnologies.catsone.com/careers/52695/jobs/16879514",
+  "url": "https://newgentechnologies.catsone.com/careers/52695/jobs/16879514-Test-Automation-Engineer/apply",
   "fieldsHash": "",
   "questions": [],
   "items": [],

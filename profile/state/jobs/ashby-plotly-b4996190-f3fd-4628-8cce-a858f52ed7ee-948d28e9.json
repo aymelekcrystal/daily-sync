@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -99,6 +99,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:19:54.132Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:20:00.078Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -230,7 +235,7 @@
     "type": "textarea",
     "label": "Why are you interested in joining Plotly?",
     "required": true,
-    "answer": "Plotly's focus on software that has to earn trust inside customers' own Kubernetes clusters, through Dash Enterprise, is what draws me in. For more than seven years I have worked on test automation, and today I architect a TypeScript and Playwright framework, run suites in Jenkins CI/CD, and apply AI powered self-healing to diagnose flaky tests. I want to move from supporting releases to building the tooling itself, and a role centered on agentic CI and code review fits that goal. I also enjoy mentoring other engineers on test design and debugging, and I would like to help raise quality standards at a company whose open-source libraries so many developers rely on.",
+    "answer": "Plotly's focus on software that has to earn trust inside customers' own Kubernetes clusters, through Dash Enterprise, is what drew me to this role. My 7+ years in QA automation have been about keeping releases reliable, from building Playwright and TypeScript frameworks at Teladoc to wiring suites into Jenkins CI/CD and diagnosing flaky tests with AI powered self-healing. I want to move further toward building the automation itself, and the idea of agentic CI and code review tooling for Dash and the open-source libraries is exactly that step. I also enjoy mentoring other engineers on testing, and I like that this role asks for it alongside hands-on code.",
     "drafted": true
    }
   ]
