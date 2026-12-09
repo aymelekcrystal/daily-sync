@@ -183,6 +183,14 @@
     "label": "Resume",
     "required": true,
     "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "label": "Describe how your skills, education, and professional experience meets the minimum qualifications described in this job posting",
+    "type": "textarea",
+    "required": false,
+    "answer": "I hold a Bachelor of Science from Hacettepe University and have worked in QA since May 2019, which is more than seven years, moving from manual testing at Affirm to automation roles at Pendo, Allstate and now Teladoc. In the implementation side of that work, I architect and maintain a TypeScript and Playwright framework at Teladoc, built a Selenium framework for high-risk workflows at Pendo, and enhanced a shared framework used by several product teams at Allstate. I also mentor QA engineers, write test strategies and traceability matrices from Jira requirements, and own QA from planning through defect tracking and reporting, which matches the test plan and stakeholder work in this posting. For the JavaScript requirement, I write TypeScript and JavaScript automation daily, use GitHub for branching, and run suites through Jenkins CI/CD. Python is part of my skill set, though most of my automation has been in Java and TypeScript, and my web testing has been through Playwright and Selenium rather than building tests around React, Vue or Angular specifically.",
+    "drafted": true
    }
   ],
   "coverPath": "profile/state/pdf/bamboohr_calbright_265/Crystal_Aymelek_Calbright_Cover_Letter.pdf"
