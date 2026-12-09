@@ -1,33 +1,96 @@
 /**
  * Entry point. Usage: tsx engine/run.ts <step> [--dry-run]
- * Steps run in the order the schedule gives them; each step only touches jobs in its own input state,
- * so a crashed run simply continues next time.
+ *   run     the scheduled run: poll Slack -> submit approved -> pick -> tailor -> prepare -> post
+ *   pick | tailor | prepare | post | poll | submit   one step
+ * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
 import { join } from "node:path";
-import { loadConfig } from "./core/config.js";
+import { loadConfig, type Config } from "./core/config.js";
 import { log } from "./core/log.js";
+import { gitPersist } from "./core/persist.js";
 import { JobStore } from "./core/store.js";
-import { pickStep } from "./steps/pick.js";
-import { tailorStep } from "./steps/tailor.js";
+import { MinutesGuard } from "./guards/minutes.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
+import { Slack } from "./slack/client.js";
+import { pickStep } from "./steps/pick.js";
+import { prepareStep } from "./steps/prepare.js";
+import { pollStep, postStep } from "./steps/review.js";
+import { submitStep } from "./steps/submit.js";
+import { tailorStep } from "./steps/tailor.js";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const step = args.find((a) => !a.startsWith("--")) ?? "help";
 
+const claude = (cfg: Config) => {
+  if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
+  return new ClaudeCli({ models: cfg.profile.tailor.models });
+};
+
+async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
+  const t0 = Date.now();
+  const persist = gitPersist(cfg.root);
+  const minutes = new MinutesGuard(join(cfg.profileDir, "state"));
+  const slack = cfg.profile.slack && process.env.SLACK_BOT_TOKEN ? new Slack() : undefined;
+  try {
+    if (slack) {
+      await pollStep(cfg, store, slack);
+      await persist("poll");
+      await submitStep(cfg, store, { slack, persist });
+      await persist("submit");
+    }
+    if (!slack) {
+      log.warn("Slack is not set up yet: no new jobs are prepared (nothing could be reviewed)");
+      return;
+    }
+    if (minutes.over(cfg.profile.limits.minutesStop)) {
+      log.warn("minutes guard: no new work this month", { used: minutes.used });
+      if (minutes.shouldWarn(cfg.profile.limits.minutesStop))
+        await slack.post(cfg.profile.slack!.applications, `:hourglass: This month's free run minutes are almost used up (${minutes.used}). I will only send what you approve until next month.`);
+      return;
+    }
+    await pickStep(cfg, store, { dryRun: false });
+    await persist("pick");
+    await tailorStep(cfg, store, claude(cfg));
+    await persist("tailor");
+    await prepareStep(cfg, store);
+    await persist("prepare");
+    await postStep(cfg, store, slack);
+    await persist("post");
+  } finally {
+    minutes.add(Date.now() - t0 + 60_000); // + setup time before node starts
+    await persist("minutes").catch((e: unknown) => log.error("final state push failed", { error: (e as Error).message.slice(0, 120) }));
+  }
+}
+
 async function main(): Promise<void> {
   const cfg = loadConfig();
   const store = new JobStore(join(cfg.profileDir, "state"));
+  const slack = () => new Slack();
   switch (step) {
+    case "run":
+      await scheduledRun(cfg, store);
+      break;
     case "pick":
       await pickStep(cfg, store, { dryRun });
       break;
     case "tailor":
-      if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
-      await tailorStep(cfg, store, new ClaudeCli({ models: cfg.profile.tailor.models }));
+      await tailorStep(cfg, store, claude(cfg));
+      break;
+    case "prepare":
+      await prepareStep(cfg, store);
+      break;
+    case "post":
+      await postStep(cfg, store, slack());
+      break;
+    case "poll":
+      await pollStep(cfg, store, slack());
+      break;
+    case "submit":
+      await submitStep(cfg, store, { slack: slack(), persist: gitPersist(cfg.root) });
       break;
     default:
-      console.log("steps: pick, tailor");
+      console.log("steps: run, pick, tailor, prepare, post, poll, submit");
   }
 }
 
