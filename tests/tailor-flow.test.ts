@@ -66,6 +66,27 @@ describe("full tailoring with a scripted model", () => {
     expect(r.resume.summary).toMatch(/^Junior SDET with 7\+ years/);
   });
 
+  it("a repair round that makes things worse is undone", async () => {
+    let bad = "";
+    const m = new ScriptedLlm([
+      [/^Analyze this job posting/, () => M.analysis],
+      [/^You write the 3 sentence summary/, () => M.summary],
+      [/^You are tailoring the experience bullets/, () => M.bullets],
+      [/^Fix this resume summary/, () => M.summary.final],
+      [/^You are polishing a tailored resume/, (p) => {
+        // copy bullet 0 over bullets 1..3: more repeats than before
+        const first = /\n0: \[[^\]]*\] (.*)/.exec(p)![1]!;
+        bad = first;
+        return { fixes: [1, 2, 3].map((i) => ({ i, text: first })) };
+      }],
+      [/^Rewrite each listed resume bullet/, () => ({ bullets: [] })],
+    ]);
+    const r = await tailor(m, { jd: JD, company: "Topstep", title: "Junior SDET", base: base(), learn: learned(), bank: bank(), header, usePlan: false });
+    const teladoc = r.resume.jobs[0]!.bullets;
+    expect(bad).not.toBe("");
+    expect(teladoc.filter((b) => b === teladoc[0]).length).toBe(1);
+  });
+
   it("a rate limit stops the tailoring and is thrown to the caller", async () => {
     const { RateLimited } = await import("../engine/llm/llm.js");
     const m = new ScriptedLlm([[/./, () => { throw new RateLimited(); }]]);

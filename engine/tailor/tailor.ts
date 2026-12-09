@@ -113,15 +113,27 @@ export async function composeSummary(llm: Llm, s: Session, given?: SummaryReply)
   return best ?? "";
 }
 
-/** fixRepetition + ensureMustInBullets + forceMissingIntoSkills from the page; at most 2 rounds. */
-export async function repair(llm: Llm, s: Session, round: number): Promise<void> {
-  const probs = s.findProblems();
-  const miss = s.missingTerms();
+/** Count of every open bullet issue, used to keep only repairs that help. */
+function issueCount(s: Session): number {
+  let n = 0;
+  for (const v of s.findProblems().values()) n += v.length;
+  return n + s.missingTerms().length + s.mustMissingInBullets().length + s.pendoToolGap().length + s.coverageNeed().length;
+}
+
+/**
+ * fixRepetition + ensureMustInBullets + forceMissingIntoSkills from the page, at most 3 rounds.
+ * Round 1 uses the quick model, later rounds the writing model (the side-by-side showed the quick model often
+ * leaves repeats). A round that makes things worse is undone; rounds stop when nothing improves.
+ */
+export async function repair(llm: Llm, s: Session, round: number, maxRounds = 3): Promise<void> {
   s.enforceAiInCode();
   s.syncBulletTools();
-  if (!probs.size && !miss.length && !s.mustMissingInBullets().length && !s.pendoToolGap().length && !s.coverageNeed().length) return;
+  const before = issueCount(s);
+  if (!before) return;
+  const probs = s.findProblems();
   const live = s.picks.slice();
-  const res = await json<{ fixes?: { i: number; text: string }[] }>(llm, repairPrompt(s, probs), "quick");
+  const saved = live.map((p) => p.text);
+  const res = await json<{ fixes?: { i: number; text: string }[] }>(llm, repairPrompt(s, probs), round === 1 ? "quick" : "write");
   for (const f of res?.fixes ?? []) {
     const p = live[Number(f.i)];
     if (p && f.text) s.setText(p, String(f.text));
@@ -130,7 +142,16 @@ export async function repair(llm: Llm, s: Session, round: number): Promise<void>
   s.forceMissingIntoSkills();
   s.enforceAiInCode();
   s.syncBulletTools();
-  if (round === 1 && s.findProblems().size) return repair(llm, s, 2);
+  const after = issueCount(s);
+  if (after > before) {
+    live.forEach((p, i) => s.setText(p, saved[i]!)); // this round made it worse: keep the earlier text
+    s.syncBulletTools();
+    log.info("repair round undone", { round, before, after });
+    if (round === 1 && round < maxRounds) return repair(llm, s, round + 1, maxRounds); // still give the writing model a try
+    return;
+  }
+  if (after && after < before && round < maxRounds) return repair(llm, s, round + 1, maxRounds);
+  if (after && round === 1 && round < maxRounds) return repair(llm, s, round + 1, maxRounds);
 }
 
 /** Every must have tool in a Teladoc or Allstate bullet, and also in a Pendo bullet (6.35, 6.36). */
