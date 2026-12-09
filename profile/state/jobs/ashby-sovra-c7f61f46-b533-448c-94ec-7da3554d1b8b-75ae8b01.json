@@ -1,6 +1,6 @@
 {
  "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
   "ats": "ashby",
@@ -128,6 +128,11 @@
    "state": "tailored",
    "at": "2026-12-09T17:05:19.577Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T17:06:01.761Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -147,47 +152,67 @@
  "form": {
   "ats": "ashby",
   "url": "https://jobs.ashbyhq.com/sovra/c7f61f46-b533-448c-94ec-7da3554d1b8b/application",
-  "fieldsHash": "4c954a2eb425cdce",
+  "fieldsHash": "6e8f44c1623fef47",
   "questions": [
    {
     "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you now or in the future require sponsorship for work authorization?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
     "label": "resume",
     "type": "file",
     "required": false
    },
    {
-    "key": "f1",
+    "key": "f5",
     "label": "Name",
     "type": "text",
     "required": true
    },
    {
-    "key": "f2",
+    "key": "f6",
     "label": "Email",
     "type": "email",
     "required": true
    },
    {
-    "key": "f3",
+    "key": "f7",
     "label": "Resume",
     "type": "file",
     "required": true
    },
    {
-    "key": "f4",
+    "key": "f8",
     "label": "Location",
     "type": "select",
-    "required": false,
+    "required": true,
     "options": []
    },
    {
-    "key": "f5",
+    "key": "f9",
     "label": "What are your targets for Total Cash Compensation (base salary + bonus)? Note that not all roles offer a bonus",
     "type": "number",
     "required": true
    },
    {
-    "key": "f6",
+    "key": "f10",
     "label": "Gender",
     "type": "radio",
     "required": false,
@@ -198,7 +223,7 @@
     ]
    },
    {
-    "key": "f9",
+    "key": "f13",
     "label": "Race",
     "type": "radio",
     "required": false,
@@ -214,7 +239,7 @@
     ]
    },
    {
-    "key": "f17",
+    "key": "f21",
     "label": "Veteran Status",
     "type": "radio",
     "required": false,
@@ -228,13 +253,31 @@
   "items": [
    {
     "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship for work authorization?",
+    "required": true,
+    "answer": "No",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 3,
     "type": "file",
     "label": "resume",
     "required": false,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 2,
+    "n": 4,
     "type": "text",
     "label": "Name",
     "required": true,
@@ -242,7 +285,7 @@
     "standard": false
    },
    {
-    "n": 3,
+    "n": 5,
     "type": "email",
     "label": "Email",
     "required": true,
@@ -250,22 +293,22 @@
     "standard": false
    },
    {
-    "n": 4,
+    "n": 6,
     "type": "file",
     "label": "Resume",
     "required": true,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 5,
+    "n": 7,
     "type": "select",
     "label": "Location",
-    "required": false,
+    "required": true,
     "answer": "Raleigh, NC",
     "standard": false
    },
    {
-    "n": 6,
+    "n": 8,
     "type": "number",
     "label": "What are your targets for Total Cash Compensation (base salary + bonus)? Note that not all roles offer a bonus",
     "required": true,
@@ -273,7 +316,7 @@
     "standard": false
    },
    {
-    "n": 7,
+    "n": 9,
     "type": "radio",
     "label": "Gender",
     "required": false,
@@ -281,7 +324,7 @@
     "standard": true
    },
    {
-    "n": 8,
+    "n": 10,
     "type": "radio",
     "label": "Race",
     "required": false,
@@ -289,7 +332,7 @@
     "standard": true
    },
    {
-    "n": 9,
+    "n": 11,
     "type": "radio",
     "label": "Veteran Status",
     "required": false,

@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -128,6 +128,11 @@
    "state": "tailored",
    "at": "2026-12-09T17:05:18.913Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T17:06:01.761Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -146,124 +151,134 @@
  "form": {
   "ats": "ashby",
   "url": "https://jobs.ashbyhq.com/rwazi/5bd84902-9aca-48b4-9cfe-ac06fd66240c/application",
-  "fieldsHash": "2ba3dd5807cc9427",
+  "fieldsHash": "2d90160a31fef387",
   "questions": [
    {
     "key": "f0",
+    "label": "May we contact references, including a manager from your most recent role?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
     "label": "resume",
     "type": "file",
     "required": false
    },
    {
-    "key": "f1",
+    "key": "f3",
     "label": "Full Name",
     "type": "text",
     "required": true
    },
    {
-    "key": "f2",
+    "key": "f4",
     "label": "Email",
     "type": "email",
     "required": true
    },
    {
-    "key": "f3",
+    "key": "f5",
     "label": "LinkedIn",
     "type": "text",
     "required": true
    },
    {
-    "key": "f4",
+    "key": "f6",
     "label": "Other Portfolio Link",
     "type": "text",
     "required": false
    },
    {
-    "key": "f5",
+    "key": "f7",
     "label": "Resume",
     "type": "file",
     "required": false
    },
    {
-    "key": "f6",
+    "key": "f8",
     "label": "What was the problem?",
     "type": "textarea",
     "required": true
    },
    {
-    "key": "f7",
+    "key": "f9",
     "label": "What did you specifically do?",
     "type": "textarea",
     "required": true
    },
    {
-    "key": "f8",
+    "key": "f10",
     "label": "What measurable outcome did it produce?",
     "type": "textarea",
     "required": true
    },
    {
-    "key": "f9",
+    "key": "f11",
     "label": "If you were removed from that system today, what would materially degrade?",
     "type": "textarea",
     "required": true
    },
    {
-    "key": "f10",
+    "key": "f12",
     "label": "Provide any evidence of exceptional ability",
     "type": "textarea",
     "required": true
    },
    {
-    "key": "f11",
+    "key": "f13",
     "label": "Option A — First 30 Days",
     "type": "textarea",
     "required": false
    },
    {
-    "key": "f12",
+    "key": "f14",
     "label": "Option B — Fast Leverage",
     "type": "textarea",
     "required": false
    },
    {
-    "key": "f13",
+    "key": "f15",
     "label": "Option C — Problem Ownership",
     "type": "textarea",
     "required": false
    },
    {
-    "key": "f14",
+    "key": "f16",
     "label": "Option D — Operating Under Constraints",
     "type": "textarea",
     "required": false
    },
    {
-    "key": "f15",
+    "key": "f17",
     "label": "What is the minimum annual base compensation you would accept for this role",
     "type": "number",
     "required": true
    },
    {
-    "key": "f16",
+    "key": "f18",
     "label": "What base compensation would make this an easy 'yes' for you?",
     "type": "number",
     "required": true
    },
    {
-    "key": "f17",
+    "key": "f19",
     "label": "What is your current country, city, and timezone?",
     "type": "text",
     "required": true
    },
    {
-    "key": "f18",
+    "key": "f20",
     "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
     "type": "textarea",
     "required": false
    },
    {
-    "key": "f19",
+    "key": "f21",
     "label": "How do you weigh cash vs. equity?",
     "type": "radio",
     "required": false,
@@ -274,7 +289,7 @@
     ]
    },
    {
-    "key": "f22",
+    "key": "f24",
     "label": "If you were to receive an offer from us today, how soon can you start?",
     "type": "radio",
     "required": false,
@@ -291,13 +306,20 @@
   "items": [
    {
     "n": 1,
+    "type": "radio",
+    "label": "May we contact references, including a manager from your most recent role?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
     "type": "file",
     "label": "resume",
     "required": false,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 2,
+    "n": 3,
     "type": "text",
     "label": "Full Name",
     "required": true,
@@ -305,7 +327,7 @@
     "standard": false
    },
    {
-    "n": 3,
+    "n": 4,
     "type": "email",
     "label": "Email",
     "required": true,
@@ -313,7 +335,7 @@
     "standard": false
    },
    {
-    "n": 4,
+    "n": 5,
     "type": "text",
     "label": "LinkedIn",
     "required": true,
@@ -321,49 +343,49 @@
     "standard": false
    },
    {
-    "n": 5,
+    "n": 6,
     "type": "file",
     "label": "Resume",
     "required": false,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 6,
+    "n": 7,
     "type": "textarea",
     "label": "What was the problem?",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 7,
+    "n": 8,
     "type": "textarea",
     "label": "What did you specifically do?",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 8,
+    "n": 9,
     "type": "textarea",
     "label": "What measurable outcome did it produce?",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 9,
+    "n": 10,
     "type": "textarea",
     "label": "If you were removed from that system today, what would materially degrade?",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 10,
+    "n": 11,
     "type": "textarea",
     "label": "Provide any evidence of exceptional ability",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 11,
+    "n": 12,
     "type": "number",
     "label": "What is the minimum annual base compensation you would accept for this role",
     "required": true,
@@ -371,7 +393,7 @@
     "standard": false
    },
    {
-    "n": 12,
+    "n": 13,
     "type": "number",
     "label": "What base compensation would make this an easy 'yes' for you?",
     "required": true,
@@ -379,7 +401,7 @@
     "standard": false
    },
    {
-    "n": 13,
+    "n": 14,
     "type": "text",
     "label": "What is your current country, city, and timezone?",
     "required": true,
@@ -387,7 +409,7 @@
     "standard": false
    },
    {
-    "n": 14,
+    "n": 15,
     "type": "textarea",
     "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
     "required": false,

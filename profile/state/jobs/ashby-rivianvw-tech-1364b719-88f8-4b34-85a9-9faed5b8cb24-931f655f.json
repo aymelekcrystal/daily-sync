@@ -1,6 +1,6 @@
 {
  "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
   "ats": "ashby",
@@ -57,6 +57,11 @@
    "state": "tailored",
    "at": "2026-12-09T17:05:18.211Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T17:06:01.761Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -72,81 +77,91 @@
  "form": {
   "ats": "ashby",
   "url": "https://jobs.ashbyhq.com/rivianvw.tech/1364b719-88f8-4b34-85a9-9faed5b8cb24/application",
-  "fieldsHash": "24035400ff3cd23b",
+  "fieldsHash": "7f5c1508518a26d5",
   "questions": [
    {
     "key": "f0",
+    "label": "Is your most recent country of (1) citizenship or (2) permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
     "label": "resume",
     "type": "file",
     "required": false
    },
    {
-    "key": "f1",
+    "key": "f3",
     "label": "Name",
     "type": "text",
     "required": true
    },
    {
-    "key": "f2",
+    "key": "f4",
     "label": "Preferred first name",
     "type": "text",
     "required": false
    },
    {
-    "key": "f3",
+    "key": "f5",
     "label": "Email",
     "type": "email",
     "required": true
    },
    {
-    "key": "f4",
+    "key": "f6",
     "label": "Phone",
     "type": "phone",
     "required": true
    },
    {
-    "key": "f5",
+    "key": "f7",
     "label": "LinkedIn URL",
     "type": "url",
     "required": false
    },
    {
-    "key": "f6",
+    "key": "f8",
     "label": "Other website",
     "type": "url",
     "required": false
    },
    {
-    "key": "f7",
+    "key": "f9",
     "label": "Current or most recent employer",
     "type": "text",
     "required": true
    },
    {
-    "key": "f8",
+    "key": "f10",
     "label": "Resume",
     "type": "file",
     "required": true
    },
    {
-    "key": "f9",
+    "key": "f11",
     "label": "Location",
     "type": "select",
-    "required": false,
+    "required": true,
     "options": []
    },
    {
-    "key": "f10",
+    "key": "f12",
     "label": "Phone",
     "type": "radio",
-    "required": false,
+    "required": true,
     "options": [
      "Yes - I consent to receiving text messages",
      "No - I do not consent to receiving text messages"
     ]
    },
    {
-    "key": "f12",
+    "key": "f14",
     "label": "Are you currently authorized to work for any employer in the United States?",
     "type": "radio",
     "required": false,
@@ -157,7 +172,7 @@
     ]
    },
    {
-    "key": "f15",
+    "key": "f17",
     "label": "Will you now, or in the future, require employer immigration sponsorship (e.g., H-1B)?",
     "type": "radio",
     "required": false,
@@ -167,7 +182,7 @@
     ]
    },
    {
-    "key": "f17",
+    "key": "f19",
     "label": "Have you ever worked for RV Tech and/or Rivian, in any capacity, including as a contractor/contingent worker, or as an RV Tech VW Group Partner?",
     "type": "radio",
     "required": false,
@@ -180,7 +195,7 @@
     ]
    },
    {
-    "key": "f22",
+    "key": "f24",
     "label": "Are you currently working as a contract or contingent worker at RV Tech?",
     "type": "radio",
     "required": false,
@@ -190,7 +205,7 @@
     ]
    },
    {
-    "key": "f24",
+    "key": "f26",
     "label": "I authorize the RV Tech Talent Acquisition team to consider me for other job opportunities within RV Tech in addition to the specific job I am applying for.",
     "type": "radio",
     "required": false,
@@ -200,7 +215,7 @@
     ]
    },
    {
-    "key": "f27",
+    "key": "f29",
     "label": "I certify the information provided in this application is true and correct to the best of my knowledge. I understand any false statements or omissions may result in disqualification from employment consideration or, if employed, termination.",
     "type": "multiselect",
     "required": false,
@@ -209,7 +224,7 @@
     ]
    },
    {
-    "key": "f28",
+    "key": "f30",
     "label": "Interview Recording Consent",
     "type": "radio",
     "required": false,
@@ -219,7 +234,7 @@
     ]
    },
    {
-    "key": "f30",
+    "key": "f32",
     "label": "Gender",
     "type": "radio",
     "required": false,
@@ -230,7 +245,7 @@
     ]
    },
    {
-    "key": "f33",
+    "key": "f35",
     "label": "Race",
     "type": "radio",
     "required": false,
@@ -246,7 +261,7 @@
     ]
    },
    {
-    "key": "f41",
+    "key": "f43",
     "label": "Veteran Status",
     "type": "radio",
     "required": false,
@@ -260,13 +275,22 @@
   "items": [
    {
     "n": 1,
+    "type": "radio",
+    "label": "Is your most recent country of (1) citizenship or (2) permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 2,
     "type": "file",
     "label": "resume",
     "required": false,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 2,
+    "n": 3,
     "type": "text",
     "label": "Name",
     "required": true,
@@ -274,7 +298,7 @@
     "standard": false
    },
    {
-    "n": 3,
+    "n": 4,
     "type": "text",
     "label": "Preferred first name",
     "required": false,
@@ -282,7 +306,7 @@
     "standard": false
    },
    {
-    "n": 4,
+    "n": 5,
     "type": "email",
     "label": "Email",
     "required": true,
@@ -290,7 +314,7 @@
     "standard": false
    },
    {
-    "n": 5,
+    "n": 6,
     "type": "phone",
     "label": "Phone",
     "required": true,
@@ -298,44 +322,45 @@
     "standard": false
    },
    {
-    "n": 6,
+    "n": 7,
     "type": "text",
     "label": "Current or most recent employer",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 7,
+    "n": 8,
     "type": "file",
     "label": "Resume",
     "required": true,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 8,
+    "n": 9,
     "type": "select",
     "label": "Location",
-    "required": false,
+    "required": true,
     "answer": "Raleigh, NC",
     "standard": false
    },
    {
-    "n": 9,
+    "n": 10,
     "type": "radio",
     "label": "Phone",
-    "required": false,
+    "required": true,
     "answer": "(919) 635-5077",
-    "standard": false
+    "standard": false,
+    "fillFailed": true
    },
    {
-    "n": 10,
+    "n": 11,
     "type": "radio",
     "label": "Are you currently authorized to work for any employer in the United States?",
     "required": false,
     "need": "options do not match yes/no"
    },
    {
-    "n": 11,
+    "n": 12,
     "type": "radio",
     "label": "Will you now, or in the future, require employer immigration sponsorship (e.g., H-1B)?",
     "required": false,
@@ -343,7 +368,7 @@
     "standard": false
    },
    {
-    "n": 12,
+    "n": 13,
     "type": "radio",
     "label": "Gender",
     "required": false,
@@ -351,7 +376,7 @@
     "standard": true
    },
    {
-    "n": 13,
+    "n": 14,
     "type": "radio",
     "label": "Race",
     "required": false,
@@ -359,7 +384,7 @@
     "standard": true
    },
    {
-    "n": 14,
+    "n": 15,
     "type": "radio",
     "label": "Veteran Status",
     "required": false,
