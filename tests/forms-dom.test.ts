@@ -27,6 +27,7 @@ run("generic form reader", () => {
     expect(by("Location")).toMatchObject({ combobox: true, options: ["Raleigh, NC", "Durham, NC"] });
     expect(by("I agree")).toMatchObject({ type: "checkbox", required: true });
     expect(f.find((x) => /token/.test(x.label))).toBeUndefined();
+    expect(f.find((x) => x.label === "Website")).toBeUndefined(); // bot trap stays untouched
     await page.close();
   });
 

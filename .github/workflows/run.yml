@@ -7,6 +7,13 @@ on:
     - cron: "17 15 * * *"
       timezone: "America/New_York"
   workflow_dispatch:
+    inputs:
+      step:
+        description: "run = full run, check = setup check only"
+        required: false
+        default: "run"
+        type: choice
+        options: [run, check]
 permissions:
   contents: write
 concurrency:
@@ -31,4 +38,6 @@ jobs:
           APPLIED_KEY: ${{ secrets.APPLIED_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: npx tsx engine/run.ts run
+          ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
+          STEP: ${{ inputs.step || 'run' }}
+        run: npx tsx engine/run.ts "$STEP"

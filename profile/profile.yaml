@@ -31,4 +31,9 @@ tailor:
   usePlan: true         # side-by-side 2026-12-08: plan stays (method C, her choice)
   oneCall: true         # bullets + summary in one call (method C)
 
+slack:                  # Daily Sync bot (2026-12-08)
+  applications: C0CQUED2657
+  interviews: C0CRLUL8MA4
+  owner: U0CQLA2EVT5    # only her ✅/❌ count
+
 phase: A                # A: every application waits for her approval in Slack

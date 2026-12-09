@@ -17,6 +17,7 @@ import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { prepareStep } from "./steps/prepare.js";
 import { pollStep, postStep } from "./steps/review.js";
+import { checkStep } from "./steps/check.js";
 import { submitStep } from "./steps/submit.js";
 import { tailorStep } from "./steps/tailor.js";
 
@@ -43,7 +44,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     }
     if (slack && process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
       // interview invites and follow-ups -> #interviews; rejections are only counted
-      const mails = await newMail({ user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD }, join(cfg.profileDir, "state")).catch((e: unknown) => {
+      const mails = await newMail({ user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") }, join(cfg.profileDir, "state")).catch((e: unknown) => {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
         return [];
       });
@@ -97,6 +98,9 @@ async function main(): Promise<void> {
     case "run":
       await scheduledRun(cfg, store);
       break;
+    case "check":
+      if (!(await checkStep(cfg))) process.exitCode = 1;
+      break;
     case "pick":
       await pickStep(cfg, store, { dryRun });
       break;
@@ -116,7 +120,7 @@ async function main(): Promise<void> {
       await submitStep(cfg, store, { slack: slack(), persist: gitPersist(cfg.root) });
       break;
     default:
-      console.log("steps: run, pick, tailor, prepare, post, poll, submit");
+      console.log("steps: run, check, pick, tailor, prepare, post, poll, submit");
   }
 }
 
