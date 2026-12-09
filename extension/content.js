@@ -62,8 +62,22 @@
     const bank = state.data.bank || {};
     const k = key(f.label);
     if (bank[k] != null) return bank[k];
+    const r = rules(f);
+    if (r != null) return r;
     const s = similar(k, Object.keys(bank));
     return s ? bank[s] : undefined;
+  }
+
+  // the engine's own answer rules (bundled into read.js): sponsorship, age, EEO, start date, salary, learned...
+  function rules(f) {
+    const ctx = state.data.ctx;
+    if (typeof self.__dsAnswer !== "function" || !ctx) return undefined;
+    try {
+      const q = { key: f.key, label: f.label, type: f.type, required: f.required, options: f.options };
+      const a = self.__dsAnswer(q, { profile: ctx.profile, answers: ctx.answers, job: { salary: (state.job && state.job.salary) || "" }, now: new Date() });
+      if (!a || a.kind !== "value") return undefined;
+      return Array.isArray(a.value) ? a.value.join(", ") : a.value;
+    } catch { return undefined; }
   }
 
   function setNative(e, v) {

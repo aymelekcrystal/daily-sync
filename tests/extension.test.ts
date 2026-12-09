@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser } from "playwright-core";
+import { loadConfig } from "../engine/core/config.js";
+import { root } from "./helpers.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const run = existsSync(CHROME) ? describe : describe.skip;
@@ -63,6 +65,23 @@ run("chrome extension (page side)", () => {
     expect(inbox.answers.map((a) => a.value)).not.toContain("Crystal"); // ours, unchanged
     await page.close();
   }, 40000);
+
+  it("answers boxes the cloud never saw with the engine's own rules (sponsorship, work authorization)", async () => {
+    const cfg = loadConfig(root);
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, ctx: { profile: { person: cfg.profile.person }, answers: cfg.answers },
+      jobs: [{ id: "bamboohr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", salary: "", items: [] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0 + "#ds=" + encodeURIComponent("bamboohr:acme:3"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (document.getElementById("first_name") as HTMLInputElement).value === "Crystal", undefined, { timeout: 10000 });
+    await page.waitForTimeout(1000);
+    expect(await page.locator("#spons").inputValue()).toBe("No");
+    expect(await page.isChecked('input[name="auth"][value="1"]')).toBe(true);
+    expect(await page.inputValue("#email")).toBe(cfg.profile.person.email);
+    await page.close();
+  }, 30000);
 
   it("Gönder (send=1): fills, presses Submit once, reports sent after the confirmation page", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",

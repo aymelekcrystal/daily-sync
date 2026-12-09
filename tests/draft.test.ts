@@ -30,3 +30,11 @@ describe("which written questions are drafted", () => {
     expect(isDraftable({ label: "City", type: "text" })).toBe(false);
   });
 });
+
+describe("story follow-ups", () => {
+  it("drafts the short parts of a story question", () => {
+    for (const l of ["What was the problem?", "What did you specifically do?", "What measurable outcome did it produce?", "Provide any evidence of exceptional ability"])
+      expect(isDraftable({ label: l, type: "textarea" })).toBe(true);
+    expect(isDraftable({ label: "What was the problem?", type: "text" })).toBe(false);
+  });
+});

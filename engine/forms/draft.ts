@@ -15,11 +15,14 @@ const ESSAY_RE = /\b(describe|explain|tell us|share|walk us through|give (us )?a
 const FACT_RE = /salary|compensation|pay\b|address|street|city|zip|postal|reference|phone|e-?mail|\bname\b|date|url|link|website|portfolio|github|linkedin|criminal|convict|disab|veteran|gender|race|ethnic|pronoun|visa|sponsor|authori[sz]|notice period|start date|available|how did you hear|referr|password|ssn|social security|birth/i;
 
 /** Questions worth a drafted answer: open-ended text about motivation, fit or experience. Factual ones never. */
+const STORY_RE = /^\s*(what (was|were) the (problem|challenge|situation|result|outcome|impact)|what did you (specifically )?(do|learn|build|change)|what (measurable )?(outcome|result|impact)|how did you|provide (any )?(evidence|examples?)|why\b)/i;
+
 export function isDraftable(q: Pick<Question, "label" | "type">): boolean {
   if (q.type !== "textarea" && q.type !== "text") return false;
   if (FACT_RE.test(q.label)) return false;
   if (OPEN_RE.test(q.label)) return true;
-  return q.type === "textarea" && (ESSAY_RE.test(q.label) || q.label.length > 60);
+  // also the short follow-ups of a story question ("What was the problem?", "What did you specifically do?")
+  return q.type === "textarea" && (ESSAY_RE.test(q.label) || q.label.length > 60 || STORY_RE.test(q.label));
 }
 
 /** Her own past answers to written questions (what she changed in a draft), used as a voice example. */

@@ -110,3 +110,14 @@ describe("more dry run wordings", () => {
     expect(val(answerFor(q("cResume", { type: "file" }), ctx()))).toBe("file");
   });
 });
+
+describe("answers found missing on waiting reviews (2026-12-09)", () => {
+  const yn = { type: "radio" as const, options: ["Yes", "No"] };
+  it("answers age, US location, legal name and current employer", () => {
+    expect(val(answerFor(q("Are you over the age of 18 ?", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Are you located in either Canada or the United States?", yn), ctx()))).toBe("Yes");
+    expect(answerFor(q("Are you located in California?", yn), ctx()).kind).toBe("ask");
+    expect(val(answerFor(q("Legal Name (First and Last)"), ctx()))).toBe("Crystal Aymelek");
+    expect(val(answerFor(q("Current or most recent employer"), ctx()))).toBe("Teladoc Health");
+  });
+});
