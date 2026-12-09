@@ -43,7 +43,7 @@ export const ProfileSchema = z.object({
     .object({
       /** Claude Code CLI model names per tier (rules 11.1: analysis/repairs "quick", writing "write"). */
       models: z.object({ write: z.string().min(1), quick: z.string().min(1) }),
-      /** Plan step before bullets (rules 11.2); stays on unless the side-by-side shows no quality loss. */
+      /** Plan step before bullets (rules 11.2); kept after the 2026-12-08 side-by-side. */
       usePlan: z.boolean().default(true),
       /** Bullets and summary in one writing call (her choice after the side-by-side, 2026-12-08). */
       oneCall: z.boolean().default(true),

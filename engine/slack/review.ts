@@ -1,8 +1,9 @@
 /**
  * The #applications review flow (design 7), pure functions so they are fully tested:
- *   - one message per job: title, company, link, why it fits, every question with its drafted answer
- *     (salary and EEO shown as "standard answers"), and what she must answer;
- *   - her ✅ / ❌ reaction decides; only her user id counts;
+ *   - one message per job: title, company, application link, why it fits, only what is new on this form
+ *     (questions she must answer, answers written for this job); saved answers are just counted;
+ *   - buttons: Gönder (only when ready) and Düzelt open the page in her Chrome, Atla skips;
+ *     a ✅ / ❌ reaction from her (only her user id counts) still works;
  *   - corrections and answers are thread replies: "3: new answer" (number = question number).
  */
 import type { SlackMessage } from "./client.js";

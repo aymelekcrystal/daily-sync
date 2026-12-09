@@ -196,30 +196,11 @@ ${items}
 Reply with JSON only: {"bullets":[{"i":number,"text":string}]}`;
 }
 
-/** Section 10. Used only when a form requires a cover letter. */
-export function coverPrompt(s: Session, name: string): string {
-  const F = s.finalResume();
-  return `Write the body of a cover letter from ${name} for the ${s.r.title} role at ${s.r.company}.
-Rules: exactly 3 short paragraphs, 200 to 260 words in total. No greeting line and no sign off, only the paragraphs separated by one blank line.
-Paragraph 1: the exact role, why this company and this role, using something specific from the posting. Paragraph 2: two or three concrete examples from her resume that match the posting's must haves. Paragraph 3: what she will bring in the first months and a short confident close.
-Plain English, confident and direct, no flattery, no cliches such as "I am excited to apply" or "I believe I would be a great fit". Plain ASCII letters only. No metrics or numbers except "7+ years". Never write "senior" or "SDET" except inside the exact role title.
-
-${learnBlock(s.learn, "cover")}
-
-HER TAILORED RESUME:
-Summary: ${F.summary}
-Skills: ${F.skills.join(", ")}
-${F.jobs.map((j) => j.title + ", " + j.company + ": " + j.bullets.join(" ")).join("\n")}
-
-POSTING:
-${s.jd.slice(0, 7000)}`;
-}
-
 export type { Analysis };
 
 /**
- * One-call variant for the side-by-side test only (design 5: bullets and summary are merged into one call only if
- * the test shows no quality loss). Same two prompts, one reply.
+ * One call for bullets and summary (method C, her choice after the 2026-12-08 side-by-side). Same two prompts,
+ * one reply.
  */
 export function mergedPrompt(s: Session, usePlan: boolean): string {
   const sum = summaryPrompt(s, s.r.title).replace(/\nReply with JSON only:[^\n]*$/, "");

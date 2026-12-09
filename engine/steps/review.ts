@@ -1,7 +1,9 @@
 /**
- * prepared -> posted (one Slack message per job + the resume PDF in its thread), and
- * posted -> approved / skipped (her reaction; corrections and new answers from her thread replies).
- * New answers she gives are saved to answers.yaml "learned" and reused on later forms (design 6, answer bank).
+ * prepared -> posted: one Slack message per job (Gönder / Düzelt / Atla) with the resume, cover letter and a
+ * screenshot of the filled form in its thread.
+ * posted -> approved / skipped: Atla (button), or her ✅ / ❌ reaction; corrections and new answers come from her
+ * thread replies ("3: answer") and are saved to answers.yaml "learned" for later forms (design 6, answer bank).
+ * Gönder and Düzelt are links: her Chrome extension fills (and for Gönder sends) the form; the inbox reports it.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -151,34 +153,25 @@ export async function repostStep(cfg: Config, store: JobStore, slack: Slack): Pr
 
 export interface SlackAction {
   job: string;
-  action: string; // ds_send | ds_skip | ds_fix
+  action: string; // only ds_skip reaches here: Gönder and Düzelt are links that open her Chrome
   user: string;
 }
 
-/**
- * A button she pressed (relayed by the watcher). Only her own clicks count. Gönder: approved and sent in this
- * same run when every required box is filled; otherwise she is told what is missing. Atla: skipped.
- * Returns true when something now waits to be submitted.
- */
-export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: SlackAction): Promise<boolean> {
+/** Atla pressed (relayed by the watcher): the job is skipped. Only her own clicks count. */
+export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: SlackAction): Promise<void> {
   const s = slackCfg(cfg);
   if (a.user !== s.owner) {
     log.warn("button pressed by someone else: ignored", { job: a.job });
-    return false;
+    return;
   }
   const rec = store.inState("posted", "manual").find((r) => r.id === a.job);
-  if (!rec?.slack || (rec.state === "manual" && a.action !== "ds_skip")) {
+  if (!rec?.slack || a.action !== "ds_skip") {
     log.info("button for a job that is not waiting", { job: a.job, action: a.action });
-    return false;
+    return;
   }
   const rj = reviewJob(rec);
-  if (a.action === "ds_skip") {
-    store.move(rec, "skipped", "Atla");
-    await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":x: Skipped (Atla)")).catch(() => {});
-    return false;
-  }
-  // Gönder is a link now: her Chrome (the extension) fills and sends it, and the inbox reports the result
-  return false;
+  store.move(rec, "skipped", "Atla");
+  await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":x: Skipped (Atla)")).catch(() => {});
 }
 
 /** Rewrite a waiting review message in place (current text and buttons), keeping its thread. */

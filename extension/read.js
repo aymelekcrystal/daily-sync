@@ -165,6 +165,19 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     return { kind: "ask", reason: "new question" };
   }
 
+  // engine/forms/draftable.ts
+  var OPEN_RE = /\b(why (do you want|are you interested|would you like|this (company|role|position|job))|why (us|join)|what (interests|excites|attracts|draws|motivates) you|interest(ed)? in (this|the|our|joining)|tell us (about yourself|a bit about|why)|about yourself|what makes you (a good|the right|excited)|motivat)/i;
+  var ESSAY_RE = /\b(describe|explain|tell us|share|walk us through|give (us )?an example|how (have|do|did|would) you|what (experience|is your experience|has been|would you)|summar(y|ize)|elaborate|in your own words)\b/i;
+  var FACT_RE = /salary|compensation|pay\b|address|street|city|zip|postal|reference|phone|e-?mail|\bname\b|date|url|link|website|portfolio|github|linkedin|criminal|convict|disab|veteran|gender|race|ethnic|pronoun|visa|sponsor|authori[sz]|notice period|start date|available|how did you hear|referr|password|ssn|social security|birth/i;
+  var STORY_RE = /^\s*(what (was|were) the (problem|challenge|situation|result|outcome|impact)|what did you (specifically )?(do|learn|build|change)|what (measurable )?(outcome|result|impact)|how did you|provide (any )?(evidence|examples?)|why\b)/i;
+  function isDraftable(q) {
+    if (q.type !== "textarea" && q.type !== "text") return false;
+    if (FACT_RE.test(q.label)) return false;
+    if (OPEN_RE.test(q.label)) return true;
+    return q.type === "textarea" && (ESSAY_RE.test(q.label) || q.label.length > 60 || STORY_RE.test(q.label));
+  }
+
   // <stdin>
   self.__dsAnswer = answerFor;
+  self.__dsDraftable = isDraftable;
 })();

@@ -9,13 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "run = full run, check = setup check, repost = redo waiting Slack reviews, redraft = write drafts for empty written questions"
+        description: "run = full run · check = setup check · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail"
         required: false
         default: "run"
         type: choice
-        options: [run, check, repost, poll, redraft, mailcheck, mailback, applied]
+        options: [run, check, repost, poll, redraft, mailcheck, mailback]
 permissions:
   contents: write
+  actions: read # the minutes guard reads this month's runs
 concurrency:
   group: run
   cancel-in-progress: false
@@ -30,7 +31,8 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
       # official CLI, pinned; its own postinstall places the native binary
-      - run: npm install -g @anthropic-ai/claude-code@2.1.337 && claude --version
+      - if: contains(fromJSON('["run", "repost", "redraft"]'), inputs.step || 'run')
+        run: npm install -g @anthropic-ai/claude-code@2.1.337 && claude --version
       - name: Run
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -40,5 +42,6 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
           STEP: ${{ inputs.step || 'run' }}
         run: npx tsx engine/run.ts "$STEP"

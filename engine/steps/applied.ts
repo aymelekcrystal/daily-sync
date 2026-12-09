@@ -25,14 +25,19 @@ export async function recordApplied(cfg: Config, slack: Slack, rec: JobRecord, h
   const text = `:white_check_mark: *Applied:* ${esc(rec.job.title)} · ${esc(rec.job.company)}\n${day} · ${how} · <${rec.job.url}|posting>`;
   let ts = "";
   try {
-    const pdf = rec.tailor?.pdfPath ? join(cfg.root, rec.tailor.pdfPath) : "";
     ts = await slack.post(s.applied, text);
-    if (pdf && existsSync(pdf)) await slack.upload(s.applied, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(pdf), `Resume sent to ${rec.job.company}`);
-    const cover = rec.form?.coverPath ? join(cfg.root, rec.form.coverPath) : "";
-    if (cover && existsSync(cover)) await slack.upload(s.applied, ts, cover.split("/").pop()!, readFileSync(cover), `Cover letter sent to ${rec.job.company}`);
   } catch (e) {
     log.warn("applied post failed", { id: rec.id, error: String(e).slice(0, 120) });
-    return; // keep the review where it is
+    return; // keep the review where it is (tried again next time)
+  }
+  // the record exists now: a failed upload must not lead to a second record later
+  const files: [string | undefined, string, string][] = [
+    [rec.tailor?.pdfPath, `${cfg.profile.pdf.fileStem}_Resume.pdf`, `Resume sent to ${rec.job.company}`],
+    [rec.form?.coverPath, rec.form?.coverPath?.split("/").pop() ?? "", `Cover letter sent to ${rec.job.company}`],
+  ];
+  for (const [rel, name, title] of files) {
+    const path = rel ? join(cfg.root, rel) : "";
+    if (path && existsSync(path)) await slack.upload(s.applied, ts, name, readFileSync(path), title).catch((e: unknown) => log.warn("applied upload failed", { id: rec.id, error: String(e).slice(0, 120) }));
   }
   if (rec.slack && rec.slack.channel === s.applications) {
     const replies = await slack.replies(rec.slack.channel, rec.slack.ts).catch(() => []);

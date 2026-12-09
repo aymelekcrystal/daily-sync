@@ -9,10 +9,14 @@ import { readInPage } from "../engine/forms/dom.js";
 
 const rootDir = join(import.meta.dirname, "..");
 const out = join(rootDir, "extension", "read.js");
-// the engine's answer rules too (work authorization, sponsorship, age, EEO, start date, salary...), so a box the
-// cloud never saw is still answered exactly like the cloud would
+// the engine's answer rules too (work authorization, sponsorship, age, EEO, start date, salary...) and which
+// questions get a written draft, so a box the cloud never saw is handled exactly like the cloud would
 const rules = await build({
-  stdin: { contents: `import { answerFor } from "./engine/forms/answers.ts"; self.__dsAnswer = answerFor;`, resolveDir: rootDir, loader: "ts" },
+  stdin: {
+    contents: `import { answerFor } from "./engine/forms/answers.ts"; import { isDraftable } from "./engine/forms/draftable.ts"; self.__dsAnswer = answerFor; self.__dsDraftable = isDraftable;`,
+    resolveDir: rootDir,
+    loader: "ts",
+  },
   bundle: true,
   format: "iife",
   platform: "browser",

@@ -1,6 +1,6 @@
 /**
- * One interface for every model call. Providers: claude-cli (her subscription, official Claude Code CLI only)
- * and groq (free, simple tasks only). Swapping a provider is a one-line change in makeLlm().
+ * One interface for every model call. The only provider is claude-cli: her subscription, through the official
+ * Claude Code CLI (the only allowed way to use a subscription token).
  */
 export type Tier = "write" | "quick";
 

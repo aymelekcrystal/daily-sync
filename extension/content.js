@@ -230,16 +230,11 @@
 
   // Written questions the system has no answer for (it could not see them in the morning): ask for drafts now.
   // The helper writes them from the posting and her resume in 1-2 minutes, then they are filled here.
-  const ESSAY = /\b(describe|explain|tell us|share|walk us through|give (us )?an example|how (have|do|did|would) you|what (experience|is your experience|has been|would you)|summar(y|ize)|elaborate|in your own words|why (do you want|are you interested|would you like|this|us|join)|what (interests|excites|attracts|draws|motivates) you|about yourself)\b/i;
-  const FACT = /salary|compensation|pay\b|address|street|city|zip|postal|reference|phone|e-?mail|\bname\b|date|url|link|website|portfolio|github|linkedin|criminal|convict|disab|veteran|gender|race|ethnic|pronoun|visa|sponsor|authori[sz]|notice period|start date|available|how did you hear|referr|password|ssn|social security|birth/i;
-  function draftable(f) {
-    if (f.type !== "textarea" && f.type !== "text") return false;
-    if (FACT.test(f.label)) return false;
-    return ESSAY.test(f.label) || (f.type === "textarea" && f.label.length > 60);
-  }
+  // Which questions get a draft: the engine's own rule (bundled into read.js).
+  const draftable = (f) => typeof self.__dsDraftable === "function" && self.__dsDraftable({ label: f.label, type: f.type });
 
   async function askDrafts(fields) {
-    if (!state.job || window.top !== window && !state.job) return;
+    if (!state.job) return;
     const want = fields.filter((f) => draftable(f) && isEmpty(f) && answerFor(f) == null).map((f) => f.label);
     if (!want.length) return;
     const flag = "ds-drafts-" + state.job.id;
@@ -462,18 +457,7 @@
 
   async function onSubmit() {
     if (state.learnSent) return;
-    const fields = self.__dsRead();
-    let answers = [];
-    for (const f of fields) {
-      if (f.type === "file" || NEVER.test(f.label)) continue;
-      const v = valueOf(f);
-      if (!v || v.length > 500) continue;
-      const k = key(f.label);
-      if (state.filled[k] === v || state.saved[k] === v) continue; // ours unchanged, or saved while typing
-      if (!learnable(f, v)) continue;
-      answers.push({ label: f.label, key: k, value: v });
-    }
-    answers = markDrafted(dedupe(answers));
+    const answers = typedAnswers(); // what she typed or changed and was not saved while typing yet
     if (answers.length) remember(answers);
     for (const a of answers) state.saved[a.key] = a.value;
     const startUrl = location.href;

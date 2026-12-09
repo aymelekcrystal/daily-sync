@@ -13,7 +13,7 @@ import type { JobRecord, Question } from "../core/types.js";
 import { ADAPTERS, formTarget, openForm } from "../forms/adapters.js";
 import { answerFor } from "../forms/answers.js";
 import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
-import { draftAnswers, isDraftable, loadExamples } from "../forms/draft.js";
+import { draftAnswers, isDraftable, loadExamples, type StyleExample } from "../forms/draft.js";
 import type { Llm } from "../llm/llm.js";
 import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
 import { extractText } from "../tailor/pdfcheck.js";
@@ -39,6 +39,23 @@ export function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now
     } else items.push({ n, type, label: f.label, required: f.required, need: a.reason });
   }
   return { items, manual };
+}
+
+/** Open-ended questions still empty: drafted by Claude from the posting and her resume, marked as drafts. */
+async function draftOpen(llm: Llm, items: ReviewItem[], rec: JobRecord, resumeText: string, examples: StyleExample[]): Promise<number> {
+  const open = items.filter((i) => i.answer === undefined && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
+  if (!open.length || !resumeText || !rec.description.trim()) return 0;
+  const drafts = await draftAnswers(llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText, examples).catch((e: unknown) => {
+    log.warn("draft failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
+    return [] as (string | undefined)[];
+  });
+  let n = 0;
+  open.forEach((i, k) => {
+    if (!drafts[k]) return;
+    Object.assign(i, { answer: drafts[k], drafted: true, need: undefined });
+    n++;
+  });
+  return n;
 }
 
 /** Where the filled-form screenshot of a job goes (not committed: .tmp is ignored; posted in the same run). */
@@ -102,6 +119,7 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
   }
   const jobs = store.inState("tailored");
   if (!jobs.length) return 0;
+  const examples = loadExamples(join(cfg.profileDir, "essay_examples.json"));
   let browser: Browser | undefined;
   let done = 0;
   try {
@@ -124,17 +142,7 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
             const fields: PageField[] = await readFields(page);
             const qs: Question[] = fields.map(({ key, label, type, required, options }) => ({ key, label, type, required, options }));
             const r = reviewItems(qs, cfg, rec, now);
-            // open-ended questions: drafted by Claude from the posting and her resume, marked as drafts
-            const open = r.items.filter((i) => i.answer === undefined && !r.manual && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
-            if (open.length && opts.llm && resumeText && rec.description.trim()) {
-              const drafts = await draftAnswers(opts.llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText, loadExamples(join(cfg.profileDir, "essay_examples.json"))).catch((e: unknown) => {
-                log.warn("draft failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
-                return [] as (string | undefined)[];
-              });
-              open.forEach((i, k) => {
-                if (drafts[k]) Object.assign(i, { answer: drafts[k], drafted: true, need: undefined });
-              });
-            }
+            if (opts.llm && !r.manual) await draftOpen(opts.llm, r.items, rec, resumeText, examples);
             // required cover letter: written by Claude from the tailored resume (rules section 10), shown in Slack
             let coverPath: string | undefined;
             const cl = r.items.find((i) => i.answer === undefined && /cover letter/i.test(i.need ?? ""));
@@ -211,17 +219,7 @@ export async function redraftStep(cfg: Config, store: JobStore, llm: Llm, onChan
       store.save(rec);
       await onChange(rec.id);
     }
-    const open = items.filter((i) => i.answer === undefined && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
-    if (!open.length || !rec.description.trim()) continue;
-    const drafts = await draftAnswers(llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText, examples).catch(() => [] as (string | undefined)[]);
-    let changed = false;
-    open.forEach((i, k) => {
-      if (drafts[k]) {
-        Object.assign(i, { answer: drafts[k], drafted: true, need: undefined });
-        changed = true;
-      }
-    });
-    if (!changed) continue;
+    if (!(await draftOpen(llm, items, rec, resumeText, examples))) continue;
     store.save(rec);
     await onChange(rec.id);
     n++;

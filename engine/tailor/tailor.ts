@@ -25,13 +25,13 @@ export interface TailorInput {
   learn: Learned;
   bank: BankBullet[];
   header: Omit<Header, "title">;
-  /** Plan step on/off (rules 11.2); decided by the side-by-side test. */
+  /** Plan step on/off (rules 11.2); on since the 2026-12-08 side-by-side. */
   usePlan: boolean;
   /** Her two approved fixed summaries; fast path is off until she approves them. */
   fixedSummaries?: FixedSummaries;
   /** Per-run cap reached: use the fast path or stop with NeedsFull before any writing call. */
   onlyFast?: boolean;
-  /** Side-by-side test only: bullets and summary in one writing call. */
+  /** Bullets and summary in one writing call (method C, the default); off = two calls. */
   oneCall?: boolean;
 }
 

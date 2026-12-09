@@ -1,6 +1,5 @@
 /**
  * Logger for CI. Only ids, states and counts are ever logged: never form values, answers, passwords or codes.
- * Secrets that appear at runtime (generated passwords, verification codes) are masked in GitHub Actions output.
  */
 type Level = "info" | "warn" | "error";
 
@@ -17,9 +16,3 @@ export const log = {
   error: (msg: string, data?: Record<string, string | number | boolean>) => line("error", msg, data),
 };
 
-/** Hide a value from GitHub Actions logs the moment it exists. */
-export function mask(secret: string): void {
-  if (process.env.GITHUB_ACTIONS === "true" && secret) {
-    for (const part of secret.split(/\r?\n/)) if (part) process.stdout.write(`::add-mask::${part}\n`);
-  }
-}

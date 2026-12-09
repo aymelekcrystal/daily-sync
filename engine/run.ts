@@ -1,31 +1,37 @@
 /**
  * Entry point. Usage: tsx engine/run.ts <step> [--dry-run]
- *   run     the scheduled run: poll Slack -> submit approved -> pick -> tailor -> prepare -> post
- *   pick | tailor | prepare | post | poll | submit   one step
+ *   run       the scheduled run: her Chrome's inbox -> Slack replies -> submit approved -> mail -> pick -> tailor
+ *             -> prepare -> post; at the end the queue for her Chrome extension is rewritten
+ *   quick     after a Slack button or a send from her Chrome (no new jobs, no Claude)
+ *   drafts    written questions her Chrome found on a page: drafts now
+ *   check | repost | redraft | mailcheck | mailback | pick | tailor | prepare | post | poll | submit
  * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig, type Config } from "./core/config.js";
 import { log } from "./core/log.js";
 import { gitPersist } from "./core/persist.js";
 import { JobStore } from "./core/store.js";
 import { MinutesGuard } from "./guards/minutes.js";
-import { classify, interviewText, mailSince, newMail } from "./mail/watch.js";
+import { mailSince, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
-import { recordApplied } from "./steps/applied.js";
 import { draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
+import { mailStep } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
+import { tidyStep } from "./steps/tidy.js";
 import { tailorStep } from "./steps/tailor.js";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const step = args.find((a) => !a.startsWith("--")) ?? "help";
+
+const gmailCreds = () =>
+  process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD ? { user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") } : undefined;
 
 const claude = (cfg: Config) => {
   if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
@@ -37,6 +43,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
   const persist = gitPersist(cfg.root);
   const minutes = new MinutesGuard(join(cfg.profileDir, "state"));
   const slack = cfg.profile.slack && process.env.SLACK_BOT_TOKEN ? new Slack() : undefined;
+  await minutes.syncFromGitHub();
   try {
     if (slack) {
       await processInbox(cfg, store, slack); // what she sent herself from the browser
@@ -45,28 +52,13 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await submitStep(cfg, store, { slack, persist });
       await persist("submit");
     }
-    if (slack && process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
-      // interview invites and follow-ups -> #interviews; rejections are only counted
-      const mails = await newMail({ user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") }, join(cfg.profileDir, "state")).catch((e: unknown) => {
+    const gmail = gmailCreds();
+    if (slack && gmail) {
+      const mails = await newMail(gmail, join(cfg.profileDir, "state")).catch((e: unknown) => {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
         return [];
       });
-      const kinds: Record<string, number> = {};
-      // follow-ups: later mail from a sender who already invited her goes to #interviews too
-      const sendersFile = join(cfg.profileDir, "state", "interview-senders.json");
-      const senders = new Set<string>(existsSync(sendersFile) ? (JSON.parse(readFileSync(sendersFile, "utf8")) as string[]) : []);
-      const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
-      for (const m of mails) {
-        let k = classify(m);
-        if (k === "other" && senders.has(addr(m.from))) k = "interview";
-        kinds[k] = (kinds[k] ?? 0) + 1;
-        if (k === "interview") {
-          senders.add(addr(m.from));
-          await slack.post(cfg.profile.slack!.interviews, interviewText(m));
-        }
-      }
-      writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
-      log.info("mail", kinds);
+      await mailStep(cfg, mails, slack);
       await persist("mail");
     }
     if (!slack) {
@@ -88,6 +80,9 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await postStep(cfg, store, slack);
     await persist("post");
   } finally {
+    // what she sent from her Chrome while this run was going (the quick run skips while a full run is active)
+    if (slack) await processInbox(cfg, store, slack).catch((e: unknown) => log.warn("inbox failed", { error: String(e).slice(0, 120) }));
+    tidyStep(cfg, store);
     writeQueue(cfg, store); // what her Chrome extension can fill
     minutes.add(Date.now() - t0 + 60_000); // + setup time before node starts
     await persist("minutes").catch((e: unknown) => log.error("final state push failed", { error: (e as Error).message.slice(0, 120) }));
@@ -145,54 +140,12 @@ async function main(): Promise<void> {
     }
     case "mailcheck":
     case "mailback": {
-      // interview mail since a date into #interviews (mailcheck only lists what it would post)
-      const since = new Date(process.env.MAIL_SINCE || "2026-12-01T00:00:00-05:00");
-      const mails = await mailSince({ user: process.env.GMAIL_USER!.trim(), pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s+/g, "") }, since);
-      const sendersFile = join(cfg.profileDir, "state", "interview-senders.json");
-      const senders = new Set<string>(existsSync(sendersFile) ? (JSON.parse(readFileSync(sendersFile, "utf8")) as string[]) : []);
-      const postedFile = join(cfg.profileDir, "state", "interview-posted.json");
-      const posted = new Set<string>(existsSync(postedFile) ? (JSON.parse(readFileSync(postedFile, "utf8")) as string[]) : []);
-      const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
-      const kinds: Record<string, number> = {};
-      const sl = step === "mailback" ? slack() : undefined;
-      for (const m of mails.sort((a, b) => a.date.getTime() - b.date.getTime())) {
-        let k = classify(m);
-        if (k === "other" && senders.has(addr(m.from))) k = "interview";
-        kinds[k] = (kinds[k] ?? 0) + 1;
-        if (!sl) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)} | ${m.from.replace(/\s+/g, " ").slice(0, 60)} | ${m.subject.slice(0, 100)}`);
-        if (!sl && k !== "interview" && /application|follow.?up|status|update|interview|assessment|next step/i.test(m.subject)) console.log(`   > ${m.text.replace(/\s+/g, " ").slice(0, 420)}`);
-        if (k !== "interview") continue;
-        const id = `${m.date.toISOString()}|${addr(m.from)}|${m.subject}`.slice(0, 300);
-        console.log(`interview: ${m.date.toISOString().slice(0, 16)} | ${m.from.replace(/<.*>/, "").trim().slice(0, 40)} | ${m.subject.slice(0, 90)}`);
-        senders.add(addr(m.from));
-        if (sl && !posted.has(id)) {
-          await sl.post(cfg.profile.slack!.interviews, interviewText(m));
-          posted.add(id);
-        } else if (sl && m.link) {
-          // posted before Gmail links existed: give that message its link
-          const ch = cfg.profile.slack!.interviews;
-          const hit = (await sl.history(ch, String(m.date.getTime() / 1000 - 86400))).find((x) => x.text?.includes(m.subject.replace(/[<>&]/g, "")));
-          const hasLink = !!hit?.text?.includes("mail.google.com");
-          if (hit && !hasLink) await sl.update(ch, hit.ts, interviewText(m));
-          log.info("interview message link", { subject: m.subject.slice(0, 60), found: !!hit, alreadyLinked: hasLink });
-        }
-      }
-      log.info("mail since", { since: since.toISOString(), total: mails.length, ...kinds });
-      if (sl) {
-        writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
-        writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
-        await gitPersist(cfg.root)("mail backfill");
-      }
-      break;
-    }
-    case "applied": {
-      // reviews of jobs already sent move to #applied (once the channel is set)
-      const sl = slack();
-      for (const rec of store.inState("submitted").filter((r) => r.slack && !r.slack.applied)) {
-        await recordApplied(cfg, sl, rec, rec.history.at(-1)?.note?.includes("extension") ? "sent by you (browser)" : "sent");
-        store.save(rec);
-      }
-      await gitPersist(cfg.root)("applied");
+      // mail since a date (default Dec 1): mailcheck only lists how each mail is sorted, mailback posts missed invites
+      const gmail = gmailCreds();
+      if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
+      const mails = await mailSince(gmail, new Date(process.env.MAIL_SINCE || "2026-12-01T00:00:00-05:00"));
+      await mailStep(cfg, mails, step === "mailback" ? slack() : undefined, step === "mailcheck");
+      if (step === "mailback") await gitPersist(cfg.root)("mail backfill");
       break;
     }
     case "redraft": {
@@ -228,7 +181,7 @@ async function main(): Promise<void> {
       await submitStep(cfg, store, { slack: slack(), persist: gitPersist(cfg.root) });
       break;
     default:
-      console.log("steps: run, check, pick, tailor, prepare, post, poll, submit");
+      console.log("steps: run, quick, drafts, check, repost, redraft, mailcheck, mailback, pick, tailor, prepare, post, poll, submit");
   }
 }
 
