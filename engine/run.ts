@@ -171,9 +171,10 @@ async function main(): Promise<void> {
         } else if (sl && m.link) {
           // posted before Gmail links existed: give that message its link
           const ch = cfg.profile.slack!.interviews;
-          const old = (await sl.history(ch, String(m.date.getTime() / 1000 - 86400))).find((x) => x.text?.includes(m.subject.replace(/[<>&]/g, "")) && !x.text.includes("mail.google.com"));
-          if (old) await sl.update(ch, old.ts, interviewText(m));
-          log.info("interview message link", { subject: m.subject.slice(0, 60), updated: !!old });
+          const hit = (await sl.history(ch, String(m.date.getTime() / 1000 - 86400))).find((x) => x.text?.includes(m.subject.replace(/[<>&]/g, "")));
+          const hasLink = !!hit?.text?.includes("mail.google.com");
+          if (hit && !hasLink) await sl.update(ch, hit.ts, interviewText(m));
+          log.info("interview message link", { subject: m.subject.slice(0, 60), found: !!hit, alreadyLinked: hasLink });
         }
       }
       log.info("mail since", { since: since.toISOString(), total: mails.length, ...kinds });
