@@ -1,6 +1,6 @@
 {
  "id": "manatal:7X7669V3",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:7X7669V3",
   "ats": "manatal",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:43:47.638Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_7X7669V3/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Analyzed AI generated changes to Selenium framework code, tr...\" repeats \"selenium\" from another bullet in the same job",
+   "summary uses banned words (remote)"
+  ]
+ }
 }

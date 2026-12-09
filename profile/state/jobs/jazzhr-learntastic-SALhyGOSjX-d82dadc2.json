@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:learntastic:SALhyGOSjX",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:learntastic:SALhyGOSjX",
   "ats": "jazzhr",
@@ -25,6 +25,28 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:23:28.027Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_learntastic_SALhyGOSjX/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Create API test case variations for scheduling and visit end...\" repeats \"chatgpt\" from another bullet in the same job",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" repeats \"playwright\" from another bullet in the same job",
+   "Allstate: \"Drafted edge case checks for insurance quoting and claims wo...\" \"chatgpt\" already appears in two other bullets; repeats the phrase \"for insurance quoting\"",
+   "Allstate: \"Analyzed failed smoke and regression runs from CI workflows ...\" repeats \"chatgpt\" from another bullet in the same job; \"chatgpt\" already appears in two other bullets; Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Pendo: \"Analyzed requirements in Jira, used ChatGPT and Claude Cowor...\" \"chatgpt\" already appears in two other bullets; \"claude cowork\" already appears in two other bullets; repeats the phrase \"chatgpt and claude\"; copies words from the posting (\"chatgpt and claude cowork to\"), describe the same work in your own words",
+   "Pendo: \"Executed Playwright tests across supported browsers during r...\" \"playwright\" already appears in two other bullets; repeats the phrase \"across supported browsers\"",
+   "Pendo: \"Designed and executed manual test cases with defined precond...\" repeats the phrase \"edge case checks\"",
+   "Pendo: \"Wrote Karate feature files for analytics REST endpoints, che...\" replace this bullet with one that shows a key posting requirement not covered yet: AI-assisted testing (key words, natural wording allowed: test-case generation), described as real QA work in your own words",
+   "summary copies words from the posting (\"experience in manual and automation testing\"), say it in her own words",
+   "posting items not shown: AI-assisted testing"
+  ]
+ }
 }

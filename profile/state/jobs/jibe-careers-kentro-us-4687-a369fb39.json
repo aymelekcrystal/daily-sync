@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.kentro.us:4687",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:careers.kentro.us:4687",
   "ats": "jibe",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:28:25.990Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_careers_kentro_us_4687/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate SAM entitlement structures in ServiceNow by buildin...\" repeats \"servicenow\" from another bullet in the same job",
+   "Allstate: \"Ran a subset of Selenium and Cucumber suites after each depl...\" does not relate to the posting; CI/CD must be integrating tests into existing pipelines, not building pipelines",
+   "Pendo: \"Tested incident and request workflows in ServiceNow for inte...\" \"servicenow\" already appears in two other bullets; repeats the phrase \"against documented specifications\"",
+   "Pendo: \"Created Cucumber scripts from Gherkin scenarios written duri...\" repeats the phrase \"documented specifications and\"",
+   "Teladoc: \"Own audit ready testing documentation across every release c...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

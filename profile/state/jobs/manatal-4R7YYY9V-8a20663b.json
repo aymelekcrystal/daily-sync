@@ -1,6 +1,6 @@
 {
  "id": "manatal:4R7YYY9V",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:4R7YYY9V",
   "ats": "manatal",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:40:51.060Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_4R7YYY9V/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Review design choices and production code quality of telehea...\" copies words from the posting (\"implementation weaknesses and recurring error patterns\"), describe the same work in your own words",
+   "Allstate: \"Prototyped API checks in REST Assured and Karate to reason a...\" repeats the phrase \"rest assured and\"",
+   "Teladoc: \"Test retrieval augmented generation features for clinician c...\" replace this bullet with one that shows a key posting requirement not covered yet: API design and production implementation review (key words, natural wording allowed: API design, production implementation), described as real QA work in your own words",
+   "summary uses banned words (remote)",
+   "posting items not shown: API design and production implementation review"
+  ]
+ }
 }

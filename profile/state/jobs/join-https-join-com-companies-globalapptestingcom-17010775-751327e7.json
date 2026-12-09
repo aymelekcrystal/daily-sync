@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010775",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010775",
   "ats": "join",
@@ -24,6 +24,25 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:33:07.485Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/join_https_join_com_companies_globalapptestingcom_17010775/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test apps and websites on real devices and browsers, running...\" copies words from the posting (\"test apps and websites on\"), describe the same work in your own words",
+   "Pendo: \"Tested user stories for mobile and desktop browsers on real ...\" repeats the phrase \"on real devices\"",
+   "Pendo: \"Created Cucumber scenarios in Gherkin with Java step definit...\" \"cucumber\" already appears in two other bullets",
+   "Affirm: \"Recorded each defect with reproduction steps, screenshots an...\" repeats the phrase \"and environment details\"",
+   "Teladoc: \"Evaluate AI generated visit scheduling and symptom summary a...\" replace this bullet with one that shows a key posting requirement not covered yet: AI answer rating (key words, natural wording allowed: Rate AI answers, help train AI models), described as real QA work in your own words",
+   "Teladoc: \"Try new app features on staging builds before they launch, r...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: AI answer rating"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:X9733363",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:X9733363",
   "ats": "manatal",
@@ -24,6 +24,27 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:50:09.874Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_X9733363/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Review API design and production implementation of schedulin...\" copies words from the posting (\"review api design and production implementation\"), describe the same work in your own words",
+   "Allstate: \"Evaluated test scripts drafted with GitHub Copilot against q...\" does not relate to the posting",
+   "Allstate: \"Built reference sets of policy and claims cases paired with ...\" repeats the phrase \"model outputs with\"",
+   "Allstate: \"Curated reviewed Selenium and Cucumber test examples for quo...\" repeats \"selenium\" from another bullet in the same job; repeats \"cucumber\" from another bullet in the same job; repeats the phrase \"quoting and claims\"",
+   "Pendo: \"Automated critical analytics user paths and dashboard workfl...\" \"java\" already appears in two other bullets; \"selenium\" already appears in two other bullets",
+   "Pendo: \"Created Cucumber BDD scenarios in Gherkin for high risk anal...\" \"cucumber\" already appears in two other bullets",
+   "Teladoc: \"Prototype test harness designs for new scheduling and video ...\" replace this bullet with one that shows a key posting requirement not covered yet: Architecture and prototyping reasoning (key words, natural wording allowed: prototyping and architecture design), described as real QA work in your own words",
+   "summary uses banned words (remote)",
+   "posting items not shown: Architecture and prototyping reasoning"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:hQjVvV4Fms",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:hQjVvV4Fms",
   "ats": "jazzhr",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:20:15.367Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_hQjVvV4Fms/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Owned test strategy for SaaS analytics releases with product...\" repeats the phrase \"in azure devops\"; \"azure\" already appears in Allstate, rewrite this bullet without it",
+   "Affirm: \"Designed and executed functional and cross browser tests on ...\" repeats the phrase \"and expected results\"",
+   "summary copies words from the posting (\"functional integration regression and end to end testing\"), say it in her own words"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:L3R5375W",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L3R5375W",
   "ats": "manatal",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:47:26.324Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L3R5375W/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Implemented HP UFT Product Suite scripts and TestNG suites w...\" repeats the phrase \"hp uft product\"",
+   "Teladoc: \"Own QA planning for each virtual care release, building test...\" replace this bullet with one that shows a key posting requirement not covered yet: PEGA and JAVA web application testing (key words, natural wording allowed: PEGA Web Application Testing, JAVA Web Application Testing), described as real QA work in your own words",
+   "posting items not shown: PEGA and JAVA web application testing"
+  ]
+ }
 }

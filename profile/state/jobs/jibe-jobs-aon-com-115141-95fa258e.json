@@ -1,6 +1,6 @@
 {
  "id": "jibe:jobs.aon.com:115141",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:jobs.aon.com:115141",
   "ats": "jibe",
@@ -24,6 +24,24 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:30:56.824Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_jobs_aon_com_115141/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Calibrate call scoring for recorded virtual care visit test ...\" copies words from the posting (\"audit vendor quality assurance activities\"), describe the same work in your own words",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Allstate: \"Connected smoke and regression suites to existing CI/CD pipe...\" repeats the phrase \"smoke and regression\"",
+   "Pendo: \"Audited vendor quality assurance activities on analytics rel...\" repeats the phrase \"vendor quality assurance\"",
+   "Pendo: \"Conducted quality reviews of peer test cases and scripts, gi...\" repeats the phrase \"quality reviews of\"",
+   "summary has 4 sentences, needs exactly 3"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:3W7999RV",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:3W7999RV",
   "ats": "manatal",
@@ -24,6 +24,29 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:38:23.352Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_3W7999RV/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate LLM generated patches for bug fixing and implementa...\" repeats the phrase \"llm generated patches\"; copies words from the posting (\"bug fixing and implementation tasks\"), describe the same work in your own words",
+   "Teladoc: \"Write evaluation datasets and test scenarios for virtual car...\" copies words from the posting (\"missing edge cases and weak verification mechanisms\"), describe the same work in your own words",
+   "Allstate: \"Enhanced a shared Selenium framework in Java with reusable p...\" repeats the phrase \"unfamiliar and complex\"",
+   "Allstate: \"Built evaluation datasets of policy and claims scenarios wit...\" does not relate to the posting",
+   "Allstate: \"Wrote unit tests from claims requirements with help from Git...\" repeats the phrase \"missing edge cases\"",
+   "Allstate: \"Tested prompt injection and permission scenarios against a c...\" repeats the phrase \"model outputs with\"",
+   "Pendo: \"Implemented a Selenium framework in Java for high risk analy...\" repeats the phrase \"selenium framework in\"",
+   "Pendo: \"Ran regression suites in Docker containers with TestNG acros...\" repeats the phrase \"docker containers with\"; \"docker\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Created test scenarios with expected answers to check AI gen...\" repeats the phrase \"scenarios with expected\"",
+   "Affirm: \"Created and executed functional and cross browser test cases...\" repeats the phrase \"expected results and\"",
+   "summary must start with \"Remote | Senior Software Engineer – LLM Evaluation & Repository Validation with 7+ years of experience\""
+  ]
+ }
 }

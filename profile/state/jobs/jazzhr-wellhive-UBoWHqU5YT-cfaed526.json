@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:wellhive:UBoWHqU5YT",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:wellhive:UBoWHqU5YT",
   "ats": "jazzhr",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:26:02.440Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_wellhive_UBoWHqU5YT/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Updated living test plans when features changed, mapping eac...\" repeats the phrase \"engineering and qa\"",
+   "Allstate: \"Connected smoke and regression suites to existing CI/CD work...\" repeats the phrase \"smoke and regression\"",
+   "Allstate: \"Assembled release gate testing packets for each activation s...\" replace this bullet with one that shows a key posting requirement not covered yet: Gate testing packets (key words, natural wording allowed: Alpha Testing Packet, Beta Testing Packet, GA Activation Packet), described as real QA work in your own words",
+   "posting items not shown: Gate testing packets"
+  ]
+ }
 }

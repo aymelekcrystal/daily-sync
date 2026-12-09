@@ -1,6 +1,6 @@
 {
  "id": "lever:thinkahead:763221e5-dc5c-4fc3-82c3-ea13b91c6a33",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:thinkahead:763221e5-dc5c-4fc3-82c3-ea13b91c6a33",
   "ats": "lever",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T21:35:32.316Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_thinkahead_763221e5-dc5c-4fc3-82c3-ea13b91c6a33/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Generated Cucumber step definitions and JDBC data checks for...\" does not relate to the posting",
+   "Affirm: \"Automated stable manual regression scenarios with Java, Page...\" \"cucumber\" already appears in two other bullets; repeats the phrase \"page object model\"",
+   "summary copies words from the posting (\"years of experience in quality engineering\"), say it in her own words"
+  ]
+ }
 }
