@@ -4,6 +4,7 @@
  *   pick | tailor | prepare | post | poll | submit   one step
  * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig, type Config } from "./core/config.js";
 import { log } from "./core/log.js";
@@ -47,11 +48,20 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
         return [];
       });
       const kinds: Record<string, number> = {};
+      // follow-ups: later mail from a sender who already invited her goes to #interviews too
+      const sendersFile = join(cfg.profileDir, "state", "interview-senders.json");
+      const senders = new Set<string>(existsSync(sendersFile) ? (JSON.parse(readFileSync(sendersFile, "utf8")) as string[]) : []);
+      const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
       for (const m of mails) {
-        const k = classify(m);
+        let k = classify(m);
+        if (k === "other" && senders.has(addr(m.from))) k = "interview";
         kinds[k] = (kinds[k] ?? 0) + 1;
-        if (k === "interview") await slack.post(cfg.profile.slack!.interviews, interviewText(m));
+        if (k === "interview") {
+          senders.add(addr(m.from));
+          await slack.post(cfg.profile.slack!.interviews, interviewText(m));
+        }
       }
+      writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
       log.info("mail", kinds);
       await persist("mail");
     }
