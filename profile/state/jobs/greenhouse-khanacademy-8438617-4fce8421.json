@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:khanacademy:8438617",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:khanacademy:8438617",
   "ats": "greenhouse",
@@ -24,6 +24,26 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:23:26.303Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_khanacademy_8438617/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design test plans from requirements and code changes for tel...\" copies words from the posting (\"design test plans from requirements and code changes\"), describe the same work in your own words",
+   "Teladoc: \"Run manual testing of the consumer telehealth app on iOS and...\" copies words from the posting (\"on ios and android devices and chromebooks\"), describe the same work in your own words",
+   "Teladoc: \"Diagnose flaky tests by reviewing timing, locator strategy a...\" does not relate to the posting",
+   "Allstate: \"Drafted test code and unit test stubs from code changes with...\" does not relate to the posting",
+   "Allstate: \"Tested an AI claims assistant by writing test cases for prom...\" does not relate to the posting",
+   "Allstate: \"Developed reusable Playwright scripts and tested case templa...\" does not relate to the posting",
+   "Allstate: \"Performed exploratory testing of quote and claim screens for...\" does not relate to the posting",
+   "Pendo: \"Ran manual testing of web and mobile user stories on iOS and...\" repeats the phrase \"manual testing of\"; copies words from the posting (\"on ios and android devices and chromebooks\"), describe the same work in your own words"
+  ]
+ }
 }

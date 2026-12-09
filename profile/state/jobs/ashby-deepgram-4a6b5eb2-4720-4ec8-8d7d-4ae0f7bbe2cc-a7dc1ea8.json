@@ -1,6 +1,6 @@
 {
  "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
   "ats": "ashby",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T08:55:43.537Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_deepgram_4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design JMeter performance tests for telehealth application w...\" glues a test type onto a tool name (\"JMeter performance tests\"), say what was tested instead"
+  ]
+ }
 }

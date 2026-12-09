@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:fanaticscollectibles:4516670009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:fanaticscollectibles:4516670009",
   "ats": "greenhouse",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:16:12.688Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_fanaticscollectibles_4516670009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Integrated API and UI regression suites into existing CI/CD ...\" repeats the phrase \"suites into existing\"",
+   "Pendo: \"Developed Playwright tests in TypeScript on Node.js for anal...\" repeats the phrase \"running smoke tests\"",
+   "Pendo: \"Applied test design to requirements in Jira, documenting pre...\" repeats the phrase \"test data and\"",
+   "Teladoc: \"Analyze automation health and critical journey coverage acro...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, regression suites, smoke tests"
+  ]
+ }
 }

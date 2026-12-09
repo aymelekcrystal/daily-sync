@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16862",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16862",
   "ats": "dayforce",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:09:48.389Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/dayforce_kgs_CANDIDATEPORTAL_16862/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Corrected heading structure, table headers and alt text in a...\" repeats the phrase \"in microsoft office\"",
+   "Teladoc: \"Write and update the QA team accessibility policy guide cove...\" replace this bullet with one that shows a key posting requirement not covered yet: Section 508 policy and process documentation (key words, natural wording allowed: policy and process documentation), described as real QA work in your own words",
+   "Teladoc: \"Create WCAG checklist test cases and automate accessibility ...\" replace this bullet with one that shows a key posting requirement not covered yet: Validation of reported Section 508 issues (key words, natural wording allowed: reported Section 508 issues), described as real QA work in your own words",
+   "must have tools not in a Pendo bullet: Adobe Acrobat, Freedom Scientific Fusion",
+   "posting items not shown: Section 508 policy and process documentation, Validation of reported Section 508 issues"
+  ]
+ }
 }

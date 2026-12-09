@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR43923",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "eightfold:JR43923",
   "ats": "eightfold",
@@ -24,6 +24,27 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:13:18.390Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/eightfold_JR43923/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Improve test stability in telehealth visit flows through fla...\" does not relate to the posting",
+   "Teladoc: \"Test an AI symptom intake assistant by writing cases for pro...\" does not relate to the posting",
+   "Teladoc: \"Draft and review test code, and run agentic pull request che...\" does not relate to the posting",
+   "Allstate: \"Defined risk based regression standards for policy workflows...\" repeats the phrase \"predictive test selection\"",
+   "Allstate: \"Drafted and reviewed Playwright test scripts for frequently ...\" repeats the phrase \"with github copilot\"; does not relate to the posting",
+   "Allstate: \"Tested an AI assistant that summarizes claims notes by writi...\" repeats the phrase \"by writing cases\"; says nearly the same thing as \"Test an AI symptom intake assistant by writing cases for prompts and m...\"; does not relate to the posting",
+   "Allstate: \"Connected smoke and regression suites to existing CI workflo...\" does not relate to the posting",
+   "Pendo: \"Configured test orchestration with Maven profiles that split...\" repeats the phrase \"large scale test\"",
+   "Affirm: \"Built early UI automation in Java with Page Object Model and...\" repeats the phrase \"with page object\""
+  ]
+ }
 }

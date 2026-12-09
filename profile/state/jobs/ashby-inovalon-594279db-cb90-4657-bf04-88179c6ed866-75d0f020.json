@@ -1,6 +1,6 @@
 {
  "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
   "ats": "ashby",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T08:59:08.251Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_inovalon_594279db-cb90-4657-bf04-88179c6ed866/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Validated claims web services and backend integrations with ...\" does not relate to the posting",
+   "Pendo: \"Analyzed Pendo product analytics requirements in Jira, writi...\" repeats the phrase \"with test data\"",
+   "summary copies words from the posting (\"etl workflows backend systems apis and ui\"), say it in her own words"
+  ]
+ }
 }

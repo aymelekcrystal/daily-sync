@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3719293",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3719293",
   "ats": "careerplug",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:05:24.213Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3719293/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Develop a Playwright and TypeScript framework with Page Obje...\" uses a phrase lifted from the posting (\"DevOps pipelines\"), write it the way an engineer would say it",
+   "Allstate: \"Developed reusable Playwright test scripts for frequently ex...\" repeats the phrase \"quote and policy\"",
+   "Affirm: \"Performed regression testing of repayment and payment flows ...\" \"jira\" already appears in two other bullets",
+   "Allstate: \"Connected smoke and regression suites to existing Azure Pipe...\" \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Analyzed requirements in Jira across the SDLC, writing test ...\" \"azure\" already appears in Teladoc, rewrite this bullet without it"
+  ]
+ }
 }

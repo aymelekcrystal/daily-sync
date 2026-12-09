@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:InWw8EgKsV",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:InWw8EgKsV",
   "ats": "jazzhr",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:29:07.771Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_InWw8EgKsV/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Ran functional and regression passes across analytics dashbo...\" repeats the phrase \"functional and regression\""
+  ]
+ }
 }

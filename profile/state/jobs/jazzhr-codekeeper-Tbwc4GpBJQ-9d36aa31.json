@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
   "ats": "jazzhr",
@@ -25,6 +25,19 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:32:08.533Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_codekeeper_Tbwc4GpBJQ/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Draft test cases and test data for prescription request endp...\" does not relate to the posting"
+  ]
+ }
 }

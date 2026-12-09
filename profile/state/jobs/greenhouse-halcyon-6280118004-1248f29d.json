@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:halcyon:6280118004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:halcyon:6280118004",
   "ats": "greenhouse",
@@ -24,6 +24,24 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:19:57.881Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_halcyon_6280118004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Planned and validated policy endorsement releases by writing...\" repeats the phrase \"releases by writing\"",
+   "Pendo: \"Developed Python and pytest checks for analytics reporting f...\" repeats the phrase \"python and pytest\"",
+   "Teladoc: \"Draft automated test code with GitHub Copilot, then review e...\" replace this bullet with one that shows a key posting requirement not covered yet: Test planning and validation (key words, natural wording allowed: test planning, validation), described as real QA work in your own words",
+   "summary uses weak links like \"via\" or \"coverage for\"",
+   "summary copies words from the posting (\"senior agent test automation engineer\"), say it in her own words",
+   "posting items not shown: Test planning and validation"
+  ]
+ }
 }

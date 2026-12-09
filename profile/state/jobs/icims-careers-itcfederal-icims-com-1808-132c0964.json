@@ -1,6 +1,6 @@
 {
  "id": "icims:careers-itcfederal.icims.com:1808",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "icims:careers-itcfederal.icims.com:1808",
   "ats": "icims",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T09:26:32.130Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/icims_careers-itcfederal_icims_com_1808/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote detailed cases and scenarios for policy quoting and cl...\" repeats the phrase \"and backend services\"",
+   "Allstate: \"Ran regression cycles and walked business analysts through U...\" repeats \"azure devops\" from another bullet in the same job; repeats the phrase \"in azure devops\"",
+   "Affirm: \"Built early UI automation with Cucumber and Gherkin feature ...\" repeats the phrase \"converting stable manual\"",
+   "summary does not reflect what the posting asks for, bring in: manual software testing, defect management and tracking"
+  ]
+ }
 }
