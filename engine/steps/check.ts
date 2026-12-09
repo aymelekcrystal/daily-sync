@@ -17,10 +17,13 @@ export async function checkStep(cfg: Config): Promise<boolean> {
   if (!sc) res.slack = "no channels in profile.yaml";
   else if (res.SLACK_BOT_TOKEN === "set") {
     const slack = new Slack();
-    for (const [name, ch] of [["applications", sc.applications], ["interviews", sc.interviews]] as const) {
+    const channels = [["applications", sc.applications], ["interviews", sc.interviews], ...(sc.applied ? [["applied", sc.applied]] : [])] as const;
+    for (const [name, ch] of channels) {
       try {
-        await slack.post(ch, name === "applications" ? "👋 Daily Sync bağlandı. Başvurular burada onayına gelecek." : "👋 Daily Sync bağlandı. Mülakat davetleri ve devamı burada olacak.");
-        res[`slack ${name}`] = "ok";
+        res[`slack ${name}`] = (await slack.isMember(ch)) ? "ok" : "bot is not in the channel: type /invite @Daily Sync there";
+        // one-time: remove the hello messages earlier checks posted
+        for (const m of await slack.history(ch, String(Date.now() / 1000 - 3 * 86400)))
+          if (/Daily Sync bağlandı/.test(m.text ?? "")) await slack.remove(ch, m.ts).catch(() => {});
       } catch (e) {
         res[`slack ${name}`] = `failed: ${(e as Error).message.slice(0, 100)}`;
       }

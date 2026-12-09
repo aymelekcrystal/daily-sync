@@ -75,6 +75,12 @@ export class Slack {
     return r.messages[0];
   }
 
+  /** Whether the bot is in the channel (read only, posts nothing). */
+  async isMember(channel: string): Promise<boolean> {
+    const r = await this.call<{ channel: { is_member?: boolean } }>("conversations.info", { channel }, true);
+    return !!r.channel.is_member;
+  }
+
   async history(channel: string, oldest: string): Promise<SlackMessage[]> {
     const r = await this.call<{ messages: SlackMessage[] }>("conversations.history", { channel, oldest, limit: 200 }, true);
     return r.messages;
