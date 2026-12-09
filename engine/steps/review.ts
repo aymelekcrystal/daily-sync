@@ -72,6 +72,10 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
     if (!rec.slack) continue;
     const msg = await slack.message(rec.slack.channel, rec.slack.ts);
     const d = decision(msg, s.owner);
+    // older reviews get the ready-made ✅ / ❌ too (no-op when already there or the scope is missing)
+    if (d === "waiting" && !(msg?.reactions ?? []).some((r) => r.name === "x")) {
+      for (const r of rec.form?.manual ? ["x"] : ["white_check_mark", "x"]) await slack.react(rec.slack.channel, rec.slack.ts, r).catch(() => {});
+    }
     const fixes = corrections(await slack.replies(rec.slack.channel, rec.slack.ts), s.owner, rec.slack.ts);
     // apply her corrections to the drafted answers (and remember answers to questions we had to ask)
     for (const item of rec.form?.items ?? []) {
