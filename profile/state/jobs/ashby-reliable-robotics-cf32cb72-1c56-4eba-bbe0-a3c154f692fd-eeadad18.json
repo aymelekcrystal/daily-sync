@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -85,6 +85,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:12:33.435Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:12:51.302Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -309,7 +314,7 @@
     "type": "textarea",
     "label": "Please describe what interests you about working at Reliable Robotics.",
     "required": true,
-    "answer": "What draws me to Reliable Robotics is the goal of making aviation safer through automated systems, and the idea that my verified work could end up flying an aircraft. I like that the Sr. Software Integration and Test Engineer role is built around developing test tooling and automation, reviewing requirements from a test perspective, and analyzing results after testing. That is the kind of work I have done for over seven years, building maintainable automation frameworks in Python-adjacent and typed languages like Java and TypeScript, wiring them into Jenkins CI/CD, and tracing tests back to requirements. I have not worked on embedded or flight software yet, so I would be learning that side, but I bring careful risk-based testing, clear defect reporting, and experience mentoring other engineers. I would be glad to apply that to a team where the quality of testing matters this much.",
+    "answer": "What draws me to Reliable Robotics is the idea of automating aviation to make air transportation safer, and the part of the work where verified software actually flies an aircraft. I have spent more than seven years in QA automation, building frameworks, wiring suites into Jenkins CI/CD, and chasing down flaky tests by looking closely at timing and test data. I also like reviewing requirements from a test perspective and writing clear defect reports, which matches the way your team works with requirements, test data, and post-test analysis. I have not worked in embedded or safety-critical systems yet, so I would be coming in eager to learn that side, but I bring solid Python and Java scripting, test tooling experience, and a habit of mentoring others. A mission where careful testing protects lives is the kind of work I want to put my effort into.",
     "drafted": true
    },
    {

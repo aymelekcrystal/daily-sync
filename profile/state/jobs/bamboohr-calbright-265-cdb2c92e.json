@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:calbright:265",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:calbright:265",
   "ats": "bamboohr",
@@ -85,6 +85,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:12:36.131Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:12:51.302Z",
+   "note": "2 questions"
   }
  ],
  "tailor": {
@@ -123,7 +128,8 @@
     "type": "file",
     "label": "Cover Letter",
     "required": true,
-    "need": "cover letter needed"
+    "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright asks for someone who writes test plans that serve both manual and automated testing, then builds the automation from them. Tha...",
+    "drafted": true
    },
    {
     "n": 2,
@@ -132,6 +138,7 @@
     "required": true,
     "answer": "tailored resume (PDF below)"
    }
-  ]
+  ],
+  "coverPath": "profile/state/pdf/bamboohr_calbright_265/Crystal_Aymelek_Calbright_Cover_Letter.pdf"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -85,6 +85,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:12:32.524Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:12:51.302Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -216,7 +221,7 @@
     "type": "textarea",
     "label": "Why are you interested in joining Plotly?",
     "required": true,
-    "answer": "I like that Plotly builds tools developers use every day, and that Dash Enterprise runs inside customers' own Kubernetes clusters, where software has to be reliable without you watching it. Quality work like that matters to me, and I have spent more than seven years in QA automation, building Playwright and TypeScript frameworks, wiring suites into Jenkins CI/CD, and tracking down flaky tests. At Teladoc I already apply AI powered self-healing to tests, so the idea of moving toward agentic CI, code review, and release tooling feels like a natural next step for me. I also enjoy mentoring other engineers on writing good tests, and the chance to help set testing standards across the company appeals to me. I would be coming in with strong test automation and CI experience and real eagerness to grow into the infrastructure and agent side of the role.",
+    "answer": "Plotly's focus on software that has to earn trust inside customers' own Kubernetes clusters, through Dash Enterprise, is what draws me in. For more than seven years I have worked on test automation, and today I architect a TypeScript and Playwright framework, run suites in Jenkins CI/CD, and apply AI powered self-healing to diagnose flaky tests. I want to move from supporting releases to building the tooling itself, and a role centered on agentic CI and code review fits that goal. I also enjoy mentoring other engineers on test design and debugging, and I would like to help raise quality standards at a company whose open-source libraries so many developers rely on.",
     "drafted": true
    }
   ]
