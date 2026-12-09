@@ -173,6 +173,7 @@ async function main(): Promise<void> {
           const ch = cfg.profile.slack!.interviews;
           const old = (await sl.history(ch, String(m.date.getTime() / 1000 - 86400))).find((x) => x.text?.includes(m.subject.replace(/[<>&]/g, "")) && !x.text.includes("mail.google.com"));
           if (old) await sl.update(ch, old.ts, interviewText(m));
+          log.info("interview message link", { subject: m.subject.slice(0, 60), updated: !!old });
         }
       }
       log.info("mail since", { since: since.toISOString(), total: mails.length, ...kinds });
