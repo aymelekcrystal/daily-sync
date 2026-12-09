@@ -64,6 +64,20 @@ async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[]
   return errs;
 }
 
+/** For do-it-yourself jobs: press the Apply / Application button once and give her that page's address. */
+async function applyLink(browser: Browser, url: string): Promise<string> {
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    await openForm(page, url);
+    return page.url() && !/^about:/.test(page.url()) ? page.url() : url;
+  } catch {
+    return url;
+  } finally {
+    await ctx.close();
+  }
+}
+
 export interface PrepareOptions {
   /** Claude, for drafting open-ended answers; without it those questions go to her. */
   llm?: Llm;
@@ -88,10 +102,10 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
       const t = formTarget(rec.job);
       const a = t && ADAPTERS[t.ats];
       const base = { ats: t?.ats ?? rec.job.ats, url: t?.url ?? rec.job.url, fieldsHash: "", questions: [] as Question[], items: [] as ReviewItem[] };
-      if (!t || !a) {
-        rec.form = { ...base, manual: "this site is not automated yet" };
-      } else if (a.needsAccount) {
-        rec.form = { ...base, url: a.applyUrl(t.url), manual: "this site needs an account (not automated yet)" };
+      if (!t || !a || a.needsAccount) {
+        const manual = !t || !a ? "this site is not automated yet" : "this site needs an account (not automated yet)";
+        rec.form = { ...base, url: a && t ? a.applyUrl(t.url) : base.url, manual };
+        rec.form.url = await applyLink(browser, rec.form.url); // her link opens the application, not the posting
       } else {
         const ctx = await browser.newContext();
         const page = await ctx.newPage();
@@ -133,7 +147,7 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
                 log.warn("cover letter failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
               }
             }
-            rec.form = { ...base, url: a.applyUrl(t.url), fieldsHash: fieldsHash(qs), questions: qs, items: r.items, manual: r.manual, ...(coverPath ? { coverPath } : {}) };
+            rec.form = { ...base, url: page.url() || a.applyUrl(t.url), fieldsHash: fieldsHash(qs), questions: qs, items: r.items, manual: r.manual, ...(coverPath ? { coverPath } : {}) };
             if (!r.manual) {
               const errs = await fillAndShoot(page, fields, r.items, rec.tailor?.pdfPath ? join(cfg.root, rec.tailor.pdfPath) : undefined, shotPath(cfg.root, rec.id), coverPath ? join(cfg.root, coverPath) : undefined).catch((e: unknown) => {
                 log.warn("screenshot failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });

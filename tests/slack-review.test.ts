@@ -12,15 +12,16 @@ const job: ReviewJob = {
 const ME = "U1";
 
 describe("slack review", () => {
-  it("shows every question with its real answer, marks standard answers and drafts, lists what needs her", () => {
+  it("lists only what is new for this job, marked new; saved answers are counted, not listed", () => {
     const t = reviewText(job);
     expect(t).toContain("Acme &lt;Inc&gt;");
-    expect(t).toContain("`1` First Name *  →  Crystal");
-    expect(t).toMatch(/`2` Gender  →  .+_\(standard answer\)_/);
+    expect(t).not.toContain("First Name");
+    expect(t).toContain(":new: ");
     expect(t).toContain("*Needs your answer:* question 3");
+    expect(t).toMatch(/_\d+ other answers? filled from your saved answers/);
+    expect(t).not.toContain("Please check the resume");
     const d = reviewText({ ...job, items: [{ n: 1, label: "Why do you want to work here?", required: true, answer: "Because of the product.", drafted: true }] });
     expect(d).toContain("*Ready to send.*");
-    expect(d).toContain("*Written for this job, please read:* question 1");
     expect(d).toContain(">Because of the product.");
   });
   it("only her reaction counts, and skip wins", () => {
