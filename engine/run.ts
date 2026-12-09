@@ -160,6 +160,7 @@ async function main(): Promise<void> {
         if (k === "other" && senders.has(addr(m.from))) k = "interview";
         kinds[k] = (kinds[k] ?? 0) + 1;
         if (!sl) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)} | ${m.from.replace(/\s+/g, " ").slice(0, 60)} | ${m.subject.slice(0, 100)}`);
+        if (!sl && k !== "interview" && /application|follow.?up|status|update|interview|assessment|next step/i.test(m.subject)) console.log(`   > ${m.text.replace(/\s+/g, " ").slice(0, 420)}`);
         if (k !== "interview") continue;
         const id = `${m.date.toISOString()}|${addr(m.from)}|${m.subject}`.slice(0, 300);
         console.log(`interview: ${m.date.toISOString().slice(0, 16)} | ${m.from.replace(/<.*>/, "").trim().slice(0, 40)} | ${m.subject.slice(0, 90)}`);
