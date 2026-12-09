@@ -16,6 +16,7 @@ import { ADAPTERS, openForm } from "../forms/adapters.js";
 import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
 import { fieldsHash } from "../forms/hash.js";
 import { Ledger } from "../pick/ledger.js";
+import { recordApplied } from "./applied.js";
 import type { Slack } from "../slack/client.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
@@ -176,6 +177,10 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           ledger.save();
           out.submitted++;
           await tell(d, rec, ":white_check_mark: Sent. The confirmation page appeared.");
+          if (d.slack) {
+            await recordApplied(cfg, d.slack, rec, "sent automatically");
+            store.save(rec);
+          }
         } else {
           store.move(rec, "unsure", "no confirmation page");
           out.unsure++;

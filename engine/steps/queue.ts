@@ -15,8 +15,8 @@ import type { JobStore } from "../core/store.js";
 import { questionKey } from "../forms/answers.js";
 import { Ledger } from "../pick/ledger.js";
 import type { Slack } from "../slack/client.js";
-import { decidedBlocks } from "../slack/review.js";
-import { learnAnswers, reviewJob } from "./review.js";
+import { recordApplied } from "./applied.js";
+import { learnAnswers } from "./review.js";
 
 export function writeQueue(cfg: Config, store: JobStore): number {
   const p = cfg.profile;
@@ -98,7 +98,10 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
         if (rec.state === "posted" || rec.state === "approved") store.move(rec, "manual", "she finished it in her browser");
         store.move(rec, "submitted", "sent by her (extension)");
         ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: m.submittedAt, source: "manual" });
-        if (slack && rec.slack) await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), ":white_check_mark: Sent by you (browser)")).catch(() => {});
+        if (slack) {
+          await recordApplied(cfg, slack, rec, "sent by you (browser)");
+          store.save(rec);
+        }
       }
       n++;
     } catch (e) {

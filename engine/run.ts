@@ -15,6 +15,7 @@ import { classify, interviewText, mailSince, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
+import { recordApplied } from "./steps/applied.js";
 import { draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
@@ -173,6 +174,16 @@ async function main(): Promise<void> {
         writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
         await gitPersist(cfg.root)("mail backfill");
       }
+      break;
+    }
+    case "applied": {
+      // reviews of jobs already sent move to #applied (once the channel is set)
+      const sl = slack();
+      for (const rec of store.inState("submitted").filter((r) => r.slack && !r.slack.applied)) {
+        await recordApplied(cfg, sl, rec, rec.history.at(-1)?.note?.includes("extension") ? "sent by you (browser)" : "sent");
+        store.save(rec);
+      }
+      await gitPersist(cfg.root)("applied");
       break;
     }
     case "redraft": {

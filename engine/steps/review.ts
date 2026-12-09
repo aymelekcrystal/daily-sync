@@ -192,7 +192,7 @@ export async function refreshMessage(store: JobStore, slack: Slack, id: string):
 /** After the submit step: the review message shows the outcome instead of the buttons. */
 export async function showOutcome(store: JobStore, slack: Slack, id: string): Promise<void> {
   const rec = store.all().find((r) => r.id === id);
-  if (!rec?.slack) return;
+  if (!rec?.slack || rec.slack.applied) return; // the #applied record is not a review
   const why = rec.result?.note ?? "I could not finish it automatically.";
   const label: Record<string, string> = {
     submitted: ":white_check_mark: *Sent*",

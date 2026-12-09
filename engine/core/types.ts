@@ -77,7 +77,7 @@ export interface JobRecord {
     /** Set when the system cannot submit (bot check, account, GitHub link...): she applies herself. */
     manual?: string;
   };
-  slack?: { channel: string; ts: string; askedOpen?: boolean };
+  slack?: { channel: string; ts: string; askedOpen?: boolean; applied?: boolean };
   answers?: Record<string, string>;
   result?: { confirmation: "page" | "email" | "none"; note?: string };
 }

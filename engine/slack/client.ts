@@ -57,12 +57,12 @@ export class Slack {
     await this.call("chat.delete", { channel, ts });
   }
 
-  /** Upload a file into a thread. */
-  async upload(channel: string, thread_ts: string, filename: string, bytes: Uint8Array, title?: string): Promise<void> {
+  /** Upload a file into a thread (or, without thread_ts, as its own message with an optional comment). */
+  async upload(channel: string, thread_ts: string | undefined, filename: string, bytes: Uint8Array, title?: string, comment?: string): Promise<void> {
     const u = await this.call<{ upload_url: string; file_id: string }>("files.getUploadURLExternal", { filename, length: bytes.length }, true);
     const put = await fetch(u.upload_url, { method: "POST", body: new Blob([new Uint8Array(bytes)]) });
     if (!put.ok) throw new Error(`slack upload: HTTP ${put.status}`);
-    await this.call("files.completeUploadExternal", { files: [{ id: u.file_id, title: title ?? filename }], channel_id: channel, thread_ts });
+    await this.call("files.completeUploadExternal", { files: [{ id: u.file_id, title: title ?? filename }], channel_id: channel, ...(thread_ts ? { thread_ts } : {}), ...(comment ? { initial_comment: comment } : {}) });
   }
 
   async replies(channel: string, ts: string): Promise<SlackMessage[]> {
