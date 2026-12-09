@@ -10,7 +10,7 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import type { JobRecord } from "../core/types.js";
-import { questionKey } from "../forms/answers.js";
+import { matchOption, questionKey } from "../forms/answers.js";
 import type { Slack } from "../slack/client.js";
 import { isDraftable } from "../forms/draft.js";
 import { shotPath } from "./prepare.js";
@@ -40,6 +40,8 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
   for (const rec of store.inState("prepared")) {
     const ts = await slack.post(s.applications, reviewText(reviewJob(rec)));
     rec.slack = { channel: s.applications, ts };
+    // ready-made ✅ / ❌ under the message, so she only clicks one (only her own click counts)
+    for (const r of rec.form?.manual ? ["x"] : ["white_check_mark", "x"]) await slack.react(s.applications, ts, r).catch(() => {});
     if (rec.tailor?.pdfPath) {
       const bytes = readFileSync(join(cfg.root, rec.tailor.pdfPath));
       await slack.upload(s.applications, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, bytes, `Resume for ${rec.job.company}`);
@@ -73,8 +75,21 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
     const fixes = corrections(await slack.replies(rec.slack.channel, rec.slack.ts), s.owner, rec.slack.ts);
     // apply her corrections to the drafted answers (and remember answers to questions we had to ask)
     for (const item of rec.form?.items ?? []) {
-      const f = fixes.get(item.n);
-      if (f === undefined) continue;
+      let f = fixes.get(item.n);
+      if (f === undefined || f === item.answer) continue;
+      // a field with fixed options: her words must map to one of them, or we ask her to pick
+      const q = rec.form?.questions.find((x) => x.label === item.label);
+      if (q?.options?.length) {
+        const o = matchOption(q.options, f);
+        if (!o) {
+          if (item.askedPick !== f) {
+            await slack.post(rec.slack.channel, `For ${item.n} the form only accepts one of: ${q.options.join(" · ")}. Reply like \`${item.n}: ${q.options[0]}\`.`, rec.slack.ts);
+            item.askedPick = f;
+          }
+          continue;
+        }
+        f = o;
+      }
       if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
       item.answer = f;
       item.need = undefined;

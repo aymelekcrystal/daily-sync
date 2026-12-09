@@ -17,6 +17,8 @@ export interface ReviewItem {
   answer?: string;
   /** "eeo" and salary answers are shown as standard answers unless she asks. */
   standard?: boolean;
+  /** Her last reply that matched none of the options (asked once to pick). */
+  askedPick?: string;
   /** Written by Claude for an open-ended question: shown as a draft for her to check. */
   drafted?: boolean;
   /** Why it needs her (new question, do-it-yourself reason). */

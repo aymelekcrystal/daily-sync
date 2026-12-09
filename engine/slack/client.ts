@@ -47,6 +47,11 @@ export class Slack {
     await this.call("chat.update", { channel, ts, text });
   }
 
+  /** Add the bot's own reaction (needs the reactions:write scope). */
+  async react(channel: string, ts: string, name: string): Promise<void> {
+    await this.call("reactions.add", { channel, timestamp: ts, name });
+  }
+
   /** Delete one of the bot's own messages (its thread files stay unless deleted too). */
   async remove(channel: string, ts: string): Promise<void> {
     await this.call("chat.delete", { channel, ts });

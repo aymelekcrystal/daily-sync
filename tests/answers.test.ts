@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadConfig } from "../engine/core/config.js";
-import { answerFor, questionKey } from "../engine/forms/answers.js";
+import { answerFor, questionKey, matchOption } from "../engine/forms/answers.js";
 import { midpoint, parsePay } from "../engine/forms/salary.js";
 import type { Question } from "../engine/core/types.js";
 import { root } from "./helpers.js";
@@ -33,6 +33,13 @@ describe("form answers", () => {
     expect(val(answerFor(q("Last Name"), ctx()))).toBe("Aymelek");
     expect(val(answerFor(q("Phone", { type: "phone" }), ctx()))).toBe("9196355077");
     expect(val(answerFor(q("Resume/CV", { type: "file" }), ctx()))).toBe("file");
+  });
+  it("maps her free-text reply to the field's options and answers status pickers as US Citizen", () => {
+    const opts = ["US Citizen", "Green Card", "H1B", "Canadian Citizen", "Indian Citizen", "Green Card - EAD"];
+    expect(matchOption(opts, "yes. united state citizen")).toBe("US Citizen");
+    expect(matchOption(opts, "green card")).toBe("Green Card");
+    expect(matchOption(opts, "maybe")).toBeNull();
+    expect(val(answerFor(q("Work Authorization", { type: "select", options: opts }), ctx()))).toBe("US Citizen");
   });
   it("asks about non-competes, answers location with time zone", () => {
     expect(val(answerFor(q("Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date?", { type: "textarea" }), ctx()))).toBe("ask");

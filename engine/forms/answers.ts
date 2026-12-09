@@ -42,6 +42,26 @@ export function chooseOption(options: string[] | undefined, want: RegExp[]): str
   return null;
 }
 
+/**
+ * Her free-text reply -> one of the field's options (she types "yes, US citizen", the field says "US Citizen").
+ * Exact match first, then the option whose words all appear in her text; null when unclear (then we ask again).
+ */
+export function matchOption(options: string[], text: string): string | null {
+  const norm = (x: string) => n(x).replace(/\bunited states?( of america)?\b|\bu s a?\b|\busa\b/g, "us");
+  const t = norm(text);
+  const exact = options.find((o) => norm(o) === t);
+  if (exact) return exact;
+  const words = (x: string) => norm(x).split(" ").filter((w) => w.length > 1 || w === "a");
+  const tw = new Set(words(text));
+  const hits = options.filter((o) => words(o).length && words(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, ""))));
+  if (hits.length === 1) return hits[0]!;
+  if (hits.length > 1) {
+    const best = hits.sort((a, b) => words(b).length - words(a).length);
+    if (words(best[0]!).length > words(best[1]!).length) return best[0]!;
+  }
+  return null;
+}
+
 const YES = [/^yes\b/, /^y$/, /^true$/];
 const NO = [/^no\b/, /^n$/, /^false$/];
 
@@ -75,6 +95,9 @@ const RULES: Rule[] = [
   [/^(full |legal )?name$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$|^your name$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
   [/^(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
   [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
+  // she is a US citizen (profile): status pickers get "US Citizen"
+  [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?$/, (q) =>
+    q.options?.length ? choice(q, "US Citizen", [/^(us|u s|united states) citizen$/, /\b(us|u s|united states) citizen\b/], "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
   // legal questions about her current employment terms: only she knows (asked once, then learned)
   [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
   [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
@@ -133,7 +156,7 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
   const learned = c.answers.learned[key];
   if (learned !== undefined) {
     if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
-    const o = q.options.find((x) => n(x) === n(learned));
+    const o = matchOption(q.options, learned);
     if (o) return { kind: "value", value: o, source: "learned" };
   }
   for (const [re, f] of RULES) if (re.test(key)) return f(q, c);
