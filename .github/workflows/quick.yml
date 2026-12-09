@@ -2,6 +2,10 @@ name: quick
 # Started by the watcher when she clicks or replies in Slack: reads her decision and sends what she approved.
 # No Claude, no new jobs, so it stays short (a minute or two).
 on:
+  # the Chrome extension commits what she sent herself into the inbox: handle it right away
+  push:
+    branches: [main]
+    paths: ["profile/state/inbox/**"]
   workflow_dispatch:
     inputs:
       job: { description: "job id (button)", required: false, default: "" }
