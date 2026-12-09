@@ -64,7 +64,7 @@ export function reviewText(j: ReviewJob, footer = true): string {
   }
   const known = j.items.length - fresh.length;
   if (!j.manual && known > 0) lines.push("", `_${known} other answer${known > 1 ? "s" : ""} filled from your saved answers: see the screenshot._`);
-  if (footer) lines.push("", j.manual ? "*Düzelt* opens the application in your Chrome, filled by the extension." : "*Gönder* sends it now  ·  *Düzelt* opens it filled in your Chrome  ·  change an answer: reply `3: new answer`");
+  if (footer) lines.push("", j.manual ? "*Düzelt* opens the application in your Chrome, filled by the extension." : (readyToSubmit(j, new Map()) ? "*Gönder* opens it in your Chrome and sends it  ·  " : "") + "*Düzelt* opens it filled in your Chrome so you can check and finish  ·  change an answer: reply `3: new answer`");
   return lines.join("\n");
 }
 
@@ -116,7 +116,9 @@ export function reviewBlocks(j: ReviewJob, id: string, footer = true): unknown[]
   }
   if (cur) chunks.push(cur);
   const buttons: unknown[] = [];
-  if (!j.manual) buttons.push({ type: "button", action_id: "ds_send", text: { type: "plain_text", text: "Gönder" }, style: "primary", value: id });
+  // Gönder opens the page in her Chrome with &send=1: the extension fills it and presses Submit (only when ready)
+  const go = fixUrl(j.url, id);
+  if (readyToSubmit(j, new Map()) && go.includes("#ds=")) buttons.push({ type: "button", action_id: "ds_send", text: { type: "plain_text", text: "Gönder" }, style: "primary", url: `${go}&send=1`, value: id });
   buttons.push({ type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, url: fixUrl(j.url, id), value: id });
   buttons.push({ type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Atla" }, style: "danger", value: id });
   return [...chunks.map((c) => ({ type: "section", text: { type: "mrkdwn", text: c } })), { type: "actions", block_id: "ds_actions", elements: buttons }];

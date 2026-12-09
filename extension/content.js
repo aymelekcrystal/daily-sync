@@ -35,6 +35,11 @@
   }
 
   function findJob(data) {
+    // Gönder in Slack opens the page with #ds=<id>&send=1: fill and press Submit by itself (once)
+    if (/[#&]send=1\b/.test(location.hash)) {
+      state.autoSend = true;
+      try { history.replaceState(null, "", location.href.replace(/&send=1\b/, "")); } catch { /* keep going */ }
+    }
     const m = /[#&]ds=([^&]+)/.exec(location.hash);
     if (m) {
       const id = decodeURIComponent(m[1]);
@@ -200,6 +205,27 @@
     const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
     panel(`Filled ${done} of ${fields.length}.${left}`);
     watchSubmit();
+    if (state.autoSend && state.job) autoSubmit(empty);
+  }
+
+  // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
+  async function autoSubmit(empty) {
+    state.autoSend = false;
+    const flag = "ds-sent-" + state.job.id;
+    try { if (sessionStorage.getItem(flag)) return; } catch { /* private mode */ }
+    if (empty.length) {
+      panel(`<b>Not sent yet:</b> ${empty.length} required box(es) are empty (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Fill them and press Submit; I will save the answers.`);
+      return;
+    }
+    await sleep(2500); // let uploads and the site's own autofill settle
+    const again = self.__dsRead().filter((f) => f.required && isEmpty(f));
+    if (again.length) return autoSubmit(again);
+    const btn = [...document.querySelectorAll('button, input[type="submit"], [role="button"]')].filter(visible)
+      .find((b) => b.type === "submit" || SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()));
+    if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); return; }
+    try { sessionStorage.setItem(flag, "1"); } catch { /* private mode */ }
+    panel("Everything is filled. <b>Sending...</b>");
+    btn.click();
   }
 
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -246,6 +272,10 @@
     document.addEventListener("submit", () => onSubmit(), true);
   }
 
+  function robotCheck() {
+    return [...document.querySelectorAll("iframe")].some((f) => /recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(f.src || "") && f.getBoundingClientRect().width > 100 && f.getBoundingClientRect().height > 100 && getComputedStyle(f).visibility !== "hidden");
+  }
+
   async function onSubmit() {
     if (state.learnSent) return;
     const fields = self.__dsRead();
@@ -261,11 +291,21 @@
     const startUrl = location.href;
     // wait for the site to confirm before telling the system it was sent
     let sent = false;
+    let told = false;
+    let extra = 0;
     for (let i = 0; i < 15 && !sent; i++) {
       await sleep(1000);
       sent = CONFIRM_RE.test(document.body.innerText || "") || (location.href !== startUrl && self.__dsRead().length < 2);
+      if (!sent && robotCheck()) {
+        if (!told) { panel("The site wants a robot check: pick the pictures and press Verify. I will finish after that."); told = true; }
+        if (extra++ < 180) i = Math.min(i, 10); // keep waiting (up to ~3 min) while she solves it
+      }
     }
-    if (!sent && !answers.length) return;
+    if (!sent && !answers.length) {
+      panel("I did not see a confirmation page. If the page shows an error, fix it and press Submit again.");
+      try { if (state.job) sessionStorage.removeItem("ds-sent-" + state.job.id); } catch { /* private mode */ }
+      return;
+    }
     state.learnSent = sent;
     const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, answers } });
     panel(r.ok ? (sent ? "Sent. Saved as applied" + (answers.length ? ` and learned ${answers.length} new answer(s).` : ".") : `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).`) : `Could not save: ${esc(r.error)}`);
@@ -277,11 +317,15 @@
     state.data = r.data;
     state.job = findJob(r.data);
     // embedded forms (iframes on company sites) belong to the job the top page found
-    if (window.top === window && state.job) send({ type: "tabjob", id: state.job.id });
+    if (window.top === window && state.job) send({ type: "tabjob", id: state.job.id + (state.autoSend ? "\n1" : "") });
     if (window.top !== window && !state.job) {
       for (let i = 0; i < 5 && !state.job; i++) {
         const t = await send({ type: "tabjob?" });
-        if (t.ok && t.data) state.job = r.data.jobs.find((j) => j.id === t.data) || null;
+        if (t.ok && t.data) {
+          const [id, go] = String(t.data).split("\n");
+          state.job = r.data.jobs.find((j) => j.id === id) || null;
+          if (go === "1" && state.job) state.autoSend = true;
+        }
         if (!state.job) await sleep(1000);
       }
     }

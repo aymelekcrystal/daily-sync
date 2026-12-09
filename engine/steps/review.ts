@@ -174,15 +174,8 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
     await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":x: Skipped (Atla)")).catch(() => {});
     return false;
   }
-  if (a.action !== "ds_send") return false;
-  if (rj.manual || !readyToSubmit(rj, new Map())) {
-    const open = rj.items.filter((i) => i.required && (i.answer === undefined || i.fillFailed)).map((i) => i.n);
-    await slack.post(rec.slack.channel, rj.manual ? `:raised_hand: This one has to be done in your browser (${rj.manual}). Press *Düzelt*.` : `:raised_hand: Not sent: question ${open.join(", ")} still empty. Press *Düzelt* to finish it in your browser, or reply here like \`${open[0]}: your answer\` and press Gönder again.`, rec.slack.ts);
-    return false;
-  }
-  store.move(rec, "approved", "Gönder");
-  await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":hourglass_flowing_sand: Sending now...")).catch(() => {});
-  return true;
+  // Gönder is a link now: her Chrome (the extension) fills and sends it, and the inbox reports the result
+  return false;
 }
 
 /** After the submit step: the review message shows the outcome instead of the buttons. */

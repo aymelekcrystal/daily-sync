@@ -60,4 +60,19 @@ run("chrome extension (page side)", () => {
     expect(inbox.answers.map((a) => a.value)).not.toContain("Crystal"); // ours, unchanged
     await page.close();
   }, 40000);
+
+  it("Gönder (send=1): fills, presses Submit once, reports sent after the confirmation page", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",
+      items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-autosend") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __inbox: unknown[] }).__inbox.length > 0, undefined, { timeout: 25000 });
+    const inbox = await page.evaluate(() => (window as unknown as { __inbox: { sent: boolean; job: string }[] }).__inbox[0]!);
+    expect(inbox).toMatchObject({ job: "ashby:acme:2", sent: true });
+    expect(await page.evaluate(() => (window as unknown as { __clicks: number }).__clicks)).toBe(1);
+    await page.close();
+  }, 40000);
 });
