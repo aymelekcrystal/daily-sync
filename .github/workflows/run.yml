@@ -13,7 +13,7 @@ on:
         required: false
         default: "run"
         type: choice
-        options: [run, check, repost]
+        options: [run, check, repost, poll]
 permissions:
   contents: write
 concurrency:

@@ -125,6 +125,7 @@ async function main(): Promise<void> {
       break;
     case "poll":
       await pollStep(cfg, store, slack());
+      await gitPersist(cfg.root)("poll");
       break;
     case "submit":
       await submitStep(cfg, store, { slack: slack(), persist: gitPersist(cfg.root) });
