@@ -32,11 +32,13 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
     log.warn("applied list not read (dry run continues)", { reason: (e as Error).message.slice(0, 80) });
   }
   const cap = Math.min(profile.limits.dailyCap, o.capOverride ?? Infinity);
-  const room = Math.max(0, cap - pickedToday(store, now));
+  // never pick more than two runs can tailor: a long waiting list only means stale resumes for closed postings
+  const backlog = store.inState("picked").length;
+  const room = Math.max(0, Math.min(cap - pickedToday(store, now), profile.limits.tailorPerRun * 2 - backlog));
   const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
   const known = new Set(store.all().map((r) => r.id));
   const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room, known, ledger, extraApplied: applied, now });
-  log.info("pick", { feed: feed.jobs.length, picked: r.picked.length, room, ...r.reasons });
+  log.info("pick", { feed: feed.jobs.length, picked: r.picked.length, room, backlog, ...r.reasons });
   if (!o.dryRun) for (const j of r.picked) store.create(j, feed.desc[j.id] ?? "", now);
   else for (const j of r.picked) log.info("would pick", { id: j.id, posted: j.posted.slice(0, 10) });
   return r.picked.length;
