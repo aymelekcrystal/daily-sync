@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:32:07.697Z",
+ "updated": "2026-12-09T16:39:22.183Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -51,85 +51,6 @@
      "type": "select",
      "required": false,
      "answer": "US Citizen"
-    }
-   ]
-  },
-  {
-   "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
-   "state": "posted",
-   "company": "Deepgram",
-   "title": "SDET, Agentic AI (Desktop Apps)",
-   "url": "https://jobs.ashbyhq.com/Deepgram/4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc/application",
-   "resume": "profile/state/pdf/ashby_deepgram_4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc/Crystal_Aymelek_Resume.pdf",
-   "items": [
-    {
-     "n": 1,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "Full Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 6,
-     "label": "Location",
-     "type": "select",
-     "required": false,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 7,
-     "label": "What is the most impressive thing you’ve personally built or automated with AI? Describe exactly what you did, how it worked, and the measurable outcome.",
-     "type": "textarea",
-     "required": true
-    },
-    {
-     "n": 8,
-     "label": "Gender",
-     "type": "radio",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 9,
-     "label": "Race",
-     "type": "radio",
-     "required": false,
-     "answer": "White (Not Hispanic or Latino)"
-    },
-    {
-     "n": 10,
-     "label": "Veteran Status",
-     "type": "radio",
-     "required": false,
-     "answer": "I am not a protected veteran"
     }
    ]
   },
