@@ -1,6 +1,6 @@
 {
  "id": "lever:thinkahead:763221e5-dc5c-4fc3-82c3-ea13b91c6a33",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "lever:thinkahead:763221e5-dc5c-4fc3-82c3-ea13b91c6a33",
   "ats": "lever",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-09T21:59:48.273Z",
    "note": "21 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T22:00:57.618Z"
   }
  ],
  "tailor": {
@@ -438,5 +442,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796853656.082799"
  }
 }

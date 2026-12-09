@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:wellhive:UBoWHqU5YT",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:wellhive:UBoWHqU5YT",
   "ats": "jazzhr",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-09T21:59:48.273Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T22:00:54.107Z"
   }
  ],
  "tailor": {
@@ -254,5 +258,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796853652.633749"
  }
 }
