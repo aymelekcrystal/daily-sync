@@ -8,8 +8,10 @@ import { chromium, type Page } from "playwright-core";
 import { loadConfig } from "../engine/core/config.js";
 import { loadFeed } from "../engine/pick/feed.js";
 import { ADAPTERS, formTarget } from "../engine/forms/adapters.js";
+import { reachAuth } from "../engine/forms/account.js";
 
 const perAts = Number(process.argv[2] ?? 3);
+const mode = process.argv[3] ?? "explore"; // "reach": test engine/forms/account.ts reachAuth (still types nothing)
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 
 const STEP_RE = /^\s*(apply( now| here| online| for this (job|position|role))?|apply manually|sign in with email|apply now »|autofill with resume|use my last application|start (your )?application|i'?m interested|continue|create account|sign in)\s*$/i;
@@ -43,6 +45,12 @@ async function main(): Promise<void> {
       console.log(`\n===== ${ats} | ${t.company} | ${t.url}`);
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 1800 } });
       const page = await ctx.newPage();
+      if (mode === "reach") {
+        const ok = await reachAuth(page, ats, t.url).catch((e) => (console.log(`   error: ${String(e).slice(0, 120)}`), false));
+        console.log(`   REACH ${ats} ${ok ? "ok" : "no"} ${page.url().slice(0, 120)}`);
+        await ctx.close();
+        continue;
+      }
       try {
         await page.goto(t.url, { waitUntil: "domcontentloaded", timeout: 45000 });
         await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});

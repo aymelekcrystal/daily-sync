@@ -7,6 +7,10 @@ on:
         description: "Postings per ATS"
         required: false
         default: "3"
+      mode:
+        description: "explore or reach"
+        required: false
+        default: "reach"
 permissions:
   contents: read
 jobs:
@@ -22,4 +26,5 @@ jobs:
       - name: Recon (read only)
         env:
           PER_ATS: ${{ inputs.per_ats }}
-        run: npx tsx scripts/account-recon.ts "$PER_ATS"
+          MODE: ${{ inputs.mode }}
+        run: npx tsx scripts/account-recon.ts "$PER_ATS" "$MODE"
