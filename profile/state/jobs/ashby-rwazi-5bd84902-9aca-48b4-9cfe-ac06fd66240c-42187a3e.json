@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -58,6 +58,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:04:57.892Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:05:45.388Z",
+   "note": "14 questions"
   }
  ],
  "tailor": {
@@ -313,15 +318,15 @@
     "type": "text",
     "label": "What is your current country, city, and timezone?",
     "required": true,
-    "need": "new question"
+    "answer": "United States, Raleigh, NC, Eastern Time (ET)",
+    "standard": false
    },
    {
     "n": 14,
     "type": "textarea",
     "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
     "required": false,
-    "answer": "Within 2 weeks",
-    "standard": false
+    "need": "your non-compete / covenant situation"
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -57,6 +57,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:04:56.976Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:05:45.388Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -281,7 +286,7 @@
     "type": "textarea",
     "label": "Please describe what interests you about working at Reliable Robotics.",
     "required": true,
-    "answer": "What draws me to Reliable Robotics is the idea of building safety-enhancing technology for aviation, where the testing I do has a direct link to saving lives. I was especially struck by the chance to work with flight hardware in the lab and watch verified software fly an aircraft, because that is a very real payoff for careful verification. My background is in test automation, where I have built frameworks in Java, Python-adjacent scripting and TypeScript, wired suites into Jenkins CI/CD, and reviewed requirements with developers to find risks early. I have not worked in embedded or safety-critical flight software, so I would be coming in eager to learn, and I would bring a habit of tracing tests to requirements and diagnosing flaky behavior until I understand the cause. I would like to apply that discipline to a team with a mission I believe in.",
+    "answer": "What draws me to Reliable Robotics is the chance to put my testing work behind something that is meant to make aviation safer. I was especially struck by the idea of watching verified software fly an aircraft, because it ties test work directly to a real outcome. Over seven years in QA automation I have built frameworks in Java, TypeScript and Python-adjacent scripting, wired suites into Jenkins CI/CD, and learned to trace requirements through to reporting and to dig into flaky failures until I understand them. I have not worked on embedded or flight software yet, so I would be coming in eager to learn that side from a team with aerospace and robotics experience. I would bring careful requirements review, steady automation habits and a willingness to mentor and communicate clearly with engineers.",
     "drafted": true
    },
    {
