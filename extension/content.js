@@ -125,7 +125,7 @@
       for (const w of want) {
         const o = pick(opts, w);
         const x = o && el(o.k);
-        if (x && !x.checked) { x.click(); any = true; } else if (x) any = true;
+        if (x && !on(x)) { x.click(); any = true; } else if (x) any = true;
       }
       return any;
     }
@@ -144,9 +144,12 @@
     return true;
   }
 
+  // a radio/checkbox, or a Yes/No button (Ashby) that is pressed
+  function on(x) { return !!x && (x.checked || x.getAttribute("aria-pressed") === "true"); }
+
   function isEmpty(f) {
     const e = el(f.key);
-    if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => el(k) && el(k).checked);
+    if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => on(el(k)));
     if (!e) return false;
     if (f.type === "file") return !(e.files && e.files.length);
     if (f.combobox) {
@@ -161,7 +164,7 @@
 
   function valueOf(f) {
     const e = el(f.key);
-    if (f.optionKeys) return Object.entries(f.optionKeys).filter(([, k]) => el(k) && el(k).checked).map(([t]) => t).join(", ");
+    if (f.optionKeys) return Object.entries(f.optionKeys).filter(([, k]) => on(el(k))).map(([t]) => t).join(", ");
     if (!e || f.type === "file") return "";
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
     if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return o && !/^(select|choose|please|--)/i.test(o.text.trim()) ? o.text.trim() : ""; }

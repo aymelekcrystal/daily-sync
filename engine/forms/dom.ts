@@ -84,8 +84,12 @@ export function readInPage(): PageField[] {
     }
     return clean(el.getAttribute("name"));
   };
+  const reqClass = (el: HTMLElement) => {
+    const l = (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) || el.closest('[class*="fieldEntry"],[class*="field-entry"]')?.querySelector("label");
+    return !!l && /(^|[\s_-])required/i.test(l.className || "");
+  };
   const isReq = (el: HTMLElement, label: string) =>
-    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label);
+    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label) || reqClass(el);
   const tag = (el: Element) => {
     const k = `f${n++}`;
     el.setAttribute("data-aa-key", k);
@@ -94,6 +98,20 @@ export function readInPage(): PageField[] {
   // "First Name | Prénom" -> "First Name"; drop required markers
   const strip = (l: string) => l.split(" | ")[0]!.replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim();
 
+  // Yes/No button pairs (Ashby: <button aria-pressed data-option="yes"> + a hidden checkbox): one radio-like question
+  const yesNo = Array.from(document.querySelectorAll<HTMLElement>('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]')).filter(
+    (c) => c.querySelectorAll("button[aria-pressed]").length >= 2 && visible(c) && !c.parentElement?.closest('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]'),
+  );
+  for (const c of yesNo) {
+    c.setAttribute("data-aa-skip", "");
+    const entry = c.closest('[class*="fieldEntry"],[class*="field-entry"]') ?? c.parentElement!;
+    const lab = entry.querySelector("label") as HTMLElement | null;
+    const label = clean(lab?.textContent) || nearbyLabel(c);
+    const optionKeys: Record<string, string> = {};
+    for (const b of Array.from(c.querySelectorAll<HTMLElement>("button[aria-pressed]"))) optionKeys[clean(b.textContent)] = tag(b);
+    const req = /[*✱]/.test(label) || (!!lab && /(^|[\s_-])required/i.test(lab.className || ""));
+    out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: "radio", required: req, options: Object.keys(optionKeys), optionKeys });
+  }
   const groups = new Map<string, HTMLInputElement[]>();
   const els = Array.from(document.querySelectorAll<HTMLElement>("input, textarea, select, [role=combobox]"));
   for (const el of els) {
@@ -208,7 +226,10 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       for (const o of vals) {
         const k = f.optionKeys[o];
         if (!k) return `option "${o}" not on the form`;
-        await loc(k).check({ force: true });
+        const isButton = await loc(k).evaluate((e) => e.tagName === "BUTTON");
+        if (isButton) {
+          if ((await loc(k).getAttribute("aria-pressed")) !== "true") await loc(k).click({ timeout: 5000 });
+        } else await loc(k).check({ force: true });
       }
       return null;
     }
@@ -270,7 +291,7 @@ export async function emptyFields(page: Page, fields: PageField[]): Promise<stri
     spec.forEach(function (f) {
       var e = el(f.key);
       if (f.optionKeys.length) {
-        if (!f.optionKeys.some(function (k) { var x = el(k); return x && x.checked; })) out.push(f.key);
+        if (!f.optionKeys.some(function (k) { var x = el(k); return x && (x.checked || x.getAttribute("aria-pressed") === "true"); })) out.push(f.key);
         return;
       }
       if (!e) return;

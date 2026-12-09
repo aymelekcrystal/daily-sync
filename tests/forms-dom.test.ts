@@ -31,6 +31,21 @@ run("generic form reader", () => {
     await page.close();
   });
 
+  it("reads Ashby Yes/No buttons and CSS-only required marks, fills by clicking", async () => {
+    const page = await browser.newPage();
+    await page.goto(url.replace("form-basic", "form-ashby"));
+    const f = await readFields(page);
+    expect(f.find((x) => x.label === "Location")).toMatchObject({ required: true, combobox: true });
+    const age = f.find((x) => x.label === "Are you at least 18 years old?")!;
+    expect(age).toMatchObject({ type: "radio", required: true, options: ["Yes", "No"] });
+    expect(f.find((x) => x.label === "Anything else?")).toMatchObject({ type: "radio", required: false });
+    expect(f.filter((x) => x.type === "checkbox")).toHaveLength(0); // the hidden checkboxes are not questions
+    expect(await emptyFields(page, [age])).toEqual([age.key]);
+    expect(await fillField(page, { field: age, value: "Yes" })).toBeNull();
+    expect(await emptyFields(page, [age])).toEqual([]);
+    await page.close();
+  });
+
   it("reads question cards, labels wrapping selects and address parts", async () => {
     const page = await browser.newPage();
     await page.goto(url.replace("form-basic", "form-cards"));
