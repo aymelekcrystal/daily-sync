@@ -1,0 +1,74 @@
+/**
+ * Gmail watcher (design 1 step 6, design 7): new mail in the application inbox is sorted in code; interview
+ * invites and their follow-ups go to #interviews, rejections are only counted. Read only: nothing is deleted,
+ * marked or sent. Mail that code cannot sort can be asked to a free model with sender, subject and a short
+ * snippet only (never the whole mail).
+ */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { ImapFlow } from "imapflow";
+import { simpleParser } from "mailparser";
+import type { ImapOptions } from "./verify.js";
+
+export type MailKind = "interview" | "rejection" | "received" | "verification" | "other";
+
+export interface Mail {
+  uid: number;
+  from: string;
+  subject: string;
+  date: Date;
+  text: string;
+}
+
+const INTERVIEW = /\b(interview|phone screen|screening call|schedule (a|some) time|availability for a (call|chat)|next steps?|move forward with your (application|candidacy)|speak with you|chat with you|calendly\.com|goodtime\.io|meet with (our|the) (team|hiring manager)|technical assessment|take[- ]home|coding (challenge|assessment))\b/i;
+const REJECTION = /\b(not (to )?(move|moving) forward|other candidates|unfortunately|decided to pursue|not been selected|position has been filled|no longer under consideration|will not be moving|regret to inform)\b/i;
+const RECEIVED = /\b(thank you for (applying|your application|your interest)|application (has been )?received|we('ve| have) received your application)\b/i;
+const VERIFY = /\b(verify your (email|account)|verification code|confirm your (email|account)|one[- ]time (code|passcode)|activate your account)\b/i;
+
+/** Rejection wins over "next steps" words that rejections also use; received confirmations are not interviews. */
+export function classify(m: Pick<Mail, "subject" | "text">): MailKind {
+  const t = `${m.subject}\n${m.text.slice(0, 4000)}`;
+  if (VERIFY.test(t)) return "verification";
+  if (REJECTION.test(t)) return "rejection";
+  if (INTERVIEW.test(t) && !(RECEIVED.test(t) && !/\binterview\b/i.test(t))) return "interview";
+  if (RECEIVED.test(t)) return "received";
+  return "other";
+}
+
+/** Short Slack text for #interviews. */
+export function interviewText(m: Mail): string {
+  const snippet = m.text.replace(/\s+/g, " ").trim().slice(0, 400);
+  return `:calendar: *${m.subject.replace(/[<>&]/g, "")}*\nFrom: ${m.from.replace(/[<>&]/g, "")}\n> ${snippet.replace(/[<>&]/g, "")}\nOpen it in the application Gmail to reply.`;
+}
+
+interface WatchState {
+  lastUid: number;
+}
+
+export async function newMail(o: ImapOptions, stateDir: string, max = 50): Promise<Mail[]> {
+  const file = join(stateDir, "mail.json");
+  const st: WatchState = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as WatchState) : { lastUid: 0 };
+  const client = new ImapFlow({ host: o.host ?? "imap.gmail.com", port: 993, secure: true, auth: { user: o.user, pass: o.pass }, logger: false });
+  await client.connect();
+  const out: Mail[] = [];
+  try {
+    const lock = await client.getMailboxLock("INBOX", { readOnly: true });
+    try {
+      let uids = (await client.search(st.lastUid ? { uid: `${st.lastUid + 1}:*` } : { since: new Date(Date.now() - 2 * 86400_000) }, { uid: true })) || [];
+      uids = uids.filter((u) => u > st.lastUid).slice(-max);
+      for (const uid of uids) {
+        const msg = await client.fetchOne(String(uid), { source: true, internalDate: true }, { uid: true });
+        if (!msg || !msg.source) continue;
+        const p = await simpleParser(msg.source);
+        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "" });
+        st.lastUid = Math.max(st.lastUid, uid);
+      }
+    } finally {
+      lock.release();
+    }
+  } finally {
+    await client.logout().catch(() => {});
+  }
+  writeFileSync(file, JSON.stringify(st) + "\n");
+  return out;
+}

@@ -10,6 +10,7 @@ import { log } from "./core/log.js";
 import { gitPersist } from "./core/persist.js";
 import { JobStore } from "./core/store.js";
 import { MinutesGuard } from "./guards/minutes.js";
+import { classify, interviewText, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
@@ -38,6 +39,21 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await persist("poll");
       await submitStep(cfg, store, { slack, persist });
       await persist("submit");
+    }
+    if (slack && process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
+      // interview invites and follow-ups -> #interviews; rejections are only counted
+      const mails = await newMail({ user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD }, join(cfg.profileDir, "state")).catch((e: unknown) => {
+        log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
+        return [];
+      });
+      const kinds: Record<string, number> = {};
+      for (const m of mails) {
+        const k = classify(m);
+        kinds[k] = (kinds[k] ?? 0) + 1;
+        if (k === "interview") await slack.post(cfg.profile.slack!.interviews, interviewText(m));
+      }
+      log.info("mail", kinds);
+      await persist("mail");
     }
     if (!slack) {
       log.warn("Slack is not set up yet: no new jobs are prepared (nothing could be reviewed)");
