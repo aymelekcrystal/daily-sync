@@ -22,16 +22,21 @@ export interface Mail {
 
 const INTERVIEW = /\b(interview|phone screen|screening call|schedule (a|some) time|availability for a (call|chat)|next steps?|move forward with your (application|candidacy)|speak with you|chat with you|calendly\.com|goodtime\.io|meet with (our|the) (team|hiring manager)|technical assessment|take[- ]home|coding (challenge|assessment))\b/i;
 const REJECTION = /\b(not (to )?(move|moving) forward|other candidates|unfortunately|decided to pursue|not been selected|position has been filled|no longer under consideration|will not be moving|regret to inform)\b/i;
-const RECEIVED = /\b(thank you for (applying|your application|your interest)|application (has been )?received|we('ve| have) received your application)\b/i;
+const RECEIVED = /\b(thank(s| you) for (applying|your application|your interest|submitting)|application\b.{0,60}\b(has been|was|is) (received|submitted)|application (has been )?received|we('ve| have) received your application|we received your application)\b/i;
+// words that only a real invitation uses ("next steps" alone also appears in confirmations and newsletters)
+const STRONG = /\b(interview|phone screen|screening call|schedule (a|some) time|availability|calendly\.com|goodtime\.io|meet with (our|the) (team|hiring manager)|technical assessment|take[- ]home|coding (challenge|assessment)|move forward with your (application|candidacy))\b/i;
+// newsletters, job alerts and social updates: never interview mail
+const BULK = /@([\w-]+\.)*(linkedin\.com|careerswift\.\w+|indeed\.com|glassdoor\.com|ziprecruiter\.com|medium\.com|substack\.com|dice\.com|monster\.com|wellfound\.com|jobright\.ai|simplify\.jobs)\b|\b(newsletter|digest|job alert)\b/i;
 const VERIFY = /\b(verify your (email|account)|verification code|confirm your (email|account)|one[- ]time (code|passcode)|activate your account)\b/i;
 
 /** Rejection wins over "next steps" words that rejections also use; received confirmations are not interviews. */
-export function classify(m: Pick<Mail, "subject" | "text">): MailKind {
+export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }): MailKind {
   const t = `${m.subject}\n${m.text.slice(0, 4000)}`;
   if (VERIFY.test(t)) return "verification";
+  if (BULK.test(m.from ?? "")) return "other";
   if (REJECTION.test(t)) return "rejection";
-  if (INTERVIEW.test(t) && !(RECEIVED.test(t) && !/\binterview\b/i.test(t))) return "interview";
-  if (RECEIVED.test(t)) return "received";
+  if (RECEIVED.test(t) && !/\binterview\b/i.test(m.subject)) return "received";
+  if (STRONG.test(t) || (INTERVIEW.test(m.subject) && !RECEIVED.test(t))) return "interview";
   return "other";
 }
 
