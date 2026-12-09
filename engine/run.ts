@@ -16,7 +16,7 @@ import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { prepareStep } from "./steps/prepare.js";
-import { actionStep, pollStep, postStep, repostStep, showOutcome } from "./steps/review.js";
+import { actionStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
@@ -140,7 +140,8 @@ async function main(): Promise<void> {
       await persist("poll");
       // a button she pressed (Gönder / Atla), relayed by the watcher
       const act = { job: process.env.DS_JOB ?? "", action: process.env.DS_ACT ?? "", user: process.env.DS_USER ?? "" };
-      if (act.job && act.action) {
+      if (act.job && act.action === "refresh") await refreshMessage(store, sl, act.job);
+      else if (act.job && act.action) {
         await actionStep(cfg, store, sl, act);
         await persist("action");
       }

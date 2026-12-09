@@ -135,7 +135,10 @@ export async function repostStep(cfg: Config, store: JobStore, slack: Slack): Pr
     const msg = await slack.message(rec.slack.channel, rec.slack.ts);
     if (decision(msg, s.owner) !== "waiting") continue;
     const replies = await slack.replies(rec.slack.channel, rec.slack.ts);
-    if (replies.some((r) => r.user === s.owner)) continue; // she already wrote in the thread
+    if (replies.some((r) => r.user === s.owner)) {
+      await refreshMessage(store, slack, rec.id); // she already wrote in the thread: keep it, just give it the current buttons
+      continue;
+    }
     for (const r of replies.slice().reverse()) await slack.remove(rec.slack.channel, r.ts).catch(() => {});
     await slack.remove(rec.slack.channel, rec.slack.ts).catch(() => {});
     rec.slack = undefined;
@@ -176,6 +179,14 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
   }
   // Gönder is a link now: her Chrome (the extension) fills and sends it, and the inbox reports the result
   return false;
+}
+
+/** Rewrite a waiting review message in place (current text and buttons), keeping its thread. */
+export async function refreshMessage(store: JobStore, slack: Slack, id: string): Promise<void> {
+  const rec = store.inState("posted").find((r) => r.id === id);
+  if (!rec?.slack) return;
+  const rj = reviewJob(rec);
+  await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, reviewBlocks(rj, rec.id)).catch((e: unknown) => log.warn("refresh failed", { id, error: String(e).slice(0, 120) }));
 }
 
 /** After the submit step: the review message shows the outcome instead of the buttons. */
