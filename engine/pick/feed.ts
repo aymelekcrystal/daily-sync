@@ -1,3 +1,4 @@
+import { scryptSync } from "node:crypto";
 import { z } from "zod";
 import { FeedJob, type LedgerEntry } from "../core/types.js";
 import { fernetDecrypt } from "./fernet.js";
@@ -51,7 +52,18 @@ export function parseAppliedEnc(token: string, key: string): LedgerEntry[] {
     }));
 }
 
-export async function loadAppliedEnc(url: string, key: string | undefined): Promise<LedgerEntry[]> {
-  if (!key) throw new Error("APPLIED_KEY is not set: refusing to pick without her Telegram applied list");
-  return parseAppliedEnc(await getText(url), key);
+/** Fernet key from her SYNC_KEY passphrase; must match job-radar jr/vault.py sync_fernet (scrypt, same salt). */
+export function syncFernetKey(passphrase: string): string {
+  const raw = scryptSync(passphrase.trim(), "daily-sync/applied/v1", 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
+  return raw.toString("base64").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+/**
+ * Her applied list. With APPLIED_KEY: job-radar's own file. Otherwise with SYNC_KEY (a passphrase she chose, also
+ * set in job-radar): the copy job-radar keeps for us, data/applied.sync.enc. Neither: refuse.
+ */
+export async function loadAppliedEnc(url: string, key: string | undefined, syncPass = process.env.SYNC_KEY): Promise<LedgerEntry[]> {
+  if (key?.trim()) return parseAppliedEnc(await getText(url), key.trim());
+  if (syncPass?.trim()) return parseAppliedEnc(await getText(url.replace(/applied\.enc$/, "applied.sync.enc")), syncFernetKey(syncPass));
+  throw new Error("neither APPLIED_KEY nor SYNC_KEY is set: refusing to pick without her Telegram applied list");
 }

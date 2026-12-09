@@ -8,7 +8,7 @@ import { log } from "../core/log.js";
 import { loadAppliedEnc } from "../pick/feed.js";
 import { Slack } from "../slack/client.js";
 
-const SECRETS = ["CLAUDE_CODE_OAUTH_TOKEN", "SLACK_BOT_TOKEN", "APPLIED_KEY", "GMAIL_USER", "GMAIL_APP_PASSWORD", "ACCOUNT_PASSWORD"];
+const SECRETS = ["CLAUDE_CODE_OAUTH_TOKEN", "SLACK_BOT_TOKEN", "APPLIED_KEY", "GMAIL_USER", "GMAIL_APP_PASSWORD", "ACCOUNT_PASSWORD", "SYNC_KEY"];
 
 export async function checkStep(cfg: Config): Promise<boolean> {
   const res: Record<string, string> = {};
@@ -37,7 +37,7 @@ export async function checkStep(cfg: Config): Promise<boolean> {
       res.gmail = `failed: ${(e as Error).message.slice(0, 100)}`;
     }
   }
-  if (res.APPLIED_KEY === "set") {
+  if (res.APPLIED_KEY === "set" || res.SYNC_KEY === "set") {
     try {
       res.applied = `ok (${(await loadAppliedEnc(cfg.profile.feed.appliedEncUrl, process.env.APPLIED_KEY)).length} entries)`;
     } catch (e) {
