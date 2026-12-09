@@ -1,6 +1,6 @@
 {
  "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
   "ats": "ashby",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-09T04:52:00.199Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T04:53:06.751Z"
   }
  ],
  "tailor": {
@@ -204,5 +208,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796791986.424559"
  }
 }
