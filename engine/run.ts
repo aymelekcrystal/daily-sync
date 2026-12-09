@@ -15,7 +15,7 @@ import { classify, interviewText, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
-import { prepareStep, redraftStep } from "./steps/prepare.js";
+import { draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -131,6 +131,17 @@ async function main(): Promise<void> {
       await pollStep(cfg, store, slack());
       await gitPersist(cfg.root)("poll");
       break;
+    case "drafts": {
+      // her Chrome asked for drafts of written questions it found on the page
+      const sl = slack();
+      await draftRequestsStep(cfg, store, claude(cfg), async (id, added) => {
+        const rec = store.all().find((r) => r.id === id);
+        if (rec?.slack) await sl.post(rec.slack.channel, `:writing_hand: Drafts for written questions (filled on the page; edit them there if you like):\n${added.map((a) => `*${a.label.slice(0, 200)}*\n>${a.answer.replace(/\n+/g, " ")}`).join("\n\n")}`, rec.slack.ts).catch(() => {});
+      });
+      writeQueue(cfg, store);
+      await gitPersist(cfg.root)("drafts");
+      break;
+    }
     case "redraft": {
       // drafts for written questions still empty on waiting reviews; messages rewritten in place
       const sl = slack();

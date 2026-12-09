@@ -3,7 +3,7 @@
  * saves the field hash. Anything the system must not do (bot check, account site for now, required GitHub)
  * becomes a "do it yourself" note; the job is still posted so she has the resume and link ready.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { chromium, type Browser, type Page } from "playwright-core";
 import type { Config } from "../core/config.js";
@@ -212,5 +212,61 @@ export async function redraftStep(cfg: Config, store: JobStore, llm: Llm, onChan
     n++;
   }
   log.info("redraft step", { jobs: n });
+  return n;
+}
+
+/**
+ * Draft requests from her Chrome (profile/state/inbox/drafts/*.json: {job, labels[]}): written questions the
+ * cloud preview could not see. Drafts are added to the job's items, so the extension fills them on its next look.
+ */
+export async function draftRequestsStep(cfg: Config, store: JobStore, llm: Llm, onChange: (id: string, added: { label: string; answer: string }[]) => Promise<void>): Promise<number> {
+  const dir = join(cfg.profileDir, "state", "inbox", "drafts");
+  let files: string[] = [];
+  try {
+    files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+  } catch {
+    return 0;
+  }
+  let resumeText = "";
+  try {
+    resumeText = readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8");
+  } catch {
+    /* drafts need her resume */
+  }
+  const examples = loadExamples(join(cfg.profileDir, "essay_examples.json"));
+  const done = join(dir, "done");
+  mkdirSync(done, { recursive: true });
+  let n = 0;
+  for (const f of files) {
+    try {
+      const req = JSON.parse(readFileSync(join(dir, f), "utf8")) as { job?: string; labels?: string[] };
+      const rec = store.all().find((r) => r.id === req.job);
+      const labels = [...new Set((req.labels ?? []).map((l) => String(l).slice(0, 600)))].filter((l) => isDraftable({ label: l, type: "textarea" })).slice(0, 8);
+      if (rec?.form && labels.length && resumeText && rec.description.trim()) {
+        const have = new Set(rec.form.items.filter((i) => i.answer !== undefined).map((i) => i.label));
+        const todo = labels.filter((l) => !have.has(l));
+        const drafts = todo.length ? await draftAnswers(llm, todo, rec.job.company, rec.job.title, rec.description, resumeText, examples) : [];
+        const added: { label: string; answer: string }[] = [];
+        let next = Math.max(0, ...rec.form.items.map((i) => i.n)) + 1;
+        todo.forEach((label, k) => {
+          const answer = drafts[k];
+          if (!answer) return;
+          const old = rec.form!.items.find((i) => i.label === label);
+          if (old) Object.assign(old, { answer, drafted: true, need: undefined });
+          else rec.form!.items.push({ n: next++, label, type: "textarea", required: false, answer, drafted: true } as ReviewItem);
+          added.push({ label, answer });
+        });
+        if (added.length) {
+          store.save(rec);
+          await onChange(rec.id, added);
+          n++;
+        }
+      }
+    } catch (e) {
+      log.warn("draft request skipped", { file: f, error: (e as Error).message.slice(0, 120) });
+    }
+    renameSync(join(dir, f), join(done, f));
+  }
+  log.info("draft requests", { files: files.length, jobs: n });
   return n;
 }

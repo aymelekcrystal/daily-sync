@@ -211,6 +211,53 @@
     watchNew();
     watchTyping();
     if (state.autoSend && state.job) autoSubmit(empty);
+    else askDrafts(fields);
+  }
+
+  // Written questions the system has no answer for (it could not see them in the morning): ask for drafts now.
+  // The helper writes them from the posting and her resume in 1-2 minutes, then they are filled here.
+  const ESSAY = /\b(describe|explain|tell us|share|walk us through|give (us )?an example|how (have|do|did|would) you|what (experience|is your experience|has been|would you)|summar(y|ize)|elaborate|in your own words|why (do you want|are you interested|would you like|this|us|join)|what (interests|excites|attracts|draws|motivates) you|about yourself)\b/i;
+  const FACT = /salary|compensation|pay\b|address|street|city|zip|postal|reference|phone|e-?mail|\bname\b|date|url|link|website|portfolio|github|linkedin|criminal|convict|disab|veteran|gender|race|ethnic|pronoun|visa|sponsor|authori[sz]|notice period|start date|available|how did you hear|referr|password|ssn|social security|birth/i;
+  function draftable(f) {
+    if (f.type !== "textarea" && f.type !== "text") return false;
+    if (FACT.test(f.label)) return false;
+    return ESSAY.test(f.label) || (f.type === "textarea" && f.label.length > 60);
+  }
+
+  async function askDrafts(fields) {
+    if (!state.job || window.top !== window && !state.job) return;
+    const want = fields.filter((f) => draftable(f) && isEmpty(f) && answerFor(f) == null).map((f) => f.label);
+    if (!want.length) return;
+    const flag = "ds-drafts-" + state.job.id;
+    let asked = null;
+    try { asked = sessionStorage.getItem(flag); } catch { /* private mode */ }
+    if (!asked) {
+      const body = { job: state.job.id, labels: want, at: new Date().toISOString() };
+      const name = `${body.at.replace(/[:.]/g, "-")}-${state.job.id.replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60)}.json`;
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 1))));
+      const r = await send({ type: "gh", path: `contents/profile/state/inbox/drafts/${name}`, opts: { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: drafts ${state.job.id}`, content, branch: "main" }) } });
+      if (!r.ok) { note(r.error === "unknown" ? "Restart Chrome once to turn on automatic drafts for written questions." : `Could not ask for drafts: ${r.error}`); return; }
+      try { sessionStorage.setItem(flag, "1"); } catch { /* private mode */ }
+    }
+    note(`Writing drafts for ${want.length} written question(s) from the posting and your resume (1-2 minutes)...`);
+    for (let i = 0; i < 24; i++) {
+      await sleep(15000);
+      const q = await send({ type: "queue", force: true });
+      if (!q.ok) continue;
+      const job = q.data.jobs.find((j) => j.id === state.job.id);
+      if (!job) return;
+      const got = want.filter((l) => job.items.some((it) => key(it.label) === key(l) && it.answer != null));
+      if (!got.length) continue;
+      state.job = job;
+      let n = 0;
+      for (const f of self.__dsRead()) {
+        if (!got.includes(f.label) || !isEmpty(f)) continue;
+        try { if (await fillOne(f)) { n++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip */ }
+      }
+      note(`Filled ${n} drafted answer(s). Read them and change anything you like; your version is saved and used as an example next time.`);
+      return;
+    }
+    note("The drafts are taking longer than usual. Press Fill in a few minutes.");
   }
 
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
