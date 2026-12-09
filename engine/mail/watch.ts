@@ -26,7 +26,9 @@ const RECEIVED = /\b(thank(s| you) for (applying|your application|your interest|
 // words that only a real invitation uses ("next steps" alone also appears in confirmations and newsletters)
 const STRONG = /\b(interview|phone screen|screening call|schedule (a|some) time|availability|calendly\.com|goodtime\.io|meet with (our|the) (team|hiring manager)|technical assessment|take[- ]home|coding (challenge|assessment)|move forward with your (application|candidacy))\b/i;
 // newsletters, job alerts and social updates: never interview mail
-const BULK = /@([\w-]+\.)*(linkedin\.com|careerswift\.\w+|indeed\.com|glassdoor\.com|ziprecruiter\.com|medium\.com|substack\.com|dice\.com|monster\.com|wellfound\.com|jobright\.ai|simplify\.jobs)\b|\b(newsletter|digest|job alert)\b/i;
+const BULK = /@([\w-]+\.)*(linkedin\.com|careerswift\.\w+|indeed\.com|glassdoor\.com|ziprecruiter\.com|medium\.com|substack\.com|dice\.com|monster\.com|wellfound\.com|jobright\.ai|simplify\.jobs)\b|\b(newsletter|digest|job alert|careerswift|contractjobs)\b/i;
+// recruiters offering a role (not a step in one of her applications): not interview mail
+const PITCH = /\b(open role|full ?time position|contract position|job opportunity|new opportunity|is shared with you|job (opening|requirement)|requirement for|immediate (need|hire)|urgent(ly)? hiring)\b|\|\|/i;
 const VERIFY = /\b(verify your (email|account)|verification code|confirm your (email|account)|one[- ]time (code|passcode)|activate your account)\b/i;
 
 /** Rejection wins over "next steps" words that rejections also use; received confirmations are not interviews. */
@@ -36,6 +38,7 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   if (BULK.test(m.from ?? "")) return "other";
   if (REJECTION.test(t)) return "rejection";
   if (RECEIVED.test(t) && !/\binterview\b/i.test(m.subject)) return "received";
+  if (PITCH.test(m.subject) && !/\byour (application|candidacy)\b/i.test(t)) return "other";
   if (STRONG.test(t) || (INTERVIEW.test(m.subject) && !RECEIVED.test(t))) return "interview";
   return "other";
 }
