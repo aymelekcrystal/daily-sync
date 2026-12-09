@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coinbase:7964406",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:coinbase:7964406",
   "ats": "greenhouse",
@@ -71,6 +71,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:10:07.956Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:10:19.778Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {

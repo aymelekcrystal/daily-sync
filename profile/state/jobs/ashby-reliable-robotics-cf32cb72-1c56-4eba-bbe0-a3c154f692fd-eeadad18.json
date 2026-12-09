@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -71,6 +71,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:10:04.279Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:10:19.778Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -295,7 +300,7 @@
     "type": "textarea",
     "label": "Please describe what interests you about working at Reliable Robotics.",
     "required": true,
-    "answer": "What draws me to Reliable Robotics is the chance to put my testing work behind something that is meant to make aviation safer. I was especially struck by the idea of watching verified software fly an aircraft, because it ties test work directly to a real outcome. Over seven years in QA automation I have built frameworks in Java, TypeScript and Python-adjacent scripting, wired suites into Jenkins CI/CD, and learned to trace requirements through to reporting and to dig into flaky failures until I understand them. I have not worked on embedded or flight software yet, so I would be coming in eager to learn that side from a team with aerospace and robotics experience. I would bring careful requirements review, steady automation habits and a willingness to mentor and communicate clearly with engineers.",
+    "answer": "What draws me to Reliable Robotics is the goal of making aviation safer through automated systems, and the idea that my verified work could end up flying an aircraft. I like that the Sr. Software Integration and Test Engineer role is built around developing test tooling and automation, reviewing requirements from a test perspective, and analyzing results after testing. That is the kind of work I have done for over seven years, building maintainable automation frameworks in Python-adjacent and typed languages like Java and TypeScript, wiring them into Jenkins CI/CD, and tracing tests back to requirements. I have not worked on embedded or flight software yet, so I would be learning that side, but I bring careful risk-based testing, clear defect reporting, and experience mentoring other engineers. I would be glad to apply that to a team where the quality of testing matters this much.",
     "drafted": true
    },
    {
