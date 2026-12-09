@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "submitting",
+ "state": "unsure",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -131,6 +131,11 @@
   {
    "state": "submitting",
    "at": "2026-12-09T16:46:50.582Z"
+  },
+  {
+   "state": "unsure",
+   "at": "2026-12-09T16:47:30.469Z",
+   "note": "found in submitting at start"
   }
  ],
  "tailor": {
