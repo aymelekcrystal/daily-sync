@@ -1,0 +1,148 @@
+/**
+ * approved -> submitting -> submitted / unsure / failed / manual (design 6).
+ *   - The form is opened again and read; if its questions changed since she approved, nothing is sent and the
+ *     job goes back to her (approved -> posted).
+ *   - "submitting" is saved AND pushed (persist callback) before the submit click, so a crash can never lead
+ *     to a second application: a job found in "submitting" later is "unsure" and is never retried.
+ *   - Done only with a confirmation page; otherwise "unsure" and she is told.
+ */
+import { chromium, type Browser, type Page } from "playwright-core";
+import { join } from "node:path";
+import type { Config } from "../core/config.js";
+import { log } from "../core/log.js";
+import type { JobStore } from "../core/store.js";
+import type { JobRecord } from "../core/types.js";
+import { ADAPTERS, openForm } from "../forms/adapters.js";
+import { fillField, readFields, type PageField } from "../forms/dom.js";
+import { fieldsHash } from "../forms/hash.js";
+import { Ledger } from "../pick/ledger.js";
+import type { Slack } from "../slack/client.js";
+
+const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
+const SUBMIT_RE = /^\s*(submit( application| my application)?|send application|apply( now)?|complete application)\s*$/i;
+const CONFIRM_RE = /thank you for (applying|your (application|interest))|application (has been |was )?(received|submitted)|we('ve| have) received your application|successfully (submitted|applied)/i;
+
+export interface SubmitDeps {
+  slack?: Slack;
+  /** Commit and push the state; must throw if the push fails (then nothing is submitted). */
+  persist: (why: string) => Promise<void>;
+  now?: Date;
+}
+
+/** Match the approved items to the freshly read fields by label and type. */
+export function matchFields(rec: JobRecord, fields: PageField[]): Map<number, PageField> {
+  const out = new Map<number, PageField>();
+  const used = new Set<string>();
+  for (const it of rec.form?.items ?? []) {
+    const f = fields.find((x) => !used.has(x.key) && x.label === it.label && (!it.type || x.type === it.type));
+    if (f) {
+      out.set(it.n, f);
+      used.add(f.key);
+    }
+  }
+  return out;
+}
+
+async function confirmed(page: Page): Promise<boolean> {
+  for (let i = 0; i < 10; i++) {
+    const text = await page.locator("body").innerText().catch(() => "");
+    if (CONFIRM_RE.test(text)) return true;
+    await page.waitForTimeout(1500);
+  }
+  return false;
+}
+
+async function tell(d: SubmitDeps, rec: JobRecord, text: string): Promise<void> {
+  if (d.slack && rec.slack) await d.slack.post(rec.slack.channel, text, rec.slack.ts).catch(() => {});
+}
+
+export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): Promise<{ submitted: number; unsure: number }> {
+  const out = { submitted: 0, unsure: 0 };
+  // a crash between the click and the result: never retried, she checks by hand
+  for (const rec of store.inState("submitting")) {
+    store.move(rec, "unsure", "found in submitting at start");
+    out.unsure++;
+    await tell(d, rec, ":warning: I am not sure this application went through (the run stopped while sending). Please check your email or the site; I will not send it again.");
+  }
+  const jobs = store.inState("approved");
+  if (!jobs.length) return out;
+  const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
+  let browser: Browser | undefined;
+  try {
+    browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+    for (const rec of jobs) {
+      const form = rec.form!;
+      const a = ADAPTERS[form.ats];
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      try {
+        const o = a ? await openForm(page, form.url) : { reached: false, captcha: false };
+        if (!o.reached) {
+          store.move(rec, "manual", "form not reached at submit");
+          await tell(d, rec, ":raised_hand: The form did not open this time. Please apply yourself; the resume is above.");
+          continue;
+        }
+        const fields = await readFields(page);
+        const qs = fields.map(({ key, label, type, required, options }) => ({ key, label, type, required, options }));
+        if (fieldsHash(qs) !== form.fieldsHash) {
+          store.move(rec, "posted", "form changed since approval");
+          rec.form = { ...form, fieldsHash: "" };
+          store.save(rec);
+          await tell(d, rec, ":arrows_counterclockwise: The form changed since you approved it, so I did not send it. I will prepare it again with the new questions.");
+          continue;
+        }
+        const match = matchFields(rec, fields);
+        const errors: string[] = [];
+        for (const it of form.items) {
+          const f = match.get(it.n);
+          if (!f) {
+            if (it.required) errors.push(`${it.n} not found`);
+            continue;
+          }
+          if (f.type === "file") {
+            if (/resume|cv/i.test(f.label) && rec.tailor?.pdfPath) {
+              const e = await fillField(page, { field: f, file: join(cfg.root, rec.tailor.pdfPath) });
+              if (e) errors.push(`${it.n}: ${e}`);
+            }
+            continue;
+          }
+          if (it.answer === undefined) continue;
+          const e = await fillField(page, { field: f, value: it.answer });
+          if (e) errors.push(`${it.n}: ${e}`);
+        }
+        if (errors.length) {
+          store.move(rec, "manual", `fill errors: ${errors.slice(0, 3).join("; ")}`);
+          await tell(d, rec, `:raised_hand: I could not fill everything (${errors.length} field(s)), so nothing was sent. Please apply yourself; the resume is above.`);
+          continue;
+        }
+        const btn = page.getByRole("button", { name: SUBMIT_RE }).filter({ visible: true }).first();
+        if (!(await btn.count())) {
+          store.move(rec, "manual", "no submit button found");
+          await tell(d, rec, ":raised_hand: I could not find the submit button. Please apply yourself.");
+          continue;
+        }
+        store.move(rec, "submitting");
+        await d.persist(`submitting ${rec.id}`); // throws if the state cannot be pushed: nothing is clicked
+        await btn.click({ timeout: 10000 });
+        if (await confirmed(page)) {
+          store.move(rec, "submitted");
+          ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: (d.now ?? new Date()).toISOString(), source: "autoapply" });
+          ledger.save();
+          out.submitted++;
+          await tell(d, rec, ":white_check_mark: Sent. The confirmation page appeared.");
+        } else {
+          store.move(rec, "unsure", "no confirmation page");
+          out.unsure++;
+          await page.screenshot({ path: join(cfg.root, `${rec.tailor?.pdfPath ?? rec.id}.after-submit.png`), fullPage: true }).catch(() => {});
+          await tell(d, rec, ":warning: I clicked submit but no confirmation appeared. It may have gone through; please check your email. I will not send it again.");
+        }
+      } finally {
+        await ctx.close();
+      }
+    }
+  } finally {
+    await browser?.close();
+  }
+  log.info("submit step", out);
+  return out;
+}

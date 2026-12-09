@@ -11,6 +11,8 @@ export interface ReviewItem {
   n: number;
   label: string;
   required: boolean;
+  /** Field type, to find the same field again when the form is re-opened at submit time. */
+  type?: string;
   /** Drafted answer; undefined = she must answer. */
   answer?: string;
   /** "eeo" and salary answers are shown as standard answers unless she asks. */

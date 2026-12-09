@@ -24,12 +24,13 @@ export function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now
     const a = answerFor(f, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
     if (a.kind === "skip") continue;
     const n = items.length + 1;
-    if (a.kind === "value") items.push({ n, label: f.label, required: f.required, answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, standard: a.source === "eeo" || /salary|posting midpoint/.test(a.source) });
-    else if (a.kind === "file") items.push({ n, label: f.label, required: f.required, answer: a.file === "resume" ? "tailored resume (PDF below)" : undefined, need: a.file === "cover" ? "cover letter needed" : undefined });
+    const type = f.type;
+    if (a.kind === "value") items.push({ n, type, label: f.label, required: f.required, answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, standard: a.source === "eeo" || /salary|posting midpoint/.test(a.source) });
+    else if (a.kind === "file") items.push({ n, type, label: f.label, required: f.required, answer: a.file === "resume" ? "tailored resume (PDF below)" : undefined, need: a.file === "cover" ? "cover letter needed" : undefined });
     else if (a.kind === "manual") {
       manual ??= a.reason;
-      items.push({ n, label: f.label, required: f.required, need: a.reason });
-    } else items.push({ n, label: f.label, required: f.required, need: a.reason });
+      items.push({ n, type, label: f.label, required: f.required, need: a.reason });
+    } else items.push({ n, type, label: f.label, required: f.required, need: a.reason });
   }
   return { items, manual };
 }
