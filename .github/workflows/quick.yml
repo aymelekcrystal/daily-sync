@@ -3,6 +3,10 @@ name: quick
 # No Claude, no new jobs, so it stays short (a minute or two).
 on:
   workflow_dispatch:
+    inputs:
+      job: { description: "job id (button)", required: false, default: "" }
+      act: { description: "ds_send / ds_skip", required: false, default: "" }
+      user: { description: "Slack user who pressed it", required: false, default: "" }
 permissions:
   contents: write
   actions: read
@@ -19,10 +23,12 @@ jobs:
         id: busy
         env:
           GH_TOKEN: ${{ github.token }}
+          JOBIN: ${{ inputs.job }}
         run: |
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/run.yml/runs?status=in_progress" --jq .total_count)
           q=$(gh api "repos/${{ github.repository }}/actions/workflows/run.yml/runs?status=queued" --jq .total_count)
-          if [ "$((n + q))" -gt 0 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "full run active: skipping"; fi
+          # a button press is always handled (it only touches that job); a plain re-check can wait for the full run
+          if [ -z "$JOBIN" ] && [ "$((n + q))" -gt 0 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "full run active: skipping"; fi
       - if: steps.busy.outputs.skip != '1'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: main }
@@ -38,4 +44,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
+          DS_JOB: ${{ inputs.job }}
+          DS_ACT: ${{ inputs.act }}
+          DS_USER: ${{ inputs.user }}
         run: npx tsx engine/run.ts quick

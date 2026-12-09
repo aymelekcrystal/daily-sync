@@ -38,13 +38,13 @@ export class Slack {
     throw new Error(`slack ${method}: rate limited`);
   }
 
-  async post(channel: string, text: string, thread_ts?: string): Promise<string> {
-    const r = await this.call<{ ts: string }>("chat.postMessage", { channel, text, thread_ts, unfurl_links: false, unfurl_media: false });
+  async post(channel: string, text: string, thread_ts?: string, blocks?: unknown[]): Promise<string> {
+    const r = await this.call<{ ts: string }>("chat.postMessage", { channel, text, thread_ts, unfurl_links: false, unfurl_media: false, ...(blocks ? { blocks } : {}) });
     return r.ts;
   }
 
-  async update(channel: string, ts: string, text: string): Promise<void> {
-    await this.call("chat.update", { channel, ts, text });
+  async update(channel: string, ts: string, text: string, blocks?: unknown[]): Promise<void> {
+    await this.call("chat.update", { channel, ts, text, ...(blocks ? { blocks } : { blocks: [] }) });
   }
 
   /** Add the bot's own reaction (needs the reactions:write scope). */

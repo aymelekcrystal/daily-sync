@@ -14,7 +14,7 @@ import { matchOption, questionKey } from "../forms/answers.js";
 import type { Slack } from "../slack/client.js";
 import { isDraftable } from "../forms/draft.js";
 import { shotPath } from "./prepare.js";
-import { corrections, decision, readyToSubmit, reviewText, type ReviewJob } from "../slack/review.js";
+import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
 export function reviewJob(rec: JobRecord): ReviewJob {
   return {
@@ -38,10 +38,9 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
   const s = slackCfg(cfg);
   let n = 0;
   for (const rec of store.inState("prepared")) {
-    const ts = await slack.post(s.applications, reviewText(reviewJob(rec)));
+    const rj = reviewJob(rec);
+    const ts = await slack.post(s.applications, `${rj.title} · ${rj.company}`, undefined, reviewBlocks(rj, rec.id));
     rec.slack = { channel: s.applications, ts };
-    // ready-made ✅ / ❌ under the message, so she only clicks one (only her own click counts)
-    for (const r of rec.form?.manual ? ["x"] : ["white_check_mark", "x"]) await slack.react(s.applications, ts, r).catch(() => {});
     if (rec.tailor?.pdfPath) {
       const bytes = readFileSync(join(cfg.root, rec.tailor.pdfPath));
       await slack.upload(s.applications, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, bytes, `Resume for ${rec.job.company}`);
@@ -74,13 +73,6 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
     const d = decision(msg, s.owner);
     if (msg?.reactions?.length) log.info("reactions", { id: rec.id, seen: msg.reactions.map((r) => `${r.name}${r.users.includes(s.owner) ? "(her)" : `(${r.users.length} other)`}`).join(" "), d });
     else if (!msg) log.warn("review message not found", { id: rec.id });
-    // older reviews get the ready-made ✅ / ❌ too (no-op when already there or the scope is missing)
-    if (d === "waiting" && !(msg?.reactions ?? []).some((r) => r.name === "x")) {
-      for (const r of rec.form?.manual ? ["x"] : ["white_check_mark", "x"])
-        await slack.react(rec.slack.channel, rec.slack.ts, r).catch((e: unknown) => {
-          if (!/already_reacted/.test(String(e))) log.warn("could not add reaction", { id: rec.id, error: String(e).slice(0, 80) });
-        });
-    }
     const fixes = corrections(await slack.replies(rec.slack.channel, rec.slack.ts), s.owner, rec.slack.ts);
     // apply her corrections to the drafted answers (and remember answers to questions we had to ask)
     for (const item of rec.form?.items ?? []) {
@@ -152,4 +144,52 @@ export async function repostStep(cfg: Config, store: JobStore, slack: Slack): Pr
   }
   log.info("repost step", { reset: n });
   return n;
+}
+
+export interface SlackAction {
+  job: string;
+  action: string; // ds_send | ds_skip | ds_fix
+  user: string;
+}
+
+/**
+ * A button she pressed (relayed by the watcher). Only her own clicks count. Gönder: approved and sent in this
+ * same run when every required box is filled; otherwise she is told what is missing. Atla: skipped.
+ * Returns true when something now waits to be submitted.
+ */
+export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: SlackAction): Promise<boolean> {
+  const s = slackCfg(cfg);
+  if (a.user !== s.owner) {
+    log.warn("button pressed by someone else: ignored", { job: a.job });
+    return false;
+  }
+  const rec = store.inState("posted").find((r) => r.id === a.job);
+  if (!rec?.slack) {
+    log.info("button for a job that is not waiting", { job: a.job, action: a.action });
+    return false;
+  }
+  const rj = reviewJob(rec);
+  if (a.action === "ds_skip") {
+    store.move(rec, "skipped", "Atla");
+    await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":x: Skipped (Atla)")).catch(() => {});
+    return false;
+  }
+  if (a.action !== "ds_send") return false;
+  if (rj.manual || !readyToSubmit(rj, new Map())) {
+    const open = rj.items.filter((i) => i.required && (i.answer === undefined || i.fillFailed)).map((i) => i.n);
+    await slack.post(rec.slack.channel, rj.manual ? `:raised_hand: This one has to be done in your browser (${rj.manual}). Press *Düzelt*.` : `:raised_hand: Not sent: question ${open.join(", ")} still empty. Press *Düzelt* to finish it in your browser, or reply here like \`${open[0]}: your answer\` and press Gönder again.`, rec.slack.ts);
+    return false;
+  }
+  store.move(rec, "approved", "Gönder");
+  await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":hourglass_flowing_sand: Sending now...")).catch(() => {});
+  return true;
+}
+
+/** After the submit step: the review message shows the outcome instead of the buttons. */
+export async function showOutcome(store: JobStore, slack: Slack, id: string): Promise<void> {
+  const rec = store.all().find((r) => r.id === id);
+  if (!rec?.slack) return;
+  const label: Record<string, string> = { submitted: ":white_check_mark: Sent", unsure: ":warning: Maybe sent, please check your email", manual: ":raised_hand: Not sent: please finish it in your browser (see the thread)", posted: ":arrows_counterclockwise: The form changed; it will come back for review", approved: ":hourglass_flowing_sand: Waiting to send" };
+  const st = label[rec.state];
+  if (st) await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), st)).catch(() => {});
 }

@@ -45,21 +45,26 @@ export function reviewText(j: ReviewJob): string {
   const open = j.items.filter((i) => i.answer === undefined && i.required);
   // only what is new for this job is listed: questions that need her and answers written for this job;
   // everything else comes from her saved answers and is visible in the screenshot of the filled form
-  const fresh = j.items.filter((i) => i.answer === undefined || i.drafted);
+  const fresh = j.items.filter((i) => i.answer === undefined || i.drafted || i.fillFailed);
   if (j.manual) lines.push(`:raised_hand: *Do it yourself:* ${esc(j.manual)}. Your tailored resume is in the thread.`);
-  else if (open.length) lines.push(`:question: *Needs your answer:* question ${open.map((i) => i.n).join(", ")}. Reply in the thread like \`${open[0]!.n}: your answer\``);
+  else if (open.length || j.items.some((i) => i.fillFailed)) {
+    if (open.length) lines.push(`:question: *Needs your answer:* question ${open.map((i) => i.n).join(", ")}. Press *Düzelt* and fill it in the browser, or reply here like \`${open[0]!.n}: your answer\``);
+    const ff = j.items.filter((i) => i.fillFailed);
+    if (ff.length) lines.push(`:wrench: *I could not fill:* question ${ff.map((i) => i.n).join(", ")} (the box stayed empty). Press *Düzelt* to finish it in your browser.`);
+  }
   else lines.push(`:white_check_mark: *Ready to send.* The screenshot of the filled form is in the thread.`);
   if (!j.manual && fresh.length) {
     lines.push("", "*New on this form*");
     for (const i of fresh) {
       const label = `\`${i.n}\` :new: ${esc(i.label)}${i.required ? " *" : ""}`;
       if (i.answer === undefined) lines.push(`${label}  →  :question: _${esc(i.need ?? "your answer needed")}_`);
+      else if (i.fillFailed && !i.drafted) lines.push(`${label}  →  :wrench: _not filled on the page; answer would be:_ ${esc(i.answer)}`);
       else lines.push(`${label}  →  :writing_hand: _written for this job:_`, `>${esc(i.answer).replace(/\n+/g, " ")}`);
     }
   }
   const known = j.items.length - fresh.length;
   if (!j.manual && known > 0) lines.push("", `_${known} other answer${known > 1 ? "s" : ""} filled from your saved answers: see the screenshot._`);
-  lines.push("", j.manual ? ":x: hide this job" : ":white_check_mark: send   ·   :x: skip   ·   change an answer: reply `3: new answer`");
+  lines.push("", j.manual ? "*Düzelt* opens the application in your Chrome, filled by the extension." : "*Gönder* sends it now  ·  *Düzelt* opens it filled in your Chrome  ·  change an answer: reply `3: new answer`");
   return lines.join("\n");
 }
 
@@ -90,4 +95,35 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
 export function readyToSubmit(j: ReviewJob, fixes: Map<number, string>): boolean {
   if (j.manual) return false;
   return j.items.every((i) => !i.required || ((i.answer !== undefined || fixes.has(i.n)) && !i.fillFailed));
+}
+
+/** Where Düzelt goes: the application page, tagged with the job id so the Chrome extension knows what to fill. */
+export function fixUrl(url: string, id: string): string {
+  if (url.includes("#")) return url; // hash-routed sites: the extension finds the job by its address instead
+  return `${url}#ds=${encodeURIComponent(id)}`;
+}
+
+/** The review message as Slack blocks: the text in sections (3000-character limit each) and the buttons. */
+export function reviewBlocks(j: ReviewJob, id: string): unknown[] {
+  const text = reviewText(j);
+  const chunks: string[] = [];
+  let cur = "";
+  for (const line of text.split("\n")) {
+    if ((cur + "\n" + line).length > 2900) {
+      chunks.push(cur);
+      cur = line;
+    } else cur = cur ? cur + "\n" + line : line;
+  }
+  if (cur) chunks.push(cur);
+  const buttons: unknown[] = [];
+  if (!j.manual) buttons.push({ type: "button", action_id: "ds_send", text: { type: "plain_text", text: "Gönder" }, style: "primary", value: id });
+  buttons.push({ type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, url: fixUrl(j.url, id), value: id });
+  buttons.push({ type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Atla" }, style: "danger", value: id });
+  return [...chunks.map((c) => ({ type: "section", text: { type: "mrkdwn", text: c } })), { type: "actions", block_id: "ds_actions", elements: buttons }];
+}
+
+/** After a decision: the same text, the buttons replaced by what happened. */
+export function decidedBlocks(j: ReviewJob, status: string): unknown[] {
+  const b = reviewBlocks(j, "x").filter((x) => (x as { type: string }).type !== "actions");
+  return [...b, { type: "context", elements: [{ type: "mrkdwn", text: status }] }];
 }
