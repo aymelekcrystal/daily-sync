@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:01:47.324Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:01:54.687Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -174,7 +179,8 @@
     "type": "textarea",
     "label": "Why are you interested in joining Plotly?",
     "required": true,
-    "need": "new question"
+    "answer": "I'm interested in Plotly because the software you build has to earn trust in places you can't see, from open-source libraries downloaded millions of times a day to Dash Enterprise running inside customers' own Kubernetes clusters. That is the kind of quality bar I like working toward. Over seven years in QA automation, most recently at Teladoc, I have built Playwright and TypeScript frameworks, wired suites into Jenkins CI/CD, and used AI-powered self-healing to track down flaky tests. The shift toward agentic CI, code review and release tooling is where I want to grow next, and I would bring a practical sense of what makes pipelines reliable and where test friction comes from. I also enjoy mentoring other engineers on writing better tests, which fits the role's focus on raising standards across the team.",
+    "drafted": true
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:allwyn-corp:011bdf60-cc15-4f49-8351-5831de031ae2",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:allwyn-corp:011bdf60-cc15-4f49-8351-5831de031ae2",
   "ats": "ashby",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-09T05:01:46.137Z",
    "note": "review redone"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T05:01:54.687Z",
+   "note": "6 questions"
   }
  ],
  "tailor": {
@@ -58,10 +63,105 @@
  },
  "form": {
   "ats": "ashby",
-  "url": "https://jobs.ashbyhq.com/allwyn-corp/011bdf60-cc15-4f49-8351-5831de031ae2",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "the form could not be opened"
+  "url": "https://jobs.ashbyhq.com/allwyn-corp/011bdf60-cc15-4f49-8351-5831de031ae2/application",
+  "fieldsHash": "07d0ec0005c79dcb",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Work Authorization",
+    "type": "select",
+    "required": false,
+    "options": [
+     "US Citizen",
+     "Green Card",
+     "H1B",
+     "F1",
+     "OPT",
+     "TN",
+     "Canadian Citizen",
+     "Indian Citizen",
+     "Green Card - EAD",
+     "H4 EAD",
+     "CPT",
+     "L2"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Work Authorization",
+    "required": false,
+    "need": "options do not match yes/no"
+   }
+  ]
  }
 }
