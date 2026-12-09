@@ -1,6 +1,6 @@
 {
  "id": "manatal:7X7669V3",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:7X7669V3",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:43:47.638Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Allstate: \"Analyzed AI generated changes to Selenium framework code, tr...\" repeats \"selenium\" from another bullet in the same job",
    "summary uses banned words (remote)"
   ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/24-mag/job/7X7669V3",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:4R7YYY9V",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:4R7YYY9V",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:40:51.060Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary uses banned words (remote)",
    "posting items not shown: API design and production implementation review"
   ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/24-mag/job/4R7YYY9V",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

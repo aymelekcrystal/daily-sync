@@ -1,6 +1,6 @@
 {
  "id": "jibe:jobs.aon.com:115141",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:jobs.aon.com:115141",
   "ats": "jibe",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:30:56.824Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Pendo: \"Conducted quality reviews of peer test cases and scripts, gi...\" repeats the phrase \"quality reviews of\"",
    "summary has 4 sentences, needs exactly 3"
   ]
+ },
+ "form": {
+  "ats": "jibe",
+  "url": "https://us-careers-aon.icims.com/jobs/115141/login?mobile=false&width=940&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

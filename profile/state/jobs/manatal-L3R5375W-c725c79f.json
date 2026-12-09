@@ -1,6 +1,6 @@
 {
  "id": "manatal:L3R5375W",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:L3R5375W",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:47:26.324Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Teladoc: \"Own QA planning for each virtual care release, building test...\" replace this bullet with one that shows a key posting requirement not covered yet: PEGA and JAVA web application testing (key words, natural wording allowed: PEGA Web Application Testing, JAVA Web Application Testing), described as real QA work in your own words",
    "posting items not shown: PEGA and JAVA web application testing"
   ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

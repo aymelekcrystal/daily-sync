@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:wellhive:UBoWHqU5YT",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:wellhive:UBoWHqU5YT",
   "ats": "jazzhr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:26:02.440Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,214 @@
    "Allstate: \"Connected smoke and regression suites to existing CI/CD work...\" repeats the phrase \"smoke and regression\"",
    "Allstate: \"Assembled release gate testing packets for each activation s...\" replace this bullet with one that shows a key posting requirement not covered yet: Gate testing packets (key words, natural wording allowed: Alpha Testing Packet, Beta Testing Packet, GA Activation Packet), described as real QA work in your own words",
    "posting items not shown: Gate testing packets"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://wellhive.applytojob.com/apply/UBoWHqU5YT/Quality-Assurance-Analyst",
+  "fieldsHash": "2e8ab459f5730531",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "From which state will you be working?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Alabama",
+     "Alaska",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "Florida",
+     "Georgia",
+     "Hawaii",
+     "Idaho",
+     "Indiana",
+     "Illinois",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Massachusetts",
+     "Michigan",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Pennsylvania",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Yes",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "No",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Yes",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "No",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "From which state will you be working?",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false
+   }
   ]
  }
 }

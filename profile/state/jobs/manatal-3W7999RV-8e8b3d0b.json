@@ -1,6 +1,6 @@
 {
  "id": "manatal:3W7999RV",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:3W7999RV",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:38:23.352Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -48,5 +53,13 @@
    "Affirm: \"Created and executed functional and cross browser test cases...\" repeats the phrase \"expected results and\"",
    "summary must start with \"Remote | Senior Software Engineer – LLM Evaluation & Repository Validation with 7+ years of experience\""
   ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/24-mag/job/3W7999RV",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

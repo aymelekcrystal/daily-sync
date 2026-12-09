@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:hQjVvV4Fms",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:hQjVvV4Fms",
   "ats": "jazzhr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:20:15.367Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Affirm: \"Designed and executed functional and cross browser tests on ...\" repeats the phrase \"and expected results\"",
    "summary copies words from the posting (\"functional integration regression and end to end testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://inabia.applytojob.com/apply/jobs/details/hQjVvV4Fms",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

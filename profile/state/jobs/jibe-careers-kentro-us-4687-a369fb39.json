@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.kentro.us:4687",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.kentro.us:4687",
   "ats": "jibe",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:28:25.990Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Pendo: \"Created Cucumber scripts from Gherkin scenarios written duri...\" repeats the phrase \"documented specifications and\"",
    "Teladoc: \"Own audit ready testing documentation across every release c...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "jibe",
+  "url": "https://careers-kentro.icims.com/jobs/4687/login?mobile=false&width=1280&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

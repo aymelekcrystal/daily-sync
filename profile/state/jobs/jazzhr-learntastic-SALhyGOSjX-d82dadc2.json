@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:learntastic:SALhyGOSjX",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:learntastic:SALhyGOSjX",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-09T21:23:28.027Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T21:59:48.273Z",
+   "note": "manual: the form could not be opened"
   }
  ],
  "tailor": {
@@ -48,5 +53,13 @@
    "summary copies words from the posting (\"experience in manual and automation testing\"), say it in her own words",
    "posting items not shown: AI-assisted testing"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://learntastic.applytojob.com/apply/SALhyGOSjX/Quality-Assurance-Engineer",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form could not be opened"
  }
 }
