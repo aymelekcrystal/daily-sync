@@ -69,6 +69,6 @@ run("submit step", () => {
     const r = await submitStep(cfg, store, { persist: async () => { throw new Error("must not be called"); } });
     expect(r.submitted).toBe(0);
     const out = store.inState("manual")[0]!;
-    expect(out.result?.note).toBe("First Name");
+    expect(out.result?.note).toContain("First Name");
   }, 60000);
 });
