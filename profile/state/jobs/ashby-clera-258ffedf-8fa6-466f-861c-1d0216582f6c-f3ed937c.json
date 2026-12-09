@@ -1,6 +1,6 @@
 {
  "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
   "ats": "ashby",
@@ -76,6 +76,10 @@
    "state": "prepared",
    "at": "2026-12-09T05:10:19.778Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T05:11:38.491Z"
   }
  ],
  "tailor": {
@@ -166,5 +170,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796793098.003399"
  }
 }

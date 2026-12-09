@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:calbright:265",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "bamboohr:calbright:265",
   "ats": "bamboohr",
@@ -76,6 +76,10 @@
    "state": "prepared",
    "at": "2026-12-09T05:10:19.778Z",
    "note": "2 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T05:11:41.196Z"
   }
  ],
  "tailor": {
@@ -124,5 +128,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796793100.716859"
  }
 }
