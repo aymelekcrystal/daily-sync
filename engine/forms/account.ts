@@ -87,22 +87,28 @@ export async function reachAuth(page: Page, ats: string, url: string): Promise<b
   if (ats === "oracle") {
     if (!(await clickFirst([page.getByRole("button", { name: /^\s*apply now\s*$/i }), page.getByRole("link", { name: /^\s*apply now\s*$/i })]))) return false;
     await settle(page);
-    return (await page.locator('input[type="email"], input[name="primary-email"], #primary-email').count()) > 0;
+    const email = page.locator('input[type="email"], input[name="primary-email"], #primary-email');
+    await email.first().waitFor({ state: "attached", timeout: 15000 }).catch(() => {});
+    return (await email.count()) > 0;
   }
   if (ats === "successfactors") {
     // "Apply now »" goes straight to sign-in; on other sites "Apply now" opens a small menu with "Apply Now"
     for (let i = 0; i < 3 && !(await page.locator('input[type="password"]').count()); i++) {
-      const menu = page.getByRole("link", { name: /^\s*apply now\s*$/ }).or(page.getByRole("button", { name: /^\s*apply now\s*$/ }));
+      // the menu entry is spelled "Apply Now" (capital N), the opener "Apply now"
+      const menu = page.getByRole("link", { name: /^\s*Apply Now\s*$/ }).or(page.getByRole("button", { name: /^\s*Apply Now\s*$/ }));
       const first = page.getByRole("link", { name: /^\s*apply now( »)?\s*$/i }).or(page.getByRole("button", { name: /^\s*apply now( »)?\s*$/i }));
-      if (!(await clickFirst(i === 0 ? [first] : [menu.last(), first.last()]))) break;
+      if (!(await clickFirst(i === 0 ? [first] : [menu, first.last()]))) break;
       await settle(page);
     }
     return (await page.locator('input[type="password"]').count()) > 0;
   }
   if (ats === "icims") {
+    await page.waitForFunction(`Array.from(document.querySelectorAll("iframe")).some((f) => /in_iframe=1/.test(f.src))`, undefined, { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(2000);
     const frame = page.frames().find((f) => /icims\.com.*in_iframe=1/.test(f.url()));
     const host = frame ?? page;
     const btn = host.getByRole("link", { name: /^\s*apply( for this job)?\s*$/i }).or(host.getByRole("button", { name: /^\s*apply( for this job)?\s*$/i }));
+    await btn.first().waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
     if (!(await btn.count())) return false;
     await btn.first().click({ timeout: 5000 }).catch(() => {});
     await settle(page);

@@ -48,6 +48,7 @@ async function main(): Promise<void> {
       if (mode === "reach") {
         const ok = await reachAuth(page, ats, t.url).catch((e) => (console.log(`   error: ${String(e).slice(0, 120)}`), false));
         console.log(`   REACH ${ats} ${ok ? "ok" : "no"} ${page.url().slice(0, 120)}`);
+        if (!ok) console.log(`   page: ${JSON.stringify(await snapshot(page).catch(() => null)).slice(0, 900)}`);
         await ctx.close();
         continue;
       }
