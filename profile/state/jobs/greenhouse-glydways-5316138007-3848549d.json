@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:glydways:5316138007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:glydways:5316138007",
   "ats": "greenhouse",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:44:37.535Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_glydways_5316138007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"7 years of experience in system level testing\"), say it in her own words"
+  ]
+ }
 }

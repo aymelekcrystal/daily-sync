@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:calbright:265",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "bamboohr:calbright:265",
   "ats": "bamboohr",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:29:26.308Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/bamboohr_calbright_265/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -25,6 +25,24 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:22:32.759Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_rwazi_5bd84902-9aca-48b4-9cfe-ac06fd66240c/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Checked each claim photo and recorded call for a permission ...\" does not relate to the posting",
+   "Allstate: \"Defined pass and fail limits for each document upload type, ...\" does not relate to the posting",
+   "Affirm: \"Reviewed Postman API responses against expected service beha...\" \"reviewed\" already opens two other bullets",
+   "Teladoc: \"Own the review operation for visit uploads, routing disputed...\" replace this bullet with one that shows a key posting requirement not covered yet: Quality standards per data type (key words, natural wording allowed: acceptance criteria, checklists, edge cases), described as real QA work in your own words",
+   "Teladoc: \"Review AI generated test drafts for file checks from Claude ...\" replace this bullet with one that shows a key posting requirement not covered yet: Consent and provenance checks (key words, natural wording allowed: consent record, clear origin), described as real QA work in your own words",
+   "posting items not shown: Quality standards per data type, Consent and provenance checks"
+  ]
+ }
 }

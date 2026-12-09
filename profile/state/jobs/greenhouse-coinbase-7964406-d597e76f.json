@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coinbase:7964406",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:coinbase:7964406",
   "ats": "greenhouse",
@@ -24,6 +24,25 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:41:26.939Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_coinbase_7964406/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Automate regression checks for generative AI visit summaries...\" does not relate to the posting",
+   "Allstate: \"Owned the regression pipeline end to end for policy servicin...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: End-to-end system ownership (key words, natural wording allowed: observability, SLOs, on-call operations), described as real QA work in your own words; Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Investigated failed runs of a generative AI claims assistant...\" does not relate to the posting",
+   "Pendo: \"Ran parallel TestNG runs on Grid browser nodes in AWS, split...\" \"github\" already appears in two other bullets; \"aws\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Maintained Java and Go utilities that parsed regression resu...\" \"kubernetes\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Translated business and technical requirements in Jira into ...\" \"terraform\" already appears in Teladoc, rewrite this bullet without it",
+   "posting items not shown: End-to-end system ownership"
+  ]
+ }
 }

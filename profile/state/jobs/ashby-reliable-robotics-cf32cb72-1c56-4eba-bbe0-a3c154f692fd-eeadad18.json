@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:19:49.641Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_reliable-robotics_cf32cb72-1c56-4eba-bbe0-a3c154f692fd/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary has 4 sentences, needs exactly 3",
+   "summary copies words from the posting (\"sr software integration and test engineer\"), say it in her own words"
+  ]
+ }
 }

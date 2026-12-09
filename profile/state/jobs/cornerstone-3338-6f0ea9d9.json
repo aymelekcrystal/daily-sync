@@ -1,6 +1,6 @@
 {
  "id": "cornerstone:3338",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "cornerstone:3338",
   "ats": "cornerstone",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:37:52.978Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/cornerstone_3338/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Pass proctor certification tests and recertify annually to k...\" copies words from the posting (\"pass proctor certification tests and recertify annually to\"), describe the same work in your own words",
+   "Allstate: \"Passed required security certification tests and recertified...\" repeats the phrase \"certification tests and\"",
+   "Allstate: \"Connected smoke and regression suites to build pipelines, ke...\" CI/CD must be integrating tests into existing pipelines, not building pipelines",
+   "Pendo: \"Tested registration system updates for new account setup and...\" repeats the phrase \"across supported browsers\"",
+   "Teladoc: \"Own operational support for QA on each release, from require...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

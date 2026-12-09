@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -24,6 +24,28 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:17:28.219Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_plotly_b4996190-f3fd-4628-8cce-a858f52ed7ee/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Automate release engineering for telehealth builds by adding...\" repeats \"jenkins\" from another bullet in the same job; replace this bullet with one that shows a key posting requirement not covered yet: Release engineering automation (key words, natural wording allowed: release automation, agentic workflow integration), described as real QA work in your own words",
+   "Allstate: \"Enhanced a shared Selenium and Java test framework with reus...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Test architecture for distributed products (key words, natural wording allowed: test architecture, distributed, multi-service products), described as real QA work in your own words",
+   "Allstate: \"Integrated smoke and regression suites into existing GitHub ...\" repeats the phrase \"smoke and regression\"",
+   "Allstate: \"Reviewed developer pull requests for missing API and databas...\" does not relate to the posting",
+   "Allstate: \"Tested an AI claims assistant using prompt test cases, scori...\" repeats the phrase \"prompt test cases\"",
+   "Allstate: \"Documented automation coverage, framework usage and known ga...\" repeats the phrase \"the shared framework\"; Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Pendo: \"Created JMeter scenarios that load test analytics ingestion ...\" repeats the phrase \"performance analysis of\"",
+   "Pendo: \"Developed test harnesses for B2B analytics workflows in Pyth...\" \"kubernetes\" already appears in Teladoc, rewrite this bullet without it",
+   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, performance analysis",
+   "posting items not shown: Release engineering automation, Test architecture for distributed products"
+  ]
+ }
 }

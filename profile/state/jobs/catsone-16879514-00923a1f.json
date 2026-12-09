@@ -1,6 +1,6 @@
 {
  "id": "catsone:16879514",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "catsone:16879514",
   "ats": "catsone",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:35:35.064Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/catsone_16879514/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Draft Playwright test scaffolds and test data with GitHub Co...\" repeats \"playwright\" from another bullet in the same job; repeats the phrase \"and test data\"; replace this bullet with one that shows a key posting requirement not covered yet: Java web application projects (key words, natural wording allowed: Java stack, web application projects), described as real QA work in your own words",
+   "Pendo: \"Developed Java TestNG suites from test cases written in Micr...\" repeats the phrase \"in microsoft word\"",
+   "Pendo: \"Executed Playwright tests across Chromium and Firefox during...\" \"playwright\" already appears in two other bullets",
+   "posting items not shown: Java web application projects"
+  ]
+ }
 }

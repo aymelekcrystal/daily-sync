@@ -1,6 +1,6 @@
 {
  "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
   "ats": "ashby",
@@ -25,6 +25,25 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:26:14.030Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_sovra_c7f61f46-b533-448c-94ec-7da3554d1b8b/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Define performance requirements and acceptance thresholds fo...\" copies words from the posting (\"performance requirements and acceptance thresholds\"), describe the same work in your own words",
+   "Teladoc: \"Define the test approach for an AI symptom intake assistant,...\" opens with \"define\" like another bullet in the same job; replace this bullet with one that shows a key posting requirement not covered yet: Automated test strategy (key words, natural wording allowed: automated test strategy, test automation technology), described as real QA work in your own words",
+   "Allstate: \"Designed the automation approach for a shared framework used...\" uses a phrase lifted from the posting (\"automation tools\"), write it the way an engineer would say it",
+   "Pendo: \"Queried SQL Server to validate analytics data against report...\" repeats the phrase \"comparing row counts\"",
+   "Pendo: \"Developed test strategies and traceability matrices from pro...\" \"azure\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Allstate: \"Built integration tests with REST Assured and Karate that va...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: Automated test strategy"
+  ]
+ }
 }

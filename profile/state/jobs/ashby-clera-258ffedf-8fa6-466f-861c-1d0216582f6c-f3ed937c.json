@@ -1,6 +1,6 @@
 {
  "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
   "ats": "ashby",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T04:14:27.121Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_clera_258ffedf-8fa6-466f-861c-1d0216582f6c/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested the AI claims assistant with Playwright scripts that ...\" does not relate to the posting",
+   "Pendo: \"Wrote Python scripts that send stored prompts to generative ...\" repeats the phrase \"scripts that send\"",
+   "Teladoc: \"Design a participant study for the symptom checker, writing ...\" replace this bullet with one that shows a key posting requirement not covered yet: Study design (key words, natural wording allowed: Design studies, no-AI baselines, participant consent), described as real QA work in your own words",
+   "Teladoc: \"Maintain AI regression tests in existing Jenkins CI/CD pipel...\" replace this bullet with one that shows a key posting requirement not covered yet: Model API use at scale (key words, natural wording allowed: model APIs at scale), described as real QA work in your own words",
+   "posting items not shown: Study design, Model API use at scale"
+  ]
+ }
 }
