@@ -34,6 +34,10 @@ describe("form answers", () => {
     expect(val(answerFor(q("Phone", { type: "phone" }), ctx()))).toBe("9196355077");
     expect(val(answerFor(q("Resume/CV", { type: "file" }), ctx()))).toBe("file");
   });
+  it("asks about non-competes, answers location with time zone", () => {
+    expect(val(answerFor(q("Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date?", { type: "textarea" }), ctx()))).toBe("ask");
+    expect(val(answerFor(q("What is your current country, city, and timezone?"), ctx()))).toBe("United States, Raleigh, NC, Eastern Time (ET)");
+  });
   it("LinkedIn only when required, GitHub required means do it yourself", () => {
     expect(val(answerFor(q("LinkedIn Profile", { required: false }), ctx()))).toBe("skip");
     expect(val(answerFor(q("LinkedIn Profile"), ctx()))).toBe("https://www.linkedin.com/in/crystal-a-");
