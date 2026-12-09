@@ -18,7 +18,7 @@
   const el = (k) => document.querySelector(`[data-aa-key="${k}"]`);
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 
-  let state = { job: null, data: null, filled: {}, fields: [], panel: null, learnSent: false };
+  let state = { job: null, data: null, filled: {}, saved: {}, tried: {}, fields: [], panel: null, learnSent: false };
 
   function similar(k, keys) {
     const a = words(k);
@@ -115,9 +115,11 @@
   async function fillOne(f) {
     const e = el(f.key);
     if (f.type === "file") {
-      if (!e || !state.job) return false;
+      if (!e || !state.job || (e.files && e.files.length)) return false;
       if (/cover/i.test(f.label)) return state.job.cover ? attach(e, state.job.cover, state.job.cover.split("/").pop()) : false;
-      if (/resume|cv/i.test(f.label) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
+      const files = state.fields.filter((x) => x.type === "file");
+      const unlabeled = !/resume|cv|cover/i.test(f.label) && files.length === 1; // "Upload", "Attachment"...
+      if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
     }
     if (NEVER.test(f.label)) return false;
@@ -204,7 +206,10 @@
     }
     const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
     panel(`Filled ${done} of ${fields.length}.${left}`);
+    for (const f of fields) state.tried[f.key + f.label] = true;
     watchSubmit();
+    watchNew();
+    watchTyping();
     if (state.autoSend && state.job) autoSubmit(empty);
   }
 
@@ -242,21 +247,86 @@
       const a = root.querySelector(".a");
       const mk = (label, fn) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; a.appendChild(b); };
       mk("Fill", () => fill());
-      if (state.job && state.job.resume) mk("Resume PDF", () => download(state.job.resume, `${state.data.resumeStem}_Resume.pdf`));
-      if (state.job && state.job.cover) mk("Cover letter", () => download(state.job.cover, state.job.cover.split("/").pop()));
+      if (state.job && state.job.resume) mk("View resume", () => view(state.job.resume));
+      if (state.job && state.job.cover) mk("View cover letter", () => view(state.job.cover));
       mk("Close", () => host.remove());
     }
     state.panel.querySelector(".h").textContent = state.job ? `Daily Sync · ${state.job.company}` : "Daily Sync";
     state.panel.querySelector(".m").innerHTML = html;
   }
 
-  async function download(path, name) {
+  // opens the PDF in a new tab (Chrome's viewer), nothing is downloaded
+  async function view(path) {
+    const w = window.open("", "_blank");
     const r = await send({ type: "file", path });
-    if (!r.ok) return;
-    const a = document.createElement("a");
-    a.href = "data:application/pdf;base64," + r.data;
-    a.download = name;
-    a.click();
+    if (!r.ok) { if (w) w.close(); return; }
+    const bin = atob(r.data);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    if (w) w.location.href = url; else window.open(url, "_blank");
+  }
+
+  // New boxes appear later on many sites (after Apply, on the next step, when an upload box opens): fill those too
+  function watchNew() {
+    if (state.observing || !state.job) return;
+    state.observing = true;
+    let t = null;
+    new MutationObserver(() => {
+      if (t) return;
+      t = setTimeout(async () => {
+        t = null;
+        const fresh = [...document.querySelectorAll("input, textarea, select, [role=combobox]")].filter((x) => !x.hasAttribute("data-aa-key") && !x.closest("[data-aa-skip]") && (x.type === "file" || visible(x)) && !/^(hidden|submit|button|image|reset|search)$/i.test(x.type || ""));
+        if (!fresh.length) return;
+        const fields = self.__dsRead();
+        state.fields = fields;
+        for (const f of fields) {
+          if (state.tried[f.key + f.label]) continue;
+          state.tried[f.key + f.label] = true;
+          try { if (await fillOne(f)) state.filled[key(f.label)] = valueOf(f); } catch { /* skip field */ }
+        }
+      }, 1500);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // What she types is saved a few seconds later (not only on Submit), so it is never lost and is reused next time
+  function watchTyping() {
+    if (state.typing) return;
+    state.typing = true;
+    let t = null;
+    const later = () => { clearTimeout(t); t = setTimeout(saveTyped, 6000); };
+    document.addEventListener("change", later, true);
+    document.addEventListener("focusout", later, true);
+  }
+
+  function typedAnswers() {
+    const out = [];
+    for (const f of self.__dsRead()) {
+      if (f.type === "file" || NEVER.test(f.label)) continue;
+      const v = valueOf(f);
+      if (!v || v.length > 1500) continue;
+      const k = key(f.label);
+      if (state.filled[k] === v || state.saved[k] === v) continue; // ours unchanged, or already saved
+      out.push({ label: f.label, key: k, value: v });
+    }
+    return out;
+  }
+
+  async function saveTyped() {
+    if (state.learnSent) return;
+    const answers = typedAnswers();
+    if (!answers.length) return;
+    for (const a of answers) state.saved[a.key] = a.value;
+    const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: location.href, submittedAt: new Date().toISOString(), sent: false, answers } });
+    if (r.ok) note(`Saved ${answers.length} new answer(s): next time similar questions are filled for you.`);
+    else for (const a of answers) delete state.saved[a.key];
+  }
+
+  function note(text) {
+    if (!state.panel) return;
+    let n = state.panel.querySelector(".n");
+    if (!n) { n = document.createElement("div"); n.className = "n"; n.style.cssText = "margin-top:6px;color:#1b6b2f"; state.panel.querySelector(".b").insertBefore(n, state.panel.querySelector(".a")); }
+    n.textContent = text;
   }
 
   // Submit pressed: remember what she typed (and, once the page confirms, that it was sent)
@@ -285,9 +355,10 @@
       const v = valueOf(f);
       if (!v || v.length > 500) continue;
       const k = key(f.label);
-      if (state.filled[k] === v) continue; // ours, unchanged
+      if (state.filled[k] === v || state.saved[k] === v) continue; // ours unchanged, or saved while typing
       answers.push({ label: f.label, key: k, value: v });
     }
+    for (const a of answers) state.saved[a.key] = a.value;
     const startUrl = location.href;
     // wait for the site to confirm before telling the system it was sent
     let sent = false;

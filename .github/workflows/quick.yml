@@ -5,7 +5,7 @@ on:
   # the Chrome extension commits what she sent herself into the inbox: handle it right away
   push:
     branches: [main]
-    paths: ["profile/state/inbox/**"]
+    paths: ["profile/state/inbox/*.json"] # sends only; inbox/answers/ waits for the next run
   workflow_dispatch:
     inputs:
       job: { description: "job id (button)", required: false, default: "" }

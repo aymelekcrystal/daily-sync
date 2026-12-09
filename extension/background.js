@@ -41,7 +41,8 @@ async function file(path) {
 async function inbox(msg) {
   const name = `${new Date().toISOString().replace(/[:.]/g, "-")}-${(msg.job || "page").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 80)}.json`;
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(msg, null, 1))));
-  await gh(`contents/profile/state/inbox/${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: ${msg.sent ? "sent" : "answers"} ${msg.job || ""}`.trim(), content, branch: "main" }) });
+  // only a real send starts the helper at once; answers saved while typing wait for its next run (saves Actions minutes)
+  await gh(`contents/profile/state/inbox/${msg.sent ? "" : "answers/"}${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: ${msg.sent ? "sent" : "answers"} ${msg.job || ""}`.trim(), content, branch: "main" }) });
   // answers she typed are usable at once, before the next run merges them
   if (cache.data) for (const a of msg.answers || []) cache.data.bank[a.key] = a.value;
   return true;

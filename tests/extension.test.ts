@@ -48,6 +48,9 @@ run("chrome extension (page side)", () => {
     expect(await page.evaluate(() => (document.getElementById("resume") as HTMLInputElement).files?.[0]?.name)).toBe("Crystal_Aymelek_Resume.pdf");
     expect(await page.inputValue("#honey-pot")).toBe(""); // bot trap untouched
     expect(await page.evaluate(() => document.querySelectorAll("[data-ds-mark]").length)).toBeGreaterThan(0); // "why" stays yellow
+    // a box that appears later (next step, upload box opened) is filled too
+    await page.evaluate(() => { const d = document.createElement("div"); d.innerHTML = '<label for="li2">LinkedIn Profile</label><input id="li2" type="text">'; document.querySelector("form")!.appendChild(d); });
+    await page.waitForFunction(() => (document.getElementById("li2") as HTMLInputElement).value === "https://linkedin.com/in/x", undefined, { timeout: 8000 });
     // she types the missing answer and presses Submit: the answer is learned (not sent: no confirmation page)
     await page.fill("#why", "I like the product.");
     await page.fill("#phone", "9195551234");

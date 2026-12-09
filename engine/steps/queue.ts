@@ -71,9 +71,15 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
   const learned: Record<string, string> = {};
   const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
   let n = 0;
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
+  // inbox/*.json = she sent it (starts the quick workflow); inbox/answers/*.json = answers saved while typing (no run of its own)
+  const ans = join(dir, "answers");
+  const files = [
+    ...readdirSync(dir).filter((x) => x.endsWith(".json")).map((x) => ({ f: x, path: join(dir, x) })),
+    ...(existsSync(ans) ? readdirSync(ans).filter((x) => x.endsWith(".json")).map((x) => ({ f: x, path: join(ans, x) })) : []),
+  ].sort((a, b) => a.f.localeCompare(b.f));
+  for (const { f, path } of files) {
     try {
-      const m = Inbox.parse(JSON.parse(readFileSync(join(dir, f), "utf8")));
+      const m = Inbox.parse(JSON.parse(readFileSync(path, "utf8")));
       for (const a of m.answers) {
         const v = a.value.trim();
         if (!v || v.length > 500 || NEVER.test(a.label) || /^(true|false|on)$/i.test(v)) continue;
@@ -90,7 +96,7 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
     } catch (e) {
       log.warn("inbox file skipped", { file: f, error: (e as Error).message.slice(0, 100) });
     }
-    renameSync(join(dir, f), join(done, f));
+    renameSync(path, join(done, f));
   }
   if (n) {
     ledger.save();
