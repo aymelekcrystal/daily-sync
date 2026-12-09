@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:khanacademy:8438617",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:khanacademy:8438617",
   "ats": "greenhouse",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T09:49:09.125Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T15:51:39.358Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -713,9 +718,5 @@
     "standard": true
    }
   ]
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796809747.599359"
  }
 }

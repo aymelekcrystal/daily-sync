@@ -1,6 +1,6 @@
 {
  "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
   "ats": "ashby",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T09:48:59.201Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T15:50:49.975Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -232,9 +237,5 @@
     "standard": true
    }
   ]
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796809737.561329"
  }
 }

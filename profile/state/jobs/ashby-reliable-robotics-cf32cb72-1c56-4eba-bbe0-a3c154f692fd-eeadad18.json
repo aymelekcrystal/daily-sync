@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -108,6 +108,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T05:21:38.580Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T15:50:51.469Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -360,9 +365,5 @@
     "standard": true
    }
   ]
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796793698.219029"
  }
 }

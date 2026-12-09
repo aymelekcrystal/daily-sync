@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:halcyon:6280118004",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:halcyon:6280118004",
   "ats": "greenhouse",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T09:49:07.544Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T15:51:28.794Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -512,9 +517,5 @@
     "standard": true
    }
   ]
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796809746.344229"
  }
 }

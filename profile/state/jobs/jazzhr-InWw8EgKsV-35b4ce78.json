@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:InWw8EgKsV",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:InWw8EgKsV",
   "ats": "jazzhr",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T09:49:10.393Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-09T15:51:40.050Z",
+   "note": "review redone"
   }
  ],
  "tailor": {
@@ -55,9 +60,5 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
- },
- "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796809749.822489"
  }
 }
