@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T15:50:12.393Z",
+ "updated": "2026-12-09T16:03:20.270Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -299,7 +299,7 @@
      "label": "Why are you interested in joining Plotly?",
      "type": "textarea",
      "required": true,
-     "answer": "Plotly's focus on software that has to earn trust inside customers' own Kubernetes clusters, through Dash Enterprise, is what drew me to this role. My 7+ years in QA automation have been about keeping releases reliable, from building Playwright and TypeScript frameworks at Teladoc to wiring suites into Jenkins CI/CD and diagnosing flaky tests with AI powered self-healing. I want to move further toward building the automation itself, and the idea of agentic CI and code review tooling for Dash and the open-source libraries is exactly that step. I also enjoy mentoring other engineers on testing, and I like that this role asks for it alongside hands-on code."
+     "answer": "I'm drawn to Plotly because your software runs in places you can't see, from open-source libraries downloaded millions of times a day to Dash Enterprise inside customers' own Kubernetes clusters, and that makes reliability matter in a very real way. Over seven years in QA automation I've built Playwright and TypeScript frameworks, wired suites into Jenkins CI/CD, and used AI-powered self-healing to cut down flaky tests, so the idea of building agentic CI and release tooling feels like a natural next step. I also like that the role starts with owning test infrastructure, because I enjoy finding the root cause of flaky runs rather than patching symptoms. I've mentored QA engineers and worked closely with developers and product, and I'd like to help raise the quality bar at a company that takes it this seriously."
     }
    ]
   },
@@ -358,7 +358,7 @@
      "label": "Please describe what interests you about working at Reliable Robotics.",
      "type": "textarea",
      "required": true,
-     "answer": "What draws me to Reliable Robotics is the goal of making aviation safer through automated systems, and the idea of watching verified software actually fly an aircraft. My background is in test automation, where I have spent over seven years building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures to find root causes. I have not worked on embedded or flight software, so I see this role as a chance to bring my habits around test strategy, traceability and careful defect reporting into a field where the stakes are higher. I like reviewing requirements from a test perspective and mentoring other engineers, and it is encouraging that your teams are mission-driven and work closely together on verification. I would be glad to learn the safety-critical side from people who have done it."
+     "answer": "What draws me to Reliable Robotics is the idea of automated aviation systems making air transportation safer, and the fact that your engineers get to watch their verified software fly an aircraft. I like work where testing matters and a missed defect has real consequences, and that is how I think about quality. My background is in test automation, building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures and flaky behavior to find root causes. I have not worked on embedded or flight software yet, so I would be learning that side, but I am comfortable reviewing requirements from a test perspective and mentoring other engineers on test design. I would be glad to bring that discipline to a team that treats verification as central to bringing the aircraft to life."
     },
     {
      "n": 8,
@@ -678,7 +678,7 @@
      "label": "Cover Letter",
      "type": "file",
      "required": true,
-     "answer": "cover letter written for this job (PDF in the thread): I am applying for the QA Engineer role at Calbright. The posting asks for test plans that serve both manual and automated testing, with the automation built fro..."
+     "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright asks for test plans, automated tests, and help for the Product team with manual testing before release. That mix is how I have..."
     },
     {
      "n": 2,
@@ -1311,7 +1311,7 @@
      "label": "Cover Letter",
      "type": "textarea",
      "required": true,
-     "answer": "I am applying for the QA & Verifications Specialist role at Codekeeper because software escrow only works if the deposited code actually builds and matches its documentation. That is what stands out in your posting: verifying customer software against provided technical documentation, with a working build as the proof. It is careful, practical work that protects clients who depend on third-party software. I have spent 7+ years testing and verifying software, and this role puts that experience to direct use.\n\nMy current work at Teladoc is close to what you describe. I verify software builds against technical documentation on Linux, Windows and Mac, and I use paths, permissions and dependency versions to diagnose why a build fails. At Allstate, I ran PHP builds with Composer, traced failures to dependency conflicts and missing extensions, and wrote up the fixes for developers. I also loaded seed data into MongoDB and checked connection settings against the documented setup. At Pendo, I installed software from specification sheets on all three operating systems and ran NodeJS and PHP sample services locally. I write Python and Java, work in Git, and report bugs with logs, payloads and clear reproduction steps.\n\nIn my first months, I would learn your customers' stacks and build procedures, then turn each one into a clear, repeatable verification checklist. I would document build issues and their fixes so the next verification goes faster, and add automated checks where a manual step keeps repeating. I give teammates and clients plain, direct updates. I expect to contribute on real verifications early."
+     "answer": "The QA & Verifications Specialist role at Codekeeper stands out because it is built around verification itself: reading technical documentation, getting builds to run, and confirming software does what the requirements say. Software escrow depends on that work being right, since a customer who needs the escrowed code one day must be able to build it and trust it. I already hold this exact title at Teladoc, and I want to apply that discipline where verification is the product.\n\nThe posting asks for build work across languages, and my resume shows it. At Teladoc I verify telehealth builds against technical documentation on Linux, Windows and Mac, using paths, permissions and dependency versions to diagnose build problems. At Allstate I ran PHP policy services with Composer, traced failures to dependency conflicts and missing extensions, and wrote up the fixes for developers and QA. I have also loaded seed data into MongoDB, queried MySQL and Oracle, and worked in Git every day. For testing, I combine manual and automated methods in Playwright, Selenium, Pytest and Postman, and I file bug reports with logs, payloads and clear reproduction steps.\n\nIn my first months, I would learn your escrow verification process and the build environments your customers use. Then I would document the build steps and dependency pitfalls I find, so each verification is faster and easier to repeat. I would also add automated checks where they cut manual effort, and keep clients updated with plain, written findings. I work well with developers and product owners, and I can start contributing quickly."
     },
     {
      "n": 11,

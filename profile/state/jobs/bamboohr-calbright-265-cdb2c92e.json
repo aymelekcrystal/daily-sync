@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:calbright:265",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "bamboohr:calbright:265",
   "ats": "bamboohr",
@@ -118,6 +118,10 @@
    "state": "prepared",
    "at": "2026-12-09T15:58:36.254Z",
    "note": "2 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T16:03:11.854Z"
   }
  ],
  "tailor": {
@@ -168,5 +172,9 @@
    }
   ],
   "coverPath": "profile/state/pdf/bamboohr_calbright_265/Crystal_Aymelek_Calbright_Cover_Letter.pdf"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796832190.976439"
  }
 }
