@@ -12,7 +12,7 @@ import { ADAPTERS, formTarget } from "../engine/forms/adapters.js";
 const perAts = Number(process.argv[2] ?? 3);
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 
-const STEP_RE = /^\s*(apply( now| here| online| for this (job|position|role))?|apply manually|autofill with resume|use my last application|start (your )?application|i'?m interested|continue|create account|sign in)\s*$/i;
+const STEP_RE = /^\s*(apply( now| here| online| for this (job|position|role))?|apply manually|sign in with email|apply now »|autofill with resume|use my last application|start (your )?application|i'?m interested|continue|create account|sign in)\s*$/i;
 
 const snapshot = (page: Page) =>
   page.evaluate(`(() => {
@@ -57,11 +57,17 @@ async function main(): Promise<void> {
             const fs = await snapshot(f as unknown as Page).catch(() => null);
             if (fs) console.log(`   frame ${f.url().slice(0, 80)}: ${JSON.stringify(fs)}`);
           }
-          if (s.inputs.some((i) => /^(password|email):/i.test(i))) break; // reached sign-in / email page: stop, type nothing
-          const btn = page.getByRole("button", { name: STEP_RE }).or(page.getByRole("link", { name: STEP_RE })).filter({ visible: true });
+          if (s.inputs.some((i) => /^(password|email):/i.test(i))) {
+            const links = await page.getByRole("button").or(page.getByRole("link")).filter({ visible: true }).allInnerTexts().catch(() => []);
+            console.log(`   auth page links: ${JSON.stringify(links.filter((t) => /account|sign|register|forgot/i.test(t)))}`);
+            break;
+          } // reached sign-in / email page: stop, type nothing
+          // iCIMS keeps the whole posting in an iframe: click inside it
+          const host = page.frames().find((f) => /icims\.com.*in_iframe=1/.test(f.url())) ?? page;
+          const btn = host.getByRole("button", { name: STEP_RE }).or(host.getByRole("link", { name: STEP_RE })).filter({ visible: true });
           const names = await btn.allInnerTexts().catch(() => [] as string[]);
           // prefer "apply manually" over autofill; never press sign-in/create-account; never the same text twice
-          const pick = names.findIndex((n) => /apply manually/i.test(n));
+          const pick = names.findIndex((n) => /apply manually|sign in with email/i.test(n));
           const idx = pick >= 0 ? pick : names.findIndex((n) => !clicked.has(n.trim()) && !/sign in|create account|autofill|last application/i.test(n));
           if (idx >= 0) clicked.add(names[idx]!.trim());
           if (idx < 0) break;
