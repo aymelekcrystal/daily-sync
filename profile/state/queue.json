@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:18:05.135Z",
+ "updated": "2026-12-09T17:55:31.455Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -188,7 +188,8 @@
      "label": "Why are you interested in joining Plotly?",
      "type": "textarea",
      "required": true,
-     "answer": "I'm drawn to Plotly because the role is about making CI/CD more reliable through agentic automation, and that is where my work has been heading. At Teladoc I architect a TypeScript and Playwright framework, run suites in Jenkins, and apply AI powered self-healing to diagnose flaky tests, so I've seen how much time better tooling can give back to a team. I like that Plotly's software runs inside customers' own infrastructure through Dash Enterprise, because that raises the bar for quality in a way I care about. Over 7 years in QA automation I've mentored engineers and owned QA from requirements through reporting, and I'd like to bring that to a team whose open-source libraries and Dash are used by so many developers. I'm eager to grow toward the agent orchestration and infrastructure side of the work."
+     "answer": "I'm drawn to Plotly because the role is about making CI/CD more reliable through agentic automation, and that is where my work has been heading. At Teladoc I architect a TypeScript and Playwright framework, run suites in Jenkins, and apply AI powered self-healing to diagnose flaky tests, so I've seen how much time better tooling can give back to a team. I like that Plotly's software runs inside customers' own infrastructure through Dash Enterprise, because that raises the bar for quality in a way I care about. Over 7 years in QA automation I've mentored engineers and owned QA from requirements through reporting, and I'd like to bring that to a team whose open-source libraries and Dash are used by so many developers. I'm eager to grow toward the agent orchestration and infrastructure side of the work.",
+     "drafted": true
     }
    ]
   },
@@ -247,7 +248,8 @@
      "label": "Please describe what interests you about working at Reliable Robotics.",
      "type": "textarea",
      "required": true,
-     "answer": "What draws me to Reliable Robotics is the idea of automated aviation systems making air transportation safer, and the fact that your engineers get to watch their verified software fly an aircraft. I like work where testing matters and a missed defect has real consequences, and that is how I think about quality. My background is in test automation, building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures and flaky behavior to find root causes. I have not worked on embedded or flight software yet, so I would be learning that side, but I am comfortable reviewing requirements from a test perspective and mentoring other engineers on test design. I would be glad to bring that discipline to a team that treats verification as central to bringing the aircraft to life."
+     "answer": "What draws me to Reliable Robotics is the idea of automated aviation systems making air transportation safer, and the fact that your engineers get to watch their verified software fly an aircraft. I like work where testing matters and a missed defect has real consequences, and that is how I think about quality. My background is in test automation, building frameworks in Java, TypeScript and Python-adjacent tooling, wiring suites into Jenkins CI/CD, and analyzing failures and flaky behavior to find root causes. I have not worked on embedded or flight software yet, so I would be learning that side, but I am comfortable reviewing requirements from a test perspective and mentoring other engineers on test design. I would be glad to bring that discipline to a team that treats verification as central to bringing the aircraft to life.",
+     "drafted": true
     },
     {
      "n": 8,
@@ -456,7 +458,9 @@
      "n": 10,
      "label": "If you were removed from that system today, what would materially degrade?",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "If I left the Teladoc QA system today, the first thing to suffer would be the Playwright and TypeScript framework I architect and maintain, since I'm the one keeping the Page Object Model structure and the reusable components consistent. The second would be the continuous feedback from the Jenkins runs, because I diagnose flaky tests by looking at timing, locators and test data dependencies, and without that the suites would slowly become noise that people stop trusting. The third would be the link between requirements and testing, since I work with development and product during refinement to clarify acceptance criteria and define automation scope, and I carry QA from planning through defect tracking and reporting. The engineers I mentor on automation design and risk-based testing would also lose a regular source of guidance. This is the part of Rwazi's role that appeals to me, because it asks for standards and automated checks that don't depend on one person, and I would want to build the same kind of shared ownership here, even though my background is in software QA rather than AI training data.",
+     "drafted": true
     },
     {
      "n": 11,
@@ -594,7 +598,8 @@
      "label": "Cover Letter",
      "type": "file",
      "required": true,
-     "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright matches the work I do every day. Your online, statewide college serves working adults with little spare time, so a broken rele..."
+     "answer": "cover letter written for this job (PDF in the thread): The QA Engineer role at Calbright matches the work I do every day. Your online, statewide college serves working adults with little spare time, so a broken rele...",
+     "drafted": true
     },
     {
      "n": 2,
@@ -1227,7 +1232,8 @@
      "label": "Cover Letter",
      "type": "textarea",
      "required": true,
-     "answer": "I am applying for the QA & Verifications Specialist role at Codekeeper. Software escrow depends on one promise: the code a customer deposits can be built and run when it is needed. That makes verification the core of the product, and it is the work I do now. I like that this role centers on reading technical documentation, getting builds to succeed, and checking software against stated requirements, and that Codekeeper is remote-first.\n\nMy 7+ years in QA match the work in your posting closely. At Teladoc, I verify telehealth software builds against technical documentation on Linux, Windows and Mac, and I use paths, permissions and dependency versions to diagnose build issues. At Allstate, I ran PHP policy services with Composer, traced failures to dependency conflicts and missing extensions, and documented fixes for developers and QA. I also loaded seed data into MongoDB and checked connection settings and collections against the documented setup. Across these roles I have tested manually and with automation, using Playwright, Selenium, Python, Java, and NodeJS, and managed code in Git. My bug reports include reproduction steps, logs, and request and response payloads, so developers can act on them quickly.\n\nIn my first months, I would learn how your customers' deposits are structured and build a clear picture of the languages and build tools they use. I would then write down repeatable verification steps for each build type, so results stay consistent and easy to hand off. I would also add automated checks where they save time and keep manual attention on the complex cases. I communicate findings plainly and early, and I am ready to start contributing to your team."
+     "answer": "I am applying for the QA & Verifications Specialist role at Codekeeper. Software escrow depends on one promise: the code a customer deposits can be built and run when it is needed. That makes verification the core of the product, and it is the work I do now. I like that this role centers on reading technical documentation, getting builds to succeed, and checking software against stated requirements, and that Codekeeper is remote-first.\n\nMy 7+ years in QA match the work in your posting closely. At Teladoc, I verify telehealth software builds against technical documentation on Linux, Windows and Mac, and I use paths, permissions and dependency versions to diagnose build issues. At Allstate, I ran PHP policy services with Composer, traced failures to dependency conflicts and missing extensions, and documented fixes for developers and QA. I also loaded seed data into MongoDB and checked connection settings and collections against the documented setup. Across these roles I have tested manually and with automation, using Playwright, Selenium, Python, Java, and NodeJS, and managed code in Git. My bug reports include reproduction steps, logs, and request and response payloads, so developers can act on them quickly.\n\nIn my first months, I would learn how your customers' deposits are structured and build a clear picture of the languages and build tools they use. I would then write down repeatable verification steps for each build type, so results stay consistent and easy to hand off. I would also add automated checks where they save time and keep manual attention on the complex cases. I communicate findings plainly and early, and I am ready to start contributing to your team.",
+     "drafted": true
     },
     {
      "n": 11,
@@ -1346,6 +1352,16 @@
   "linkedin": "https://www.linkedin.com/in/crystal-a-",
   "linkedin profile": "https://www.linkedin.com/in/crystal-a-",
   "work authorization": "US Citizen",
-  "what is the most impressive thing you ve personally built or automated with ai describe exactly what you did how it worked and the measurable outcome": "I’m developing several projects using Claude Code and others to turn ideas into working features. I define the requirements, guide implementation, test the results, and use AI to review code and investigate problems. My biggest achievement has been creating a repeatable workflow that helps me build independently and move from an idea to something I can test and improve."
+  "what is the most impressive thing you ve personally built or automated with ai describe exactly what you did how it worked and the measurable outcome": "I’m developing several projects using Claude Code and others to turn ideas into working features. I define the requirements, guide implementation, test the results, and use AI to review code and investigate problems. My biggest achievement has been creating a repeatable workflow that helps me build independently and move from an idea to something I can test and improve.",
+  "address": "Old Coach Road",
+  "address street": "Old Coach Road",
+  "street": "Old Coach Road",
+  "street address": "Old Coach Road",
+  "address city": "Raleigh",
+  "address state": "North Carolina",
+  "address zip": "27616",
+  "zip": "27616",
+  "zip code": "27616",
+  "postal code": "27616"
  }
 }

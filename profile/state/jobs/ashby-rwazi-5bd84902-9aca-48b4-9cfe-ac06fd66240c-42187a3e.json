@@ -379,7 +379,8 @@
     "type": "textarea",
     "label": "If you were removed from that system today, what would materially degrade?",
     "required": true,
-    "need": "new question"
+    "answer": "If I left the Teladoc QA system today, the first thing to suffer would be the Playwright and TypeScript framework I architect and maintain, since I'm the one keeping the Page Object Model structure and the reusable components consistent. The second would be the continuous feedback from the Jenkins runs, because I diagnose flaky tests by looking at timing, locators and test data dependencies, and without that the suites would slowly become noise that people stop trusting. The third would be the link between requirements and testing, since I work with development and product during refinement to clarify acceptance criteria and define automation scope, and I carry QA from planning through defect tracking and reporting. The engineers I mentor on automation design and risk-based testing would also lose a regular source of guidance. This is the part of Rwazi's role that appeals to me, because it asks for standards and automated checks that don't depend on one person, and I would want to build the same kind of shared ownership here, even though my background is in software QA rather than AI training data.",
+    "drafted": true
    },
    {
     "n": 11,
