@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { addExamples, isDraftable } from "../forms/draft.js";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
@@ -27,7 +28,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     url: r.form?.url ?? r.job.url,
     resume: r.tailor?.pdfPath,
     cover: r.form?.coverPath,
-    items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer })),
+    items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer, drafted: i.drafted })),
   }));
   const bank: Record<string, string> = {
     "first name": p.person.firstName,
@@ -57,11 +58,11 @@ const Inbox = z.object({
   submittedAt: z.string(),
   /** true only when the site showed its confirmation after she pressed Submit */
   sent: z.boolean().default(false),
-  answers: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+  answers: z.array(z.object({ label: z.string(), value: z.string(), drafted: z.boolean().optional() })).default([]),
 });
 
 /** Never learned: passwords, ids, dates of birth and the like, and open "why us" texts that are per company. */
-const NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|passport|why (do you|are you|us|this)|cover letter|tell us about/i;
+const NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|passport|why (do you|are you|us|this)|cover letter|tell us about|link to (this )?(job|posting|position)|job (link|url)/i;
 
 export async function processInbox(cfg: Config, store: JobStore, slack?: Slack): Promise<number> {
   const dir = join(cfg.profileDir, "state", "inbox");
@@ -80,7 +81,14 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
   for (const { f, path } of files) {
     try {
       const m = Inbox.parse(JSON.parse(readFileSync(path, "utf8")));
+      const times: Record<string, number> = {};
+      for (const a of m.answers) times[questionKey(a.label)] = (times[questionKey(a.label)] ?? 0) + 1;
+      // written questions (her rewrite of a draft, or her own essay): kept as voice examples for future drafts
+      const essays = m.answers.filter((a) => a.drafted || (a.value.trim().length > 150 && isDraftable({ label: a.label, type: "textarea" })));
+      addExamples(join(cfg.profileDir, "essay_examples.json"), essays.map((a) => ({ question: a.label, answer: a.value.trim() })));
       for (const a of m.answers) {
+        if (essays.includes(a)) continue;
+        if ((times[questionKey(a.label)] ?? 0) > 1) continue; // one question text for several boxes: ambiguous
         const v = a.value.trim();
         if (!v || v.length > 500 || NEVER.test(a.label) || /^(true|false|on)$/i.test(v)) continue;
         learned[questionKey(a.label)] = v;

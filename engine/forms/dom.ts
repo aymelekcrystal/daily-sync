@@ -167,6 +167,20 @@ export function readInPage(): PageField[] {
     for (const x of g) optionKeys[labelOf(x) || x.value] = tag(x);
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });
   }
+  // several boxes with the same question text (an address block: street, city, state, ZIP all labelled "Address"):
+  // name each part from its placeholder or field name, so answers are kept apart
+  const seen: Record<string, number> = {};
+  for (const f of out) seen[f.label] = (seen[f.label] ?? 0) + 1;
+  const PARTS: [RegExp, string][] = [[/street|address.?(1|line.?1)?$|addr1|line1/i, "Street"], [/address.?2|line.?2|addr2|apt|suite|unit/i, "Address line 2"], [/city|town|locality/i, "City"], [/state|province|region/i, "State"], [/zip|postal|post.?code/i, "ZIP"], [/country/i, "Country"]];
+  for (const f of out) {
+    if ((seen[f.label] ?? 0) < 2 || f.optionKeys) continue;
+    const e = document.querySelector(`[data-aa-key="${f.key}"]`) as HTMLElement | null;
+    if (!e) continue;
+    const ph = clean(e.getAttribute("placeholder"));
+    const ident = [e.getAttribute("name"), e.id, e.getAttribute("autocomplete"), ph].join(" ");
+    const part = PARTS.find(([re]) => re.test(ident))?.[1] ?? (ph && !/^(type|enter|select|search|start typing|your|choose)/i.test(ph) ? ph : "");
+    if (part && part.toLowerCase() !== f.label.toLowerCase()) f.label = `${f.label} - ${part}`;
+  }
   return out;
 }
 

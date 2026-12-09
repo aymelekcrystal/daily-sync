@@ -299,6 +299,37 @@
     document.addEventListener("focusout", later, true);
   }
 
+  // job-specific values are never learned (a link to this posting, the page's own address)
+  const JOBLINK = /link to (this )?(job|posting|position)|job (link|url)|posting (link|url)|requisition/i;
+  function learnable(f, v) {
+    if (JOBLINK.test(f.label)) return false;
+    try { if (/^https?:/.test(v) && new URL(v).host === location.host) return false; } catch { /* not a url */ }
+    return true;
+  }
+  // her rewrite of a drafted written answer: kept as a voice example for future drafts, not as a fixed answer
+  function markDrafted(list) {
+    for (const a of list) {
+      const it = state.job && state.job.items.find((i) => key(i.label) === a.key);
+      if (it && it.drafted) a.drafted = true;
+    }
+    return list;
+  }
+  function dedupe(list) {
+    const n = {};
+    for (const a of list) n[a.key] = (n[a.key] || 0) + 1;
+    return list.filter((a) => n[a.key] === 1); // same question text with different boxes: ambiguous, not learned
+  }
+  async function remember(answers) {
+    const r = await send({ type: "store:get", key: "bank" });
+    if (!r.ok) return;
+    const bank = r.data || {};
+    const facts = answers.filter((a) => !a.drafted && a.value.length <= 150);
+    if (!facts.length) return;
+    for (const a of facts) bank[a.key] = a.value;
+    await send({ type: "store:set", key: "bank", value: bank });
+    for (const a of facts) state.data.bank[a.key] = a.value;
+  }
+
   function typedAnswers() {
     const out = [];
     for (const f of self.__dsRead()) {
@@ -307,9 +338,10 @@
       if (!v || v.length > 1500) continue;
       const k = key(f.label);
       if (state.filled[k] === v || state.saved[k] === v) continue; // ours unchanged, or already saved
+      if (!learnable(f, v)) continue;
       out.push({ label: f.label, key: k, value: v });
     }
-    return out;
+    return markDrafted(dedupe(out));
   }
 
   async function saveTyped() {
@@ -318,7 +350,7 @@
     if (!answers.length) return;
     for (const a of answers) state.saved[a.key] = a.value;
     const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: location.href, submittedAt: new Date().toISOString(), sent: false, answers } });
-    if (r.ok) note(`Saved ${answers.length} new answer(s): next time similar questions are filled for you.`);
+    if (r.ok) { remember(answers); note(`Saved ${answers.length} new answer(s): next time similar questions are filled for you.`); }
     else for (const a of answers) delete state.saved[a.key];
   }
 
@@ -349,15 +381,18 @@
   async function onSubmit() {
     if (state.learnSent) return;
     const fields = self.__dsRead();
-    const answers = [];
+    let answers = [];
     for (const f of fields) {
       if (f.type === "file" || NEVER.test(f.label)) continue;
       const v = valueOf(f);
       if (!v || v.length > 500) continue;
       const k = key(f.label);
       if (state.filled[k] === v || state.saved[k] === v) continue; // ours unchanged, or saved while typing
+      if (!learnable(f, v)) continue;
       answers.push({ label: f.label, key: k, value: v });
     }
+    answers = markDrafted(dedupe(answers));
+    if (answers.length) remember(answers);
     for (const a of answers) state.saved[a.key] = a.value;
     const startUrl = location.href;
     // wait for the site to confirm before telling the system it was sent
@@ -386,6 +421,8 @@
     const r = await send({ type: "queue", force: !!force });
     if (!r.ok) { if (force) panel(`Not connected: ${esc(r.error)}. Open the extension options.`); return; }
     state.data = r.data;
+    const local = await send({ type: "store:get", key: "bank" });
+    if (local.ok && local.data) state.data.bank = { ...(state.data.bank || {}), ...local.data };
     state.job = findJob(r.data);
     // embedded forms (iframes on company sites) belong to the job the top page found
     if (window.top === window && state.job) send({ type: "tabjob", id: state.job.id + (state.autoSend ? "\n1" : "") });

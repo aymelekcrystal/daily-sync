@@ -91,11 +91,19 @@ async function install() {
   return { mode: "local" };
 }
 
+// files on disk newer than what runs (written there for her): reload by itself, no click needed
+async function diskNewer() {
+  try {
+    const disk = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json();
+    if (disk.version && disk.version !== chrome.runtime.getManifest().version) chrome.runtime.reload();
+  } catch { /* keep running */ }
+}
+
 let installing = null;
 const ensure = () => (installing ??= install().finally(() => { installing = null; }));
 chrome.runtime.onInstalled.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); });
 chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); });
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === "update") ensure().catch(() => {}); });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === "update") { diskNewer(); ensure().catch(() => {}); } });
 
 async function handle(msg, sender) {
   // which job a tab is on (kept in session storage: the worker sleeps between messages)
@@ -106,6 +114,7 @@ async function handle(msg, sender) {
     // and look for a newer page code at most every 10 minutes (it applies from the next page she opens)
     if (userScriptsOn()) {
       const { checkedAt = 0 } = await chrome.storage.local.get("checkedAt");
+      if (Date.now() - checkedAt > 600_000) diskNewer();
       const missing = !(await chrome.userScripts.getScripts({ ids: ["ds"] })).length;
       if (missing || Date.now() - checkedAt > 600_000) {
         await chrome.storage.local.set({ checkedAt: Date.now() });
@@ -117,6 +126,10 @@ async function handle(msg, sender) {
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
   if (msg.type === "inbox") return { ok: true, data: await inbox(msg.body) };
   if (msg.type === "install") return { ok: true, data: await install() };
+  // generic helpers so new page code (auto-updated) rarely needs a new background
+  if (msg.type === "store:get") return { ok: true, data: (await chrome.storage.local.get("u:" + msg.key))["u:" + msg.key] ?? null };
+  if (msg.type === "store:set") { await chrome.storage.local.set({ ["u:" + msg.key]: msg.value }); return { ok: true }; }
+  if (msg.type === "gh") { const r = await gh(msg.path, msg.opts || {}, !!msg.raw); return { ok: true, data: msg.raw ? await r.text() : r }; }
   return { ok: false, error: "unknown" };
 }
 

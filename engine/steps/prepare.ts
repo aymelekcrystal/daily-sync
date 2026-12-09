@@ -13,7 +13,7 @@ import type { JobRecord, Question } from "../core/types.js";
 import { ADAPTERS, formTarget, openForm } from "../forms/adapters.js";
 import { answerFor } from "../forms/answers.js";
 import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
-import { draftAnswers, isDraftable } from "../forms/draft.js";
+import { draftAnswers, isDraftable, loadExamples } from "../forms/draft.js";
 import type { Llm } from "../llm/llm.js";
 import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
 import { extractText } from "../tailor/pdfcheck.js";
@@ -127,7 +127,7 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
             // open-ended questions: drafted by Claude from the posting and her resume, marked as drafts
             const open = r.items.filter((i) => i.answer === undefined && !r.manual && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
             if (open.length && opts.llm && resumeText && rec.description.trim()) {
-              const drafts = await draftAnswers(opts.llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText).catch((e: unknown) => {
+              const drafts = await draftAnswers(opts.llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText, loadExamples(join(cfg.profileDir, "essay_examples.json"))).catch((e: unknown) => {
                 log.warn("draft failed", { id: rec.id, error: (e as Error).message.slice(0, 120) });
                 return [] as (string | undefined)[];
               });
@@ -179,4 +179,38 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
   }
   log.info("prepare step", { done });
   return done;
+}
+
+/**
+ * Write drafts for written questions that are still empty on waiting reviews (no browser, no new message):
+ * the review message is rewritten in place and the extension fills the drafts the next time the page opens.
+ */
+export async function redraftStep(cfg: Config, store: JobStore, llm: Llm, onChange: (id: string) => Promise<void>): Promise<number> {
+  let resumeText = "";
+  try {
+    resumeText = readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8");
+  } catch {
+    return 0;
+  }
+  const examples = loadExamples(join(cfg.profileDir, "essay_examples.json"));
+  let n = 0;
+  for (const rec of store.inState("posted", "manual")) {
+    const items = rec.form?.items ?? [];
+    const open = items.filter((i) => i.answer === undefined && isDraftable({ label: i.label, type: (i.type ?? "text") as Question["type"] }));
+    if (!open.length || !rec.description.trim()) continue;
+    const drafts = await draftAnswers(llm, open.map((i) => i.label), rec.job.company, rec.job.title, rec.description, resumeText, examples).catch(() => [] as (string | undefined)[]);
+    let changed = false;
+    open.forEach((i, k) => {
+      if (drafts[k]) {
+        Object.assign(i, { answer: drafts[k], drafted: true, need: undefined });
+        changed = true;
+      }
+    });
+    if (!changed) continue;
+    store.save(rec);
+    await onChange(rec.id);
+    n++;
+  }
+  log.info("redraft step", { jobs: n });
+  return n;
 }

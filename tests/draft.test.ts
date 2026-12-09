@@ -17,3 +17,16 @@ describe("open-ended answers", () => {
     expect(r[1]).toBeUndefined();
   });
 });
+
+describe("which written questions are drafted", () => {
+  it("drafts qualification and experience essays, never facts", async () => {
+    const { isDraftable } = await import("../engine/forms/draft.js");
+    expect(isDraftable({ label: "Describe how your skills, education, and professional experience meets the minimum qualifications described in this job posting", type: "textarea" })).toBe(true);
+    expect(isDraftable({ label: "Tell us about a time you found a critical bug", type: "textarea" })).toBe(true);
+    expect(isDraftable({ label: "Why do you want to work here?", type: "text" })).toBe(true);
+    expect(isDraftable({ label: "Address", type: "textarea" })).toBe(false);
+    expect(isDraftable({ label: "Salary expectations", type: "textarea" })).toBe(false);
+    expect(isDraftable({ label: "Will you require visa sponsorship? Please explain", type: "textarea" })).toBe(false);
+    expect(isDraftable({ label: "City", type: "text" })).toBe(false);
+  });
+});

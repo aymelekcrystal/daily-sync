@@ -15,7 +15,7 @@ import { classify, interviewText, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
-import { prepareStep } from "./steps/prepare.js";
+import { prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -131,6 +131,14 @@ async function main(): Promise<void> {
       await pollStep(cfg, store, slack());
       await gitPersist(cfg.root)("poll");
       break;
+    case "redraft": {
+      // drafts for written questions still empty on waiting reviews; messages rewritten in place
+      const sl = slack();
+      await redraftStep(cfg, store, claude(cfg), (id) => refreshMessage(store, sl, id));
+      writeQueue(cfg, store);
+      await gitPersist(cfg.root)("redraft");
+      break;
+    }
     case "quick": {
       // her click or reply in Slack: read it and send what she approved (no new jobs, no tailoring)
       const sl = slack();
