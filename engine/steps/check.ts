@@ -21,10 +21,6 @@ export async function checkStep(cfg: Config): Promise<boolean> {
     for (const [name, ch] of channels) {
       try {
         res[`slack ${name}`] = (await slack.isMember(ch)) ? "ok" : "bot is not in the channel: type /invite @Daily Sync there";
-        // one-time: remove the hello messages earlier checks posted
-        const hello = (await slack.history(ch, String(Date.now() / 1000 - 3 * 86400))).filter((m) => /Daily Sync bağlandı/.test(m.text ?? ""));
-        for (const m of hello) await slack.remove(ch, m.ts).catch(() => {});
-        res[`slack ${name} hello left`] = String((await slack.history(ch, String(Date.now() / 1000 - 3 * 86400))).filter((m) => /Daily Sync bağlandı/.test(m.text ?? "")).length);
       } catch (e) {
         res[`slack ${name}`] = `failed: ${(e as Error).message.slice(0, 100)}`;
       }
