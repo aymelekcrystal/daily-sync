@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:18:07.058Z",
+ "updated": "2026-12-09T16:32:07.697Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -51,51 +51,6 @@
      "type": "select",
      "required": false,
      "answer": "US Citizen"
-    }
-   ]
-  },
-  {
-   "id": "ashby:clera:258ffedf-8fa6-466f-861c-1d0216582f6c",
-   "state": "posted",
-   "company": "Clera",
-   "title": "Research Engineer, AI Evals",
-   "url": "https://jobs.ashbyhq.com/Clera/258ffedf-8fa6-466f-861c-1d0216582f6c/application",
-   "resume": "profile/state/pdf/ashby_clera_258ffedf-8fa6-466f-861c-1d0216582f6c/Crystal_Aymelek_Resume.pdf",
-   "items": [
-    {
-     "n": 1,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 5,
-     "label": "LinkedIn",
-     "type": "url",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
     }
    ]
   },
