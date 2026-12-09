@@ -11,8 +11,9 @@ const page0 = "file://" + join(import.meta.dirname, "fixtures", "form-basic.html
 const ext = (f: string) => readFileSync(join(import.meta.dirname, "..", "extension", f), "utf8");
 
 // the extension's page script with a fake chrome.runtime: queue, files and inbox are answered here
-const stub = (queue: unknown) => `
+const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
   window.__inbox = [];
+  window.__store = ${JSON.stringify(store)};
   window.chrome = { runtime: {
     onMessage: { addListener() {} },
     sendMessage(msg, cb) {
@@ -20,6 +21,8 @@ const stub = (queue: unknown) => `
         if (msg.type === "queue") cb({ ok: true, data: ${JSON.stringify(queue)} });
         else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
         else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
+        else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
+        else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
         else cb({ ok: true, data: null });
       }, 5);
     } } };`;
@@ -34,7 +37,7 @@ run("chrome extension (page side)", () => {
       resumeStem: "Crystal_Aymelek",
       jobs: [{ id: "greenhouse:acme:1", company: "Acme", title: "QA", url: "https://example.com/x", resume: "profile/state/pdf/x/Crystal_Aymelek_Resume.pdf",
         items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Will you now or in the future require sponsorship?", answer: "No" }, { n: 3, label: "Are you legally authorized to work in the United States?", answer: "Yes" }] }],
-      bank: { "last name": "Aymelek", email: "a@b.c", "linkedin profile": "https://linkedin.com/in/x" },
+      bank: { "last name": "Aymelek", email: "a@b.c", "middle name": "Ece", "linkedin profile": "https://linkedin.com/in/x" },
     };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue));
@@ -51,8 +54,8 @@ run("chrome extension (page side)", () => {
     expect(await page.inputValue("#honey-pot")).toBe(""); // bot trap untouched
     expect(await page.evaluate(() => document.querySelectorAll("[data-ds-mark]").length)).toBeGreaterThan(0); // "why" stays yellow
     // a box that appears later (next step, upload box opened) is filled too
-    await page.evaluate(() => { const d = document.createElement("div"); d.innerHTML = '<label for="li2">LinkedIn Profile</label><input id="li2" type="text">'; document.querySelector("form")!.appendChild(d); });
-    await page.waitForFunction(() => (document.getElementById("li2") as HTMLInputElement).value === "https://linkedin.com/in/x", undefined, { timeout: 8000 });
+    await page.evaluate(() => { const d = document.createElement("div"); d.innerHTML = '<label for="li2">Middle Name</label><input id="li2" type="text">'; document.querySelector("form")!.appendChild(d); });
+    await page.waitForFunction(() => (document.getElementById("li2") as HTMLInputElement).value === "Ece", undefined, { timeout: 8000 });
     // she types the missing answer and presses Submit: the answer is learned (not sent: no confirmation page)
     await page.fill("#why", "I like the product.");
     await page.fill("#phone", "9195551234");
@@ -97,4 +100,17 @@ run("chrome extension (page side)", () => {
     expect(await page.evaluate(() => (window as unknown as { __clicks: number }).__clicks)).toBe(1);
     await page.close();
   }, 40000);
+
+  it("Gönder never presses Submit again for a job already sent from another tab", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",
+      items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue, { "u:sent:ashby:acme:2": "2026-12-09T20:00:00Z", "sent:ashby:acme:2": "2026-12-09T20:00:00Z" }));
+    await page.goto(page0.replace("form-basic", "form-autosend") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForTimeout(6000);
+    expect(await page.evaluate(() => (window as unknown as { __clicks?: number }).__clicks ?? 0)).toBe(0);
+    await page.close();
+  }, 30000);
 });

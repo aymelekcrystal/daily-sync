@@ -3,7 +3,7 @@
  *   1. analysis (quick model) -> code filter
  *   2. fast path check (code only, her 80% rule) -> or bullets + summary (two writing calls, run together)
  *   3. skills in code
- *   4. repair rounds (at most 2) for whatever the code checks still flag; must haves, AI counts, Skills sync in code
+ *   4. repair rounds (at most 3) for whatever the code checks still flag; must haves, AI counts, Skills sync in code
  *   5. final gate: every code check + PDF read back (one page, words intact). Anything left -> "please check".
  * A rate limit error stops here and is thrown to the caller: the job stays "picked" for the next run.
  */

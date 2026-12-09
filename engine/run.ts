@@ -7,10 +7,11 @@
  *   check | repost | redraft | mailcheck | mailback | pick | tailor | prepare | post | poll | submit
  * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig, type Config } from "./core/config.js";
 import { log } from "./core/log.js";
-import { gitPersist } from "./core/persist.js";
+import { gitPersist, gitPull } from "./core/persist.js";
 import { JobStore } from "./core/store.js";
 import { MinutesGuard } from "./guards/minutes.js";
 import { mailSince, newMail } from "./mail/watch.js";
@@ -18,7 +19,7 @@ import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
-import { actionStep, expireStep, pollStep, postStep, repostStep, showOutcome, refreshMessage } from "./steps/review.js";
+import { actionStep, expireStep, pollStep, postStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { mailStep } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -30,6 +31,9 @@ const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const step = args.find((a) => !a.startsWith("--")) ?? "help";
 
+/** Commit + push the state; after merging another workflow's push, the extension queue is rebuilt from the jobs. */
+const statePersist = (cfg: Config, store: JobStore) => gitPersist(cfg.root, () => writeQueue(cfg, store));
+
 const gmailCreds = () =>
   process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD ? { user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") } : undefined;
 
@@ -40,10 +44,12 @@ const claude = (cfg: Config) => {
 
 async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
   const t0 = Date.now();
-  const persist = gitPersist(cfg.root);
+  const persist = statePersist(cfg, store);
   const minutes = new MinutesGuard(join(cfg.profileDir, "state"));
   const slack = cfg.profile.slack && process.env.SLACK_BOT_TOKEN ? new Slack() : undefined;
   await minutes.syncFromGitHub();
+  await waitForQuick();
+  gitPull(cfg.root); // what a quick run pushed while this one was starting (never handle a send twice)
   try {
     if (slack) {
       await processInbox(cfg, store, slack); // what she sent herself from the browser
@@ -55,11 +61,13 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     }
     const gmail = gmailCreds();
     if (slack && gmail) {
-      const mails = await newMail(gmail, join(cfg.profileDir, "state")).catch((e: unknown) => {
+      try {
+        const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
+        await mailStep(cfg, mails, slack);
+        save();
+      } catch (e) {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
-        return [];
-      });
-      await mailStep(cfg, mails, slack);
+      }
       await persist("mail");
     }
     if (!slack) {
@@ -81,12 +89,40 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await postStep(cfg, store, slack);
     await persist("post");
   } finally {
-    // what she sent from her Chrome while this run was going (the quick run skips while a full run is active)
-    if (slack) await processInbox(cfg, store, slack).catch((e: unknown) => log.warn("inbox failed", { error: String(e).slice(0, 120) }));
     tidyStep(cfg, store);
-    writeQueue(cfg, store); // what her Chrome extension can fill
     minutes.add(Date.now() - t0 + 60_000); // + setup time before node starts
-    await persist("minutes").catch((e: unknown) => log.error("final state push failed", { error: (e as Error).message.slice(0, 120) }));
+    // what she sent from her Chrome while this run was going (the quick run skips while a full run is active);
+    // each push pulls the newest state, so a send that arrives meanwhile is handled in the next round
+    for (let round = 0; round < 3; round++) {
+      if (slack) await processInbox(cfg, store, slack).catch((e: unknown) => log.warn("inbox failed", { error: String(e).slice(0, 120) }));
+      writeQueue(cfg, store); // what her Chrome extension can fill
+      const ok = await persist(round ? "inbox" : "end of run").then(() => true, (e: unknown) => {
+        log.error("final state push failed", { error: (e as Error).message.slice(0, 120) });
+        return false;
+      });
+      if (!ok || !slack || !sendsWaiting(cfg)) break;
+    }
+  }
+}
+
+/** Sends from her Chrome not handled yet (inbox/*.json). */
+function sendsWaiting(cfg: Config): boolean {
+  const dir = join(cfg.profileDir, "state", "inbox");
+  return existsSync(dir) && readdirSync(dir).some((f) => f.endsWith(".json"));
+}
+
+/** A quick run handling her inbox right now: wait for it (up to 5 minutes) so no send is handled twice. */
+async function waitForQuick(): Promise<void> {
+  const token = process.env.GH_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) return;
+  for (let i = 0; i < 20; i++) {
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/quick.yml/runs?status=in_progress&per_page=5`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }).catch(() => undefined);
+    if (!r?.ok) return;
+    const { total_count } = (await r.json()) as { total_count: number };
+    if (!total_count) return;
+    if (i === 0) log.info("waiting for a quick run to finish");
+    await new Promise((ok) => setTimeout(ok, 15000));
   }
 }
 
@@ -101,12 +137,12 @@ async function main(): Promise<void> {
     case "repost": {
       const sl = slack();
       await repostStep(cfg, store, sl);
-      await gitPersist(cfg.root)("repost");
+      await statePersist(cfg, store)("repost");
       await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
-      await gitPersist(cfg.root)("prepare");
+      await statePersist(cfg, store)("prepare");
       await postStep(cfg, store, sl);
       writeQueue(cfg, store);
-      await gitPersist(cfg.root)("post");
+      await statePersist(cfg, store)("post");
       break;
     }
     case "check":
@@ -126,7 +162,7 @@ async function main(): Promise<void> {
       break;
     case "poll":
       await pollStep(cfg, store, slack());
-      await gitPersist(cfg.root)("poll");
+      await statePersist(cfg, store)("poll");
       break;
     case "drafts": {
       // her Chrome asked for drafts of written questions it found on the page
@@ -136,7 +172,7 @@ async function main(): Promise<void> {
         if (rec?.slack) await sl.post(rec.slack.channel, `:writing_hand: Drafts for written questions (filled on the page; edit them there if you like):\n${added.map((a) => `*${a.label.slice(0, 200)}*\n>${a.answer.replace(/\n+/g, " ")}`).join("\n\n")}`, rec.slack.ts).catch(() => {});
       });
       writeQueue(cfg, store);
-      await gitPersist(cfg.root)("drafts");
+      await statePersist(cfg, store)("drafts");
       break;
     }
     case "mailcheck":
@@ -146,7 +182,7 @@ async function main(): Promise<void> {
       if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
       const mails = await mailSince(gmail, new Date(process.env.MAIL_SINCE || "2026-12-01T00:00:00-05:00"));
       await mailStep(cfg, mails, step === "mailback" ? slack() : undefined, step === "mailcheck");
-      if (step === "mailback") await gitPersist(cfg.root)("mail backfill");
+      if (step === "mailback") await statePersist(cfg, store)("mail backfill");
       break;
     }
     case "redraft": {
@@ -154,32 +190,33 @@ async function main(): Promise<void> {
       const sl = slack();
       await redraftStep(cfg, store, claude(cfg), (id) => refreshMessage(store, sl, id));
       writeQueue(cfg, store);
-      await gitPersist(cfg.root)("redraft");
+      await statePersist(cfg, store)("redraft");
       break;
     }
     case "quick": {
-      // her click or reply in Slack: read it and send what she approved (no new jobs, no tailoring)
       const sl = slack();
-      const persist = gitPersist(cfg.root);
+      const persist = statePersist(cfg, store);
+      const act = { job: process.env.DS_JOB ?? "", action: process.env.DS_ACT ?? "", user: process.env.DS_USER ?? "" };
+      if (act.job) {
+        // a button she pressed (Atla), relayed by the watcher: only that job (runs of its own, never in parallel
+        // with the inbox: two runs must never handle the same send)
+        if (act.action === "refresh") await refreshMessage(store, sl, act.job);
+        else await actionStep(cfg, store, sl, act);
+        writeQueue(cfg, store);
+        await persist("action");
+        break;
+      }
+      // a send from her Chrome (inbox) or a change in Slack (thread replies, reactions): no new jobs, no Claude
       await processInbox(cfg, store, sl);
       await pollStep(cfg, store, sl);
       await persist("poll");
-      // a button she pressed (Gönder / Atla), relayed by the watcher
-      const act = { job: process.env.DS_JOB ?? "", action: process.env.DS_ACT ?? "", user: process.env.DS_USER ?? "" };
-      if (act.job && act.action === "refresh") await refreshMessage(store, sl, act.job);
-      else if (act.job && act.action) {
-        await actionStep(cfg, store, sl, act);
-        await persist("action");
-      }
       await submitStep(cfg, store, { slack: sl, persist });
-      await persist("submit");
-      if (act.job) await showOutcome(store, sl, act.job);
       writeQueue(cfg, store);
-      await persist("queue");
+      await persist("submit");
       break;
     }
     case "submit":
-      await submitStep(cfg, store, { slack: slack(), persist: gitPersist(cfg.root) });
+      await submitStep(cfg, store, { slack: slack(), persist: statePersist(cfg, store) });
       break;
     default:
       console.log("steps: run, quick, drafts, check, repost, redraft, mailcheck, mailback, pick, tailor, prepare, post, poll, submit");

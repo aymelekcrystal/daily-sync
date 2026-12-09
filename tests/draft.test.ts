@@ -38,3 +38,10 @@ describe("story follow-ups", () => {
     expect(isDraftable({ label: "What was the problem?", type: "text" })).toBe(false);
   });
 });
+
+describe("never drafted", () => {
+  it("questions about AI-written applications", () => {
+    expect(isDraftable({ label: "Did you use AI tools (such as ChatGPT) to write your application? Please explain.", type: "textarea" })).toBe(false);
+    expect(isDraftable({ label: "Describe how you use AI tools in your testing work", type: "textarea" })).toBe(true);
+  });
+});

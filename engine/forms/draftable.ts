@@ -2,6 +2,7 @@
  * Which questions get a written draft (pure: also bundled into the Chrome extension by scripts/build-extension.ts).
  */
 import type { Question } from "../core/types.js";
+import { asksAboutAutomation } from "./guards.js";
 
 const OPEN_RE = /\b(why (do you want|are you interested|would you like|this (company|role|position|job))|why (us|join)|what (interests|excites|attracts|draws|motivates) you|interest(ed)? in (this|the|our|joining)|tell us (about yourself|a bit about|why)|about yourself|what makes you (a good|the right|excited)|motivat)/i;
 
@@ -16,7 +17,7 @@ const STORY_RE = /^\s*(what (was|were) the (problem|challenge|situation|result|o
 /** Questions worth a drafted answer: open-ended text about motivation, fit or experience. Factual ones never. */
 export function isDraftable(q: Pick<Question, "label" | "type">): boolean {
   if (q.type !== "textarea" && q.type !== "text") return false;
-  if (FACT_RE.test(q.label)) return false;
+  if (FACT_RE.test(q.label) || asksAboutAutomation(q.label)) return false; // never written by the model
   if (OPEN_RE.test(q.label)) return true;
   return q.type === "textarea" && (ESSAY_RE.test(q.label) || q.label.length > 60 || STORY_RE.test(q.label));
 }

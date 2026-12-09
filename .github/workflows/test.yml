@@ -3,7 +3,6 @@ on:
   # code changes only: the state commits (runs, her Chrome saving answers) must not spend Actions minutes
   push:
     paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json"]
-  pull_request:
 permissions:
   contents: read
 jobs:

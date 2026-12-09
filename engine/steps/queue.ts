@@ -13,6 +13,7 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import { questionKey } from "../forms/answers.js";
+import { neverLearn } from "../forms/guards.js";
 import { Ledger } from "../pick/ledger.js";
 import type { Slack } from "../slack/client.js";
 import { recordApplied } from "./applied.js";
@@ -62,8 +63,6 @@ const Inbox = z.object({
   answers: z.array(z.object({ label: z.string(), value: z.string(), drafted: z.boolean().optional() })).default([]),
 });
 
-/** Never learned: passwords, ids, dates of birth and the like, and open "why us" texts that are per company. */
-const NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|passport|why (do you|are you|us|this)|cover letter|tell us about|link to (this )?(job|posting|position)|job (link|url)/i;
 
 export async function processInbox(cfg: Config, store: JobStore, slack?: Slack): Promise<number> {
   const dir = join(cfg.profileDir, "state", "inbox");
@@ -85,17 +84,20 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
       const times: Record<string, number> = {};
       for (const a of m.answers) times[questionKey(a.label)] = (times[questionKey(a.label)] ?? 0) + 1;
       // written questions (her rewrite of a draft, or her own essay): kept as voice examples for future drafts
+      const rec = store.all().find((r) => r.id === m.job);
+      // a question that names the company ("Do you have relatives working at Acme?") is about that company only
+      const company = (rec?.job.company ?? "").trim().toLowerCase();
+      const perCompany = (label: string) => company.length >= 4 && label.toLowerCase().includes(company);
       const essays = m.answers.filter((a) => a.drafted || (a.value.trim().length > 150 && isDraftable({ label: a.label, type: "textarea" })));
       addExamples(join(cfg.profileDir, "essay_examples.json"), essays.map((a) => ({ question: a.label, answer: a.value.trim() })));
       for (const a of m.answers) {
         if (essays.includes(a)) continue;
         if ((times[questionKey(a.label)] ?? 0) > 1) continue; // one question text for several boxes: ambiguous
         const v = a.value.trim();
-        if (!v || v.length > 500 || NEVER.test(a.label) || /^(true|false|on)$/i.test(v)) continue;
+        if (!v || v.length > 500 || neverLearn(a.label) || perCompany(a.label) || /^(true|false|on)$/i.test(v)) continue;
         learned[questionKey(a.label)] = v;
       }
-      const rec = store.all().find((r) => r.id === m.job);
-      if (m.sent && rec && ["posted", "approved", "manual"].includes(rec.state)) {
+      if (m.sent && rec && ["posted", "approved", "manual", "skipped", "unsure"].includes(rec.state)) {
         if (rec.state === "posted" || rec.state === "approved") store.move(rec, "manual", "she finished it in her browser");
         store.move(rec, "submitted", "sent by her (extension)");
         ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: m.submittedAt, source: "manual" });
@@ -103,7 +105,7 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
           await recordApplied(cfg, slack, rec, "sent by you (browser)");
           store.save(rec);
         }
-      }
+      } else if (m.sent && !rec) log.warn("sent from a page that is not one of the prepared jobs: not in the ledger", { url: m.url.replace(/[?#].*$/, "").slice(0, 120) });
       n++;
     } catch (e) {
       log.warn("inbox file skipped", { file: f, error: (e as Error).message.slice(0, 100) });

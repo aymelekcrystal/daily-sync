@@ -210,7 +210,8 @@ async function oracleAuth(page: Page, c: Creds, reg: AccountRegistry, key: strin
   const existed = reg.has(key);
   const since = new Date();
   await fillIn(page.locator('input[name="primary-email"], #primary-email, input[type="email"]'), c.email);
-  const terms = page.locator('input[type="checkbox"]').filter({ visible: true });
+  // only the terms / privacy consent: job alerts, marketing mail and the like stay unticked
+  const terms = page.getByRole("checkbox", { name: /terms|privacy|agree|consent|policy|acknowledge/i }).filter({ visible: true });
   for (let i = 0; i < (await terms.count()); i++) await terms.nth(i).check({ timeout: 3000 }).catch(() => {});
   await clickFirst([page.getByRole("button", { name: /^\s*next\s*$/i })]);
   await settle(page);

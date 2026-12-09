@@ -59,7 +59,8 @@ describe("review poll", () => {
 
 describe("expire", () => {
   it("closes reviews left alone past expireDays, keeps fresh ones", async () => {
-    const { cfg, store } = setup();
+    const { cfg: c0, store } = setup();
+    const cfg = { ...c0, profile: { ...c0.profile, limits: { ...c0.profile.limits, expireDays: 7 } } };
     const updates: string[] = [];
     const s = { update: async (_c: string, _t: string, _x: string, b: unknown[]) => { updates.push(JSON.stringify(b)); } } as unknown as Slack;
     const posted = Date.parse(store.get("g:a:1")!.history.at(-1)!.at);

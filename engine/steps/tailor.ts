@@ -61,7 +61,7 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
   for (const rec of store.inState("picked")) {
     if (full >= profile.limits.tailorPerRun && !assets.fixed) break;
     if (!rec.description.trim()) {
-      log.warn("tailor skipped: empty description", { id: rec.id });
+      store.move(rec, "failed", "posting has no description");
       out.failed++;
       continue;
     }
@@ -97,6 +97,10 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
       }
       out.failed++;
       log.error("tailor failed", { id: rec.id, error: (e as Error).message.split("\n")[0]!.slice(0, 160) });
+      // a job that keeps failing stops holding a place in the backlog (picked jobs count against new picks)
+      rec.tailorFails = (rec.tailorFails ?? 0) + 1;
+      if (rec.tailorFails >= 2) store.move(rec, "failed", `tailoring failed twice: ${(e as Error).message.slice(0, 80)}`);
+      else store.save(rec);
     }
   }
   log.info("tailor step", { ...out, modelCalls: llm.usage.calls });

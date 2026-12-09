@@ -236,10 +236,10 @@ export interface Fitted {
 export function buildFittedPdf(R: FinalResume, H: Header): Fitted {
   const SCALES = [1, 0.96, 0.92, 0.88, 0.85, 0.82, 0.8, 0.78];
   const tryFit = (RR: FinalResume) => {
-    let d = buildPdf(RR, H, 1);
-    for (const k of SCALES) {
-      d = buildPdf(RR, H, k);
+    let d = buildPdf(RR, H, SCALES[0]!);
+    for (const k of SCALES.slice(1)) {
       if (d.getNumberOfPages() === 1) return d;
+      d = buildPdf(RR, H, k);
     }
     return d;
   };

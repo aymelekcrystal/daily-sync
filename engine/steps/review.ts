@@ -15,6 +15,7 @@ import type { JobRecord } from "../core/types.js";
 import { matchOption, questionKey } from "../forms/answers.js";
 import type { Slack } from "../slack/client.js";
 import { isDraftable } from "../forms/draft.js";
+import { neverLearn } from "../forms/guards.js";
 import { shotPath } from "./prepare.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
@@ -93,7 +94,7 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
         }
         f = o;
       }
-      if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
+      if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !neverLearn(item.label) && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
       item.answer = f;
       item.need = undefined;
     }

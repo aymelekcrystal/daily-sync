@@ -117,7 +117,7 @@ export function readInPage(): PageField[] {
   for (const el of els) {
     if (el.closest("[data-aa-skip]")) continue;
     // bot traps ("honeypot" fields a person never sees or fills): never touch them
-    const ident = [el.getAttribute("name"), el.id, el.getAttribute("data-automation-id"), el.getAttribute("autocomplete") === "off" ? "" : null].join(" ").toLowerCase();
+    const ident = [el.getAttribute("name"), el.id, el.getAttribute("data-automation-id")].join(" ").toLowerCase();
     if (/honey|beecatcher|bot.?trap|hp_|_hp\b/.test(ident)) continue;
     const t = (el.getAttribute("type") ?? "").toLowerCase();
     if (el.tagName === "INPUT" && ["hidden", "submit", "button", "image", "reset", "search"].includes(t)) continue;

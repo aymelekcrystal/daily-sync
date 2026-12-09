@@ -50,7 +50,6 @@ export function caseGeneric(t: string): string {
 }
 
 const TITLE_SMALL = new Set(["in", "of", "and", "for", "the", "to", "on", "at", "with"]);
-/** 8.10 title case fix: "Qa Automation Engineer" -> "QA Automation Engineer". */
 /**
  * The role name only, as a resume title: "Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE"
  * -> "Quality Assurance Engineer"; "Junior SDET, Trading Platform" -> "Junior SDET"; bilingual "A | B" -> "A".
@@ -64,6 +63,7 @@ export function cleanTitle(t: string): string {
   return x || String(t || "").trim();
 }
 
+/** 8.10 title case fix: "Qa Automation Engineer" -> "QA Automation Engineer". */
 export function fmtTitle(t: string): string {
   return String(t || "")
     .trim()

@@ -13,7 +13,7 @@ const out = join(rootDir, "extension", "read.js");
 // questions get a written draft, so a box the cloud never saw is handled exactly like the cloud would
 const rules = await build({
   stdin: {
-    contents: `import { answerFor } from "./engine/forms/answers.ts"; import { isDraftable } from "./engine/forms/draftable.ts"; self.__dsAnswer = answerFor; self.__dsDraftable = isDraftable;`,
+    contents: `import { answerFor } from "./engine/forms/answers.ts"; import { isDraftable } from "./engine/forms/draftable.ts"; import { neverLearn } from "./engine/forms/guards.ts"; self.__dsAnswer = answerFor; self.__dsDraftable = isDraftable; self.__dsNeverLearn = neverLearn;`,
     resolveDir: rootDir,
     loader: "ts",
   },

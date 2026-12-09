@@ -121,3 +121,22 @@ describe("answers found missing on waiting reviews (2026-12-09)", () => {
     expect(val(answerFor(q("Current or most recent employer"), ctx()))).toBe("Teladoc Health");
   });
 });
+
+describe("fixed rules before learned answers, honesty (independent review 2026-12-09)", () => {
+  const learnedCtx = (learned: Record<string, string>) => ({ ...ctx(), answers: { ...cfg.answers, learned } });
+  it("a learned answer never overrides her rules or the automation question", () => {
+    expect(answerFor(q("Website", { required: false }), learnedCtx({ website: "https://linkedin.com/in/x" })).kind).toBe("skip");
+    expect(answerFor(q("Are you using an automated tool to apply?"), learnedCtx({ "are you using an automated tool to apply": "No" })).kind).toBe("manual");
+    expect(answerFor(q("Street address"), learnedCtx({ "street address": "Old Coach Road" }))).toEqual({ kind: "value", value: "Old Coach Road", source: "learned" });
+  });
+  it("AI-written-application questions go to her; AI experience questions do not", () => {
+    for (const l of ["Did you use AI tools (such as ChatGPT) to complete this application? Please explain.", "Was your resume written by AI?", "Was this application completed by a human?", "Are you a real person?"])
+      expect(answerFor(q(l, { type: "textarea" }), ctx()).kind).toBe("manual");
+    expect(answerFor(q("Describe your experience applying AI to test automation", { type: "textarea" }), ctx()).kind).toBe("ask");
+  });
+  it("a learned answer is reused only for the same question, not a near one", async () => {
+    const { similarKey } = await import("../engine/forms/answers.js");
+    expect(similarKey("years of test automation using python", ["years of test automation using java"])).toBeUndefined();
+    expect(similarKey("what are your years of test automation using java", ["years of test automation using java"])).toBe("years of test automation using java");
+  });
+});

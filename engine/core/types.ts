@@ -48,7 +48,7 @@ export const TRANSITIONS: Record<JobState, readonly JobState[]> = {
   prepared: ["posted", "manual", "skipped", "failed"],
   posted: ["approved", "skipped", "prepared", "tailored", "manual"], // back when the form changed or the review is redone
   approved: ["submitting", "posted", "manual", "skipped"], // back to posted when new questions appear
-  skipped: [],
+  skipped: ["submitted"], // she sent it herself after all (her Chrome reports it)
   submitting: ["submitted", "unsure", "failed", "manual"],
   submitted: [],
   failed: ["picked"], // only a person can retry, by hand
@@ -63,6 +63,8 @@ export interface JobRecord {
   /** Plain text description from job-radar desc.json. */
   description: string;
   history: { state: JobState; at: string; note?: string }[];
+  /** Tailoring errors so far (not limits): after two the job is "failed" and stops taking a picking slot. */
+  tailorFails?: number;
   /** Filled by later steps. */
   tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[] };
   form?: {

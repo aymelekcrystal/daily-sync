@@ -21,6 +21,10 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
   const senders = readSet(sendersFile);
   const posted = readSet(postedFile);
   const kinds: Record<string, number> = {};
+  const save = () => {
+    writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
+    writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
+  };
   for (const m of mails.sort((a, b) => a.date.getTime() - b.date.getTime())) {
     let k = classify(m);
     if (k === "other" && senders.has(addr(m.from))) k = "interview";
@@ -32,12 +36,10 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
     if (slack && cfg.profile.slack && !posted.has(id)) {
       await slack.post(cfg.profile.slack.interviews, interviewText(m));
       posted.add(id);
+      save(); // a later failure must not post this one again
     }
   }
-  if (slack) {
-    writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
-    writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
-  }
+  if (slack) save();
   log.info("mail", { total: mails.length, ...kinds });
   return kinds;
 }

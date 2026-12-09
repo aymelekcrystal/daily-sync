@@ -1,6 +1,6 @@
 name: quick
-# Started by the watcher when she clicks or replies in Slack: reads her decision and sends what she approved.
-# No Claude, no new jobs, so it stays short (a minute or two).
+# Started by a send from her Chrome (push to the inbox), or by job-radar's Slack watcher (Atla, thread replies,
+# reactions). No Claude, no new jobs, so it stays short (about a minute).
 on:
   # the Chrome extension commits what she sent herself into the inbox: handle it right away
   push:
@@ -9,14 +9,16 @@ on:
   workflow_dispatch:
     inputs:
       job: { description: "job id (button)", required: false, default: "" }
-      act: { description: "ds_send / ds_skip", required: false, default: "" }
+      act: { description: "ds_skip or refresh", required: false, default: "" }
       user: { description: "Slack user who pressed it", required: false, default: "" }
 permissions:
   contents: write
   actions: read
-# own group: a queued quick run must never replace a queued scheduled run (same group = only one waits)
+# Own groups: a queued quick run must never replace a queued scheduled run (one group = only one waits).
+# A button press gets a group per job, so pressing Atla on two jobs never cancels one of them; the inbox group
+# keeps sends one at a time (a later queued run still handles every inbox file).
 concurrency:
-  group: quick
+  group: quick-${{ inputs.job || 'inbox' }}
   cancel-in-progress: false
 jobs:
   quick:
@@ -45,9 +47,6 @@ jobs:
         if: steps.busy.outputs.skip != '1'
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
           DS_JOB: ${{ inputs.job }}
           DS_ACT: ${{ inputs.act }}
           DS_USER: ${{ inputs.user }}

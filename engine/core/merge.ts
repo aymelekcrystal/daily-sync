@@ -1,0 +1,37 @@
+/**
+ * Two workflows can write the state at the same time (the scheduled run, a quick run after a button or a send from
+ * her Chrome, a draft run). When the push finds a conflicting change, the state files are merged here instead of
+ * giving up (a failed push loses that run's records):
+ *   - queue.json is derived: ours is kept and the caller writes it again from the merged jobs;
+ *   - a job file: the version with the longer history (it moved further) wins;
+ *   - lists (ledger, posted mail ids, senders, style examples): both sides' entries, no duplicates;
+ *   - answers.yaml: ours, plus learned answers only the other side has;
+ *   - anything else: ours.
+ */
+import { parseDocument } from "yaml";
+
+export function mergeState(path: string, upstream: string, ours: string): string {
+  if (/\/queue\.json$/.test(path)) return ours;
+  if (/\/answers\.ya?ml$/.test(path)) {
+    const up = parseDocument(upstream).toJSON() as { learned?: Record<string, string> } | null;
+    const doc = parseDocument(ours);
+    for (const [k, v] of Object.entries(up?.learned ?? {})) if (!doc.hasIn(["learned", k])) doc.setIn(["learned", k], v);
+    return doc.toString();
+  }
+  if (!path.endsWith(".json")) return ours;
+  let a: unknown, b: unknown;
+  try {
+    a = JSON.parse(upstream);
+    b = JSON.parse(ours);
+  } catch {
+    return ours;
+  }
+  const out = (v: unknown) => (path.includes("/jobs/") || path.endsWith("ledger.json") ? JSON.stringify(v, null, 1) : JSON.stringify(v)) + "\n";
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const seen = new Set(a.map((x) => JSON.stringify(x)));
+    return out([...a, ...b.filter((x) => !seen.has(JSON.stringify(x)))]);
+  }
+  const hist = (v: unknown) => ((v as { history?: unknown[] })?.history ?? []).length;
+  if (path.includes("/jobs/")) return hist(a) > hist(b) ? out(a) : ours;
+  return ours;
+}

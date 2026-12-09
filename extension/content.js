@@ -6,11 +6,21 @@
 
   const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
   const SUBMIT_RE = /^\s*(submit( application)?|apply( now)?|send( application)?|complete application|finish)\s*$/i;
-  const CONFIRM_RE = /thank(s| you) for (applying|your (application|interest|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
-  const NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|licen[cs]e number|passport/i;
+  // what a page says after a real send ("thank you for your interest" is left out: job postings say it too)
+  const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
+  const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
+  const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
+  // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
+  const NEVER = { test: (l) => (typeof self.__dsNeverLearn === "function" ? self.__dsNeverLearn(l) : /password|social security|\bssn\b|date of birth|passport|\bdate\b|salary|website|linkedin|github/i.test(l)) };
   const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
 
-  const send = (msg) => new Promise((res) => chrome.runtime.sendMessage(msg, (r) => res(r || { ok: false, error: chrome.runtime.lastError?.message })));
+  const send1 = (msg) => new Promise((res) => chrome.runtime.sendMessage(msg, (r) => res(r || { ok: false, error: chrome.runtime.lastError?.message })));
+  // writes to the repo are retried (GitHub can refuse one while another write lands): a send is never lost silently
+  const send = async (msg) => {
+    let r = await send1(msg);
+    for (let i = 0; i < 3 && !r.ok && msg.type === "inbox"; i++) { await new Promise((ok) => setTimeout(ok, 3000 * (i + 1))); r = await send1(msg); }
+    return r;
+  };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const key = (l) => (l || "").toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   const words = (k) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
@@ -20,18 +30,11 @@
 
   let state = { job: null, data: null, filled: {}, saved: {}, tried: {}, fields: [], panel: null, learnSent: false };
 
+  // the same question in other words: the same meaningful words, only filler words differ (like the engine)
   function similar(k, keys) {
     const a = words(k);
     if (a.size < 2) return undefined;
-    let best, score = 0;
-    for (const x of keys) {
-      const b = words(x);
-      if (b.size < 2) continue;
-      const inter = [...a].filter((w) => b.has(w)).length;
-      const s = inter / new Set([...a, ...b]).size;
-      if (s > score) { best = x; score = s; }
-    }
-    return score >= 0.75 ? best : undefined;
+    return keys.find((x) => { const b = words(x); return b.size === a.size && [...a].every((w) => b.has(w)); });
   }
 
   function findJob(data) {
@@ -46,36 +49,55 @@
       const j = data.jobs.find((x) => x.id === id);
       if (j) { try { sessionStorage.setItem("ds-job", id); } catch { /* private mode */ } return j; }
     }
+    // the next step of the same application (the address changes, the #ds tag is gone): only on that posting's own path
     let saved = null;
     try { saved = sessionStorage.getItem("ds-job"); } catch { /* private mode */ }
-    if (saved) { const j = data.jobs.find((x) => x.id === saved); if (j) return j; }
+    if (saved) { const j = data.jobs.find((x) => x.id === saved); if (j && samePosting(j.url)) return j; }
     const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
     return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch { return false; } }) || null;
   }
 
+  // the posting's own path (first segments, without /application or /apply): another posting on the same site is not it
+  function samePosting(url) {
+    try {
+      const u = new URL(url);
+      if (u.host !== location.host) return false;
+      const seg = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean).slice(0, 3);
+      const here = location.pathname.split("/").filter(Boolean);
+      return seg.every((s, i) => here[i] === s);
+    } catch { return false; }
+  }
+
+  // order: this job's prepared answer, then the engine's rules (her fixed answers win over anything learned),
+  // then saved answers. A rule that says "leave it" (optional link, automation question) stops here.
   function answerFor(f) {
     const job = state.job;
     if (job) {
       const it = job.items.find((i) => key(i.label) === key(f.label));
       if (it && it.answer != null && !/^tailored resume|^cover letter written/.test(it.answer)) return it.answer;
     }
+    const r = rules(f);
+    if (r === LEAVE) return undefined;
+    if (r != null) return r;
+    if (NEVER.test(f.label)) return undefined;
     const bank = state.data.bank || {};
     const k = key(f.label);
     if (bank[k] != null) return bank[k];
-    const r = rules(f);
-    if (r != null) return r;
     const s = similar(k, Object.keys(bank));
     return s ? bank[s] : undefined;
   }
 
   // the engine's own answer rules (bundled into read.js): sponsorship, age, EEO, start date, salary, learned...
+  const LEAVE = {}; // a rule says: leave this box alone
   function rules(f) {
     const ctx = state.data.ctx;
     if (typeof self.__dsAnswer !== "function" || !ctx) return undefined;
     try {
       const q = { key: f.key, label: f.label, type: f.type, required: f.required, options: f.options };
       const a = self.__dsAnswer(q, { profile: ctx.profile, answers: ctx.answers, job: { salary: (state.job && state.job.salary) || "" }, now: new Date() });
-      if (!a || a.kind !== "value") return undefined;
+      if (!a) return undefined;
+      if (a.kind === "manual" || (a.kind === "skip" && a.reason !== "optional, not in her answers")) return LEAVE;
+      if (a.kind !== "value") return undefined;
       return Array.isArray(a.value) ? a.value.join(", ") : a.value;
     } catch { return undefined; }
   }
@@ -136,7 +158,7 @@
       if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
     }
-    if (NEVER.test(f.label)) return false;
+    if (SECRET.test(f.label)) return false;
     const v = answerFor(f);
     if (v == null || v === "") return false;
     if (f.optionKeys) {
@@ -272,8 +294,10 @@
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
   async function autoSubmit(empty) {
     state.autoSend = false;
-    const flag = "ds-sent-" + state.job.id;
-    try { if (sessionStorage.getItem(flag)) return; } catch { /* private mode */ }
+    // once per job in this Chrome (every Slack click opens a new tab, so a tab-only flag is not enough)
+    const flag = "sent:" + state.job.id;
+    const before = await send({ type: "store:get", key: flag });
+    if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); return; }
     if (empty.length) {
       panel(`<b>Not sent yet:</b> ${empty.length} required box(es) are empty (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Fill them and press Submit; I will save the answers.`);
       return;
@@ -282,10 +306,13 @@
     const again = self.__dsRead().filter((f) => f.required && isEmpty(f));
     if (again.length) return autoSubmit(again);
     const btn = [...document.querySelectorAll('button, input[type="submit"], [role="button"]')].filter(visible)
-      .find((b) => b.type === "submit" || SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()));
+      .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }))
+      .sort((x, y) => Number(SUBMIT_RE.test(y.t)) - Number(SUBMIT_RE.test(x.t))) // a button that says Submit first
+      .find(({ b, t }) => SUBMIT_RE.test(t) || (b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t)))?.b;
     if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); return; }
-    try { sessionStorage.setItem(flag, "1"); } catch { /* private mode */ }
+    await send({ type: "store:set", key: flag, value: new Date().toISOString() });
     panel("Everything is filled. <b>Sending...</b>");
+    state.beforeText = document.body.innerText || "";
     btn.click();
   }
 
@@ -379,7 +406,7 @@
     const r = await send({ type: "store:get", key: "bank" });
     if (!r.ok) return;
     const bank = r.data || {};
-    const facts = answers.filter((a) => !a.drafted && a.value.length <= 150);
+    const facts = answers.filter((a) => !a.drafted && a.value.length <= 150 && !NEVER.test(a.label));
     if (!facts.length) return;
     for (const a of facts) bank[a.key] = a.value;
     await send({ type: "store:set", key: "bank", value: bank });
@@ -389,7 +416,7 @@
   function typedAnswers() {
     const out = [];
     for (const f of self.__dsRead()) {
-      if (f.type === "file" || NEVER.test(f.label)) continue;
+      if (f.type === "file" || SECRET.test(f.label)) continue; // the engine decides what is learned
       const v = valueOf(f);
       if (!v || v.length > 1500) continue;
       const k = key(f.label);
@@ -425,9 +452,21 @@
       const b = ev.target && ev.target.closest && ev.target.closest('button, input[type="submit"], [role="button"], a');
       if (!b) return;
       const t = (b.innerText || b.value || b.getAttribute("aria-label") || "").trim();
-      if (b.type === "submit" || SUBMIT_RE.test(t)) { markPending(); onSubmit(); }
+      // the form's own send button: its words say so, or a real submit button that is not "Next" / "Save"
+      if (SUBMIT_RE.test(t) || (b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t))) {
+        state.beforeText = document.body.innerText || "";
+        markPending();
+        onSubmit();
+      }
     }, true);
-    document.addEventListener("submit", () => { markPending(); onSubmit(); }, true);
+    // Enter in a box sends the form without a click
+    document.addEventListener("submit", (ev) => {
+      const t = ((ev.submitter && (ev.submitter.innerText || ev.submitter.value)) || "").trim();
+      if (ev.submitter && NEXT_RE.test(t) && !SUBMIT_RE.test(t)) return;
+      state.beforeText = state.beforeText || document.body.innerText || "";
+      markPending();
+      onSubmit();
+    }, true);
   }
 
   function robotCheck() {
@@ -456,26 +495,32 @@
   }
 
   async function onSubmit() {
-    if (state.learnSent) return;
+    if (state.learnSent || state.submitting) return; // the click and the form's submit event both land here
+    state.submitting = true;
+    try { await submitted(); } finally { state.submitting = false; }
+  }
+
+  async function submitted() {
     const answers = typedAnswers(); // what she typed or changed and was not saved while typing yet
     if (answers.length) remember(answers);
     for (const a of answers) state.saved[a.key] = a.value;
     const startUrl = location.href;
-    // wait for the site to confirm before telling the system it was sent
+    // sent only when the page now says so and did not say it before the click (a posting can contain such words)
+    const said = CONFIRM_RE.test(state.beforeText || "");
     let sent = false;
     let told = false;
     let extra = 0;
     for (let i = 0; i < 15 && !sent; i++) {
       await sleep(1000);
-      sent = CONFIRM_RE.test(document.body.innerText || "") || (location.href !== startUrl && self.__dsRead().length < 2);
+      sent = !said && CONFIRM_RE.test(document.body.innerText || "");
       if (!sent && robotCheck()) {
         if (!told) { panel("The site wants a robot check: pick the pictures and press Verify. I will finish after that."); told = true; }
         if (extra++ < 180) i = Math.min(i, 10); // keep waiting (up to ~3 min) while she solves it
       }
     }
     if (!sent && !answers.length) {
-      panel("I did not see a confirmation page. If the page shows an error, fix it and press Submit again.");
-      try { if (state.job) sessionStorage.removeItem("ds-sent-" + state.job.id); } catch { /* private mode */ }
+      // a new page may still confirm it (ds-pending); Gönder will not press Submit again for this job
+      panel("I did not see a confirmation yet. If the page shows an error, fix it and press Submit yourself; otherwise check your email.");
       return;
     }
     state.learnSent = sent;
@@ -491,9 +536,10 @@
     const local = await send({ type: "store:get", key: "bank" });
     if (local.ok && local.data) state.data.bank = { ...(state.data.bank || {}), ...local.data };
     state.job = findJob(r.data);
-    // embedded forms (iframes on company sites) belong to the job the top page found
-    if (window.top === window && state.job) send({ type: "tabjob", id: state.job.id + (state.autoSend ? "\n1" : "") });
+    // embedded forms (iframes) belong to the job the top page found; "" clears what an earlier page in this tab set
+    if (window.top === window) send({ type: "tabjob", id: state.job ? state.job.id + (state.autoSend ? "\n1" : "") : "" });
     if (window.top !== window && !state.job) {
+      await sleep(1500); // let the top page write this page's job first (never trust what an earlier page left)
       for (let i = 0; i < 5 && !state.job; i++) {
         const t = await send({ type: "tabjob?" });
         if (t.ok && t.data) {

@@ -17,11 +17,13 @@ import { emptyFields, fillField, readFields, type PageField } from "../forms/dom
 import { fieldsHash } from "../forms/hash.js";
 import { Ledger } from "../pick/ledger.js";
 import { recordApplied } from "./applied.js";
+import { showOutcome } from "./review.js";
 import type { Slack } from "../slack/client.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const SUBMIT_RE = /^\s*(submit( application| my application)?|send application|apply( now)?|complete application)\s*$/i;
-const CONFIRM_RE = /thank you for (applying|your (application|interest))|application (has been |was )?(received|submitted)|we('ve| have) received your application|successfully (submitted|applied)/i;
+// "thank you for your interest" is left out: postings say it too
+const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)/i;
 
 export interface SubmitDeps {
   slack?: Slack;
@@ -44,11 +46,13 @@ export function matchFields(rec: JobRecord, fields: PageField[]): Map<number, Pa
   return out;
 }
 
-/** After the click: "sent" (confirmation text), "robot" (an image/robot check popped up: it did not go) or "none". */
-async function confirmed(page: Page): Promise<"sent" | "robot" | "none"> {
+/** After the click: "sent" (confirmation text that was not on the page before), "robot" (an image/robot check
+ *  popped up: it did not go) or "none". */
+async function confirmed(page: Page, before: string): Promise<"sent" | "robot" | "none"> {
+  const said = CONFIRM_RE.test(before);
   for (let i = 0; i < 10; i++) {
     const text = await page.locator("body").innerText().catch(() => "");
-    if (CONFIRM_RE.test(text)) return "sent";
+    if (!said && CONFIRM_RE.test(text)) return "sent";
     if (await robotCheck(page)) return "robot";
     await page.waitForTimeout(1500);
   }
@@ -76,15 +80,19 @@ async function tell(d: SubmitDeps, rec: JobRecord, text: string): Promise<void> 
 
 export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): Promise<{ submitted: number; unsure: number }> {
   const out = { submitted: 0, unsure: 0 };
+  const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
+  // "maybe sent" counts as applied for the duplicate check: never applied to twice
+  const unsure = (rec: JobRecord) => ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: (d.now ?? new Date()).toISOString(), source: "autoapply" });
   // a crash between the click and the result: never retried, she checks by hand
   for (const rec of store.inState("submitting")) {
     store.move(rec, "unsure", "found in submitting at start");
+    unsure(rec);
+    ledger.save();
     out.unsure++;
     await tell(d, rec, ":warning: I am not sure this application went through (the run stopped while sending). Please check your email or the site; I will not send it again.");
   }
   const jobs = store.inState("approved");
   if (!jobs.length) return out;
-  const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
   let browser: Browser | undefined;
   try {
     browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
@@ -162,8 +170,9 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         }
         store.move(rec, "submitting");
         await d.persist(`submitting ${rec.id}`); // throws if the state cannot be pushed: nothing is clicked
+        const before = await page.locator("body").innerText().catch(() => "");
         await btn.click({ timeout: 10000 });
-        const res = await confirmed(page);
+        const res = await confirmed(page, before);
         if (res === "robot") {
           rec.result = { confirmation: "none", note: "The site showed a robot check (pick the pictures) when I pressed Submit, so it did not go." };
           store.move(rec, "manual", "robot check after submit");
@@ -183,12 +192,16 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           }
         } else {
           store.move(rec, "unsure", "no confirmation page");
+          unsure(rec);
+          ledger.save();
           out.unsure++;
           await page.screenshot({ path: join(cfg.root, `${rec.tailor?.pdfPath ?? rec.id}.after-submit.png`), fullPage: true }).catch(() => {});
           await tell(d, rec, ":warning: I clicked submit but no confirmation appeared. It may have gone through; please check your email. I will not send it again.");
         }
       } finally {
         await ctx.close();
+        // the review message shows what happened (and loses Gönder when it did not go)
+        if (d.slack) await showOutcome(store, d.slack, rec.id).catch(() => {});
       }
     }
   } finally {

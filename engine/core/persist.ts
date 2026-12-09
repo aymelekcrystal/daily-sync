@@ -1,17 +1,74 @@
 import { execFileSync } from "node:child_process";
+import { existsSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { mergeState } from "./merge.js";
 
-/** Commit the profile state and push; throws when the push fails (callers then do nothing irreversible). */
-export function gitPersist(root: string) {
-  return async (why: string): Promise<void> => {
-    // identity on every call: a pull with --autostash commits a stash too
-    const id = ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com"];
-    const git = (...a: string[]) => execFileSync("git", [...id, ...a], { cwd: root, stdio: "pipe" }).toString();
+/**
+ * Commit the profile state and push; throws when the push fails (callers then do nothing irreversible).
+ * A conflicting push from another workflow is merged file by file (merge.ts); `derived` then rewrites files that
+ * are built from the jobs (queue.json) so they match the merged state.
+ */
+/** Bring the checkout up to date before reading the state (another workflow may have pushed since checkout). */
+export function gitPull(root: string): void {
+  try {
+    execFileSync("git", ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "pull", "-q", "--rebase", "--autostash"], { cwd: root, stdio: "pipe" });
+  } catch {
+    try { execFileSync("git", ["rebase", "--abort"], { cwd: root, stdio: "pipe" }); } catch { /* none */ }
+  }
+}
+
+export function gitPersist(root: string, derived?: () => void) {
+  // identity on every call: a pull with --autostash commits a stash too
+  const id = ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "-c", "core.editor=true"];
+  const git = (...a: string[]) => execFileSync("git", [...id, ...a], { cwd: root, stdio: "pipe", env: { ...process.env, GIT_EDITOR: "true" } }).toString();
+  const commit = (why: string) => {
     git("add", "profile");
-    if (!git("status", "--porcelain", "profile").trim()) return;
+    if (!git("status", "--porcelain", "profile").trim()) return false;
     git("commit", "-q", "-m", `state: ${why}`);
+    return true;
+  };
+  /** Resolve every conflicted file of the commit being replayed; false when something else went wrong. */
+  const resolve = (): boolean => {
+    for (let step = 0; step < 50; step++) {
+      const files = git("diff", "--name-only", "--diff-filter=U").split("\n").filter(Boolean);
+      if (!files.length) {
+        // nothing left to resolve: the replayed commit became empty (the other side had the same change)
+        if (!existsSync(join(root, ".git", "rebase-merge")) && !existsSync(join(root, ".git", "rebase-apply"))) return true;
+        try { git("rebase", "--skip"); } catch { /* next commit conflicts: loop */ }
+        continue;
+      }
+      for (const f of files) {
+        // during a rebase stage 2 is the pushed side (upstream), stage 3 is this run's commit
+        const show = (n: number) => { try { return git("show", `:${n}:${f}`); } catch { return ""; } };
+        const up = show(2), ours = show(3);
+        if (!ours) git("rm", "-q", "--cached", f);
+        else {
+          writeFileSync(join(root, f), up ? mergeState(f, up, ours) : ours);
+          git("add", f);
+        }
+      }
+      try {
+        git("rebase", "--continue");
+        return true;
+      } catch {
+        /* the next commit conflicts too: loop */
+      }
+    }
+    return false;
+  };
+  return async (why: string): Promise<void> => {
+    if (!commit(why)) return;
     for (let i = 0; i < 3; i++) {
       try {
-        git("pull", "-q", "--rebase", "--autostash");
+        try {
+          git("pull", "-q", "--rebase", "--autostash");
+        } catch (e) {
+          if (!resolve()) throw e;
+          if (derived) {
+            derived();
+            commit(`${why} (merged)`);
+          }
+        }
         git("push", "-q");
         return;
       } catch (e) {
@@ -21,3 +78,4 @@ export function gitPersist(root: string) {
     }
   };
 }
+

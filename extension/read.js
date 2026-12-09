@@ -1,5 +1,5 @@
 // Generated from engine/forms/dom.ts and engine/forms/answers.ts by scripts/build-extension.ts. Do not edit.
-self.__dsRead = function () { var __name = function (f) { return f; }; return (function readInPage(){const out=[];let n=0;const clean=__name(t=>(t??"").replace(/\s+/g," ").trim(),"clean");const visible=__name(el=>{const s=getComputedStyle(el);const r=el.getBoundingClientRect();return s.display!=="none"&&s.visibility!=="hidden"&&(r.width>0||r.height>0)},"visible");const byIds=__name(ids=>clean((ids??"").split(/\s+/).map(id=>document.getElementById(id)?.textContent??"").join(" ")),"byIds");const labelOf=__name(el=>{const id=el.id;if(id){const l=document.querySelector(`label[for="${CSS.escape(id)}"]`);if(l&&clean(l.textContent))return clean(l.textContent)}const lb=byIds(el.getAttribute("aria-labelledby"));if(lb)return lb;const al=clean(el.getAttribute("aria-label"));if(al)return al;const wrap=el.closest("label");if(wrap){const c=wrap.cloneNode(true);c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach(x=>x.remove());if(clean(c.textContent))return clean(c.textContent)}const ph=clean(el.getAttribute("placeholder"));const genericPh=!ph||/^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);if(!genericPh&&el.closest("fieldset, [class*=address], [class*=Address]"))return ph;const near=nearbyLabel(el);if(near)return near;return ph||clean(el.getAttribute("name"))},"labelOf");const nearbyLabel=__name(el=>{let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const cands=Array.from(p.querySelectorAll('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4'));for(const cand of cands){if(cand.contains(el)||cand.querySelector("input,select,textarea"))continue;if(cand.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING)continue;const t=clean(cand.textContent);if(t&&t.length<400)return t}if(p.querySelectorAll("input:not([type=hidden]),select,textarea").length>6)break}return""},"nearbyLabel");const groupLabel=__name(el=>{const fs=el.closest("fieldset");const lg=fs?.querySelector("legend");if(lg&&clean(lg.textContent))return clean(lg.textContent);const g=el.closest('[role="radiogroup"],[role="group"]');if(g){const t=byIds(g.getAttribute("aria-labelledby"))||clean(g.getAttribute("aria-label"));if(t)return t}const near=nearbyLabel(el);if(near)return near;let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const cand=p.querySelector(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label");if(cand&&!cand.contains(el)&&!cand.querySelector("input")&&clean(cand.textContent))return clean(cand.textContent)}return clean(el.getAttribute("name"))},"groupLabel");const reqClass=__name(el=>{const l=el.id&&document.querySelector(`label[for="${CSS.escape(el.id)}"]`)||el.closest('[class*="fieldEntry"],[class*="field-entry"]')?.querySelector("label");return!!l&&/(^|[\s_-])required/i.test(l.className||"")},"reqClass");const isReq=__name((el,label)=>el.required||el.getAttribute("aria-required")==="true"||/[*✱]|\(required\)/i.test(label)||reqClass(el),"isReq");const tag=__name(el=>{const k=`f${n++}`;el.setAttribute("data-aa-key",k);return k},"tag");const strip=__name(l=>l.split(" | ")[0].replace(/[*✱]/g," ").replace(/\(required\)/gi," ").replace(/\s+/g," ").trim(),"strip");const yesNo=Array.from(document.querySelectorAll('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]')).filter(c=>c.querySelectorAll("button[aria-pressed]").length>=2&&visible(c)&&!c.parentElement?.closest('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]'));for(const c of yesNo){c.setAttribute("data-aa-skip","");const entry=c.closest('[class*="fieldEntry"],[class*="field-entry"]')??c.parentElement;const lab=entry.querySelector("label");const label=clean(lab?.textContent)||nearbyLabel(c);const optionKeys={};for(const b of Array.from(c.querySelectorAll("button[aria-pressed]")))optionKeys[clean(b.textContent)]=tag(b);const req=/[*✱]/.test(label)||!!lab&&/(^|[\s_-])required/i.test(lab.className||"");out.push({key:optionKeys[Object.keys(optionKeys)[0]],label:strip(label),type:"radio",required:req,options:Object.keys(optionKeys),optionKeys})}const groups=new Map;const els=Array.from(document.querySelectorAll("input, textarea, select, [role=combobox]"));for(const el of els){if(el.closest("[data-aa-skip]"))continue;const ident=[el.getAttribute("name"),el.id,el.getAttribute("data-automation-id"),el.getAttribute("autocomplete")==="off"?"":null].join(" ").toLowerCase();if(/honey|beecatcher|bot.?trap|hp_|_hp\b/.test(ident))continue;const t=(el.getAttribute("type")??"").toLowerCase();if(el.tagName==="INPUT"&&["hidden","submit","button","image","reset","search"].includes(t))continue;if(el.tagName==="INPUT"&&(t==="radio"||t==="checkbox")){const name=el.name||el.id;const g=groups.get(name)??[];g.push(el);groups.set(name,g);continue}if(t!=="file"&&!visible(el))continue;if(el.getAttribute("aria-hidden")==="true"||el.tabIndex===-1&&el.tagName==="INPUT"&&t!=="file"&&!el.getAttribute("role"))continue;if(el.getAttribute("role")==="combobox"&&el.tagName==="INPUT"&&el.closest("[role=combobox]")!==el)continue;let label=labelOf(el);if(t==="file"&&!/resume|cv|cover/i.test(label)){let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const m=/(resume\s*\/\s*cv|resume|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent??"");if(m){label=m[1]+(/[*✱]/.test(p.textContent??"")&&/\b(required)\b|[*✱]/.test(label+(p.querySelector("label")?.textContent??""))?" *":"");break}}}const type=el.tagName==="TEXTAREA"?"textarea":el.tagName==="SELECT"?el.multiple?"multiselect":"select":el.getAttribute("role")==="combobox"?"select":t==="file"?"file":t==="email"?"email":t==="tel"?"phone":t==="url"?"url":t==="number"?"number":t==="date"?"date":"text";const f={key:tag(el),label:strip(label),type,required:isReq(el,label)};if(el.tagName==="SELECT")f.options=Array.from(el.options).map(o=>clean(o.textContent)).filter(o=>o&&!/^(select|choose|please select|--)/i.test(o));if(el.getAttribute("role")==="combobox")f.combobox=true;out.push(f)}for(const g of groups.values()){const first=g[0];if(!g.some(visible)&&!g.some(x=>x.closest("label")&&visible(x.closest("label"))))continue;const isRadio=first.type==="radio";if(!isRadio&&g.length===1){const label2=labelOf(first);out.push({key:tag(first),label:strip(label2),type:"checkbox",required:isReq(first,label2)});continue}const label=groupLabel(first);const optionKeys={};for(const x of g)optionKeys[labelOf(x)||x.value]=tag(x);out.push({key:optionKeys[Object.keys(optionKeys)[0]],label:strip(label),type:isRadio?"radio":"multiselect",required:g.some(x=>x.required)||isReq(first,label),options:Object.keys(optionKeys),optionKeys})}const seen={};for(const f of out)seen[f.label]=(seen[f.label]??0)+1;const PARTS=[[/street|address.?(1|line.?1)?$|addr1|line1/i,"Street"],[/address.?2|line.?2|addr2|apt|suite|unit/i,"Address line 2"],[/city|town|locality/i,"City"],[/state|province|region/i,"State"],[/zip|postal|post.?code/i,"ZIP"],[/country/i,"Country"]];for(const f of out){if((seen[f.label]??0)<2||f.optionKeys)continue;const e=document.querySelector(`[data-aa-key="${f.key}"]`);if(!e)continue;const ph=clean(e.getAttribute("placeholder"));const ident=[e.getAttribute("name"),e.id,e.getAttribute("autocomplete"),ph].join(" ");const part=PARTS.find(([re])=>re.test(ident))?.[1]??(ph&&!/^(type|enter|select|search|start typing|your|choose)/i.test(ph)?ph:"");if(part&&part.toLowerCase()!==f.label.toLowerCase())f.label=`${f.label} - ${part}`}return out})(); };
+self.__dsRead = function () { var __name = function (f) { return f; }; return (function readInPage(){const out=[];let n=0;const clean=__name(t=>(t??"").replace(/\s+/g," ").trim(),"clean");const visible=__name(el=>{const s=getComputedStyle(el);const r=el.getBoundingClientRect();return s.display!=="none"&&s.visibility!=="hidden"&&(r.width>0||r.height>0)},"visible");const byIds=__name(ids=>clean((ids??"").split(/\s+/).map(id=>document.getElementById(id)?.textContent??"").join(" ")),"byIds");const labelOf=__name(el=>{const id=el.id;if(id){const l=document.querySelector(`label[for="${CSS.escape(id)}"]`);if(l&&clean(l.textContent))return clean(l.textContent)}const lb=byIds(el.getAttribute("aria-labelledby"));if(lb)return lb;const al=clean(el.getAttribute("aria-label"));if(al)return al;const wrap=el.closest("label");if(wrap){const c=wrap.cloneNode(true);c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach(x=>x.remove());if(clean(c.textContent))return clean(c.textContent)}const ph=clean(el.getAttribute("placeholder"));const genericPh=!ph||/^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);if(!genericPh&&el.closest("fieldset, [class*=address], [class*=Address]"))return ph;const near=nearbyLabel(el);if(near)return near;return ph||clean(el.getAttribute("name"))},"labelOf");const nearbyLabel=__name(el=>{let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const cands=Array.from(p.querySelectorAll('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4'));for(const cand of cands){if(cand.contains(el)||cand.querySelector("input,select,textarea"))continue;if(cand.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING)continue;const t=clean(cand.textContent);if(t&&t.length<400)return t}if(p.querySelectorAll("input:not([type=hidden]),select,textarea").length>6)break}return""},"nearbyLabel");const groupLabel=__name(el=>{const fs=el.closest("fieldset");const lg=fs?.querySelector("legend");if(lg&&clean(lg.textContent))return clean(lg.textContent);const g=el.closest('[role="radiogroup"],[role="group"]');if(g){const t=byIds(g.getAttribute("aria-labelledby"))||clean(g.getAttribute("aria-label"));if(t)return t}const near=nearbyLabel(el);if(near)return near;let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const cand=p.querySelector(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label");if(cand&&!cand.contains(el)&&!cand.querySelector("input")&&clean(cand.textContent))return clean(cand.textContent)}return clean(el.getAttribute("name"))},"groupLabel");const reqClass=__name(el=>{const l=el.id&&document.querySelector(`label[for="${CSS.escape(el.id)}"]`)||el.closest('[class*="fieldEntry"],[class*="field-entry"]')?.querySelector("label");return!!l&&/(^|[\s_-])required/i.test(l.className||"")},"reqClass");const isReq=__name((el,label)=>el.required||el.getAttribute("aria-required")==="true"||/[*✱]|\(required\)/i.test(label)||reqClass(el),"isReq");const tag=__name(el=>{const k=`f${n++}`;el.setAttribute("data-aa-key",k);return k},"tag");const strip=__name(l=>l.split(" | ")[0].replace(/[*✱]/g," ").replace(/\(required\)/gi," ").replace(/\s+/g," ").trim(),"strip");const yesNo=Array.from(document.querySelectorAll('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]')).filter(c=>c.querySelectorAll("button[aria-pressed]").length>=2&&visible(c)&&!c.parentElement?.closest('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]'));for(const c of yesNo){c.setAttribute("data-aa-skip","");const entry=c.closest('[class*="fieldEntry"],[class*="field-entry"]')??c.parentElement;const lab=entry.querySelector("label");const label=clean(lab?.textContent)||nearbyLabel(c);const optionKeys={};for(const b of Array.from(c.querySelectorAll("button[aria-pressed]")))optionKeys[clean(b.textContent)]=tag(b);const req=/[*✱]/.test(label)||!!lab&&/(^|[\s_-])required/i.test(lab.className||"");out.push({key:optionKeys[Object.keys(optionKeys)[0]],label:strip(label),type:"radio",required:req,options:Object.keys(optionKeys),optionKeys})}const groups=new Map;const els=Array.from(document.querySelectorAll("input, textarea, select, [role=combobox]"));for(const el of els){if(el.closest("[data-aa-skip]"))continue;const ident=[el.getAttribute("name"),el.id,el.getAttribute("data-automation-id")].join(" ").toLowerCase();if(/honey|beecatcher|bot.?trap|hp_|_hp\b/.test(ident))continue;const t=(el.getAttribute("type")??"").toLowerCase();if(el.tagName==="INPUT"&&["hidden","submit","button","image","reset","search"].includes(t))continue;if(el.tagName==="INPUT"&&(t==="radio"||t==="checkbox")){const name=el.name||el.id;const g=groups.get(name)??[];g.push(el);groups.set(name,g);continue}if(t!=="file"&&!visible(el))continue;if(el.getAttribute("aria-hidden")==="true"||el.tabIndex===-1&&el.tagName==="INPUT"&&t!=="file"&&!el.getAttribute("role"))continue;if(el.getAttribute("role")==="combobox"&&el.tagName==="INPUT"&&el.closest("[role=combobox]")!==el)continue;let label=labelOf(el);if(t==="file"&&!/resume|cv|cover/i.test(label)){let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const m=/(resume\s*\/\s*cv|resume|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent??"");if(m){label=m[1]+(/[*✱]/.test(p.textContent??"")&&/\b(required)\b|[*✱]/.test(label+(p.querySelector("label")?.textContent??""))?" *":"");break}}}const type=el.tagName==="TEXTAREA"?"textarea":el.tagName==="SELECT"?el.multiple?"multiselect":"select":el.getAttribute("role")==="combobox"?"select":t==="file"?"file":t==="email"?"email":t==="tel"?"phone":t==="url"?"url":t==="number"?"number":t==="date"?"date":"text";const f={key:tag(el),label:strip(label),type,required:isReq(el,label)};if(el.tagName==="SELECT")f.options=Array.from(el.options).map(o=>clean(o.textContent)).filter(o=>o&&!/^(select|choose|please select|--)/i.test(o));if(el.getAttribute("role")==="combobox")f.combobox=true;out.push(f)}for(const g of groups.values()){const first=g[0];if(!g.some(visible)&&!g.some(x=>x.closest("label")&&visible(x.closest("label"))))continue;const isRadio=first.type==="radio";if(!isRadio&&g.length===1){const label2=labelOf(first);out.push({key:tag(first),label:strip(label2),type:"checkbox",required:isReq(first,label2)});continue}const label=groupLabel(first);const optionKeys={};for(const x of g)optionKeys[labelOf(x)||x.value]=tag(x);out.push({key:optionKeys[Object.keys(optionKeys)[0]],label:strip(label),type:isRadio?"radio":"multiselect",required:g.some(x=>x.required)||isReq(first,label),options:Object.keys(optionKeys),optionKeys})}const seen={};for(const f of out)seen[f.label]=(seen[f.label]??0)+1;const PARTS=[[/street|address.?(1|line.?1)?$|addr1|line1/i,"Street"],[/address.?2|line.?2|addr2|apt|suite|unit/i,"Address line 2"],[/city|town|locality/i,"City"],[/state|province|region/i,"State"],[/zip|postal|post.?code/i,"ZIP"],[/country/i,"Country"]];for(const f of out){if((seen[f.label]??0)<2||f.optionKeys)continue;const e=document.querySelector(`[data-aa-key="${f.key}"]`);if(!e)continue;const ph=clean(e.getAttribute("placeholder"));const ident=[e.getAttribute("name"),e.id,e.getAttribute("autocomplete"),ph].join(" ");const part=PARTS.find(([re])=>re.test(ident))?.[1]??(ph&&!/^(type|enter|select|search|start typing|your|choose)/i.test(ph)?ph:"");if(part&&part.toLowerCase()!==f.label.toLowerCase())f.label=`${f.label} - ${part}`}return out})(); };
 (() => {
   // engine/core/time.ts
   function addDays(d, n2) {
@@ -29,6 +29,26 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   }
   var fmtMoney = (n2) => "$" + n2.toLocaleString("en-US");
 
+  // engine/forms/guards.ts
+  var norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  var AI = String.raw`(ai|a i|artificial intelligence|chat ?gpt|gpt|llms?|large language models?|generative ai|gen ai|genai)`;
+  var APP = String.raw`(applications?|resumes?|cvs?|cover letters?|this form|submissions?|(your|these|the|my) (answers|responses))`;
+  var AUTOMATION = [
+    /\b(automated applicant|ai agent|bot|automated (tool|tools|system|software|service)|auto ?apply|autofill(ed)? (tool|service)|robot)\b/,
+    new RegExp(String.raw`\b${AI}\b.*\b${APP}\b`),
+    new RegExp(String.raw`\b${APP}\b.*\b${AI}\b`),
+    /\b(written|completed|filled( out)?|generated|prepared|submitted|assisted) (by|with|using) (an? )?(ai|human|person|tool|bot|chat ?gpt|software)\b/,
+    /\bare you (a )?(real )?(human|person)\b/
+  ];
+  function asksAboutAutomation(label) {
+    const k = norm(label);
+    return AUTOMATION.some((re) => re.test(k));
+  }
+  var NEVER = /password|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition/i;
+  function neverLearn(label) {
+    return NEVER.test(label) || asksAboutAutomation(label);
+  }
+
   // engine/forms/answers.ts
   function questionKey(label) {
     return label.toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
@@ -39,16 +59,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   function similarKey(key, keys) {
     const a = words(key);
     if (a.size < 2) return void 0;
-    let best;
-    let score = 0;
-    for (const k of keys) {
+    return keys.find((k) => {
       const b = words(k);
-      if (b.size < 2) continue;
-      const inter = [...a].filter((w) => b.has(w)).length;
-      const s = inter / (/* @__PURE__ */ new Set([...a, ...b])).size;
-      if (s > score) [best, score] = [k, s];
-    }
-    return score >= 0.75 ? best : void 0;
+      return b.size === a.size && [...a].every((w) => b.has(w));
+    });
   }
   function chooseOption(options, want) {
     if (!options?.length) return null;
@@ -59,11 +73,11 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     return null;
   }
   function matchOption(options, text) {
-    const norm = (x) => n(x).replace(/\bunited states?( of america)?\b|\bu s a?\b|\busa\b/g, "us");
-    const t = norm(text);
-    const exact = options.find((o) => norm(o) === t);
+    const norm2 = (x) => n(x).replace(/\bunited states?( of america)?\b|\bu s a?\b|\busa\b/g, "us");
+    const t = norm2(text);
+    const exact = options.find((o) => norm2(o) === t);
     if (exact) return exact;
-    const words2 = (x) => norm(x).split(" ").filter((w) => w.length > 1 || w === "a");
+    const words2 = (x) => norm2(x).split(" ").filter((w) => w.length > 1 || w === "a");
     const tw = new Set(words2(text));
     const hits = options.filter((o) => words2(o).length && words2(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, ""))));
     if (hits.length === 1) return hits[0];
@@ -88,9 +102,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const o = chooseOption(q.options, want);
     return o ? { kind: "value", value: o, source } : { kind: "ask", reason: `no option matches "${value}"` };
   }
+  var NEXT = { kind: "skip", reason: "next rule" };
   var RULES = [
     // honesty: questions about automated / AI applicants are never answered by the system
-    [/\b(automated applicant|ai agent|bot|automated (tool|system|software)|auto apply)\b/, () => ({ kind: "manual", reason: "form asks if the application is automated: she applies herself (her choice, 2026-12-08)" })],
+    [/^/, (q) => asksAboutAutomation(q.label) ? { kind: "manual", reason: "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)" } : NEXT],
     // files
     [/(resume|curriculum vitae)|\bcv\b/, (q) => q.type === "file" || /attach|upload/.test(n(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" }],
     [/\bcover letter\b/, (q) => q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" }],
@@ -154,13 +169,22 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   }
   function answerFor(q, c) {
     const key = questionKey(q.label);
+    let ruled;
+    for (const [re, f] of RULES) {
+      if (!re.test(key)) continue;
+      const a = f(q, c);
+      if (a === NEXT) continue;
+      ruled = a;
+      break;
+    }
+    if (ruled && ruled.kind !== "ask") return ruled;
     const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
-    if (learned !== void 0) {
+    if (learned !== void 0 && !neverLearn(q.label)) {
       if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
       const o = matchOption(q.options, learned);
       if (o) return { kind: "value", value: o, source: "learned" };
     }
-    for (const [re, f] of RULES) if (re.test(key)) return f(q, c);
+    if (ruled) return ruled;
     if (!q.required) return { kind: "skip", reason: "optional, not in her answers" };
     return { kind: "ask", reason: "new question" };
   }
@@ -172,7 +196,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   var STORY_RE = /^\s*(what (was|were) the (problem|challenge|situation|result|outcome|impact)|what did you (specifically )?(do|learn|build|change)|what (measurable )?(outcome|result|impact)|how did you|provide (any )?(evidence|examples?)|why\b)/i;
   function isDraftable(q) {
     if (q.type !== "textarea" && q.type !== "text") return false;
-    if (FACT_RE.test(q.label)) return false;
+    if (FACT_RE.test(q.label) || asksAboutAutomation(q.label)) return false;
     if (OPEN_RE.test(q.label)) return true;
     return q.type === "textarea" && (ESSAY_RE.test(q.label) || q.label.length > 60 || STORY_RE.test(q.label));
   }
@@ -180,4 +204,5 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   // <stdin>
   self.__dsAnswer = answerFor;
   self.__dsDraftable = isDraftable;
+  self.__dsNeverLearn = neverLearn;
 })();

@@ -64,7 +64,9 @@ interface WatchState {
   lastUid: number;
 }
 
-export async function newMail(o: ImapOptions, stateDir: string, max = 50): Promise<Mail[]> {
+/** New mail since the last run. The position moves only when the caller calls save() after handling them, so a
+ *  run that fails half way reads the same mails again (already posted ones are remembered by id). */
+export async function newMail(o: ImapOptions, stateDir: string, max = 300): Promise<{ mails: Mail[]; save: () => void }> {
   const file = join(stateDir, "mail.json");
   const st: WatchState = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as WatchState) : { lastUid: 0 };
   const client = new ImapFlow({ host: o.host ?? "imap.gmail.com", port: 993, secure: true, auth: { user: o.user, pass: o.pass }, logger: false });
@@ -74,7 +76,7 @@ export async function newMail(o: ImapOptions, stateDir: string, max = 50): Promi
     const lock = await client.getMailboxLock("INBOX", { readOnly: true });
     try {
       let uids = (await client.search(st.lastUid ? { uid: `${st.lastUid + 1}:*` } : { since: new Date(Date.now() - 2 * 86400_000) }, { uid: true })) || [];
-      uids = uids.filter((u) => u > st.lastUid).slice(-max);
+      uids = uids.filter((u) => u > st.lastUid).slice(0, max); // oldest first; the rest next run
       for (const uid of uids) {
         const msg = await client.fetchOne(String(uid), { source: true, internalDate: true, threadId: true }, { uid: true });
         if (!msg || !msg.source) continue;
@@ -88,8 +90,7 @@ export async function newMail(o: ImapOptions, stateDir: string, max = 50): Promi
   } finally {
     await client.logout().catch(() => {});
   }
-  writeFileSync(file, JSON.stringify(st) + "\n");
-  return out;
+  return { mails: out, save: () => writeFileSync(file, JSON.stringify(st) + "\n") };
 }
 
 /** Every mail in the inbox since a date (read only, does not move the watcher's position). */

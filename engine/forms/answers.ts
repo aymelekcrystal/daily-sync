@@ -6,6 +6,7 @@ import type { Answers, Profile } from "../core/config.js";
 import type { FeedJob, Question } from "../core/types.js";
 import { addDays } from "../core/time.js";
 import { fmtMoney, midpoint, parsePay } from "./salary.js";
+import { asksAboutAutomation, neverLearn } from "./guards.js";
 
 export type Answer =
   | { kind: "value"; value: string | string[]; source: string }
@@ -35,20 +36,15 @@ const n = (s: string) => questionKey(s);
 const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
 const words = (k: string) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
 
-/** A learned answer for the same question asked in other words: most of the meaningful words shared. */
+/** A learned answer for the same question asked in other words: the same meaningful words, only filler words
+ *  ("are you", "please", "the") differ. One different word ("Java" / "Python") is a different question. */
 export function similarKey(key: string, keys: string[]): string | undefined {
   const a = words(key);
   if (a.size < 2) return undefined;
-  let best: string | undefined;
-  let score = 0;
-  for (const k of keys) {
+  return keys.find((k) => {
     const b = words(k);
-    if (b.size < 2) continue;
-    const inter = [...a].filter((w) => b.has(w)).length;
-    const s = inter / new Set([...a, ...b]).size;
-    if (s > score) [best, score] = [k, s];
-  }
-  return score >= 0.75 ? best : undefined;
+    return b.size === a.size && [...a].every((w) => b.has(w));
+  });
 }
 
 /** Pick the option that means `want`; null when none clearly does (then we ask, never guess). */
@@ -100,10 +96,12 @@ function choice(q: Question, value: string, want: RegExp[], source: string): Ans
 }
 
 type Rule = [RegExp, (q: Question, c: AnswerContext) => Answer];
+/** A rule that looked closer and does not apply: the next rule is tried. */
+const NEXT: Answer = { kind: "skip", reason: "next rule" };
 
 const RULES: Rule[] = [
   // honesty: questions about automated / AI applicants are never answered by the system
-  [/\b(automated applicant|ai agent|bot|automated (tool|system|software)|auto apply)\b/, () => ({ kind: "manual", reason: "form asks if the application is automated: she applies herself (her choice, 2026-12-08)" })],
+  [/^/, (q) => (asksAboutAutomation(q.label) ? { kind: "manual", reason: "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)" } : NEXT)],
   // files
   [/(resume|curriculum vitae)|\bcv\b/, (q) => (q.type === "file" || /attach|upload/.test(n(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" })],
   [/\bcover letter\b/, (q) => (q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" })],
@@ -171,15 +169,26 @@ function band(q: Question, amount: number): Answer | null {
   return null;
 }
 
+/** Her fixed rules come first (honesty, links, pay, start date, EEO, ...); a learned answer only fills what the
+ *  rules leave open, so an answer saved on one form can never override them. */
 export function answerFor(q: Question, c: AnswerContext): Answer {
   const key = questionKey(q.label);
+  let ruled: Answer | undefined;
+  for (const [re, f] of RULES) {
+    if (!re.test(key)) continue;
+    const a = f(q, c);
+    if (a === NEXT) continue;
+    ruled = a;
+    break;
+  }
+  if (ruled && ruled.kind !== "ask") return ruled;
   const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
-  if (learned !== undefined) {
+  if (learned !== undefined && !neverLearn(q.label)) {
     if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
     const o = matchOption(q.options, learned);
     if (o) return { kind: "value", value: o, source: "learned" };
   }
-  for (const [re, f] of RULES) if (re.test(key)) return f(q, c);
+  if (ruled) return ruled;
   if (!q.required) return { kind: "skip", reason: "optional, not in her answers" };
   return { kind: "ask", reason: "new question" };
 }
