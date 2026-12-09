@@ -25,7 +25,7 @@ limits:
   tailorPerRun: 12      # full (model) tailorings per run; fast-path resumes do not count
   minutesStop: 1800     # of the 2,000 free Actions minutes per month
   maxAgeDays: 45
-  expireDays: 7         # untouched reviews close by themselves (0 = never)
+  expireDays: 0         # off until Crystal decides (asked 2026-12-09; maybe a separate channel for 2+ week old reviews)
 
 tailor:
   models: { write: sonnet, quick: haiku }   # Claude Code CLI aliases, her own subscription
