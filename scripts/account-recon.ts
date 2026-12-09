@@ -46,15 +46,24 @@ async function main(): Promise<void> {
       try {
         await page.goto(t.url, { waitUntil: "domcontentloaded", timeout: 45000 });
         await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
-        for (let step = 0; step < 4; step++) {
-          const s = (await snapshot(page)) as { buttons: string[] };
+        const clicked = new Set<string>();
+        const cookie = page.locator('[data-automation-id="legalNoticeAcceptButton"]');
+        if (await cookie.count()) await cookie.first().click({ timeout: 3000 }).catch(() => {});
+        for (let step = 0; step < 5; step++) {
+          const s = (await snapshot(page)) as { inputs: string[] };
           console.log(`-- step ${step}: ${JSON.stringify(s)}`);
-          if (/sign in|create account|password/i.test(JSON.stringify(s)) && step > 0) break;
+          for (const f of page.frames().slice(1)) {
+            if (!/icims|apply|career/i.test(f.url())) continue;
+            const fs = await snapshot(f as unknown as Page).catch(() => null);
+            if (fs) console.log(`   frame ${f.url().slice(0, 80)}: ${JSON.stringify(fs)}`);
+          }
+          if (s.inputs.some((i) => /^(password|email):/i.test(i))) break; // reached sign-in / email page: stop, type nothing
           const btn = page.getByRole("button", { name: STEP_RE }).or(page.getByRole("link", { name: STEP_RE })).filter({ visible: true });
           const names = await btn.allInnerTexts().catch(() => [] as string[]);
-          // prefer "apply manually" over autofill, never "sign in"/"create account" (stop before those)
+          // prefer "apply manually" over autofill; never press sign-in/create-account; never the same text twice
           const pick = names.findIndex((n) => /apply manually/i.test(n));
-          const idx = pick >= 0 ? pick : names.findIndex((n) => !/sign in|create account|autofill|last application/i.test(n));
+          const idx = pick >= 0 ? pick : names.findIndex((n) => !clicked.has(n.trim()) && !/sign in|create account|autofill|last application/i.test(n));
+          if (idx >= 0) clicked.add(names[idx]!.trim());
           if (idx < 0) break;
           console.log(`   click: ${names[idx]}`);
           const popup = ctx.waitForEvent("page", { timeout: 4000 }).catch(() => null);
