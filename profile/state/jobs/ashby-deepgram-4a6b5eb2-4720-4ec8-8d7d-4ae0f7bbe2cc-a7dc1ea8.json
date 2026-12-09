@@ -1,6 +1,6 @@
 {
  "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:deepgram:4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T08:55:43.537Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -37,6 +42,191 @@
   "checksPassed": false,
   "problems": [
    "Teladoc: \"Design JMeter performance tests for telehealth application w...\" glues a test type onto a tool name (\"JMeter performance tests\"), say what was tested instead"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Deepgram/4a6b5eb2-4720-4ec8-8d7d-4ae0f7bbe2cc/application",
+  "fieldsHash": "967c87d18e501a88",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "What excites you about Deepgram?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Location",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "What is the most impressive thing you’ve personally built or automated with AI? Describe exactly what you did, how it worked, and the measurable outcome.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "LinkedIn",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Other",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "What is the most impressive thing you’ve personally built or automated with AI? Describe exactly what you did, how it worked, and the measurable outcome.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

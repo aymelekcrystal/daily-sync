@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16862",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16862",
   "ats": "dayforce",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:09:48.389Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "must have tools not in a Pendo bullet: Adobe Acrobat, Freedom Scientific Fusion",
    "posting items not shown: Section 508 policy and process documentation, Validation of reported Section 508 issues"
   ]
+ },
+ "form": {
+  "ats": "dayforce",
+  "url": "https://jobs.dayforcehcm.com/en-US/kgs/CANDIDATEPORTAL/jobs/16862",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

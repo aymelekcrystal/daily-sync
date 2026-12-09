@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:32:08.533Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "26 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,459 @@
   "checksPassed": false,
   "problems": [
    "Teladoc: \"Draft test cases and test data for prescription request endp...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://codekeeper.applytojob.com/apply/Tbwc4GpBJQ/QA-Verifications-Specialist",
+  "fieldsHash": "73f701f763f08f8f",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn Profile URL:",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "What languages do you speak fluently?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Confirm your primary working timezone by selecting the region that best applies to you:",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo.",
+     "Europe and Africa (UTC+0 to UTC+3) – Includes regions such as London, Paris, Lagos, Cape Town.",
+     "Middle East and South Asia (UTC+3 to UTC+6) – Includes regions such as Dubai, Mumbai, Tehran, Dhaka.",
+     "East Asia and Oceania (UTC+7 to UTC+12) – Includes regions such as Beijing, Tokyo, Sydney, Auckland.",
+     "Other/Polar – For unique cases or specific areas not listed above."
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "What is your expected starting salary? (Indicate currency)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "What type of device are you using (laptop, MacBook, etc.)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Windows",
+     "MacBook",
+     "Other",
+     "None"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Please indicate the specific device you have.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Please rate your familiarity with the following skills and technologies on a scale of 0 to 5, where: 0 = No knowledge or experience 1 = Minimal knowledge or experience 2 = Basic familiarity or limited experience 3 = Moderate proficiency and working experience 4 = Strong proficiency with regular use 5 = Expert-level knowledge and extensive experience",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "Development/DevOps experience",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Experience with Linux, Windows, and Mac environment fundamentals",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Understanding of popular backend languages (Python, Java, NodeJS, PHP)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Database and server configuration (e.g., MongoDB, SQL, MySQL)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Understanding of Git",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Front-end languages (HTML, CSS, JavaScript)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Knowledge of AWS technologies",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "API configuration",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f25",
+    "label": "Build tools like msbuild, webpack, maven, etc.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Windows Server Setup",
+    "type": "select",
+    "required": true,
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Cover Letter",
+    "required": true,
+    "answer": "I am applying for the QA & Verifications Specialist role at Codekeeper because software escrow only works if the deposited code actually builds and matches its documentation. That is what stands out in your posting: verifying customer software against provided technical documentation, with a working build as the proof. It is careful, practical work that protects clients who depend on third-party software. I have spent 7+ years testing and verifying software, and this role puts that experience to direct use.\n\nMy current work at Teladoc is close to what you describe. I verify software builds against technical documentation on Linux, Windows and Mac, and I use paths, permissions and dependency versions to diagnose why a build fails. At Allstate, I ran PHP builds with Composer, traced failures to dependency conflicts and missing extensions, and wrote up the fixes for developers. I also loaded seed data into MongoDB and checked connection settings against the documented setup. At Pendo, I installed software from specification sheets on all three operating systems and ran NodeJS and PHP sample services locally. I write Python and Java, work in Git, and report bugs with logs, payloads and clear reproduction steps.\n\nIn my first months, I would learn your customers' stacks and build procedures, then turn each one into a clear, repeatable verification checklist. I would document build issues and their fixes so the next verification goes faster, and add automated checks where a manual step keeps repeating. I give teammates and clients plain, direct updates. I expect to contribute on real verifications early.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "LinkedIn Profile URL:",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "What languages do you speak fluently?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Confirm your primary working timezone by selecting the region that best applies to you:",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "What is your expected starting salary? (Indicate currency)",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "What type of device are you using (laptop, MacBook, etc.)?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Please indicate the specific device you have.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Development/DevOps experience",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "select",
+    "label": "Experience with Linux, Windows, and Mac environment fundamentals",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "select",
+    "label": "Understanding of popular backend languages (Python, Java, NodeJS, PHP)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "select",
+    "label": "Database and server configuration (e.g., MongoDB, SQL, MySQL)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "select",
+    "label": "Understanding of Git",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "select",
+    "label": "Front-end languages (HTML, CSS, JavaScript)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 23,
+    "type": "select",
+    "label": "Knowledge of AWS technologies",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 24,
+    "type": "select",
+    "label": "API configuration",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 25,
+    "type": "select",
+    "label": "Build tools like msbuild, webpack, maven, etc.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 26,
+    "type": "select",
+    "label": "Windows Server Setup",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

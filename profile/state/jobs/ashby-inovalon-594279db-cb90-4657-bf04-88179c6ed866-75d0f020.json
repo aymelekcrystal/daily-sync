@@ -1,6 +1,6 @@
 {
  "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T08:59:08.251Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,130 @@
    "Allstate: \"Validated claims web services and backend integrations with ...\" does not relate to the posting",
    "Pendo: \"Analyzed Pendo product analytics requirements in Jira, writi...\" repeats the phrase \"with test data\"",
    "summary copies words from the posting (\"etl workflows backend systems apis and ui\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Inovalon/594279db-cb90-4657-bf04-88179c6ed866/application",
+  "fieldsHash": "4a815b6247fd356e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Legal Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Preferred First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Location",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "Phone Number",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes - I consent to receiving text messages",
+     "No - I do not consent to receiving text messages"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Legal Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Preferred First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Phone Number",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
   ]
  }
 }

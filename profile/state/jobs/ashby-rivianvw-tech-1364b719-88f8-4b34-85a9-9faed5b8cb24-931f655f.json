@@ -1,6 +1,6 @@
 {
  "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:02:26.676Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "14 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,305 @@
    "Pendo: \"Tested Adas signals on CAN buses in Vector CANalyzer using P...\" \"python\" already appears in two other bullets",
    "Pendo: \"Replayed CAN traces captured with PEAK in Vector CANoe to re...\" repeats the phrase \"in vector canoe\"",
    "summary copies words from the posting (\"adas vehicle integration test engineer\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/rivianvw.tech/1364b719-88f8-4b34-85a9-9faed5b8cb24/application",
+  "fieldsHash": "24035400ff3cd23b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Preferred first name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "LinkedIn URL",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Other website",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Current or most recent employer",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Location",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f10",
+    "label": "Phone",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes - I consent to receiving text messages",
+     "No - I do not consent to receiving text messages"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Are you currently authorized to work for any employer in the United States?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes - I have US work authorization as a Citizen or US Permanent Resident / Green Card Holder",
+     "Yes - I have US work authorization via a non-immigrant visa (e.g. F-1, H-1B, L-1, TN)",
+     "No - I am not currently authorized to work in the US"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Will you now, or in the future, require employer immigration sponsorship (e.g., H-1B)?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Have you ever worked for RV Tech and/or Rivian, in any capacity, including as a contractor/contingent worker, or as an RV Tech VW Group Partner?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes - I am a previous intern",
+     "Yes - I am a previous full-time employee",
+     "Yes - I am a previous contractor",
+     "Yes - I am a previous VW Group Partner",
+     "No - I have never worked at RV Tech, Rivian, or as a VW Group Partner"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Are you currently working as a contract or contingent worker at RV Tech?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes - I am a current contractor or contingent worker",
+     "No - I am not a current contractor or contingent worker"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "I authorize the RV Tech Talent Acquisition team to consider me for other job opportunities within RV Tech in addition to the specific job I am applying for.",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "I certify the information provided in this application is true and correct to the best of my knowledge. I understand any false statements or omissions may result in disqualification from employment consideration or, if employed, termination.",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "Yes"
+    ]
+   },
+   {
+    "key": "f28",
+    "label": "Interview Recording Consent",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes, I consent to be recorded",
+     "Opt out of recording"
+    ]
+   },
+   {
+    "key": "f30",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f33",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f41",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Preferred first name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Current or most recent employer",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Phone",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Are you currently authorized to work for any employer in the United States?",
+    "required": false,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Will you now, or in the future, require employer immigration sponsorship (e.g., H-1B)?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

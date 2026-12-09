@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:khanacademy:8438617",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:khanacademy:8438617",
   "ats": "greenhouse",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:23:26.303Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "20 questions"
   }
  ],
  "tailor": {
@@ -44,6 +49,665 @@
    "Allstate: \"Developed reusable Playwright scripts and tested case templa...\" does not relate to the posting",
    "Allstate: \"Performed exploratory testing of quote and claim screens for...\" does not relate to the posting",
    "Pendo: \"Ran manual testing of web and mobile user stories on iOS and...\" repeats the phrase \"manual testing of\"; copies words from the posting (\"on ios and android devices and chromebooks\"), describe the same work in your own words"
+  ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://job-boards.greenhouse.io/khanacademy/jobs/8438617",
+  "fieldsHash": "b800882841be8596",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Country",
+    "type": "select",
+    "required": true,
+    "options": [
+     "United States +1",
+     "Afghanistan +93",
+     "Åland Islands +358",
+     "Albania +355",
+     "Algeria +213",
+     "American Samoa +1",
+     "Andorra +376",
+     "Angola +244",
+     "Anguilla +1",
+     "Antigua & Barbuda +1",
+     "Argentina +54",
+     "Armenia +374",
+     "Aruba +297",
+     "Ascension Island +247",
+     "Australia +61",
+     "Austria +43",
+     "Azerbaijan +994",
+     "Bahamas +1",
+     "Bahrain +973",
+     "Bangladesh +880",
+     "Barbados +1",
+     "Belarus +375",
+     "Belgium +32",
+     "Belize +501",
+     "Benin +229",
+     "Bermuda +1",
+     "Bhutan +975",
+     "Bolivia +591",
+     "Bosnia & Herzegovina +387",
+     "Botswana +267",
+     "Brazil +55",
+     "British Indian Ocean Territory +246",
+     "British Virgin Islands +1",
+     "Brunei +673",
+     "Bulgaria +359",
+     "Burkina Faso +226",
+     "Burundi +257",
+     "Cambodia +855",
+     "Cameroon +237",
+     "Canada +1",
+     "Cape Verde +238",
+     "Caribbean Netherlands +599",
+     "Cayman Islands +1",
+     "Central African Republic +236",
+     "Chad +235",
+     "Chile +56",
+     "China +86",
+     "Christmas Island +61",
+     "Cocos (Keeling) Islands +61",
+     "Colombia +57",
+     "Comoros +269",
+     "Congo - Brazzaville +242",
+     "Congo - Kinshasa +243",
+     "Cook Islands +682",
+     "Costa Rica +506",
+     "Côte d’Ivoire +225",
+     "Croatia +385",
+     "Cuba +53",
+     "Curaçao +599",
+     "Cyprus +357",
+     "Czechia +420",
+     "Denmark +45",
+     "Djibouti +253",
+     "Dominica +1",
+     "Dominican Republic +1",
+     "Ecuador +593",
+     "Egypt +20",
+     "El Salvador +503",
+     "Equatorial Guinea +240",
+     "Eritrea +291",
+     "Estonia +372",
+     "Eswatini +268",
+     "Ethiopia +251",
+     "Falkland Islands +500",
+     "Faroe Islands +298",
+     "Fiji +679",
+     "Finland +358",
+     "France +33",
+     "French Guiana +594",
+     "French Polynesia +689",
+     "Gabon +241",
+     "Gambia +220",
+     "Georgia +995",
+     "Germany +49",
+     "Ghana +233",
+     "Gibraltar +350",
+     "Greece +30",
+     "Greenland +299",
+     "Grenada +1",
+     "Guadeloupe +590",
+     "Guam +1",
+     "Guatemala +502",
+     "Guernsey +44",
+     "Guinea +224",
+     "Guinea-Bissau +245",
+     "Guyana +592",
+     "Haiti +509",
+     "Honduras +504",
+     "Hong Kong SAR China +852",
+     "Hungary +36",
+     "Iceland +354",
+     "India +91",
+     "Indonesia +62",
+     "Iran +98",
+     "Iraq +964",
+     "Ireland +353",
+     "Isle of Man +44",
+     "Israel +972",
+     "Italy +39",
+     "Jamaica +1",
+     "Japan +81",
+     "Jersey +44",
+     "Jordan +962",
+     "Kazakhstan +7",
+     "Kenya +254",
+     "Kiribati +686",
+     "Kosovo +383",
+     "Kuwait +965",
+     "Kyrgyzstan +996",
+     "Laos +856",
+     "Latvia +371",
+     "Lebanon +961",
+     "Lesotho +266",
+     "Liberia +231",
+     "Libya +218",
+     "Liechtenstein +423",
+     "Lithuania +370",
+     "Luxembourg +352",
+     "Macao SAR China +853",
+     "Madagascar +261",
+     "Malawi +265",
+     "Malaysia +60",
+     "Maldives +960",
+     "Mali +223",
+     "Malta +356",
+     "Marshall Islands +692",
+     "Martinique +596",
+     "Mauritania +222",
+     "Mauritius +230",
+     "Mayotte +262",
+     "Mexico +52",
+     "Micronesia +691",
+     "Moldova +373",
+     "Monaco +377",
+     "Mongolia +976",
+     "Montenegro +382",
+     "Montserrat +1",
+     "Morocco +212",
+     "Mozambique +258",
+     "Myanmar (Burma) +95",
+     "Namibia +264",
+     "Nauru +674",
+     "Nepal +977",
+     "Netherlands +31",
+     "New Caledonia +687",
+     "New Zealand +64",
+     "Nicaragua +505",
+     "Niger +227",
+     "Nigeria +234",
+     "Niue +683",
+     "Norfolk Island +672",
+     "North Korea +850",
+     "North Macedonia +389",
+     "Northern Mariana Islands +1",
+     "Norway +47",
+     "Oman +968",
+     "Pakistan +92",
+     "Palau +680",
+     "Palestinian Territories +970",
+     "Panama +507",
+     "Papua New Guinea +675",
+     "Paraguay +595",
+     "Peru +51",
+     "Philippines +63",
+     "Poland +48",
+     "Portugal +351",
+     "Puerto Rico +1",
+     "Qatar +974",
+     "Réunion +262",
+     "Romania +40",
+     "Russia +7",
+     "Rwanda +250",
+     "Samoa +685",
+     "San Marino +378",
+     "São Tomé & Príncipe +239",
+     "Saudi Arabia +966",
+     "Senegal +221",
+     "Serbia +381",
+     "Seychelles +248",
+     "Sierra Leone +232",
+     "Singapore +65",
+     "Sint Maarten +1",
+     "Slovakia +421",
+     "Slovenia +386",
+     "Solomon Islands +677",
+     "Somalia +252",
+     "South Africa +27",
+     "South Korea +82",
+     "South Sudan +211",
+     "Spain +34",
+     "Sri Lanka +94",
+     "St. Barthélemy +590",
+     "St. Helena +290",
+     "St. Kitts & Nevis +1",
+     "St. Lucia +1",
+     "St. Martin +590",
+     "St. Pierre & Miquelon +508",
+     "St. Vincent & Grenadines +1",
+     "Sudan +249",
+     "Suriname +597",
+     "Svalbard & Jan Mayen +47",
+     "Sweden +46",
+     "Switzerland +41",
+     "Syria +963",
+     "Taiwan +886",
+     "Tajikistan +992",
+     "Tanzania +255",
+     "Thailand +66",
+     "Timor-Leste +670",
+     "Togo +228",
+     "Tokelau +690",
+     "Tonga +676",
+     "Trinidad & Tobago +1",
+     "Tunisia +216",
+     "Turkey +90",
+     "Turkmenistan +993",
+     "Turks & Caicos Islands +1",
+     "Tuvalu +688",
+     "U.S. Virgin Islands +1",
+     "Uganda +256",
+     "Ukraine +380",
+     "United Arab Emirates +971",
+     "United Kingdom +44",
+     "Uruguay +598",
+     "Uzbekistan +998",
+     "Vanuatu +678",
+     "Vatican City +39",
+     "Venezuela +58",
+     "Vietnam +84",
+     "Wallis & Futuna +681",
+     "Western Sahara +212",
+     "Yemen +967",
+     "Zambia +260",
+     "Zimbabwe +263"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Location (City)",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f6",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Legal Name (First and Last)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Nickname (if available)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Personal website / Blog / Links to Projects",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "How did you hear about this opportunity?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "A11yJobs",
+     "Blacks in Tech",
+     "Blind",
+     "Built In",
+     "Colleague / Friend",
+     "Contacted by Khan Academy Recruiter",
+     "EdSkip",
+     "EdTech Jobs",
+     "Facebook",
+     "FlexJobs",
+     "Glassdoor",
+     "Hiring Cafe",
+     "HBCU Conference",
+     "Indeed",
+     "Internet Search",
+     "Khan Academy Careers Page",
+     "Levels.Fyi",
+     "LinkedIn Job Post",
+     "LinkedIn Post",
+     "Otta",
+     "Referral",
+     "RemoteJobs",
+     "Simplify.jobs",
+     "Slack: A11y Jobs",
+     "Slack: Blacks in Tech",
+     "Slack: Design Systems",
+     "Slack Techqueria",
+     "Slack: UX of Edtech",
+     "Slack: Women in Technology",
+     "Startup.jobs",
+     "The Ladders",
+     "Techqueria",
+     "Word of mouth",
+     "Working Nomads",
+     "X (formerly known as Twitter)",
+     "ZipRecruiter",
+     "Other"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Have you used Khan Academy before?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Will you now, or in the future, require sponsorship to work in the U.S.?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "If you answered 'Yes' to the sponsorship question above, please provide additional details.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "This is a one-year contract that compensates at $55/hour. It is 40 hours/week through June 2027, then 30–40 hours/week afterward depending on project needs. Does this work for you?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Please note any scheduling constraints or commitments that could affect your availability.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f18",
+    "label": "This role does hands-on testing and also directs other testers. You will plan test cycles for our external QA partner, review their findings, and decide what gets escalated. Which best describes your experience?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I’ve done hands-on testing myself.",
+     "I’ve planned, led and reviewed test cycles for other testers (for example, a team I led or an outside QA vendor).",
+     "Both: I’ve done hands-on testing myself, and I’ve planned, led and reviewed test cycles for other testers.",
+     "None of these."
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "How many years have you worked in quality assurance for consumer mobile apps?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "4 years or more",
+     "2–3 years",
+     "Less than 2 years",
+     "None"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Which of these have you done QA for in the jobs on your resume? Select all that apply.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Products for young children (8 and under)",
+     "Learning or education products for any age",
+     "None of these"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Given the requirements and responsibilities outlined above, what makes you a strong candidate for this role at Khan Academy Kids?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f22",
+    "label": "Is there anything else you'd like us to know about you?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f23",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline To Self Identify"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Decline To Self Identify"
+    ]
+   },
+   {
+    "key": "f25",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of a protected veteran",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Disability Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes, I have a disability, or have had one in the past",
+     "No, I do not have a disability and have not had one in the past",
+     "I do not want to answer"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "select",
+    "label": "Country",
+    "required": true,
+    "answer": "United States +1",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location (City)",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Legal Name (First and Last)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "How did you hear about this opportunity?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Have you used Khan Academy before?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Will you now, or in the future, require sponsorship to work in the U.S.?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "textarea",
+    "label": "If you answered 'Yes' to the sponsorship question above, please provide additional details.",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "This is a one-year contract that compensates at $55/hour. It is 40 hours/week through June 2027, then 30–40 hours/week afterward depending on project needs. Does this work for you?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "This role does hands-on testing and also directs other testers. You will plan test cycles for our external QA partner, review their findings, and decide what gets escalated. Which best describes your experience?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "How many years have you worked in quality assurance for consumer mobile apps?",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "Which of these have you done QA for in the jobs on your resume? Select all that apply.",
+    "required": true,
+    "need": "resume as text"
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 19,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 20,
+    "type": "select",
+    "label": "Disability Status",
+    "required": false,
+    "answer": "No, I do not have a disability and have not had one in the past",
+    "standard": true
+   }
   ]
  }
 }

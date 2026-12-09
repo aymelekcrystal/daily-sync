@@ -1,6 +1,6 @@
 {
  "id": "icims:careers-itcfederal.icims.com:1808",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:careers-itcfederal.icims.com:1808",
   "ats": "icims",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:26:32.130Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Affirm: \"Built early UI automation with Cucumber and Gherkin feature ...\" repeats the phrase \"converting stable manual\"",
    "summary does not reflect what the posting asks for, bring in: manual software testing, defect management and tracking"
   ]
+ },
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job?mobile=false&width=1134&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

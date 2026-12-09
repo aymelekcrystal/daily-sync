@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3719293",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "careerplug:3719293",
   "ats": "careerplug",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:05:24.213Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Allstate: \"Connected smoke and regression suites to existing Azure Pipe...\" \"azure\" already appears in Teladoc, rewrite this bullet without it",
    "Pendo: \"Analyzed requirements in Jira across the SDLC, writing test ...\" \"azure\" already appears in Teladoc, rewrite this bullet without it"
   ]
+ },
+ "form": {
+  "ats": "careerplug",
+  "url": "https://stealth-solutions-inc.careerplug.com/jobs/3719293/apps/new",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

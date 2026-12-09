@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:InWw8EgKsV",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:InWw8EgKsV",
   "ats": "jazzhr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-09T09:29:07.771Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-09T09:46:14.949Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "problems": [
    "Pendo: \"Ran functional and regression passes across analytics dashbo...\" repeats the phrase \"functional and regression\""
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://inabia.applytojob.com/apply/jobs",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
