@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR43923",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "eightfold:JR43923",
   "ats": "eightfold",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-09T09:46:14.949Z",
    "note": "manual: this site is not automated yet"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T09:49:04.538Z"
   }
  ],
  "tailor": {
@@ -59,5 +63,9 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796809743.947289"
  }
 }

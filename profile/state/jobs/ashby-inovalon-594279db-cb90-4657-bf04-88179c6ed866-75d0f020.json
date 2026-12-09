@@ -1,6 +1,6 @@
 {
  "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:inovalon:594279db-cb90-4657-bf04-88179c6ed866",
   "ats": "ashby",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-09T09:46:14.949Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T09:49:00.571Z"
   }
  ],
  "tailor": {
@@ -169,5 +173,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796809739.258769"
  }
 }

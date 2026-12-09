@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:fanaticscollectibles:4516670009",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:fanaticscollectibles:4516670009",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-09T09:46:14.949Z",
    "note": "21 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T09:49:06.277Z"
   }
  ],
  "tailor": {
@@ -670,5 +674,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796809744.596219"
  }
 }

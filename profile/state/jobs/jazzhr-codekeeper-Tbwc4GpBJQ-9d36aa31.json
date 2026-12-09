@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
   "ats": "jazzhr",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-09T09:46:14.949Z",
    "note": "26 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T09:49:11.955Z"
   }
  ],
  "tailor": {
@@ -497,5 +501,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796809750.510339"
  }
 }

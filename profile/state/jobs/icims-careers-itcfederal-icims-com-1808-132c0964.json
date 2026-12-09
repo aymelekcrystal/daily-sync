@@ -1,6 +1,6 @@
 {
  "id": "icims:careers-itcfederal.icims.com:1808",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "icims:careers-itcfederal.icims.com:1808",
   "ats": "icims",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-09T09:46:14.949Z",
    "note": "manual: this site needs an account (not automated yet)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-09T09:49:09.766Z"
   }
  ],
  "tailor": {
@@ -54,5 +58,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account (not automated yet)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796809749.188999"
  }
 }
