@@ -1,5 +1,6 @@
 /** Read-only: open a page (clicking an "Application" tab when there is one) and print the HTML around given texts. Never submits. */
 import { chromium } from "playwright-core";
+import { emptyFields, fillField, readFields } from "../engine/forms/dom.js";
 
 const [url, ...needles] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
@@ -10,6 +11,17 @@ const tab = page.getByRole("tab", { name: /^application$/i }).or(page.getByRole(
 if (await tab.count()) await tab.click().catch(() => {});
 await page.waitForTimeout(3000);
 for (const n of needles) {
+  const fl = /^fill:(.+?)=(.+)$/.exec(n);
+  if (fl) {
+    // the engine's own reader and filler on this page (never submits)
+    const fields = await readFields(page);
+    console.log("fields:", JSON.stringify(fields.map((f) => [f.label, f.type, f.required, f.combobox ? "combo" : "", (f.options ?? []).slice(0, 4)])));
+    const f = fields.find((x) => x.label === fl[1]);
+    if (!f) { console.log(`=== ${n}: field not found`); continue; }
+    const err = await fillField(page, { field: f, value: fl[2]! });
+    console.log(`=== ${n}: error=${err} empty_after=${JSON.stringify(await emptyFields(page, [f]))}`);
+    continue;
+  }
   const t = /^type:(.+?)=(.+)$/.exec(n);
   if (t) {
     // type into the box whose label is exactly this text, then print the box and any option list that appeared
