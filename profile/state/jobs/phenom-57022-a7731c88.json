@@ -1,6 +1,6 @@
 {
  "id": "phenom:57022",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:57022",
   "ats": "phenom",
@@ -25,6 +25,20 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:08:12.636Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_57022/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Affirm: \"Built early UI automation in Java with Cucumber and Selenium...\" \"selenium\" already appears in two other bullets",
+   "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words"
+  ]
+ }
 }

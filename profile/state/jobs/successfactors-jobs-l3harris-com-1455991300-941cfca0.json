@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1455991300",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1455991300",
   "ats": "successfactors",
@@ -25,6 +25,23 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:08:40.937Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_jobs_l3harris_com_1455991300/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Set pass thresholds for AI model output with developers and ...\" does not relate to the posting",
+   "Allstate: \"Automated checks of the AI claims intake form with Playwrigh...\" repeats the phrase \"the ai claims\"",
+   "Teladoc: \"Lead cross functional QA projects for AI feature releases, c...\" replace this bullet with one that shows a key posting requirement not covered yet: Compliance with quality standards (key words, natural wording allowed: AS9100, customer-specific quality requirements), described as real QA work in your own words",
+   "Teladoc: \"Review AI feature test evidence against healthcare quality s...\" replace this bullet with one that shows a key posting requirement not covered yet: Cross-functional technical leadership (key words, natural wording allowed: leading technical projects), described as real QA work in your own words",
+   "posting items not shown: Compliance with quality standards, Cross-functional technical leadership"
+  ]
+ }
 }

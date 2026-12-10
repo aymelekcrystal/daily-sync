@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:datasystemsanalystsinc:5501713008",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:datasystemsanalystsinc:5501713008",
   "ats": "greenhouse",
@@ -25,6 +25,24 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:02:48.811Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_datasystemsanalystsinc_5501713008/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Drafted test scenarios and edge cases from Jira user stories...\" repeats \"jira\" from another bullet in the same job",
+   "Pendo: \"Executed Playwright tests across browsers and analyzed failu...\" repeats the phrase \"test data and\"",
+   "Affirm: \"Created functional and cross browser test cases with precond...\" repeats the phrase \"with preconditions test\"",
+   "Teladoc: \"Analyze Jenkins results and failure logs after each build, u...\" replace this bullet with one that shows a key posting requirement not covered yet: Test results analysis (key words, natural wording allowed: analyzing test results), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: SQL, test data validation",
+   "posting items not shown: Test results analysis"
+  ]
+ }
 }

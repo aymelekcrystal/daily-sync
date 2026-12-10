@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
   "ats": "dayforce",
@@ -25,6 +25,24 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:02:32.331Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/dayforce_kgs_CANDIDATEPORTAL_16922/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Defect management (key words, natural wording allowed: root cause analysis), described as real QA work in your own words",
+   "Pendo: \"Developed test plans and traceability matrices from Jira req...\" repeats the phrase \"test plans and\"; uses a phrase lifted from the posting (\"DevOps pipelines\"), write it the way an engineer would say it; \"azure\" already appears in Allstate, rewrite this bullet without it",
+   "Pendo: \"Verified dashboard releases against user stories, took part ...\" repeats \"jira\" from another bullet in the same job; \"jira\" already appears in two other bullets; repeats the phrase \"defects logged in\"",
+   "Pendo: \"Performed interface testing and impact analysis when upstrea...\" repeats the phrase \"security access testing\"",
+   "Affirm: \"Reviewed Postman API responses against expected application ...\" repeats the phrase \"application behavior and\"",
+   "posting items not shown: Defect management"
+  ]
+ }
 }

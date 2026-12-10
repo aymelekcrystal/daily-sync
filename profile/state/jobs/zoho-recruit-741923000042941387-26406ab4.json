@@ -26,5 +26,131 @@
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Scopicsoftware",
+  "title": "Remote Meteorology Software QA",
+  "domain": "weather visualization platform",
+  "tools": [],
+  "must": [
+   "manual testing"
+  ],
+  "nice": [
+   "QA principles",
+   "exploratory testing",
+   "regression testing",
+   "bug tracking",
+   "task management tools",
+   "weather APIs",
+   "data feeds"
+  ],
+  "requirements": [
+   "A current student in meteorology, climatology, environmental sciences, or a weather-related field OR a self-taught weather enthusiast with a deep understanding of radar maps, forecasting models, and storm tracking",
+   "User of different weather applications and weather data sources",
+   "Curious, observant, and detail-oriented, with a natural knack for spotting discrepancies",
+   "Strong communication skills and ability to document bugs clearly in English",
+   "Comfortable using web tools and navigating across browsers and devices"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Manual testing of web platform",
+    "terms": [
+     "manual testing",
+     "web-based"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Verify weather features",
+    "terms": [
+     "function as intended",
+     "display accurately"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Document and communicate bugs",
+    "terms": [
+     "document bugs",
+     "anomalies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Confirm bug fixes with developers",
+    "terms": [
+     "confirm bug fixes",
+     "development team"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Weather domain knowledge",
+    "terms": [
+     "radar maps",
+     "forecasting models",
+     "storm tracking"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cross-browser and device navigation",
+    "terms": [
+     "web tools",
+     "browsers and devices"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Live testing events",
+    "terms": [
+     "live testing events",
+     "tornado outbreaks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Usability improvement suggestions",
+    "terms": [
+     "improve usability",
+     "Suggest improvements"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Weather data sources and applications",
+    "terms": [
+     "weather data sources",
+     "weather applications"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "QA principles and test types",
+    "terms": [
+     "exploratory testing",
+     "regression testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Bug tracking and task management",
+    "terms": [
+     "bug tracking",
+     "task management tools"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Perform manual testing of an interactive, web-based weather visualization platform",
+   "Verify that features related to weather data (e.g., radar, map layers, storm patterns) function as intended and display accurately",
+   "Identify, document, and communicate bugs or anomalies clearly",
+   "Collaborate with the development team to confirm bug fixes and improve usability",
+   "Take part in live testing events during tornado outbreaks",
+   "Suggest improvements based on your understanding of weather data and end-user behavior"
+  ]
+ },
+ "needsFull": true
 }

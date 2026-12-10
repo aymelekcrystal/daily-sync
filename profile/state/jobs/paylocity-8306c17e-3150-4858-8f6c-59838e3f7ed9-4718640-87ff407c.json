@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718640",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718640",
   "ats": "paylocity",
@@ -26,158 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:05:22.210Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "CSpring",
-  "title": "Automation Tester",
-  "domain": "healthcare technology, Indiana Medicaid systems",
-  "tools": [
-   "Quantum X",
-   "ALM",
-   "Microsoft Office",
-   "Word",
-   "Excel",
-   "PowerPoint",
-   "Visio"
-  ],
-  "must": [
-   "Quantum X",
-   "automated software testing",
-   "automated test scripts",
-   "regression testing",
-   "system integration testing",
-   "system testing",
-   "ALM",
-   "tracking software defects",
-   "Microsoft Office"
-  ],
-  "nice": [
-   "Quantum X",
-   "automated regression testing suites",
-   "test data"
-  ],
-  "requirements": [
-   "At least 2 years of experience in automated software testing , including developing, executing, and maintaining automated test scripts.",
-   "Experience with Quantum X or a comparable automated testing tool.",
-   "Experience performing system, system integration, and regression testing.",
-   "Experience analyzing functional requirements and translating them into automated test scenarios.",
-   "At least 1 year of healthcare claims processing experience.",
-   "Experience identifying, documenting, troubleshooting, and tracking software defects.",
-   "Experience using ALM or similar test management tools.",
-   "Bachelor's degree in Computer Science, Information Technology, Engineering, Mathematics, or a related field, OR at least 5 years of relevant software testing experience .",
-   "Proficiency with Microsoft Office, including Word, Excel, PowerPoint, and Visio.",
-   "Strong analytical, troubleshooting, and problem-solving abilities.",
-   "Excellent written and verbal communication skills.",
-   "Ability to work independently and collaborate with cross-functional teams.",
-   "Availability to work at least 40 hours per week, with overtime as needed.",
-   "Hands-on experience developing and maintaining automated test scripts using Quantum X.",
-   "Medicaid Management Information System (MMIS) experience.",
-   "Healthcare claims processing application testing.",
-   "Understanding of Medicaid claims processing and provider enrollment.",
-   "Experience building automated regression testing suites for complex enterprise applications.",
-   "Experience preparing, validating, and troubleshooting test data.",
-   "Experience collaborating across business, development, and testing teams."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Automated test script development",
-    "terms": [
-     "automated test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated test case creation",
-    "terms": [
-     "automated test cases",
-     "external interface testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements analysis for automation",
-    "terms": [
-     "business requirements",
-     "functional specifications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test execution and defect documentation",
-    "terms": [
-     "Execute automated test suites",
-     "document defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Troubleshooting and root cause analysis",
-    "terms": [
-     "Troubleshoot testing failures",
-     "root causes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Healthcare claims processing experience",
-    "terms": [
-     "healthcare claims processing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test management and defect tracking tools",
-    "terms": [
-     "ALM or comparable test management tools",
-     "track test cases and defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Script maintenance",
-    "terms": [
-     "Maintain and update automation scripts"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test coverage improvement",
-    "terms": [
-     "test coverage",
-     "reduce repetitive manual testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Manual and user acceptance testing support",
-    "terms": [
-     "manual testing",
-     "user acceptance testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Medicaid policy research",
-    "terms": [
-     "Research Medicaid policies and procedures"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Develop, execute, troubleshoot, and maintain automated test scripts using Quantum X",
-   "Create automated test cases for system, integration, regression, and external interface testing",
-   "Analyze business requirements and functional specifications to identify automation opportunities",
-   "Execute automated test suites, analyze results, and document defects",
-   "Troubleshoot testing failures and identify root causes",
-   "Maintain and update automation scripts as systems and requirements evolve",
-   "Identify opportunities to improve test coverage and reduce repetitive manual testing",
-   "Use ALM or comparable test management tools to track test cases and defects",
-   "Support manual testing and user acceptance testing as needed",
-   "Research Medicaid policies and procedures to understand testing requirements"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_8306c17e-3150-4858-8f6c-59838e3f7ed9_4718640/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Create automated test cases for external interface testing b...\" copies words from the posting (\"create automated test cases for\"), describe the same work in your own words",
+   "Allstate: \"Validated claims web services with Karate and REST Assured, ...\" repeats the phrase \"request and response\"",
+   "summary copies words from the posting (\"years of experience in automated software testing\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

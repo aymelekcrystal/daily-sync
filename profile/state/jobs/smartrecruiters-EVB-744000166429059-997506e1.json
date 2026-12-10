@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:EVB:744000166429059",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:EVB:744000166429059",
   "ats": "smartrecruiters",
@@ -26,6 +26,22 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:07:40.194Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/smartrecruiters_EVB_744000166429059/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test patient intake, visit scheduling and billing business f...\" opens with \"test\" like another bullet in the same job",
+   "Teladoc: \"Integrate automated suites into existing Jenkins CI/CD workf...\" does not relate to the posting",
+   "Allstate: \"Score each agent run against a written rubric and documented...\" repeats the phrase \"run against a\"; past job, use past tense",
+   "Allstate: \"Developed reusable Playwright scripts with shared fixtures a...\" does not relate to the posting"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
   "ats": "talentbrew",
@@ -26,6 +26,25 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:10:43.727Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_101719652096/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Planned manual QA for policy and claims releases, choosing t...\" has a tacked on purpose clause or inflated wording (\"business critical\"), end the sentence at the task",
+   "Allstate: \"Performed manual QA on complex policy quote and billing scen...\" repeats the phrase \"before each release\"",
+   "Teladoc: \"Partner through clinician and patient user stories with prod...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual test planning and execution (key words, natural wording allowed: manual QA test planning, test approach selection), described as real QA work in your own words",
+   "Teladoc: \"Draft and review automation code across the delivery lifecyc...\" replace this bullet with one that shows a key posting requirement not covered yet: Root cause analysis (key words, natural wording allowed: root cause analysis, preventive improvements), described as real QA work in your own words",
+   "Teladoc: \"Validate an AI symptom intake assistant by writing prompt ca...\" replace this bullet with one that shows a key posting requirement not covered yet: AI or automation tools experience (key words, natural wording allowed: software delivery lifecycle), described as real QA work in your own words",
+   "summary copies words from the posting (\"years of experience in manual\"), say it in her own words",
+   "posting items not shown: Manual test planning and execution, Root cause analysis, AI or automation tools experience"
+  ]
+ }
 }

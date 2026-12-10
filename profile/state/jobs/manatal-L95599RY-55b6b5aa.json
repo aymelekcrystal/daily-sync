@@ -1,6 +1,6 @@
 {
  "id": "manatal:L95599RY",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L95599RY",
   "ats": "manatal",
@@ -25,6 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:05:23.679Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L95599RY/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Affirm: \"Created functional and cross browser test scenarios for cust...\" repeats the phrase \"preconditions test data\"",
+   "Teladoc: \"Test patient intake and scheduling features with manual and ...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated testing (key words, natural wording allowed: manual and automated testing), described as real QA work in your own words",
+   "posting items not shown: Manual and automated testing"
+  ]
+ }
 }

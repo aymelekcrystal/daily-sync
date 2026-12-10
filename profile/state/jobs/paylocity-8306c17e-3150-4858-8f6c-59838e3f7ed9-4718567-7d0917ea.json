@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
   "ats": "paylocity",
@@ -26,165 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:05:09.401Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "CSpring",
-  "title": "Test Analyst",
-  "domain": "healthcare technology, Indiana Medicaid systems",
-  "tools": [
-   "ALM",
-   "Microsoft Office",
-   "Word",
-   "Excel",
-   "PowerPoint",
-   "Visio"
-  ],
-  "must": [
-   "software testing",
-   "test plans",
-   "test cases",
-   "regression testing",
-   "integration testing",
-   "external interface testing",
-   "user acceptance testing (UAT)",
-   "ALM",
-   "Microsoft Office",
-   "Word",
-   "Excel",
-   "PowerPoint",
-   "Visio",
-   "healthcare claims processing"
-  ],
-  "nice": [
-   "MMIS",
-   "claims processing system testing",
-   "large-scale system integration"
-  ],
-  "requirements": [
-   "At least 1 year of professional software testing experience.",
-   "At least 1 year of healthcare claims processing experience.",
-   "At least 3 years of experience with ALM or comparable test management tools.",
-   "At least 3 years of experience with Microsoft Office, including Word, Excel, PowerPoint, and Visio.",
-   "Bachelor's degree in Computer Science, Engineering, Mathematics, or a related field, OR at least 5 years of professional testing experience.",
-   "Strong written and verbal communication skills.",
-   "Excellent analytical, organizational, and documentation abilities.",
-   "Ability to work independently and collaborate with cross-functional teams.",
-   "Availability to work at least 40 hours per week, with overtime as project needs require.",
-   "Medicaid or Medicaid Management Information System (MMIS) experience.",
-   "Healthcare claims processing system testing.",
-   "Experience working with government healthcare programs.",
-   "Experience supporting large-scale system integration projects.",
-   "Familiarity with healthcare business processes and regulatory requirements."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test execution",
-    "terms": [
-     "external interface testing",
-     "integration",
-     "regression"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and cases",
-    "terms": [
-     "test plans",
-     "test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements and design review",
-    "terms": [
-     "business requirements",
-     "technical designs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "User acceptance testing",
-    "terms": [
-     "user acceptance testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Issue identification and reporting",
-    "terms": [
-     "Identify issues",
-     "communicate findings"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing documentation",
-    "terms": [
-     "Document testing activities",
-     "documentation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Technical and business documentation",
-    "terms": [
-     "technical and business documentation"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Medicaid policy research",
-    "terms": [
-     "Medicaid policies",
-     "system requirements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Stakeholder collaboration",
-    "terms": [
-     "project managers",
-     "business analysts"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test management tools",
-    "terms": [
-     "ALM"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Microsoft Office proficiency",
-    "terms": [
-     "Microsoft Office",
-     "Visio"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Software testing and claims processing experience",
-    "terms": [
-     "software testing",
-     "healthcare claims processing"
-    ],
-    "importance": "high"
-   }
-  ],
-  "responsibilities": [
-   "Perform system, integration, regression, and external interface testing",
-   "Develop and execute detailed test plans and test cases",
-   "Review business requirements and technical designs to ensure accurate testing coverage",
-   "Support user acceptance testing (UAT)",
-   "Collaborate with project managers, business analysts, and other stakeholders",
-   "Document testing activities, procedures, and results",
-   "Identify issues and communicate findings to project stakeholders",
-   "Develop clear technical and business documentation",
-   "Research relevant Medicaid policies, procedures, and system requirements"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_8306c17e-3150-4858-8f6c-59838e3f7ed9_4718567/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Owned test strategies from business and technical requiremen...\" repeats the phrase \"in microsoft office\"",
+   "Pendo: \"Supported UAT cycles on web and mobile user stories, produci...\" repeats the phrase \"with reproduction steps\"",
+   "Affirm: \"Created and executed functional and cross browser test cases...\" repeats the phrase \"test cases for\"",
+   "Teladoc: \"Partner with project managers and business analysts to resea...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"system integration regression and external interface testing\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

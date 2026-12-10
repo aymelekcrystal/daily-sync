@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
   "ats": "clearcompany",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:02:40.424Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/clearcompany_b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design edge case test scenarios for scheduling and intake fl...\" copies words from the posting (\"edge case test scenarios for\"), describe the same work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Pendo: \"Maintained Selenium and Playwright UI suites alongside Cypre...\" \"selenium\" already appears in two other bullets",
+   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, API testing"
+  ]
+ }
 }

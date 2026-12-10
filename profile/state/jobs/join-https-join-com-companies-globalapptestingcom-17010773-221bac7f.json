@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010773",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010773",
   "ats": "join",
@@ -24,6 +24,25 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:05:09.991Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/join_https_join_com_companies_globalapptestingcom_17010773/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Run exploratory and regression checks on personal phones and...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Test apps and websites (key words, natural wording allowed: Test apps and websites, your own devices), described as real QA work in your own words",
+   "Teladoc: \"Try new AI booking assistant builds before launch by enterin...\" repeats \"jira\" from another bullet in the same job",
+   "Allstate: \"Validated policy purchase and premium payment screens in pre...\" does not relate to the posting",
+   "Allstate: \"Performed exploratory testing on complex policy change and p...\" repeats the phrase \"and premium payment\"",
+   "Pendo: \"Produced defect reports in Jira for analytics product with s...\" \"jira\" already appears in two other bullets",
+   "Teladoc: \"Validate payment and identity verification services with Pos...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: Test apps and websites"
+  ]
+ }
 }

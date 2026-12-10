@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-04c7536ad41a86a8",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-04c7536ad41a86a8",
   "ats": "indeed",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:02:03.322Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-04c7536ad41a86a8/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Documented test plans in Jira with traceability matrices, pr...\" repeats the phrase \"and expected results\"",
+   "summary copies words from the posting (\"test and validation plans for\"), say it in her own words"
+  ]
+ }
 }

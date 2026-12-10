@@ -1,6 +1,6 @@
 {
  "id": "workable:aretum:DCAAB5EC5E",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:aretum:DCAAB5EC5E",
   "ats": "workable",
@@ -24,171 +24,26 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T21:11:25.963Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "Aretum",
-  "title": "Quality Assurance Tester (Temporary Assignment)",
-  "domain": "defense, civilian, and homeland security software",
-  "tools": [
-   ".NET",
-   "Selenium",
-   "Playwright",
-   "Postman",
-   "Azure DevOps Test Plans",
-   "TestRail",
-   "Azure DevOps",
-   "JIRA",
-   "NUnit",
-   "xUnit",
-   "MSTest",
-   "C#",
-   "Java",
-   "Python",
-   "JavaScript",
-   "Bugzilla",
-   "Zephyr"
-  ],
-  "must": [
-   "test plans",
-   "test cases",
-   "test scripts",
-   "functional testing",
-   "regression testing",
-   "integration testing",
-   "test case management",
-   ".NET",
-   "Selenium",
-   "Playwright",
-   "Postman",
-   "API testing",
-   "UI automation",
-   "Azure DevOps Test Plans",
-   "TestRail",
-   "JIRA",
-   "Azure DevOps",
-   "SDLC",
-   "agile/scrum methodologies"
-  ],
-  "nice": [
-   "NUnit",
-   "xUnit",
-   "MSTest",
-   "C#",
-   "Java",
-   "Python",
-   "JavaScript",
-   "Bugzilla",
-   "Zephyr",
-   "automated testing tools",
-   "bug tracking systems",
-   "test case management tools"
-  ],
-  "requirements": [
-   "Active Secret Security clearance or higher (non-negotiable).",
-   "Active CompTIA Security+ certification or IAT-II equivalent.",
-   "5+ years of experience in .NET software application testing, preferably in a government contracting environment.",
-   "Strong knowledge of test case management and best practices.",
-   "Strong knowledge of common testing tools such as Selenium or Playwright for UI automation, Postman for API testing, and Azure DevOps Test Plans or TestRail for test management.",
-   "Understanding of SDLC and agile/scrum methodologies, and experience with tools such as JIRA and Azure DevOps.",
-   "Ability to work independently and as part of a team, with excellent problem-solving skills.",
-   "Strong attention to detail and ability to analyze complex systems.",
-   "Excellent communication skills, both verbal and written."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test plans, test cases, and test scripts",
-    "terms": [
-     "test plans",
-     "test cases",
-     "test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression and integration testing",
-    "terms": [
-     "regression testing",
-     "integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect tracking",
-    "terms": [
-     "track defects",
-     "defects and issues"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case management",
-    "terms": [
-     "test case management",
-     "best practices"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "UI and API test tools",
-    "terms": [
-     "Selenium",
-     "Playwright",
-     "Postman",
-     "TestRail"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SDLC and agile/scrum",
-    "terms": [
-     "SDLC",
-     "agile/scrum methodologies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": ".NET application testing",
-    "terms": [
-     ".NET software application testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Collaboration with team members",
-    "terms": [
-     "developers",
-     "business analysts",
-     "stakeholders"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing status updates",
-    "terms": [
-     "status updates",
-     "testing progress"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Meetings and feedback",
-    "terms": [
-     "meetings",
-     "input and feedback"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Develop and execute test plans, test cases, and test scripts",
-   "Conduct thorough functional, regression, and integration testing",
-   "Identify, document, and track defects and issues",
-   "Collaborate with developers, business analysts, and stakeholders",
-   "Provide timely and accurate status updates on testing progress",
-   "Participate in meetings and discussions"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_aretum_DCAAB5EC5E/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build TypeScript test helpers and edge case test data for Pl...\" repeats \"playwright\" from another bullet in the same job; repeats \"typescript\" from another bullet in the same job",
+   "Pendo: \"Analyzed business and technical requirements for analytics f...\" \"selenium\" already appears in two other bullets; repeats the phrase \"in azure devops\"; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Tested analytics dashboards and reports with test cases hold...\" repeats \"azure devops\" from another bullet in the same job; \"azure devops\" already appears in two other bullets; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Ran Playwright tests across browsers for in app guidance wor...\" \"playwright\" already appears in two other bullets",
+   "Allstate: \"Applied risk based regression prioritization to sequence exe...\" replace this bullet with one that shows a key posting requirement not covered yet: Defect tracking (key words, natural wording allowed: track defects, defects and issues), described as real QA work in your own words",
+   "Pendo: \"Implemented a UI automation suite using page object classes ...\" replace this bullet with one that shows a key posting requirement not covered yet: SDLC and agile/scrum (key words, natural wording allowed: SDLC), described as real QA work in your own words",
+   "summary copies words from the posting (\"functional regression and integration testing of software applications\"), say it in her own words",
+   "posting items not shown: Defect tracking, SDLC and agile/scrum"
   ]
- },
- "needsFull": true
+ }
 }
