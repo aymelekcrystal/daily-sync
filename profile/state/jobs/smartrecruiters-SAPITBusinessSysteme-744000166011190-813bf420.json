@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
   "ats": "smartrecruiters",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-10T09:38:42.114Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T09:41:00.398Z"
   }
  ],
  "tailor": {
@@ -57,5 +61,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796895660.051859"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
   "ats": "oracle",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-10T09:38:42.114Z",
    "note": "manual: this site needs an account (not automated yet)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T09:40:54.106Z"
   }
  ],
  "tailor": {
@@ -54,5 +58,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account (not automated yet)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796895653.709619"
  }
 }

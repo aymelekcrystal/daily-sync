@@ -1,6 +1,6 @@
 {
  "id": "rippling:forbes-advisor:2975939b-87dc-49b2-bb90-117c7cad03b6",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "rippling:forbes-advisor:2975939b-87dc-49b2-bb90-117c7cad03b6",
   "ats": "rippling",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-10T09:38:42.114Z",
    "note": "14 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T09:40:57.538Z"
   }
  ],
  "tailor": {
@@ -303,5 +307,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796895656.596449"
  }
 }
