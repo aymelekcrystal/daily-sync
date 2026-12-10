@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "jazzhr:codekeeper:Tbwc4GpBJQ",
   "ats": "jazzhr",
@@ -67,6 +67,16 @@
   {
    "state": "posted",
    "at": "2026-12-09T17:09:49.713Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-10T15:02:04.639Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-10T15:02:04.639Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -531,7 +541,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1796836188.955919"
+  "channel": "C0CR48N0UHF",
+  "ts": "1796914924.745949",
+  "applied": true
  }
 }
