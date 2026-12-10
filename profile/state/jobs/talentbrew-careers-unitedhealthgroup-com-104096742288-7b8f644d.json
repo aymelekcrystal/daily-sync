@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:104096742288",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:104096742288",
   "ats": "talentbrew",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:11:30.411Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Affirm: \"Built early UI automation for payment workflows, converting ...\" repeats the phrase \"and tested data\"",
    "summary does not reflect what the posting asks for, bring in: API testing, CI/CD pipelines"
   ]
+ },
+ "form": {
+  "ats": "talentbrew",
+  "url": "https://careers.unitedhealthgroup.com/job/eden-prairie/principle-quality-engineer-remote/34088/104096742288",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

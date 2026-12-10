@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-04c7536ad41a86a8",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-04c7536ad41a86a8",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:02:03.322Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Documented test plans in Jira with traceability matrices, pr...\" repeats the phrase \"and expected results\"",
    "summary copies words from the posting (\"test and validation plans for\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "clearcompany",
+  "url": "https://apply.clearcompany.com/known?jobId=807d7362-29d1-78e6-2374-13082ec091b1&source=JB-1014",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

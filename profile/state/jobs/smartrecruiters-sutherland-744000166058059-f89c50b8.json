@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:sutherland:744000166058059",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:sutherland:744000166058059",
   "ats": "smartrecruiters",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:08:27.015Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: the form could not be opened"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
   "problems": [
    "Pendo: \"Automated Selenium regression suites with TestNG and page ob...\" repeats the phrase \"running them in\"; \"docker\" already appears in Teladoc, rewrite this bullet without it; \"kubernetes\" already appears in Teladoc, rewrite this bullet without it"
   ]
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/Sutherland/744000166058059-quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form could not be opened"
  }
 }

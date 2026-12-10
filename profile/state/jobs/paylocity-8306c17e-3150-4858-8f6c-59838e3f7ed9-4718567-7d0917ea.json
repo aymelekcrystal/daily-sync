@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
   "ats": "paylocity",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:05:09.401Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Teladoc: \"Partner with project managers and business analysts to resea...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary copies words from the posting (\"system integration regression and external interface testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4718567",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
   "ats": "dayforce",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:02:32.331Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Affirm: \"Reviewed Postman API responses against expected application ...\" repeats the phrase \"application behavior and\"",
    "posting items not shown: Defect management"
   ]
+ },
+ "form": {
+  "ats": "dayforce",
+  "url": "https://jobs.dayforcehcm.com/en-US/kgs/CANDIDATEPORTAL/jobs/16922",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

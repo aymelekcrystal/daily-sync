@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
   "ats": "talentbrew",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:10:43.727Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -46,5 +51,13 @@
    "summary copies words from the posting (\"years of experience in manual\"), say it in her own words",
    "posting items not shown: Manual test planning and execution, Root cause analysis, AI or automation tools experience"
   ]
+ },
+ "form": {
+  "ats": "talentbrew",
+  "url": "https://careers.unitedhealthgroup.com/job/la-crosse/quality-assurance-analyst/34088/101719652096",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

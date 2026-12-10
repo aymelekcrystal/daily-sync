@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1455991300",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1455991300",
   "ats": "successfactors",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:08:40.937Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Teladoc: \"Review AI feature test evidence against healthcare quality s...\" replace this bullet with one that shows a key posting requirement not covered yet: Cross-functional technical leadership (key words, natural wording allowed: leading technical projects), described as real QA work in your own words",
    "posting items not shown: Compliance with quality standards, Cross-functional technical leadership"
   ]
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://jobs.l3harris.com/job/Huntsville-Principal%2C-Quality-Engineering-AI-Lead-AL-35806/1455991300/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:EVB:744000166429059",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:EVB:744000166429059",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:07:40.194Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Allstate: \"Score each agent run against a written rubric and documented...\" repeats the phrase \"run against a\"; past job, use past tense",
    "Allstate: \"Developed reusable Playwright scripts with shared fixtures a...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/EVB/744000166429059-business-professional-enterprise-ai-agent-testing",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

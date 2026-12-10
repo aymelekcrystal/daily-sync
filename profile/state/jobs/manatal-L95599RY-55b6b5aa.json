@@ -1,6 +1,6 @@
 {
  "id": "manatal:L95599RY",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:L95599RY",
   "ats": "manatal",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:05:23.679Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Test patient intake and scheduling features with manual and ...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated testing (key words, natural wording allowed: manual and automated testing), described as real QA work in your own words",
    "posting items not shown: Manual and automated testing"
   ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

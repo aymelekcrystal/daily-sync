@@ -1,6 +1,6 @@
 {
  "id": "phenom:57022",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:57022",
   "ats": "phenom",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:08:12.636Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Affirm: \"Built early UI automation in Java with Cucumber and Selenium...\" \"selenium\" already appears in two other bullets",
    "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.steris.com/fr/fr/job/57022/Senior-Software-Development-Engineer-in-Test-SDET",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

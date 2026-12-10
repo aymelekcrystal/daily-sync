@@ -1,6 +1,6 @@
 {
  "id": "workable:aretum:DCAAB5EC5E",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:aretum:DCAAB5EC5E",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:11:25.963Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: the form could not be opened"
   }
  ],
  "tailor": {
@@ -45,5 +50,13 @@
    "summary copies words from the posting (\"functional regression and integration testing of software applications\"), say it in her own words",
    "posting items not shown: Defect tracking, SDLC and agile/scrum"
   ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/j/DCAAB5EC5E",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form could not be opened"
  }
 }

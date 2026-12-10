@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010773",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010773",
   "ats": "join",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:05:09.991Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Teladoc: \"Validate payment and identity verification services with Pos...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: Test apps and websites"
   ]
+ },
+ "form": {
+  "ats": "join",
+  "url": "https://join.com/companies/globalapptestingcom/17010773-app-and-website-tester-remote-rhode-island-or-test-real-apps-or-flexible-hours",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
   "ats": "clearcompany",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T21:02:40.424Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T21:11:31.948Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Pendo: \"Maintained Selenium and Playwright UI suites alongside Cypre...\" \"selenium\" already appears in two other bullets",
    "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, API testing"
   ]
+ },
+ "form": {
+  "ats": "clearcompany",
+  "url": "https://apply.clearcompany.com/adhoc?jobId=b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
