@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:104096742288",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:104096742288",
   "ats": "talentbrew",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-10T21:11:31.948Z",
    "note": "manual: this site is not automated yet"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T21:13:58.990Z"
   }
  ],
  "tailor": {
@@ -55,5 +59,9 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796937238.830849"
  }
 }

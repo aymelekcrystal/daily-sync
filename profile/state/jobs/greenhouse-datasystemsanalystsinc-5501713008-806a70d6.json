@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:datasystemsanalystsinc:5501713008",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:datasystemsanalystsinc:5501713008",
   "ats": "greenhouse",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-10T21:11:31.948Z",
    "note": "28 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T21:13:56.143Z"
   }
  ],
  "tailor": {
@@ -969,5 +973,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796937235.825889"
  }
 }

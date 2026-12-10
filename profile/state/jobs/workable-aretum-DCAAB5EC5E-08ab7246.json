@@ -1,6 +1,6 @@
 {
  "id": "workable:aretum:DCAAB5EC5E",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:aretum:DCAAB5EC5E",
   "ats": "workable",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-10T21:11:31.948Z",
    "note": "manual: the form could not be opened"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T21:13:59.168Z"
   }
  ],
  "tailor": {
@@ -58,5 +62,9 @@
   "questions": [],
   "items": [],
   "manual": "the form could not be opened"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796937239.014029"
  }
 }
