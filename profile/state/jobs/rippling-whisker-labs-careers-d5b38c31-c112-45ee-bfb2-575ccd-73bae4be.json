@@ -1,6 +1,6 @@
 {
  "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
   "ats": "rippling",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:31:15.518Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -43,6 +48,241 @@
    "Teladoc: \"Write TestRail cases from telehealth visit requirements, dra...\" replace this bullet with one that shows a key posting requirement not covered yet: Mobile app testing (key words, natural wording allowed: iOS and Android, mobile applications), described as real QA work in your own words",
    "must have tools not in a Pendo bullet: TypeScript",
    "posting items not shown: Mobile app testing"
+  ]
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/whisker-labs-careers/jobs/d5b38c31-c112-45ee-bfb2-575ccd767928/apply?jobBoardSlug=whisker-labs-careers&jobId=d5b38c31-c112-45ee-bfb2-575ccd767928&step=application",
+  "fieldsHash": "be5217f0b9b026e3",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Pronouns",
+    "type": "select",
+    "required": false,
+    "options": [
+     "She/her/hers",
+     "He/him/his",
+     "They/them/theirs",
+     "She/her/hers, they/them/theirs",
+     "He/him/his, they/them/theirs",
+     "Just use my name",
+     "Enter my pronouns"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Search",
+    "type": "select",
+    "required": true,
+    "options": [
+     "+380 UA - Ukraine",
+     "+256 UG - Uganda",
+     "+1 US - United States",
+     "+598 UY - Uruguay",
+     "+998 UZ - Uzbekistan",
+     "+39 VA - Vatican City",
+     "+1 VC - St. Vincent & Grenadines"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Select",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Please identify your race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "American Indian or Alaskan Native",
+     "Asian",
+     "Black or African American",
+     "Middle Eastern or North African",
+     "White",
+     "Native Hawaiian or other Pacific Islander",
+     "Two or more races",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose",
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of a protected veteran"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "select",
+    "label": "Search",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Select",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Please identify your race",
+    "required": false,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

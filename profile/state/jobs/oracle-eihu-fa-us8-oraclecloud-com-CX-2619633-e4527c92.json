@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
   "ats": "oracle",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T08:59:13.645Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
    "summary copies words from the posting (\"end to end regression and functional\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619633/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

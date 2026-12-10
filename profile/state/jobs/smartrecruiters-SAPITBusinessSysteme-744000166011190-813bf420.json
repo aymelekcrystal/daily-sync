@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
   "ats": "smartrecruiters",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:34:19.672Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "summary has 66 words, needs at most 65",
    "summary copies words from the posting (\"years of experience in test automation\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/SAPITBusinessSysteme/744000166011190-sap-ns2-business-data-cloud-bdc-hana-cloud-quality-engineer-",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

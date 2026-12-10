@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:fk0zqda",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "recruiterbox:fk0zqda",
   "ats": "recruiterbox",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:19:44.578Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Teladoc: \"Maintain test documentation, change control records and rele...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary copies words from the posting (\"7 years of experience in\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "recruiterbox",
+  "url": "https://starfish.hire.trakstar.com/jobs/fk0zqda/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

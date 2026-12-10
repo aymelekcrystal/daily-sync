@@ -1,6 +1,6 @@
 {
  "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
   "ats": "rippling",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:26:49.328Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -42,6 +47,223 @@
    "Pendo: \"Wrote SQL statements in DBeaver and Athena to verify analyti...\" repeats the phrase \"dbeaver and athena\"",
    "Affirm: \"Created and executed functional and cross browser tests cove...\" repeats the phrase \"preconditions test data\"",
    "Affirm: \"Partnered with engineers and product owners through the Agil...\" repeats the phrase \"and product owners\""
+  ]
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/janus/jobs/9483e8fb-da8e-41f7-a404-c4c0f411a81a/apply?jobBoardSlug=janus&jobId=9483e8fb-da8e-41f7-a404-c4c0f411a81a&step=application",
+  "fieldsHash": "968fff015e8ccb3d",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Pronouns",
+    "type": "select",
+    "required": false,
+    "options": [
+     "She/her/hers",
+     "He/him/his",
+     "They/them/theirs",
+     "She/her/hers, they/them/theirs",
+     "He/him/his, they/them/theirs",
+     "Just use my name",
+     "Enter my pronouns"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Search",
+    "type": "select",
+    "required": true,
+    "options": [
+     "+247 AC - Ascension Island",
+     "+376 AD - Andorra",
+     "+971 AE - United Arab Emirates",
+     "+93 AF - Afghanistan",
+     "+1 AG - Antigua & Barbuda",
+     "+1 AI - Anguilla"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Please identify your race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "American Indian or Alaskan Native",
+     "Asian",
+     "Black or African American",
+     "Middle Eastern or North African",
+     "White",
+     "Native Hawaiian or other Pacific Islander",
+     "Two or more races",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose",
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of a protected veteran"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "select",
+    "label": "Search",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Please identify your race",
+    "required": false,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

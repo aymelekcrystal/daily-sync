@@ -1,6 +1,6 @@
 {
  "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
   "ats": "paycom",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:11:00.361Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "problems": [
    "Affirm: \"Built UI automation by converting stable manual scenarios fo...\" repeats the phrase \"and tested data\""
   ]
+ },
+ "form": {
+  "ats": "paycom",
+  "url": "https://www.paycomonline.net/v4/ats/web.php/portal/d3bcd6715ff204ebccc0fa9029dd8f03/jobs/110384",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

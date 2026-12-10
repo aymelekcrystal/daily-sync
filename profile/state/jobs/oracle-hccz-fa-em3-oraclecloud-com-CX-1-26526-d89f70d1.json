@@ -1,6 +1,6 @@
 {
  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
   "ats": "oracle",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:09:27.585Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Teladoc: \"Lead automation framework design for Teladoc suites, keeping...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: API automation"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://hccz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/26526/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

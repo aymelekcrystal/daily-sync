@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2604026",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:R2604026",
   "ats": "phenom",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:16:56.709Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Affirm: \"Wrote Oracle SQL queries to reconcile backend loan and payme...\" \"sql\" already appears in two other bullets",
    "summary does not reflect what the posting asks for, bring in: regression testing, end-to-end testing, SQL, test cases"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.icf.com/us/en/job/R2604026/Senior-Quality-Assurance-Engineer-Automation-Remote-USA",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

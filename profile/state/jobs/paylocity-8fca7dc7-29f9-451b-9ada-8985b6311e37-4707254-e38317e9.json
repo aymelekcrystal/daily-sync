@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
   "ats": "paylocity",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T09:13:48.731Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T09:38:42.114Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -46,5 +51,13 @@
    "Teladoc: \"Write a Standard Operating Procedure for storing test artifa...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary does not reflect what the posting asks for, bring in: software test management, test planning, test coverage"
   ]
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4707254",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
