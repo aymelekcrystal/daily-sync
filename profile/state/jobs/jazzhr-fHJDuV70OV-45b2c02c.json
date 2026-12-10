@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:fHJDuV70OV",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:fHJDuV70OV",
   "ats": "jazzhr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-10T15:51:26.069Z",
    "note": "manual: this site is not automated yet"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-10T15:55:44.135Z"
   }
  ],
  "tailor": {
@@ -56,5 +60,9 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796918143.565179"
  }
 }
