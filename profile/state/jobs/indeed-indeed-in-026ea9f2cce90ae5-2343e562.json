@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-026ea9f2cce90ae5",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-026ea9f2cce90ae5",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:45:56.330Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "summary copies words from the posting (\"test plans and acceptance criteria\"), say it in her own words",
    "posting items not shown: Validating feature delivery against real user scenarios"
   ]
+ },
+ "form": {
+  "ats": "clearcompany",
+  "url": "https://apply.clearcompany.com/act?jobId=58375fc6-dd8f-e861-6aa7-0c764c657ac9&source=JB-1014",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

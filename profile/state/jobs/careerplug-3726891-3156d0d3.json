@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3726891",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "careerplug:3726891",
   "ats": "careerplug",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:43:21.962Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -46,5 +51,13 @@
    "summary copies words from the posting (\"rebate calculations and financial flows\"), say it in her own words",
    "posting items not shown: SAP table-level validations"
   ]
+ },
+ "form": {
+  "ats": "careerplug",
+  "url": "https://unicon-systems.careerplug.com/account",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

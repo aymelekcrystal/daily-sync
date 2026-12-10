@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:SALhyGOSjX",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:SALhyGOSjX",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:46:57.496Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Pendo: \"Automated cross browser regression tests across Chromium, Fi...\" \"claude cowork\" already appears in two other bullets; repeats the phrase \"across chromium firefox\"",
    "summary copies words from the posting (\"experience in manual and automation testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://learntastic.applytojob.com/apply/jobs",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

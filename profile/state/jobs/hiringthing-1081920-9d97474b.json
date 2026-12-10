@@ -1,6 +1,6 @@
 {
  "id": "hiringthing:1081920",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "hiringthing:1081920",
   "ats": "hiringthing",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:44:02.102Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -46,5 +51,13 @@
    "Affirm: \"Built early UI automation in Java with Cucumber step definit...\" repeats the phrase \"cucumber step definitions\"",
    "Teladoc: \"Research Indiana Medicaid policies and claims rules to build...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "hiringthing",
+  "url": "https://afit-staffing-inc.prismhr-hire.com/job/1081920/healthcare-systems-test-analyst-remote-indianapolis-in",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:rain-technologies:6d4020fd-980e-4413-b593-8665cd4ef4cf",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rain-technologies:6d4020fd-980e-4413-b593-8665cd4ef4cf",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:41:11.091Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "19 questions"
   }
  ],
  "tailor": {
@@ -46,6 +51,312 @@
    "summary repeats the verb \"tests\"",
    "summary copies words from the posting (\"automated tests into ci cd pipelines and\"), say it in her own words",
    "posting items not shown: Manual and automated testing"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/rain-technologies/6d4020fd-980e-4413-b593-8665cd4ef4cf/application",
+  "fieldsHash": "e29be2c2e496167b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Cover Letter (Optional)",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn Profile (URL)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "What is your gross annual salary expectation for this role, and do you have a specific notice period we should be aware of?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "How many years of hands-on experience do you have building UI test automation with Playwright? Describe one project where you used it: what did you build, and what was your specific contribution?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Describe how you structured an automation framework you built or significantly extended. How did you apply the Page Object Model and object-oriented principles, and what would you change about it today?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Have you integrated automated tests into a CI/CD pipeline? Which tools did you use, and how did you handle flaky tests or failures in the pipeline?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Give an example of how you tested an API and validated data in a relational database during a test cycle. Which tools and queries did you use, and how comfortable are you working in a Linux/Unix terminal day to day?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Describe a mobile app you tested on both Android and iOS. Which tools did you use (Appium, UIAutomator, Espresso, XCUITest), and what was the hardest mobile-specific problem you solved?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Describe a specific way you’ve used AI tools (Copilot, ChatGPT, Claude, etc.) in your QA or automation work. What did you use it for, what did it get wrong, and how did you verify its output before relying on it?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f30",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "LinkedIn Profile (URL)",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "What is your gross annual salary expectation for this role, and do you have a specific notice period we should be aware of?",
+    "required": true,
+    "answer": "$175,000",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "How many years of hands-on experience do you have building UI test automation with Playwright? Describe one project where you used it: what did you build, and what was your specific contribution?",
+    "required": true,
+    "answer": "I have hands-on Playwright experience across my last three roles: at least two years of day-to-day use, going back to Allstate in 2024, and I also ran Playwright tests across browsers at Pendo before that. The project I would point to is at Teladoc, where I architect and maintain a TypeScript and Playwright UI framework built on the Page Object Model. I designed the structure so that other testers can write new tests from reusable page components. I also manage the code and branching in GitHub, wire the suites into Jenkins, and work with developers and product during refinement to decide what is worth automating. At Allstate I wrote reusable Playwright scripts for frequently run business workflows. Rain's work with 3.5 million employees tells me that reliable UI flows matter a great deal, and that is the kind of automation I like building.",
+    "drafted": true
+   },
+   {
+    "n": 12,
+    "type": "textarea",
+    "label": "Describe how you structured an automation framework you built or significantly extended. How did you apply the Page Object Model and object-oriented principles, and what would you change about it today?",
+    "required": true,
+    "answer": "At Teladoc I architect a TypeScript and Playwright framework where each page or component has its own Page Object. Tests describe the behavior and the page classes own the locators and interactions, so a UI change is fixed in one place. At Allstate I extended a shared Selenium framework used by several product teams, building Java and Cucumber components with Gherkin, JDBC, and object-oriented design. That taught me to keep shared pieces small and well documented, so I also wrote down coverage, usage, and known gaps for the teams using it. Today I would put more effort into documenting conventions early and into making test runs more consistent across environments, with containerized runs as the direction I would take. I would also review page objects regularly so they do not grow into large classes that do too much.",
+    "drafted": true
+   },
+   {
+    "n": 13,
+    "type": "textarea",
+    "label": "Have you integrated automated tests into a CI/CD pipeline? Which tools did you use, and how did you handle flaky tests or failures in the pipeline?",
+    "required": true,
+    "answer": "Yes. At Teladoc I integrate automated suites into Jenkins workflows so the team gets continuous feedback, with GitHub for code and branching. At Allstate I connected smoke and regression suites to CI and reviewed the results as release checkpoints, and at Pendo I built Java, TestNG, and Maven suites for critical user paths across browsers. When a test fails, I look at timing, locators, test data dependencies, and the behavior of the application before deciding whether it is flaky or a real defect. I try to fix the cause, such as a bad wait or shared data, rather than just rerunning the test. I have not yet worked deeply with Docker in these pipelines, but the CI side is something I do every week.",
+    "drafted": true
+   },
+   {
+    "n": 14,
+    "type": "textarea",
+    "label": "Give an example of how you tested an API and validated data in a relational database during a test cycle. Which tools and queries did you use, and how comfortable are you working in a Linux/Unix terminal day to day?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "textarea",
+    "label": "Describe a mobile app you tested on both Android and iOS. Which tools did you use (Appium, UIAutomator, Espresso, XCUITest), and what was the hardest mobile-specific problem you solved?",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "textarea",
+    "label": "Describe a specific way you’ve used AI tools (Copilot, ChatGPT, Claude, etc.) in your QA or automation work. What did you use it for, what did it get wrong, and how did you verify its output before relying on it?",
+    "required": true,
+    "answer": "At Teladoc I apply AI-powered self-healing to help keep UI tests working when locators change, and I use it while diagnosing flaky tests. The main thing it can get wrong is quietly adapting to a change that is actually a defect, so a test passes when it should have flagged a problem. Because of that, I do not accept a healed locator or a suggested fix on trust. I check the failure against the same things I always examine: timing, locators, test data dependencies, and what the application is really doing. Then I confirm the fix by running the test repeatedly and reviewing it like any other code change in GitHub. I treat AI as a fast first draft that still needs my judgment.",
+    "drafted": true
+   },
+   {
+    "n": 17,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

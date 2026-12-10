@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4586",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4586",
   "ats": "oracle",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:50:34.887Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailorFails": 1,
@@ -51,5 +56,13 @@
    "Affirm: \"Created functional and cross browser test cases for payment ...\" repeats the phrase \"test cases for\"",
    "summary copies words from the posting (\"senior ii software development engineer in test\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4586",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

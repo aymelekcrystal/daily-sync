@@ -1,6 +1,6 @@
 {
  "id": "breezy:marlabs:7f18a0a6f79a",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:marlabs:7f18a0a6f79a",
   "ats": "breezy",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:41:00.631Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "9 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,149 @@
   "problems": [
    "Pendo: \"Derived test plans from Jira requirements, maintained tracea...\" repeats the phrase \"microsoft azure for\"; \"azure\" already appears in Teladoc, rewrite this bullet without it",
    "Teladoc: \"Run production readiness testing during release windows, exe...\" Teladoc needs at least 4 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://marlabs.breezy.hr/p/7f18a0a6f79a-qa-engineer-ai-platform/apply",
+  "fieldsHash": "355f2dab4959d640",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "cResume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Full Name - Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Work History",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Please write where you are currently located. Example: \"Chicago, IL\"",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Please write your zip code.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Full Name",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Are you located in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes - I am located in the USA.",
+     "Not Currently - I am interested in relocation.",
+     "No - I am NOT interested in relocation."
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "cResume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Full Name - Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "textarea",
+    "label": "Work History",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Please write where you are currently located. Example: \"Chicago, IL\"",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Please write your zip code.",
+    "required": true,
+    "need": "zip code"
+   },
+   {
+    "n": 8,
+    "type": "checkbox",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Are you located in the United States?",
+    "required": true,
+    "answer": "Yes - I am located in the USA.",
+    "standard": false
+   }
   ]
  }
 }

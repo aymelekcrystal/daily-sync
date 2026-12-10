@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:fHJDuV70OV",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:fHJDuV70OV",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:47:35.569Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Pendo: \"Maintained test strategy and traceability matrices in Jira, ...\" repeats the phrase \"the service layer\"",
    "posting items not shown: API/UI testing"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/fHJDuV70OV",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

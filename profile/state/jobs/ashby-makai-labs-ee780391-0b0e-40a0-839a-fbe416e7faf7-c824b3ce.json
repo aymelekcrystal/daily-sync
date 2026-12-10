@@ -1,6 +1,6 @@
 {
  "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:40:19.944Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "16 questions"
   }
  ],
  "tailor": {
@@ -41,6 +46,281 @@
    "Teladoc: \"Join Scrum planning, daily standups and retrospectives with ...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Agile framework practice (key words, natural wording allowed: Scrum/Kanban), described as real QA work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "Allstate: \"Planned regression automation tasks in Scrum sprints with de...\" repeats the phrase \"developers and product\"",
    "posting items not shown: Agile framework practice"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/makai-labs/ee780391-0b0e-40a0-839a-fbe416e7faf7/application",
+  "fieldsHash": "7c92dda06ed9477e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you now or in the future require Makai Labs to sponsor an immigration case in order to employ you?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "What is your Linkedin Profile?",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f9",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Describe your experience working with databases in QA. Please include the databases you’ve used, the types of SQL queries you’ve written, and how you used them for testing or issue investigation.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Tell us about a bug or technical issue where database analysis helped you identify the root cause. What was the issue, what did you query, and what did you find?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "When you encounter a technical issue while working remotely, what is your approach to resolving it? Please describe your problem-solving process.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "How would you troubleshoot an API returning incorrect data?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Describe your practical test automation experience. Which tools/frameworks have you used, what did you personally build or maintain, and how were the tests used by the team?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "What was the most technically challenging QA issue you investigated recently?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Describe the structure of a recent team you worked on.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Please describe your experience using AI/ML tools or AI-assisted platforms (such as Claude, ChatGPT, Cursor, or Copilot) within QA, testing, automation, debugging, documentation, or software development workflows.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "How many years of professional experience do you have in software testing, QA, or test automation?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Less than 3",
+     "3-5 years",
+     "6-9 years",
+     "10+ years"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "How would you describe your recent QA work?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Primarily hands-on testing, investigation, and automation",
+     "Mix of hands-on QA and QA leadership/mentoring",
+     "Primarily QA leadership, mentoring, or people management",
+     "Primarily project/product management with some QA involvement"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Have you worked as the primary or sole QA owner on a project or team?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you now or in the future require Makai Labs to sponsor an immigration case in order to employ you?",
+    "required": true,
+    "answer": "No",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 3,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "url",
+    "label": "What is your Linkedin Profile?",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Describe your experience working with databases in QA. Please include the databases you’ve used, the types of SQL queries you’ve written, and how you used them for testing or issue investigation.",
+    "required": true,
+    "answer": "Most of my database work has been with Oracle SQL. At Affirm I queried Oracle to reconcile backend records with what the application and its reports showed. At Allstate I built Java and Cucumber components that used JDBC, so tests could check data directly instead of relying only on the screen. My queries were mainly selects that compare stored records with application behavior, so I can tell whether a mismatch comes from the data or from the display. The posting names SQL Server, PostgreSQL and MySQL, and I have not used those in a role. The SQL itself carries over, and I would pick up their differences quickly. I like that Makai asks for SQL validation of business logic, because that is where I do my most careful checking.",
+    "drafted": true
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Tell us about a bug or technical issue where database analysis helped you identify the root cause. What was the issue, what did you query, and what did you find?",
+    "required": true,
+    "answer": "The clearest example is from Affirm, where I compared Oracle records with what the application and its reports displayed. When a number looked wrong on screen, I queried the backend records to see whether the stored data matched the expected result. That told me whether to send the bug toward the data or toward the display and reporting layer. I would rather not invent more detail than that for a role like this. The habit I took from it is to check the source data first, so the defect report points the developer at the right layer from the start.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "When you encounter a technical issue while working remotely, what is your approach to resolving it? Please describe your problem-solving process.",
+    "required": true,
+    "answer": "I start by reproducing the problem and narrowing it down: is it the environment, the test data, the build, or my own setup? When I diagnose flaky automation at Teladoc, I look at timing, locators, test data dependencies and application behavior, one at a time. I check logs and compare against a known good run before I ask anyone for help. When I do reach out, I write it up the way I write defect reports, with reproduction steps, evidence, and environment details, so nobody has to ask me for context. That matters on a fully remote team where a quick chat is not always possible.",
+    "drafted": true
+   },
+   {
+    "n": 12,
+    "type": "textarea",
+    "label": "How would you troubleshoot an API returning incorrect data?",
+    "required": true,
+    "answer": "I begin by reproducing the call in Postman, checking the request, headers, and parameters, and comparing the response with the documented contract, including status code and payload fields. Then I check whether the wrong data comes from the service or from what is stored, by querying the database directly with SQL. I also rule out the environment and test data, since a different setup can produce different results. Once I know where it breaks, I write a defect with the exact request, actual and expected response, and the query results. I would then add a REST Assured or Karate check, as I have done in past roles, so the issue stays covered. Makai says technology is never 100% accurate, and I like that mindset, because careful checking like this is how a person becomes the final firewall.",
+    "drafted": true
+   },
+   {
+    "n": 13,
+    "type": "textarea",
+    "label": "Describe your practical test automation experience. Which tools/frameworks have you used, what did you personally build or maintain, and how were the tests used by the team?",
+    "required": true,
+    "answer": "My main tools are Playwright with TypeScript, and Selenium with Java, Cucumber, TestNG and Maven. At Teladoc I architect and maintain a Playwright framework using Page Object Model and keep the code in GitHub. I also integrated the suites into Jenkins so the team gets continuous feedback. At Allstate I enhanced a shared Selenium framework used by multiple product teams and wrote Java and Cucumber components with JDBC. At Pendo I built a Selenium framework for high-risk workflows and Selenium Grid suites for cross-browser checks of critical user paths. For APIs I used REST Assured, Karate and Postman. The suites served as smoke and regression checks and as release validation checkpoints, and I documented coverage and known gaps so others could use them.",
+    "drafted": true
+   },
+   {
+    "n": 14,
+    "type": "textarea",
+    "label": "What was the most technically challenging QA issue you investigated recently?",
+    "required": true,
+    "answer": "The most demanding work lately has been diagnosing flaky automated tests at Teladoc. A failure like that can come from timing, a fragile locator, shared test data, or a real application problem, and these look alike at first. I work through them one at a time, using failure evidence and repeated runs, until I find which one it is. I also apply AI powered self-healing for locator problems, though I still check each fix myself. The result is that the team can trust a red build to mean something. That trust matters to me in any release process.",
+    "drafted": true
+   },
+   {
+    "n": 15,
+    "type": "textarea",
+    "label": "Describe the structure of a recent team you worked on.",
+    "required": true,
+    "answer": "At Teladoc I work as the QA automation engineer alongside developers and product people. I take part in refinement sessions, where we clarify acceptance criteria, flag risks, and decide what to automate. I own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and reporting. I also mentor other QA engineers on automation design, debugging, and risk-based testing. The work is Agile, with Jenkins running our suites for continuous feedback.",
+    "drafted": true
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Please describe your experience using AI/ML tools or AI-assisted platforms (such as Claude, ChatGPT, Cursor, or Copilot) within QA, testing, automation, debugging, documentation, or software development workflows.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

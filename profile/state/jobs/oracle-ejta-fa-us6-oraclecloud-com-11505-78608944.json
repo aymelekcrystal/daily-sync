@@ -1,6 +1,6 @@
 {
  "id": "oracle:ejta.fa.us6.oraclecloud.com:11505",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:ejta.fa.us6.oraclecloud.com:11505",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:50:30.609Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -48,5 +53,13 @@
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
    "posting items not shown: Defect tracking and root cause analysis"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://ejta.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/11505/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

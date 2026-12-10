@@ -1,6 +1,6 @@
 {
  "id": "avature:45429",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "avature:45429",
   "ats": "avature",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-10T15:39:46.252Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-10T15:51:26.069Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Teladoc: \"Audit an AI patient support assistant using datasets of prom...\" does not relate to the posting",
    "Allstate: \"Tested an insurance chatbot with datasets of policy question...\" repeats the phrase \"human qa review\""
   ]
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://maximus.avature.net/careers/Job-Application?folderId=45429",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
