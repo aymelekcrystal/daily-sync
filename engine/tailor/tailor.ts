@@ -33,6 +33,9 @@ export interface TailorInput {
   onlyFast?: boolean;
   /** Bullets and summary in one writing call (method C, the default); off = two calls. */
   oneCall?: boolean;
+  /** The posting analysis from an earlier run (saves the quick call); onAnalysis receives a fresh one to keep. */
+  analysis?: unknown;
+  onAnalysis?: (raw: RawAnalysis) => void;
 }
 
 /** The job needs full tailoring but this run has no writing calls left; it stays "picked". */
@@ -55,8 +58,10 @@ export interface TailorResult {
 
 export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> {
   const calls0 = llm.usage.calls;
-  const raw = await json<RawAnalysis>(llm, analysisPrompt(inp.jd, inp.company, inp.title), "quick");
+  const cached = inp.analysis as RawAnalysis | undefined;
+  const raw = cached && Array.isArray(cached.must) ? structuredClone(cached) : await json<RawAnalysis>(llm, analysisPrompt(inp.jd, inp.company, inp.title), "quick");
   if (!raw || !Array.isArray(raw.must)) throw new Error("analysis came back without must-haves");
+  if (raw !== cached) inp.onAnalysis?.(structuredClone(raw));
   // 2.3 the feed's title and company are known; the posting's own wording wins only when the feed has none
   // the role name only (3.12): the feed title carries locations, tags and second languages
   raw.title = cleanTitle(String(inp.title || raw.title || ""));
@@ -100,7 +105,7 @@ async function oneCall(llm: Llm, s: Session, usePlan: boolean): Promise<[string,
   return [await composeSummary(llm, s, res?.summary ?? {}), res];
 }
 
-export async function composeSummary(llm: Llm, s: Session, given?: SummaryReply): Promise<string> {
+async function composeSummary(llm: Llm, s: Session, given?: SummaryReply): Promise<string> {
   const title = s.r.title;
   const res = given ?? (await json<SummaryReply>(llm, summaryPrompt(s, title), "write"));
   const score = (v: string) => s.summaryAllIssues(v).length;
@@ -155,7 +160,7 @@ export async function repair(llm: Llm, s: Session, round: number, maxRounds = 3)
 }
 
 /** Every must have tool in a Teladoc or Allstate bullet, and also in a Pendo bullet (6.35, 6.36). */
-export async function ensureMust(llm: Llm, s: Session): Promise<number> {
+async function ensureMust(llm: Llm, s: Session): Promise<number> {
   const free = (jis: number[]) => s.picks.filter((p) => jis.includes(p.ji));
   const groups = () => [
     { slots: [...free([0]), ...free([1])], miss: s.mustMissingIn([0, 1]) },
@@ -182,7 +187,7 @@ export async function ensureMust(llm: Llm, s: Session): Promise<number> {
 }
 
 /** What still fails after repair, in plain words for the Slack "please check" note. */
-export function finalProblems(s: Session, R: FinalResume): string[] {
+function finalProblems(s: Session, R: FinalResume): string[] {
   const out: string[] = [];
   const counts = R.jobs.map((j) => j.bullets.length);
   [6, 5, 6, 4].forEach((n, i) => {

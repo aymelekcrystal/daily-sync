@@ -33,7 +33,7 @@ export interface SubmitDeps {
 }
 
 /** Match the approved items to the freshly read fields by label and type. */
-export function matchFields(rec: JobRecord, fields: PageField[]): Map<number, PageField> {
+function matchFields(rec: JobRecord, fields: PageField[]): Map<number, PageField> {
   const out = new Map<number, PageField>();
   const used = new Set<string>();
   for (const it of rec.form?.items ?? []) {

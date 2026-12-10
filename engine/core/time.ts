@@ -1,4 +1,4 @@
-export const TZ = "America/New_York";
+const TZ = "America/New_York";
 
 /** YYYY-MM-DD of the given instant in US Eastern time. */
 export function etDate(d: Date = new Date()): string {

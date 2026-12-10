@@ -22,7 +22,7 @@ feed:
 
 limits:
   dailyCap: 30          # December; raise to 35-50 from January
-  tailorPerRun: 12      # full (model) tailorings per run; fast-path resumes do not count
+  tailorPerRun: 15      # full (model) tailorings per run; 2 runs = her December cap of 30/day
   minutesStop: 1800     # of the 2,000 free Actions minutes per month
   maxAgeDays: 45
   expireDays: 0         # off until Crystal decides (asked 2026-12-09; maybe a separate channel for 2+ week old reviews)
@@ -31,6 +31,7 @@ tailor:
   models: { write: sonnet, quick: haiku }   # Claude Code CLI aliases, her own subscription
   usePlan: true         # side-by-side 2026-12-08: plan stays (method C, her choice)
   oneCall: true         # bullets + summary in one call (method C)
+  parallel: 4           # 4 resumes at once (Crystal OK'd a trial 2026-12-10); usage logged in state/usage.json
 
 slack:                  # Daily Sync bot (2026-12-08)
   applications: C0CQUED2657

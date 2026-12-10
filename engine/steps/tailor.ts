@@ -1,6 +1,6 @@
 /**
- * picked -> tailored. One resume per job, at most `tailorPerRun` full (model) tailorings per run; fast-path
- * resumes do not count. A rate limit stops new model work at once: the job stays "picked" for the next run.
+ * picked -> tailored. One resume per job, at most `tailorPerRun` full (model) tailorings per run, `tailor.parallel`
+ * of them at the same time; fast-path resumes do not count. A rate limit stops new model work at once: the job stays "picked" for the next run.
  * Any other failure on one job is logged and that job stays "picked" too (retried next run, never guessed).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,7 +22,7 @@ export interface TailorAssets {
   fixed?: FixedSummaries;
 }
 
-export function loadTailorAssets(profileDir: string): TailorAssets {
+function loadTailorAssets(profileDir: string): TailorAssets {
   const read = (f: string) => readFileSync(join(profileDir, f), "utf8");
   const learn = parse(read("learned.yaml")) as Learned;
   const fx = join(profileDir, "fixed_summaries.yaml");
@@ -36,7 +36,7 @@ export function loadTailorAssets(profileDir: string): TailorAssets {
 }
 
 /** File name a recruiter sees: First_Last_Resume.pdf; the folder keeps one per job. */
-export function pdfPathFor(profileDir: string, id: string, stem: string): string {
+function pdfPathFor(profileDir: string, id: string, stem: string): string {
   const safe = id.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 120);
   return join(profileDir, "state", "pdf", safe, `${stem}_Resume.pdf`);
 }
@@ -48,6 +48,20 @@ export interface TailorStepResult {
   stoppedByLimit: boolean;
 }
 
+/** Counts one job's own calls while several jobs share the model at once. */
+function ownCounter(llm: Llm): Llm {
+  const w: Llm = {
+    name: llm.name,
+    usage: { calls: 0, inputTokens: 0, outputTokens: 0 },
+    text: async (prompt, tier) => {
+      const t = await llm.text(prompt, tier);
+      w.usage.calls++;
+      return t;
+    },
+  };
+  return w;
+}
+
 export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets = loadTailorAssets(cfg.profileDir)): Promise<TailorStepResult> {
   const { profile } = cfg;
   const header = {
@@ -57,16 +71,21 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
     email: profile.person.email,
   };
   const out: TailorStepResult = { done: 0, fast: 0, failed: 0, stoppedByLimit: false };
-  let full = 0;
-  for (const rec of store.inState("picked")) {
-    if (full >= profile.limits.tailorPerRun && !assets.fixed) break;
+  // writing slots left in this run: a job takes one when it starts and gives it back if it turns out fast-path
+  let slots = profile.limits.tailorPerRun;
+  const queue = store.inState("picked");
+
+  async function one(rec: (typeof queue)[number]): Promise<void> {
+    const full = slots > 0;
+    if (!full && (!assets.fixed || rec.needsFull)) return; // no writing slot left and the fast path cannot help
     if (!rec.description.trim()) {
       store.move(rec, "failed", "posting has no description");
       out.failed++;
-      continue;
+      return;
     }
+    if (full) slots--;
     try {
-      const r = await tailor(llm, {
+      const r = await tailor(ownCounter(llm), {
         jd: rec.description,
         company: rec.job.company,
         title: rec.job.title,
@@ -77,23 +96,34 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
         usePlan: profile.tailor.usePlan,
         oneCall: profile.tailor.oneCall,
         fixedSummaries: assets.fixed,
-        onlyFast: full >= profile.limits.tailorPerRun,
+        onlyFast: !full,
+        analysis: rec.analysis,
+        onAnalysis: (raw) => (rec.analysis = raw),
       });
-      if (!r.fastPath) full++;
+      if (full && r.fastPath) slots++;
       const path = pdfPathFor(cfg.profileDir, rec.id, profile.pdf.fileStem);
       mkdirSync(join(path, ".."), { recursive: true });
       writeFileSync(path, r.pdf);
       rec.tailor = { pdfPath: path.slice(cfg.root.length + 1), fastPath: r.fastPath, checksPassed: r.problems.length === 0, problems: r.problems };
+      delete rec.analysis;
+      delete rec.needsFull;
       store.move(rec, "tailored", r.fastPath ? "fast path" : `${r.modelCalls} model calls`);
       out.done++;
       if (r.fastPath) out.fast++;
       log.info("tailored", { id: rec.id, fast: r.fastPath, calls: r.modelCalls, problems: r.problems.length });
     } catch (e) {
-      if (e instanceof NeedsFull) continue; // per-run cap reached and this job needs the models: next run
+      if (full) slots++; // a failed job did not use its slot
+      if (e instanceof NeedsFull) {
+        // per-run cap reached and this job needs the models: it waits, and its analysis is kept for that run
+        rec.needsFull = true;
+        store.save(rec);
+        return;
+      }
       if (e instanceof RateLimited) {
+        if (!out.stoppedByLimit) log.warn("model limit reached; remaining jobs wait for the next run", { id: rec.id });
         out.stoppedByLimit = true;
-        log.warn("model limit reached; remaining jobs wait for the next run", { id: rec.id });
-        break;
+        if (rec.analysis) store.save(rec);
+        return;
       }
       out.failed++;
       log.error("tailor failed", { id: rec.id, error: (e as Error).message.split("\n")[0]!.slice(0, 160) });
@@ -103,6 +133,12 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
       else store.save(rec);
     }
   }
+
+  // several resumes at once (profile tailor.parallel): the run takes a fraction of the Actions minutes
+  const worker = async () => {
+    for (let rec = queue.shift(); rec && !out.stoppedByLimit; rec = queue.shift()) await one(rec);
+  };
+  await Promise.all(Array.from({ length: Math.max(1, profile.tailor.parallel) }, worker));
   log.info("tailor step", { ...out, modelCalls: llm.usage.calls });
   return out;
 }

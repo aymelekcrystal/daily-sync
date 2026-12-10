@@ -14,6 +14,7 @@ import { log } from "./core/log.js";
 import { gitPersist, gitPull } from "./core/persist.js";
 import { JobStore } from "./core/store.js";
 import { MinutesGuard } from "./guards/minutes.js";
+import { recordUsage } from "./guards/usage.js";
 import { mailSince, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
@@ -37,9 +38,19 @@ const statePersist = (cfg: Config, store: JobStore) => gitPersist(cfg.root, () =
 const gmailCreds = () =>
   process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD ? { user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") } : undefined;
 
+const models: ClaudeCli[] = [];
 const claude = (cfg: Config) => {
   if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
-  return new ClaudeCli({ models: cfg.profile.tailor.models });
+  const m = new ClaudeCli({ models: cfg.profile.tailor.models });
+  models.push(m);
+  return m;
+};
+
+/** This process's Claude calls -> state/usage.json, before the state is pushed (guards/usage.ts). */
+const logUsage = (cfg: Config, extra: Record<string, unknown> = {}) => {
+  const row = recordUsage(join(cfg.profileDir, "state"), step, models.map((m) => m.usage), extra);
+  models.length = 0;
+  if (row) log.info("claude usage", { calls: row.calls, outputTokens: row.outputTokens, costUsd: row.costUsd, limited: row.limited });
 };
 
 async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
@@ -90,6 +101,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await persist("post");
   } finally {
     tidyStep(cfg, store);
+    logUsage(cfg, { minutes: Math.round((Date.now() - t0) / 60_000), parallel: cfg.profile.tailor.parallel });
     minutes.add(Date.now() - t0 + 60_000); // + setup time before node starts
     // what she sent from her Chrome while this run was going (the quick run skips while a full run is active);
     // each push pulls the newest state, so a send that arrives meanwhile is handled in the next round
@@ -142,6 +154,7 @@ async function main(): Promise<void> {
       await statePersist(cfg, store)("prepare");
       await postStep(cfg, store, sl);
       writeQueue(cfg, store);
+      logUsage(cfg);
       await statePersist(cfg, store)("post");
       break;
     }
@@ -172,6 +185,7 @@ async function main(): Promise<void> {
         if (rec?.slack) await sl.post(rec.slack.channel, `:writing_hand: Drafts for written questions (filled on the page; edit them there if you like):\n${added.map((a) => `*${a.label.slice(0, 200)}*\n>${a.answer.replace(/\n+/g, " ")}`).join("\n\n")}`, rec.slack.ts).catch(() => {});
       });
       writeQueue(cfg, store);
+      logUsage(cfg);
       await statePersist(cfg, store)("drafts");
       break;
     }
@@ -190,6 +204,7 @@ async function main(): Promise<void> {
       const sl = slack();
       await redraftStep(cfg, store, claude(cfg), (id) => refreshMessage(store, sl, id));
       writeQueue(cfg, store);
+      logUsage(cfg);
       await statePersist(cfg, store)("redraft");
       break;
     }

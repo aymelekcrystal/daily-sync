@@ -29,10 +29,10 @@ export function bannedHits(t: unknown): string[] {
   return BANNED.filter((b) => n.includes(" " + b + " ") || (b.endsWith("ing") ? false : n.includes(" " + b + "s ")));
 }
 
-export const GENERIC_WORDS = new Set(
+const GENERIC_WORDS = new Set(
   "application applications writing programming software engineer engineering level levels unit integration test tests testing automated automation framework frameworks ui api apis rest request requests response responses payload payloads data setup set up pull ci cd pipeline pipelines unit backend back end mocking mocking stubbing stub stubs mock mocks contract contracts consumer driven schema validation third party integration integrations performance load browser end to and or of for with in regression functional smoke cross manual exploratory quality assurance qa defect defects tracking management lifecycle risk based strategy plan planning case cases script scripts scripting suite suites coverage version control code review reviews continuous delivery deployment web mobile service services database databases environment environments condition conditions check checks checking acceptance criteria accessibility security usability compatibility e2e bdd tdd sql ai ml llm llms evaluation evals prompt prompts engineering observability monitoring reporting analysis root cause driven decision making ownership attention detail written oral communication self healing powered generative model models microservices integration".split(" "),
 );
-export const ACRONYM: Record<string, string> = { sdet: "SDET", qe: "QE", ui: "UI", api: "API", apis: "APIs", rest: "REST", ci: "CI", cd: "CD", qa: "QA", sql: "SQL", ai: "AI", ml: "ML", llm: "LLM", llms: "LLMs", e2e: "E2E", bdd: "BDD", tdd: "TDD" };
+const ACRONYM: Record<string, string> = { sdet: "SDET", qe: "QE", ui: "UI", api: "API", apis: "APIs", rest: "REST", ci: "CI", cd: "CD", qa: "QA", sql: "SQL", ai: "AI", ml: "ML", llm: "LLM", llms: "LLMs", e2e: "E2E", bdd: "BDD", tdd: "TDD" };
 
 export function isGenericTerm(t: string): boolean {
   const w = norm(t).split(" ").filter(Boolean);
@@ -194,7 +194,7 @@ export const PIPELINE_BUILD = /\b(build|built|create|created|set up|setup|stand 
 const PAST_OF: Record<string, string> = { build: "Built", lead: "Led", drive: "Drove", write: "Wrote", run: "Ran", set: "Set", keep: "Kept", hold: "Held", grow: "Grew", bring: "Brought", teach: "Taught", oversee: "Oversaw", rebuild: "Rebuilt", rewrite: "Rewrote", find: "Found", make: "Made", take: "Took", split: "Split", feed: "Fed", shape: "Shaped" };
 const PRESENT_OF: Record<string, string> = Object.fromEntries(Object.entries(PAST_OF).map(([k, v]) => [v.toLowerCase(), k.charAt(0).toUpperCase() + k.slice(1)]));
 
-export function toPast(w: string): string {
+function toPast(w: string): string {
   const l = w.toLowerCase();
   if (PAST_OF[l]) return PAST_OF[l];
   if (/ed$/.test(l) || PRESENT_OF[l]) return w;
@@ -202,12 +202,12 @@ export function toPast(w: string): string {
   return p.charAt(0).toUpperCase() + p.slice(1);
 }
 
-export const VERBS = "accelerate adapt add align analyze apply architect assess audit automate benchmark build calibrate capture catch champion clarify coach collaborate compare configure connect consolidate construct convert coordinate create cut debug define deliver deploy design detect develop diagnose document drive eliminate enable engineer enhance establish evaluate execute expand extend facilitate gate generate govern guide identify implement improve increase inspect instrument integrate introduce investigate isolate launch lead maintain manage map measure mentor migrate model modernize monitor optimize orchestrate organize own partner perform pilot plan prepare prioritize produce profile prototype provision publish query reconcile reduce refactor refine reproduce resolve restructure review run scale schedule scope screen seed select ship simplify simulate stabilize standardize streamline strengthen support surface test trace track train translate triage troubleshoot unify upgrade validate verify write own report log file draft generate check confirm share present merge release label tag record mock stub observe explain demo communicate fix compare debug triage"
+const VERBS = "accelerate adapt add align analyze apply architect assess audit automate benchmark build calibrate capture catch champion clarify coach collaborate compare configure connect consolidate construct convert coordinate create cut debug define deliver deploy design detect develop diagnose document drive eliminate enable engineer enhance establish evaluate execute expand extend facilitate gate generate govern guide identify implement improve increase inspect instrument integrate introduce investigate isolate launch lead maintain manage map measure mentor migrate model modernize monitor optimize orchestrate organize own partner perform pilot plan prepare prioritize produce profile prototype provision publish query reconcile reduce refactor refine reproduce resolve restructure review run scale schedule scope screen seed select ship simplify simulate stabilize standardize streamline strengthen support surface test trace track train translate triage troubleshoot unify upgrade validate verify write own report log file draft generate check confirm share present merge release label tag record mock stub observe explain demo communicate fix compare debug triage"
   .split(" ")
   .filter((v, i, a) => a.indexOf(v) === i);
 const PAST_TO_PRESENT: Record<string, string> = Object.fromEntries(VERBS.map((v) => [toPast(v).toLowerCase(), v.charAt(0).toUpperCase() + v.slice(1)]));
 
-export function toPresent(w: string): string {
+function toPresent(w: string): string {
   const l = w.toLowerCase();
   if (PRESENT_OF[l]) return PRESENT_OF[l];
   return PAST_TO_PRESENT[l] ?? w;
@@ -216,7 +216,7 @@ export function toPresent(w: string): string {
 const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
 /** 6.21 "Used X to draft Y" -> "Drafted Y with X"; other weak openers get a plain strong verb. */
-export function fixWeakVerb(text: string, ji: number): string {
+function fixWeakVerb(text: string, ji: number): string {
   const t = String(text || "");
   const tense = (w: string) => (ji === 0 ? PAST_TO_PRESENT[w.toLowerCase()] ?? w : toPast(w));
   let m = t.match(/^(Used|Use|Utilized|Utilize|Leveraged|Leverage)\s+(.+?)\s+to\s+([a-z]+)\s+(.*)$/s);

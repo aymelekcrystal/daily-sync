@@ -42,12 +42,52 @@ describe("tailor step", () => {
     expect(t.tailor!.pdfPath).toMatch(/^profile\/state\/pdf\/greenhouse_topstep_1\/Crystal_Aymelek_Resume\.pdf$/);
     expect(existsSync(join(cfg.root, t.tailor!.pdfPath))).toBe(true);
   });
+  it("a job waiting for a writing slot is analysed once, and the full run reuses that analysis", async () => {
+    const { cfg, store } = setup(0);
+    const fixed = { ai: "{title} with 7+ years of experience in AI testing.", noAi: "{title} with 7+ years of experience." };
+    const m1 = good();
+    await tailorStep(cfg, store, m1, { ...assets(), fixed });
+    expect(m1.usage.calls).toBe(2); // one analysis per job, no writing call
+    expect(store.inState("picked").every((r) => r.needsFull && r.analysis)).toBe(true);
+    const m2 = good();
+    await tailorStep(cfg, store, m2, { ...assets(), fixed });
+    expect(m2.usage.calls).toBe(0); // nothing is asked again while the jobs wait
+    const big = { ...cfg, profile: { ...cfg.profile, limits: { ...cfg.profile.limits, tailorPerRun: 5 } } };
+    const m3 = good();
+    const r = await tailorStep(big, store, m3, { ...assets(), fixed });
+    expect(r.done).toBe(2);
+    expect(m3.prompts.some((x) => /^Analyze this job posting/.test(x.prompt))).toBe(false);
+    expect(store.inState("tailored").every((t) => !t.analysis && !t.needsFull)).toBe(true);
+  });
   it("a rate limit leaves every job picked for the next run", async () => {
     const { cfg, store } = setup(5);
     const m = new ScriptedLlm([[/./, () => { throw new RateLimited(); }]]);
     const r = await tailorStep(cfg, store, m, assets());
     expect(r.stoppedByLimit).toBe(true);
-    expect(m.usage.calls).toBe(1); // stops at the first limit, no second job tried
     expect(store.inState("picked")).toHaveLength(2);
+  });
+  it("one at a time: stops at the first limit, no second job tried", async () => {
+    const { cfg, store } = setup(5);
+    const one = { ...cfg, profile: { ...cfg.profile, tailor: { ...cfg.profile.tailor, parallel: 1 } } };
+    let n = 0;
+    const m = new ScriptedLlm([[/./, () => { n++; throw new RateLimited(); }]]);
+    await tailorStep(one, store, m, assets());
+    expect(n).toBe(1);
+  });
+  it("writes several resumes at once and keeps each job's own call count", async () => {
+    const { cfg, store } = setup(5);
+    let inFlight = 0, most = 0;
+    const slow = good();
+    const text = slow.text.bind(slow);
+    slow.text = async (p, t) => {
+      inFlight++; most = Math.max(most, inFlight);
+      await new Promise((ok) => setTimeout(ok, 5));
+      try { return await text(p, t); } finally { inFlight--; }
+    };
+    const r = await tailorStep(cfg, store, slow, assets());
+    expect(r.done).toBe(2);
+    expect(most).toBeGreaterThan(1);
+    const notes = store.inState("tailored").map((t) => t.history.at(-1)!.note);
+    expect(notes.every((n) => Number(/(\d+) model calls/.exec(n ?? "")?.[1]) < slow.usage.calls)).toBe(true);
   });
 });

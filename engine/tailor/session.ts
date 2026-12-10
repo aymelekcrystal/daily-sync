@@ -5,7 +5,7 @@
  * Nothing here calls a model.
  */
 import {
-  AI_RE, BANNED, CONTAINER_RE, COUNTS, INFRA_RE, KNOWN_METHODS, LETTER_RE, LIFT_RE, METHOD_RE, PIPELINE_BUILD, PAST_IRREG, PROTECTED, SOFT_RE, STOP, TOOL_WORDS, VAGUE_RE, WEAK_VERBS, YEARS_RE,
+  AI_RE, CONTAINER_RE, COUNTS, INFRA_RE, KNOWN_METHODS, LETTER_RE, LIFT_RE, METHOD_RE, PIPELINE_BUILD, PAST_IRREG, PROTECTED, SOFT_RE, STOP, TOOL_WORDS, VAGUE_RE, WEAK_VERBS, YEARS_RE,
   aiTargets, bannedHits, caseGeneric, cleanBullet, cleanPunct, cleanTerms, contentWords, covers, esc, fixTense, fmtSkill, fmtTitle, has, isGenericTerm, isToolName, jaccard, jdHas, norm, splitSlash, stripYears, summaryAllowed, summaryToolNames,
   CASE, atsSafe,
 } from "./text.js";
@@ -779,4 +779,3 @@ export class Session {
   }
 }
 
-export { BANNED, YEARS_RE, COUNTS };

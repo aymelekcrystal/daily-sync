@@ -8,6 +8,10 @@ export interface LlmUsage {
   calls: number;
   inputTokens: number;
   outputTokens: number;
+  /** What the same calls would cost on the API (the CLI reports it): a steady measure of plan usage. */
+  costUsd?: number;
+  /** Calls refused because the plan's limit was reached. */
+  limited?: number;
 }
 
 export interface Llm {
@@ -30,7 +34,7 @@ export async function json<T = unknown>(llm: Llm, prompt: string, tier: Tier): P
   return parseJsonLoose(t) as T;
 }
 
-export function parseJsonLoose(t: string): unknown {
+function parseJsonLoose(t: string): unknown {
   const s = t.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   try {
     return JSON.parse(s);

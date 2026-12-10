@@ -69,7 +69,7 @@ const bodyText = (page: Page) => page.evaluate(`(document.body && document.body.
 // ---------------------------------------------------------------- reaching the sign-in page
 
 /** Cloudflare's "Just a moment..." page often clears by itself after a few seconds; we only wait, never solve. */
-export async function passWait(page: Page, ms = 20000): Promise<boolean> {
+async function passWait(page: Page, ms = 20000): Promise<boolean> {
   const end = Date.now() + ms;
   while (/^just a moment/i.test(await page.title().catch(() => "")) && Date.now() < end) await page.waitForTimeout(2000);
   await settle(page, 8000);

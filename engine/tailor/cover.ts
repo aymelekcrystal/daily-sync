@@ -11,7 +11,7 @@ export function rulesSection10(rules: string): string {
   return (m?.[0] ?? "").replace(/^\s*\d+\. Not:.*$/m, "").trim();
 }
 
-export function coverPrompt(rules10: string, resume: string, jd: string, company: string, title: string): string {
+function coverPrompt(rules10: string, resume: string, jd: string, company: string, title: string): string {
   return [
     `Write the body of a cover letter for the candidate below, applying to "${title}" at ${company}.`,
     "Follow these rules exactly (they are in Turkish; write the letter in English):",

@@ -8,7 +8,9 @@ so the engine can later run for someone else with their own profile.
 1. **Find**: twice a day (`run.yml`, 03:17 and 15:17 New York) new postings come from job-radar's feed. Already
    applied companies (ledger) and the daily cap are respected.
 2. **Tailor**: one resume per job (`engine/tailor`, her rules in `profile/rules.md`), through the official Claude
-   Code CLI with her subscription. When her bullet bank covers 80% of the posting, it is done in code only.
+   Code CLI with her subscription, `tailor.parallel` resumes at once, at most `limits.tailorPerRun` per run. When
+   her bullet bank covers 80% of the posting, it is done in code only. A job waiting for a free slot keeps its
+   posting analysis, so it is read by Claude only once.
 3. **Prepare**: the application form is opened and read (`engine/forms`), every question answered from her
    profile, fixed answers and learned answers (`profile/answers.yaml`). Written questions and required cover
    letters are drafted by Claude. The form is filled (never sent) and screenshotted.
@@ -42,7 +44,9 @@ so the engine can later run for someone else with their own profile.
 - `test.yml`: typecheck, lint and tests on code changes (state commits do not run it, to save minutes).
 
 Free Actions minutes are limited (2,000 a month): the run checks this month's real usage and starts no new work
-past `limits.minutesStop`.
+past `limits.minutesStop`. GitHub's own schedule has been unreliable: job-radar's Slack watcher starts `run.yml`
+when a slot passes without a run. Claude usage per run (calls, tokens, API-equivalent cost, refusals) is kept in
+`profile/state/usage.json`, since her plan's meter is shared with other projects.
 
 ## Develop
 

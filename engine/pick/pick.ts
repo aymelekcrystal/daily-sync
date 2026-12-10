@@ -20,7 +20,7 @@ export interface PickResult {
 }
 
 /** Remote / Raleigh tier: job-radar marks Raleigh-area postings with why "Raleigh area". */
-export function isRaleigh(j: FeedJob): boolean {
+function isRaleigh(j: FeedJob): boolean {
   return /raleigh/i.test(j.why);
 }
 

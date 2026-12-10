@@ -65,6 +65,10 @@ export interface JobRecord {
   history: { state: JobState; at: string; note?: string }[];
   /** Tailoring errors so far (not limits): after two the job is "failed" and stops taking a picking slot. */
   tailorFails?: number;
+  /** The model's reading of the posting, kept so a job waiting for a free tailoring slot is analysed only once. */
+  analysis?: unknown;
+  /** The fast path was already tried and the job needs full tailoring: later runs do not try it again. */
+  needsFull?: boolean;
   /** Filled by later steps. */
   tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[] };
   form?: {

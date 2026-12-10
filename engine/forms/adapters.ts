@@ -86,7 +86,7 @@ async function hasForm(page: Page): Promise<boolean> {
   return files > 0 && texts >= 2;
 }
 
-export async function hasCaptcha(page: Page): Promise<boolean> {
+async function hasCaptcha(page: Page): Promise<boolean> {
   if (/^just a moment/i.test(await page.title())) return true; // Cloudflare bot check
   return (await page.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="challenges.cloudflare"], iframe[src*="captcha-delivery"], .g-recaptcha, .h-captcha, [data-sitekey]').count()) > 0;
 }

@@ -23,7 +23,7 @@ import type { ReviewItem } from "../slack/review.js";
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 
 /** Questions -> numbered review items (pure; tested). */
-export function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date): { items: ReviewItem[]; manual?: string } {
+function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date): { items: ReviewItem[]; manual?: string } {
   const items: ReviewItem[] = [];
   let manual: string | undefined;
   for (const f of fields) {

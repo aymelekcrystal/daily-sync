@@ -14,7 +14,7 @@ export interface StyleExample {
   answer: string;
 }
 
-export function draftPrompt(qs: string[], company: string, title: string, jd: string, resume: string, examples: StyleExample[] = []): string {
+function draftPrompt(qs: string[], company: string, title: string, jd: string, resume: string, examples: StyleExample[] = []): string {
   const ex = examples.slice(-3);
   return [
     `Write short answers to job application questions for the candidate below, applying to "${title}" at ${company}.`,

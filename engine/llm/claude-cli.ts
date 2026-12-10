@@ -54,13 +54,16 @@ export class ClaudeCli implements Llm {
         DISABLE_TELEMETRY: "1",
       }, this.o.timeoutMs ?? 300_000);
       return this.parse(out);
+    } catch (e) {
+      if (e instanceof RateLimited) this.usage.limited = (this.usage.limited ?? 0) + 1;
+      throw e;
     } finally {
       rmSync(cwd, { recursive: true, force: true });
     }
   }
 
   parse(stdout: string): string {
-    let r: { is_error?: boolean; result?: string; subtype?: string; usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number } };
+    let r: { is_error?: boolean; result?: string; subtype?: string; total_cost_usd?: number; usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number } };
     try {
       r = JSON.parse(stdout);
     } catch {
@@ -70,6 +73,7 @@ export class ClaudeCli implements Llm {
     this.usage.calls++;
     this.usage.inputTokens += (r.usage?.input_tokens ?? 0) + (r.usage?.cache_read_input_tokens ?? 0) + (r.usage?.cache_creation_input_tokens ?? 0);
     this.usage.outputTokens += r.usage?.output_tokens ?? 0;
+    this.usage.costUsd = (this.usage.costUsd ?? 0) + (Number(r.total_cost_usd) || 0);
     const text = String(r.result ?? "");
     if (r.is_error || r.subtype !== "success") {
       if (/rate limit|usage limit|limit reached|429|overloaded/i.test(text)) throw new RateLimited(text.slice(0, 120));

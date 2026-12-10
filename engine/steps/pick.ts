@@ -15,7 +15,7 @@ export interface PickStepOptions {
   now?: Date;
 }
 
-export function pickedToday(store: JobStore, now = new Date()): number {
+function pickedToday(store: JobStore, now = new Date()): number {
   const today = etDate(now);
   return store.all().filter((r) => r.history[0] && etDate(new Date(r.history[0].at)) === today).length;
 }

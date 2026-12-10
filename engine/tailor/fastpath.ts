@@ -15,7 +15,7 @@ export interface FixedSummaries {
 
 const HANDS_ON = /\b(build|design|develop|implement|automate|write|maintain|create|test)\b.*\b(test|tests|framework|suite|suites|automation|automated)\b/i;
 
-export function overallCoverage(s: Session): number {
+function overallCoverage(s: Session): number {
   const terms = s.allTerms();
   if (!terms.length) return 1;
   const txt = s.resumeText();
@@ -23,7 +23,7 @@ export function overallCoverage(s: Session): number {
 }
 
 /** Greedy bank pick per job: each next bullet adds the most posting terms not yet shown. */
-export function bankPicks(s: Session): Pick[] {
+function bankPicks(s: Session): Pick[] {
   const want = [...new Set([...s.A.coverage.flatMap((c) => c.terms), ...s.toolMust(), ...s.allTerms().map((x) => x.t)])];
   const picks: Pick[] = [];
   const used = new Set<string>();

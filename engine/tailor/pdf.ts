@@ -45,7 +45,7 @@ interface Word {
   glue?: boolean;
 }
 
-export function richWords(text: string, terms: string[]): Word[] {
+function richWords(text: string, terms: string[]): Word[] {
   const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const marks = new Array<boolean>(text.length).fill(false);
   terms.forEach((t) => {
