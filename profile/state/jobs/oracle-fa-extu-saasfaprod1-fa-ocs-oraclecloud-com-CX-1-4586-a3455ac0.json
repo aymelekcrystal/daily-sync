@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4586",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4586",
   "ats": "oracle",
@@ -24,7 +24,32 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:50:34.887Z",
+   "note": "6 model calls"
   }
  ],
- "tailorFails": 1
+ "tailorFails": 1,
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_fa-extu-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_4586/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Define test plans and roadmaps for upcoming virtual care fea...\" copies words from the posting (\"test plans and roadmaps for\"), describe the same work in your own words",
+   "Teladoc: \"Analyze system performance of telehealth video visit service...\" repeats the phrase \"video visit services\"",
+   "Teladoc: \"Evaluate AI generated visit summaries against expected answe...\" does not relate to the posting",
+   "Teladoc: \"Draft and review Playwright tests for patient portal flows, ...\" does not relate to the posting",
+   "Allstate: \"Tested an AI claims assistant by writing prompt test cases f...\" repeats the phrase \"test cases for\"; does not relate to the posting",
+   "Allstate: \"Drafted and reviewed Selenium and Java test code for a share...\" repeats the phrase \"with github copilot\"; does not relate to the posting",
+   "Pendo: \"Wrote Python and Bash utilities to generate test data and ra...\" repeats the phrase \"python and bash\"",
+   "Pendo: \"Ran test environments in Qemu and KVM virtual machines and t...\" repeats the phrase \"qemu and kvm\"",
+   "Pendo: \"Loaded nightly test results into Parquet files through Airfl...\" repeats the phrase \"results into parquet\"; says nearly the same thing as \"Built ETL pipelines in Airflow that load benchmark results into Parque...\"",
+   "Pendo: \"Managed test hosts with Salt and Ansible and charted Prometh...\" repeats the phrase \"test hosts with\"; \"ansible\" already appears in Allstate, rewrite this bullet without it",
+   "Pendo: \"Created test plans and traceability matrices in Jira from pr...\" repeats the phrase \"test plans and\"",
+   "Affirm: \"Created functional and cross browser test cases for payment ...\" repeats the phrase \"test cases for\"",
+   "summary copies words from the posting (\"senior ii software development engineer in test\"), say it in her own words"
+  ]
+ }
 }

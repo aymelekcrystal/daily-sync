@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-026ea9f2cce90ae5",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-026ea9f2cce90ae5",
   "ats": "indeed",
@@ -26,6 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:45:56.330Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-026ea9f2cce90ae5/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Review AI generated test suites for patient visit workflows,...\" copies words from the posting (\"review ai generated test suites for\"), describe the same work in your own words",
+   "Allstate: \"Tested the claims assistant for prompt injection and permiss...\" repeats the phrase \"prompt injection and\"; does not relate to the posting",
+   "Teladoc: \"Build a TypeScript and Playwright framework with Page Object...\" replace this bullet with one that shows a key posting requirement not covered yet: Validating feature delivery against real user scenarios (key words, natural wording allowed: real user scenarios), described as real QA work in your own words",
+   "summary copies words from the posting (\"test plans and acceptance criteria\"), say it in her own words",
+   "posting items not shown: Validating feature delivery against real user scenarios"
+  ]
+ }
 }

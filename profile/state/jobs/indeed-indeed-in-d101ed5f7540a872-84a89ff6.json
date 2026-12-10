@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-d101ed5f7540a872",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-d101ed5f7540a872",
   "ats": "indeed",
@@ -26,6 +26,25 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:46:20.754Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-d101ed5f7540a872/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Plan test coverage by risk for every telehealth release, sel...\" does not relate to the posting",
+   "Allstate: \"Wrote scenario outlines from policy and claims requirements ...\" repeats the phrase \"policy and claims\"",
+   "Pendo: \"Tested each new build with exploratory testing on iOS and An...\" repeats the phrase \"ios and android\"",
+   "Pendo: \"Logged defects with exact repro paths, screen recordings, se...\" repeats the phrase \"and environment details\"",
+   "Pendo: \"Executed regression testing across Chromium, Firefox and Web...\" repeats the phrase \"before each release\"",
+   "Affirm: \"Reviewed Postman API responses against expected application ...\" repeats the phrase \"on each build\"",
+   "Teladoc: \"Mentor QA engineers on automation design, debugging techniqu...\" the posting asks for HIPAA: rewrite this Teladoc bullet as a real QA task with HIPAA and protected health information (PHI), for example masked patient test data or access control checks; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "avature:45429",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "avature:45429",
   "ats": "avature",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:39:46.252Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/avature_45429/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Compare AI generated patient messaging responses with human ...\" does not relate to the posting",
+   "Teladoc: \"Audit an AI patient support assistant using datasets of prom...\" does not relate to the posting",
+   "Allstate: \"Tested an insurance chatbot with datasets of policy question...\" repeats the phrase \"human qa review\""
+  ]
+ }
 }

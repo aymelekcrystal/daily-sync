@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3726891",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3726891",
   "ats": "careerplug",
@@ -26,6 +26,25 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:43:21.962Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3726891/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate complex rebate calculations against agreement terms...\" opens with \"validate\" like another bullet in the same job; Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Teladoc: \"Review finance change requests for AR and GL in Agile refine...\" repeats the phrase \"ar and gl\"; Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Drafted Java and Cucumber step definitions for regression su...\" does not relate to the posting",
+   "Pendo: \"Wrote detailed manual test cases for analytics dashboards an...\" \"excel\" already appears in two other bullets",
+   "Teladoc: \"Validate AR and GL postings directly in SAP tables, checking...\" replace this bullet with one that shows a key posting requirement not covered yet: SAP table-level validations (key words, natural wording allowed: table-level validations), described as real QA work in your own words",
+   "summary copies words from the posting (\"rebate calculations and financial flows\"), say it in her own words",
+   "posting items not shown: SAP table-level validations"
+  ]
+ }
 }

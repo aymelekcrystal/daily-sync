@@ -26,5 +26,196 @@
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Sutherland",
+  "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE",
+  "domain": "enterprise applications and AI-powered workflows",
+  "tools": [
+   "Kafka",
+   "BPMN",
+   "React",
+   "Angular",
+   "JavaScript",
+   "TypeScript",
+   "Python",
+   "Java",
+   "SQL",
+   "Git",
+   "Docker",
+   "Kubernetes",
+   "Appian",
+   "Camunda",
+   "Pega",
+   "IBM"
+  ],
+  "must": [
+   "REST APIs",
+   "webhooks",
+   "JSON schemas",
+   "SQL",
+   "integration testing",
+   "regression testing",
+   "end-to-end (E2E) test plans",
+   "User Acceptance Testing",
+   "LLM-powered applications",
+   "RAG pipelines",
+   "hallucination detection",
+   "automated test suites",
+   "CI/CD pipelines",
+   "Git",
+   "Docker",
+   "Kubernetes",
+   "React",
+   "Angular",
+   "JavaScript",
+   "TypeScript",
+   "Python",
+   "Java",
+   "Kafka",
+   "distributed tracing",
+   "load testing"
+  ],
+  "nice": [
+   "Appian",
+   "Camunda",
+   "Pega",
+   "IBM",
+   "BPMN",
+   "latency/cost benchmarking",
+   "security testing",
+   "PII handling",
+   "secrets management"
+  ],
+  "requirements": [
+   "Experience: 3–5+ years of hands-on experience in software quality assurance, test automation, or SDET roles delivering complex enterprise web applications and API integrations.",
+   "API & Data Validation: Strong proficiency testing REST APIs, webhooks, and event-driven architectures, with deep hands-on ability to parse, validate, and troubleshoot complex JSON schemas, SQL databases, and cross-system data mappings.",
+   "Workflow & UI Testing: Experience testing multi-step workflows, state management, business rules, and modern frontend frameworks (React or Angular, JavaScript/TypeScript) across responsive web and mobile experiences.",
+   "AI / LLM Testing: Practical experience testing or evaluating LLM-powered applications, conversational flows, RAG pipelines, or agentic orchestrators (including hallucination detection, edge-case prompting, and output validation).",
+   "Automation & DevOps: Hands-on experience building automated test suites (e.g., using Python, Java, or TypeScript) and integrating tests into CI/CD pipelines using Git, Docker, and Kubernetes.",
+   "Observability & Debugging: Ability to trace issues through application logs, metrics, and distributed tracing to pinpoint root causes across microservices and workflow engines.",
+   "Client-Facing Collaboration: Strong communication and documentation skills, with the ability to work directly with client teams during UAT, manage shifting priorities across concurrent implementations, and clearly articulate risks to technical and business stakeholders.",
+   "Education: Bachelor’s degree in Computer Science, Information Systems, or a related technical field (or equivalent practical experience).",
+   "Platform Familiarity: Hands-on experience with low-code/BPMN/agentic orchestration platforms (e.g., Appian, Camunda, Pega, IBM).",
+   "Industry Domain Experience: Domain experience testing enterprise applications in Banking, Insurance, Financial Services, or Telecom, including familiarity with industry workflows and regulatory/compliance requirements.",
+   "AI Governance & Benchmarking: Experience with AI governance, model risk management, latency/cost benchmarking, and automated LLM evaluation frameworks.",
+   "Security & Privacy Testing: Familiarity with security testing practices around secrets management, PII handling, and access-controlled data retrieval."
+  ],
+  "alternatives": [
+   [
+    "React",
+    "Angular"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy and execution",
+    "terms": [
+     "acceptance criteria",
+     "regression",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Agentic AI and LLM evaluation",
+    "terms": [
+     "evaluation suites",
+     "tool-use accuracy",
+     "human-in-the-loop approvals"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "RAG validation",
+    "terms": [
+     "retrieval quality",
+     "chunking strategies",
+     "access-controlled retrieval"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API, data and integration testing",
+    "terms": [
+     "REST APIs",
+     "webhooks",
+     "nested JSON payloads"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cross-layer debugging and UAT",
+    "terms": [
+     "cross-layer defects",
+     "User Acceptance Testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Non-functional and security validation",
+    "terms": [
+     "load testing",
+     "role-based access control (RBAC)",
+     "audit trails"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Documentation and continuous improvement",
+    "terms": [
+     "test documentation",
+     "defect reports",
+     "quality metrics"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Automation and DevOps",
+    "terms": [
+     "automated test suites",
+     "CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Observability and debugging",
+    "terms": [
+     "distributed tracing",
+     "application logs"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Client-facing UAT collaboration",
+    "terms": [
+     "client teams",
+     "concurrent implementations"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Workflow and UI testing",
+    "terms": [
+     "multi-step workflows",
+     "state management",
+     "React or Angular"
+    ],
+    "importance": "high"
+   }
+  ],
+  "responsibilities": [
+   "own end-to-end quality validation",
+   "execute functional, integration, regression, and end-to-end (E2E) test plans",
+   "design and run evaluation suites for AI-enabled workflows",
+   "validate document ingestion, chunking strategies, and retrieval quality",
+   "validate REST APIs, webhooks, and asynchronous messaging",
+   "diagnose cross-layer defects",
+   "conduct performance, latency, and load testing",
+   "verify role-based access control (RBAC)",
+   "maintain clear test documentation, defect reports, and quality metrics",
+   "feed failure patterns and field insights back to product and engineering teams"
+  ]
+ },
+ "needsFull": true
 }

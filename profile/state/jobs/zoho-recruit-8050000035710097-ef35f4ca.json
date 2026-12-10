@@ -27,5 +27,150 @@
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Itmagination",
+  "title": "QA Engineer - AI with GCP",
+  "domain": "EdTech / Higher Education",
+  "tools": [
+   "Google Cloud Platform",
+   "GCP",
+   "LangGraph",
+   "AutoGen",
+   "Google ADK",
+   "Claude Agent SDK",
+   "BigQuery",
+   "Cloud Run",
+   "Cloud Scheduler"
+  ],
+  "must": [
+   "Agentic AI workflows",
+   "end-to-end integration testing",
+   "data validation",
+   "output validation",
+   "root cause analysis",
+   "test plans",
+   "test cases",
+   "test-case generation",
+   "human-in-the-loop review",
+   "BigQuery",
+   "Cloud Run",
+   "Cloud Scheduler",
+   "GCP services",
+   "agentic frameworks"
+  ],
+  "nice": [],
+  "requirements": [
+   "Hands-on experience testing Agentic AI workflows or AI-driven applications.",
+   "Practical experience with agentic frameworks (such as LangGraph, AutoGen, Google ADK, Claude Agent SDK, or similar).",
+   "Working knowledge of GCP services, specifically BigQuery, Cloud Run, and Cloud Scheduler.",
+   "Strong API and end-to-end integration testing skills.",
+   "Experience with data validation, reconciliation, and troubleshooting across different datasets.",
+   "Practical experience using AI tools for test-case generation and output validation.",
+   "Ability to work independently with minimal guidance, backed by strong analytical and problem-solving skills."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Agentic AI workflow testing",
+    "terms": [
+     "Agentic AI workflows",
+     "AI-driven applications"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API and E2E integration testing",
+    "terms": [
+     "API",
+     "end-to-end integration testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data accuracy and consistency checks",
+    "terms": [
+     "data accuracy",
+     "consistency"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "BigQuery and GCP services",
+    "terms": [
+     "BigQuery",
+     "GCP services"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cloud Run and Cloud Scheduler",
+    "terms": [
+     "Cloud Run",
+     "Cloud Scheduler"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Discrepancy investigation and troubleshooting",
+    "terms": [
+     "discrepancies",
+     "troubleshooting"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted test plans and test cases",
+    "terms": [
+     "test plans",
+     "test cases",
+     "human-in-the-loop review"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect identification and RCA",
+    "terms": [
+     "defects",
+     "root cause analysis"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-generated output validation",
+    "terms": [
+     "validate AI-generated outputs",
+     "output validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test result documentation",
+    "terms": [
+     "document test results"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agentic framework experience",
+    "terms": [
+     "agentic frameworks"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Independently design, execute, and troubleshoot end-to-end test scenarios",
+   "Test Agentic AI workflows and AI-driven applications within a GCP environment",
+   "Perform API and end-to-end (E2E) integration testing",
+   "Verify data accuracy and consistency across multiple datasets",
+   "Investigating discrepancies and troubleshooting failures",
+   "Leverage AI tools to generate test plans and test cases",
+   "Implementing human-in-the-loop review processes",
+   "Identify defects",
+   "Perform root cause analysis (RCA)",
+   "Document test results"
+  ]
+ },
+ "needsFull": true
 }

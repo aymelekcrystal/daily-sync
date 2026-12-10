@@ -25,5 +25,188 @@
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "UnitedHealth Group",
+  "title": "Principle Quality Engineer - Remote",
+  "domain": "Enterprise Imaging clinical solutions",
+  "tools": [
+   "SI PACS 3.0",
+   "Playwright",
+   "Selenium",
+   "Cypress",
+   "Appium",
+   "JavaScript/TypeScript",
+   "Python",
+   "Java",
+   "C#",
+   "Postman",
+   "Swagger/OpenAPI",
+   "GitHub Actions",
+   "Git",
+   "Jira",
+   "TestRail",
+   "JMeter",
+   "k6",
+   "Gatling",
+   "LoadRunner",
+   "GCP"
+  ],
+  "must": [
+   "API testing",
+   "test automation",
+   "CI/CD pipelines",
+   "Git-based workflows",
+   "Swagger/OpenAPI",
+   "REST APIs",
+   "defect/test management platforms",
+   "healthcare interoperability standards",
+   "test evidence reviews"
+  ],
+  "nice": [
+   "Playwright",
+   "JMeter",
+   "k6",
+   "Gatling",
+   "LoadRunner",
+   "GCP",
+   "performance testing tools",
+   "non-functional metric evaluation",
+   "PACS",
+   "Enterprise Imaging"
+  ],
+  "requirements": [
+   "10+ years of experience in software testing and quality engineering",
+   "3+ years in a lead, principal, or technical leadership capacity guiding other engineers",
+   "2+ years of experience working with healthcare interoperability standards, including HL7 and DICOM protocols",
+   "3+ years of hands-on test automation experience with modern frameworks (Playwright preferred, or Selenium, Cypress, Appium) using JavaScript/TypeScript, Python, Java, or C#",
+   "3+ years of hands-on API testing experience working with REST APIs, Swagger/OpenAPI specifications, and tools like Postman or code-based API test suites",
+   "Demonstrated experience leading quality engagements, test evidence reviews, and joint defect triage across organizational boundaries with external vendors or partners",
+   "Demonstrated experience using Git-based workflows, CI/CD pipelines (e.g., GitHub Actions), and defect/test management platforms (e.g., Jira, TestRail).",
+   "Proven track record of communicating technical risks and influencing cross-functional product, engineering, and leadership stakeholders without direct authority",
+   "Bachelor's degree in Computer Science, Engineering, Health Informatics, or 4+ years of equivalent quality engineering experience",
+   "5+ years of experience in the healthcare industry with solid clinical workflow knowledge (e.g., radiology, cardiology, or imaging informatics)",
+   "ISTQB or equivalent quality engineering certifications",
+   "Experience with PACS, Enterprise Imaging, or medical imaging software deployment, integration, or clinical site operations",
+   "Experience in regulated medical device/software environments (V&V, design controls, IEC 62304, ISO 13485, ISO 14971, PHI handling)",
+   "Experience with performance testing tools (e.g., JMeter, k6, Gatling, LoadRunner) and non-functional metric evaluation",
+   "Experience with cloud platforms (GCP preferred) and de-identified healthcare test data management practices",
+   "Practical experience incorporating enterprise-approved AI tools into day-to-day quality engineering workflows"
+  ],
+  "alternatives": [
+   [
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Appium"
+   ],
+   [
+    "JavaScript/TypeScript",
+    "Python",
+    "Java",
+    "C#"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Integration test strategy",
+    "terms": [
+     "integration test strategy",
+     "end-to-end quality strategy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Clinical workflow test scenarios",
+    "terms": [
+     "clinical workflow",
+     "test scenarios"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Interoperability validation",
+    "terms": [
+     "HL7",
+     "DICOM",
+     "REST APIs"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation frameworks",
+    "terms": [
+     "test automation frameworks",
+     "quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test standards and evidence traceability",
+    "terms": [
+     "integration test standards",
+     "evidence traceability"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Vendor and partner quality engagements",
+    "terms": [
+     "quality engagements",
+     "defect triage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Technical escalation and mentoring",
+    "terms": [
+     "escalation point",
+     "root-cause analysis"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Performance and non-functional analysis",
+    "terms": [
+     "non-functional test results",
+     "acceptance criteria"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "V&V and regulatory traceability",
+    "terms": [
+     "V&V",
+     "regulatory traceability matrices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "AI-assisted quality engineering",
+    "terms": [
+     "enterprise-approved AI tools",
+     "test data generation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-boundary data validation",
+    "terms": [
+     "validate data across product boundaries"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Own, evolve, and execute the integration and end-to-end quality strategy",
+   "Design and execute end-to-end clinical workflow test scenarios",
+   "Build and maintain scalable UI and API test automation frameworks",
+   "Lead quality engagements with third-party vendors and external partners",
+   "Lead verification and validation (V&V) activities",
+   "Act as the technical quality lead and escalation point",
+   "Define and uphold technical integration test standards",
+   "Interpret performance and non-functional test results"
+  ]
+ },
+ "needsFull": true
 }

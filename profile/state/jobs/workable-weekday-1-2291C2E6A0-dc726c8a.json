@@ -27,5 +27,149 @@
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Weekday AI",
+  "title": "Business Professional - Enterprise AI Agent Testing",
+  "domain": "Enterprise AI agent testing for business functions",
+  "tools": [
+   "ChatGPT",
+   "Claude",
+   "Dots",
+   "Grokbot"
+  ],
+  "must": [
+   "Enterprise AI Testing",
+   "AI Tool Usage",
+   "ChatGPT",
+   "Claude",
+   "Dots",
+   "Grokbot"
+  ],
+  "nice": [],
+  "requirements": [
+   "5+ years of professional experience in at least one business function, such as:",
+   "Familiarity with AI tools such as ChatGPT, Claude, Dots, Grokbot, or similar platforms.",
+   "Daily professional use of AI assistants, AI tools, or AI agents in work-related activities.",
+   "Recent hands-on experience in the relevant business function within the last 12 months.",
+   "Ability to evaluate business outputs objectively and identify inaccuracies or incomplete work.",
+   "Ability to carefully monitor task execution and document what happens at each stage.",
+   "Strong attention to detail and the ability to follow detailed, step-by-step instructions.",
+   "Strong analytical and problem-solving skills.",
+   "Excellent written communication skills and advanced English proficiency.",
+   "Currently based in the United States.",
+   "Business Operations",
+   "Finance and Accounting",
+   "Sales and Business Development",
+   "Marketing",
+   "Human Resources",
+   "Project Management",
+   "Procurement",
+   "Business Strategy"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Execute business tasks with AI agents",
+    "terms": [
+     "Execute realistic business tasks",
+     "AI agents"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Evaluate AI output quality",
+    "terms": [
+     "Evaluate AI-generated outputs",
+     "accuracy",
+     "completeness"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Review agent workflow sequence",
+    "terms": [
+     "Review each step of an agent's workflow",
+     "correct sequence"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Identify errors and inefficiencies",
+    "terms": [
+     "Identify errors",
+     "process inefficiencies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Score task runs",
+    "terms": [
+     "Score each task run",
+     "established evaluation criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Written feedback on agent performance",
+    "terms": [
+     "written feedback",
+     "actionable"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Familiarity with AI tools",
+    "terms": [
+     "Familiarity with AI tools",
+     "Daily professional use of AI assistants"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Compare agent performance",
+    "terms": [
+     "Compare the performance of different AI agents"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Approve, guide, or stop agents",
+    "terms": [
+     "Approve, guide, or stop AI agents",
+     "critical decision points"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Document and submit evaluations",
+    "terms": [
+     "Document task execution",
+     "designated project platform"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Monitor task execution",
+    "terms": [
+     "carefully monitor task execution",
+     "document what happens at each stage"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Execute realistic business tasks using AI agents",
+   "Evaluate AI-generated outputs for accuracy, completeness, relevance, and suitability for real-world business environments",
+   "Review each step of an agent's workflow",
+   "Approve, guide, or stop AI agents at critical decision points when necessary",
+   "Identify errors, missing information, incorrect assumptions, and process inefficiencies",
+   "Score each task run using established evaluation criteria",
+   "Provide concise, clear, and actionable written feedback on agent performance",
+   "Compare the performance of different AI agents when completing the same business task",
+   "Document task execution and submit evaluation results through the designated project platform",
+   "Complete assigned work within agreed timelines while following detailed project instructions"
+  ]
+ },
+ "needsFull": true
 }

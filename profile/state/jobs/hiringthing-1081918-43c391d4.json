@@ -1,6 +1,6 @@
 {
  "id": "hiringthing:1081918",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "hiringthing:1081918",
   "ats": "hiringthing",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:43:41.426Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/hiringthing_1081918/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Designed test scenarios from user stories and functional spe...\" repeats the phrase \"in microsoft office\"",
+   "Pendo: \"Developed Selenium Grid and TestNG suites to run regression ...\" repeats \"selenium\" from another bullet in the same job; \"selenium\" already appears in two other bullets"
+  ]
+ }
 }

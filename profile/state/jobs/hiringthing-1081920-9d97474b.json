@@ -1,6 +1,6 @@
 {
  "id": "hiringthing:1081920",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "hiringthing:1081920",
   "ats": "hiringthing",
@@ -26,6 +26,25 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:44:02.102Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/hiringthing_1081920/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design scenario sets from business requirements and function...\" copies words from the posting (\"business requirements and functional designs\"), describe the same work in your own words",
+   "Teladoc: \"Test virtual care web application workflows end to end, vali...\" does not relate to the posting",
+   "Teladoc: \"Partner with developers, product owners and business analyst...\" repeats the phrase \"before each release\"",
+   "Allstate: \"Enhanced a shared Selenium framework used by multiple produc...\" does not relate to the posting",
+   "Affirm: \"Created functional and cross browser test cases listing prec...\" repeats the phrase \"preconditions test data\"",
+   "Affirm: \"Built early UI automation in Java with Cucumber step definit...\" repeats the phrase \"cucumber step definitions\"",
+   "Teladoc: \"Research Indiana Medicaid policies and claims rules to build...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

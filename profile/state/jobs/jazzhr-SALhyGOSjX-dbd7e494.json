@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:SALhyGOSjX",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:SALhyGOSjX",
   "ats": "jazzhr",
@@ -26,6 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:46:57.496Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_SALhyGOSjX/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Develop reusable component classes and test data builders wi...\" repeats the phrase \"then review each\"",
+   "Allstate: \"Turned coverage rules and deductible limits into boundary va...\" repeats the phrase \"with github copilot\"",
+   "Pendo: \"Implemented parallel Selenium Grid and TestNG suites for cri...\" \"chatgpt\" already appears in two other bullets",
+   "Pendo: \"Automated cross browser regression tests across Chromium, Fi...\" \"claude cowork\" already appears in two other bullets; repeats the phrase \"across chromium firefox\"",
+   "summary copies words from the posting (\"experience in manual and automation testing\"), say it in her own words"
+  ]
+ }
 }

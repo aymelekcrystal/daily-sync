@@ -25,5 +25,121 @@
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Volga Partners",
+  "title": "U.S. Gov. SME - AI Evaluator | T1",
+  "domain": "U.S. Government AI content evaluation",
+  "tools": [],
+  "must": [
+   "regulatory compliance",
+   "compliance reviews",
+   "risk assessments",
+   "source validation",
+   "audits"
+  ],
+  "nice": [],
+  "requirements": [
+   "Professionals with experience in regulatory compliance, policy enforcement, risk management, and government oversight.",
+   "Professionals with experience supervising law enforcement personnel and public safety operations.",
+   "Professionals with experience managing government administration and operational services.",
+   "Professionals with experience in social services, child welfare, family support, and educational systems.",
+   "Target Experience: 0–6+ years",
+   "Language: English"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Factual accuracy review",
+    "terms": [
+     "factual accuracy",
+     "AI-generated content"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Analytical reasoning assessment",
+    "terms": [
+     "Assess Analytical Reasoning",
+     "alignment with regulations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Authoritative source validation",
+    "terms": [
+     "authoritative sources",
+     "source validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Error and inconsistency identification",
+    "terms": [
+     "Identify Errors and Inconsistencies",
+     "missing requirements"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Specialty framework application",
+    "terms": [
+     "Apply Specialty Expertise",
+     "operational standards"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Output quality review",
+    "terms": [
+     "project guidelines",
+     "scoring criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Documentation of findings",
+    "terms": [
+     "Clear documentation of findings",
+     "recommend corrections"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regulatory compliance experience",
+    "terms": [
+     "regulatory compliance",
+     "government oversight"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Compliance reviews and risk assessments",
+    "terms": [
+     "compliance reviews",
+     "risk assessments"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Independent evaluations and deadlines",
+    "terms": [
+     "Complete Independent Evaluations",
+     "meeting deadlines"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Evaluate Domain Content",
+   "Assess Analytical Reasoning",
+   "Verify Authoritative Sources",
+   "Identify Errors and Inconsistencies",
+   "Apply Specialty Expertise",
+   "Review Output Quality",
+   "Provide Structured Feedback",
+   "Complete Independent Evaluations"
+  ]
+ },
+ "needsFull": true
 }

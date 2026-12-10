@@ -1,6 +1,6 @@
 {
  "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
   "ats": "ashby",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:40:19.944Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_makai-labs_ee780391-0b0e-40a0-839a-fbe416e7faf7/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Join Scrum planning, daily standups and retrospectives with ...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Agile framework practice (key words, natural wording allowed: Scrum/Kanban), described as real QA work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Planned regression automation tasks in Scrum sprints with de...\" repeats the phrase \"developers and product\"",
+   "posting items not shown: Agile framework practice"
+  ]
+ }
 }

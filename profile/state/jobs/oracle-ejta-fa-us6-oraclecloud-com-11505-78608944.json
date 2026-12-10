@@ -1,6 +1,6 @@
 {
  "id": "oracle:ejta.fa.us6.oraclecloud.com:11505",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:ejta.fa.us6.oraclecloud.com:11505",
   "ats": "oracle",
@@ -26,6 +26,27 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:50:30.609Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_ejta_fa_us6_oraclecloud_com_11505/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Write risk based test strategies for telehealth releases, ra...\" repeats the phrase \"risk based test\"; copies words from the posting (\"write risk based test strategies\"), describe the same work in your own words; Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Investigated failed regression runs for claims web apps by s...\" repeats the phrase \"for claims web\"",
+   "Allstate: \"Validated claims API payloads in Karate, generating edge cas...\" does not relate to the posting",
+   "Pendo: \"Mapped business and technical requirements in Jira to Zephyr...\" \"selenium\" already appears in two other bullets",
+   "Pendo: \"Wrote defect reports with steps to reproduce, evidence and e...\" repeats the phrase \"environment details and\"",
+   "Allstate: \"Drafted page object methods and tested data builders from Gi...\" replace this bullet with one that shows a key posting requirement not covered yet: Defect tracking and root cause analysis (key words, natural wording allowed: Log and track defects, root cause), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: end-to-end tests",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
+   "posting items not shown: Defect tracking and root cause analysis"
+  ]
+ }
 }

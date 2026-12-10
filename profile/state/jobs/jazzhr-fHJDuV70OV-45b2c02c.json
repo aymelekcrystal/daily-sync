@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:fHJDuV70OV",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:fHJDuV70OV",
   "ats": "jazzhr",
@@ -26,6 +26,22 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:47:35.569Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_fHJDuV70OV/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate rendered AI assisted visit summaries in the UI agai...\" repeats \"playwright\" from another bullet in the same job",
+   "Allstate: \"Developed reusable Playwright scripts for frequently execute...\" \"playwright\" already appears in two other bullets; replace this bullet with one that shows a key posting requirement not covered yet: API/UI testing (key words, natural wording allowed: API/UI testing), described as real QA work in your own words",
+   "Pendo: \"Maintained test strategy and traceability matrices in Jira, ...\" repeats the phrase \"the service layer\"",
+   "posting items not shown: API/UI testing"
+  ]
+ }
 }

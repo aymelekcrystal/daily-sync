@@ -25,5 +25,166 @@
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Volga Partners",
+  "title": "Professional & Technical SME | AI Evaluator | T1",
+  "domain": "AI content evaluation in the Professional and Technical domain",
+  "tools": [
+   "PMBOK",
+   "PRINCE2"
+  ],
+  "must": [
+   "analytical reasoning",
+   "factual accuracy",
+   "authoritative references",
+   "structured feedback",
+   "standards compliance",
+   "quality standards"
+  ],
+  "nice": [
+   "PMBOK",
+   "PRINCE2",
+   "GAAP",
+   "IFRS",
+   "Agile",
+   "DevOps"
+  ],
+  "requirements": [
+   "Independently reviewed technical documentation, legal materials, financial records, or project plans.",
+   "Applied analytical reasoning to identify inaccuracies, unsupported interpretations, or missing considerations.",
+   "Conducted research using credible industry, regulatory, and professional sources.",
+   "Interpreted standards, regulations, or methodologies within their specialty.",
+   "Clearly communicated complex findings and supported conclusions with authoritative references.",
+   "Worked effectively with structured review processes, digital documentation, and detailed evaluation guidelines.",
+   "Maintained accuracy and confidentiality while meeting established deadlines.",
+   "Programming languages, software architecture, and system design",
+   "Application development, testing, debugging, and deployment",
+   "Understanding of software development methodologies (Agile, DevOps, etc.)",
+   "Knowledge of security standards, code quality, and technical documentation",
+   "Experience with databases, APIs, cloud platforms, and development tools",
+   "Legal research, statutory interpretation, and case analysis",
+   "Contract review, legal drafting, and regulatory compliance",
+   "Understanding of legal principles, procedures, and professional ethics",
+   "Knowledge of corporate, commercial, or regulatory law",
+   "Experience with legal documentation, risk assessment, and client advisory",
+   "Financial reporting, bookkeeping, and accounting standards (GAAP, IFRS)",
+   "Audit procedures, internal controls, and risk assessment",
+   "Understanding of tax regulations, compliance requirements, and financial disclosures",
+   "Knowledge of financial statements, reconciliation, and assurance practices",
+   "Experience with accounting systems, documentation review, and regulatory compliance",
+   "IT strategy, infrastructure management, and systems administration",
+   "Cybersecurity, data governance, and technology risk management",
+   "Understanding of enterprise systems, cloud architecture, and IT governance frameworks",
+   "Knowledge of technology procurement, vendor management, and compliance",
+   "Experience leading technical teams and aligning IT with business objectives",
+   "Project planning, scheduling, budgeting, and resource management",
+   "Risk management, stakeholder communication, and change control",
+   "Understanding of project management methodologies (PMBOK, Agile, PRINCE2)",
+   "Knowledge of scope management, quality assurance, and performance tracking",
+   "Experience with project documentation, reporting, and cross-functional coordination"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Evaluate domain content",
+    "terms": [
+     "factual accuracy",
+     "AI-generated content"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Assess analytical reasoning",
+    "terms": [
+     "analytical reasoning",
+     "established practices"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Verify authoritative sources",
+    "terms": [
+     "official guidance",
+     "credible references"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Identify errors and inconsistencies",
+    "terms": [
+     "inaccurate statements",
+     "unsupported interpretations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Apply specialty-specific expertise",
+    "terms": [
+     "Specialty-Specific Expertise",
+     "frameworks, standards, and practices"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Review output quality",
+    "terms": [
+     "project-specific guidelines",
+     "scoring criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Provide structured feedback",
+    "terms": [
+     "structured feedback",
+     "appropriate corrections"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Complete independent evaluations",
+    "terms": [
+     "independent evaluations",
+     "project deadlines"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Conduct research with credible sources",
+    "terms": [
+     "Conducted research",
+     "credible industry, regulatory, and professional sources"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Interpret standards and regulations",
+    "terms": [
+     "regulations",
+     "methodologies"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Work with structured review processes",
+    "terms": [
+     "structured review processes",
+     "digital documentation"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Evaluate Domain Content",
+   "Identify Errors and Inconsistencies",
+   "Assess Analytical Reasoning",
+   "Verify Authoritative Sources",
+   "Apply Specialty-Specific Expertise",
+   "Review Output Quality",
+   "Provide Structured Feedback",
+   "Complete Independent Evaluations"
+  ]
+ },
+ "needsFull": true
 }

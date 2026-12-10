@@ -1,6 +1,6 @@
 {
  "id": "breezy:marlabs:7f18a0a6f79a",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "breezy:marlabs:7f18a0a6f79a",
   "ats": "breezy",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T15:41:00.631Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_marlabs_7f18a0a6f79a/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Derived test plans from Jira requirements, maintained tracea...\" repeats the phrase \"microsoft azure for\"; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Teladoc: \"Run production readiness testing during release windows, exe...\" Teladoc needs at least 4 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }
