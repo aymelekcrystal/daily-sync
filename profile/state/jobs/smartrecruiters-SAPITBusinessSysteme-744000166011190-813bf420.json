@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
   "ats": "smartrecruiters",
@@ -24,6 +24,25 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:34:19.672Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/smartrecruiters_SAPITBusinessSysteme_744000166011190/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Developed reusable Playwright test scripts for frequently ex...\" repeats the phrase \"and billing workflows\"",
+   "Pendo: \"Implemented regression suites in Java and JavaScript for pro...\" \"java\" already appears in two other bullets; \"playwright\" already appears in two other bullets; repeats the phrase \"with page object\"",
+   "Pendo: \"Configured Selenium Grid nodes on AWS and Azure to run TestN...\" repeats the phrase \"suites in parallel\"; \"aws\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Maintained Karate feature files that check web service endpo...\" repeats the phrase \"authentication and error\"; \"gcp\" already appears in Teladoc, rewrite this bullet without it",
+   "Affirm: \"Validated payment and loan API responses in Postman, checkin...\" repeats the phrase \"status codes payload\"",
+   "summary has 66 words, needs at most 65",
+   "summary copies words from the posting (\"years of experience in test automation\"), say it in her own words"
+  ]
+ }
 }

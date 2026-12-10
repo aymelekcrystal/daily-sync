@@ -1,6 +1,6 @@
 {
  "id": "oracle:ejta.fa.us6.oraclecloud.com|CX_2001:11505",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:ejta.fa.us6.oraclecloud.com|CX_2001:11505",
   "ats": "oracle",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:02:37.783Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_ejta_fa_us6_oraclecloud_com_CX_2001_11505/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Designed test scenarios in Zephyr from requirements with pre...\" \"github copilot\" already appears in two other bullets; \"claude\" already appears in two other bullets; \"github\" already appears in two other bullets; repeats the phrase \"github copilot and\"; copies words from the posting (\"github copilot and claude to\"), describe the same work in your own words",
+   "Pendo: \"Wrote risk based test strategies with product owners for web...\" copies words from the posting (\"risk based test strategies with product\"), describe the same work in your own words",
+   "Affirm: \"Built early UI automation in Java with Selenium and Cucumber...\" \"selenium\" already appears in two other bullets"
+  ]
+ }
 }

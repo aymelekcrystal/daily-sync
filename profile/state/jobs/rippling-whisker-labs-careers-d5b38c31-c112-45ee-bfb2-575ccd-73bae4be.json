@@ -1,6 +1,6 @@
 {
  "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
   "ats": "rippling",
@@ -24,6 +24,25 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:31:15.518Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_whisker-labs-careers_d5b38c31-c112-45ee-bfb2-575ccd767928/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Reviewed GitHub Copilot suggestions for Playwright and TypeS...\" repeats the phrase \"playwright and typescript\"",
+   "Pendo: \"Implemented Playwright specs for Pendo analytics dashboards ...\" \"playwright\" already appears in two other bullets; \"github\" already appears in two other bullets",
+   "Pendo: \"Automated Karate checks for Pendo analytics endpoints on AWS...\" repeats the phrase \"for pendo analytics\"; \"aws\" already appears in Allstate, rewrite this bullet without it",
+   "Pendo: \"Validated end to end workflows from the mobile app and conne...\" repeats the phrase \"the mobile app\"",
+   "Teladoc: \"Write TestRail cases from telehealth visit requirements, dra...\" replace this bullet with one that shows a key posting requirement not covered yet: Mobile app testing (key words, natural wording allowed: iOS and Android, mobile applications), described as real QA work in your own words",
+   "must have tools not in a Pendo bullet: TypeScript",
+   "posting items not shown: Mobile app testing"
+  ]
+ }
 }

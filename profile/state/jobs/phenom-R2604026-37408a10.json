@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2604026",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:R2604026",
   "ats": "phenom",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:16:56.709Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_R2604026/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Integrate UI and API test suites into existing Jenkins pipel...\" repeats the phrase \"ui and api\"",
+   "Pendo: \"Implemented end to end tests for product analytics dashboard...\" repeats the phrase \"end to end\"",
+   "Affirm: \"Wrote Oracle SQL queries to reconcile backend loan and payme...\" \"sql\" already appears in two other bullets",
+   "summary does not reflect what the posting asks for, bring in: regression testing, end-to-end testing, SQL, test cases"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
   "ats": "paycom",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:11:00.361Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paycom_d3bcd6715ff204ebccc0fa9029dd8f03_110384/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Affirm: \"Built UI automation by converting stable manual scenarios fo...\" repeats the phrase \"and tested data\""
+  ]
+ }
 }

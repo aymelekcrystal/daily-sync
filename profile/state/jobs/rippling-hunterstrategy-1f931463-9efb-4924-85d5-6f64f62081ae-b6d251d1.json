@@ -1,6 +1,6 @@
 {
  "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
   "ats": "rippling",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:24:18.461Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_hunterstrategy_1f931463-9efb-4924-85d5-6f64f62081ae/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Affirm: \"Built early UI automation in Java and Selenium, keeping loca...\" \"selenium\" already appears in two other bullets",
+   "Allstate: \"Reviewed pull requests for automated tests in a shared Selen...\" replace this bullet with one that shows a key posting requirement not covered yet: Test schedule and entry/exit criteria (key words, natural wording allowed: test schedule, entry and exit criteria), described as real QA work in your own words",
+   "posting items not shown: Test schedule and entry/exit criteria"
+  ]
+ }
 }

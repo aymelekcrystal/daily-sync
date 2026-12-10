@@ -1,6 +1,6 @@
 {
  "id": "rippling:forbes-advisor:2975939b-87dc-49b2-bb90-117c7cad03b6",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:forbes-advisor:2975939b-87dc-49b2-bb90-117c7cad03b6",
   "ats": "rippling",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:21:43.557Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_forbes-advisor_2975939b-87dc-49b2-bb90-117c7cad03b6/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Affirm: \"Wrote functional and cross browser test cases for loan appli...\" repeats the phrase \"test cases for\""
+  ]
+ }
 }

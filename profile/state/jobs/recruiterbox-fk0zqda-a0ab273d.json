@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:fk0zqda",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "recruiterbox:fk0zqda",
   "ats": "recruiterbox",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-09T04:09:15.422Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:19:44.578Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/recruiterbox_fk0zqda/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Automated Windows Server test host provisioning with Ansible...\" repeats the phrase \"ansible and terraform\"; \"ansible\" already appears in Teladoc, rewrite this bullet without it; \"terraform\" already appears in Teladoc, rewrite this bullet without it",
+   "Teladoc: \"Maintain test documentation, change control records and rele...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"7 years of experience in\"), say it in her own words"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
   "ats": "oracle",
@@ -24,6 +24,24 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:09:27.585Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_hccz_fa_em3_oraclecloud_com_CX_1_26526/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Refactored Gherkin steps and step definitions in the shared ...\" repeats the phrase \"in pull requests\"; does not relate to the posting",
+   "Pendo: \"Implemented Cypress checks for analytics dashboards and in a...\" repeats the phrase \"before each release\"",
+   "Affirm: \"Built early UI automation in Java, converting stable manual ...\" \"selenium\" already appears in two other bullets",
+   "Teladoc: \"Review AI generated API test cases for visit and scheduling ...\" replace this bullet with one that shows a key posting requirement not covered yet: API automation (key words, natural wording allowed: API automation), described as real QA work in your own words",
+   "Teladoc: \"Lead automation framework design for Teladoc suites, keeping...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: API automation"
+  ]
+ }
 }

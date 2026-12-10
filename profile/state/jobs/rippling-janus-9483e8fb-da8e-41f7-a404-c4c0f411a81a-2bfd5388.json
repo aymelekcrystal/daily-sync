@@ -1,6 +1,6 @@
 {
  "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
   "ats": "rippling",
@@ -24,6 +24,24 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:26:49.328Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_janus_9483e8fb-da8e-41f7-a404-c4c0f411a81a/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Apply risk based test planning and QA methodologies at each ...\" uses a phrase lifted from the posting (\"QA methodologies\"), write it the way an engineer would say it",
+   "Teladoc: \"Design and execute test cases for clinician and patient work...\" repeats the phrase \"test cases for\"",
+   "Teladoc: \"Partner with developers and product owners in Agile ceremoni...\" repeats the phrase \"software development lifecycle\"; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Pendo: \"Wrote SQL statements in DBeaver and Athena to verify analyti...\" repeats the phrase \"dbeaver and athena\"",
+   "Affirm: \"Created and executed functional and cross browser tests cove...\" repeats the phrase \"preconditions test data\"",
+   "Affirm: \"Partnered with engineers and product owners through the Agil...\" repeats the phrase \"and product owners\""
+  ]
+ }
 }

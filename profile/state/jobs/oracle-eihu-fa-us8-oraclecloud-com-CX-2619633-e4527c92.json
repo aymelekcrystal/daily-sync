@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
   "ats": "oracle",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T08:59:13.645Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_eihu_fa_us8_oraclecloud_com_CX_2619633/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Integrated the smoke suite into the existing Jenkins CI/CD p...\" repeats the phrase \"existing jenkins ci\"",
+   "Pendo: \"Implemented Serenity Automation Framework suites with Seleni...\" repeats the phrase \"serenity automation framework\"; \"aws\" already appears in Teladoc, rewrite this bullet without it",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
+   "summary copies words from the posting (\"end to end regression and functional\"), say it in her own words"
+  ]
+ }
 }

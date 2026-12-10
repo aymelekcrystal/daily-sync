@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
   "ats": "paylocity",
@@ -24,6 +24,27 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-10T09:13:48.731Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_8fca7dc7-29f9-451b-9ada-8985b6311e37_4707254/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design and maintain CM utilities that automate system produc...\" copies words from the posting (\"early stages of the sdlc\"), describe the same work in your own words",
+   "Allstate: \"Applied risk based prioritization to plan regression test ex...\" repeats the phrase \"quoting and claims\"",
+   "Allstate: \"Maintained a central library of reusable test utilities and ...\" repeats \"git\" from another bullet in the same job; \"git\" already appears in two other bullets; repeats the phrase \"quoting and claims\"",
+   "Pendo: \"Translated user stories and acceptance criteria in Jira into...\" repeats the phrase \"in azure devops\"; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Pendo: \"Created test plans and organized test cases in TestRail and ...\" repeats \"jira\" from another bullet in the same job; \"jira\" already appears in two other bullets",
+   "Pendo: \"Built Power BI dashboards from GitHub pull request data and ...\" repeats \"testrail\" from another bullet in the same job; \"testrail\" already appears in two other bullets",
+   "Pendo: \"Implemented a Selenium framework for high risk workflows wit...\" \"git\" already appears in two other bullets",
+   "Teladoc: \"Write a Standard Operating Procedure for storing test artifa...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: software test management, test planning, test coverage"
+  ]
+ }
 }
