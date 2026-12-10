@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:05:03.208Z",
+ "updated": "2026-12-10T21:14:00.554Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -1105,6 +1105,16 @@
    "items": []
   },
   {
+   "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
+   "state": "posted",
+   "company": "Ad Hoc",
+   "title": "Quality Assurance Engineer III (Library of Congress)",
+   "url": "https://apply.clearcompany.com/adhoc?jobId=b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
+   "salary": "$75,000 – $110,000",
+   "resume": "profile/state/pdf/clearcompany_b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
    "id": "cornerstone:3338",
    "state": "posted",
    "company": "College of DuPage",
@@ -1122,6 +1132,16 @@
    "url": "https://jobs.dayforcehcm.com/en-US/kgs/CANDIDATEPORTAL/jobs/16862",
    "salary": "",
    "resume": "profile/state/pdf/dayforce_kgs_CANDIDATEPORTAL_16862/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
+   "state": "posted",
+   "company": "Koniag Government Services",
+   "title": "Salesforce Tester (REMOTE)",
+   "url": "https://jobs.dayforcehcm.com/en-US/kgs/CANDIDATEPORTAL/jobs/16922",
+   "salary": "",
+   "resume": "profile/state/pdf/dayforce_kgs_CANDIDATEPORTAL_16922/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
   {
@@ -1143,6 +1163,208 @@
    "salary": "$186,065 – $218,900",
    "resume": "profile/state/pdf/greenhouse_coinbase_7964406/Crystal_Aymelek_Resume.pdf",
    "items": []
+  },
+  {
+   "id": "greenhouse:datasystemsanalystsinc:5501713008",
+   "state": "posted",
+   "company": "Data Systems Analysts, Inc.",
+   "title": "Senior Test Engineer - AETC",
+   "url": "https://job-boards.greenhouse.io/datasystemsanalystsinc/jobs/5501713008",
+   "salary": "$85,000 – $95,000",
+   "resume": "profile/state/pdf/greenhouse_datasystemsanalystsinc_5501713008/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "School",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Degree",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Discipline",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Start date month",
+     "type": "select",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 13,
+     "label": "Start date year",
+     "type": "number",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 14,
+     "label": "Street Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 15,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 16,
+     "label": "State",
+     "type": "text",
+     "required": true,
+     "answer": "NC"
+    },
+    {
+     "n": 17,
+     "label": "Zip Code",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 18,
+     "label": "Are you a US Citizen?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 19,
+     "label": "Do you currently hold a U.S. government security clearance? If yes, is your U.S. government security clearance active, current, or expired?",
+     "type": "textarea",
+     "required": true,
+     "answer": "No, I do not currently hold a U.S. government security clearance, so there is no active, current, or expired clearance to report. I understand this role asks for an active DoD Secret clearance, and I would be glad to go through the government investigation process if I am eligible. I would like you to hear that from me directly rather than find it later.",
+     "drafted": true
+    },
+    {
+     "n": 20,
+     "label": "Clearance",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "What are your annual salary requirements?",
+     "type": "text",
+     "required": true,
+     "answer": "$90,000"
+    },
+    {
+     "n": 22,
+     "label": "Have you ever been convicted of a crime or violation other than a minor traffic violation? (A conviction record will not necessarily be a bar to employment. Factors such as job relations, age and time of offense, seriousness and nature of the violation and rehabilitation will be taken into account.) If yes, please explain.",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Do you plan on working more than one full time position (over-employment) with another company if you are hired at DSA Inc.? If yes, please explain.",
+     "type": "textarea",
+     "required": true,
+     "answer": "No, I do not plan to work another full time position while employed at DSA Inc. If I join, my full working time would go to the GTIMS test team. The work you describe, from designing manual and automated tests to giving customer demonstrations during Government Acceptance Testing events, needs steady attention and good communication with a remote team. My recent roles have been single full time positions where I owned QA work from requirements through reporting, and I would approach this one the same way.",
+     "drafted": true
+    },
+    {
+     "n": 24,
+     "label": "Are you a DoD civilian looking to work as a contractor immediately after leaving a contract?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "If you are an DoD civilian leaving a contract, are you able to provide an ethics opinion or confirmation of any post-employment restrictions?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 26,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 27,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 28,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
   },
   {
    "id": "greenhouse:fanaticscollectibles:4516670009",
@@ -1660,6 +1882,16 @@
    "items": []
   },
   {
+   "id": "indeed:indeed:in-04c7536ad41a86a8",
+   "state": "posted",
+   "company": "Identity Digital",
+   "title": "QA Engineer",
+   "url": "https://apply.clearcompany.com/known?jobId=807d7362-29d1-78e6-2374-13082ec091b1&source=JB-1014",
+   "salary": "$140,000 – $160,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-04c7536ad41a86a8/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
    "id": "indeed:indeed:in-d101ed5f7540a872",
    "state": "posted",
    "company": "PULSARA",
@@ -1834,6 +2066,16 @@
    "url": "https://us-careers-aon.icims.com/jobs/115141/login?mobile=false&width=940&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
    "salary": "$65,000 – $75,000",
    "resume": "profile/state/pdf/jibe_jobs_aon_com_115141/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "join:https://join.com/companies/globalapptestingcom/17010773",
+   "state": "posted",
+   "company": "Global App Testing",
+   "title": "App & Website Tester (Remote, Rhode Island) | Test Real Apps | Flexible Hours",
+   "url": "https://join.com/companies/globalapptestingcom/17010773-app-and-website-tester-remote-rhode-island-or-test-real-apps-or-flexible-hours",
+   "salary": "$16 – $28 / hour",
+   "resume": "profile/state/pdf/join_https_join_com_companies_globalapptestingcom_17010773/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
   {
@@ -2038,6 +2280,16 @@
    "items": []
   },
   {
+   "id": "manatal:L95599RY",
+   "state": "posted",
+   "company": "Nebulon Dynamics Limited",
+   "title": "Quality Assurance Engineer",
+   "url": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY",
+   "salary": "",
+   "resume": "profile/state/pdf/manatal_L95599RY/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
    "id": "manatal:X9733363",
    "state": "posted",
    "company": "24-MAG",
@@ -2118,6 +2370,26 @@
    "items": []
   },
   {
+   "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
+   "state": "posted",
+   "company": "CSpring",
+   "title": "Test Analyst",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4718567",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_8306c17e-3150-4858-8f6c-59838e3f7ed9_4718567/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718640",
+   "state": "posted",
+   "company": "Paylocity employer",
+   "title": "Automation Tester",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4718640",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_8306c17e-3150-4858-8f6c-59838e3f7ed9_4718640/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
    "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
    "state": "posted",
    "company": "Client First Technologies",
@@ -2125,6 +2397,16 @@
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4707254",
    "salary": "",
    "resume": "profile/state/pdf/paylocity_8fca7dc7-29f9-451b-9ada-8985b6311e37_4707254/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "phenom:57022",
+   "state": "posted",
+   "company": "STERIS",
+   "title": "Senior Software Development Engineer in Test (SDET)",
+   "url": "https://careers.steris.com/fr/fr/job/57022/Senior-Software-Development-Engineer-in-Test-SDET",
+   "salary": "$108,000 – $125,000",
+   "resume": "profile/state/pdf/phenom_57022/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
   {
@@ -2494,6 +2776,16 @@
    ]
   },
   {
+   "id": "smartrecruiters:EVB:744000166429059",
+   "state": "posted",
+   "company": "EVB",
+   "title": "Business Professional - Enterprise AI Agent Testing",
+   "url": "https://jobs.smartrecruiters.com/EVB/744000166429059-business-professional-enterprise-ai-agent-testing",
+   "salary": "$25 – $45 / hour",
+   "resume": "profile/state/pdf/smartrecruiters_EVB_744000166429059/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
    "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
    "state": "posted",
    "company": "SAP IT Business Systeme",
@@ -2501,6 +2793,56 @@
    "url": "https://jobs.smartrecruiters.com/SAPITBusinessSysteme/744000166011190-sap-ns2-business-data-cloud-bdc-hana-cloud-quality-engineer-",
    "salary": "",
    "resume": "profile/state/pdf/smartrecruiters_SAPITBusinessSysteme_744000166011190/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "smartrecruiters:sutherland:744000166058059",
+   "state": "posted",
+   "company": "Sutherland",
+   "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE",
+   "url": "https://jobs.smartrecruiters.com/Sutherland/744000166058059-quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote",
+   "salary": "",
+   "resume": "profile/state/pdf/smartrecruiters_sutherland_744000166058059/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "successfactors:jobs.l3harris.com:1455991300",
+   "state": "posted",
+   "company": "L3Harris Technologies, Inc.",
+   "title": "Principal, Quality Engineering- AI Lead",
+   "url": "https://jobs.l3harris.com/job/Huntsville-Principal%2C-Quality-Engineering-AI-Lead-AL-35806/1455991300/",
+   "salary": "$139,500 – $259,500",
+   "resume": "profile/state/pdf/successfactors_jobs_l3harris_com_1455991300/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
+   "state": "posted",
+   "company": "UnitedHealth Group",
+   "title": "Quality Assurance Analyst",
+   "url": "https://careers.unitedhealthgroup.com/job/la-crosse/quality-assurance-analyst/34088/101719652096",
+   "salary": "$72,800 – $130,000",
+   "resume": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_101719652096/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "talentbrew:careers.unitedhealthgroup.com:104096742288",
+   "state": "posted",
+   "company": "UnitedHealth Group",
+   "title": "Principle Quality Engineer - Remote",
+   "url": "https://careers.unitedhealthgroup.com/job/eden-prairie/principle-quality-engineer-remote/34088/104096742288",
+   "salary": "$112,700 – $193,200",
+   "resume": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_104096742288/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "workable:aretum:DCAAB5EC5E",
+   "state": "posted",
+   "company": "Aretum",
+   "title": "Quality Assurance Tester (Temporary Assignment)",
+   "url": "https://apply.workable.com/j/DCAAB5EC5E",
+   "salary": "$90,000 – $100,000",
+   "resume": "profile/state/pdf/workable_aretum_DCAAB5EC5E/Crystal_Aymelek_Resume.pdf",
    "items": []
   }
  ],
