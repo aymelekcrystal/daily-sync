@@ -1,0 +1,30 @@
+{
+ "id": "teamtailor:utorg:f65e146d-5fcd-4641-aa7a-ea1bfe6a73b2",
+ "state": "picked",
+ "job": {
+  "id": "teamtailor:utorg:f65e146d-5fcd-4641-aa7a-ea1bfe6a73b2",
+  "ats": "teamtailor",
+  "board": "teamtailor/utorg",
+  "title": "QA Tech Lead / SDET (AI-First, Crypto / Fintech)",
+  "company": "Utorg",
+  "location": "",
+  "url": "https://utorg.teamtailor.com/jobs/8793775-qa-tech-lead-sdet-ai-first-crypto-fintech",
+  "posted": "2026-11-25T10:07:50+00:00",
+  "first_seen": "2026-11-25T11:00:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Remote US (confirmed from the description)",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "## About the Role\nWe build a non-custodial crypto wallet (iOS/Android, React Native), a crypto debit card, IBAN rails, and on-chain trading products (Morpho, HyperLiquid, deBridge).\nWe ship several releases per week. We're looking for a QA Tech Lead / SDET in a Playing Lead role . You'll spend about 80% of your time hands-on: testing, writing, and maintaining automated tests. The other 20% is technical coordination for our QA team of 2 engineers: splitting release scope, setting testing approaches, and serving as the go-to person for quality decisions. There is no people management here: no hiring, no performance reviews, no 1:1s.\nYour main goal is to shrink regression time from days to hours by combining AI-assisted mobile/API automation with sharp exploratory testing of money-critical flows.\nPlease note: we are looking specifically for automation engineers. Profiles focused solely on manual testing are not a fit for this position.\n## What You Will Do:\n• Automate critical user journeys: Build and maintain fast E2E mobile tests (Maestro / Detox) and API tests (TypeScript / Playwright / Jest) in CI to replace repetitive manual regression.\n• Use AI in code, not just chat: Use Claude Code / Cursor daily to read developer PR diffs, spot edge cases before merge, generate automated tests, and analyze logs.\n• Test high-stakes crypto & Fintech flows hands-on: Verify non-custodial wallets (BIP-39 seeds, Smart Accounts / EIP-7702), cross-chain swaps, perps trading, card top-ups, SEPA IBAN transfers, and KYC/on-ramp flows across iOS, Android, and backend.\n• Coordinate release verification: Act as the technical QA anchor during releases — split testing scope with 2 QA engineers, run risk-based checks, and give fast, evidence-based Go/No-Go sign-offs without bureaucracy.\n• Own production triage: Monitor Sentry, Grafana, and Firebase; reproduce production edge cases and verify hotfixes fast.\n## What We Are Looking For\n• Hands-on automation: Proven experience writing and maintaining mobile E2E (Maestro, Detox, Appium, XCUITest, or Espresso) and API automated tests (TypeScript/JS or Python). Manual-only QA experience is not sufficient for this role.\n• Real AI-first workflow: Practical experience using Claude Code, Cursor, or similar coding agents to generate/maintain tests and inspect application code.\n• Crypto / Web3 + Fintech domain: Clear understanding of on-chain mechanics (wallets, signing, gas, RPCs, bridges, DeFi) and/or payment rails (cards, IBAN, KYC/Sumsub, 3DS).\n• Strong mobile & API debugging: Daily fluency with TestFlight, Android Studio, Xcode, Charles/Proxyman, Postman, SQL, and Git.\n• Pragmatic mindset: You focus on release speed and real financial/security risks rather than writing hundreds of manual test cases in Qase.\n• Languages: Russian and English (working proficiency).\n## Tech Stack\n• App & Backend: React Native (TypeScript), Node.js / Java, PostgreSQL.\n• QA & Automation: Maestro, Jest, Playwright, Charles, Postman, Android Studio, Xcode, TestFlight, Qase.\n• AI & Observability: Claude Code, Sentry, Grafana, Firebase.\nWhat we offer\n• Fully remote work in an agile, international team.\n• AI-first by default: a team where AI-first engineering is the norm, not an experiment, including AI-assisted testing, test generation, and coverage analysis.\n• Real influence on how the team tests, ships, and thinks about quality, plus a voice in architecture and team processes.\n• A product at real scale: millions of users and thousands of partner platforms.\n• Impact & ownership: work on high-stakes crypto and Fintech flows (transactions, swaps, custody, KYC, on/off-ramps) where accuracy, security, and compliance are essential.\n• Competitive salary based on experience, contribution, and performance.\n• Career progression with opportunities to grow into senior technical, management, or cross-functional roles.\n• Transparent feedback culture that values open dialogue, experimentation, ownership, and visible impact.\n## Recruitment process\n• Apply with your CV.\n• Application review.\n• HR interview.\n• Technical interview.\n• Final interview with the CTO & PM.\n• Offer.\nApply if you live in the product; automate what matters. This role requires hands-on test automation experience. Candidates with a manual-only QA background will not be considered.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-11T08:58:50.086Z"
+  }
+ ]
+}
