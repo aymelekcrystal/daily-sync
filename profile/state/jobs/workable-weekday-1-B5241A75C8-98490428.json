@@ -1,6 +1,6 @@
 {
  "id": "workable:weekday-1:B5241A75C8",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:weekday-1:B5241A75C8",
   "ats": "workable",
@@ -24,132 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T01:39:40.860Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Weekday AI",
-  "title": "AI Evaluation Specialist, AI Expert",
-  "domain": "LLM and AI agent evaluation for shopping and delivery scenarios",
-  "tools": [
-   "Stripe",
-   "Wise"
-  ],
-  "must": [
-   "evaluation rubrics",
-   "LLM evaluation methodologies",
-   "AI agent performance assessment",
-   "agent testing",
-   "benchmark development",
-   "grading frameworks",
-   "model assessment",
-   "AI evaluation",
-   "LLM rubric development"
-  ],
-  "nice": [],
-  "requirements": [
-   "Substantial hands-on experience designing, writing, reviewing, or validating evaluation rubrics for LLMs and AI systems.",
-   "Proven experience working on AI evaluation, model assessment, benchmark development, or agent testing projects.",
-   "Strong understanding of LLM evaluation methodologies, grading frameworks, and AI agent performance assessment.",
-   "Ability to analyze lengthy agent transcripts and identify the exact point where an error occurred.",
-   "Ability to independently validate information, identify inconsistencies, and challenge inaccurate reference answers.",
-   "Applicants must list relevant AI evaluation, LLM rubric development, or model assessment projects in their application.",
-   "Excellent analytical reasoning, attention to detail, and critical-thinking skills.",
-   "Strong written communication skills, with the ability to document evaluation decisions clearly and precisely."
-  ],
-  "alternatives": [
-   [
-    "Stripe",
-    "Wise"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Rubric review and design",
-    "terms": [
-     "grading rubrics",
-     "evaluation rubrics"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Model failure determination",
-    "terms": [
-     "model failures"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Task and reference answer validation",
-    "terms": [
-     "reference answers",
-     "task data"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agent transcript analysis",
-    "terms": [
-     "agent transcripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agent testing and benchmark work",
-    "terms": [
-     "agent testing",
-     "benchmark development"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "LLM rubric development projects",
-    "terms": [
-     "LLM rubric development"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Evaluation criteria revision",
-    "terms": [
-     "evaluation criteria"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Evidence-based evaluation notes",
-    "terms": [
-     "evidence-based explanations",
-     "evaluation decision"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Flagging unsalvageable tasks",
-    "terms": [
-     "flag them appropriately"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Compliance with evaluation guidelines",
-    "terms": [
-     "established evaluation guidelines"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "determine whether model failures are genuine",
-   "Review AI-drafted tasks, including prompts, grading rubrics, and model attempts",
-   "Analyze lengthy AI agent transcripts to identify errors, decision-making gaps, and points of failure",
-   "Revise or correct unfair, inaccurate, or ambiguous evaluation criteria",
-   "Independently verify task data and reference answers",
-   "Evaluate whether the information required to complete a task was available to the AI agent",
-   "Identify cases where valid model responses may have been incorrectly marked as failures",
-   "Assess whether rubric structure, criteria, and scoring methodology comply with established evaluation guidelines",
-   "Identify tasks that cannot be reasonably corrected or salvaged and flag them appropriately",
-   "Provide concise, evidence-based explanations and notes supporting each evaluation decision"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_weekday-1_B5241A75C8/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

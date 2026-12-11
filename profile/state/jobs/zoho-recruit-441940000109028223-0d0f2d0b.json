@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:441940000109028223",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:441940000109028223",
   "ats": "zoho_recruit",
@@ -24,167 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T01:42:01.154Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Simple Solutions",
-  "title": "Windows QA Engineer (IT Systems & Endpoint Management)",
-  "domain": "IT Systems & Endpoint Management",
-  "tools": [
-   "Windows OS",
-   "Windows 10/11",
-   "Windows Server",
-   "Microsoft Intune",
-   "Hyper-V",
-   "PowerShell",
-   "Azure"
-  ],
-  "must": [
-   "Microsoft Intune",
-   "Hyper-V",
-   "Windows OS",
-   "Windows Server",
-   "Test Planning & Execution",
-   "test plans",
-   "test cases",
-   "software packaging",
-   "root cause analysis"
-  ],
-  "nice": [
-   "PowerShell",
-   "Azure",
-   "test automation tools",
-   "scripting",
-   "vulnerability validation",
-   "patching"
-  ],
-  "requirements": [
-   "Hands-on experience with Windows OS (10/11) and Windows Server environments",
-   "Experience with Microsoft Intune or similar endpoint/device management platforms",
-   "Practical experience with Hyper-V installation, configuration, and support",
-   "Strong knowledge of software packaging, installation, and troubleshooting",
-   "Experience working with virtual machines and virtualization platforms",
-   "3–6+ years of experience in QA Engineering with strong Windows ecosystem exposure",
-   "Background in IT Helpdesk or Desktop Support environments",
-   "Solid understanding of file systems, permissions, and enterprise file management",
-   "Strong troubleshooting and root cause analysis skills",
-   "Excellent written and verbal communication skills",
-   "Experience with test automation tools or scripting (PowerShell preferred)",
-   "Familiarity with Azure-based environments and cloud-managed endpoints",
-   "Exposure to security practices, patching, and vulnerability validation",
-   "Experience in enterprise IT environments supporting multiple users/endpoints"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test plans and test cases",
-    "terms": [
-     "test plans",
-     "test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Software packaging and installation validation",
-    "terms": [
-     "software packages",
-     "installations",
-     "upgrades"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Endpoint management QA with Intune",
-    "terms": [
-     "Microsoft Intune",
-     "endpoint management"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Windows OS troubleshooting",
-    "terms": [
-     "Windows OS",
-     "Windows Server"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Hyper-V and VM setup and support",
-    "terms": [
-     "Hyper-V",
-     "virtual machines"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "File system and permissions validation",
-    "terms": [
-     "file system operations",
-     "permissions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression, functional, and system testing",
-    "terms": [
-     "regression",
-     "functional",
-     "system testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Root cause analysis",
-    "terms": [
-     "root cause analysis"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect documentation and resolution",
-    "terms": [
-     "Document defects",
-     "work with development"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Automation support",
-    "terms": [
-     "automation initiatives"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Security and patching validation",
-    "terms": [
-     "vulnerability validation",
-     "patching"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Azure cloud-managed endpoints",
-    "terms": [
-     "Azure",
-     "cloud-managed endpoints"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, and execute test plans and test cases for Windows-based applications and systems",
-   "Perform QA validation on endpoint management solutions, including Microsoft Intune deployments",
-   "Validate software packages, installations, upgrades, and configurations in Windows environments",
-   "Test and troubleshoot Windows OS issues across multiple versions (Windows 10/11, Windows Server)",
-   "Install, configure, and troubleshoot Hyper-V environments and virtual machines",
-   "Perform regression, functional, and system testing across enterprise IT workflows",
-   "Validate file system operations, permissions, and enterprise file management processes",
-   "Support and validate VM environments, including provisioning, configuration, and testing",
-   "Document defects clearly and work with development to drive resolution",
-   "Support automation initiatives where applicable to improve QA efficiency"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_441940000109028223/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

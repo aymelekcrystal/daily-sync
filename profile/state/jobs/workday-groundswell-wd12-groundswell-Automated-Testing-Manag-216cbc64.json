@@ -1,6 +1,6 @@
 {
  "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
   "ats": "workday",
@@ -24,149 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T01:41:59.462Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Groundswell",
-  "title": "Automated Testing Manager",
-  "domain": "technology integration for federal agencies",
-  "tools": [
-   "UiPath Studio",
-   "Orchestrator",
-   "Test Manager",
-   "Tosca",
-   "SAFe"
-  ],
-  "must": [
-   "UiPath Studio",
-   "Orchestrator",
-   "Test Manager",
-   "automated test cases",
-   "test plans",
-   "regression testing",
-   "performance testing",
-   "integration testing",
-   "system testing",
-   "acceptance testing",
-   "end-to-end testing",
-   "automation testing",
-   "DevOps integration"
-  ],
-  "nice": [
-   "Tosca",
-   "SAFe",
-   "ICAgile",
-   "commercial test environments"
-  ],
-  "requirements": [
-   "5+ years of relevant experience testing software applications, including system, regression, acceptance, end-to-end, performance, and automation testing.",
-   "Experience supervising a team of test specialists and managing complex, state-of-the-art test programs.",
-   "Experience translating complex program requirements into testable objectives, and analyzing and recommending test cycles, test plans, safety reviews, and detailed test objectives.",
-   "Experience in an Agile environment (e.g., SAFe, ICAgile); working knowledge of Systems Operations, Engineering, and DevOps integration.",
-   "Experience developing and maintaining automated test cases using designated test tools such as UiPath Studio, Orchestrator, and Test Manager.",
-   "Detailed familiarity with commercial test environments and operating procedures.",
-   "Relevant certification from a nationally recognized technical authority (e.g., SAFe Agile, ICAgile Certified Professional, Tosca Certified User).",
-   "IT-II Non-Critical Sensitive clearance"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Team leadership",
-    "terms": [
-     "supervise",
-     "test specialists"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test strategy ownership",
-    "terms": [
-     "test strategy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements translation",
-    "terms": [
-     "testable objectives",
-     "use cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test program design and execution",
-    "terms": [
-     "end-to-end test programs",
-     "performance"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated test development",
-    "terms": [
-     "automated test cases",
-     "UiPath Studio"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test output and defect analysis",
-    "terms": [
-     "test output",
-     "defect data"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing scope coverage",
-    "terms": [
-     "regression",
-     "integration",
-     "acceptance"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile and DevOps practice",
-    "terms": [
-     "Agile environment",
-     "DevOps integration"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Continual test process improvement",
-    "terms": [
-     "continual improvements",
-     "test cycles"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Security reviews",
-    "terms": [
-     "security reviews"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Stakeholder reporting",
-    "terms": [
-     "government stakeholders",
-     "program leadership"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Lead and supervise a team of test specialists",
-   "Develop and own the overall test strategy",
-   "Design and execute a end-to-end test programs",
-   "Translate complex program requirements into clear, testable objectives",
-   "Build and maintain automated test cases and scripts",
-   "Lead analysis of test output and defect data",
-   "Recommend and help implement continual improvements to test cycles, test plans, and security reviews"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_groundswell_wd12_groundswell_Automated-Testing-Manager_JR101086-1/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Built UiPath Studio test scripts for high risk dashboard wor...\" repeats the phrase \"test scripts for\"",
+   "Teladoc: \"Join Agile sprint refinement and planning to clarify accepta...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
- },
- "needsFull": true
+ }
 }

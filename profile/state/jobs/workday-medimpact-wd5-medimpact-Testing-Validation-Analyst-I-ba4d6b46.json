@@ -1,6 +1,6 @@
 {
  "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
   "ats": "workday",
@@ -24,170 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T01:42:21.203Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Medimpact",
-  "title": "Testing & Validation Analyst II",
-  "domain": "pharmacy benefits management and healthcare claims adjudication",
-  "tools": [
-   "SQL",
-   "Oracle",
-   "Golden 32",
-   "MS Office",
-   "Word",
-   "Excel",
-   "PowerPoint",
-   "Outlook"
-  ],
-  "must": [
-   "SQL queries",
-   "test plans",
-   "test cases",
-   "UAT",
-   "regression",
-   "integration",
-   "end-to-end testing",
-   "acceptance criteria",
-   "data validation",
-   "Oracle based platforms",
-   "Golden 32"
-  ],
-  "nice": [],
-  "requirements": [
-   "BS/BA and 3+ years’ experience or equivalent combination of education and experience",
-   "Intermediate to advanced knowledge of MS Office / Word, Excel PowerPoint, and Outlook.",
-   "Experience as an advanced user of multiple business software applications and working knowledge of key technical applications such as SQL, Oracle based platforms, and Golden 32.",
-   "Experience in SQL queries and writing test plans/ cases required.",
-   "Pharmacy Technician License or National Certification preferred but not required.",
-   "Strong knowledge of software testing methodologies (UAT, integration, regression, end-to-end testing)",
-   "Ability to design complex test scenarios, use cases, and acceptance criteria",
-   "Ability to clearly translate business requirements into testable conditions",
-   "Ability to gather and document business requirements and client specifications",
-   "Advanced ability to analyze claims adjudication results and interpret discrepancies",
-   "Strong stakeholder engagement skills across business, IT, and operations",
-   "Excellent written and verbal communication, especially for documenting test results and issues",
-   "Capability to present findings and recommendations to leadership or non-technical stakeholders",
-   "Knowledge of healthcare/Medicaid/FFS and MCO program structures",
-   "Understanding of data validation and environment promotion processes",
-   "Ability to manage multiple priorities in a fast-paced environment",
-   "Detail-oriented with a high degree of accuracy and accountability",
-   "This is an internal and external client facing position that requires excellent customer service skills and interpersonal communication skills (listening/verbal/written).",
-   "Ability to solve practical problems and deal with a variety of concrete variables in situations where only limited standardization exists.",
-   "Ability to interpret a variety of instructions furnished in written, oral, diagram, or schedule form.",
-   "Ability to apply concepts such as fractions, percentages, ratios, and proportions to practical situations.",
-   "Ability to work with mathematical concepts such as probability and statistical inference, and fundamentals of plane and solid geometry and trigonometry.",
-   "Ability to read, analyze, and interpret general business periodicals, professional journals, technical procedures, or governmental regulations."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test scenario and test case design",
-    "terms": [
-     "test scenarios",
-     "test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Claims adjudication and configuration validation",
-    "terms": [
-     "claims adjudication",
-     "configuration accuracy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Business requirements translation",
-    "terms": [
-     "business requirements",
-     "testable conditions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing methodologies",
-    "terms": [
-     "UAT",
-     "regression",
-     "end-to-end testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect and discrepancy analysis",
-    "terms": [
-     "defects",
-     "discrepancies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SQL and data validation",
-    "terms": [
-     "SQL queries",
-     "data validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Complex test plan development and mentoring",
-    "terms": [
-     "complex test plans",
-     "mentor team members"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Environment promotion",
-    "terms": [
-     "environment promotion",
-     "test environments"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test documentation and reporting",
-    "terms": [
-     "detailed documentation",
-     "test results"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Benefit change request validation",
-    "terms": [
-     "benefit change requests",
-     "customer satisfaction"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Continuous quality improvement",
-    "terms": [
-     "continuous quality improvement",
-     "testing efficiency"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Healthcare program knowledge",
-    "terms": [
-     "MCO program structures"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "validate design objectives, processes, and procedures",
-   "Design, standardize, and maintain testing scenarios",
-   "Execute testing scenarios and analyze claims adjudication outcomes",
-   "Validate adjudication configurations",
-   "Collaborate with business partners and cross-functional teams",
-   "Support and mentor team members",
-   "Ensure high levels of customer satisfaction",
-   "Contribute to continuous quality improvement"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_medimpact_wd5_medimpact_Testing---Validation-Analyst-II_JR102553/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Develop Playwright page object methods and test data helpers...\" repeats \"typescript\" from another bullet in the same job; repeats \"playwright\" from another bullet in the same job",
+   "Affirm: \"Created and executed functional and cross browser test cases...\" repeats the phrase \"test cases for\"",
+   "Teladoc: \"Partner with development, product and QA during backlog refi...\" replace this bullet with one that shows a key posting requirement not covered yet: Complex test plan development and mentoring (key words, natural wording allowed: complex test plans), described as real QA work in your own words",
+   "posting items not shown: Complex test plan development and mentoring"
   ]
- },
- "needsFull": true
+ }
 }

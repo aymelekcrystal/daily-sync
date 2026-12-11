@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:564677000025251248",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:564677000025251248",
   "ats": "zoho_recruit",
@@ -24,186 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-09T08:53:12.237Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T01:42:52.029Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "ePATHUSA Inc",
-  "title": "Senior Quality Assurance Analyst",
-  "domain": "Data validation, ETL and analytics reporting",
-  "tools": [
-   "Power BI",
-   "Databricks",
-   "Azure Synapse Analytics",
-   "Azure DevOps",
-   "Oracle Database",
-   "Oracle SQL Developer",
-   "Oracle SQL",
-   "SQL"
-  ],
-  "must": [
-   "Power BI",
-   "Azure DevOps",
-   "Databricks",
-   "Azure Synapse Analytics",
-   "test plans",
-   "test cases",
-   "test scripts",
-   "source-to-target validation",
-   "data reconciliation",
-   "data quality testing",
-   "regression testing",
-   "system integration testing",
-   "performance testing",
-   "accessibility testing",
-   "functional testing"
-  ],
-  "nice": [
-   "Advanced SQL Query Development",
-   "Advanced Oracle SQL",
-   "Oracle SQL Developer",
-   "Oracle Database Testing",
-   "ETL Testing",
-   "Data Migration Validation",
-   "Power BI Testing",
-   "Analytics Platform Testing",
-   "Test Planning",
-   "Test Case Development",
-   "Defect Management",
-   "Data Governance",
-   "Data Lineage",
-   "Agile"
-  ],
-  "requirements": [
-   "(5) or more years of Quality Assurance experience.",
-   "(2) yrs or more testing of Data Analytics & Reporting",
-   "Experience in Advanced SQL Query Development and Data Validation",
-   "Experience in ETL Testing and Data Migration Validation",
-   "Experience in Data Warehouse, Data Lake, or Analytics Platform Testing",
-   "Experience in Power BI Testing and Reporting Validation",
-   "Experience in Agile and Azure DevOps Experience",
-   "At least 2 years of professional experience specifically within corrections, criminal justice, or public safety.",
-   "Oracle Database Testing Experience",
-   "Advanced Oracle SQL and Oracle SQL Developer Experience",
-   "Databricks Experience",
-   "Azure Synapse Analytics Experience",
-   "Power BI Reporting Validation Experience",
-   "Data Governance and Data Lineage Knowledge",
-   "Experience in Test Planning, Test Case Development, and Defect Management"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Data migration and ETL testing",
-    "terms": [
-     "ETL processes",
-     "data migration",
-     "source-to-target validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Data reconciliation and quality",
-    "terms": [
-     "data reconciliation",
-     "data quality testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Transformation and lineage validation",
-    "terms": [
-     "data transformations",
-     "business rules",
-     "data lineage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Power BI and analytics validation",
-    "terms": [
-     "Power BI",
-     "reporting accuracy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Accessibility testing",
-    "terms": [
-     "accessibility",
-     "screen-reader compatibility",
-     "color contrast"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, regression and performance testing",
-    "terms": [
-     "regression testing",
-     "performance testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect management in Azure DevOps",
-    "terms": [
-     "Azure DevOps",
-     "defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and test cases",
-    "terms": [
-     "test plans",
-     "test cases",
-     "test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Release risk recommendations",
-    "terms": [
-     "release readiness",
-     "project risks"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "QA standards and documentation",
-    "terms": [
-     "QA standards",
-     "test summary reports"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Agile ceremonies",
-    "terms": [
-     "sprint planning",
-     "retrospectives"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Defect fix validation with developers",
-    "terms": [
-     "defect fixes",
-     "retesting efforts"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Develop and execute test plans, test cases, and test scripts",
-   "Perform source-to-target validation, data reconciliation, data comparison, and data quality testing",
-   "Perform testing and validation of Power BI dashboards, reports, Databricks solutions, Azure Synapse environments, and Data Lake repositories",
-   "Perform functional, regression, system integration, accessibility, and performance testing",
-   "Identify, document, track, and support resolution of defects using Azure DevOps",
-   "Analyze testing results and provide recommendations regarding project risks, quality concerns, and release readiness",
-   "Validate data transformations, business rules, data lineage, and data integrity across multiple data sources and repositories",
-   "Create and maintain QA standards, testing procedures, test documentation, reference materials, and test summary reports",
-   "Participate in Agile ceremonies including sprint planning, daily standups, sprint reviews, and retrospectives"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_564677000025251248/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Developed row count and aggregate checks on Azure Synapse An...\" repeats the phrase \"azure synapse analytics\"; CI/CD must be integrating tests into existing pipelines, not building pipelines; \"azure\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "Affirm: \"Queried Oracle databases with joins and aggregate checks to ...\" repeats the phrase \"and aggregate checks\""
   ]
- },
- "needsFull": true
+ }
 }

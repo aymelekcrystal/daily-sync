@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:814393000004063071",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:814393000004063071",
   "ats": "zoho_recruit",
@@ -26,192 +26,27 @@
   {
    "state": "picked",
    "at": "2026-12-10T15:37:02.302Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T01:46:12.201Z",
+   "note": "8 model calls"
   }
  ],
- "analysis": {
-  "company": "Air InfoSec, LLC",
-  "title": "QA Tester (Salesforce)",
-  "domain": "Salesforce platforms and mainframe transformation for Railroad Commission of Texas",
-  "tools": [
-   "Salesforce",
-   "Salesforce Experience Cloud",
-   "Oracle",
-   "SQL",
-   "Informatica",
-   "Java",
-   ".NET",
-   "JIRA",
-   "MS Office suite of products",
-   "Selenium WebDriver",
-   "TestNG",
-   "Cucumber",
-   "MuleSoft",
-   "Box",
-   "Neubus/NeuDocs"
-  ],
-  "must": [
-   "JIRA",
-   "Salesforce",
-   "Salesforce Experience Cloud",
-   "Oracle/SQL queries",
-   "smoke testing",
-   "regression testing",
-   "black box testing",
-   "white box testing",
-   "manual and automation testing",
-   "test plans",
-   "test cases",
-   "test procedures"
-  ],
-  "nice": [
-   "advanced UI test automation",
-   "Java",
-   "Selenium WebDriver",
-   "TestNG",
-   "Cucumber",
-   "database queries",
-   "MuleSoft",
-   "Box",
-   "Neubus/NeuDocs",
-   "Agile environment"
-  ],
-  "requirements": [
-   "8 years of strong interpersonal, problem solving, collaborative, analytical, and written, verbal, and presentation communication skills in English (specifically technical writing), and well versed with the MS Office suite of products.",
-   "8 years of strong analysis experience and expertise in assessing Production Support issues to determine Root Cause and document items needed for data or system correction.",
-   "8 years of knowledge of Software Quality Assurance or Software Engineering Methodologies.",
-   "8 years of experience writing, revising, and verifying quality standards and test procedures (including test plans and test cases).",
-   "8 years of experience reviewing and interpreting business requirements and design specifications and translating them into test procedures.",
-   "8 years of understanding of the System Development Life Cycle (SDLC).",
-   "8 years of working experience using JIRA (creating stories, test cases, test execution, and JIRA reports).",
-   "8 years of skill in smoke testing, regression testing, black box testing, white box testing, and manual and automation testing, with experience demonstrating advanced-level use of Oracle/SQL queries.",
-   "6 years of working experience with Salesforce and Salesforce Experience Cloud projects.",
-   "8 years of experience working in an Agile environment.",
-   "5 years of advanced UI test automation experience using Java, Selenium WebDriver, TestNG, and Cucumber, plus experience testing web applications and current web technologies.",
-   "6 years of familiarity with database queries and the ability to create input data and verify data updates.",
-   "6 years of experience with process improvement strategies and methodologies.",
-   "6 years of proven ability to lead change and design more efficient processes.",
-   "6 years of experience in the Oil and Gas industry as well as general compliance and enforcement related projects as a Business Analyst.",
-   "6 years of proven ability to work compatibly within multifaceted teams, resolve conflict, and deal with challenging situations.",
-   "6 years: Bachelor's degree in Computer Science, Business Administration, or a related discipline, or equivalent work experience.",
-   "5 years of experience working with MuleSoft, Box, and Neubus/NeuDocs.",
-   "Candidates selected for interview may be required to undergo a criminal background check and drug screening."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Regression, integration, system, and end-to-end testing",
-    "terms": [
-     "regression",
-     "integration",
-     "system",
-     "end-to-end testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "ADA accessibility testing",
-    "terms": [
-     "ADA accessibility testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test artifacts",
-    "terms": [
-     "test cases",
-     "test plans",
-     "test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements and design review",
-    "terms": [
-     "software requirements",
-     "design specifications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Database and ETL verification",
-    "terms": [
-     "transactional database verification",
-     "Informatica",
-     "ETL"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Production issue root cause analysis",
-    "terms": [
-     "root cause",
-     "production issues"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Legacy and application verification",
-    "terms": [
-     "legacy mainframe applications",
-     ".NET",
-     "Java"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Smoke, black box, and white box testing",
-    "terms": [
-     "smoke testing",
-     "black box testing",
-     "white box testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test execution",
-    "terms": [
-     "test execution"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Process improvement and automation",
-    "terms": [
-     "process improvement strategies",
-     "automate processing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "JIRA stories and reports",
-    "terms": [
-     "JIRA reports",
-     "creating stories"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "UI test automation",
-    "terms": [
-     "UI test automation",
-     "Selenium WebDriver",
-     "TestNG",
-     "Cucumber"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Perform verification and validation across multiple test streams",
-   "Develop Quality Assurance (QA) artifacts such as test cases, test plans, and test scripts",
-   "Perform regression, integration, system, and end-to-end testing of Salesforce functionality",
-   "Complete ADA accessibility testing across Salesforce applications and integrations",
-   "Perform transactional database verification, including Informatica code and data ETL verification",
-   "Analyze production issues to identify root cause and document items needed for data or system correction",
-   "Verify data reporting systems, legacy mainframe applications, and applications written in Java and .NET",
-   "Prepare for and complete test execution activities with large teams or as the only tester",
-   "Analyze user requirements, procedures, and problems to identify improvements, automate processing, or improve existing systems"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_814393000004063071/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Own test execution for a release as the sole tester on the t...\" repeats \"jira\" from another bullet in the same job; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Pendo: \"Reviewed requirements and designed JIRA test cases for Sales...\" \"jira\" already appears in two other bullets; repeats the phrase \"salesforce experience cloud\"",
+   "Pendo: \"Tested Salesforce community pages and the data sync into ana...\" repeats \"salesforce\" from another bullet in the same job; \"salesforce\" already appears in two other bullets; repeats the phrase \"with oracle queries\"",
+   "Pendo: \"Wrote test plans and ran smoke tests on each build of the an...\" repeats the phrase \"plus white box\"",
+   "Affirm: \"Created and executed functional and cross browser test cases...\" repeats the phrase \"test cases for\"",
+   "Affirm: \"Built early UI tests from stable manual scenarios using Page...\" repeats the phrase \"using page object\"",
+   "Allstate: \"Enhanced a shared framework used by multiple product teams, ...\" replace this bullet with one that shows a key posting requirement not covered yet: Requirements and design review (key words, natural wording allowed: software requirements, design specifications), described as real QA work in your own words",
+   "summary copies words from the posting (\"applications integrations and data systems\"), say it in her own words",
+   "posting items not shown: Requirements and design review"
   ]
- },
- "needsFull": true
+ }
 }
