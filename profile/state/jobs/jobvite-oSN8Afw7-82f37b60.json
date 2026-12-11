@@ -1,6 +1,6 @@
 {
  "id": "jobvite:oSN8Afw7",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jobvite:oSN8Afw7",
   "ats": "jobvite",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-11T09:11:30.741Z",
    "note": "manual: this site is not automated yet"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-11T09:13:16.280Z"
   }
  ],
  "tailor": {
@@ -52,5 +56,9 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796980396.114419"
  }
 }
