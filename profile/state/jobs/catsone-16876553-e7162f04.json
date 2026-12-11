@@ -1,6 +1,6 @@
 {
  "id": "catsone:16876553",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "catsone:16876553",
   "ats": "catsone",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:02:33.893Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/catsone_16876553/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Review GitHub Copilot suggestions when writing Playwright an...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Hands-on Medidata Rave testing or validation (key words, natural wording allowed: Hands-on experience, validating Medidata Rave), described as real QA work in your own words",
+   "Allstate: \"Executed hands on validation of Medidata Rave study builds, ...\" repeats the phrase \"and calculated values\"; copies words from the posting (\"of medidata rave study builds\"), describe the same work in your own words",
+   "Pendo: \"Implemented user acceptance test cases in Medidata Rave agai...\" \"medidata rave\" already appears in two other bullets; repeats the phrase \"in medidata rave\"; \"gcp\" already appears in Teladoc, rewrite this bullet without it",
+   "summary does not reflect what the posting asks for, bring in: defect management",
+   "posting items not shown: Hands-on Medidata Rave testing or validation"
+  ]
+ }
 }

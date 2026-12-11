@@ -1,6 +1,6 @@
 {
  "id": "jobvite:oSN8Afw7",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jobvite:oSN8Afw7",
   "ats": "jobvite",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:11:29.057Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jobvite_oSN8Afw7/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Connected smoke and regression suites to existing deployment...\" repeats the phrase \"policy and claims\"",
+   "Pendo: \"Established an NUnit framework in C# for high risk workflows...\" repeats the phrase \"page objects and\""
+  ]
+ }
 }

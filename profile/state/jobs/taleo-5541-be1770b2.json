@@ -26,5 +26,108 @@
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "GATEWAYVENT",
+  "title": "Senior Quality Engineer (5541)",
+  "domain": "Federal government contractor engineering quality",
+  "tools": [
+   "OPUS Suite"
+  ],
+  "must": [
+   "OPUS Suite"
+  ],
+  "nice": [],
+  "requirements": [
+   "Required Experience: 2+ years of modeling experience using OPUS Suite software",
+   "Security Clearance Required: Secret",
+   "Desired Experience: 7+ years in a related position",
+   "Desired Education: Baccalaureate degree in Mechanical or Electrical Engineering"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Technical data package review",
+    "terms": [
+     "technical data packages",
+     "engineering standards"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Engineering and technical referrals",
+    "terms": [
+     "technical referrals",
+     "established processes"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality control / assurance systems",
+    "terms": [
+     "quality control / assurance systems",
+     "design and implementation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Technical data and provisioning packages",
+    "terms": [
+     "technical manuals",
+     "provisioning packages",
+     "validate"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Readiness Based Sparing models",
+    "terms": [
+     "Readiness Based Sparing (RBS) models",
+     "performance data"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "OPUS Suite modeling",
+    "terms": [
+     "modeling experience",
+     "OPUS Suite software"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Complicated engineering tasks",
+    "terms": [
+     "complicated engineering related tasks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Leading junior contractor employees",
+    "terms": [
+     "lead and direct",
+     "junior contractor employees"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Security clearance",
+    "terms": [
+     "Security Clearance Required",
+     "Secret"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Review technical data packages for adherence to engineering standards",
+   "Review engineering and technical referrals in accordance with established processes",
+   "Assist with the design and implementation of quality control / assurance systems",
+   "Review, validate and develop technical data, technical manuals and provisioning packages",
+   "Review performance data and developed Readiness Based Sparing (RBS) models",
+   "Performs a variety of complicated engineering related tasks",
+   "May lead and direct the work of more junior contractor employees"
+  ]
+ },
+ "needsFull": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:74mu12fD8n",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:74mu12fD8n",
   "ats": "jazzhr",
@@ -25,6 +25,19 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:02:20.767Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_74mu12fD8n/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Automated regression and smoke test runs in CI/CD builds wit...\" repeats the phrase \"for each release\""
+  ]
+ }
 }

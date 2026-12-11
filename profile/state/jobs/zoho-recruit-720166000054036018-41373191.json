@@ -26,5 +26,182 @@
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Embracesoftwareinc",
+  "title": "Senior QA Automation Engineer",
+  "domain": "Emergency Department Information Systems (EDIS) SaaS for healthcare",
+  "tools": [
+   "Playwright",
+   "TypeScript",
+   "axe-core",
+   "Pact",
+   "Locust",
+   "k6",
+   "OWASP ZAP",
+   "Claude Code",
+   "GitHub Copilot",
+   "Cursor",
+   "Promptfoo",
+   "DeepEval",
+   "Ragas",
+   "Langfuse",
+   "LangSmith",
+   "Allure",
+   "Synthea"
+  ],
+  "must": [
+   "test automation",
+   "risk-based testing",
+   "test design techniques",
+   "QA methodologies",
+   "Playwright",
+   "TypeScript",
+   "API testing",
+   "contract testing",
+   "CI/CD pipelines",
+   "test plans",
+   "quality gates",
+   "exploratory testing",
+   "automated accessibility checks"
+  ],
+  "nice": [
+   "AI coding agents",
+   "Playwright MCP",
+   "LLM evaluation frameworks",
+   "Locust",
+   "k6",
+   "OWASP ZAP",
+   "Pact",
+   "axe-core",
+   "Allure",
+   "Langfuse",
+   "LangSmith",
+   "Synthea",
+   "visual regression"
+  ],
+  "requirements": [
+   "Experience: 5+ years of professional QA or software testing experience, including at least 3 years building test automation, ideally in a SaaS or web application environment.",
+   "QA foundations: Solid understanding of QA methodologies, risk-based testing, test design techniques, and software development life cycles."
+  ],
+  "alternatives": [
+   [
+    "Locust",
+    "k6"
+   ],
+   [
+    "Langfuse",
+    "LangSmith"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "QA strategy and quality gates",
+    "terms": [
+     "test plans",
+     "quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "QA tech stack architecture",
+    "terms": [
+     "architecture decision records"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test framework build and coverage",
+    "terms": [
+     "test frameworks",
+     "automated coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Performance and reliability testing",
+    "terms": [
+     "load, stress, and soak tests",
+     "performance baselines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD quality",
+    "terms": [
+     "CI/CD pipelines",
+     "parallel execution"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect root-cause analysis",
+    "terms": [
+     "root-cause analysis"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Exploratory testing",
+    "terms": [
+     "exploratory testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "AI feature evaluation",
+    "terms": [
+     "evaluation frameworks",
+     "golden datasets"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI safety and guardrails",
+    "terms": [
+     "hallucination",
+     "PHI leakage",
+     "prompt injection"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Security and compliance",
+    "terms": [
+     "HIPAA",
+     "no real PHI"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality metrics reporting",
+    "terms": [
+     "escaped defects",
+     "flakiness",
+     "test cycle time"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Synthetic test data",
+    "terms": [
+     "synthetic patient records"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Lead QA strategy",
+   "Architect the QA tech stack",
+   "Build automation and expand coverage",
+   "Performance and reliability",
+   "Own CI/CD quality",
+   "Defect management",
+   "Exploratory testing",
+   "Agile partnership",
+   "Quality advocacy",
+   "Security and compliance"
+  ]
+ },
+ "needsFull": true
 }

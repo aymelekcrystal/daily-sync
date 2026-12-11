@@ -25,5 +25,161 @@
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Vexcash AG",
+  "title": "Freelancer Quality Assurance Manager C# .NET (all genders)",
+  "domain": "online short-term loans",
+  "tools": [
+   "C#",
+   ".NET",
+   "Postman",
+   "NUnit",
+   "xUnit",
+   "MSTest",
+   "Azure DevOps"
+  ],
+  "must": [
+   "automated UI test scripts",
+   "C# and .NET",
+   "API testing",
+   "automated API tests",
+   "RESTful web services",
+   "Postman",
+   "NUnit",
+   "xUnit",
+   "MSTest",
+   "Azure DevOps CI/CD pipelines",
+   "Azure DevOps",
+   "end-to-end testing",
+   "Page Object Model (POM)",
+   "automated testing frameworks"
+  ],
+  "nice": [],
+  "requirements": [
+   "Develop automated UI test scripts using C# and .NET.",
+   "Create, maintain and improve automated testing frameworks.",
+   "Implement Page Object Model (POM) design patterns to ensure reusable and maintainable test code.",
+   "Develop and execute automated API tests for RESTful web services using C# and .NET.",
+   "Perform API testing using Postman and automated testing frameworks.",
+   "Validate API requests, responses, HTTP status codes, JSON payloads and data integrity.",
+   "Use NUnit, xUnit or MSTest for automated test execution.",
+   "Automate functional, regression, integration and end-to-end testing.",
+   "Integrate automated UI and API tests into Azure DevOps CI/CD pipelines.",
+   "Execute automated test suites and analyse test results.",
+   "Collaborate with C#/.NET developers to investigate and resolve UI, API and application-related defects.",
+   "Maintain test documentation, test cases and automation scripts."
+  ],
+  "alternatives": [
+   [
+    "NUnit",
+    "xUnit",
+    "MSTest"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "UI test automation",
+    "terms": [
+     "automated UI test scripts",
+     "C# and .NET"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test framework build and maintenance",
+    "terms": [
+     "automated testing frameworks",
+     "Page Object Model (POM)"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API test automation",
+    "terms": [
+     "automated API tests",
+     "RESTful web services"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API testing with Postman",
+    "terms": [
+     "Perform API testing",
+     "Postman"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API response validation",
+    "terms": [
+     "HTTP status codes",
+     "JSON payloads",
+     "data integrity"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional, regression, integration and end-to-end testing",
+    "terms": [
+     "functional",
+     "regression",
+     "integration",
+     "end-to-end testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test execution with unit test frameworks",
+    "terms": [
+     "NUnit",
+     "xUnit",
+     "MSTest"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD pipeline integration",
+    "terms": [
+     "Azure DevOps CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test result analysis",
+    "terms": [
+     "test results"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Defect investigation with developers",
+    "terms": [
+     "defects",
+     "C#/.NET developers"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test documentation",
+    "terms": [
+     "test documentation",
+     "test cases"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Develop automated UI test scripts using C# and .NET",
+   "Develop and execute automated API tests for RESTful web services using C# and .NET",
+   "Create, maintain and improve automated testing frameworks",
+   "Implement Page Object Model (POM) design patterns",
+   "Perform API testing using Postman",
+   "Validate API requests, responses, HTTP status codes, JSON payloads and data integrity",
+   "Integrate automated UI and API tests into Azure DevOps CI/CD pipelines",
+   "Automate functional, regression, integration and end-to-end testing",
+   "Collaborate with C#/.NET developers to investigate and resolve UI, API and application-related defects"
+  ]
+ },
+ "needsFull": true
 }

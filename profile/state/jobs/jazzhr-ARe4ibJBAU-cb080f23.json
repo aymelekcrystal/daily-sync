@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:ARe4ibJBAU",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:ARe4ibJBAU",
   "ats": "jazzhr",
@@ -25,6 +25,17 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:04:02.545Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_ARe4ibJBAU/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

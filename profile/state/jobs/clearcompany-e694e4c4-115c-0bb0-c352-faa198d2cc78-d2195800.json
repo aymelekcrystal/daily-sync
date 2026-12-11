@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:e694e4c4-115c-0bb0-c352-faa198d2cc78",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "clearcompany:e694e4c4-115c-0bb0-c352-faa198d2cc78",
   "ats": "clearcompany",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:01:48.924Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/clearcompany_e694e4c4-115c-0bb0-c352-faa198d2cc78/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Reviewed GitHub Copilot generated Gherkin scenarios for clai...\" repeats the phrase \"evidence based rationales\"",
+   "Allstate: \"Checked claim summaries produced by a language model against...\" replace this bullet with one that shows a key posting requirement not covered yet: Identify issues in AI-generated content (key words, natural wording allowed: AI-generated content, completeness issues), described as real QA work in your own words",
+   "Allstate: \"Investigated flaky tests in the claims suite by using an AI ...\" replace this bullet with one that shows a key posting requirement not covered yet: Consistent application of criteria (key words, natural wording allowed: Apply evaluation criteria consistently), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: rubric-based content evaluation",
+   "posting items not shown: Identify issues in AI-generated content, Consistent application of criteria"
+  ]
+ }
 }

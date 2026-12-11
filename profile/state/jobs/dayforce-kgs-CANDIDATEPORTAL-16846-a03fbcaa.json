@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16846",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16846",
   "ats": "dayforce",
@@ -25,6 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:02:47.290Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/dayforce_kgs_CANDIDATEPORTAL_16846/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Validated policy endorsement and billing workflows by compar...\" replace this bullet with one that shows a key posting requirement not covered yet: Workflow and database validation (key words, natural wording allowed: detailed validation, Azure SQL database integrity), described as real QA work in your own words",
+   "Pendo: \"Tested React dashboard and reporting features from Jira requ...\" \"azure\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
+   "posting items not shown: Workflow and database validation"
+  ]
+ }
 }

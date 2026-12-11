@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:QDbqZ2HF0l",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:QDbqZ2HF0l",
   "ats": "jazzhr",
@@ -25,6 +25,23 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:05:21.140Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_QDbqZ2HF0l/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tuned JDBC based reconciliation queries for claims and polic...\" does not relate to the posting",
+   "Allstate: \"Connected smoke and regression suites to the release process...\" does not relate to the posting",
+   "Pendo: \"Wrote Python scripts to validate ETL loads of analytics even...\" repeats the phrase \"source to target\"",
+   "Pendo: \"Integrated regression stages into GitLab CI pipelines, keepi...\" repeats the phrase \"under version control\"",
+   "summary does not reflect what the posting asks for, bring in: SQL"
+  ]
+ }
 }

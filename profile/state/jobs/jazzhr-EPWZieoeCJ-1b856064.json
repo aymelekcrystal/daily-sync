@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:EPWZieoeCJ",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:EPWZieoeCJ",
   "ats": "jazzhr",
@@ -25,6 +25,23 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:05:46.655Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_EPWZieoeCJ/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Automate Postman and REST Assured API checks for visit and p...\" repeats \"api\" from another bullet in the same job",
+   "Pendo: \"Reviewed business and technical requirements for analytics p...\" \"api\" already appears in two other bullets",
+   "Pendo: \"Built REST Assured tests validating status codes, response p...\" repeats the phrase \"jenkins ci cd\"",
+   "Allstate: \"Drafted reusable test scripts for frequently run claims work...\" replace this bullet with one that shows a key posting requirement not covered yet: CI/CD integration (key words, natural wording allowed: CI/CD integration), described as real QA work in your own words",
+   "posting items not shown: CI/CD integration"
+  ]
+ }
 }

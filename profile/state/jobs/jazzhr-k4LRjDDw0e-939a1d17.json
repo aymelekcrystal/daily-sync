@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:k4LRjDDw0e",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:k4LRjDDw0e",
   "ats": "jazzhr",
@@ -25,6 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:08:47.972Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_k4LRjDDw0e/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Designed test coverage for analytics release features from J...\" repeats the phrase \"test coverage for\"; \"kubernetes\" already appears in Teladoc, rewrite this bullet without it",
+   "Affirm: \"Automated stable manual scenarios as early UI tests in Java ...\" repeats the phrase \"page object model\"",
+   "summary copies words from the posting (\"cloud native test automation engineer\"), say it in her own words"
+  ]
+ }
 }

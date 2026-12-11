@@ -26,5 +26,141 @@
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Bright Vision Technologies",
+  "title": "Software Compliance Test Analyst",
+  "domain": "software quality engineering and release assurance",
+  "tools": [],
+  "must": [
+   "test strategy",
+   "automation frameworks",
+   "API/UI testing",
+   "CI/CD",
+   "defect management",
+   "test data",
+   "quality metrics",
+   "version control"
+  ],
+  "nice": [
+   "cloud platforms",
+   "automation"
+  ],
+  "requirements": [
+   "Hands-on experience with test strategy, automation frameworks, API/UI testing, CI/CD, defect management, test data and quality metrics.",
+   "Typically 8+ years of relevant professional experience; exact requirement must align with the approved requisition.",
+   "Experience delivering, supporting or improving production systems or business processes relevant to the position.",
+   "Strong analytical and problem-solving skills, with the ability to investigate issues and communicate findings clearly.",
+   "Working knowledge of documentation, version control or change management, testing and structured delivery practices as relevant to the role.",
+   "Ability to collaborate with technical and non-technical stakeholders in an Agile or iterative environment.",
+   "Experience with cloud platforms, automation, CI/CD and modern engineering or delivery practices relevant to the project.",
+   "Experience working in enterprise environments with security, governance, availability or regulatory requirements.",
+   "Relevant professional certifications, advanced training or demonstrable project experience in the role's technology area."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test strategy and risk-based testing",
+    "terms": [
+     "test strategy",
+     "risk-based testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation",
+    "terms": [
+     "automation frameworks",
+     "automated test coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API and UI testing",
+    "terms": [
+     "API/UI testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional, integration and regression testing",
+    "terms": [
+     "functional",
+     "integration",
+     "regression"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD integration",
+    "terms": [
+     "CI/CD integration"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect management and root cause analysis",
+    "terms": [
+     "defect management",
+     "root causes"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test data",
+    "terms": [
+     "test data"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality metrics and traceability",
+    "terms": [
+     "quality metrics",
+     "traceability"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Reusable test assets",
+    "terms": [
+     "reusable test assets"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test evidence and documentation",
+    "terms": [
+     "test evidence",
+     "documentation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Version control and change management",
+    "terms": [
+     "version control",
+     "change management"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-functional collaboration in Agile",
+    "terms": [
+     "cross-functional teams",
+     "Agile"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Create and execute risk-based functional, integration, regression, API, performance or automated test coverage",
+   "Maintain reusable test assets, CI/CD integration, traceability and actionable quality metrics",
+   "Troubleshoot defects and production issues; identify root causes and coordinate corrective actions",
+   "Translate business and technical requirements into implementation plans, user stories, configurations, code or test scenarios",
+   "Design, configure, develop, test or administer solutions following approved architecture and engineering standards",
+   "Document designs, configurations, test evidence, deployment steps and operational procedures; collaborate with cross-functional teams"
+  ]
+ },
+ "tailorFails": 1
 }

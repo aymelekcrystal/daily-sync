@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
   "ats": "jazzhr",
@@ -25,6 +25,24 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:08:51.869Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_vivsofttechnologiesfa_QIbD3XtD2g/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested complex claims scenarios manually where exploratory j...\" repeats the phrase \"and compatibility problems\"",
+   "Allstate: \"Applied risk based regression prioritization to sequence cla...\" does not relate to the posting; has a tacked on purpose clause or inflated wording (\"business critical\"), end the sentence at the task",
+   "Affirm: \"Reviewed Postman API responses to compare service output wit...\" repeats the phrase \"checking status codes\"",
+   "Pendo: \"Implemented a Selenium framework for high risk analytics das...\" replace this bullet with one that shows a key posting requirement not covered yet: Develop and test OneStream solutions (key words, natural wording allowed: Develop and test, Cube Views, Workflow Flows), described as real QA work in your own words",
+   "Allstate: \"Documented automation coverage, framework usage and known ga...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: Develop and test OneStream solutions"
+  ]
+ }
 }

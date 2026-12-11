@@ -26,5 +26,184 @@
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "3Core Systems , Inc",
+  "title": "Lead Software Test Engineer",
+  "domain": "complex software application testing",
+  "tools": [
+   "ADO",
+   "Azure DevOps",
+   "GitHub",
+   "Nightwatch",
+   "Selenium",
+   "Playwright",
+   "Puppeteer",
+   "Bruno",
+   "Swagger",
+   "Karate",
+   "JMeter",
+   "LoadRunner"
+  ],
+  "must": [
+   "Performance Testing",
+   "Regression Testing",
+   "Selenium",
+   "ADO",
+   "API",
+   "test automation",
+   "Agile SDLC",
+   "test planning",
+   "defect management",
+   "release-readiness assessment",
+   "Azure DevOps",
+   "GitHub",
+   "Nightwatch",
+   "Playwright",
+   "Puppeteer",
+   "Bruno",
+   "Swagger",
+   "Karate",
+   "JMeter",
+   "LoadRunner"
+  ],
+  "nice": [],
+  "requirements": [
+   "-Azure DevOps, GitHub, Nightwatch, Selenium, Playwright, Puppeteer, Bruno, Swagger, Karate, JMeter, LoadRunner, or comparable technologies",
+   "-Strong experience developing and maintaining UI and API test automation",
+   "-Experience with defect management, test planning, test execution, and release-readiness assessment",
+   "-Extensive experience in software and system testing: functional, integration, regression, automation, performance, and end-to-end testing",
+   "-Strong knowledge of Agile software development and the software development lifecycle",
+   "-Experience leading testing for complex, multi-platform, or distributed software applications",
+   "-10 years' experience in a software testing capacity, with a minimum of 3 years in a true lead role",
+   "-Strong analytical, critical-thinking, and problem-solving skills with evidence-based decision-making",
+   "-Strong written and verbal communication — able to convey quality risks and technical information to both technical and business audiences",
+   "-Demonstrated leadership, mentoring, collaboration, and technical-review skills",
+   "Software testing experience, including 3+ years in a lead role (10 yrs), UI and API test automation (e.g., Selenium, Playwright, Nightwatch) (10 yrs), Agile SDLC, test planning, defect management, and release-readiness assessment (10 yrs) Required",
+   "Bachelor's Degree"
+  ],
+  "alternatives": [
+   [
+    "Azure DevOps",
+    "GitHub",
+    "Nightwatch",
+    "Selenium",
+    "Playwright",
+    "Puppeteer",
+    "Bruno",
+    "Swagger",
+    "Karate",
+    "JMeter",
+    "LoadRunner"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy and plans",
+    "terms": [
+     "test strategies",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated UI and API regression",
+    "terms": [
+     "automated UI and API regression strategies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Performance and load testing",
+    "terms": [
+     "performance/load testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect lifecycle and root cause",
+    "terms": [
+     "defect identification",
+     "triage",
+     "root-cause investigation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release-readiness decisions",
+    "terms": [
+     "release-readiness decisions",
+     "residual risk"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Technical leadership and mentoring",
+    "terms": [
+     "mentoring",
+     "peer reviews"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Agile SDLC knowledge",
+    "terms": [
+     "Agile software development",
+     "software development lifecycle"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional and integration testing",
+    "terms": [
+     "functional",
+     "integration"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Security testing",
+    "terms": [
+     "security testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test scenarios from requirements",
+    "terms": [
+     "acceptance criteria",
+     "test scenarios"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Post-deployment validation",
+    "terms": [
+     "post-deployment validation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test environments and data",
+    "terms": [
+     "test environments",
+     "test data"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Lead development and execution of comprehensive test strategies and plans",
+   "Define and maintain automated UI and API regression strategies",
+   "Lead performance and load testing",
+   "Lead defect identification, reproduction, documentation, triage, retesting, and closure",
+   "Assess test coverage, defects, performance results, blockers, and residual risk",
+   "Integrate security testing into test plans and release validation",
+   "Provide technical direction, mentoring, peer reviews, and knowledge sharing",
+   "Perform post-deployment validation of critical functionality and workflows",
+   "Coordinate test environments, test data, application configurations, and dependencies",
+   "Drive continuous improvement of testing practices, automation, tools, processes, and overall software quality"
+  ]
+ },
+ "needsFull": true
 }

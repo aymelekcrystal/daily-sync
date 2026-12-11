@@ -26,5 +26,210 @@
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Utorg",
+  "title": "QA Tech Lead / SDET (AI-First, Crypto / Fintech)",
+  "domain": "crypto wallet, crypto debit card, IBAN rails and on-chain trading",
+  "tools": [
+   "React Native",
+   "Morpho",
+   "HyperLiquid",
+   "deBridge",
+   "Claude Code",
+   "Cursor",
+   "Maestro",
+   "Detox",
+   "TypeScript",
+   "JS",
+   "Playwright",
+   "Jest",
+   "Sentry",
+   "Grafana",
+   "Firebase",
+   "Appium",
+   "XCUITest",
+   "Espresso",
+   "Python",
+   "TestFlight",
+   "Android Studio",
+   "Xcode",
+   "Charles",
+   "Proxyman",
+   "Postman",
+   "SQL",
+   "Git",
+   "Sumsub",
+   "Qase",
+   "Node.js",
+   "Java",
+   "PostgreSQL",
+   "iOS",
+   "Android"
+  ],
+  "must": [
+   "mobile E2E",
+   "API automated tests",
+   "Claude Code",
+   "Cursor",
+   "TestFlight",
+   "Android Studio",
+   "Xcode",
+   "Postman",
+   "Charles/Proxyman",
+   "SQL",
+   "Git",
+   "TypeScript/JS",
+   "Python",
+   "Maestro",
+   "Detox",
+   "Appium",
+   "XCUITest",
+   "Espresso",
+   "Playwright",
+   "Jest",
+   "exploratory testing",
+   "risk-based checks"
+  ],
+  "nice": [],
+  "requirements": [
+   "Hands-on automation: Proven experience writing and maintaining mobile E2E (Maestro, Detox, Appium, XCUITest, or Espresso) and API automated tests (TypeScript/JS or Python). Manual-only QA experience is not sufficient for this role.",
+   "This role requires hands-on test automation experience.",
+   "Candidates with a manual-only QA background will not be considered.",
+   "Please note: we are looking specifically for automation engineers. Profiles focused solely on manual testing are not a fit for this position.",
+   "Real AI-first workflow: Practical experience using Claude Code, Cursor, or similar coding agents to generate/maintain tests and inspect application code.",
+   "Strong mobile & API debugging: Daily fluency with TestFlight, Android Studio, Xcode, Charles/Proxyman, Postman, SQL, and Git.",
+   "Crypto / Web3 + Fintech domain: Clear understanding of on-chain mechanics (wallets, signing, gas, RPCs, bridges, DeFi) and/or payment rails (cards, IBAN, KYC/Sumsub, 3DS).",
+   "Pragmatic mindset: You focus on release speed and real financial/security risks rather than writing hundreds of manual test cases in Qase.",
+   "Languages: Russian and English (working proficiency)."
+  ],
+  "alternatives": [
+   [
+    "Maestro",
+    "Detox",
+    "Appium",
+    "XCUITest",
+    "Espresso"
+   ],
+   [
+    "TypeScript/JS",
+    "Python"
+   ],
+   [
+    "Claude Code",
+    "Cursor"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Mobile and API test automation",
+    "terms": [
+     "mobile E2E",
+     "API automated tests"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Critical user journey automation in CI",
+    "terms": [
+     "critical user journeys",
+     "in CI"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted test generation",
+    "terms": [
+     "Claude Code",
+     "Cursor"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "PR diff review and edge case detection",
+    "terms": [
+     "PR diffs",
+     "edge cases"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Crypto and fintech flow testing",
+    "terms": [
+     "non-custodial wallets",
+     "cross-chain swaps",
+     "SEPA IBAN transfers"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release verification and sign-off",
+    "terms": [
+     "Go/No-Go sign-offs",
+     "risk-based checks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression time reduction",
+    "terms": [
+     "regression time",
+     "AI-assisted mobile/API automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Exploratory testing of money-critical flows",
+    "terms": [
+     "exploratory testing",
+     "money-critical flows"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Mobile and API debugging tools",
+    "terms": [
+     "TestFlight",
+     "Xcode",
+     "Postman"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "On-chain and payment rails domain knowledge",
+    "terms": [
+     "on-chain mechanics",
+     "payment rails"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Production triage and hotfix verification",
+    "terms": [
+     "production edge cases",
+     "hotfixes"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Release scope and testing approach coordination",
+    "terms": [
+     "split testing scope",
+     "testing approaches"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Automate critical user journeys",
+   "Test high-stakes crypto & Fintech flows hands-on",
+   "Use AI in code, not just chat",
+   "Coordinate release verification",
+   "Own production triage",
+   "Act as the technical QA anchor during releases",
+   "Setting testing approaches",
+   "Reproduce production edge cases and verify hotfixes fast"
+  ]
+ },
+ "needsFull": true
 }

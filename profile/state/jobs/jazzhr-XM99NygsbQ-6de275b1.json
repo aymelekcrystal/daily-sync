@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:XM99NygsbQ",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:XM99NygsbQ",
   "ats": "jazzhr",
@@ -25,6 +25,23 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:08:19.564Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_XM99NygsbQ/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Developed REST Assured service test drafts with GitHub Copil...\" does not relate to the posting",
+   "Pendo: \"Mapped business and technical requirements into a test strat...\" copies words from the posting (\"business and technical requirements into\"), describe the same work in your own words",
+   "Pendo: \"Owned defect management through reports with reproduction st...\" repeats the phrase \"with reproduction steps\"",
+   "Affirm: \"Built early UI automation in Java by converting stable manua...\" \"java\" already appears in two other bullets",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
+ }
 }

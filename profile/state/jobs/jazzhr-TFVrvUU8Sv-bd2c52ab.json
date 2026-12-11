@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:TFVrvUU8Sv",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:TFVrvUU8Sv",
   "ats": "jazzhr",
@@ -25,6 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:06:32.964Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_TFVrvUU8Sv/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Evaluated output quality of claims document extraction by re...\" repeats the phrase \"logs in observability\"; replace this bullet with one that shows a key posting requirement not covered yet: Output quality evaluation (key words, natural wording allowed: Evaluate output quality, evaluation/observability tooling), described as real QA work in your own words",
+   "Affirm: \"Compared Postman API responses with expected behavior for pa...\" repeats the phrase \"responses with expected\"",
+   "posting items not shown: Output quality evaluation"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:productivteam:zjpsxriGpG",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:productivteam:zjpsxriGpG",
   "ats": "jazzhr",
@@ -25,6 +25,25 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:09:05.695Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_productivteam_zjpsxriGpG/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Analyze failed run logs with an AI assistant to group recurr...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Automation test code (key words, natural wording allowed: maintainable test code), described as real QA work in your own words",
+   "Allstate: \"Designed AI assisted checks from policy and claims requireme...\" does not relate to the posting",
+   "Pendo: \"Tested product analytics dashboards with Playwright and Type...\" \"apis\" already appears in two other bullets; repeats the phrase \"playwright and typescript\"",
+   "Pendo: \"Integrated smoke and service checks into existing CI/CD pipe...\" repeats the phrase \"existing ci cd\"",
+   "Affirm: \"Created and executed functional and cross browser checks for...\" repeats the phrase \"test data and\"",
+   "summary copies words from the posting (\"using ai coding assistants to speed up test development\"), say it in her own words",
+   "posting items not shown: Automation test code"
+  ]
+ }
 }

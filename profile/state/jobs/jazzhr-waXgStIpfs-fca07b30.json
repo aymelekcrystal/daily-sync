@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:waXgStIpfs",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:waXgStIpfs",
   "ats": "jazzhr",
@@ -25,6 +25,20 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T09:10:29.446Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_waXgStIpfs/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Documented test evidence, scoring rubrics and known gaps for...\" repeats the phrase \"documented test evidence\"",
+   "summary does not reflect what the posting asks for, bring in: LLM APIs, prompt orchestration"
+  ]
+ }
 }
