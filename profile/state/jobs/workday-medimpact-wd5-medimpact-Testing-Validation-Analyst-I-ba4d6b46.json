@@ -1,6 +1,6 @@
 {
  "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
   "ats": "workday",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-11T01:46:13.667Z",
    "note": "manual: this site needs an account (not automated yet)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-11T01:48:22.022Z"
   }
  ],
  "tailor": {
@@ -54,5 +58,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account (not automated yet)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796953701.859449"
  }
 }

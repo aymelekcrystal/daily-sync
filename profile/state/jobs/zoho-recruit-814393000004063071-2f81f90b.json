@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:814393000004063071",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "zoho_recruit:814393000004063071",
   "ats": "zoho_recruit",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-11T01:46:13.667Z",
    "note": "manual: this site is not automated yet"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-11T01:48:23.080Z"
   }
  ],
  "tailor": {
@@ -61,5 +65,9 @@
   "questions": [],
   "items": [],
   "manual": "this site is not automated yet"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796953702.889099"
  }
 }

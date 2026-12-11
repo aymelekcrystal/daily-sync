@@ -1,6 +1,6 @@
 {
  "id": "workable:weekday-1:2291C2E6A0",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:weekday-1:2291C2E6A0",
   "ats": "workable",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-11T01:46:13.667Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-11T01:48:21.278Z"
   }
  ],
  "tailor": {
@@ -123,5 +127,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1796953700.959709"
  }
 }
