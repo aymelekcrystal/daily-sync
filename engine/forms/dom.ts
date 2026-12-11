@@ -20,17 +20,27 @@ export function readInPage(): PageField[] {
   const out: PageField[] = [];
   let n = 0;
   const clean = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
+  // visible text only: icons carry fallback text ("SVGs not supported by this browser." on Workable) that no
+  // person reads, so it must never become part of a question or an option
+  const HIDDEN_TEXT = "svg,style,script,noscript,template";
+  const txt = (n: Element | null | undefined): string => {
+    if (!n) return "";
+    if (!n.querySelector(HIDDEN_TEXT)) return clean(n.textContent);
+    const c = n.cloneNode(true) as Element;
+    c.querySelectorAll(HIDDEN_TEXT).forEach((x) => x.remove());
+    return clean(c.textContent);
+  };
   const visible = (el: Element) => {
     const s = getComputedStyle(el as HTMLElement);
     const r = (el as HTMLElement).getBoundingClientRect();
     return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0);
   };
-  const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" "));
+  const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => txt(document.getElementById(id))).join(" "));
   const labelOf = (el: HTMLElement): string => {
     const id = el.id;
     if (id) {
       const l = document.querySelector(`label[for="${CSS.escape(id)}"]`);
-      if (l && clean(l.textContent)) return clean(l.textContent);
+      if (l && txt(l)) return txt(l);
     }
     const lb = byIds(el.getAttribute("aria-labelledby"));
     if (lb) return lb;
@@ -41,7 +51,7 @@ export function readInPage(): PageField[] {
       // text of the label without the control itself (Lever puts the select and its options inside the label)
       const c = wrap.cloneNode(true) as HTMLElement;
       c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach((x) => x.remove());
-      if (clean(c.textContent)) return clean(c.textContent);
+      if (txt(c)) return txt(c);
     }
     const ph = clean(el.getAttribute("placeholder"));
     const genericPh = !ph || /^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);
@@ -58,7 +68,7 @@ export function readInPage(): PageField[] {
       for (const cand of cands) {
         if (cand.contains(el) || cand.querySelector("input,select,textarea")) continue;
         if (cand.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) continue; // label must come before the field
-        const t = clean(cand.textContent);
+        const t = txt(cand);
         if (t && t.length < 400) return t;
       }
       if (p.querySelectorAll("input:not([type=hidden]),select,textarea").length > 6) break; // reached the whole form
@@ -68,7 +78,7 @@ export function readInPage(): PageField[] {
   const groupLabel = (el: HTMLElement): string => {
     const fs = el.closest("fieldset");
     const lg = fs?.querySelector("legend");
-    if (lg && clean(lg.textContent)) return clean(lg.textContent);
+    if (lg && txt(lg)) return txt(lg);
     const g = el.closest('[role="radiogroup"],[role="group"]');
     if (g) {
       const t = byIds(g.getAttribute("aria-labelledby")) || clean(g.getAttribute("aria-label"));
@@ -80,7 +90,7 @@ export function readInPage(): PageField[] {
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
       const cand = p.querySelector(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label");
-      if (cand && !cand.contains(el) && !cand.querySelector("input") && clean(cand.textContent)) return clean(cand.textContent);
+      if (cand && !cand.contains(el) && !cand.querySelector("input") && txt(cand)) return txt(cand);
     }
     return clean(el.getAttribute("name"));
   };
@@ -106,9 +116,9 @@ export function readInPage(): PageField[] {
     c.setAttribute("data-aa-skip", "");
     const entry = c.closest('[class*="fieldEntry"],[class*="field-entry"]') ?? c.parentElement!;
     const lab = entry.querySelector("label") as HTMLElement | null;
-    const label = clean(lab?.textContent) || nearbyLabel(c);
+    const label = txt(lab) || nearbyLabel(c);
     const optionKeys: Record<string, string> = {};
-    for (const b of Array.from(c.querySelectorAll<HTMLElement>("button[aria-pressed]"))) optionKeys[clean(b.textContent)] = tag(b);
+    for (const b of Array.from(c.querySelectorAll<HTMLElement>("button[aria-pressed]"))) optionKeys[txt(b)] = tag(b);
     const req = /[*✱]/.test(label) || (!!lab && /(^|[\s_-])required/i.test(lab.className || ""));
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: "radio", required: req, options: Object.keys(optionKeys), optionKeys });
   }
