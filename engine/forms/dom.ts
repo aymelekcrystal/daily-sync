@@ -53,6 +53,10 @@ export function readInPage(): PageField[] {
       c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach((x) => x.remove());
       if (txt(c)) return txt(c);
     }
+    if ((el as HTMLInputElement).type === "checkbox" && el.parentElement && el.parentElement.querySelectorAll("input,select,textarea").length === 1) {
+      const own = txt(el.parentElement); // "<div><input type=checkbox> I agree to the terms</div>"
+      if (own && own.length < 300) return own;
+    }
     const ph = clean(el.getAttribute("placeholder"));
     const genericPh = !ph || /^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);
     if (!genericPh && el.closest("fieldset, [class*=address], [class*=Address]")) return ph; // "City", "Zip" inside an address block
@@ -64,7 +68,8 @@ export function readInPage(): PageField[] {
   const nearbyLabel = (el: HTMLElement): string => {
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
-      const cands = Array.from(p.querySelectorAll<HTMLElement>('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4'));
+      // the closest question text before the field wins (Manatal: "I agree ..." box after "Full Name:")
+      const cands = Array.from(p.querySelectorAll<HTMLElement>('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4')).reverse();
       for (const cand of cands) {
         if (cand.contains(el) || cand.querySelector("input,select,textarea")) continue;
         if (cand.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) continue; // label must come before the field
@@ -106,7 +111,7 @@ export function readInPage(): PageField[] {
     return k;
   };
   // "First Name | Prénom" -> "First Name"; drop required markers
-  const strip = (l: string) => l.split(" | ")[0]!.replace(/\s+(choose|select|upload|attach) (a )?file\b/i, "").replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim();
+  const strip = (l: string) => l.split(" | ")[0]!.replace(/\s+(choose|select|upload|attach) (a )?file\b/i, "").replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim().replace(/\s*:$/, "");
 
   // Checkbox lists where every box has its own name but all point at one question with aria-labelledby
   // (Workable: aria-labelledby="<question>_label checkbox_label_<box>"): one multi-choice question, not N boxes
@@ -151,12 +156,12 @@ export function readInPage(): PageField[] {
     if (el.getAttribute("aria-hidden") === "true" || (el.tabIndex === -1 && el.tagName === "INPUT" && t !== "file" && !el.getAttribute("role"))) continue;
     if (el.getAttribute("role") === "combobox" && el.tagName === "INPUT" && el.closest("[role=combobox]") !== el) continue;
     let label = labelOf(el);
-    if (t === "file" && !/resume|cv|cover/i.test(label)) {
+    if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label)) {
       let p = el.parentElement;
       for (let i = 0; p && i < 5; i++, p = p.parentElement) {
-        const m = /(resume\s*\/\s*cv|resume|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent ?? "");
+        const m = /(r[eé]sum[eé]\s*\/\s*cv|r[eé]sum[eé]|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent ?? "");
         if (m) {
-          label = m[1]! + (/[*✱]/.test(p.textContent ?? "") && /\b(required)\b|[*✱]/.test(label + (p.querySelector("label")?.textContent ?? "")) ? " *" : "");
+          label = m[1]!.normalize("NFD").replace(/[\u0300-\u036f]/g, "") + (/[*✱]/.test(p.textContent ?? "") && /\b(required)\b|[*✱]/.test(label + (p.querySelector("label")?.textContent ?? "")) ? " *" : "");
           break;
         }
       }
@@ -186,6 +191,11 @@ export function readInPage(): PageField[] {
     for (const x of g) optionKeys[labelOf(x) || x.value] = tag(x);
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });
   }
+  // a country-code picker in front of the phone box, labelled only "Search" / "Select" (Rippling)
+  out.forEach((f, i) => {
+    const next = out[i + 1];
+    if (f.type === "select" && /^(search|select\W*|)$/i.test(f.label) && next && (next.type === "phone" || /phone/i.test(next.label))) f.label = "Phone country code";
+  });
   // several boxes with the same question text (an address block: street, city, state, ZIP all labelled "Address"):
   // name each part from its placeholder or field name, so answers are kept apart
   const seen: Record<string, number> = {};

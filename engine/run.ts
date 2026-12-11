@@ -92,6 +92,12 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
         await slack.post(cfg.profile.slack!.applications, `:hourglass: This month's free run minutes are almost used up (${minutes.used}). I will only send what you approve until next month.`);
       return;
     }
+    if (process.env.GITHUB_EVENT_NAME === "schedule" && (await slotAlreadyRun())) {
+      // GitHub started this scheduled run hours late and the Slack watcher's backup run already did this slot:
+      // a second batch now would use up the day's cap and leave the next slot (fresher postings) with nothing
+      log.info("this slot already had a run: no new jobs now");
+      return;
+    }
     await pickStep(cfg, store, { dryRun: false });
     await persist("pick");
     await tailorStep(cfg, store, claude(cfg));
@@ -124,6 +130,17 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       if (!ok || !slack || !sendsWaiting(cfg)) break;
     }
   }
+}
+
+/** Another full run (backup start by the Slack watcher) began in the last 5 hours. */
+async function slotAlreadyRun(): Promise<boolean> {
+  const token = process.env.GH_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) return false;
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/run.yml/runs?per_page=10`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }).catch(() => undefined);
+  if (!r?.ok) return false;
+  const runs = ((await r.json()) as { workflow_runs: { id: number; created_at: string; conclusion: string | null; event: string }[] }).workflow_runs;
+  return runs.some((w) => String(w.id) !== process.env.GITHUB_RUN_ID && w.event !== "schedule" && w.conclusion !== "cancelled" && Date.now() - Date.parse(w.created_at) < 5 * 3_600_000 && w.conclusion !== "failure");
 }
 
 /** Sends from her Chrome not handled yet (inbox/*.json). */

@@ -139,15 +139,29 @@ export async function repair(llm: Llm, s: Session, round: number, maxRounds = 3)
   const live = s.picks.slice();
   const saved = live.map((p) => p.text);
   const res = await json<{ fixes?: { i: number; text: string }[] }>(llm, repairPrompt(s, probs), round === 1 ? "quick" : "write");
+  // keep each rewrite only if it does not add problems: one bad rewrite no longer throws away the good ones
+  let cur = issueCount(s);
   for (const f of res?.fixes ?? []) {
     const p = live[Number(f.i)];
-    if (p && f.text) s.setText(p, String(f.text));
+    if (!p || !f.text) continue;
+    const old = { ...p };
+    if (!s.setText(p, String(f.text))) continue;
+    const n = issueCount(s);
+    if (n > cur) Object.assign(p, old);
+    else cur = n;
   }
+  const kept = live.map((p) => ({ ...p }));
   await ensureMust(llm, s);
   s.forceMissingIntoSkills();
   s.enforceAiInCode();
   s.syncBulletTools();
-  const after = issueCount(s);
+  let after = issueCount(s);
+  if (after > cur && cur <= before) {
+    // the must-have pass made it worse: keep the good rewrites from above, drop its changes
+    live.forEach((p, i) => Object.assign(p, kept[i]!));
+    s.syncBulletTools();
+    after = issueCount(s);
+  }
   if (after > before) {
     live.forEach((p, i) => s.setText(p, saved[i]!)); // this round made it worse: keep the earlier text
     s.syncBulletTools();

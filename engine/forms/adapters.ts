@@ -51,7 +51,7 @@ const APPLY_RE = /^\s*(apply( now| here| online)?|apply for (this )?(job|positio
 
 /** What closed postings say (JazzHR "put on hold", join.com "archived", Workable "no longer available" ...). */
 const CLOSED_RE =
-  /\b(job|position|posting|role|vacancy|opening|requisition)\b[^.!\n]{0,60}\b(is )?(no longer (available|open|active|accepting)|has (been )?(filled|closed|expired|archived|removed)|was archived)|hiring for this position has been put on hold|no longer accepting applications|(job|posting|position) (not found|has expired|is closed|expired)|archived or the deadline has passed|this job (is )?(closed|expired)/i;
+  /\b(job|position|posting|role|vacancy|opening|requisition)\b[^.!\n]{0,60}\b(is )?(no longer (available|open|active|accepting)|has (been )?(filled|closed|expired|archived|removed)|was archived)|hiring for this position has been put on hold|no longer accepting applications|(job|posting|position) (not found|has expired|is closed|expired)|archived or the deadline has passed|this job (is )?(closed|expired)|^\s*404\b|the page you (requested|are looking for) (was|could) not (be )?found/i;
 
 /** The posting is gone: the page says so, or the site sent us to a "not found" address. Only asked when no form was found. */
 export async function isClosed(page: Page): Promise<boolean> {

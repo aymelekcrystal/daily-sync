@@ -29,3 +29,6 @@ describe("closed postings", () => {
     expect(closedPage("https://jobs.lever.co/acme/1", "We closed our Series B and are hiring. This role is remote.")).toBe(false);
   });
 });
+describe("closed postings: missing pages", () => {
+  it("Manatal 404 page", () => expect(closedPage("https://www.careers-page.com/24-mag/job/3W7999RV", "404 The page you requested was not found.")).toBe(true));
+});
