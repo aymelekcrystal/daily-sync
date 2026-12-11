@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.gainwelltechnologies.com:1457822900",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:jobs.gainwelltechnologies.com:1457822900",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:20:05.300Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Affirm: \"Built early UI automation in Java and Selenium, applying Cuc...\" repeats the phrase \"page object model\"",
    "summary does not reflect what the posting asks for, bring in: SQL"
   ]
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Test-Engineer-SQL-Python-CA-99999/1457822900/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

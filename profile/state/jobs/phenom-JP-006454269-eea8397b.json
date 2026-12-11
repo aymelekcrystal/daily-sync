@@ -1,6 +1,6 @@
 {
  "id": "phenom:JP-006454269",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:JP-006454269",
   "ats": "phenom",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:19:16.779Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Affirm: \"Reviewed Postman API responses to compare payment service ou...\" \"postman\" already appears in two other bullets",
    "posting items not shown: Legal research and drafting"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.astoncarter.com/us/en/job/JP-006454269/Medical-AI-Evaluation-Specialist",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

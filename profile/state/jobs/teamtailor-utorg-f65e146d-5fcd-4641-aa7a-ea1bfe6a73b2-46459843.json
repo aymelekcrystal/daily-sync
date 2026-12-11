@@ -1,6 +1,6 @@
 {
  "id": "teamtailor:utorg:f65e146d-5fcd-4641-aa7a-ea1bfe6a73b2",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "teamtailor:utorg:f65e146d-5fcd-4641-aa7a-ea1bfe6a73b2",
   "ats": "teamtailor",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:22:49.477Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -45,5 +50,13 @@
    "must have tools not in a Pendo bullet: Android Studio",
    "posting items not shown: Release verification and sign-off"
   ]
+ },
+ "form": {
+  "ats": "teamtailor",
+  "url": "https://utorg.teamtailor.com/jobs/8793775-qa-tech-lead-sdet-ai-first-crypto-fintech",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

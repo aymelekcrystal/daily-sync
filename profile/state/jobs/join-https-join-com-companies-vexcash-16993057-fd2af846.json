@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/vexcash/16993057",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "join:https://join.com/companies/vexcash/16993057",
   "ats": "join",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:18:48.628Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -54,5 +59,13 @@
    "summary names tools or languages (c#, .net), keep the summary to concepts",
    "posting items not shown: Test framework build and maintenance"
   ]
+ },
+ "form": {
+  "ats": "join",
+  "url": "https://join.com/companies/vexcash/16993057/apply/authentication",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

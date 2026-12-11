@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010772",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010772",
   "ats": "join",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:17:29.810Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "problems": [
    "summary copies words from the posting (\"in functional and usability testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "join",
+  "url": "https://join.com/companies/globalapptestingcom/17010772-app-and-website-tester-remote-oregon-or-test-real-apps-or-flexible-hours",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

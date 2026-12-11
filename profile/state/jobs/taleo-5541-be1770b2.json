@@ -1,6 +1,6 @@
 {
  "id": "taleo:5541",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "taleo:5541",
   "ats": "taleo",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:20:33.023Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Design and implement quality assurance and control checkpoin...\" replace this bullet with one that shows a key posting requirement not covered yet: Quality control / assurance systems (key words, natural wording allowed: design and implementation), described as real QA work in your own words",
    "posting items not shown: Quality control / assurance systems"
   ]
+ },
+ "form": {
+  "ats": "taleo",
+  "url": "https://phg.tbe.taleo.net/phg01/ats/careers/v2/viewRequisition?org=GATEWAYVENT&cws=55&rid=5541",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

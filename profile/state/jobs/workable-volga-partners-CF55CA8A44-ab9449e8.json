@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:CF55CA8A44",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:volga-partners:CF55CA8A44",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:21:48.398Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "41 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,732 @@
   "problems": [
    "Teladoc: \"Review automated member emails and notification templates in...\" opens with \"review\" like another bullet in the same job; replace this bullet with one that shows a key posting requirement not covered yet: Validate information against official sources (key words, natural wording allowed: Validate information, official PRC labor), described as real QA work in your own words",
    "posting items not shown: Validate information against official sources"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/volga-partners/j/CF55CA8A44/apply/",
+  "fieldsHash": "c45a0d8258180518",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "SVGs not supported by this browser.",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn Profile Link",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Current State of Residence in the United States?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "How would you describe your proficiency in reading and interpreting professional or regulatory documents written in Simplified Chinese or Russian?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Basic Chinese",
+     "Intermediate Chinese",
+     "Advanced Chinese",
+     "Primary Language Proficiency- Chinese",
+     "Basic Russian",
+     "Intermediate Russian",
+     "Advanced Russian",
+     "Primary language Proficiency Russian"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Please rate your English language proficiency: L1 (Entry-Level / Beginner), L2 (Intermediate / Skilled), L3 (Advanced / Expert)",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Basic Chinese",
+     "Intermediate Chinese",
+     "Advanced Chinese",
+     "Primary Language Proficiency- Chinese",
+     "Basic Russian",
+     "Intermediate Russian",
+     "Advanced Russian",
+     "Primary language Proficiency Russian",
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Which of the following best describes your relevant educational or professional background in Mainland China or Russia?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification",
+     "Relevant education in Mainland China",
+     "Professional work experience in Mainland China",
+     "Relevant education in Russia",
+     "Professional work experience in Russia",
+     "None",
+     "Both Russian Experience & Education",
+     "Both Mainland China Experience & Education"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Which of the following best describes your relevant educational or professional background in Mainland China or Russia?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Relevant education in Mainland China",
+     "Professional work experience in Mainland China",
+     "Relevant education in Russia",
+     "Professional work experience in Russia",
+     "None",
+     "Both Russian Experience & Education",
+     "Both Mainland China Experience & Education",
+     "Neither"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "What are your compensation expectations for this freelance opportunity? Please provide your expected hourly rate in USD.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "What is your highest completed educational qualification?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Relevant education in Mainland China",
+     "Professional work experience in Mainland China",
+     "Both Russian Experience & Education",
+     "Neither",
+     "PhD or Doctorate",
+     "Master’s degree",
+     "Bachelor’s degree",
+     "Other degree or professional qualification",
+     "No relevant degree or qualification"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Are you currently based in the United States and able to complete this project remotely from the U.S.?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Mainland China Locale Expertise",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Russia Locale Expertise",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "Please confirm that you currently reside outside Mainland China and/or Russia and will perform all project-related work from outside Mainland China and/or Russia.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "How many years of professional experience do you have in human resources, labor law, payroll administration, employment compliance, or a related field?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "SVGs not supported by this browser.Less than 3 years",
+     "SVGs not supported by this browser.3–5 years",
+     "SVGs not supported by this browser.6–10 years",
+     "SVGs not supported by this browser.10+ years"
+    ]
+   },
+   {
+    "key": "f28",
+    "label": "Do you hold a recognized Mainland China or Russian legal professional qualification?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f30",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Mainland China Labor Law & Employment Compliance;",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f31",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Payroll Administration & Wage Calculations",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f32",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Compensation & Benefits; Social Insurance & Housing Provident Fund",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f33",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Individual Income Tax (IIT) & Payroll Tax Withholding",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f34",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.HR Policies & Employment Documentation",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f35",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Employment Termination & Severance Calculations",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f36",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Payroll Auditing & Reconciliation",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f37",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Labor & Payroll Regulatory Research",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f38",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Other",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f39",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.None of the above",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f40",
+    "label": "How would you describe your current knowledge of Mainland China's or Russia's labor laws, payroll regulations, and statutory employment requirements?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "SVGs not supported by this browser.Basic familiarity",
+     "SVGs not supported by this browser.Intermediate working knowledge",
+     "SVGs not supported by this browser.Advanced professional knowledge",
+     "SVGs not supported by this browser.Extensive expertise / Specialist"
+    ]
+   },
+   {
+    "key": "f44",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Mainland China HR or Payroll Professional Qualification",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f45",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.SHRM-CP / SHRM-SCP",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f46",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.PHR / SPHR / GPHR",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f47",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Accounting or Finance Professional Certification",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f48",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Other relevant professional certification",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f49",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.None",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f50",
+    "label": "Do you have experience interpreting Mainland China's or Russia's employment regulations and identifying differences in statutory requirements across provinces or municipalities",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f52",
+    "label": "Have you independently prepared, reviewed, or validated payroll calculations involving Mainland China's or Russia's employees, including salary, overtime, statutory contributions, tax withholding, or severance payments?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f54",
+    "label": "Have you previously reviewed employment contracts, HR policies, payroll records, or employment-related documentation for regulatory compliance and accuracy?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f56",
+    "label": "Have you independently conducted professional or regulatory research using official Mainland China and/or Russian government publications and authoritative Chinese/Russian-language sources?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f58",
+    "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f60",
+    "label": "Are you comfortable evaluating AI-generated content within your area of expertise, identifying inaccuracies, and providing structured written feedback in English?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f62",
+    "label": "Are you willing to work remotely as a freelance independent contractor on a short-term AI evaluation pilot, understanding that assignments may be irregular and ongoing work is not guaranteed?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f64",
+    "label": "How many hours per day would you generally be available to contribute to this project?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "SVGs not supported by this browser.Flexible, depending on project requirements",
+     "SVGs not supported by this browser.Less than 4 hours per day",
+     "SVGs not supported by this browser.4 hours per day"
+    ]
+   },
+   {
+    "key": "f67",
+    "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "LinkedIn Profile Link",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Current State of Residence in the United States?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "What are your compensation expectations for this freelance opportunity? Please provide your expected hourly rate in USD.",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Are you currently based in the United States and able to complete this project remotely from the U.S.?",
+    "required": true,
+    "answer": "YES",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 11,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Mainland China Locale Expertise",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Russia Locale Expertise",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Please confirm that you currently reside outside Mainland China and/or Russia and will perform all project-related work from outside Mainland China and/or Russia.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "How many years of professional experience do you have in human resources, labor law, payroll administration, employment compliance, or a related field?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "radio",
+    "label": "Do you hold a recognized Mainland China or Russian legal professional qualification?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Mainland China Labor Law & Employment Compliance;",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Payroll Administration & Wage Calculations",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Compensation & Benefits; Social Insurance & Housing Provident Fund",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 19,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Individual Income Tax (IIT) & Payroll Tax Withholding",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.HR Policies & Employment Documentation",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Employment Termination & Severance Calculations",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Payroll Auditing & Reconciliation",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 23,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Labor & Payroll Regulatory Research",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 24,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Other",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 25,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.None of the above",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 26,
+    "type": "radio",
+    "label": "How would you describe your current knowledge of Mainland China's or Russia's labor laws, payroll regulations, and statutory employment requirements?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 27,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Mainland China HR or Payroll Professional Qualification",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 28,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.SHRM-CP / SHRM-SCP",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 29,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.PHR / SPHR / GPHR",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 30,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Accounting or Finance Professional Certification",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 31,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.Other relevant professional certification",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 32,
+    "type": "checkbox",
+    "label": "SVGs not supported by this browser.SVGs not supported by this browser.SVGs not supported by this browser.None",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 33,
+    "type": "radio",
+    "label": "Do you have experience interpreting Mainland China's or Russia's employment regulations and identifying differences in statutory requirements across provinces or municipalities",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 34,
+    "type": "radio",
+    "label": "Have you independently prepared, reviewed, or validated payroll calculations involving Mainland China's or Russia's employees, including salary, overtime, statutory contributions, tax withholding, or severance payments?",
+    "required": true,
+    "need": "no salary band fits"
+   },
+   {
+    "n": 35,
+    "type": "radio",
+    "label": "Have you previously reviewed employment contracts, HR policies, payroll records, or employment-related documentation for regulatory compliance and accuracy?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 36,
+    "type": "radio",
+    "label": "Have you independently conducted professional or regulatory research using official Mainland China and/or Russian government publications and authoritative Chinese/Russian-language sources?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 37,
+    "type": "radio",
+    "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 38,
+    "type": "radio",
+    "label": "Are you comfortable evaluating AI-generated content within your area of expertise, identifying inaccuracies, and providing structured written feedback in English?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 39,
+    "type": "radio",
+    "label": "Are you willing to work remotely as a freelance independent contractor on a short-term AI evaluation pilot, understanding that assignments may be irregular and ongoing work is not guaranteed?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 40,
+    "type": "radio",
+    "label": "How many hours per day would you generally be available to contribute to this project?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 41,
+    "type": "radio",
+    "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

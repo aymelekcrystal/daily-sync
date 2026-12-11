@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:171710000036612008",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "zoho_recruit:171710000036612008",
   "ats": "zoho_recruit",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:25:06.300Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Affirm: \"Created functional and cross browser test cases from accepta...\" repeats the phrase \"from acceptance criteria\"",
    "Affirm: \"Tested authentication and authorization on payment and lendi...\" \"tested\" already opens two other bullets"
   ]
+ },
+ "form": {
+  "ats": "zoho_recruit",
+  "url": "https://3coresystems.zohorecruit.com/jobs/Careers/171710000036612008",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

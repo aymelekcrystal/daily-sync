@@ -1,6 +1,6 @@
 {
  "id": "oracle:edmn.fa.us2.oraclecloud.com:92440",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:edmn.fa.us2.oraclecloud.com:92440",
   "ats": "oracle",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:20:02.791Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Mapped requirements to test strategies for API layer checks ...\" \"cd\" already appears in two other bullets",
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6001/job/92440/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

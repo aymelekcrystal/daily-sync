@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010771",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010771",
   "ats": "join",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:17:23.401Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Affirm: \"Executed functional and cross browser test cases for buy now...\" repeats the phrase \"chrome firefox and\"",
    "Affirm: \"Built early UI automation with Selenium, converting stable m...\" \"selenium\" already appears in two other bullets; repeats the phrase \"and tested data\""
   ]
+ },
+ "form": {
+  "ats": "join",
+  "url": "https://join.com/companies/globalapptestingcom/17010771-app-and-website-tester-remote-oklahoma-or-test-real-apps-or-flexible-hours",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

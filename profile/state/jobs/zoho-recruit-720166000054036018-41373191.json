@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:720166000054036018",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "zoho_recruit:720166000054036018",
   "ats": "zoho_recruit",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T10:26:12.771Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T10:26:14.522Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -46,5 +51,13 @@
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" the posting asks for HIPAA: rewrite this Teladoc bullet as a real QA task with HIPAA and protected health information (PHI), for example masked patient test data or access control checks",
    "posting items not shown: Performance and reliability testing, Security and compliance"
   ]
+ },
+ "form": {
+  "ats": "zoho_recruit",
+  "url": "https://embracesoftwareinc.zohorecruit.com/jobs/Careers/720166000054036018",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
