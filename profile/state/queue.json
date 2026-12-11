@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:26:35.640Z",
+ "updated": "2026-12-11T01:48:24.454Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -2843,6 +2843,496 @@
    "url": "https://apply.workable.com/j/DCAAB5EC5E",
    "salary": "$90,000 – $100,000",
    "resume": "profile/state/pdf/workable_aretum_DCAAB5EC5E/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "workable:volga-partners:DBA74D04AC",
+   "state": "posted",
+   "company": "Volga Partners",
+   "title": "U.S. Gov. SME - AI Evaluator | T1",
+   "url": "https://apply.workable.com/volga-partners/j/DBA74D04AC/apply/",
+   "salary": "$23 – $24 / hour",
+   "resume": "profile/state/pdf/workable_volga-partners_DBA74D04AC/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "LinkedIn Profile Link",
+     "type": "textarea",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 8,
+     "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
+     "type": "textarea",
+     "required": true,
+     "answer": "At Pendo I analyzed business and technical requirements in Jira and built traceability matrices, and that work often showed me stories with acceptance criteria that left a case out. In one pattern I saw often, a story described the happy path but said nothing about error states or unsupported browsers. I would list the missing cases, tie them to the story in the matrix, and raise them with the product owner before testing began. Where a requirement conflicted with how the application behaved, I wrote a defect with reproduction steps and evidence so the team could decide which one was wrong.",
+     "drafted": true
+    },
+    {
+     "n": 9,
+     "label": "Describe one regulation, procedure, or practice in your specialty that you have applied or reviewed professionally.",
+     "type": "textarea",
+     "required": true,
+     "answer": "My specialty is software quality assurance, and the practice I have applied most is risk-based testing with requirements traceability. At Pendo I mapped requirements to test scenarios across releases so that every documented requirement had coverage and gaps were visible. At Allstate I used risk-based regression prioritization to run the business-critical workflows first, and I documented coverage and known gaps for stakeholders. I also treated smoke and regression results as release checkpoints, which is a procedure I followed on each release.",
+     "drafted": true
+    },
+    {
+     "n": 10,
+     "label": "How do you confirm a claim is supported by an authoritative government source?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I start by finding the primary source, such as the statute, the agency's published guidance, or the official reference, and I read the relevant passage myself instead of relying on a summary. Then I compare the claim to the exact wording, checking scope, conditions, dates, and any exceptions. This is close to what I do in API testing, where I check a response against the documented contract and not against what I assume it should say. If I cannot find an authoritative source, I mark the claim as unsupported and note what I searched, instead of guessing.",
+     "drafted": true
+    },
+    {
+     "n": 11,
+     "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
+     "type": "textarea",
+     "required": true,
+     "answer": "At Affirm I compared Postman API responses and Oracle SQL records with what the application showed and what the requirements described. When the backend data and the reported results did not match, I traced which side was off, documented the difference with evidence, and logged it through the defect lifecycle. I then retested after the fix and confirmed the records reconciled. That habit of checking each statement against a documented source is what I would bring to reviewing AI content.",
+     "drafted": true
+    },
+    {
+     "n": 12,
+     "label": "How would you assess whether an AI-generated summary is factually accurate and neutral? (Prior AI evaluation experience not required",
+     "type": "textarea",
+     "required": true,
+     "answer": "I would break the summary into individual claims and check each one against the source material, looking for anything added, left out, or changed in meaning. Then I would read the wording for neutrality, watching for loaded terms, one-sided emphasis, or conclusions the source does not support. This resembles how I validate payloads and expected results in testing, where each field is compared to a defined expectation. I would record each finding with the claim, the evidence, and a suggested correction so the feedback is clear and repeatable.",
+     "drafted": true
+    },
+    {
+     "n": 13,
+     "label": "Are you willing to meet confidentiality/data-handling requirements and to limit work to content evaluation only (no professional advice or acting on behalf of a government agency)?",
+     "type": "textarea",
+     "required": true,
+     "answer": "Yes, I am willing to follow confidentiality and data-handling requirements. In my QA roles I worked with application data and internal systems, and I respected access and handling rules. I understand this role is limited to content evaluation, so I will not give professional advice or act on behalf of any government agency. I am comfortable keeping my work to reviewing and documenting findings within those boundaries.",
+     "drafted": true
+    },
+    {
+     "n": 14,
+     "label": "What is your expected hourly rate in USD?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "What is your general weekly availability (hours per week)? ______ hours/week",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "If yes, please specify:",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "If you have a LinkedIn profile, please provide your LinkedIn profile URL.",
+     "type": "textarea",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 18,
+     "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Are you comfortable evaluating AI-generated content within your area of expertise, identifying inaccuracies, and providing structured written feedback in English?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Could you please confirm whether you have any experience working directly for the U.S. Government, U.S. federal agencies, or US government contractors?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Do you understand and agree that this role is limited to content evaluation and does not involve providing financial, investment, tax, or insurance advice, or handling customer accounts or nonpublic personal information?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Are you willing to work remotely as a freelance independent contractor on a short-term AI evaluation pilot, understanding that assignments may be irregular and ongoing work is not guaranteed?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "This is an upcoming intake, and applications are being reviewed now for anticipated assignments. Do you understand that this is a pipeline position and not an immediate, full-time employment offer?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "This is not a client-facing advisory role. You will not be asked to provide personalized financial advice or handle customer accounts. Do you understand and accept this scope of work?",
+     "type": "radio",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "workable:volga-partners:FA8B70CD06",
+   "state": "posted",
+   "company": "Volga Partners",
+   "title": "Professional & Technical SME | AI Evaluator | T1",
+   "url": "https://apply.workable.com/volga-partners/j/FA8B70CD06/apply/",
+   "salary": "$30 – $40 / hour",
+   "resume": "profile/state/pdf/workable_volga-partners_FA8B70CD06/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "LinkedIn Profile Link",
+     "type": "textarea",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 8,
+     "label": "What is your expected hourly rate in USD?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "What is your general weekly availability (hours per week)? ______ hours/week",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "[Software Developers ] --- Which languages, architectures, and frameworks do you work with most, and at what depth (design, build, review)?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I work most in Java, TypeScript, JavaScript, Python and SQL, mainly for test automation. I design and build frameworks with Playwright and Selenium using Page Object Model, and with Cucumber BDD, TestNG and Maven. For APIs I use REST Assured, Karate and Postman, and I wire suites into Jenkins CI/CD. At Teladoc I architect and maintain a TypeScript and Playwright framework, and I review and mentor other QA engineers on automation design and debugging. I am applying because Volga Partners asks SMEs to review AI-generated content for accuracy and give structured feedback, which fits how I already check outputs against specifications and write clear defect reports. My depth is in testing and quality, not in building large production architectures.",
+     "drafted": true
+    },
+    {
+     "n": 11,
+     "label": "[Lawyers] --- Which areas of law do you practice (e.g., corporate, commercial, regulatory), and are you admitted to the bar in good standing?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I am not a lawyer, and I am not admitted to any bar, so I would not put myself forward for the legal specialty. My background is software quality assurance, and I would rather say that plainly than overstate it. The area where I can give reliable evaluations is software testing and automation, which is why I am applying under the Software Developers specialty. I like that Volga Partners wants reviewers to match their own field, because accurate AI evaluation depends on that.",
+     "drafted": true
+    },
+    {
+     "n": 12,
+     "label": "[Accountants and Auditors] --- Which standards do you apply (GAAP, IFRS, tax, audit), and in what capacity (reporting, audit, compliance)?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "[Computer and Information Systems Managers ] ----- Which areas do you lead (IT strategy, infrastructure, cybersecurity, governance), and what is your team/scope experience?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I have not held an IT management role, and I have not led areas such as IT strategy, infrastructure or cybersecurity. My leadership experience is on the QA side: at Teladoc I mentor QA engineers, own QA activities from requirements through test reporting, and help define automation scope with development and product. At Allstate I improved a shared framework used by several product teams and documented coverage and gaps for stakeholders. I do not have formal people management or governance experience, so I would apply for the Software Developers specialty instead.",
+     "drafted": true
+    },
+    {
+     "n": 14,
+     "label": "[Project Management Specialists] ----Which methodologies do you use (PMBOK, Agile, PRINCE2), and what size/type of projects have you delivered?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I have not worked as a dedicated project manager, and I have not delivered projects under PMBOK or PRINCE2. I work in Agile teams, where I join refinement sessions, clarify acceptance criteria, flag risks and plan test scope for each release. I also prioritize regression work by risk, track defects through their lifecycle, and report results to stakeholders. I would not claim project management expertise beyond that, so the Software Developers specialty is the better fit for what I can evaluate well.",
+     "drafted": true
+    },
+    {
+     "n": 15,
+     "label": "If you have a LinkedIn profile, please provide your LinkedIn profile URL.",
+     "type": "textarea",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 16,
+     "label": "Which specialty are you applying for, and how many years of relevant experience do you have?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "This is not a client-facing advisory role. You will not be asked to provide personalized financial advice or handle customer accounts. Do you understand and accept this scope of work?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "This is an upcoming intake, and applications are being reviewed now for anticipated assignments. Do you understand that this is a pipeline position and not an immediate, full-time employment offer?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+     "type": "radio",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "workable:weekday-1:2291C2E6A0",
+   "state": "posted",
+   "company": "Weekday AI",
+   "title": "Business Professional - Enterprise AI Agent Testing",
+   "url": "https://apply.workable.com/weekday-1/j/2291C2E6A0/apply/",
+   "salary": "$25 – $45 / hour",
+   "resume": "profile/state/pdf/workable_weekday-1_2291C2E6A0/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
+   "id": "workable:weekday-1:B5241A75C8",
+   "state": "posted",
+   "company": "Weekday AI",
+   "title": "AI Evaluation Specialist, AI Expert",
+   "url": "https://apply.workable.com/weekday-1/j/B5241A75C8/apply/",
+   "salary": "$40 – $75 / hour",
+   "resume": "profile/state/pdf/workable_weekday-1_B5241A75C8/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
+   "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
+   "state": "posted",
+   "company": "Groundswell",
+   "title": "Automated Testing Manager",
+   "url": "https://groundswell.wd12.myworkdayjobs.com/groundswell/job/Remote---Washington-DC/Automated-Testing-Manager_JR101086-1",
+   "salary": "$97,756 – $137,530",
+   "resume": "profile/state/pdf/workday_groundswell_wd12_groundswell_Automated-Testing-Manager_JR101086-1/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
+   "state": "posted",
+   "company": "Medimpact",
+   "title": "Testing & Validation Analyst II",
+   "url": "https://medimpact.wd5.myworkdayjobs.com/MedImpact/job/Remote/Testing---Validation-Analyst-II_JR102553",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_medimpact_wd5_medimpact_Testing---Validation-Analyst-II_JR102553/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "zoho_recruit:441940000109028223",
+   "state": "posted",
+   "company": "Simple Solutions",
+   "title": "Windows QA Engineer (C# / Windows OS) – Hybrid or  Remote",
+   "url": "https://simplesolutions.zohorecruit.com/jobs/Careers/441940000109028223",
+   "salary": "",
+   "resume": "profile/state/pdf/zoho_recruit_441940000109028223/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "zoho_recruit:564677000025251248",
+   "state": "posted",
+   "company": "ePATHUSA Inc",
+   "title": "Senior Quality Assurance Analyst",
+   "url": "https://epathusa.zohorecruit.com/jobs/Careers/564677000025251248",
+   "salary": "",
+   "resume": "profile/state/pdf/zoho_recruit_564677000025251248/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "zoho_recruit:741923000042941387",
+   "state": "posted",
+   "company": "Scopicsoftware",
+   "title": "Remote Meteorology Software QA",
+   "url": "https://scopicsoftware.zohorecruit.com/jobs/Careers/741923000042941387",
+   "salary": "",
+   "resume": "profile/state/pdf/zoho_recruit_741923000042941387/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "zoho_recruit:8050000035710097",
+   "state": "posted",
+   "company": "Itmagination",
+   "title": "QA Engineer - AI with GCP",
+   "url": "https://itmagination.zohorecruit.eu/jobs/Careers/8050000035710097",
+   "salary": "",
+   "resume": "profile/state/pdf/zoho_recruit_8050000035710097/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "zoho_recruit:814393000004063071",
+   "state": "posted",
+   "company": "Air InfoSec, LLC",
+   "title": "QA Tester (Salesforce)",
+   "url": "https://airinfosec.zohorecruit.com/jobs/Careers/814393000004063071",
+   "salary": "",
+   "resume": "profile/state/pdf/zoho_recruit_814393000004063071/Crystal_Aymelek_Resume.pdf",
    "items": []
   }
  ],
