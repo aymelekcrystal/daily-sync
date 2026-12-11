@@ -46,6 +46,17 @@ run("generic form reader", () => {
     await page.close();
   });
 
+  it("Workable: ignores icon fallback text and reads a checkbox list as one question", async () => {
+    const page = await browser.newPage();
+    await page.goto(url.replace("form-basic", "form-workable"));
+    const f = await readFields(page);
+    expect(f.some((x) => /SVGs not supported/.test(x.label + (x.options ?? []).join(" ")))).toBe(false);
+    expect(f.find((x) => x.label === "Resume")).toMatchObject({ type: "file", required: true });
+    expect(f.find((x) => x.label === "Which locale expertise do you have?")).toMatchObject({ type: "multiselect", required: true, options: ["Mainland China", "Russia"] });
+    expect(f.find((x) => x.label === "I agree to the terms")).toMatchObject({ type: "checkbox", required: true });
+    await page.close();
+  });
+
   it("reads question cards, labels wrapping selects and address parts", async () => {
     const page = await browser.newPage();
     await page.goto(url.replace("form-basic", "form-cards"));

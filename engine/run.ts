@@ -4,6 +4,7 @@
  *             -> prepare -> post; at the end the queue for her Chrome extension is rewritten
  *   quick     after a Slack button or a send from her Chrome (no new jobs, no Claude)
  *   drafts    written questions her Chrome found on a page: drafts now
+ *   recheck   waiting reviews: closed postings leave the list, unfinished ones are read again in place
  *   check | repost | redraft | mailcheck | mailback | pick | tailor | prepare | post | poll | submit
  * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
@@ -19,8 +20,8 @@ import { mailSince, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
-import { draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
-import { actionStep, expireStep, pollStep, postStep, repostStep, refreshMessage } from "./steps/review.js";
+import { closedChecker, draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
+import { actionStep, closeReview, expireStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { mailStep } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -99,6 +100,14 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
+    // a few older waiting reviews per run: postings that closed leave her list (a page load each, no Claude)
+    const cc = closedChecker();
+    try {
+      await recheckStep(cfg, store, slack, { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
+    } finally {
+      await cc.close();
+    }
+    await persist("recheck");
   } finally {
     tidyStep(cfg, store);
     logUsage(cfg, { minutes: Math.round((Date.now() - t0) / 60_000), parallel: cfg.profile.tailor.parallel });
@@ -156,6 +165,28 @@ async function main(): Promise<void> {
       writeQueue(cfg, store);
       logUsage(cfg);
       await statePersist(cfg, store)("post");
+      break;
+    }
+    case "recheck": {
+      // every waiting review she has not touched: closed postings leave the list; reviews that are not ready
+      // (do-it-yourself, open questions) are read again with the current form reader and updated in place
+      const sl = slack();
+      const cc = closedChecker();
+      const ids: string[] = [];
+      try {
+        await recheckStep(cfg, store, sl, { max: 500, everyDays: 0, reread: true, isClosed: cc.check });
+        ids.push(...store.inState("tailored").map((r) => r.id));
+      } finally {
+        await cc.close();
+      }
+      await statePersist(cfg, store)("recheck");
+      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
+      for (const rec of store.inState("skipped").filter((r) => ids.includes(r.id) && r.form?.closed)) await closeReview(store, sl, rec);
+      await statePersist(cfg, store)("prepare");
+      await postStep(cfg, store, sl);
+      writeQueue(cfg, store);
+      logUsage(cfg);
+      await statePersist(cfg, store)("recheck done");
       break;
     }
     case "check":
@@ -234,7 +265,7 @@ async function main(): Promise<void> {
       await submitStep(cfg, store, { slack: slack(), persist: statePersist(cfg, store) });
       break;
     default:
-      console.log("steps: run, quick, drafts, check, repost, redraft, mailcheck, mailback, pick, tailor, prepare, post, poll, submit");
+      console.log("steps: run, quick, drafts, recheck, check, repost, redraft, mailcheck, mailback, pick, tailor, prepare, post, poll, submit");
   }
 }
 

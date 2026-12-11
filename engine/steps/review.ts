@@ -42,6 +42,15 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
   let n = 0;
   for (const rec of store.inState("prepared")) {
     const rj = reviewJob(rec);
+    const shot = shotPath(cfg.root, rec.id);
+    if (rec.slack) {
+      // a waiting review whose form was read again (recheck): same message and thread, new text and screenshot
+      await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, reviewBlocks(rj, rec.id));
+      if (existsSync(shot)) await slack.upload(rec.slack.channel, rec.slack.ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The form, read again and filled (not sent yet)");
+      store.move(rec, "posted", "review updated");
+      n++;
+      continue;
+    }
     const ts = await slack.post(s.applications, `${rj.title} · ${rj.company}`, undefined, reviewBlocks(rj, rec.id));
     rec.slack = { channel: s.applications, ts };
     if (rec.tailor?.pdfPath) {
@@ -49,7 +58,6 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
       await slack.upload(s.applications, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, bytes, `Resume for ${rec.job.company}`);
     }
     if (rec.form?.coverPath) await slack.upload(s.applications, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
-    const shot = shotPath(cfg.root, rec.id);
     if (existsSync(shot)) await slack.upload(s.applications, ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)");
     store.move(rec, "posted");
     n++;
@@ -215,4 +223,55 @@ export async function showOutcome(store: JobStore, slack: Slack, id: string): Pr
   };
   const st = label[rec.state];
   if (st) await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), st, rec.state === "manual" ? rec.id : undefined)).catch(() => {});
+}
+
+/**
+ * Waiting reviews she has not touched, least recently checked first (at most `max`, each at most every
+ * `everyDays`):
+ *   - with `reread`, a review that is not ready (do-it-yourself or open questions) goes through prepare again
+ *     with the current reader and answers; its message is updated in place (same thread), or closed;
+ *   - every other one is only checked for a closed posting: closed ones are skipped and their message says so.
+ * Reviews she reacted to or answered in the thread are left alone.
+ */
+export async function recheckStep(
+  cfg: Config,
+  store: JobStore,
+  slack: Slack,
+  opts: { max: number; everyDays: number; reread: boolean; isClosed: (url: string) => Promise<boolean>; now?: Date },
+): Promise<{ reread: number; closed: number; checked: number }> {
+  const s = slackCfg(cfg);
+  const now = opts.now ?? new Date();
+  const last = (r: JobRecord) => Date.parse(r.checkedAt ?? r.history.findLast((h) => h.state === "posted")?.at ?? "") || 0;
+  const waiting = store
+    .inState("posted")
+    .filter((r) => r.slack && !r.slack.applied && now.getTime() - last(r) >= opts.everyDays * 86_400_000)
+    .sort((a, b) => last(a) - last(b))
+    .slice(0, opts.max);
+  const out = { reread: 0, closed: 0, checked: 0 };
+  for (const rec of waiting) {
+    const msg = await slack.message(rec.slack!.channel, rec.slack!.ts);
+    if (msg?.reactions?.some((r) => r.users.includes(s.owner))) continue; // any reaction of hers: she is on it
+    if ((await slack.replies(rec.slack!.channel, rec.slack!.ts)).some((r) => r.user === s.owner)) continue;
+    rec.checkedAt = now.toISOString();
+    const rj = reviewJob(rec);
+    if (opts.reread && (rj.manual || !readyToSubmit(rj, new Map()))) {
+      store.move(rec, "tailored", "form read again", now); // prepare then finds it closed, or the review is updated in place
+      out.reread++;
+      continue;
+    }
+    out.checked++;
+    if (await opts.isClosed(rec.form?.url ?? rec.job.url).catch(() => false)) {
+      await closeReview(store, slack, rec, now);
+      out.closed++;
+    } else store.save(rec);
+  }
+  log.info("recheck", out);
+  return out;
+}
+
+/** The posting is gone: the review is skipped and its message says so (buttons removed). */
+export async function closeReview(store: JobStore, slack: Slack, rec: JobRecord, now = new Date()): Promise<void> {
+  if (rec.state !== "skipped") store.move(rec, "skipped", "the posting is closed", now);
+  if (rec.slack && !rec.slack.applied)
+    await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), ":lock: *Closed:* the company no longer takes applications for this posting.")).catch(() => {});
 }

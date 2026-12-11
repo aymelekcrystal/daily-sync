@@ -106,8 +106,16 @@ export function readInPage(): PageField[] {
     return k;
   };
   // "First Name | Prénom" -> "First Name"; drop required markers
-  const strip = (l: string) => l.split(" | ")[0]!.replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim();
+  const strip = (l: string) => l.split(" | ")[0]!.replace(/\s+(choose|select|upload|attach) (a )?file\b/i, "").replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim();
 
+  // Checkbox lists where every box has its own name but all point at one question with aria-labelledby
+  // (Workable: aria-labelledby="<question>_label checkbox_label_<box>"): one multi-choice question, not N boxes
+  const sharedQuestion = (el: HTMLElement): string | undefined => {
+    if ((el as HTMLInputElement).type !== "checkbox") return undefined;
+    const holder = el.closest("[aria-labelledby]");
+    const ids = (holder?.getAttribute("aria-labelledby") ?? "").split(/\s+/).filter(Boolean);
+    return ids.length >= 2 && document.getElementById(ids[0]!) && !holder!.contains(document.getElementById(ids[0]!)) ? `lb:${ids[0]}` : undefined;
+  };
   // Yes/No button pairs (Ashby: <button aria-pressed data-option="yes"> + a hidden checkbox): one radio-like question
   const yesNo = Array.from(document.querySelectorAll<HTMLElement>('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]')).filter(
     (c) => c.querySelectorAll("button[aria-pressed]").length >= 2 && visible(c) && !c.parentElement?.closest('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]'),
@@ -132,7 +140,7 @@ export function readInPage(): PageField[] {
     const t = (el.getAttribute("type") ?? "").toLowerCase();
     if (el.tagName === "INPUT" && ["hidden", "submit", "button", "image", "reset", "search"].includes(t)) continue;
     if (el.tagName === "INPUT" && (t === "radio" || t === "checkbox")) {
-      const name = (el as HTMLInputElement).name || el.id;
+      const name = sharedQuestion(el) ?? ((el as HTMLInputElement).name || el.id);
       const g = groups.get(name) ?? [];
       g.push(el as HTMLInputElement);
       groups.set(name, g);
@@ -172,7 +180,8 @@ export function readInPage(): PageField[] {
       out.push({ key: tag(first), label: strip(label), type: "checkbox", required: isReq(first, label) });
       continue;
     }
-    const label = groupLabel(first);
+    const shared = sharedQuestion(first);
+    const label = (shared && txt(document.getElementById(shared.slice(3)))) || groupLabel(first);
     const optionKeys: Record<string, string> = {};
     for (const x of g) optionKeys[labelOf(x) || x.value] = tag(x);
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });

@@ -15,3 +15,17 @@ describe("formTarget", () => {
     expect(formTarget(job({ via: "platform", ats: "indeed", kind: "platform", direct_link: true, link_ats: "greenhouse" }))?.ats).toBe("greenhouse");
   });
 });
+
+import { closedPage } from "../engine/forms/adapters.js";
+describe("closed postings", () => {
+  it("recognizes what closed pages say (seen live 2026-12-11)", () => {
+    expect(closedPage("https://learntastic.applytojob.com/apply/x", "Learntastic Hiring for this position has been put on hold at this time. Click here")).toBe(true);
+    expect(closedPage("https://join.com/companies/x/1", 'This job is no longer available The job "App Tester" was archived or the deadline has passed.')).toBe(true);
+    expect(closedPage("https://apply.workable.com/aretum/?not_found=true", "Aretum - Current Openings")).toBe(true);
+    expect(closedPage("https://boards.greenhouse.io/acme/jobs/1", "The job you are looking for is no longer open.")).toBe(true);
+  });
+  it("leaves open postings alone", () => {
+    expect(closedPage("https://jobs.ashbyhq.com/acme/1", "Senior QA Engineer. You will test our platform. Apply for this job")).toBe(false);
+    expect(closedPage("https://jobs.lever.co/acme/1", "We closed our Series B and are hiring. This role is remote.")).toBe(false);
+  });
+});

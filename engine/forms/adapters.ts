@@ -47,10 +47,24 @@ export function formTarget(job: FeedJob): { ats: string; url: string } | null {
   return null;
 }
 
-const APPLY_RE = /^\s*(apply( now| here| online)?|apply for this (job|position|role|opening)|apply to (this )?(position|job|role)|i'?m interested|start (your )?application)\s*$/i;
+const APPLY_RE = /^\s*(apply( now| here| online)?|apply for (this )?(job|position|role|opening)|apply to (this )?(position|job|role)|i'?m interested|start (your )?application)\s*$/i;
+
+/** What closed postings say (JazzHR "put on hold", join.com "archived", Workable "no longer available" ...). */
+const CLOSED_RE =
+  /\b(job|position|posting|role|vacancy|opening|requisition)\b[^.!\n]{0,60}\b(is )?(no longer (available|open|active|accepting)|has (been )?(filled|closed|expired|archived|removed)|was archived)|hiring for this position has been put on hold|no longer accepting applications|(job|posting|position) (not found|has expired|is closed|expired)|archived or the deadline has passed|this job (is )?(closed|expired)/i;
+
+/** The posting is gone: the page says so, or the site sent us to a "not found" address. Only asked when no form was found. */
+export async function isClosed(page: Page): Promise<boolean> {
+  return closedPage(page.url(), await page.evaluate(() => document.body?.innerText.slice(0, 6000) ?? "").catch(() => ""));
+}
+
+/** Pure part of isClosed (tested). */
+export function closedPage(url: string, text: string): boolean {
+  return /[?&](not_found|notfound|error)=|\/(404|not-found|expired)\b/i.test(url) || CLOSED_RE.test(text);
+}
 
 /** Open the posting and get to the form: when the page has no form yet, click its Apply button once or twice. */
-export async function openForm(page: Page, url: string): Promise<{ reached: boolean; captcha: boolean }> {
+export async function openForm(page: Page, url: string): Promise<{ reached: boolean; captcha: boolean; closed: boolean }> {
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   await acceptCookies(page);
@@ -69,7 +83,8 @@ export async function openForm(page: Page, url: string): Promise<{ reached: bool
     await page.locator('input[type="file"]').first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {}); // single page apps
   }
   if (await hasForm(page)) await settle(page);
-  return { reached: await hasForm(page), captcha: await hasCaptcha(page) };
+  const reached = await hasForm(page);
+  return { reached, captcha: await hasCaptcha(page), closed: !reached && (await isClosed(page)) };
 }
 
 /** React forms (BambooHR, ...) render their boxes in stages: wait until the number of boxes stops changing (max ~10 s). */
@@ -84,7 +99,7 @@ async function settle(page: Page): Promise<void> {
   }
 }
 
-async function hasForm(page: Page): Promise<boolean> {
+export async function hasForm(page: Page): Promise<boolean> {
   const files = await page.locator('input[type="file"]').count();
   const texts = await page.locator('input:not([type]), input[type="email"], input[type="text"], input[type="tel"], textarea').count();
   return files > 0 && texts >= 2;

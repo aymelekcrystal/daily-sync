@@ -120,3 +120,19 @@ describe("pick", () => {
     expect(r.picked.every((j) => j.kind === "ok" || j.kind === "ece")).toBe(true); // feed from before link_ats existed
   });
 });
+
+describe("pick: other professions and per-company limit", () => {
+  const ledger = new Ledger(join(mkdtempSync(join(tmpdir(), "l-")), "ledger.json"));
+  const base = { kinds: ["ok"], maxAgeDays: 45, room: 10, known: new Set<string>(), ledger, extraApplied: [], now: NOW };
+  it("skips titles of another profession", () => {
+    const r = pick([job({ id: "a", title: "Mainland China Tax, Accounting & Auditing Specialist (SME) - AI Evaluator" }), job({ id: "b", title: "QA Engineer", company: "B", url: "u2" })], { ...base, titleExclude: [/\b(tax|accounting)\b/i] });
+    expect(r.picked.map((j) => j.id)).toEqual(["b"]);
+    expect(r.reasons["other profession"]).toBe(1);
+  });
+  it("takes at most perCompany jobs from one company, counting earlier ones", () => {
+    const jobs = ["Database Test Engineer", "ETL Test Lead", "Mobile Test Architect"].map((t, i) => job({ id: `bv${i}`, title: t, url: `u${i}`, company: "Bright Vision Technologies" }));
+    expect(pick(jobs, { ...base, perCompany: 2 }).picked).toHaveLength(2);
+    expect(pick(jobs, { ...base, perCompany: 2, companyCounts: new Map([[normCompany("Bright Vision Technologies"), 1]]) }).picked).toHaveLength(1);
+    expect(pick(jobs, { ...base, perCompany: 0 }).picked).toHaveLength(3);
+  });
+});

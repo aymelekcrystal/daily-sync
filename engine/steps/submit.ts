@@ -102,7 +102,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
       try {
-        const o = a ? await openForm(page, form.url) : { reached: false, captcha: false };
+        const o = a ? await openForm(page, form.url) : { reached: false, captcha: false, closed: false };
         if (!o.reached) {
           store.move(rec, "manual", "form not reached at submit");
           await tell(d, rec, ":raised_hand: Not sent: the form did not open for me this time. Press *Düzelt* on the message above to open it filled in your Chrome.");

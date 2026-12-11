@@ -10,7 +10,7 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import type { JobRecord, Question } from "../core/types.js";
-import { ADAPTERS, formTarget, openForm } from "../forms/adapters.js";
+import { ADAPTERS, formTarget, hasForm, isClosed, openForm } from "../forms/adapters.js";
 import { answerFor } from "../forms/answers.js";
 import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
 import { draftAnswers, isDraftable, loadExamples, type StyleExample } from "../forms/draft.js";
@@ -22,15 +22,23 @@ import type { ReviewItem } from "../slack/review.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 
+/** A box for the letters of a picture (Zoho "Type below image text"): only she can type it. */
+const CAPTCHA_FIELD = /captcha|(type|enter) (the )?(text|characters|code) (in|from|below|shown)|image text|security code/i;
+
 /** Questions -> numbered review items (pure; tested). */
 function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date): { items: ReviewItem[]; manual?: string } {
   const items: ReviewItem[] = [];
   let manual: string | undefined;
   for (const f of fields) {
-    const a = answerFor(f, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
-    if (a.kind === "skip") continue;
     const n = items.length + 1;
     const type = f.type;
+    if (f.type === "text" && CAPTCHA_FIELD.test(f.label)) {
+      manual ??= "the form asks for the code in a picture";
+      items.push({ n, type, label: f.label, required: true, need: "the code in the picture" });
+      continue;
+    }
+    const a = answerFor(f, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
+    if (a.kind === "skip") continue;
     if (a.kind === "value") items.push({ n, type, label: f.label, required: f.required, answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, standard: a.source === "eeo" || /salary|posting midpoint/.test(a.source) });
     else if (a.kind === "file") items.push({ n, type, label: f.label, required: f.required, answer: a.file === "resume" ? "tailored resume (PDF below)" : undefined, need: a.file === "cover" ? "cover letter needed" : undefined });
     else if (a.kind === "manual") {
@@ -90,14 +98,14 @@ async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[]
 }
 
 /** For do-it-yourself jobs: press the Apply / Application button once and give her that page's address. */
-async function applyLink(browser: Browser, url: string): Promise<string> {
+async function applyLink(browser: Browser, url: string): Promise<{ url: string; closed: boolean }> {
   const ctx = await browser.newContext();
   try {
     const page = await ctx.newPage();
-    await openForm(page, url);
-    return page.url() && !/^about:/.test(page.url()) ? page.url() : url;
+    const o = await openForm(page, url);
+    return { url: page.url() && !/^about:/.test(page.url()) ? page.url() : url, closed: o.closed };
   } catch {
-    return url;
+    return { url, closed: false };
   } finally {
     await ctx.close();
   }
@@ -131,13 +139,16 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
       if (!t || !a || a.needsAccount) {
         const manual = !t || !a ? "this site is not automated yet" : "this site needs an account (not automated yet)";
         rec.form = { ...base, url: a && t ? a.applyUrl(t.url) : base.url, manual };
-        rec.form.url = await applyLink(browser, rec.form.url); // her link opens the application, not the posting
+        const l = await applyLink(browser, rec.form.url); // her link opens the application, not the posting
+        rec.form.url = l.url;
+        if (l.closed) rec.form.closed = true;
       } else {
         const ctx = await browser.newContext();
         const page = await ctx.newPage();
         try {
           const o = await openForm(page, a.applyUrl(t.url));
-          if (!o.reached) rec.form = { ...base, manual: o.captcha ? "the site shows a bot check" : "the form could not be opened" };
+          if (o.closed) rec.form = { ...base, closed: true };
+          else if (!o.reached) rec.form = { ...base, manual: o.captcha ? "the site shows a bot check" : "the form could not be opened" };
           else {
             const fields: PageField[] = await readFields(page);
             const qs: Question[] = fields.map(({ key, label, type, required, options }) => ({ key, label, type, required, options }));
@@ -179,7 +190,8 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
           await ctx.close();
         }
       }
-      store.move(rec, "prepared", rec.form?.manual ? `manual: ${rec.form.manual}` : `${rec.form?.items.length ?? 0} questions`, now);
+      if (rec.form?.closed) store.move(rec, "skipped", "the posting is closed", now);
+      else store.move(rec, "prepared", rec.form?.manual ? `manual: ${rec.form.manual}` : `${rec.form?.items.length ?? 0} questions`, now);
       done++;
     }
   } finally {
@@ -282,4 +294,27 @@ export async function draftRequestsStep(cfg: Config, store: JobStore, llm: Llm, 
   }
   log.info("draft requests", { files: files.length, jobs: n });
   return n;
+}
+
+/** "Is this posting closed?" with one browser for many pages (recheck step). Open = a form or no closed notice. */
+export function closedChecker(): { check: (url: string) => Promise<boolean>; close: () => Promise<void> } {
+  let browser: Browser | undefined;
+  return {
+    async check(url: string) {
+      browser ??= await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+      const ctx = await browser.newContext();
+      try {
+        const page = await ctx.newPage();
+        const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+        if (res && (res.status() === 404 || res.status() === 410)) return true;
+        await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+        return !(await hasForm(page)) && (await isClosed(page));
+      } finally {
+        await ctx.close();
+      }
+    },
+    async close() {
+      await browser?.close();
+    },
+  };
 }

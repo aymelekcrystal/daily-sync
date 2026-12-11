@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../engine/core/config.js";
 import { JobStore } from "../engine/core/store.js";
-import { expireStep, pollStep } from "../engine/steps/review.js";
+import { expireStep, pollStep, postStep, recheckStep } from "../engine/steps/review.js";
 import type { Slack, SlackMessage } from "../engine/slack/client.js";
 import { root } from "./helpers.js";
 
@@ -69,5 +69,62 @@ describe("expire", () => {
     expect(store.get("g:a:1")!.state).toBe("skipped");
     expect(updates[0]).toContain("Closed: not sent or skipped within 7 days");
     expect(updates[0]).not.toContain("ds_skip");
+  });
+});
+
+describe("recheck", () => {
+  const slackWith = (reactions: SlackMessage["reactions"] = [], replies: SlackMessage[] = []) => {
+    const updates: string[] = [];
+    const s = {
+      message: async () => ({ ts: "100.1", reactions }),
+      replies: async () => [{ ts: "100.1", user: "BOT", text: "root" }, ...replies],
+      update: async (_c: string, _t: string, _x: string, b: unknown[]) => { updates.push(JSON.stringify(b)); },
+      upload: async () => {},
+    } as unknown as Slack;
+    return { s, updates };
+  };
+  it("sends an unfinished review back to prepare, keeping its message", async () => {
+    const { cfg, store } = setup();
+    const { s } = slackWith();
+    const r = await recheckStep(cfg, store, s, { max: 10, everyDays: 0, reread: true, isClosed: async () => false });
+    expect(r.reread).toBe(1);
+    const rec = store.get("g:a:1")!;
+    expect(rec.state).toBe("tailored");
+    expect(rec.slack?.ts).toBe("100.1");
+  });
+  it("a ready review is only checked: closed postings are skipped and the message says so", async () => {
+    const { cfg, store } = setup();
+    const rec = store.get("g:a:1")!;
+    rec.form!.items[1]!.answer = "LinkedIn";
+    store.save(rec);
+    const { s, updates } = slackWith();
+    const r = await recheckStep(cfg, store, s, { max: 10, everyDays: 0, reread: true, isClosed: async () => true });
+    expect(r).toMatchObject({ reread: 0, closed: 1 });
+    expect(store.get("g:a:1")!.state).toBe("skipped");
+    expect(updates[0]).toContain("no longer takes applications");
+    expect(updates[0]).not.toContain("ds_skip");
+  });
+  it("leaves reviews she reacted to or answered alone, and checks each one at most every few days", async () => {
+    const { cfg, store } = setup();
+    expect((await recheckStep(cfg, store, slackWith([{ name: "eyes", users: [ME], count: 1 }]).s, { max: 10, everyDays: 0, reread: true, isClosed: async () => true })).closed).toBe(0);
+    expect((await recheckStep(cfg, store, slackWith([], [{ ts: "101", user: ME, text: "2: LinkedIn" }]).s, { max: 10, everyDays: 0, reread: true, isClosed: async () => true })).closed).toBe(0);
+    const n = Date.parse(store.get("g:a:1")!.history.at(-1)!.at);
+    expect((await recheckStep(cfg, store, slackWith().s, { max: 10, everyDays: 2, reread: false, isClosed: async () => false, now: new Date(n + 86_400_000) })).checked).toBe(0);
+    expect((await recheckStep(cfg, store, slackWith().s, { max: 10, everyDays: 2, reread: false, isClosed: async () => false, now: new Date(n + 3 * 86_400_000) })).checked).toBe(1);
+    expect((await recheckStep(cfg, store, slackWith().s, { max: 10, everyDays: 2, reread: false, isClosed: async () => false, now: new Date(n + 4 * 86_400_000) })).checked).toBe(0);
+  });
+  it("a re-read review is updated in place, not posted again", async () => {
+    const { cfg, store } = setup();
+    const rec = store.get("g:a:1")!;
+    store.move(rec, "tailored");
+    store.move(rec, "prepared");
+    const posts: string[] = [];
+    const { s, updates } = slackWith();
+    (s as unknown as { post: unknown }).post = async (_c: string, t: string) => (posts.push(t), "999.9");
+    await postStep(cfg, store, s);
+    expect(posts).toHaveLength(0);
+    expect(updates).toHaveLength(1);
+    expect(store.get("g:a:1")!.state).toBe("posted");
+    expect(store.get("g:a:1")!.slack?.ts).toBe("100.1");
   });
 });
