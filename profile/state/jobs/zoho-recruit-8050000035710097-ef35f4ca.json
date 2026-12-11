@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:8050000035710097",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "zoho_recruit:8050000035710097",
   "ats": "zoho_recruit",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:44:53.114Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Affirm: \"Created functional and cross browser test cases for customer...\" repeats the phrase \"and expected results\"",
    "summary copies words from the posting (\"test plans and test cases\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "zoho_recruit",
+  "url": "https://itmagination.zohorecruit.eu/jobs/Careers/8050000035710097",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

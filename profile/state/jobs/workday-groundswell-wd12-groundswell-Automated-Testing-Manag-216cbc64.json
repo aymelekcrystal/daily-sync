@@ -1,6 +1,6 @@
 {
  "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
   "ats": "workday",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:41:59.462Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Pendo: \"Built UiPath Studio test scripts for high risk dashboard wor...\" repeats the phrase \"test scripts for\"",
    "Teladoc: \"Join Agile sprint refinement and planning to clarify accepta...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://groundswell.wd12.myworkdayjobs.com/groundswell/job/Remote---Washington-DC/Automated-Testing-Manager_JR101086-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

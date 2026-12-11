@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:DBA74D04AC",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:volga-partners:DBA74D04AC",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:40:28.877Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "25 questions"
   }
  ],
  "tailor": {
@@ -42,6 +47,475 @@
    "Teladoc: \"Test the step by step reasoning in virtual care chatbot resp...\" replace this bullet with one that shows a key posting requirement not covered yet: Factual accuracy review (key words, natural wording allowed: factual accuracy, AI-generated content), described as real QA work in your own words",
    "summary has 5 sentences, needs exactly 3",
    "posting items not shown: Factual accuracy review"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/volga-partners/j/DBA74D04AC/apply/",
+  "fieldsHash": "98f2fdc3594c7813",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "SVGs not supported by this browser.",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn Profile Link",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Which country are you currently based in?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "United States",
+     "Canada",
+     "Australia",
+     "European Location",
+     "New Zealand",
+     "Japan",
+     "South Korea",
+     "Others"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Please rate your English language proficiency: L1 (Entry-Level / Beginner), L2 (Intermediate / Skilled), L3 (Advanced / Expert)",
+    "type": "select",
+    "required": false,
+    "options": [
+     "United States",
+     "Canada",
+     "Australia",
+     "European Location",
+     "New Zealand",
+     "Japan",
+     "South Korea",
+     "Others",
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "How many years of relevant experience do you have?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification",
+     "Less than 2 years (Level 1)",
+     "2–6 years (Level 2)",
+     "More than 6 years (Level 3)"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Which specialty matches your background?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Less than 2 years (Level 1)",
+     "2–6 years (Level 2)",
+     "More than 6 years (Level 3)",
+     "Compliance Officers",
+     "First-Line Supervisors of Police and Detectives",
+     "Administrative Services Managers",
+     "Child, Family, and School Social Workers"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Describe one regulation, procedure, or practice in your specialty that you have applied or reviewed professionally.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "How do you confirm a claim is supported by an authoritative government source?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "How would you assess whether an AI-generated summary is factually accurate and neutral? (Prior AI evaluation experience not required",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "Are you willing to meet confidentiality/data-handling requirements and to limit work to content evaluation only (no professional advice or acting on behalf of a government agency)?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "What is your expected hourly rate in USD?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "What is your general weekly availability (hours per week)? ______ hours/week",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f23",
+    "label": "If yes, please specify:",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f24",
+    "label": "If you have a LinkedIn profile, please provide your LinkedIn profile URL.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f25",
+    "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "Are you comfortable evaluating AI-generated content within your area of expertise, identifying inaccuracies, and providing structured written feedback in English?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f29",
+    "label": "Could you please confirm whether you have any experience working directly for the U.S. Government, U.S. federal agencies, or US government contractors?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f31",
+    "label": "Do you understand and agree that this role is limited to content evaluation and does not involve providing financial, investment, tax, or insurance advice, or handling customer accounts or nonpublic personal information?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f33",
+    "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f35",
+    "label": "Are you willing to work remotely as a freelance independent contractor on a short-term AI evaluation pilot, understanding that assignments may be irregular and ongoing work is not guaranteed?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f37",
+    "label": "This is an upcoming intake, and applications are being reviewed now for anticipated assignments. Do you understand that this is a pipeline position and not an immediate, full-time employment offer?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f39",
+    "label": "This is not a client-facing advisory role. You will not be asked to provide personalized financial advice or handle customer accounts. Do you understand and accept this scope of work?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "LinkedIn Profile Link",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
+    "required": true,
+    "answer": "At Pendo I analyzed business and technical requirements in Jira and built traceability matrices, and that work often showed me stories with acceptance criteria that left a case out. In one pattern I saw often, a story described the happy path but said nothing about error states or unsupported browsers. I would list the missing cases, tie them to the story in the matrix, and raise them with the product owner before testing began. Where a requirement conflicted with how the application behaved, I wrote a defect with reproduction steps and evidence so the team could decide which one was wrong.",
+    "drafted": true
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Describe one regulation, procedure, or practice in your specialty that you have applied or reviewed professionally.",
+    "required": true,
+    "answer": "My specialty is software quality assurance, and the practice I have applied most is risk-based testing with requirements traceability. At Pendo I mapped requirements to test scenarios across releases so that every documented requirement had coverage and gaps were visible. At Allstate I used risk-based regression prioritization to run the business-critical workflows first, and I documented coverage and known gaps for stakeholders. I also treated smoke and regression results as release checkpoints, which is a procedure I followed on each release.",
+    "drafted": true
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "How do you confirm a claim is supported by an authoritative government source?",
+    "required": true,
+    "answer": "I start by finding the primary source, such as the statute, the agency's published guidance, or the official reference, and I read the relevant passage myself instead of relying on a summary. Then I compare the claim to the exact wording, checking scope, conditions, dates, and any exceptions. This is close to what I do in API testing, where I check a response against the documented contract and not against what I assume it should say. If I cannot find an authoritative source, I mark the claim as unsupported and note what I searched, instead of guessing.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
+    "required": true,
+    "answer": "At Affirm I compared Postman API responses and Oracle SQL records with what the application showed and what the requirements described. When the backend data and the reported results did not match, I traced which side was off, documented the difference with evidence, and logged it through the defect lifecycle. I then retested after the fix and confirmed the records reconciled. That habit of checking each statement against a documented source is what I would bring to reviewing AI content.",
+    "drafted": true
+   },
+   {
+    "n": 12,
+    "type": "textarea",
+    "label": "How would you assess whether an AI-generated summary is factually accurate and neutral? (Prior AI evaluation experience not required",
+    "required": true,
+    "answer": "I would break the summary into individual claims and check each one against the source material, looking for anything added, left out, or changed in meaning. Then I would read the wording for neutrality, watching for loaded terms, one-sided emphasis, or conclusions the source does not support. This resembles how I validate payloads and expected results in testing, where each field is compared to a defined expectation. I would record each finding with the claim, the evidence, and a suggested correction so the feedback is clear and repeatable.",
+    "drafted": true
+   },
+   {
+    "n": 13,
+    "type": "textarea",
+    "label": "Are you willing to meet confidentiality/data-handling requirements and to limit work to content evaluation only (no professional advice or acting on behalf of a government agency)?",
+    "required": true,
+    "answer": "Yes, I am willing to follow confidentiality and data-handling requirements. In my QA roles I worked with application data and internal systems, and I respected access and handling rules. I understand this role is limited to content evaluation, so I will not give professional advice or act on behalf of any government agency. I am comfortable keeping my work to reviewing and documenting findings within those boundaries.",
+    "drafted": true
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "What is your expected hourly rate in USD?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "What is your general weekly availability (hours per week)? ______ hours/week",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "textarea",
+    "label": "If yes, please specify:",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "textarea",
+    "label": "If you have a LinkedIn profile, please provide your LinkedIn profile URL.",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 18,
+    "type": "radio",
+    "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Are you comfortable evaluating AI-generated content within your area of expertise, identifying inaccuracies, and providing structured written feedback in English?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "Could you please confirm whether you have any experience working directly for the U.S. Government, U.S. federal agencies, or US government contractors?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "radio",
+    "label": "Do you understand and agree that this role is limited to content evaluation and does not involve providing financial, investment, tax, or insurance advice, or handling customer accounts or nonpublic personal information?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "radio",
+    "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 23,
+    "type": "radio",
+    "label": "Are you willing to work remotely as a freelance independent contractor on a short-term AI evaluation pilot, understanding that assignments may be irregular and ongoing work is not guaranteed?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 24,
+    "type": "radio",
+    "label": "This is an upcoming intake, and applications are being reviewed now for anticipated assignments. Do you understand that this is a pipeline position and not an immediate, full-time employment offer?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 25,
+    "type": "radio",
+    "label": "This is not a client-facing advisory role. You will not be asked to provide personalized financial advice or handle customer accounts. Do you understand and accept this scope of work?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

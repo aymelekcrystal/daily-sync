@@ -1,6 +1,6 @@
 {
  "id": "workable:weekday-1:B5241A75C8",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:weekday-1:B5241A75C8",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:39:40.860Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "5 questions"
   }
  ],
  "tailor": {
@@ -36,5 +41,83 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/weekday-1/j/B5241A75C8/apply/",
+  "fieldsHash": "4b35b96d4c8b0aeb",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
  }
 }

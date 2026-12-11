@@ -1,6 +1,6 @@
 {
  "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
   "ats": "workday",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:42:21.203Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "manual: this site needs an account (not automated yet)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Partner with development, product and QA during backlog refi...\" replace this bullet with one that shows a key posting requirement not covered yet: Complex test plan development and mentoring (key words, natural wording allowed: complex test plans), described as real QA work in your own words",
    "posting items not shown: Complex test plan development and mentoring"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://medimpact.wd5.myworkdayjobs.com/MedImpact/job/Remote/Testing---Validation-Analyst-II_JR102553",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account (not automated yet)"
  }
 }

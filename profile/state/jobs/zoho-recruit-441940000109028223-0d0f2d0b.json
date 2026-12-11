@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:441940000109028223",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "zoho_recruit:441940000109028223",
   "ats": "zoho_recruit",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:42:01.154Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -36,5 +41,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "zoho_recruit",
+  "url": "https://simplesolutions.zohorecruit.com/jobs/Careers/441940000109028223",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

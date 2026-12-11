@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:FA8B70CD06",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:volga-partners:FA8B70CD06",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:39:54.078Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "20 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,394 @@
    "Affirm: \"Reviewed Postman results for loan and payment services again...\" repeats the phrase \"loan and payment\"",
    "Teladoc: \"Apply knowledge of telehealth visit workflows to design test...\" replace this bullet with one that shows a key posting requirement not covered yet: Apply specialty-specific expertise (key words, natural wording allowed: Specialty-Specific Expertise), described as real QA work in your own words",
    "posting items not shown: Apply specialty-specific expertise"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/volga-partners/j/FA8B70CD06/apply/",
+  "fieldsHash": "0f0b8c730b9625f6",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "SVGs not supported by this browser.",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn Profile Link",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Please rate your English language proficiency: L1 (Entry-Level / Beginner), L2 (Intermediate / Skilled), L3 (Advanced / Expert)",
+    "type": "select",
+    "required": false,
+    "options": [
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Which country are you currently based in?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification",
+     "United States",
+     "Canada",
+     "Australia",
+     "European Location",
+     "New Zealand",
+     "Japan",
+     "South Korea",
+     "India",
+     "Pakistan",
+     "Philippines",
+     "Malaysia",
+     "Indonesia",
+     "Others"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "How many years of relevant experience do you have?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "United States",
+     "Canada",
+     "Australia",
+     "European Location",
+     "New Zealand",
+     "Japan",
+     "South Korea",
+     "India",
+     "Pakistan",
+     "Philippines",
+     "Malaysia",
+     "Indonesia",
+     "Others",
+     "0–2 yrs",
+     "2–6 yrs",
+     "6+ yrs"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "What is your expected hourly rate in USD?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "What is your general weekly availability (hours per week)? ______ hours/week",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "[Software Developers ] --- Which languages, architectures, and frameworks do you work with most, and at what depth (design, build, review)?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "[Lawyers] --- Which areas of law do you practice (e.g., corporate, commercial, regulatory), and are you admitted to the bar in good standing?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "[Accountants and Auditors] --- Which standards do you apply (GAAP, IFRS, tax, audit), and in what capacity (reporting, audit, compliance)?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "[Computer and Information Systems Managers ] ----- Which areas do you lead (IT strategy, infrastructure, cybersecurity, governance), and what is your team/scope experience?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "[Project Management Specialists] ----Which methodologies do you use (PMBOK, Agile, PRINCE2), and what size/type of projects have you delivered?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "If you have a LinkedIn profile, please provide your LinkedIn profile URL.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "Which specialty are you applying for, and how many years of relevant experience do you have?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "SVGs not supported by this browser.Software Developers",
+     "SVGs not supported by this browser.Lawyers",
+     "SVGs not supported by this browser.Accountants and Auditors",
+     "SVGs not supported by this browser.Computer and Information Systems Managers",
+     "SVGs not supported by this browser.Project Management Specialists"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "This is not a client-facing advisory role. You will not be asked to provide personalized financial advice or handle customer accounts. Do you understand and accept this scope of work?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f29",
+    "label": "This is an upcoming intake, and applications are being reviewed now for anticipated assignments. Do you understand that this is a pipeline position and not an immediate, full-time employment offer?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f31",
+    "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f33",
+    "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "LinkedIn Profile Link",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "What is your expected hourly rate in USD?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "What is your general weekly availability (hours per week)? ______ hours/week",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "[Software Developers ] --- Which languages, architectures, and frameworks do you work with most, and at what depth (design, build, review)?",
+    "required": true,
+    "answer": "I work most in Java, TypeScript, JavaScript, Python and SQL, mainly for test automation. I design and build frameworks with Playwright and Selenium using Page Object Model, and with Cucumber BDD, TestNG and Maven. For APIs I use REST Assured, Karate and Postman, and I wire suites into Jenkins CI/CD. At Teladoc I architect and maintain a TypeScript and Playwright framework, and I review and mentor other QA engineers on automation design and debugging. I am applying because Volga Partners asks SMEs to review AI-generated content for accuracy and give structured feedback, which fits how I already check outputs against specifications and write clear defect reports. My depth is in testing and quality, not in building large production architectures.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "[Lawyers] --- Which areas of law do you practice (e.g., corporate, commercial, regulatory), and are you admitted to the bar in good standing?",
+    "required": true,
+    "answer": "I am not a lawyer, and I am not admitted to any bar, so I would not put myself forward for the legal specialty. My background is software quality assurance, and I would rather say that plainly than overstate it. The area where I can give reliable evaluations is software testing and automation, which is why I am applying under the Software Developers specialty. I like that Volga Partners wants reviewers to match their own field, because accurate AI evaluation depends on that.",
+    "drafted": true
+   },
+   {
+    "n": 12,
+    "type": "textarea",
+    "label": "[Accountants and Auditors] --- Which standards do you apply (GAAP, IFRS, tax, audit), and in what capacity (reporting, audit, compliance)?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "textarea",
+    "label": "[Computer and Information Systems Managers ] ----- Which areas do you lead (IT strategy, infrastructure, cybersecurity, governance), and what is your team/scope experience?",
+    "required": true,
+    "answer": "I have not held an IT management role, and I have not led areas such as IT strategy, infrastructure or cybersecurity. My leadership experience is on the QA side: at Teladoc I mentor QA engineers, own QA activities from requirements through test reporting, and help define automation scope with development and product. At Allstate I improved a shared framework used by several product teams and documented coverage and gaps for stakeholders. I do not have formal people management or governance experience, so I would apply for the Software Developers specialty instead.",
+    "drafted": true
+   },
+   {
+    "n": 14,
+    "type": "textarea",
+    "label": "[Project Management Specialists] ----Which methodologies do you use (PMBOK, Agile, PRINCE2), and what size/type of projects have you delivered?",
+    "required": true,
+    "answer": "I have not worked as a dedicated project manager, and I have not delivered projects under PMBOK or PRINCE2. I work in Agile teams, where I join refinement sessions, clarify acceptance criteria, flag risks and plan test scope for each release. I also prioritize regression work by risk, track defects through their lifecycle, and report results to stakeholders. I would not claim project management expertise beyond that, so the Software Developers specialty is the better fit for what I can evaluate well.",
+    "drafted": true
+   },
+   {
+    "n": 15,
+    "type": "textarea",
+    "label": "If you have a LinkedIn profile, please provide your LinkedIn profile URL.",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "radio",
+    "label": "Which specialty are you applying for, and how many years of relevant experience do you have?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "radio",
+    "label": "This is not a client-facing advisory role. You will not be asked to provide personalized financial advice or handle customer accounts. Do you understand and accept this scope of work?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "radio",
+    "label": "This is an upcoming intake, and applications are being reviewed now for anticipated assignments. Do you understand that this is a pipeline position and not an immediate, full-time employment offer?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Project Acknowledgement– I understand that: This is an ad-hoc, project-based opportunity and hours are not guaranteed. Work is assigned based on client demand and project availability.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "Have you previously worked on AI content evaluation, AI training, data annotation, or similar AI-related projects?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

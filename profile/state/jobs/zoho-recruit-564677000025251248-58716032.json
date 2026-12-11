@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:564677000025251248",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "zoho_recruit:564677000025251248",
   "ats": "zoho_recruit",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:42:52.029Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Pendo: \"Developed row count and aggregate checks on Azure Synapse An...\" repeats the phrase \"azure synapse analytics\"; CI/CD must be integrating tests into existing pipelines, not building pipelines; \"azure\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
    "Affirm: \"Queried Oracle databases with joins and aggregate checks to ...\" repeats the phrase \"and aggregate checks\""
   ]
+ },
+ "form": {
+  "ats": "zoho_recruit",
+  "url": "https://epathusa.zohorecruit.com/jobs/Careers/564677000025251248",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

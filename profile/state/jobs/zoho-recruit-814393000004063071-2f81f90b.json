@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:814393000004063071",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "zoho_recruit:814393000004063071",
   "ats": "zoho_recruit",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-11T01:46:12.201Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T01:46:13.667Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -48,5 +53,13 @@
    "summary copies words from the posting (\"applications integrations and data systems\"), say it in her own words",
    "posting items not shown: Requirements and design review"
   ]
+ },
+ "form": {
+  "ats": "zoho_recruit",
+  "url": "https://airinfosec.zohorecruit.com/jobs/Careers/814393000004063071",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
