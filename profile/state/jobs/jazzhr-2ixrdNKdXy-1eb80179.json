@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:2ixrdNKdXy",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "jazzhr:2ixrdNKdXy",
   "ats": "jazzhr",
@@ -25,6 +25,11 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-11T10:16:11.846Z",
+   "note": "tailoring failed twice: model answer is not JSON"
   }
  ],
  "analysis": {
@@ -162,5 +167,5 @@
    "Document designs, configurations, test evidence, deployment steps and operational procedures; collaborate with cross-functional teams"
   ]
  },
- "tailorFails": 1
+ "tailorFails": 2
 }

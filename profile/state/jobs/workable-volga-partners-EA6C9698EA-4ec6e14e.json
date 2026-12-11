@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:EA6C9698EA",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:volga-partners:EA6C9698EA",
   "ats": "workable",
@@ -24,143 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T10:23:06.583Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Volga Partners",
-  "title": "Mainland China Tax, Accounting & Auditing Specialist (SME) - AI Evaluator (US)",
-  "domain": "AI evaluation of finance, tax and accounting content",
-  "tools": [],
-  "must": [
-   "calculating tax liabilities",
-   "Mainland China domestic taxation",
-   "PRC GAAP",
-   "Chinese Accounting Standards (CAS)",
-   "CICPA qualifications",
-   "Certified Tax Agent (CTA)"
-  ],
-  "nice": [
-   "AI experience"
-  ],
-  "requirements": [
-   "Professionals with CICPA qualifications and/or recognized Mainland China Certified Tax Agent (CTA) or Tax Advisor credentials who possess hands-on experience applying Mainland China's domestic taxation regulations and calculating tax liabilities.",
-   "CICPA-qualified accountants and auditors with specialized knowledge of PRC GAAP, Chinese Accounting Standards (CAS), financial reporting, and auditing practices.",
-   "Candidates must currently reside and perform all project-related work outside Mainland China."
-  ],
-  "alternatives": [
-   [
-    "Certified Tax Agent (CTA)",
-    "Tax Advisor credentials"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Evaluate AI-generated financial content",
-    "terms": [
-     "AI-generated financial content",
-     "accuracy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Review tax calculations and reconciliations",
-    "terms": [
-     "tax calculations",
-     "reconciliation models"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Identify errors and inconsistencies",
-    "terms": [
-     "calculation errors",
-     "regulatory inconsistencies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Validate against official sources",
-    "terms": [
-     "official PRC government publications",
-     "auditing standards"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Provide expert feedback",
-    "terms": [
-     "expert feedback",
-     "professional standards"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Mainland China tax knowledge and calculations",
-    "terms": [
-     "domestic taxation regulations",
-     "calculating tax liabilities"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "PRC GAAP and CAS expertise",
-    "terms": [
-     "PRC GAAP",
-     "Chinese Accounting Standards (CAS)"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Review accounting records and documentation",
-    "terms": [
-     "general ledgers",
-     "journal entries"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Assess audit documentation and evidence",
-    "terms": [
-     "audit documentation",
-     "audit evidence"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Review internal controls and compliance",
-    "terms": [
-     "internal controls",
-     "compliance assessments"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Support AI quality improvement",
-    "terms": [
-     "scoring rubrics",
-     "quality standards"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Complete independent evaluations",
-    "terms": [
-     "designated online platforms",
-     "established timelines"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Evaluate AI-generated financial content",
-   "Identify errors and inconsistencies",
-   "Review tax calculations and reconciliation models",
-   "Validate information",
-   "Provide expert feedback",
-   "Assess audit documentation and evidence",
-   "Support AI quality improvement",
-   "Complete independent evaluations"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_volga-partners_EA6C9698EA/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test invoice tax calculations against Mainland China domesti...\" repeats \"rest assured\" from another bullet in the same job",
+   "Teladoc: \"Analyze LLM generated summaries of billing rules against pub...\" repeats the phrase \"each cited rule\"",
+   "Allstate: \"Connected smoke and regression suites to existing CI workflo...\" does not relate to the posting",
+   "Pendo: \"Validated REST endpoints with REST Assured and Karate by che...\" \"rest assured\" already appears in two other bullets; repeats the phrase \"with rest assured\"",
+   "Affirm: \"Queried Oracle SQL data to reconcile loan and payment record...\" \"sql\" already appears in two other bullets"
   ]
- },
- "needsFull": true
+ }
 }

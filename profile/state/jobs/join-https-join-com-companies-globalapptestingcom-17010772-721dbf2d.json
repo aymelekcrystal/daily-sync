@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010772",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010772",
   "ats": "join",
@@ -24,97 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T10:17:29.810Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Global App Testing",
-  "title": "App & Website Tester (Remote, Oregon) | Test Real Apps | Flexible Hours",
-  "domain": "crowdtesting platform for apps, websites and AI products",
-  "tools": [],
-  "must": [
-   "report bugs",
-   "logging software defects",
-   "verifying fixes",
-   "functional testing",
-   "usability testing"
-  ],
-  "nice": [],
-  "requirements": [],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test apps and websites on own devices",
-    "terms": [
-     "Test apps and websites",
-     "your own devices"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Find and report bugs",
-    "terms": [
-     "report bugs",
-     "screenshots",
-     "recordings"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Log defects and verify fixes",
-    "terms": [
-     "logging software defects",
-     "verifying fixes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test payments, checkouts and ID verification",
-    "terms": [
-     "payments",
-     "checkouts",
-     "ID verification"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional and usability testing projects",
-    "terms": [
-     "functional and usability testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Rate AI answers and train AI models",
-    "terms": [
-     "Rate AI answers",
-     "train AI models"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Try new apps before launch",
-    "terms": [
-     "before they launch"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Real device testing",
-    "terms": [
-     "real people on real devices"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Test apps and websites on your own devices",
-   "Find and report bugs, with screenshots or recordings",
-   "Test payments, checkouts and ID verification flows",
-   "Rate AI answers and help train AI models",
-   "Try new apps before they launch",
-   "logging software defects and verifying fixes",
-   "contribute directly to the quality outcomes relied upon by leading brands"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/join_https_join_com_companies_globalapptestingcom_17010772/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"in functional and usability testing\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

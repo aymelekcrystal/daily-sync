@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:AB771F9CC6",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:volga-partners:AB771F9CC6",
   "ats": "workable",
@@ -26,142 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T10:21:47.653Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Volga Partners",
-  "title": "China and Russia Corporate & Regulatory Legal Specialist (SME) - AI Evaluator",
-  "domain": "Legal & Regulatory Intelligence for AI",
-  "tools": [],
-  "must": [
-   "Simplified Chinese",
-   "PRC Company Law",
-   "legal research skills",
-   "review legal documentation"
-  ],
-  "nice": [
-   "AI experience"
-  ],
-  "requirements": [
-   "Candidates must currently reside and perform all project-related work outside Mainland China and/or Russia.",
-   "We're particularly interested in professionals with substantial knowledge and practical experience in one or more of the following areas:",
-   "Professionals who regularly draft, review, or interpret legal documentation in Simplified Chinese and possess strong understanding of professional legal terminology and drafting standards.",
-   "Professionals experienced in PRC Company Law, corporate governance structures, shareholder rights, board responsibilities, corporate formation, articles of association, and corporate decision-making frameworks.",
-   "We're seeking Corporate Attorneys, Compliance Counsel, Regulatory Counsel, Legal Consultants, and Corporate Governance professionals with expertise in the required locale legal and regulatory environment who can apply their professional judgment, legal research skills, and regulatory knowledge to evaluate AI-generated legal content.",
-   "Legal professionals experienced in researching PRC statutes, administrative regulations, judicial interpretations, government publications, and authoritative legal sources.",
-   "Experts familiar with foreign investment regulations, market access rules, international business structures, and related regulatory requirements.",
-   "Your legal expertise is what matters. AI experience is a plus, not a requirement."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Evaluate AI-generated legal content",
-    "terms": [
-     "AI-generated legal content",
-     "accuracy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Analyze legal reasoning",
-    "terms": [
-     "legal reasoning",
-     "applicable laws"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Identify errors and inconsistencies",
-    "terms": [
-     "errors and inconsistencies",
-     "unsupported assertions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Validate information against PRC laws",
-    "terms": [
-     "PRC laws",
-     "authoritative legal materials"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Review Chinese-language legal documents",
-    "terms": [
-     "Chinese-language legal documents",
-     "governance materials"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Provide expert feedback",
-    "terms": [
-     "expert feedback",
-     "legally accurate corrections"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Apply evaluation criteria",
-    "terms": [
-     "evaluation criteria",
-     "scoring guidelines"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Complete independent evaluations",
-    "terms": [
-     "independent evaluations",
-     "project timelines"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Corporate governance and corporate law",
-    "terms": [
-     "Corporate Law & Corporate Governance",
-     "board responsibilities"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Regulatory compliance and administrative approvals",
-    "terms": [
-     "administrative approvals",
-     "business registrations"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Foreign investment and cross-border transactions",
-    "terms": [
-     "Foreign Investment & Cross-Border Transactions",
-     "market access rules"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Legal research and regulatory interpretation",
-    "terms": [
-     "legal research skills",
-     "PRC statutes"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Evaluate AI-generated legal content",
-   "Review legal and regulatory information",
-   "Analyze legal reasoning",
-   "Identify errors and inconsistencies",
-   "Validate information",
-   "Review legal documentation",
-   "Provide expert feedback",
-   "Support AI quality improvement",
-   "Complete independent evaluations"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_volga-partners_AB771F9CC6/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote expert feedback on failed policy assistant answers, gi...\" repeats the phrase \"expert feedback on\""
   ]
- },
- "needsFull": true
+ }
 }

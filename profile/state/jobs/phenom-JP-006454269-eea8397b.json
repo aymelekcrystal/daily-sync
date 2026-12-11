@@ -1,6 +1,6 @@
 {
  "id": "phenom:JP-006454269",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:JP-006454269",
   "ats": "phenom",
@@ -25,137 +25,22 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T10:19:16.779Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Aston Carter",
-  "title": "Medical AI Evaluation Specialist",
-  "domain": "legal AI systems evaluation",
-  "tools": [
-   "ChatGPT",
-   "Claude",
-   "Gemini",
-   "paypal"
-  ],
-  "must": [
-   "AI tools",
-   "legal research",
-   "evaluate legal work product",
-   "evidence-based feedback"
-  ],
-  "nice": [],
-  "requirements": [
-   "2+ years of hands-on legal experience in a law firm, corporate legal department, government agency, compliance function, or related legal role.",
-   "Strong legal research, analysis, and drafting skills.",
-   "Ability to critically evaluate legal work product and provide evidence-based feedback.",
-   "Familiarity with AI tools such as ChatGPT, Claude, Gemini, or similar technologies.",
-   "Excellent written communication with the ability to explain complex legal reasoning clearly and concisely.",
-   "Professional or native-level English proficiency.",
-   "Strong attention to detail and ability to work independently.",
-   "Bachelor's degree (completed or in progress) required.",
-   "JD, LLB, or equivalent law degree preferred.",
-   "Bar admission is valued but not required."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Evaluate AI-generated legal work",
-    "terms": [
-     "AI-generated deliverables",
-     "legal analyses"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Compare AI responses",
-    "terms": [
-     "Compare multiple AI responses",
-     "practical usefulness"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Develop realistic legal tasks",
-    "terms": [
-     "realistic legal tasks",
-     "fact patterns"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Create grading rubrics",
-    "terms": [
-     "grading rubrics",
-     "required legal authorities"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Identify and document errors",
-    "terms": [
-     "Identify and document errors",
-     "fabricated authorities"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Provide evidence-based feedback",
-    "terms": [
-     "detailed feedback",
-     "evidence-based feedback"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Legal research and drafting",
-    "terms": [
-     "legal research",
-     "drafting skills"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Create supporting legal materials",
-    "terms": [
-     "contracts",
-     "legal memoranda"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Assess conclusions against primary sources",
-    "terms": [
-     "primary sources",
-     "case law"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Issue-spotting",
-    "terms": [
-     "issue-spotting exercises",
-     "issue-spotting abilities"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Collaborate with legal experts",
-    "terms": [
-     "legal subject matter experts"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Evaluate AI-generated deliverables",
-   "Develop realistic legal tasks",
-   "Create detailed grading rubrics",
-   "Compare multiple AI responses",
-   "Identify and document errors",
-   "Provide detailed feedback",
-   "Create supporting materials",
-   "Collaborate with other legal subject matter experts"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_JP-006454269/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Researched state insurance regulations and policy language f...\" repeats the phrase \"state insurance regulations\"; replace this bullet with one that shows a key posting requirement not covered yet: Legal research and drafting (key words, natural wording allowed: legal research, drafting skills), described as real QA work in your own words",
+   "Allstate: \"Connected smoke and regression suites to existing CI workflo...\" does not relate to the posting",
+   "Affirm: \"Reviewed Postman API responses to compare payment service ou...\" \"postman\" already appears in two other bullets",
+   "posting items not shown: Legal research and drafting"
   ]
- },
- "needsFull": true
+ }
 }

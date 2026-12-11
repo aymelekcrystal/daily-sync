@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:720166000054656009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:720166000054656009",
   "ats": "zoho_recruit",
@@ -26,161 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-10T20:59:20.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T10:25:46.079Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Embracesoftwareinc",
-  "title": "QA & Release Leader",
-  "domain": "software quality and release across six product groups",
-  "tools": [
-   "Playwright",
-   "Cypress",
-   "Selenium",
-   "GitHub Actions",
-   "Azure DevOps",
-   "Jenkins",
-   "Devin",
-   "Claude Code",
-   "Cursor",
-   "GitHub Copilot"
-  ],
-  "must": [
-   "modern test automation",
-   "CI/CD",
-   "accessibility testing",
-   "WCAG",
-   "AI tools in testing"
-  ],
-  "nice": [
-   "AI-native testing",
-   "closed-loop testing",
-   "compliance-driven testing",
-   "evals",
-   "test harnesses",
-   "LLM-as-judge",
-   "AI-generated tests",
-   "AI-assisted triage",
-   "Characterization (golden-master) tests",
-   "canary releases",
-   "feature flags",
-   "synthetic monitoring",
-   "production evals"
-  ],
-  "requirements": [
-   "10+ years in software quality, release or engineering, with at least 4 years managing QA and release teams of 8–12 people — hiring, setting goals, and developing leads within the team.",
-   "Hands-on with modern test automation (for example Playwright, Cypress, Selenium, or API testing tools) and CI/CD (for example GitHub Actions, Azure DevOps, Jenkins).",
-   "Real experience using AI tools in testing — not just interest.",
-   "Experience setting standards across several teams or products at once — ideally in a multi-product company, a holding company or a services firm.",
-   "Working knowledge of accessibility testing and WCAG.",
-   "Comfort with legacy systems as well as modern stacks.",
-   "Able to influence leads who do not report to you. Clear, direct and calm in a release crisis.",
-   "B2B or vertical SaaS experience, especially in education, government, legal, finance or healthcare.",
-   "Experience with compliance-driven testing (for example HIPAA, SOC 2, state procurement requirements).",
-   "Experience running quality across teams in more than one time zone.",
-   "Closed-loop testing with coding agents. Running platforms such as Devin or in a loop where the agent writes code, runs the tests, reads the failures and fixes them, with people reviewing at set gates.",
-   "Evals and test harnesses for AI. Building golden datasets, regression evals and scoring (including LLM-as-judge, checked against human review), with pass/fail thresholds wired into CI.",
-   "Quality gates for agent-written code. Guardrails, review rules and quality signals for teams where much of the code comes from tools such as Claude Code, Cursor or GitHub Copilot.",
-   "AI-generated tests. Producing test suites from requirements, user stories or production traffic, then tracking real coverage and removing flaky or low-value tests.",
-   "AI-assisted triage. Self-healing UI tests, automatic grouping of failures, and faster root-cause work on defects.",
-   "Testing legacy rewrites. Characterization (golden-master) tests that prove a rebuilt product behaves like the old one before customers move over.",
-   "Testing AI features for risk. Checking for hallucination, prompt injection, data leakage and bias — especially for customers such as courts, schools and healthcare providers.",
-   "Production feedback loops. Canary releases, feature flags, synthetic monitoring and production evals that feed what breaks back into the test suite."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Quality standards",
-    "terms": [
-     "test strategy",
-     "coverage expectations",
-     "definition of done"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Release management",
-    "terms": [
-     "release calendars",
-     "rollback plans",
-     "hotfix paths"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation",
-    "terms": [
-     "shared automation frameworks",
-     "CI/CD quality gates"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI in testing",
-    "terms": [
-     "AI",
-     "test generation",
-     "triage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Accessibility testing program",
-    "terms": [
-     "accessibility testing program",
-     "WCAG 2.1 AA"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Measurement",
-    "terms": [
-     "escaped defects",
-     "change failure rate",
-     "time to restore"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Accessibility conformance reports",
-    "terms": [
-     "VPATs"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Team building",
-    "terms": [
-     "Hire, coach and set clear expectations"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Legacy and modern stacks",
-    "terms": [
-     "legacy systems",
-     "modern stacks"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Acquisitions",
-    "terms": [
-     "Assess QA and release practices"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Define the QA standard for Embrace",
-   "Set up a common release process across groups",
-   "Build shared automation frameworks and CI/CD quality gates",
-   "Own the accessibility testing program",
-   "Own release readiness for major launches and customer-facing upgrades",
-   "Build and lead the shared QA · Release · Accessibility · Test Automation team",
-   "Track a small set of metrics for each group",
-   "Assess QA and release practices at companies we are acquiring"
+ "tailorFails": 1,
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_720166000054656009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Generate synthetic patient records with AI tools for schedul...\" does not relate to the posting; the posting asks for HIPAA: rewrite this Teladoc bullet as a real QA task with HIPAA and protected health information (PHI), for example masked patient test data or access control checks",
+   "Pendo: \"Analyzed requirements in Jira to build test strategies, scen...\" repeats \"jira\" from another bullet in the same job",
+   "Teladoc: \"Track defects found in production, failed release rate and r...\" replace this bullet with one that shows a key posting requirement not covered yet: Measurement (key words, natural wording allowed: escaped defects, change failure rate, time to restore), described as real QA work in your own words",
+   "posting items not shown: Measurement"
   ]
- },
- "needsFull": true,
- "tailorFails": 1
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:720166000054036018",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:720166000054036018",
   "ats": "zoho_recruit",
@@ -25,183 +25,26 @@
   {
    "state": "picked",
    "at": "2026-12-11T08:58:50.086Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-11T10:26:12.771Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Embracesoftwareinc",
-  "title": "Senior QA Automation Engineer",
-  "domain": "Emergency Department Information Systems (EDIS) SaaS for healthcare",
-  "tools": [
-   "Playwright",
-   "TypeScript",
-   "axe-core",
-   "Pact",
-   "Locust",
-   "k6",
-   "OWASP ZAP",
-   "Claude Code",
-   "GitHub Copilot",
-   "Cursor",
-   "Promptfoo",
-   "DeepEval",
-   "Ragas",
-   "Langfuse",
-   "LangSmith",
-   "Allure",
-   "Synthea"
-  ],
-  "must": [
-   "test automation",
-   "risk-based testing",
-   "test design techniques",
-   "QA methodologies",
-   "Playwright",
-   "TypeScript",
-   "API testing",
-   "contract testing",
-   "CI/CD pipelines",
-   "test plans",
-   "quality gates",
-   "exploratory testing",
-   "automated accessibility checks"
-  ],
-  "nice": [
-   "AI coding agents",
-   "Playwright MCP",
-   "LLM evaluation frameworks",
-   "Locust",
-   "k6",
-   "OWASP ZAP",
-   "Pact",
-   "axe-core",
-   "Allure",
-   "Langfuse",
-   "LangSmith",
-   "Synthea",
-   "visual regression"
-  ],
-  "requirements": [
-   "Experience: 5+ years of professional QA or software testing experience, including at least 3 years building test automation, ideally in a SaaS or web application environment.",
-   "QA foundations: Solid understanding of QA methodologies, risk-based testing, test design techniques, and software development life cycles."
-  ],
-  "alternatives": [
-   [
-    "Locust",
-    "k6"
-   ],
-   [
-    "Langfuse",
-    "LangSmith"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "QA strategy and quality gates",
-    "terms": [
-     "test plans",
-     "quality gates"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA tech stack architecture",
-    "terms": [
-     "architecture decision records"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test framework build and coverage",
-    "terms": [
-     "test frameworks",
-     "automated coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance and reliability testing",
-    "terms": [
-     "load, stress, and soak tests",
-     "performance baselines"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD quality",
-    "terms": [
-     "CI/CD pipelines",
-     "parallel execution"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect root-cause analysis",
-    "terms": [
-     "root-cause analysis"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Exploratory testing",
-    "terms": [
-     "exploratory testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "AI feature evaluation",
-    "terms": [
-     "evaluation frameworks",
-     "golden datasets"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI safety and guardrails",
-    "terms": [
-     "hallucination",
-     "PHI leakage",
-     "prompt injection"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Security and compliance",
-    "terms": [
-     "HIPAA",
-     "no real PHI"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality metrics reporting",
-    "terms": [
-     "escaped defects",
-     "flakiness",
-     "test cycle time"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Synthetic test data",
-    "terms": [
-     "synthetic patient records"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Lead QA strategy",
-   "Architect the QA tech stack",
-   "Build automation and expand coverage",
-   "Performance and reliability",
-   "Own CI/CD quality",
-   "Defect management",
-   "Exploratory testing",
-   "Agile partnership",
-   "Quality advocacy",
-   "Security and compliance"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_720166000054036018/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test REST APIs behind the AI assisted visit summary feature ...\" repeats the phrase \"ai assisted visit\"; does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Security and compliance (key words, natural wording allowed: HIPAA, no real PHI), described as real QA work in your own words",
+   "Allstate: \"Integrated Selenium smoke and regression suites into existin...\" repeats the phrase \"ci cd pipelines\"",
+   "Allstate: \"Built JMeter load scenarios for the LLM backed question answ...\" does not relate to the posting",
+   "Pendo: \"Analyzed Jira requirements to draft test plan documents and ...\" repeats the phrase \"boundary value analysis\"",
+   "Affirm: \"Converted stable manual regression scenarios for loan applic...\" repeats the phrase \"for loan application\"",
+   "Teladoc: \"Partner with developers, product owners and QA in Agile spri...\" replace this bullet with one that shows a key posting requirement not covered yet: Performance and reliability testing (key words, natural wording allowed: performance baselines), described as real QA work in your own words",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" the posting asks for HIPAA: rewrite this Teladoc bullet as a real QA task with HIPAA and protected health information (PHI), for example masked patient test data or access control checks",
+   "posting items not shown: Performance and reliability testing, Security and compliance"
   ]
- },
- "needsFull": true
+ }
 }
