@@ -36,9 +36,13 @@ export const ADAPTERS: Record<string, Adapter> = {
   icims: plain("icims", true),
 };
 
-/** The ATS that actually hosts the form: platform postings link to the employer's ATS. */
+/**
+ * The ATS that actually hosts the form. job-radar's `via` says how a posting was found: "direct" (its own ATS
+ * scan) or a dataset (stapply, feashliaa) whose url is still the employer's own career page, so those are direct
+ * too. Only "platform" postings (Indeed, LinkedIn ...) live elsewhere and link to the employer's ATS.
+ */
 export function formTarget(job: FeedJob): { ats: string; url: string } | null {
-  if (job.via === "direct" || !job.via) return { ats: job.ats, url: job.url };
+  if (job.via !== "platform") return { ats: job.ats, url: job.url };
   if (job.direct_link && job.link_ats) return { ats: job.link_ats, url: job.url };
   return null;
 }
