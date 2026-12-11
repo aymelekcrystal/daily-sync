@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:TFVrvUU8Sv",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:TFVrvUU8Sv",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:06:32.964Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Affirm: \"Compared Postman API responses with expected behavior for pa...\" repeats the phrase \"responses with expected\"",
    "posting items not shown: Output quality evaluation"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/TFVrvUU8Sv",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

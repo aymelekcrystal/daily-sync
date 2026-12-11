@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:k4LRjDDw0e",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:k4LRjDDw0e",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:08:47.972Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Affirm: \"Automated stable manual scenarios as early UI tests in Java ...\" repeats the phrase \"page object model\"",
    "summary copies words from the posting (\"cloud native test automation engineer\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/k4LRjDDw0e",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

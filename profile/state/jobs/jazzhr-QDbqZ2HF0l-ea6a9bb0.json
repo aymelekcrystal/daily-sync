@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:QDbqZ2HF0l",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:QDbqZ2HF0l",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:05:21.140Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Pendo: \"Integrated regression stages into GitLab CI pipelines, keepi...\" repeats the phrase \"under version control\"",
    "summary does not reflect what the posting asks for, bring in: SQL"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/QDbqZ2HF0l",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

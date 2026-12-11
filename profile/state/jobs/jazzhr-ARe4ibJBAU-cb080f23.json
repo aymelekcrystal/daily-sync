@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:ARe4ibJBAU",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:ARe4ibJBAU",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:04:02.545Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -37,5 +42,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/ARe4ibJBAU",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

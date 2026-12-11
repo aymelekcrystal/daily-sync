@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:08:51.869Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -43,6 +48,211 @@
    "Pendo: \"Implemented a Selenium framework for high risk analytics das...\" replace this bullet with one that shows a key posting requirement not covered yet: Develop and test OneStream solutions (key words, natural wording allowed: Develop and test, Cube Views, Workflow Flows), described as real QA work in your own words",
    "Allstate: \"Documented automation coverage, framework usage and known ga...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: Develop and test OneStream solutions"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://vivsofttechnologiesfa.applytojob.com/apply/QIbD3XtD2g/OneStream-Testing-Specialist",
+  "fieldsHash": "3a925235ff7079ec",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "This position requires 2 years of experience in Onstream Training. Do you meet this requirement?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "GenderDecline to answerFemaleMale",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Female",
+     "Male"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Race/EthnicityDecline to answerHispanic or LatinoWhite, not Hispanic or LatinoBlack or African-American, not Hispanic or LatinoAsian, not Hispanic or LatinoNative Hawaiian or Other Pacific Islander, not Hispanic or LatinoAmerican Indian or Alaskan Native, not Hispanic or LatinoTwo or More Races, not Hispanic or LatinoMENA (Middle Eastern and North African)",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Hispanic or Latino",
+     "White, not Hispanic or Latino",
+     "Black or African-American, not Hispanic or Latino",
+     "Asian, not Hispanic or Latino",
+     "Native Hawaiian or Other Pacific Islander, not Hispanic or Latino",
+     "American Indian or Alaskan Native, not Hispanic or Latino",
+     "Two or More Races, not Hispanic or Latino",
+     "MENA (Middle Eastern and North African)"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Veteran status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I IDENTIFY AS ONE OR MORE OF THE CLASSIFICATIONS OF PROTECTED VETERAN LISTED ABOVE",
+     "I AM NOT A PROTECTED VETERAN",
+     "I DON’T WISH TO ANSWER"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": true,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "This position requires 2 years of experience in Onstream Training. Do you meet this requirement?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Race/EthnicityDecline to answerHispanic or LatinoWhite, not Hispanic or LatinoBlack or African-American, not Hispanic or LatinoAsian, not Hispanic or LatinoNative Hawaiian or Other Pacific Islander, not Hispanic or LatinoAmerican Indian or Alaskan Native, not Hispanic or LatinoTwo or More Races, not Hispanic or LatinoMENA (Middle Eastern and North African)",
+    "required": false,
+    "need": "no option matches \"No\""
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I AM NOT A PROTECTED VETERAN",
+    "standard": true
+   }
   ]
  }
 }

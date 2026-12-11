@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16846",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16846",
   "ats": "dayforce",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:02:47.290Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Tested React dashboard and reporting features from Jira requ...\" \"azure\" already appears in Teladoc, rewrite this bullet without it; \"azure\" already appears in Teladoc, rewrite this bullet without it",
    "posting items not shown: Workflow and database validation"
   ]
+ },
+ "form": {
+  "ats": "dayforce",
+  "url": "https://jobs.dayforcehcm.com/en-US/kgs/CANDIDATEPORTAL/jobs/16846",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:74mu12fD8n",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:74mu12fD8n",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:02:20.767Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
   "problems": [
    "Pendo: \"Automated regression and smoke test runs in CI/CD builds wit...\" repeats the phrase \"for each release\""
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/74mu12fD8n",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

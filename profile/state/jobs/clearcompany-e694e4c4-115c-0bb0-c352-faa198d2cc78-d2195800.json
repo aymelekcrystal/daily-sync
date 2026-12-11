@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:e694e4c4-115c-0bb0-c352-faa198d2cc78",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "clearcompany:e694e4c4-115c-0bb0-c352-faa198d2cc78",
   "ats": "clearcompany",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:01:48.924Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary does not reflect what the posting asks for, bring in: rubric-based content evaluation",
    "posting items not shown: Identify issues in AI-generated content, Consistent application of criteria"
   ]
+ },
+ "form": {
+  "ats": "clearcompany",
+  "url": "https://apply.clearcompany.com/e2finc?jobId=e694e4c4-115c-0bb0-c352-faa198d2cc78",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

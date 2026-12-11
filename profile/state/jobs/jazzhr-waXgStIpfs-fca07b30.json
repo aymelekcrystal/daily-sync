@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:waXgStIpfs",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:waXgStIpfs",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:10:29.446Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Allstate: \"Documented test evidence, scoring rubrics and known gaps for...\" repeats the phrase \"documented test evidence\"",
    "summary does not reflect what the posting asks for, bring in: LLM APIs, prompt orchestration"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/waXgStIpfs",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

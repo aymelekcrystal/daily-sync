@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:G8x8q3WslR",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:G8x8q3WslR",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:05:29.577Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Allstate: \"Compared AI generated answers to claims questions against po...\" replace this bullet with one that shows a key posting requirement not covered yet: API and UI testing (key words, natural wording allowed: API/UI testing), described as real QA work in your own words",
    "posting items not shown: API and UI testing"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/G8x8q3WslR",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:XM99NygsbQ",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:XM99NygsbQ",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:08:19.564Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Affirm: \"Built early UI automation in Java by converting stable manua...\" \"java\" already appears in two other bullets",
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/XM99NygsbQ",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

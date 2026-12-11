@@ -1,6 +1,6 @@
 {
  "id": "jobvite:oSN8Afw7",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jobvite:oSN8Afw7",
   "ats": "jobvite",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:11:29.057Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Allstate: \"Connected smoke and regression suites to existing deployment...\" repeats the phrase \"policy and claims\"",
    "Pendo: \"Established an NUnit framework in C# for high risk workflows...\" repeats the phrase \"page objects and\""
   ]
+ },
+ "form": {
+  "ats": "jobvite",
+  "url": "https://jobs.jobvite.com/xceleratesolutions/job/oSN8Afw7/apply",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

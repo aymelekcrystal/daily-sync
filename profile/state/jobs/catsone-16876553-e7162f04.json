@@ -1,6 +1,6 @@
 {
  "id": "catsone:16876553",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "catsone:16876553",
   "ats": "catsone",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:02:33.893Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary does not reflect what the posting asks for, bring in: defect management",
    "posting items not shown: Hands-on Medidata Rave testing or validation"
   ]
+ },
+ "form": {
+  "ats": "catsone",
+  "url": "https://ablscorp.catsone.com/careers/9277/jobs/16876553-EDC-UAT-Validation-Analyst-Medidata-Rave/apply",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }

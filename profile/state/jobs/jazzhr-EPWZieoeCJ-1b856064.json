@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:EPWZieoeCJ",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:EPWZieoeCJ",
   "ats": "jazzhr",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-11T09:05:46.655Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-11T09:11:30.741Z",
+   "note": "manual: this site is not automated yet"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Allstate: \"Drafted reusable test scripts for frequently run claims work...\" replace this bullet with one that shows a key posting requirement not covered yet: CI/CD integration (key words, natural wording allowed: CI/CD integration), described as real QA work in your own words",
    "posting items not shown: CI/CD integration"
   ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/EPWZieoeCJ",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site is not automated yet"
  }
 }
