@@ -99,7 +99,7 @@ export function readyToSubmit(j: ReviewJob, fixes: Map<number, string>): boolean
 }
 
 /** Where Düzelt goes: the application page, tagged with the job id so the Chrome extension knows what to fill. */
-function fixUrl(url: string, id: string): string {
+export function fixUrl(url: string, id: string): string {
   if (url.includes("#")) return url; // hash-routed sites: the extension finds the job by its address instead
   return `${url}#ds=${encodeURIComponent(id)}`;
 }

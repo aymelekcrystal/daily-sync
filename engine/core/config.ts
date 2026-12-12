@@ -41,6 +41,9 @@ export const ProfileSchema = z.object({
     /** Stop new work past this many Actions minutes in the month. */
     minutesStop: z.number().int().positive(),
     maxAgeDays: z.number().int().positive(),
+    /** Automatic sending in her browser (extension option): a ready application qualifies only when its resume has at
+     *  most this many open check notes. 0 = only resumes that pass every check. */
+    autoMaxProblems: z.number().int().nonnegative().default(0),
     /** Reviews she has not touched (no send, no Atla) close by themselves after this many days; 0 = never. */
     expireDays: z.number().int().nonnegative().default(7),
     /** At most this many jobs from one company in 30 days (staffing firms post the same role in ten cities); 0 = no limit. */

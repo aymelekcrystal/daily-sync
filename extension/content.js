@@ -39,9 +39,10 @@
 
   function findJob(data) {
     // Gönder in Slack opens the page with #ds=<id>&send=1: fill and press Submit by itself (once)
+    if (/[#&]auto=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-auto", "1"); } catch { /* private mode */ } }
     if (/[#&]send=1\b/.test(location.hash)) {
       state.autoSend = true;
-      try { history.replaceState(null, "", location.href.replace(/&send=1\b/, "")); } catch { /* keep going */ }
+      try { history.replaceState(null, "", location.href.replace(/&send=1\b/, "").replace(/&auto=1\b/, "")); } catch { /* keep going */ }
     }
     const m = /[#&]ds=([^&]+)/.exec(location.hash);
     if (m) {
@@ -291,14 +292,20 @@
     note("The drafts are taking longer than usual. Press Fill in a few minutes.");
   }
 
+  // opened by the extension itself (automatic sending): tell it how this tab ended, it closes the tab
+  function isAuto() { try { return sessionStorage.getItem("ds-auto") === "1"; } catch { return false; } }
+  function autoDone(sent, why) { if (isAuto()) send({ type: "auto:done", sent, why: why || "" }); }
+
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
   async function autoSubmit(empty) {
     state.autoSend = false;
     // once per job in this Chrome (every Slack click opens a new tab, so a tab-only flag is not enough)
     const flag = "sent:" + state.job.id;
     const before = await send({ type: "store:get", key: flag });
-    if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); return; }
+    if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); autoDone(false, "Submit was already pressed once for this job"); return; }
+    if (isAuto() && robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
     if (empty.length) {
+      autoDone(false, `${empty.length} required box(es) empty: ${empty.slice(0, 3).map((f) => f.label).join("; ").slice(0, 90)}`);
       panel(`<b>Not sent yet:</b> ${empty.length} required box(es) are empty (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Fill them and press Submit; I will save the answers.`);
       return;
     }
@@ -309,10 +316,11 @@
       .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }))
       .sort((x, y) => Number(SUBMIT_RE.test(y.t)) - Number(SUBMIT_RE.test(x.t))) // a button that says Submit first
       .find(({ b, t }) => SUBMIT_RE.test(t) || (b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t)))?.b;
-    if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); return; }
+    if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); autoDone(false, "Submit button not found"); return; }
     await send({ type: "store:set", key: flag, value: new Date().toISOString() });
     panel("Everything is filled. <b>Sending...</b>");
     state.beforeText = document.body.innerText || "";
+    if (isAuto()) send({ type: "auto:clicked" });
     btn.click();
   }
 
@@ -486,7 +494,8 @@
     for (let i = 0; i < 10; i++) {
       if (CONFIRM_RE.test(document.body.innerText || "")) {
         try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ }
-        const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, answers: [] } });
+        const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, auto: isAuto(), answers: [] } });
+        if (r.ok) autoDone(true);
         if (window.top === window) { state.job = state.job || { id: p.job, company: "" }; panel(r.ok ? "Sent. Saved as applied." : `Could not save: ${esc(r.error)}`); }
         return;
       }
@@ -525,7 +534,8 @@
     }
     state.learnSent = sent;
     if (sent) { try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ } }
-    const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, answers } });
+    const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, auto: sent && isAuto(), answers } });
+    if (sent && r.ok) autoDone(true);
     panel(r.ok ? (sent ? "Sent. Saved as applied" + (answers.length ? ` and learned ${answers.length} new answer(s).` : ".") : `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).`) : `Could not save: ${esc(r.error)}`);
   }
 
