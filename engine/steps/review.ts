@@ -224,7 +224,13 @@ export async function moveOldStep(cfg: Config, store: JobStore, slack: Slack, no
     if (hers) continue;
     const rj = reviewJob(rec);
     const blocks = rec.state === "manual" ? decidedBlocks(rj, ":raised_hand: *Not sent yet.* Press *Düzelt* to finish it in your browser.", rec.id) : reviewBlocks(rj, rec.id);
-    const ts = await slack.post(s.old, `${rj.title} · ${rj.company}`, undefined, blocks);
+    let ts: string;
+    try {
+      ts = await slack.post(s.old, `${rj.title} · ${rj.company}`, undefined, blocks);
+    } catch (e) {
+      log.warn("old reviews channel not reachable (is the bot invited?)", { error: String(e).slice(0, 120) });
+      break;
+    }
     if (rec.tailor?.pdfPath && existsSync(join(cfg.root, rec.tailor.pdfPath)))
       await slack.upload(s.old, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`);
     if (rec.form?.coverPath && existsSync(join(cfg.root, rec.form.coverPath)))
