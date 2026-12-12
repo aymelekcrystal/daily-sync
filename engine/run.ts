@@ -302,7 +302,8 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((e: unknown) => {
+// exit explicitly: a handle left open (a browser, a socket) must never keep a finished run using Actions minutes
+main().then(() => process.exit(0)).catch((e: unknown) => {
   log.error("run failed", { step, error: (e as Error).message.split("\n")[0]!.slice(0, 200) });
   process.exit(1);
 });
