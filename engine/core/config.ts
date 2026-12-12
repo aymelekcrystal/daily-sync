@@ -58,7 +58,7 @@ export const ProfileSchema = z.object({
       /** Bullets and summary in one writing call (her choice after the side-by-side, 2026-12-08). */
       oneCall: z.boolean().default(true),
       /** Resumes written at the same time (Actions minutes are billed per run, not per resume). */
-      parallel: z.number().int().min(1).max(8).default(1),
+      parallel: z.number().int().min(1).max(16).default(1),
     })
     .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true, parallel: 1 }),
   /** Slack channel ids and her member id (not secrets); the bot token is the SLACK_BOT_TOKEN secret. */

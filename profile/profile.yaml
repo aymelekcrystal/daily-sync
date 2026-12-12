@@ -38,7 +38,7 @@ tailor:
   models: { write: sonnet, quick: haiku }   # Claude Code CLI aliases, her own subscription
   usePlan: true         # side-by-side 2026-12-08: plan stays (method C, her choice)
   oneCall: true         # bullets + summary in one call (method C)
-  parallel: 4           # 4 resumes at once (Crystal OK'd a trial 2026-12-10); usage logged in state/usage.json
+  parallel: 10          # 10 resumes at once: writing is waiting on the model, so a run takes a third of the Actions minutes (a burst limit falls back to 2 at a time)
 
 slack:                  # Daily Sync bot (2026-12-08)
   applications: C0CQUED2657

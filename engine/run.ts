@@ -119,7 +119,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       throw e;
     }
     await persist("tailor");
-    await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
+    await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined, parallel: 6 });
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
@@ -181,7 +181,7 @@ async function main(): Promise<void> {
       const sl = slack();
       await repostStep(cfg, store, sl);
       await statePersist(cfg, store)("repost");
-      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
+      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined, parallel: 6 });
       await statePersist(cfg, store)("prepare");
       await postStep(cfg, store, sl);
       writeQueue(cfg, store);
@@ -202,7 +202,7 @@ async function main(): Promise<void> {
         await cc.close();
       }
       await statePersist(cfg, store)("recheck");
-      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
+      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined, parallel: 6 });
       for (const rec of store.inState("skipped").filter((r) => ids.includes(r.id) && r.form?.closed)) await closeReview(store, sl, rec);
       await statePersist(cfg, store)("prepare");
       await postStep(cfg, store, sl);
@@ -221,7 +221,7 @@ async function main(): Promise<void> {
       await tailorStep(cfg, store, claude(cfg));
       break;
     case "prepare":
-      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
+      await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined, parallel: 6 });
       break;
     case "post":
       await postStep(cfg, store, slack());

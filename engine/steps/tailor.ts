@@ -54,6 +54,8 @@ export interface TailorStepResult {
 export interface TailorStepOptions {
   /** One page load per job before its resume is written: a closed posting costs no model calls. */
   isClosed?: (url: string) => Promise<boolean>;
+  /** How long to wait after a burst limit before going on two at a time (default 45 s). */
+  limitWaitMs?: number;
 }
 
 /** Counts one job's own calls while several jobs share the model at once. */
@@ -81,6 +83,8 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
   const out: TailorStepResult = { done: 0, fast: 0, failed: 0, stoppedByLimit: false, closed: 0 };
   // writing slots left in this run: a job takes one when it starts and gives it back if it turns out fast-path
   let slots = profile.limits.tailorPerRun;
+  const wide = profile.tailor.parallel > 2;
+  let slow = false;
   const queue = store.inState("picked");
 
   async function one(rec: (typeof queue)[number]): Promise<void> {
@@ -136,6 +140,16 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
         store.save(rec);
         return;
       }
+      if (e instanceof RateLimited && wide && !slow) {
+        // many resumes at once can trip a short burst limit that is not the plan's limit: wait once, go on two at a
+        // time, and stop for real only if the limit answers again
+        slow = true;
+        log.warn("model limit while writing many resumes at once: waiting, then two at a time", { id: rec.id });
+        queue.unshift(rec);
+        if (rec.analysis) store.save(rec);
+        await new Promise((ok) => setTimeout(ok, opts.limitWaitMs ?? (process.env.VITEST ? 0 : 45_000)));
+        return;
+      }
       if (e instanceof RateLimited) {
         if (!out.stoppedByLimit) log.warn("model limit reached; remaining jobs wait for the next run", { id: rec.id });
         out.stoppedByLimit = true;
@@ -152,10 +166,13 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
   }
 
   // several resumes at once (profile tailor.parallel): the run takes a fraction of the Actions minutes
-  const worker = async () => {
-    for (let rec = queue.shift(); rec && !out.stoppedByLimit; rec = queue.shift()) await one(rec);
+  const worker = async (k: number) => {
+    for (let rec = queue.shift(); rec && !out.stoppedByLimit; rec = queue.shift()) {
+      await one(rec);
+      if (slow && k >= 2) return; // after a burst limit only two workers go on
+    }
   };
-  await Promise.all(Array.from({ length: Math.max(1, profile.tailor.parallel) }, worker));
+  await Promise.all(Array.from({ length: Math.max(1, profile.tailor.parallel) }, (_, k) => worker(k)));
   log.info("tailor step", { ...out, modelCalls: llm.usage.calls });
   return out;
 }
