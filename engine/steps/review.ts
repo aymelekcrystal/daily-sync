@@ -203,6 +203,47 @@ export async function expireStep(cfg: Config, store: JobStore, slack: Slack, now
   return n;
 }
 
+/**
+ * Her choice (2026-12-10, option A): reviews still waiting after `moveOldDays` move to the old-reviews channel so
+ * #applications only shows fresh ones. The review is posted there again with its resume and cover letter, and the
+ * old message is removed. Reviews she reacted to or answered in the thread stay where they are.
+ */
+export async function moveOldStep(cfg: Config, store: JobStore, slack: Slack, now = new Date(), max = 40): Promise<number> {
+  const s = cfg.profile.slack;
+  const days = cfg.profile.limits.moveOldDays;
+  if (!s?.old || !days) return 0;
+  let n = 0;
+  for (const rec of store.inState("posted", "manual")) {
+    if (n >= max) break;
+    if (!rec.slack || rec.slack.applied || rec.slack.channel === s.old) continue;
+    const since = Date.parse(rec.history.find((h) => h.state === "posted")?.at ?? "");
+    if (!(now.getTime() - since > days * 86_400_000)) continue;
+    const msg = await slack.message(rec.slack.channel, rec.slack.ts).catch(() => undefined);
+    if (!msg) continue; // could not read it: try again next run
+    const hers = !!msg.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack.channel, rec.slack.ts)).some((r) => r.user === s.owner);
+    if (hers) continue;
+    const rj = reviewJob(rec);
+    const blocks = rec.state === "manual" ? decidedBlocks(rj, ":raised_hand: *Not sent yet.* Press *Düzelt* to finish it in your browser.", rec.id) : reviewBlocks(rj, rec.id);
+    let ts: string;
+    try {
+      ts = await slack.post(s.old, `${rj.title} · ${rj.company}`, undefined, blocks);
+    } catch (e) {
+      log.warn("old reviews channel not reachable (is the bot invited?)", { error: String(e).slice(0, 120) });
+      break;
+    }
+    if (rec.tailor?.pdfPath && existsSync(join(cfg.root, rec.tailor.pdfPath)))
+      await slack.upload(s.old, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`);
+    if (rec.form?.coverPath && existsSync(join(cfg.root, rec.form.coverPath)))
+      await slack.upload(s.old, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
+    await slack.remove(rec.slack.channel, rec.slack.ts).catch(() => {});
+    rec.slack = { channel: s.old, ts };
+    store.save(rec);
+    n++;
+  }
+  if (n) log.info("moved to old reviews", { jobs: n });
+  return n;
+}
+
 /** Rewrite a waiting review message in place (current text and buttons), keeping its thread. */
 export async function refreshMessage(store: JobStore, slack: Slack, id: string): Promise<void> {
   const rec = store.inState("posted").find((r) => r.id === id);
