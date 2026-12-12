@@ -44,6 +44,10 @@ export const ProfileSchema = z.object({
     /** Automatic sending in her browser (extension option): a ready application qualifies only when its resume has at
      *  most this many open check notes. 0 = only resumes that pass every check. */
     autoMaxProblems: z.number().int().nonnegative().default(0),
+    /** automatic sending switched on from here (the extension's own checkbox does the same on her side) */
+    autoSend: z.boolean().default(false),
+    /** at most this many automatic sends in total (0 = no cap): for a first trial */
+    autoTotal: z.number().int().nonnegative().default(0),
     /** Reviews she has not touched (no send, no Atla) close by themselves after this many days; 0 = never. */
     expireDays: z.number().int().nonnegative().default(7),
     /** Waiting reviews older than this many days move to the old-reviews channel (slack.old); 0 = never. */

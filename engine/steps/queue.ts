@@ -22,6 +22,7 @@ import { fixUrl, readyToSubmit } from "../slack/review.js";
 import type { JobRecord } from "../core/types.js";
 
 /** May her browser send this application without her? Nothing drafted by the model, nothing left open, resume checked. */
+export const AUTO_NOTE = "sent automatically (extension)";
 export function autoOk(r: JobRecord, maxProblems: number): boolean {
   if (r.state !== "posted" || !r.form || r.form.manual || r.form.closed || !r.tailor) return false;
   if ((r.tailor.problems ?? []).length > maxProblems) return false;
@@ -31,6 +32,8 @@ export function autoOk(r: JobRecord, maxProblems: number): boolean {
 
 export function writeQueue(cfg: Config, store: JobStore): number {
   const p = cfg.profile;
+  // a trial cap: automatic sends so far count against limits.autoTotal
+  let autoLeft = p.limits.autoTotal ? Math.max(0, p.limits.autoTotal - store.all().filter((r) => r.history.some((h) => h.note === AUTO_NOTE)).length) : Infinity;
   const jobs = store.inState("posted", "approved", "manual").map((r) => ({
     id: r.id,
     state: r.state,
@@ -42,7 +45,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     cover: r.form?.coverPath,
     // the extension may send this one by itself (only when she switched that on): the form is complete without any
     // drafted text, nothing is left for her, and the resume passed its checks
-    auto: autoOk(r, p.limits.autoMaxProblems),
+    auto: autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
     go: fixUrl(r.form?.url ?? r.job.url, r.id),
     items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer, drafted: i.drafted })),
   }));
@@ -64,7 +67,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     ...cfg.answers.learned,
   };
   const out = join(cfg.profileDir, "state", "queue.json");
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: cfg.answers } }, null, 1) + "\n");
+  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend, resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: cfg.answers } }, null, 1) + "\n");
   return jobs.length;
 }
 
@@ -74,6 +77,8 @@ const Inbox = z.object({
   submittedAt: z.string(),
   /** true only when the site showed its confirmation after she pressed Submit */
   sent: z.boolean().default(false),
+  /** sent by the extension's automatic sending, not by her press */
+  auto: z.boolean().default(false),
   answers: z.array(z.object({ label: z.string(), value: z.string(), drafted: z.boolean().optional() })).default([]),
 });
 
@@ -113,10 +118,10 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
       }
       if (m.sent && rec && ["posted", "approved", "manual", "skipped", "unsure"].includes(rec.state)) {
         if (rec.state === "posted" || rec.state === "approved") store.move(rec, "manual", "she finished it in her browser");
-        store.move(rec, "submitted", "sent by her (extension)");
+        store.move(rec, "submitted", m.auto ? AUTO_NOTE : "sent by her (extension)");
         ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: m.submittedAt, source: "manual" });
         if (slack) {
-          await recordApplied(cfg, slack, rec, "sent by you (browser)");
+          await recordApplied(cfg, slack, rec, m.auto ? "sent automatically (browser)" : "sent by you (browser)");
           store.save(rec);
         }
       } else if (m.sent && !rec) log.warn("sent from a page that is not one of the prepared jobs: not in the ledger", { url: m.url.replace(/[?#].*$/, "").slice(0, 120) });

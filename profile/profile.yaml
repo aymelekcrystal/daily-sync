@@ -32,6 +32,9 @@ limits:
   minutesStop: 1600    # her limit 2026-12-12: the cloud stops new work at 1,600 of the 2,000 free minutes
   maxAgeDays: 45
   perCompany: 2         # at most 2 jobs per company in 30 days (one staffing firm posted 10 copies of its roles)
+  autoSend: true        # her browser sends complete applications by itself (Crystal 2026-12-12: trial of 10)
+  autoMaxProblems: 3    # only resumes with at most this many open check notes
+  autoTotal: 10         # trial cap: stops after 10 automatic sends in total (0 = no cap)
   moveOldDays: 14       # waiting reviews older than this move to slack.old
   expireDays: 0         # off until Crystal decides (asked 2026-12-09; maybe a separate channel for 2+ week old reviews)
 
