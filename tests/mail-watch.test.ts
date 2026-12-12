@@ -99,3 +99,39 @@ describe("Gmail link in #interviews", () => {
     expect(t).toContain("<https://mail.google.com/mail/u/?authuser=a#all/1|:envelope_with_arrow: Open in Gmail to reply>");
   });
 });
+
+describe("mistakes found in the 2026-12-12 backfill", () => {
+  it("a rejection with a curly apostrophe is a rejection", () => {
+    expect(classify({ from: "Quo Hiring Team <no-reply@ashbyhq.com>", subject: "An update on your application for QA Engineer at Quo", text: "Our recruiting team carefully reviewed your background and experience and, unfortunately, we won’t be moving forward with your application at this time." })).toBe("rejection");
+  });
+  it("'moving forward with candidates whose background ...' is a rejection, even with 'if you're still interested'", () => {
+    expect(classify({ from: "no-reply@oracle.com", subject: "Thank you for your interest in Holland America Line", text: "Currently, the team is moving forward with candidates whose background and experience align with our hiring needs. If you’re still interested in becoming part of our company, we encourage you to explore opportunities on our career page." })).toBe("rejection");
+  });
+  it("newsletters and job-board nudges are not interview mail", () => {
+    expect(classify({ from: "The Batch <thebatch@deeplearning.ai>", subject: "Building Agent Harnesses", text: "Prepare for your next coding interview with our new course." })).toBe("other");
+    expect(classify({ from: "Himalayas <hi@himalayas.app>", subject: "Did you hear back from Outside?", text: "Applied 15 days ago. Tap an answer: interview scheduled / no reply yet." })).toBe("other");
+    expect(classify({ from: "News <news@someboard.com>", subject: "This week", text: "Ace your next interview. View this email in your browser. Unsubscribe." })).toBe("other");
+  });
+  it("a recruiter's single unsubscribe line does not hide an invitation", () => {
+    expect(classify({ from: "Dana <dana@acme.com>", subject: "QA Engineer at Acme", text: "We'd like to schedule a call this week. If you don't want to hear from me again, unsubscribe." })).toBe("interview");
+  });
+  it("a shared career-system address never makes later mail an invitation", async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync, readFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { mailStep } = await import("../engine/steps/mail.js");
+    const dir = mkdtempSync(join(tmpdir(), "mail-"));
+    mkdirSync(join(dir, "state"));
+    writeFileSync(join(dir, "state", "interview-senders.json"), JSON.stringify(["noreply@applytojob.com", "dana@acme.com"]));
+    const posts: string[] = [];
+    const slack = { post: async (_c: string, t: string) => void posts.push(t) } as never;
+    const cfg = { profileDir: dir, profile: { slack: { interviews: "C1" } } } as never;
+    const kinds = await mailStep(cfg, [
+      { uid: 1, from: "WellHive <noreply@applytojob.com>", subject: "Crystal, we've received your resume", text: "Thank you for your interest in employment at WellHive. If your qualifications match our needs, we will contact you.", date: new Date(2026, 11, 10), thread: "w1" },
+      { uid: 2, from: "Dana <dana@acme.com>", subject: "Quick question", text: "Thanks again.", date: new Date(2026, 11, 11), thread: "d1" },
+    ], slack);
+    expect(kinds.interview).toBe(1);
+    expect(posts).toHaveLength(1);
+    expect(JSON.parse(readFileSync(join(dir, "state", "interview-senders.json"), "utf8"))).toEqual(["dana@acme.com"]);
+  });
+});
