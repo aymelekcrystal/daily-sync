@@ -32,6 +32,7 @@ limits:
   minutesStop: 1600    # her limit 2026-12-12: the cloud stops new work at 1,600 of the 2,000 free minutes
   maxAgeDays: 45
   perCompany: 2         # at most 2 jobs per company in 30 days (one staffing firm posted 10 copies of its roles)
+  moveOldDays: 14       # waiting reviews older than this move to slack.old
   expireDays: 0         # off until Crystal decides (asked 2026-12-09; maybe a separate channel for 2+ week old reviews)
 
 tailor:
@@ -44,6 +45,7 @@ slack:                  # Daily Sync bot (2026-12-08)
   applications: C0CQUED2657
   interviews: C0CRLUL8MA4
   applied: C0CR48N0UHF    # sent applications + their resume/cover (2026-12-09)
+  old: C0CRX0BEJ5Q        # reviews still waiting after 14 days move here (her option A; id given 2026-12-12)
   owner: U0CQLA2EVT5    # only her ✅/❌ count
 
 phase: A                # A: every application waits for her approval in Slack

@@ -46,6 +46,8 @@ export const ProfileSchema = z.object({
     autoMaxProblems: z.number().int().nonnegative().default(0),
     /** Reviews she has not touched (no send, no Atla) close by themselves after this many days; 0 = never. */
     expireDays: z.number().int().nonnegative().default(7),
+    /** Waiting reviews older than this many days move to the old-reviews channel (slack.old); 0 = never. */
+    moveOldDays: z.number().int().nonnegative().default(14),
     /** At most this many jobs from one company in 30 days (staffing firms post the same role in ten cities); 0 = no limit. */
     perCompany: z.number().int().nonnegative().default(0),
   }),
@@ -63,7 +65,7 @@ export const ProfileSchema = z.object({
     .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true, parallel: 1 }),
   /** Slack channel ids and her member id (not secrets); the bot token is the SLACK_BOT_TOKEN secret. */
   slack: z
-    .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), applied: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })
+    .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), applied: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), old: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })
     .optional(),
   phase: z.enum(["A", "B"]).default("A"),
 });

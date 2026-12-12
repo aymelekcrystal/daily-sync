@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../engine/core/config.js";
 import { JobStore } from "../engine/core/store.js";
-import { expireStep, pollStep, postStep, recheckStep } from "../engine/steps/review.js";
+import { expireStep, moveOldStep, pollStep, postStep, recheckStep } from "../engine/steps/review.js";
 import type { Slack, SlackMessage } from "../engine/slack/client.js";
 import { root } from "./helpers.js";
 
@@ -126,5 +126,41 @@ describe("recheck", () => {
     expect(updates).toHaveLength(1);
     expect(store.get("g:a:1")!.state).toBe("posted");
     expect(store.get("g:a:1")!.slack?.ts).toBe("100.1");
+  });
+});
+
+describe("move old reviews", () => {
+  const withOld = (c: ReturnType<typeof setup>["cfg"]) => ({ ...c, profile: { ...c.profile, slack: { ...c.profile.slack!, old: "C0OLD" }, limits: { ...c.profile.limits, moveOldDays: 14 } } });
+  const slackWith = (reactions: SlackMessage["reactions"] = []) => {
+    const posts: string[] = [];
+    const removed: string[] = [];
+    const s = {
+      message: async () => ({ ts: "100.1", reactions }),
+      replies: async () => [{ ts: "100.1", user: "BOT", text: "root" }],
+      post: async (c: string) => (posts.push(c), "300.1"),
+      upload: async () => {},
+      remove: async (c: string, ts: string) => { removed.push(`${c}/${ts}`); },
+    } as unknown as Slack;
+    return { s, posts, removed };
+  };
+  it("moves a review older than moveOldDays to the old channel, keeps fresh ones", async () => {
+    const { cfg: c0, store } = setup();
+    const cfg = withOld(c0);
+    const f = slackWith();
+    const posted = Date.parse(store.get("g:a:1")!.history.find((h) => h.state === "posted")!.at);
+    expect(await moveOldStep(cfg, store, f.s, new Date(posted + 13 * 86_400_000))).toBe(0);
+    expect(await moveOldStep(cfg, store, f.s, new Date(posted + 15 * 86_400_000))).toBe(1);
+    expect(f.posts).toEqual(["C0OLD"]);
+    expect(f.removed).toEqual(["C0APP/100.1"]);
+    expect(store.get("g:a:1")!.slack).toEqual({ channel: "C0OLD", ts: "300.1" });
+    expect(store.get("g:a:1")!.state).toBe("posted");
+    expect(await moveOldStep(cfg, store, f.s, new Date(posted + 30 * 86_400_000))).toBe(0); // already there
+  });
+  it("leaves a review she reacted to, and does nothing without the old channel", async () => {
+    const { cfg: c0, store } = setup();
+    const posted = Date.parse(store.get("g:a:1")!.history.find((h) => h.state === "posted")!.at);
+    const later = new Date(posted + 20 * 86_400_000);
+    expect(await moveOldStep(withOld(c0), store, slackWith([{ name: "eyes", users: [ME], count: 1 }]).s, later)).toBe(0);
+    expect(await moveOldStep(c0, store, slackWith().s, later)).toBe(0);
   });
 });
