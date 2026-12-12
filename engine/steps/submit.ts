@@ -12,7 +12,7 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import type { JobRecord } from "../core/types.js";
-import { ADAPTERS, openForm } from "../forms/adapters.js";
+import { openForm } from "../forms/adapters.js";
 import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
 import { fieldsHash } from "../forms/hash.js";
 import { Ledger } from "../pick/ledger.js";
@@ -98,11 +98,10 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
     browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
     for (const rec of jobs) {
       const form = rec.form!;
-      const a = ADAPTERS[form.ats];
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
       try {
-        const o = a ? await openForm(page, form.url) : { reached: false, captcha: false };
+        const o = await openForm(page, form.url);
         if (!o.reached) {
           store.move(rec, "manual", "form not reached at submit");
           await tell(d, rec, ":raised_hand: Not sent: the form did not open for me this time. Press *Düzelt* on the message above to open it filled in your Chrome.");

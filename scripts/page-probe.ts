@@ -3,14 +3,44 @@ import { chromium } from "playwright-core";
 import { emptyFields, fillField, readFields } from "../engine/forms/dom.js";
 import { openForm } from "../engine/forms/adapters.js";
 
-const [url, ...needles] = process.argv.slice(2);
+const [urls, ...needles] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-const page = await browser.newPage();
-const reach = await openForm(page, url!); // same path prepare uses (Application tab / Apply button)
+// several pages in one run: addresses separated by spaces
+for (const url of urls!.split(/\s+/).filter(Boolean)) {
+const ctx = await browser.newContext();
+const page = await ctx.newPage();
+console.log(`\n##### ${url}`);
+const reach = await openForm(page, url).catch((e: unknown) => ({ error: String(e).slice(0, 200) })); // same path prepare uses (Application tab / Apply button)
 console.log("reached:", JSON.stringify(reach), page.url());
 await page.waitForTimeout(3000);
-console.log("fields:", JSON.stringify((await readFields(page)).map((f) => [f.label, f.type, f.required])));
+console.log("fields:", JSON.stringify((await readFields(page)).map((f) => [f.label, f.type, f.required, (f.options ?? []).slice(0, 5)])));
 for (const n of needles) {
+  const h = /^html:(.*)$/.exec(n);
+  if (h) {
+    // the HTML around every field whose label is exactly this text (to teach the reader a widget)
+    const fields = (await readFields(page)).filter((f) => f.label === h[1]).slice(0, 4);
+    for (const f of fields) {
+      const html = await page.locator(`[data-aa-key="${f.key}"]`).evaluate((e) => {
+        let b: Element = e;
+        for (let i = 0; i < 6 && b.parentElement; i++) b = b.parentElement;
+        return b.outerHTML.replace(/\s+/g, " ").slice(0, 3500);
+      }).catch((e: unknown) => String(e));
+      console.log(`=== ${n} (${f.type})\n${html}\n`);
+    }
+    continue;
+  }
+  if (n === "dump") {
+    // what a person sees: title, buttons and links, boxes, frames (to learn why a form was not reached)
+    const d = await page.evaluate(() => ({
+      title: document.title,
+      buttons: Array.from(document.querySelectorAll("button, a, [role=button], input[type=submit]")).map((e) => (e.textContent || (e as HTMLInputElement).value || "").replace(/\s+/g, " ").trim()).filter((t) => t && t.length < 60).slice(0, 60),
+      inputs: Array.from(document.querySelectorAll("input, textarea, select")).map((e) => `${e.tagName}:${e.getAttribute("type") ?? ""}:${e.getAttribute("name") ?? ""}`).slice(0, 40),
+      frames: Array.from(document.querySelectorAll("iframe")).map((f) => f.src.slice(0, 120)),
+      text: document.body.innerText.replace(/\s+/g, " ").slice(0, 1500),
+    }));
+    console.log("=== dump\n" + JSON.stringify(d, null, 1));
+    continue;
+  }
   const fl = /^fill:(.+?)=(.+)$/.exec(n);
   if (fl) {
     // the engine's own reader and filler on this page (never submits)
@@ -48,5 +78,7 @@ for (const n of needles) {
     return box.outerHTML.replace(/\s+/g, " ").slice(0, 5000);
   }, n);
   console.log(`=== ${n}\n${html}\n`);
+}
+await ctx.close();
 }
 await browser.close();

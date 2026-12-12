@@ -1,6 +1,7 @@
 import type { FeedJob, LedgerEntry } from "../core/types.js";
 import { ageDays } from "../core/time.js";
 import type { Ledger } from "./ledger.js";
+import { normCompany } from "./normalize.js";
 
 export interface PickOptions {
   kinds: readonly string[];
@@ -11,7 +12,21 @@ export interface PickOptions {
   known: ReadonlySet<string>;
   ledger: Ledger;
   extraApplied: LedgerEntry[];
+  /** Titles never picked (another profession sharing a word with hers). */
+  titleExclude?: readonly RegExp[];
+  /** Max jobs per company (normalized name) counting `companyCounts`; 0 / undefined = no limit. */
+  perCompany?: number;
+  /** Jobs per company the engine already took in the last 30 days. */
+  companyCounts?: ReadonlyMap<string, number>;
   now?: Date;
+}
+
+/** Titles that are plainly software testing: the "other profession" list never drops these. */
+const QA_TITLE = /\b(qa|sdet|qe|quality (assurance|engineer\w*)|test(er|ing)?|in test|automation)\b/i;
+
+/** "QA Engineer, Tax Platform" is her job; "Tax Specialist - AI Evaluator" is not. */
+export function otherProfession(title: string, exclude: readonly RegExp[] | undefined): boolean {
+  return !QA_TITLE.test(title) && !!exclude?.some((re) => re.test(title));
 }
 
 export interface PickResult {
@@ -36,6 +51,8 @@ export function rank(jobs: FeedJob[], now = new Date()): FeedJob[] {
 export function eligible(j: FeedJob, o: PickOptions): string | null {
   const now = o.now ?? new Date();
   if (o.known.has(j.id)) return "known";
+  if (otherProfession(j.title, o.titleExclude)) return "other profession";
+  if (o.perCompany && (o.companyCounts?.get(normCompany(j.company)) ?? 0) >= o.perCompany) return "company limit";
   if (j.kind === "platform") {
     if (!j.direct_link || !j.link_ats) return "platform without company link";
     if (j.loc !== "ok") return "platform location unsure";
@@ -53,8 +70,9 @@ export function pick(jobs: FeedJob[], o: PickOptions): PickResult {
   const reasons: Record<string, number> = {};
   const picked: FeedJob[] = [];
   const seen: LedgerEntry[] = [];
+  const counts = new Map(o.companyCounts ?? []);
   for (const j of rank(jobs, o.now)) {
-    const why = eligible(j, { ...o, extraApplied: [...o.extraApplied, ...seen] });
+    const why = eligible(j, { ...o, extraApplied: [...o.extraApplied, ...seen], companyCounts: counts });
     if (why) {
       reasons[why] = (reasons[why] ?? 0) + 1;
       continue;
@@ -64,6 +82,7 @@ export function pick(jobs: FeedJob[], o: PickOptions): PickResult {
       continue;
     }
     picked.push(j);
+    counts.set(normCompany(j.company), (counts.get(normCompany(j.company)) ?? 0) + 1);
     // the same role posted twice in one feed (two boards) must not be picked twice
     seen.push({ id: j.id, company: j.company, title: j.title, url: j.url, appliedAt: "", source: "autoapply" });
   }

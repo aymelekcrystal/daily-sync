@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "run = full run · check = setup check · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail"
+        description: "run = full run · check = setup check · recheck = re-read unfinished reviews, close closed postings · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail"
         required: false
         default: "run"
         type: choice
-        options: [run, check, repost, poll, redraft, mailcheck, mailback]
+        options: [run, check, recheck, repost, poll, redraft, mailcheck, mailback]
 permissions:
   contents: write
   actions: read # the minutes guard reads this month's runs
@@ -31,7 +31,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
       # official CLI, pinned; its own postinstall places the native binary
-      - if: contains(fromJSON('["run", "repost", "redraft"]'), inputs.step || 'run')
+      - if: contains(fromJSON('["run", "recheck", "repost", "redraft"]'), inputs.step || 'run')
         run: npm install -g @anthropic-ai/claude-code@2.1.337 && claude --version
       - name: Run
         env:

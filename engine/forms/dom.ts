@@ -20,33 +20,66 @@ export function readInPage(): PageField[] {
   const out: PageField[] = [];
   let n = 0;
   const clean = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
+  // visible text only: icons carry fallback text ("SVGs not supported by this browser." on Workable) that no
+  // person reads, so it must never become part of a question or an option
+  const HIDDEN_TEXT = "svg,style,script,noscript,template";
+  const txt = (n: Element | null | undefined): string => {
+    if (!n) return "";
+    if (!n.querySelector(HIDDEN_TEXT)) return clean(n.textContent);
+    const c = n.cloneNode(true) as Element;
+    c.querySelectorAll(HIDDEN_TEXT).forEach((x) => x.remove());
+    return clean(c.textContent);
+  };
   const visible = (el: Element) => {
     const s = getComputedStyle(el as HTMLElement);
     const r = (el as HTMLElement).getBoundingClientRect();
     return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0);
   };
-  const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" "));
+  const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => txt(document.getElementById(id))).join(" "));
+  /** Text of a label that wraps its control, without the control, its options and its shown value. */
+  const without = (label: HTMLElement, el: HTMLElement): string => {
+    el.setAttribute("data-aa-self", "");
+    const c = label.cloneNode(true) as HTMLElement;
+    el.removeAttribute("data-aa-self");
+    // the label's own child that holds the control goes as a whole, when other text remains (Lever, Paylocity)
+    let top = c.querySelector("[data-aa-self]");
+    while (top && top.parentElement !== c) top = top.parentElement;
+    top?.remove();
+    if (txt(c)) return txt(c);
+    const d = label.cloneNode(true) as HTMLElement;
+    d.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown],[class*=single-value],[class*=placeholder]").forEach((x) => x.remove());
+    return txt(d);
+  };
   const labelOf = (el: HTMLElement): string => {
     const id = el.id;
     if (id) {
       const l = document.querySelector(`label[for="${CSS.escape(id)}"]`);
-      if (l && clean(l.textContent)) return clean(l.textContent);
+      if (l && l.contains(el) && without(l as HTMLElement, el)) return without(l as HTMLElement, el); // Paylocity: the label holds the box and its shown value
+      if (l && !l.contains(el) && txt(l)) return txt(l);
     }
     const lb = byIds(el.getAttribute("aria-labelledby"));
     if (lb) return lb;
     const al = clean(el.getAttribute("aria-label"));
-    if (al) return al;
+    // three small boxes for one date (Rippling): the question before them, plus which part this is
+    if (al && /^(month|day|year|mm|dd|yyyy)$/i.test(al)) {
+      const q = precedingText(el);
+      return q ? `${q} - ${al.toLowerCase()}` : al;
+    }
+    // "Select" / "Search" say what the control is, not what is asked (Rippling dropdowns)
+    if (al && !/^(select|search|choose|please select|select an option|select one)\W*$/i.test(al)) return al;
     const wrap = el.closest("label");
     if (wrap) {
-      // text of the label without the control itself (Lever puts the select and its options inside the label)
-      const c = wrap.cloneNode(true) as HTMLElement;
-      c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown]").forEach((x) => x.remove());
-      if (clean(c.textContent)) return clean(c.textContent);
+      const t = without(wrap as HTMLElement, el);
+      if (t) return t;
+    }
+    if ((el as HTMLInputElement).type === "checkbox" && el.parentElement && el.parentElement.querySelectorAll("input,select,textarea").length === 1) {
+      const own = txt(el.parentElement); // "<div><input type=checkbox> I agree to the terms</div>"
+      if (own && own.length < 300) return own;
     }
     const ph = clean(el.getAttribute("placeholder"));
     const genericPh = !ph || /^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);
     if (!genericPh && el.closest("fieldset, [class*=address], [class*=Address]")) return ph; // "City", "Zip" inside an address block
-    const near = nearbyLabel(el);
+    const near = nearbyLabel(el) || (genericPh ? precedingText(el) : "");
     if (near) return near;
     return ph || clean(el.getAttribute("name"));
   };
@@ -54,21 +87,35 @@ export function readInPage(): PageField[] {
   const nearbyLabel = (el: HTMLElement): string => {
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
-      const cands = Array.from(p.querySelectorAll<HTMLElement>('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4'));
+      // the closest question text before the field wins (Manatal: "I agree ..." box after "Full Name:")
+      const cands = Array.from(p.querySelectorAll<HTMLElement>('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4')).reverse();
       for (const cand of cands) {
         if (cand.contains(el) || cand.querySelector("input,select,textarea")) continue;
         if (cand.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) continue; // label must come before the field
-        const t = clean(cand.textContent);
+        const t = txt(cand);
         if (t && t.length < 400) return t;
       }
       if (p.querySelectorAll("input:not([type=hidden]),select,textarea").length > 6) break; // reached the whole form
     }
     return "";
   };
+  /** No label element at all: the plain text right before the control's box (Rippling question cards). */
+  const precedingText = (el: HTMLElement): string => {
+    let q: HTMLElement | null = el;
+    for (let i = 0; q && i < 7; i++, q = q.parentElement) {
+      const prev = q.previousElementSibling;
+      if (prev && !prev.querySelector("input,select,textarea,[role=combobox],button")) {
+        const t = txt(prev);
+        if (t && t.length > 2 && t.length < 400) return t;
+      }
+      if (q.parentElement && q.parentElement.querySelectorAll("input:not([type=hidden]),select,textarea,[role=combobox]").length > 3) break;
+    }
+    return "";
+  };
   const groupLabel = (el: HTMLElement): string => {
     const fs = el.closest("fieldset");
     const lg = fs?.querySelector("legend");
-    if (lg && clean(lg.textContent)) return clean(lg.textContent);
+    if (lg && txt(lg)) return txt(lg);
     const g = el.closest('[role="radiogroup"],[role="group"]');
     if (g) {
       const t = byIds(g.getAttribute("aria-labelledby")) || clean(g.getAttribute("aria-label"));
@@ -80,7 +127,7 @@ export function readInPage(): PageField[] {
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
       const cand = p.querySelector(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label");
-      if (cand && !cand.contains(el) && !cand.querySelector("input") && clean(cand.textContent)) return clean(cand.textContent);
+      if (cand && !cand.contains(el) && !cand.querySelector("input") && txt(cand)) return txt(cand);
     }
     return clean(el.getAttribute("name"));
   };
@@ -89,15 +136,23 @@ export function readInPage(): PageField[] {
     return !!l && /(^|[\s_-])required/i.test(l.className || "");
   };
   const isReq = (el: HTMLElement, label: string) =>
-    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label) || reqClass(el);
+    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label) || /[a-z)]\s+Required$/.test(label) || reqClass(el);
   const tag = (el: Element) => {
     const k = `f${n++}`;
     el.setAttribute("data-aa-key", k);
     return k;
   };
   // "First Name | Prénom" -> "First Name"; drop required markers
-  const strip = (l: string) => l.split(" | ")[0]!.replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim();
+  const strip = (l: string) => l.split(" | ")[0]!.replace(/\s+(choose|select|upload|attach) (a )?file\b/i, "").replace(/[*✱]/g, " ").replace(/\(required\)/gi, " ").replace(/\s+/g, " ").trim().replace(/([a-z)])\s+Required$/, "$1").replace(/\s*:$/, "");
 
+  // Checkbox lists where every box has its own name but all point at one question with aria-labelledby
+  // (Workable: aria-labelledby="<question>_label checkbox_label_<box>"): one multi-choice question, not N boxes
+  const sharedQuestion = (el: HTMLElement): string | undefined => {
+    if ((el as HTMLInputElement).type !== "checkbox") return undefined;
+    const holder = el.closest("[aria-labelledby]");
+    const ids = (holder?.getAttribute("aria-labelledby") ?? "").split(/\s+/).filter(Boolean);
+    return ids.length >= 2 && document.getElementById(ids[0]!) && !holder!.contains(document.getElementById(ids[0]!)) ? `lb:${ids[0]}` : undefined;
+  };
   // Yes/No button pairs (Ashby: <button aria-pressed data-option="yes"> + a hidden checkbox): one radio-like question
   const yesNo = Array.from(document.querySelectorAll<HTMLElement>('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]')).filter(
     (c) => c.querySelectorAll("button[aria-pressed]").length >= 2 && visible(c) && !c.parentElement?.closest('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]'),
@@ -106,9 +161,9 @@ export function readInPage(): PageField[] {
     c.setAttribute("data-aa-skip", "");
     const entry = c.closest('[class*="fieldEntry"],[class*="field-entry"]') ?? c.parentElement!;
     const lab = entry.querySelector("label") as HTMLElement | null;
-    const label = clean(lab?.textContent) || nearbyLabel(c);
+    const label = txt(lab) || nearbyLabel(c);
     const optionKeys: Record<string, string> = {};
-    for (const b of Array.from(c.querySelectorAll<HTMLElement>("button[aria-pressed]"))) optionKeys[clean(b.textContent)] = tag(b);
+    for (const b of Array.from(c.querySelectorAll<HTMLElement>("button[aria-pressed]"))) optionKeys[txt(b)] = tag(b);
     const req = /[*✱]/.test(label) || (!!lab && /(^|[\s_-])required/i.test(lab.className || ""));
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: "radio", required: req, options: Object.keys(optionKeys), optionKeys });
   }
@@ -122,7 +177,7 @@ export function readInPage(): PageField[] {
     const t = (el.getAttribute("type") ?? "").toLowerCase();
     if (el.tagName === "INPUT" && ["hidden", "submit", "button", "image", "reset", "search"].includes(t)) continue;
     if (el.tagName === "INPUT" && (t === "radio" || t === "checkbox")) {
-      const name = (el as HTMLInputElement).name || el.id;
+      const name = sharedQuestion(el) ?? ((el as HTMLInputElement).name || el.id);
       const g = groups.get(name) ?? [];
       g.push(el as HTMLInputElement);
       groups.set(name, g);
@@ -133,12 +188,12 @@ export function readInPage(): PageField[] {
     if (el.getAttribute("aria-hidden") === "true" || (el.tabIndex === -1 && el.tagName === "INPUT" && t !== "file" && !el.getAttribute("role"))) continue;
     if (el.getAttribute("role") === "combobox" && el.tagName === "INPUT" && el.closest("[role=combobox]") !== el) continue;
     let label = labelOf(el);
-    if (t === "file" && !/resume|cv|cover/i.test(label)) {
+    if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label)) {
       let p = el.parentElement;
       for (let i = 0; p && i < 5; i++, p = p.parentElement) {
-        const m = /(resume\s*\/\s*cv|resume|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent ?? "");
+        const m = /(r[eé]sum[eé]\s*\/\s*cv|r[eé]sum[eé]|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent ?? "");
         if (m) {
-          label = m[1]! + (/[*✱]/.test(p.textContent ?? "") && /\b(required)\b|[*✱]/.test(label + (p.querySelector("label")?.textContent ?? "")) ? " *" : "");
+          label = m[1]!.normalize("NFD").replace(/[\u0300-\u036f]/g, "") + (/[*✱]/.test(p.textContent ?? "") && /\b(required)\b|[*✱]/.test(label + (p.querySelector("label")?.textContent ?? "")) ? " *" : "");
           break;
         }
       }
@@ -162,11 +217,17 @@ export function readInPage(): PageField[] {
       out.push({ key: tag(first), label: strip(label), type: "checkbox", required: isReq(first, label) });
       continue;
     }
-    const label = groupLabel(first);
+    const shared = sharedQuestion(first);
+    const label = (shared && txt(document.getElementById(shared.slice(3)))) || groupLabel(first);
     const optionKeys: Record<string, string> = {};
     for (const x of g) optionKeys[labelOf(x) || x.value] = tag(x);
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });
   }
+  // a country-code picker in front of the phone box, labelled only "Search" / "Select" (Rippling)
+  out.forEach((f, i) => {
+    const next = out[i + 1];
+    if (f.type === "select" && /^(search|select\W*|)$/i.test(f.label) && next && (next.type === "phone" || /phone/i.test(next.label))) f.label = "Phone country code";
+  });
   // several boxes with the same question text (an address block: street, city, state, ZIP all labelled "Address"):
   // name each part from its placeholder or field name, so answers are kept apart
   const seen: Record<string, number> = {};
@@ -280,6 +341,39 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
   } catch (e) {
     return (e as Error).message.split("\n")[0]!.slice(0, 160);
   }
+}
+
+/** The form as it is now, without opening the custom dropdowns again (their options are taken from `known`). */
+async function reread(page: Page, known: PageField[]): Promise<PageField[]> {
+  const fresh = (await page.evaluate(`(() => { var __name = (f) => f; return (${readInPage.toString()})(); })()`)) as PageField[];
+  for (const f of fresh.filter((x) => x.combobox)) f.options = known.find((k) => k.combobox && k.label === f.label)?.options;
+  return fresh;
+}
+
+/**
+ * Fill a whole form and report what is still empty, the way a person would check it: fill, look at the page
+ * again, fill once more what did not take (forms that redraw themselves drop a first answer or our marks), look
+ * again. Returns the fields of the last look and the required ones that are still empty. Never submits.
+ */
+export async function fillAll(page: Page, fields: PageField[], valueFor: (f: PageField) => Omit<FillValue, "field"> | undefined): Promise<{ fields: PageField[]; empty: PageField[]; errors: number }> {
+  let errors = 0;
+  let now = fields;
+  let emptyKeys = new Set<string>();
+  for (let pass = 0; pass < 2; pass++) {
+    const todo = pass === 0 ? now : now.filter((f) => emptyKeys.has(f.key));
+    let did = 0;
+    for (const f of todo) {
+      const v = valueFor(f);
+      if (!v || (v.file === undefined && v.value === undefined)) continue;
+      did++;
+      if ((await fillField(page, { field: f, ...v })) && pass === 1) errors++;
+    }
+    if (pass === 1 && !did) break;
+    await page.waitForTimeout(600);
+    now = await reread(page, now).catch(() => now);
+    emptyKeys = new Set(await emptyFields(page, now).catch(() => [] as string[]));
+  }
+  return { fields: now, empty: now.filter((f) => f.required && emptyKeys.has(f.key)), errors };
 }
 
 const STATES: Record<string, string> = { NC: "north carolina", CA: "california", NY: "new york", TX: "texas", VA: "virginia", SC: "south carolina", GA: "georgia", FL: "florida" };

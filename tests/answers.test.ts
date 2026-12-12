@@ -127,7 +127,8 @@ describe("fixed rules before learned answers, honesty (independent review 2026-1
   it("a learned answer never overrides her rules or the automation question", () => {
     expect(answerFor(q("Website", { required: false }), learnedCtx({ website: "https://linkedin.com/in/x" })).kind).toBe("skip");
     expect(answerFor(q("Are you using an automated tool to apply?"), learnedCtx({ "are you using an automated tool to apply": "No" })).kind).toBe("manual");
-    expect(answerFor(q("Street address"), learnedCtx({ "street address": "Old Coach Road" }))).toEqual({ kind: "value", value: "Old Coach Road", source: "learned" });
+    expect(answerFor(q("Street address"), learnedCtx({ "street address": "Old Coach Road" }))).toEqual({ kind: "value", value: "Old Coach Road", source: "profile" });
+    expect(answerFor(q("Favourite test tool"), learnedCtx({ "favourite test tool": "Playwright" }))).toEqual({ kind: "value", value: "Playwright", source: "learned" });
   });
   it("AI-written-application questions go to her; AI experience questions do not", () => {
     for (const l of ["Did you use AI tools (such as ChatGPT) to complete this application? Please explain.", "Was your resume written by AI?", "Was this application completed by a human?", "Are you a real person?"])
@@ -138,5 +139,18 @@ describe("fixed rules before learned answers, honesty (independent review 2026-1
     const { similarKey } = await import("../engine/forms/answers.js");
     expect(similarKey("years of test automation using python", ["years of test automation using java"])).toBeUndefined();
     expect(similarKey("what are your years of test automation using java", ["years of test automation using java"])).toBe("years of test automation using java");
+  });
+});
+
+describe("a date in three boxes", () => {
+  it("gives the part of the start date, asks for dates it does not know", () => {
+    const label = "If we were to move forward, when would be your earliest availability to start?";
+    const y = answerFor(q(`${label} - year`), ctx());
+    const m = answerFor(q(`${label} - month`), ctx());
+    const d = answerFor(q(`${label} - day`), ctx());
+    expect([y.kind, m.kind, d.kind]).toEqual(["value", "value", "value"]);
+    expect(`${(y as { value: string }).value}-${(m as { value: string }).value}-${(d as { value: string }).value}`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(answerFor(q("When did you graduate? - month"), ctx()).kind).toBe("ask");
+    expect(answerFor(q("Are you 18 years or older?", { type: "select", options: ["Yes", "No"] }), ctx())).toMatchObject({ kind: "value", value: "Yes" });
   });
 });

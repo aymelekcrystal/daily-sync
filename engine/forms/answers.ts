@@ -118,11 +118,13 @@ const RULES: Rule[] = [
   // legal questions about her current employment terms: only she knows (asked once, then learned)
   [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
   [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
-  [/^(current )?(location|city)( city)?$|where are you (currently )?(located|based)|where do you (currently )?reside( city state)?$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+  [/^(current )?(location|city)( city)?$|where (are you|you are) (currently )?(located|based)|where do you (currently )?reside( city state)?$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
+  [/^phone country( code)?$|^country code$/, (q) => choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
   [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
   [/\b(zip|postal)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
-  [/\b(street|address line|mailing address)\b/, (q) => (q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
+  [/\b(address (line )?2|apartment|apt|suite|unit)\b/, () => ({ kind: "skip", reason: "no second address line" })],
+  [/\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)
   [/\blinkedin\b/, (q, c) => (q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" })],
   [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
@@ -137,7 +139,7 @@ const RULES: Rule[] = [
   [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
   [/^(are you|do you) (currently )?(located|based|living|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
   [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => yesNo(q, true, "fixed", c.answers.relocation)],
-  [/\b(18|eighteen) (years|yrs)\b.*\b(age|old)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over)\b/, (q) => yesNo(q, true, "fixed")],
+  [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over)\b/, (q) => yesNo(q, true, "fixed")],
   // EEO (her own answers)
   [/\bgender\b|\bsex\b/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
   [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo"))],
@@ -172,6 +174,15 @@ function band(q: Question, amount: number): Answer | null {
 /** Her fixed rules come first (honesty, links, pay, start date, EEO, ...); a learned answer only fills what the
  *  rules leave open, so an answer saved on one form can never override them. */
 export function answerFor(q: Question, c: AnswerContext): Answer {
+  // one date asked in three small boxes ("... - month", "... - day", "... - year"): answer the date, give the part
+  const part = / - (month|day|year|mm|dd|yyyy)$/i.exec(q.label);
+  if (part) {
+    const whole = answerFor({ ...q, label: q.label.slice(0, part.index), type: "date" }, c);
+    const m = whole.kind === "value" && typeof whole.value === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(whole.value) : null;
+    if (!m) return whole.kind === "value" ? { kind: "ask", reason: "a date" } : whole;
+    const p = part[1]!.toLowerCase();
+    return { kind: "value", value: p.startsWith("y") ? m[1]! : p.startsWith("m") ? m[2]! : m[3]!, source: (whole as { source: string }).source };
+  }
   const key = questionKey(q.label);
   let ruled: Answer | undefined;
   for (const [re, f] of RULES) {

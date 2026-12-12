@@ -54,32 +54,41 @@ function bankPicks(s: Session): Pick[] {
   return picks;
 }
 
-/** Tries the fast path on the session. Returns true and leaves the session filled, or false and leaves it empty. */
-export function fastPath(s: Session, fixed: FixedSummaries): boolean {
-  if (!s.bank.length) return false;
+/**
+ * Tries the fast path on the session. Returns [] and leaves the session filled, or the conditions that failed
+ * (for the log: this is how we see why the fast path is or is not used) and leaves the session empty.
+ */
+export function fastPathWhy(s: Session, fixed: FixedSummaries): string[] {
+  if (!s.bank.length) return ["no bullet bank"];
   const picks = bankPicks(s);
-  if (s.R.jobs.some((_, ji) => picks.filter((p) => p.ji === ji).length !== (COUNTS[ji] ?? 3))) return false;
+  if (s.R.jobs.some((_, ji) => picks.filter((p) => p.ji === ji).length !== (COUNTS[ji] ?? 3))) return ["bank has too few bullets for a job"];
   s.picks = picks.map((p) => ({ ...p, text: s.naturalCase(p.text) }));
   s.r.skills = s.orderSkills(s.buildSkills());
   s.syncBulletTools();
   const tpl = jdWantsAI(s.jd) ? fixed.ai : fixed.noAi;
   s.r.summary = tpl.replace("{title}", s.r.title);
   const first = s.picks.find((p) => p.ji === 0);
-  const ok =
-    overallCoverage(s) >= 0.8 &&
-    s.coverageNeed().length === 0 && // every "high" item and 75%+ of the rest (6.34)
-    s.mustMissingInBullets().length === 0 && // 6.35
-    s.pendoToolGap().length === 0 && // 6.36
-    s.findProblems().size === 0 && // counts, tense, words, repetition, AI count, HIPAA, infra, copying
-    s.summaryAllIssues(s.r.summary).length === 0 &&
-    s.missingTerms().length === 0 &&
-    !!first &&
-    HANDS_ON.test(first.text) &&
-    !/\bmentor/i.test(first.text);
-  if (!ok) {
+  const why: string[] = [];
+  const no = (n: number, what: string) => {
+    if (n) why.push(`${what} ${n}`);
+  };
+  const cov = overallCoverage(s);
+  if (cov < 0.8) why.push(`coverage ${Math.round(cov * 100)}%`);
+  no(s.coverageNeed().length, "uncovered posting items"); // every "high" item and 75%+ of the rest (6.34)
+  no(s.mustMissingInBullets().length, "must-haves missing in bullets"); // 6.35
+  no(s.pendoToolGap().length, "tool gaps"); // 6.36
+  no(s.findProblems().size, "rule problems"); // counts, tense, words, repetition, AI count, HIPAA, infra, copying
+  no(s.summaryAllIssues(s.r.summary).length, "summary issues");
+  no(s.missingTerms().length, "missing terms");
+  if (!first || !HANDS_ON.test(first.text) || /\bmentor/i.test(first.text)) why.push("first bullet is not hands-on testing");
+  if (why.length) {
     s.picks = [];
     s.r.skills = [];
     s.r.summary = "";
   }
-  return ok;
+  return why;
+}
+
+export function fastPath(s: Session, fixed: FixedSummaries): boolean {
+  return fastPathWhy(s, fixed).length === 0;
 }

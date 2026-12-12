@@ -82,8 +82,12 @@ export interface JobRecord {
     coverPath?: string;
     /** Set when the system cannot submit (bot check, account, GitHub link...): she applies herself. */
     manual?: string;
+    /** The posting page says it is closed (or sends to "not found"): the job is skipped, nothing to review. */
+    closed?: boolean;
   };
   slack?: { channel: string; ts: string; askedOpen?: boolean; applied?: boolean };
+  /** Last time a waiting review was checked for a closed posting (recheck step). */
+  checkedAt?: string;
   answers?: Record<string, string>;
   result?: { confirmation: "page" | "email" | "none"; note?: string };
 }
