@@ -27,8 +27,12 @@ so the engine can later run for someone else with their own profile.
    send starts `quick.yml` at once: the job is marked sent, added to the ledger, and moved to #applied with its
    resume and cover letter. Typed answers are learned at the next run; her rewrites of drafts become style
    examples for future drafts (`profile/essay_examples.json`).
-6. **Mail**: the application Gmail is read (IMAP, read only). Interview invites and recruiter next steps go to
-   #interviews with a link that opens the mail in Gmail.
+6. **Mail**: the application Gmail is read (IMAP, read only), Spam folder included. Sorting leans toward showing
+   her a mail: an invitation, a test, a chaser or an offer is posted to #interviews even inside a "we received
+   your application" mail; later mail in the same conversation follows; personal-looking mail the rules cannot
+   place gets a second look by the quick model. Rejections, confirmations, newsletters and staffing pitches are
+   only counted. Checked in every scheduled run, and within minutes when job-radar's optional mail watch sees
+   new mail that looks like an invitation (`quick.yml` with `act=mail`).
 
 ## Layout
 

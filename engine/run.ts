@@ -259,6 +259,16 @@ async function main(): Promise<void> {
       const sl = slack();
       const persist = statePersist(cfg, store);
       const act = { job: process.env.DS_JOB ?? "", action: process.env.DS_ACT ?? "", user: process.env.DS_USER ?? "" };
+      if (act.action === "mail") {
+        // job-radar's mail watch saw new mail that looks like an invitation: sort and post it now (no Claude)
+        const gmail = gmailCreds();
+        if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
+        const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
+        await mailStep(cfg, mails, sl);
+        save();
+        await persist("mail");
+        break;
+      }
       if (act.job) {
         // a button she pressed (Atla), relayed by the watcher: only that job (runs of its own, never in parallel
         // with the inbox: two runs must never handle the same send)
