@@ -1,6 +1,6 @@
 {
  "id": "teamtailor:utorg:f65e146d-5fcd-4641-aa7a-ea1bfe6a73b2",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "teamtailor:utorg:f65e146d-5fcd-4641-aa7a-ea1bfe6a73b2",
   "ats": "teamtailor",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "18 questions"
   }
  ],
  "tailor": {
@@ -63,10 +68,275 @@
  "form": {
   "ats": "teamtailor",
   "url": "https://utorg.teamtailor.com/jobs/8793775-qa-tech-lead-sdet-ai-first-crypto-fintech",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "this site is not automated yet"
+  "fieldsHash": "1fceed9095db095a",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Your planned work location",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Crypto / Web3 or Fintech domain (real money flow)",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Describe at least one mobile E2E or API test suite you personally built or maintained. Required",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "AI-first workflow (coding agent, not chat)",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Salary expectation range",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Which payment methods would work for you? Required",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Please share your Linkedin profile",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "@Telegram",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Address",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f13",
+    "label": "Upload CV Required",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "CV",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "Fluent Russian Language and Upper-Intermediate English or higher Required Fluent Russian Language and Upper-Intermediate English or higher",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Do you have professional experience testing crypto, blockchain, or fintech products? Required",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Required.I hereby authorize [Company Name] to process my personal data included in my job application for recruitment purposes, in accordance with the General Data Protection Regulation (EU) 2016/679.",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "Yes, Utorg can contact me directly about specific future job opportunities.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "textarea",
+    "label": "Your planned work location",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "textarea",
+    "label": "Crypto / Web3 or Fintech domain (real money flow)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 3,
+    "type": "textarea",
+    "label": "Describe at least one mobile E2E or API test suite you personally built or maintained. Required",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "textarea",
+    "label": "AI-first workflow (coding agent, not chat)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Salary expectation range",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "Which payment methods would work for you? Required",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Please share your Linkedin profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "@Telegram",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "file",
+    "label": "Upload CV Required",
+    "required": true,
+    "answer": "tailored resume (PDF below)",
+    "fillFailed": true
+   },
+   {
+    "n": 15,
+    "type": "file",
+    "label": "CV",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 16,
+    "type": "radio",
+    "label": "Fluent Russian Language and Upper-Intermediate English or higher Required Fluent Russian Language and Upper-Intermediate English or higher",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "radio",
+    "label": "Do you have professional experience testing crypto, blockchain, or fintech products? Required",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "checkbox",
+    "label": "Required.I hereby authorize [Company Name] to process my personal data included in my job application for recruitment purposes, in accordance with the General Data Protection Regulation (EU) 2016/679.",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  },
  "slack": {
   "channel": "C0CQUED2657",

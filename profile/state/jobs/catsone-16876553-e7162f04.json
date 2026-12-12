@@ -1,6 +1,6 @@
 {
  "id": "catsone:16876553",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "catsone:16876553",
   "ats": "catsone",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "9 questions"
   }
  ],
  "tailor": {
@@ -60,10 +65,143 @@
  "form": {
   "ats": "catsone",
   "url": "https://ablscorp.catsone.com/careers/9277/jobs/16876553-EDC-UAT-Validation-Analyst-Medidata-Rave/apply",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "this site is not automated yet"
+  "fieldsHash": "79a5039753babe15",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "LinkedIn Profile Link",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Zip Code",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)",
+    "fillFailed": true
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "textarea",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "State",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Zip Code",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
+  ]
  },
  "slack": {
   "channel": "C0CQUED2657",

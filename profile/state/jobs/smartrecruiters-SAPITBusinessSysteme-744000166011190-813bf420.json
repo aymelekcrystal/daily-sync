@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:SAPITBusinessSysteme:744000166011190",
   "ats": "smartrecruiters",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -61,7 +66,7 @@
  },
  "form": {
   "ats": "smartrecruiters",
-  "url": "https://jobs.smartrecruiters.com/SAPITBusinessSysteme/744000166011190-sap-ns2-business-data-cloud-bdc-hana-cloud-quality-engineer-",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/SAPITBusinessSysteme/publication/8ffdb2a0-a588-4ba8-9be2-0a1d58605e18?dcr_ci=SAPITBusinessSysteme",
   "fieldsHash": "",
   "questions": [],
   "items": [],

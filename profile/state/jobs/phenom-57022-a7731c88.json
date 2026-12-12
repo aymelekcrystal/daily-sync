@@ -1,6 +1,6 @@
 {
  "id": "phenom:57022",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:57022",
   "ats": "phenom",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -61,7 +66,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site is not automated yet"
+  "manual": "this site needs an account first"
  },
  "slack": {
   "channel": "C0CQUED2657",

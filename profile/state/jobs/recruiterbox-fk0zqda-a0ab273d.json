@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:fk0zqda",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "recruiterbox:fk0zqda",
   "ats": "recruiterbox",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -58,10 +63,213 @@
  "form": {
   "ats": "recruiterbox",
   "url": "https://starfish.hire.trakstar.com/jobs/fk0zqda/",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "this site is not automated yet"
+  "fieldsHash": "24dc0c00a942bcb8",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "LinkedIn",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "GitHub",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Resume (PDF format preferred)",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Cover Letter (PDF format preferred)",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Did you upload a Generic or Custom cover letter? (hint: custom cover letters answering the questions in the listing are required for extra points)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Custom",
+     "Generic"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "Are you seeking a position in our Waltham, MA headquarters, a remote position or open to both?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Waltham, MA HQ",
+     "Remote",
+     "Hybrid"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Are you legally authorized to work in the United States on a full-time basis for any employer without restriction?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes.",
+     "No, but I will be soon.",
+     "No."
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B Visa status)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes.",
+     "No."
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "If requested, are you able to provide proof of credentials and references during the recruiting process",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "A background check may be required for this role. If we make an offer to you, will you consent to a background check?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume (PDF format preferred)",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Cover Letter (PDF format preferred)",
+    "required": true,
+    "answer": "cover letter written for this job (PDF in the thread): The Systems Administrator Quality Assurance role at Starfish Storage Corporation stands out because it puts QA inside the infrastructure that carries the produc...",
+    "drafted": true
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Did you upload a Generic or Custom cover letter? (hint: custom cover letters answering the questions in the listing are required for extra points)",
+    "required": true,
+    "need": "cover letter needed"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Are you seeking a position in our Waltham, MA headquarters, a remote position or open to both?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Are you legally authorized to work in the United States on a full-time basis for any employer without restriction?",
+    "required": true,
+    "answer": "Yes.",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B Visa status)?",
+    "required": true,
+    "answer": "No.",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "If requested, are you able to provide proof of credentials and references during the recruiting process",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "A background check may be required for this role. If we make an offer to you, will you consent to a background check?",
+    "required": true,
+    "need": "new question"
+   }
+  ],
+  "coverPath": "profile/state/pdf/recruiterbox_fk0zqda/Crystal_Aymelek_Starfish_Storage_Corporation_Cover_Letter.pdf"
  },
  "slack": {
   "channel": "C0CQUED2657",

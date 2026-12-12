@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:datasystemsanalystsinc:5501713008",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:datasystemsanalystsinc:5501713008",
   "ats": "greenhouse",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "28 questions"
   }
  ],
  "tailor": {
@@ -906,7 +911,7 @@
     "type": "textarea",
     "label": "Do you currently hold a U.S. government security clearance? If yes, is your U.S. government security clearance active, current, or expired?",
     "required": true,
-    "answer": "No, I do not currently hold a U.S. government security clearance, so there is no active, current, or expired clearance to report. I understand this role asks for an active DoD Secret clearance, and I would be glad to go through the government investigation process if I am eligible. I would like you to hear that from me directly rather than find it later.",
+    "answer": "I do not currently hold an active U.S. government security clearance, so I have no clearance status of active, current, or expired to report. I understand this role asks for a DoD Secret clearance. I am willing to complete the government security investigation and any eligibility checks that DSA asks of me. I would be glad to talk through what that process would look like.",
     "drafted": true
    },
    {
@@ -936,7 +941,7 @@
     "type": "textarea",
     "label": "Do you plan on working more than one full time position (over-employment) with another company if you are hired at DSA Inc.? If yes, please explain.",
     "required": true,
-    "answer": "No, I do not plan to work another full time position while employed at DSA Inc. If I join, my full working time would go to the GTIMS test team. The work you describe, from designing manual and automated tests to giving customer demonstrations during Government Acceptance Testing events, needs steady attention and good communication with a remote team. My recent roles have been single full time positions where I owned QA work from requirements through reporting, and I would approach this one the same way.",
+    "answer": "No, I do not plan to work more than one full time position if I am hired at DSA Inc. I would want to give my full attention to the test team sustaining the GTIMS Program. The work involves designing tests, analyzing results, and staying in close contact with the architect and developers, and that needs steady focus. I have worked on remote and Agile teams, and I know a remote role depends on being reliably available and accountable to the team.",
     "drafted": true
    },
    {

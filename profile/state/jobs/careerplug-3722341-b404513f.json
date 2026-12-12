@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3722341",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "careerplug:3722341",
   "ats": "careerplug",
@@ -141,6 +141,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -154,10 +159,363 @@
  "form": {
   "ats": "careerplug",
   "url": "https://kentech-consulting-inc.careerplug.com/jobs/3722341/apps/new",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "this site is not automated yet"
+  "fieldsHash": "2c211d0dc37adbdf",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "States",
+    "type": "select",
+    "required": false,
+    "options": [
+     "State",
+     "Alabama",
+     "Alaska",
+     "American Samoa",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "Dist. of Columbia",
+     "Florida",
+     "Georgia",
+     "Guam",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Marshall Islands",
+     "Massachusetts",
+     "Michigan",
+     "Micronesia",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Northern Marianas",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Palau",
+     "Pennsylvania",
+     "Puerto Rico",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Virgin Islands",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "ZIP Code",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Recent Job Title",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Recent Employer",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "What is your expected rate in USD? Please include whether it's hourly, monthly, or per project.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Are you applying as an individual contractor or on behalf of a QA company or agency?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Individual contractor",
+     "QA company or agency"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Do you have at least 2 years of experience in software QA or testing?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Can you work at least 3 to 4 hours a day overlapping with U.S. Eastern business hours?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Female",
+     "Male",
+     "X",
+     "Decline To Self Identify"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Race/Ethnicity",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to Self Identify"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Disability Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes, I have a disability, or have had one in the past",
+     "No, I do not have a disability and have not had one in the past",
+     "I do not want to answer"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of protected veterans",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Referral code from a current employee",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f21",
+    "label": "Text me updates about my application",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP Code",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "What is your expected rate in USD? Please include whether it's hourly, monthly, or per project.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Are you applying as an individual contractor or on behalf of a QA company or agency?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Do you have at least 2 years of experience in software QA or testing?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Can you work at least 3 to 4 hours a day overlapping with U.S. Eastern business hours?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Race/Ethnicity",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Disability Status",
+    "required": false,
+    "answer": "No, I do not have a disability and have not had one in the past",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
+  ]
  },
  "slack": {
   "channel": "C0CQUED2657",

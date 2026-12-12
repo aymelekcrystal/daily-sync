@@ -1,6 +1,6 @@
 {
  "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
   "ats": "ashby",
@@ -142,6 +142,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -266,8 +271,7 @@
     "label": "Are you legally authorized to work in the United States?",
     "required": true,
     "answer": "Yes",
-    "standard": false,
-    "fillFailed": true
+    "standard": false
    },
    {
     "n": 2,
@@ -275,8 +279,7 @@
     "label": "Will you now or in the future require sponsorship for work authorization?",
     "required": true,
     "answer": "No",
-    "standard": false,
-    "fillFailed": true
+    "standard": false
    },
    {
     "n": 3,

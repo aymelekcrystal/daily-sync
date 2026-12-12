@@ -1,6 +1,6 @@
 {
  "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
   "ats": "rippling",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -58,11 +63,11 @@
  "form": {
   "ats": "rippling",
   "url": "https://ats.rippling.com/hunterstrategy/jobs/1f931463-9efb-4924-85d5-6f64f62081ae/apply?jobBoardSlug=hunterstrategy&jobId=1f931463-9efb-4924-85d5-6f64f62081ae&step=application",
-  "fieldsHash": "5bec310301560865",
+  "fieldsHash": "c0ac29cd30b267ee",
   "questions": [
    {
     "key": "f0",
-    "label": "Cover letter",
+    "label": "resume",
     "type": "file",
     "required": false
    },
@@ -107,7 +112,7 @@
    },
    {
     "key": "f6",
-    "label": "Search",
+    "label": "Phone country code",
     "type": "select",
     "required": true,
     "options": [
@@ -182,15 +187,24 @@
     "type": "select",
     "required": false,
     "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose",
      "I am not a protected veteran",
-     "I identify as one or more of the classifications of a protected veteran",
-     "Choose not to disclose"
+     "I identify as one or more of the classifications of a protected veteran"
     ]
    }
   ],
   "items": [
    {
     "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
     "type": "text",
     "label": "First name",
     "required": true,
@@ -198,7 +212,7 @@
     "standard": false
    },
    {
-    "n": 2,
+    "n": 3,
     "type": "text",
     "label": "Last name",
     "required": true,
@@ -206,7 +220,7 @@
     "standard": false
    },
    {
-    "n": 3,
+    "n": 4,
     "type": "text",
     "label": "Email",
     "required": true,
@@ -214,16 +228,9 @@
     "standard": false
    },
    {
-    "n": 4,
-    "type": "select",
-    "label": "Search",
-    "required": true,
-    "need": "new question"
-   },
-   {
     "n": 5,
-    "type": "text",
-    "label": "Phone number",
+    "type": "select",
+    "label": "Phone country code",
     "required": true,
     "answer": "(919) 635-5077",
     "standard": false
@@ -231,13 +238,21 @@
    {
     "n": 6,
     "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
     "label": "Location",
     "required": true,
     "answer": "Raleigh, NC",
     "standard": false
    },
    {
-    "n": 7,
+    "n": 8,
     "type": "select",
     "label": "Gender",
     "required": false,
@@ -245,7 +260,7 @@
     "standard": true
    },
    {
-    "n": 8,
+    "n": 9,
     "type": "select",
     "label": "Please identify your race",
     "required": false,
@@ -253,7 +268,7 @@
     "standard": true
    },
    {
-    "n": 9,
+    "n": 10,
     "type": "select",
     "label": "Are you Hispanic/Latino?",
     "required": false,
@@ -261,7 +276,7 @@
     "standard": true
    },
    {
-    "n": 10,
+    "n": 11,
     "type": "select",
     "label": "Veteran Status",
     "required": false,

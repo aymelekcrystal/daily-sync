@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -142,6 +142,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -363,7 +368,7 @@
     "type": "textarea",
     "label": "What was the problem?",
     "required": true,
-    "answer": "The problem I would point to is from my current work at Teladoc, where flaky automated UI tests made it hard for the team to trust a failing result. A red build could mean a real defect or just a timing issue, a fragile locator, or a test data dependency. That slowed release decisions and pulled attention from real risks. I think this connects to Rwazi's goal of data clients stop re-checking, because checks only help when people trust their verdicts.",
+    "answer": "The UI tests at Teladoc were hard to trust. Some failures came from timing, fragile locators or test data dependencies rather than real defects, so the team spent time chasing noise. Test code also needed to be reusable and easy to maintain as the product changed. This is close to what Rwazi describes: a quality gate only works if people believe its verdicts.",
     "drafted": true
    },
    {
@@ -371,7 +376,7 @@
     "type": "textarea",
     "label": "What did you specifically do?",
     "required": true,
-    "answer": "I started by diagnosing each flaky test, looking at timing, locators, test data dependencies, and application behavior, rather than just rerunning it. I applied AI powered self-healing where locators were the cause, and I built and maintain a TypeScript and Playwright framework using Page Object Model so the fixes live in reusable components. I connected the suites to Jenkins so results arrive continuously, and I worked with developers and product during refinement to clarify acceptance criteria and set automation scope. I also mentored other QA engineers on debugging and risk-based testing so the approach did not depend on me alone.",
+    "answer": "I architect and maintain a TypeScript and Playwright framework built on the Page Object Model, with the code managed in GitHub. I connected the suites to Jenkins CI/CD so the team gets continuous feedback. I apply AI powered self-healing and diagnose flaky tests by looking at timing, locators, test data and application behavior. I also work with developers and product during refinement to clarify acceptance criteria and set automation scope.",
     "drafted": true
    },
    {
@@ -379,7 +384,7 @@
     "type": "textarea",
     "label": "What measurable outcome did it produce?",
     "required": true,
-    "answer": "My resume does not carry a percentage for this, and I will not quote one I cannot back up. What I can say is that the automated suites now run in Jenkins and give the team continuous feedback, and failures are traced to a cause instead of being rerun and ignored. Rwazi's three numbers, client rejection rate, review turnaround, and share of submissions checked automatically, are the kind of measures I like to work against, and I would want baselines for each set in writing in the first weeks. I would be glad to walk through the specific before and after in an interview.",
+    "answer": "I don't have a figure I can back up, so I won't quote one. The visible result is that automated suites now run in Jenkins and give continuous feedback instead of relying on manual checks. Flaky failures are traced to a cause and fixed, so a red result is more likely to point to a real issue. I would want to set measurable targets from the start in a role like this one, as Rwazi does with its three weekly numbers.",
     "drafted": true
    },
    {
@@ -387,7 +392,7 @@
     "type": "textarea",
     "label": "If you were removed from that system today, what would materially degrade?",
     "required": true,
-    "answer": "If I left the Teladoc QA system today, the first thing to suffer would be the Playwright and TypeScript framework I architect and maintain, since I'm the one keeping the Page Object Model structure and the reusable components consistent. The second would be the continuous feedback from the Jenkins runs, because I diagnose flaky tests by looking at timing, locators and test data dependencies, and without that the suites would slowly become noise that people stop trusting. The third would be the link between requirements and testing, since I work with development and product during refinement to clarify acceptance criteria and define automation scope, and I carry QA from planning through defect tracking and reporting. The engineers I mentor on automation design and risk-based testing would also lose a regular source of guidance. This is the part of Rwazi's role that appeals to me, because it asks for standards and automated checks that don't depend on one person, and I would want to build the same kind of shared ownership here, even though my background is in software QA rather than AI training data.",
+    "answer": "The framework and the knowledge behind it would lose their owner. Page objects, CI wiring and the habit of diagnosing flakiness would still exist, but fewer people would know how to keep them healthy. I mentor other QA engineers on automation design and debugging so that no single person is the only holder of that knowledge. That matches Rwazi's goal of two trained holders for every standard.",
     "drafted": true
    },
    {
@@ -395,7 +400,7 @@
     "type": "textarea",
     "label": "Provide any evidence of exceptional ability",
     "required": true,
-    "answer": "My strongest evidence is a seven year path from manual tester at Affirm to owning QA from requirements through reporting at Teladoc, with automation work across UI, API, and database layers at Affirm, Pendo, Allstate, and Teladoc. At Allstate I improved a Selenium framework shared by several product teams and documented coverage and known gaps for stakeholders. At Pendo I built traceability matrices and wrote defect reports with reproduction steps, evidence, and severity, which is close to the actionable rejection reasons this role calls for. I have not yet worked on AI training data directly, but turning a written spec into rules an engineer can automate is work I have done for years, and I use SQL, Java, Python, and JavaScript or TypeScript to do it.",
+    "answer": "I have more than seven years in QA automation across UI, API, database and end-to-end testing, with test ownership from requirements through reporting. At Allstate I improved a shared Selenium framework used by multiple product teams and documented coverage and known gaps. I also use risk-based prioritization and AI powered self-healing, and I mentor QA engineers. I have not worked on AI training data directly, but writing what you learn into automated checks is the work I have done for years, and I would apply it at Rwazi to catch problems at capture.",
     "drafted": true
    },
    {

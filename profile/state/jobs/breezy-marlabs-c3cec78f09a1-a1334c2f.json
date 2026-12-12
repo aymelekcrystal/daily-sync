@@ -1,6 +1,6 @@
 {
  "id": "breezy:marlabs:c3cec78f09a1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:marlabs:c3cec78f09a1",
   "ats": "breezy",
@@ -45,6 +45,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -62,11 +67,11 @@
  "form": {
   "ats": "breezy",
   "url": "https://marlabs.breezy.hr/p/c3cec78f09a1-mdm-tester/apply",
-  "fieldsHash": "355f2dab4959d640",
+  "fieldsHash": "ce144a61866a1ca5",
   "questions": [
    {
     "key": "f0",
-    "label": "cResume",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
     "type": "file",
     "required": true
    },
@@ -84,15 +89,15 @@
    },
    {
     "key": "f3",
-    "label": "Full Name - Phone Number",
+    "label": "Phone Number",
     "type": "text",
-    "required": true
+    "required": false
    },
    {
     "key": "f4",
-    "label": "Work History",
+    "label": "Experience Summary",
     "type": "textarea",
-    "required": true
+    "required": false
    },
    {
     "key": "f5",
@@ -114,9 +119,9 @@
    },
    {
     "key": "f8",
-    "label": "Full Name",
+    "label": "By providing your phone number you agree to receive informational text messages from Marlabs. Marlabs will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
     "type": "checkbox",
-    "required": true
+    "required": false
    },
    {
     "key": "f9",
@@ -134,7 +139,7 @@
    {
     "n": 1,
     "type": "file",
-    "label": "cResume",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
     "required": true,
     "answer": "tailored resume (PDF below)"
    },
@@ -157,43 +162,37 @@
    {
     "n": 4,
     "type": "text",
-    "label": "Full Name - Phone Number",
-    "required": true,
+    "label": "Phone Number",
+    "required": false,
     "answer": "(919) 635-5077",
     "standard": false
    },
    {
     "n": 5,
-    "type": "textarea",
-    "label": "Work History",
+    "type": "text",
+    "label": "Please write where you are currently located. Example: \"Chicago, IL\"",
     "required": true,
-    "need": "new question"
+    "answer": "Raleigh, NC",
+    "standard": false
    },
    {
     "n": 6,
     "type": "text",
-    "label": "Please write where you are currently located. Example: \"Chicago, IL\"",
+    "label": "Please write your zip code.",
     "required": true,
-    "need": "new question"
+    "answer": "27616",
+    "standard": false
    },
    {
     "n": 7,
-    "type": "text",
-    "label": "Please write your zip code.",
-    "required": true,
-    "need": "zip code"
+    "type": "checkbox",
+    "label": "By providing your phone number you agree to receive informational text messages from Marlabs. Marlabs will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
    },
    {
     "n": 8,
-    "type": "checkbox",
-    "label": "Full Name",
-    "required": true,
-    "answer": "Crystal Aymelek",
-    "standard": false,
-    "fillFailed": true
-   },
-   {
-    "n": 9,
     "type": "radio",
     "label": "Are you located in the United States?",
     "required": true,

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:khanacademy:8438617",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:khanacademy:8438617",
   "ats": "greenhouse",
@@ -71,6 +71,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "20 questions"
   }
  ],
  "tailor": {
@@ -652,7 +657,8 @@
     "type": "text",
     "label": "Legal Name (First and Last)",
     "required": true,
-    "answer": "Crystal Aymelek"
+    "answer": "Crystal Aymelek",
+    "standard": false
    },
    {
     "n": 9,
@@ -704,8 +710,7 @@
     "label": "How many years have you worked in quality assurance for consumer mobile apps?",
     "required": true,
     "answer": "(919) 635-5077",
-    "standard": false,
-    "fillFailed": true
+    "standard": false
    },
    {
     "n": 16,

@@ -1,6 +1,6 @@
 {
  "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
   "ats": "rippling",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -62,11 +67,11 @@
  "form": {
   "ats": "rippling",
   "url": "https://ats.rippling.com/whisker-labs-careers/jobs/d5b38c31-c112-45ee-bfb2-575ccd767928/apply?jobBoardSlug=whisker-labs-careers&jobId=d5b38c31-c112-45ee-bfb2-575ccd767928&step=application",
-  "fieldsHash": "be5217f0b9b026e3",
+  "fieldsHash": "fd16c4b22fa52b37",
   "questions": [
    {
     "key": "f0",
-    "label": "Cover letter",
+    "label": "resume",
     "type": "file",
     "required": false
    },
@@ -111,17 +116,16 @@
    },
    {
     "key": "f6",
-    "label": "Search",
+    "label": "Phone country code",
     "type": "select",
     "required": true,
     "options": [
-     "+380 UA - Ukraine",
-     "+256 UG - Uganda",
-     "+1 US - United States",
-     "+598 UY - Uruguay",
-     "+998 UZ - Uzbekistan",
-     "+39 VA - Vatican City",
-     "+1 VC - St. Vincent & Grenadines"
+     "+247 AC - Ascension Island",
+     "+376 AD - Andorra",
+     "+971 AE - United Arab Emirates",
+     "+93 AF - Afghanistan",
+     "+1 AG - Antigua & Barbuda",
+     "+1 AI - Anguilla"
     ]
    },
    {
@@ -144,7 +148,7 @@
    },
    {
     "key": "f10",
-    "label": "Select",
+    "label": "Will you now or in the future require visa sponsorship for employment in the United States?",
     "type": "select",
     "required": true,
     "options": [
@@ -208,6 +212,13 @@
   "items": [
    {
     "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
     "type": "text",
     "label": "First name",
     "required": true,
@@ -215,7 +226,7 @@
     "standard": false
    },
    {
-    "n": 2,
+    "n": 3,
     "type": "text",
     "label": "Last name",
     "required": true,
@@ -223,7 +234,7 @@
     "standard": false
    },
    {
-    "n": 3,
+    "n": 4,
     "type": "text",
     "label": "Email",
     "required": true,
@@ -231,16 +242,9 @@
     "standard": false
    },
    {
-    "n": 4,
-    "type": "select",
-    "label": "Search",
-    "required": true,
-    "need": "new question"
-   },
-   {
     "n": 5,
-    "type": "text",
-    "label": "Phone number",
+    "type": "select",
+    "label": "Phone country code",
     "required": true,
     "answer": "(919) 635-5077",
     "standard": false
@@ -248,20 +252,29 @@
    {
     "n": 6,
     "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
     "label": "Location",
     "required": true,
     "answer": "Raleigh, NC",
     "standard": false
    },
    {
-    "n": 7,
+    "n": 8,
     "type": "select",
-    "label": "Select",
+    "label": "Will you now or in the future require visa sponsorship for employment in the United States?",
     "required": true,
-    "need": "new question"
+    "answer": "No",
+    "standard": false
    },
    {
-    "n": 8,
+    "n": 9,
     "type": "select",
     "label": "Gender",
     "required": false,
@@ -269,7 +282,7 @@
     "standard": true
    },
    {
-    "n": 9,
+    "n": 10,
     "type": "select",
     "label": "Please identify your race",
     "required": false,
@@ -277,7 +290,7 @@
     "standard": true
    },
    {
-    "n": 10,
+    "n": 11,
     "type": "select",
     "label": "Are you Hispanic/Latino?",
     "required": false,
@@ -285,7 +298,7 @@
     "standard": true
    },
    {
-    "n": 11,
+    "n": 12,
     "type": "select",
     "label": "Veteran Status",
     "required": false,

@@ -1,6 +1,6 @@
 {
  "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
   "ats": "rippling",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -61,11 +66,11 @@
  "form": {
   "ats": "rippling",
   "url": "https://ats.rippling.com/janus/jobs/9483e8fb-da8e-41f7-a404-c4c0f411a81a/apply?jobBoardSlug=janus&jobId=9483e8fb-da8e-41f7-a404-c4c0f411a81a&step=application",
-  "fieldsHash": "968fff015e8ccb3d",
+  "fieldsHash": "04a91ab1d1170f47",
   "questions": [
    {
     "key": "f0",
-    "label": "Cover letter",
+    "label": "resume",
     "type": "file",
     "required": false
    },
@@ -110,16 +115,17 @@
    },
    {
     "key": "f6",
-    "label": "Search",
+    "label": "Phone country code",
     "type": "select",
     "required": true,
     "options": [
-     "+247 AC - Ascension Island",
-     "+376 AD - Andorra",
-     "+971 AE - United Arab Emirates",
-     "+93 AF - Afghanistan",
-     "+1 AG - Antigua & Barbuda",
-     "+1 AI - Anguilla"
+     "+380 UA - Ukraine",
+     "+256 UG - Uganda",
+     "+1 US - United States",
+     "+598 UY - Uruguay",
+     "+998 UZ - Uzbekistan",
+     "+39 VA - Vatican City",
+     "+1 VC - St. Vincent & Grenadines"
     ]
    },
    {
@@ -185,17 +191,22 @@
     "type": "select",
     "required": false,
     "options": [
-     "Yes",
-     "No",
-     "Choose not to disclose",
      "I am not a protected veteran",
-     "I identify as one or more of the classifications of a protected veteran"
+     "I identify as one or more of the classifications of a protected veteran",
+     "Choose not to disclose"
     ]
    }
   ],
   "items": [
    {
     "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
     "type": "text",
     "label": "First name",
     "required": true,
@@ -203,7 +214,7 @@
     "standard": false
    },
    {
-    "n": 2,
+    "n": 3,
     "type": "text",
     "label": "Last name",
     "required": true,
@@ -211,7 +222,7 @@
     "standard": false
    },
    {
-    "n": 3,
+    "n": 4,
     "type": "text",
     "label": "Email",
     "required": true,
@@ -219,16 +230,9 @@
     "standard": false
    },
    {
-    "n": 4,
-    "type": "select",
-    "label": "Search",
-    "required": true,
-    "need": "new question"
-   },
-   {
     "n": 5,
-    "type": "text",
-    "label": "Phone number",
+    "type": "select",
+    "label": "Phone country code",
     "required": true,
     "answer": "(919) 635-5077",
     "standard": false
@@ -236,13 +240,21 @@
    {
     "n": 6,
     "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
     "label": "Location",
     "required": true,
     "answer": "Raleigh, NC",
     "standard": false
    },
    {
-    "n": 7,
+    "n": 8,
     "type": "select",
     "label": "Gender",
     "required": false,
@@ -250,7 +262,7 @@
     "standard": true
    },
    {
-    "n": 8,
+    "n": 9,
     "type": "select",
     "label": "Please identify your race",
     "required": false,
@@ -258,7 +270,7 @@
     "standard": true
    },
    {
-    "n": 9,
+    "n": 10,
     "type": "select",
     "label": "Are you Hispanic/Latino?",
     "required": false,
@@ -266,7 +278,7 @@
     "standard": true
    },
    {
-    "n": 10,
+    "n": 11,
     "type": "select",
     "label": "Veteran Status",
     "required": false,

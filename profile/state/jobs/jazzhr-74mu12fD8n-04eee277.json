@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:74mu12fD8n",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:74mu12fD8n",
   "ats": "jazzhr",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -60,7 +65,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site is not automated yet"
+  "manual": "the site shows a bot check"
  },
  "slack": {
   "channel": "C0CQUED2657",

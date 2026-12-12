@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:FA8B70CD06",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:volga-partners:FA8B70CD06",
   "ats": "workable",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "20 questions"
   }
  ],
  "tailor": {
@@ -59,7 +64,7 @@
  "form": {
   "ats": "workable",
   "url": "https://apply.workable.com/volga-partners/j/FA8B70CD06/apply/",
-  "fieldsHash": "0f0b8c730b9625f6",
+  "fieldsHash": "0ac6b826c447e7e8",
   "questions": [
    {
     "key": "f0",
@@ -99,7 +104,7 @@
    },
    {
     "key": "f6",
-    "label": "SVGs not supported by this browser.",
+    "label": "Photo",
     "type": "file",
     "required": false
    },
@@ -242,11 +247,11 @@
     "type": "radio",
     "required": true,
     "options": [
-     "SVGs not supported by this browser.Software Developers",
-     "SVGs not supported by this browser.Lawyers",
-     "SVGs not supported by this browser.Accountants and Auditors",
-     "SVGs not supported by this browser.Computer and Information Systems Managers",
-     "SVGs not supported by this browser.Project Management Specialists"
+     "Software Developers",
+     "Lawyers",
+     "Accountants and Auditors",
+     "Computer and Information Systems Managers",
+     "Project Management Specialists"
     ]
    },
    {
@@ -365,7 +370,7 @@
     "type": "textarea",
     "label": "[Software Developers ] --- Which languages, architectures, and frameworks do you work with most, and at what depth (design, build, review)?",
     "required": true,
-    "answer": "I work most in Java, TypeScript, JavaScript, Python and SQL, mainly for test automation. I design and build frameworks with Playwright and Selenium using Page Object Model, and with Cucumber BDD, TestNG and Maven. For APIs I use REST Assured, Karate and Postman, and I wire suites into Jenkins CI/CD. At Teladoc I architect and maintain a TypeScript and Playwright framework, and I review and mentor other QA engineers on automation design and debugging. I am applying because Volga Partners asks SMEs to review AI-generated content for accuracy and give structured feedback, which fits how I already check outputs against specifications and write clear defect reports. My depth is in testing and quality, not in building large production architectures.",
+    "answer": "Most of my work is in Java, TypeScript, JavaScript, Python and SQL, and I use them mainly to build and review test automation rather than product features. I design and maintain Playwright and Selenium frameworks with Page Object Model, Cucumber BDD, TestNG and Maven, and I validate REST services with REST Assured, Karate and Postman. I build these frameworks, review failures and flaky tests, and connect suites to Jenkins CI/CD. Reading code, checking behavior against specifications and explaining what is wrong is what I do every day, which fits the evaluation work at Volga Partners.",
     "drafted": true
    },
    {
@@ -373,7 +378,7 @@
     "type": "textarea",
     "label": "[Lawyers] --- Which areas of law do you practice (e.g., corporate, commercial, regulatory), and are you admitted to the bar in good standing?",
     "required": true,
-    "answer": "I am not a lawyer, and I am not admitted to any bar, so I would not put myself forward for the legal specialty. My background is software quality assurance, and I would rather say that plainly than overstate it. The area where I can give reliable evaluations is software testing and automation, which is why I am applying under the Software Developers specialty. I like that Volga Partners wants reviewers to match their own field, because accurate AI evaluation depends on that.",
+    "answer": "I am not a lawyer, and I am not admitted to any bar, so I would not put myself forward for the legal specialty. My background is in software quality assurance, where I have worked for more than seven years with requirements, traceability and documented acceptance criteria. That has taught me to read specifications closely and to point out where a claim is not supported. I would rather apply that to the software developer track than claim expertise in law that I do not have.",
     "drafted": true
    },
    {
@@ -388,7 +393,7 @@
     "type": "textarea",
     "label": "[Computer and Information Systems Managers ] ----- Which areas do you lead (IT strategy, infrastructure, cybersecurity, governance), and what is your team/scope experience?",
     "required": true,
-    "answer": "I have not held an IT management role, and I have not led areas such as IT strategy, infrastructure or cybersecurity. My leadership experience is on the QA side: at Teladoc I mentor QA engineers, own QA activities from requirements through test reporting, and help define automation scope with development and product. At Allstate I improved a shared framework used by several product teams and documented coverage and gaps for stakeholders. I do not have formal people management or governance experience, so I would apply for the Software Developers specialty instead.",
+    "answer": "I am not an IT manager and I have not led IT strategy, infrastructure or cybersecurity programs, so I would not apply under this specialty. My leadership experience is on a smaller scale: at Teladoc I mentor QA engineers on automation design, debugging and risk-based testing, and I own QA activities from planning through test reporting. I also work with development and product during refinement to define automation scope and risks. My strongest fit for Volga Partners is the software developer specialty, where I can review technical content for accuracy.",
     "drafted": true
    },
    {
@@ -396,7 +401,7 @@
     "type": "textarea",
     "label": "[Project Management Specialists] ----Which methodologies do you use (PMBOK, Agile, PRINCE2), and what size/type of projects have you delivered?",
     "required": true,
-    "answer": "I have not worked as a dedicated project manager, and I have not delivered projects under PMBOK or PRINCE2. I work in Agile teams, where I join refinement sessions, clarify acceptance criteria, flag risks and plan test scope for each release. I also prioritize regression work by risk, track defects through their lifecycle, and report results to stakeholders. I would not claim project management expertise beyond that, so the Software Developers specialty is the better fit for what I can evaluate well.",
+    "answer": "I am not a dedicated project manager, so I do not hold PMBOK or PRINCE2 experience. I work in Agile teams, where I take part in refinement, clarify acceptance criteria, identify risks and track defects from logging through retesting and closure. At Teladoc I own QA work from requirement analysis and planning through environment setup, execution and reporting, and at Allstate I documented automation coverage and gaps for stakeholders. I have not managed budgets or large program portfolios, so I see my fit with Volga Partners in the software developer specialty instead.",
     "drafted": true
    },
    {

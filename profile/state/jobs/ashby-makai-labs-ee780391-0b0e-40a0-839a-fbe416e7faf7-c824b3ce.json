@@ -1,6 +1,6 @@
 {
  "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
   "ats": "ashby",
@@ -45,6 +45,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "16 questions"
   }
  ],
  "tailor": {
@@ -209,8 +214,7 @@
     "label": "Are you authorized to work in the United States?",
     "required": true,
     "answer": "Yes",
-    "standard": false,
-    "fillFailed": true
+    "standard": false
    },
    {
     "n": 2,
@@ -218,8 +222,7 @@
     "label": "Will you now or in the future require Makai Labs to sponsor an immigration case in order to employ you?",
     "required": true,
     "answer": "No",
-    "standard": false,
-    "fillFailed": true
+    "standard": false
    },
    {
     "n": 3,
@@ -272,7 +275,7 @@
     "type": "textarea",
     "label": "Describe your experience working with databases in QA. Please include the databases you’ve used, the types of SQL queries you’ve written, and how you used them for testing or issue investigation.",
     "required": true,
-    "answer": "Most of my database work has been with Oracle SQL. At Affirm I queried Oracle to reconcile backend records with what the application and its reports showed. At Allstate I built Java and Cucumber components that used JDBC, so tests could check data directly instead of relying only on the screen. My queries were mainly selects that compare stored records with application behavior, so I can tell whether a mismatch comes from the data or from the display. The posting names SQL Server, PostgreSQL and MySQL, and I have not used those in a role. The SQL itself carries over, and I would pick up their differences quickly. I like that Makai asks for SQL validation of business logic, because that is where I do my most careful checking.",
+    "answer": "My hands-on database work has been with Oracle SQL. At Affirm I queried backend data to reconcile stored records with what the application showed and what the reports displayed. At Allstate I built Java and Cucumber components that used JDBC, so automated tests could check the database directly. I use queries in two ways: to confirm that data is correct after an action in the UI or an API call, and to investigate when something looks wrong. My experience is with Oracle, and the SQL fundamentals carry over to SQL Server, PostgreSQL and MySQL. Makai's emphasis on data integrity and backend validation is the kind of work I want more of.",
     "drafted": true
    },
    {
@@ -280,7 +283,7 @@
     "type": "textarea",
     "label": "Tell us about a bug or technical issue where database analysis helped you identify the root cause. What was the issue, what did you query, and what did you find?",
     "required": true,
-    "answer": "The clearest example is from Affirm, where I compared Oracle records with what the application and its reports displayed. When a number looked wrong on screen, I queried the backend records to see whether the stored data matched the expected result. That told me whether to send the bug toward the data or toward the display and reporting layer. I would rather not invent more detail than that for a role like this. The habit I took from it is to check the source data first, so the defect report points the developer at the right layer from the start.",
+    "answer": "At Affirm, when a value in the application or a report did not look right, I queried the Oracle data and compared the backend records with what the application displayed. That comparison showed whether the problem was in the stored data or in how the application presented it. With that answer I could take the defect to the right developer with evidence instead of a guess. I rely on that same habit today: check the data first, then decide where the fault sits.",
     "drafted": true
    },
    {
@@ -288,7 +291,7 @@
     "type": "textarea",
     "label": "When you encounter a technical issue while working remotely, what is your approach to resolving it? Please describe your problem-solving process.",
     "required": true,
-    "answer": "I start by reproducing the problem and narrowing it down: is it the environment, the test data, the build, or my own setup? When I diagnose flaky automation at Teladoc, I look at timing, locators, test data dependencies and application behavior, one at a time. I check logs and compare against a known good run before I ask anyone for help. When I do reach out, I write it up the way I write defect reports, with reproduction steps, evidence, and environment details, so nobody has to ask me for context. That matters on a fully remote team where a quick chat is not always possible.",
+    "answer": "I start by reproducing the problem and writing down exactly what I see, including the environment, the data and the steps. Then I narrow it down by checking logs, network calls and test data, and by asking whether something changed recently. If I am still stuck after a reasonable time, I bring in a teammate with a clear summary of what I have already ruled out, so they do not have to start from zero. Working remotely makes written clarity matter even more, so I document findings in the ticket as I go. Makai's value of being self-sufficient and also a good team player fits how I like to work.",
     "drafted": true
    },
    {
@@ -296,7 +299,7 @@
     "type": "textarea",
     "label": "How would you troubleshoot an API returning incorrect data?",
     "required": true,
-    "answer": "I begin by reproducing the call in Postman, checking the request, headers, and parameters, and comparing the response with the documented contract, including status code and payload fields. Then I check whether the wrong data comes from the service or from what is stored, by querying the database directly with SQL. I also rule out the environment and test data, since a different setup can produce different results. Once I know where it breaks, I write a defect with the exact request, actual and expected response, and the query results. I would then add a REST Assured or Karate check, as I have done in past roles, so the issue stays covered. Makai says technology is never 100% accurate, and I like that mindset, because careful checking like this is how a person becomes the final firewall.",
+    "answer": "I first compare the response with the documented contract or acceptance criteria to be sure what correct looks like. Then I reproduce the call in Postman, check the request, parameters, headers and test data, and compare results across environments if I can. Next I query the database to see whether the stored data is wrong or the API is transforming it incorrectly. I have validated status codes and payloads with Postman, REST Assured and Karate, so I can turn the finding into an automated check once it is fixed. I finish with a defect report that includes the request, the actual and expected responses, and my evidence, so the developer can act on it quickly.",
     "drafted": true
    },
    {
@@ -304,7 +307,7 @@
     "type": "textarea",
     "label": "Describe your practical test automation experience. Which tools/frameworks have you used, what did you personally build or maintain, and how were the tests used by the team?",
     "required": true,
-    "answer": "My main tools are Playwright with TypeScript, and Selenium with Java, Cucumber, TestNG and Maven. At Teladoc I architect and maintain a Playwright framework using Page Object Model and keep the code in GitHub. I also integrated the suites into Jenkins so the team gets continuous feedback. At Allstate I enhanced a shared Selenium framework used by multiple product teams and wrote Java and Cucumber components with JDBC. At Pendo I built a Selenium framework for high-risk workflows and Selenium Grid suites for cross-browser checks of critical user paths. For APIs I used REST Assured, Karate and Postman. The suites served as smoke and regression checks and as release validation checkpoints, and I documented coverage and known gaps so others could use them.",
+    "answer": "My main tools are Playwright with TypeScript, Selenium with Java, Cucumber BDD, TestNG, Maven, Selenium Grid, REST Assured, Karate and Postman. At Teladoc I architect and maintain a Playwright and TypeScript UI framework built on the Page Object Model, and I integrate the suites into Jenkins so the team gets continuous feedback. At Pendo I implemented a Selenium framework for high-risk workflows and built Java, TestNG and Selenium Grid suites to verify critical user paths across browsers. At Allstate I enhanced a shared Selenium framework that several product teams used, and I connected smoke and regression suites to CI as release validation checkpoints. I also wrote Cucumber scenarios in Gherkin so that product and QA colleagues could read the tests. I document coverage and known gaps so the team knows what the automation does and does not protect.",
     "drafted": true
    },
    {
@@ -312,7 +315,7 @@
     "type": "textarea",
     "label": "What was the most technically challenging QA issue you investigated recently?",
     "required": true,
-    "answer": "The most demanding work lately has been diagnosing flaky automated tests at Teladoc. A failure like that can come from timing, a fragile locator, shared test data, or a real application problem, and these look alike at first. I work through them one at a time, using failure evidence and repeated runs, until I find which one it is. I also apply AI powered self-healing for locator problems, though I still check each fix myself. The result is that the team can trust a red build to mean something. That trust matters to me in any release process.",
+    "answer": "The hardest recent work has been diagnosing flaky tests at Teladoc. A flaky failure rarely points to one clear cause, so I look at timing, locators, test data dependencies and the behavior of the application together. I separate real product defects from unstable tests, because mixing them up wastes the team's time and weakens trust in the suite. I also use AI powered self-healing where it helps with locator changes, but I still review what it changes. I like this kind of problem because it needs patience and a methodical approach.",
     "drafted": true
    },
    {
@@ -320,7 +323,7 @@
     "type": "textarea",
     "label": "Describe the structure of a recent team you worked on.",
     "required": true,
-    "answer": "At Teladoc I work as the QA automation engineer alongside developers and product people. I take part in refinement sessions, where we clarify acceptance criteria, flag risks, and decide what to automate. I own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and reporting. I also mentor other QA engineers on automation design, debugging, and risk-based testing. The work is Agile, with Jenkins running our suites for continuous feedback.",
+    "answer": "At Teladoc I work in an Agile setup alongside developers, product colleagues and other QA engineers. I join refinement sessions to clarify acceptance criteria, flag risks and define what should be automated. I own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and test reporting. I also mentor QA engineers on automation design, debugging and risk-based testing. This mix of close collaboration, ownership and knowledge sharing matches what Makai describes for this role.",
     "drafted": true
    },
    {

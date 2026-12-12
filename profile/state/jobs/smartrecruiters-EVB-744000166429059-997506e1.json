@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:EVB:744000166429059",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:EVB:744000166429059",
   "ats": "smartrecruiters",
@@ -45,6 +45,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -60,7 +65,7 @@
  },
  "form": {
   "ats": "smartrecruiters",
-  "url": "https://jobs.smartrecruiters.com/EVB/744000166429059-business-professional-enterprise-ai-agent-testing",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/EVB/publication/2e71d540-7f6b-40cf-b2ae-a91bb69ade55?dcr_ci=EVB",
   "fieldsHash": "",
   "questions": [],
   "items": [],

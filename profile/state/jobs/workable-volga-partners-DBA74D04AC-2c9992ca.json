@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:DBA74D04AC",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:volga-partners:DBA74D04AC",
   "ats": "workable",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "25 questions"
   }
  ],
  "tailor": {
@@ -61,7 +66,7 @@
  "form": {
   "ats": "workable",
   "url": "https://apply.workable.com/volga-partners/j/DBA74D04AC/apply/",
-  "fieldsHash": "98f2fdc3594c7813",
+  "fieldsHash": "069c9b6ac56cf7a0",
   "questions": [
    {
     "key": "f0",
@@ -101,7 +106,7 @@
    },
    {
     "key": "f6",
-    "label": "SVGs not supported by this browser.",
+    "label": "Photo",
     "type": "file",
     "required": false
    },
@@ -186,6 +191,10 @@
     "type": "select",
     "required": false,
     "options": [
+     "L1 (Entry-Level / Beginner)",
+     "L2 (Intermediate / Skilled)",
+     "L3 (Advanced / Expert)",
+     "L3 (Advanced / Expert) w/Certification",
      "Less than 2 years (Level 1)",
      "2–6 years (Level 2)",
      "More than 6 years (Level 3)",
@@ -245,7 +254,7 @@
    },
    {
     "key": "f23",
-    "label": "If yes, please specify:",
+    "label": "If yes, please specify",
     "type": "textarea",
     "required": true
    },
@@ -397,7 +406,7 @@
     "type": "textarea",
     "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
     "required": true,
-    "answer": "At Pendo I analyzed business and technical requirements in Jira and built traceability matrices, and that work often showed me stories with acceptance criteria that left a case out. In one pattern I saw often, a story described the happy path but said nothing about error states or unsupported browsers. I would list the missing cases, tie them to the story in the matrix, and raise them with the product owner before testing began. Where a requirement conflicted with how the application behaved, I wrote a defect with reproduction steps and evidence so the team could decide which one was wrong.",
+    "answer": "At Pendo I reviewed business and technical requirements in Jira and built traceability matrices across releases. In one case, a user story's acceptance criteria did not cover a failure path that the documented specification implied, so my test scenarios had no requirement to trace to. I raised it with the product owner and developers during refinement, we clarified the expected behavior, and the criteria were updated before testing. I then added the scenario to the regression suite so the gap stayed covered.",
     "drafted": true
    },
    {
@@ -405,7 +414,7 @@
     "type": "textarea",
     "label": "Describe one regulation, procedure, or practice in your specialty that you have applied or reviewed professionally.",
     "required": true,
-    "answer": "My specialty is software quality assurance, and the practice I have applied most is risk-based testing with requirements traceability. At Pendo I mapped requirements to test scenarios across releases so that every documented requirement had coverage and gaps were visible. At Allstate I used risk-based regression prioritization to run the business-critical workflows first, and I documented coverage and known gaps for stakeholders. I also treated smoke and regression results as release checkpoints, which is a procedure I followed on each release.",
+    "answer": "In my QA work, the practice I have applied most is requirements traceability with risk-based testing. I mapped each requirement to test cases, expected results, and defects, so every documented behavior had evidence of being checked. At Pendo I kept traceability matrices across releases, and at Allstate I prioritized regression runs around business-critical functionality. I have not worked in a government compliance role, so this is the process discipline I would bring to reviewing whether content applies requirements correctly.",
     "drafted": true
    },
    {
@@ -413,7 +422,7 @@
     "type": "textarea",
     "label": "How do you confirm a claim is supported by an authoritative government source?",
     "required": true,
-    "answer": "I start by finding the primary source, such as the statute, the agency's published guidance, or the official reference, and I read the relevant passage myself instead of relying on a summary. Then I compare the claim to the exact wording, checking scope, conditions, dates, and any exceptions. This is close to what I do in API testing, where I check a response against the documented contract and not against what I assume it should say. If I cannot find an authoritative source, I mark the claim as unsupported and note what I searched, instead of guessing.",
+    "answer": "I start with the claim itself and identify exactly what it says, then find the primary source, such as the statute, regulation, or official agency guidance, rather than a summary of it. I compare the wording, scope, and date to see whether the source really supports the claim or only sounds similar. This is the same habit I use in QA when I compare a service response against the documented specification instead of my assumptions. I record the source and the specific passage so another reviewer can check my conclusion.",
     "drafted": true
    },
    {
@@ -421,7 +430,7 @@
     "type": "textarea",
     "label": "Give an example of an inaccuracy, unsupported claim, or missing requirement you identified in a document. How did you handle it?",
     "required": true,
-    "answer": "At Affirm I compared Postman API responses and Oracle SQL records with what the application showed and what the requirements described. When the backend data and the reported results did not match, I traced which side was off, documented the difference with evidence, and logged it through the defect lifecycle. I then retested after the fix and confirmed the records reconciled. That habit of checking each statement against a documented source is what I would bring to reviewing AI content.",
+    "answer": "At Affirm I compared Postman API responses and Oracle SQL records against what the application showed and what the requirements said. I found cases where backend data and the displayed results did not match, which meant the behavior was not supported by the documented expectation. I logged the defect with reproduction steps, evidence, and environment details, and worked with developers and product owners through prioritization, retesting, and closure. I would handle an unsupported claim in AI content the same way: state what is wrong, show the evidence, and recommend a correction.",
     "drafted": true
    },
    {
@@ -429,7 +438,7 @@
     "type": "textarea",
     "label": "How would you assess whether an AI-generated summary is factually accurate and neutral? (Prior AI evaluation experience not required",
     "required": true,
-    "answer": "I would break the summary into individual claims and check each one against the source material, looking for anything added, left out, or changed in meaning. Then I would read the wording for neutrality, watching for loaded terms, one-sided emphasis, or conclusions the source does not support. This resembles how I validate payloads and expected results in testing, where each field is compared to a defined expectation. I would record each finding with the claim, the evidence, and a suggested correction so the feedback is clear and repeatable.",
+    "answer": "I would break the summary into individual claims and check each one against the source document and, where needed, official references, looking for errors, omissions, and added details the source does not contain. For neutrality, I would look at word choice, emphasis, and whether any viewpoint is presented as fact or any relevant side is left out. This resembles how I validate outputs in testing: define the expected result first, compare the actual output, and document each difference with evidence. I would then write structured feedback that separates factual errors from tone concerns and suggests specific corrections.",
     "drafted": true
    },
    {
@@ -437,7 +446,7 @@
     "type": "textarea",
     "label": "Are you willing to meet confidentiality/data-handling requirements and to limit work to content evaluation only (no professional advice or acting on behalf of a government agency)?",
     "required": true,
-    "answer": "Yes, I am willing to follow confidentiality and data-handling requirements. In my QA roles I worked with application data and internal systems, and I respected access and handling rules. I understand this role is limited to content evaluation, so I will not give professional advice or act on behalf of any government agency. I am comfortable keeping my work to reviewing and documenting findings within those boundaries.",
+    "answer": "Yes. I am comfortable following confidentiality and data-handling requirements, and in my QA roles I have worked with business workflows and backend data where careful handling mattered. I understand the work is limited to evaluating content, and that I would not give professional advice or act on behalf of any government agency. I would keep my feedback to accuracy, sources, and reasoning, and raise any question about scope with the project team before proceeding.",
     "drafted": true
    },
    {
@@ -457,7 +466,7 @@
    {
     "n": 16,
     "type": "textarea",
-    "label": "If yes, please specify:",
+    "label": "If yes, please specify",
     "required": true,
     "need": "new question"
    },

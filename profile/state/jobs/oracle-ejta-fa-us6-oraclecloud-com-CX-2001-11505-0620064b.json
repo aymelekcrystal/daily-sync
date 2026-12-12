@@ -1,6 +1,6 @@
 {
  "id": "oracle:ejta.fa.us6.oraclecloud.com|CX_2001:11505",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:ejta.fa.us6.oraclecloud.com|CX_2001:11505",
   "ats": "oracle",
@@ -45,6 +45,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -63,7 +68,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site needs an account (not automated yet)"
+  "manual": "this site needs an account first"
  },
  "slack": {
   "channel": "C0CQUED2657",

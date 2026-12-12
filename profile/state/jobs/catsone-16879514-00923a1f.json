@@ -1,6 +1,6 @@
 {
  "id": "catsone:16879514",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "catsone:16879514",
   "ats": "catsone",
@@ -141,6 +141,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -157,10 +162,184 @@
  "form": {
   "ats": "catsone",
   "url": "https://newgentechnologies.catsone.com/careers/52695/jobs/16879514-Test-Automation-Engineer/apply",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "this site is not automated yet"
+  "fieldsHash": "f96b73b2604c8bf7",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Zip Code",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "What is your US Citizenship status?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "US Citizen",
+     "Green Card- Permanent Resident",
+     "H1B Visa and/or Sponsorship Required"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "What is your highest active clearance?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "US Citizen",
+     "Public Trust",
+     "Secret",
+     "Top Secret",
+     "TS/SCI",
+     "CI Poly",
+     "Full Scope Poly",
+     "DHS Public Trust",
+     "DOE Q or L",
+     "IRS",
+     "Green Card",
+     "Requires Sponsorship",
+     "TSA",
+     "FAA"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)",
+    "fillFailed": true
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "State",
+    "required": true,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Zip Code",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What is your US Citizenship status?",
+    "required": true,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "What is your highest active clearance?",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  },
  "slack": {
   "channel": "C0CQUED2657",

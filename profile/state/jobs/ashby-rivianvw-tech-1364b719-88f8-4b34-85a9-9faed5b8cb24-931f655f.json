@@ -1,6 +1,6 @@
 {
  "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
   "ats": "ashby",
@@ -71,6 +71,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -86,7 +91,7 @@
  "form": {
   "ats": "ashby",
   "url": "https://jobs.ashbyhq.com/rivianvw.tech/1364b719-88f8-4b34-85a9-9faed5b8cb24/application",
-  "fieldsHash": "7f5c1508518a26d5",
+  "fieldsHash": "c1dd251d165d8e15",
   "questions": [
    {
     "key": "f0",
@@ -124,7 +129,7 @@
    },
    {
     "key": "f6",
-    "label": "Phone",
+    "label": "Phone - 1-415-555-1234...",
     "type": "phone",
     "required": true
    },
@@ -288,8 +293,7 @@
     "label": "Is your most recent country of (1) citizenship or (2) permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?",
     "required": true,
     "answer": "Yes",
-    "standard": false,
-    "fillFailed": true
+    "standard": false
    },
    {
     "n": 2,
@@ -325,7 +329,7 @@
    {
     "n": 6,
     "type": "phone",
-    "label": "Phone",
+    "label": "Phone - 1-415-555-1234...",
     "required": true,
     "answer": "9196355077",
     "standard": false
@@ -335,7 +339,8 @@
     "type": "text",
     "label": "Current or most recent employer",
     "required": true,
-    "answer": "Teladoc Health"
+    "answer": "Teladoc Health",
+    "standard": false
    },
    {
     "n": 8,

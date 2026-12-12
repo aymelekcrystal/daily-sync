@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:TFVrvUU8Sv",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:TFVrvUU8Sv",
   "ats": "jazzhr",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -59,10 +64,174 @@
  "form": {
   "ats": "jazzhr",
   "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/TFVrvUU8Sv",
-  "fieldsHash": "",
-  "questions": [],
-  "items": [],
-  "manual": "this site is not automated yet"
+  "fieldsHash": "e2eb3781c17865bd",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Location - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Location - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Location - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Location - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "US Citizen",
+     "Green Card holder / Lawful Permanent Resident",
+     "H-1B (currently employed, open to transfer)",
+     "H-1B (in grace period, looking for new sponsor)",
+     "H1b - (Currently unemployed, exploring opportunities willing to transfer)",
+     "H1b - looking for only C2C",
+     "H-4 EAD",
+     "L-2 EAD",
+     "F-1 OPT / STEM OPT",
+     "TN Visa",
+     "E-3 Visa (Australian)",
+     "B-1 / B-2 (visitor)",
+     "I am outside the US and would need new H-1B sponsorship"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Are you living in the United States at present?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Location - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Location - City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Location - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Are you living in the United States at present?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   }
+  ]
  },
  "slack": {
   "channel": "C0CQUED2657",

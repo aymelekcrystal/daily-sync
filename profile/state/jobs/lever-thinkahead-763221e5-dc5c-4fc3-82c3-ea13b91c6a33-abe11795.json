@@ -1,6 +1,6 @@
 {
  "id": "lever:thinkahead:763221e5-dc5c-4fc3-82c3-ea13b91c6a33",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:thinkahead:763221e5-dc5c-4fc3-82c3-ea13b91c6a33",
   "ats": "lever",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "23 questions"
   }
  ],
  "tailor": {
@@ -445,6 +450,20 @@
     "label": "I Acknowledge",
     "required": true,
     "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "Date",
+    "required": true,
+    "need": "required, not filled"
    }
   ]
  },

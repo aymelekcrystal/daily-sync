@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
   "ats": "jazzhr",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "13 questions"
   }
  ],
  "tailor": {
@@ -62,7 +67,7 @@
  "form": {
   "ats": "jazzhr",
   "url": "https://vivsofttechnologiesfa.applytojob.com/apply/QIbD3XtD2g/OneStream-Testing-Specialist",
-  "fieldsHash": "3a925235ff7079ec",
+  "fieldsHash": "e6759b9579bb147c",
   "questions": [
    {
     "key": "f0",
@@ -130,7 +135,7 @@
    },
    {
     "key": "f10",
-    "label": "GenderDecline to answerFemaleMale",
+    "label": "Gender",
     "type": "select",
     "required": false,
     "options": [
@@ -141,7 +146,7 @@
    },
    {
     "key": "f11",
-    "label": "Race/EthnicityDecline to answerHispanic or LatinoWhite, not Hispanic or LatinoBlack or African-American, not Hispanic or LatinoAsian, not Hispanic or LatinoNative Hawaiian or Other Pacific Islander, not Hispanic or LatinoAmerican Indian or Alaskan Native, not Hispanic or LatinoTwo or More Races, not Hispanic or LatinoMENA (Middle Eastern and North African)",
+    "label": "Race/Ethnicity",
     "type": "select",
     "required": false,
     "options": [
@@ -250,12 +255,21 @@
    {
     "n": 11,
     "type": "select",
-    "label": "Race/EthnicityDecline to answerHispanic or LatinoWhite, not Hispanic or LatinoBlack or African-American, not Hispanic or LatinoAsian, not Hispanic or LatinoNative Hawaiian or Other Pacific Islander, not Hispanic or LatinoAmerican Indian or Alaskan Native, not Hispanic or LatinoTwo or More Races, not Hispanic or LatinoMENA (Middle Eastern and North African)",
+    "label": "Gender",
     "required": false,
-    "need": "no option matches \"No\""
+    "answer": "Female",
+    "standard": true
    },
    {
     "n": 12,
+    "type": "select",
+    "label": "Race/Ethnicity",
+    "required": false,
+    "answer": "White, not Hispanic or Latino",
+    "standard": true
+   },
+   {
+    "n": 13,
     "type": "radio",
     "label": "Veteran status",
     "required": false,

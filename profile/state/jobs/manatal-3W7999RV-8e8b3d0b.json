@@ -1,6 +1,6 @@
 {
  "id": "manatal:3W7999RV",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "manatal:3W7999RV",
   "ats": "manatal",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "the posting is closed"
   }
  ],
  "tailor": {
@@ -69,7 +74,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site is not automated yet"
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",

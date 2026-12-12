@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:InWw8EgKsV",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:InWw8EgKsV",
   "ats": "jazzhr",
@@ -71,6 +71,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "the posting is closed"
   }
  ],
  "tailor": {
@@ -83,11 +88,11 @@
  },
  "form": {
   "ats": "jazzhr",
-  "url": "https://inabia.applytojob.com/apply/jobs",
+  "url": "https://inabia.applytojob.com/apply/jobs/details/InWw8EgKsV",
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site is not automated yet"
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",

@@ -1,6 +1,6 @@
 {
  "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
   "ats": "paycom",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -59,7 +64,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site is not automated yet"
+  "manual": "the site shows a bot check"
  },
  "slack": {
   "channel": "C0CQUED2657",

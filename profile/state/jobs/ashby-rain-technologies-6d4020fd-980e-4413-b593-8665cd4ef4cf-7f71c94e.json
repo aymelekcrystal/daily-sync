@@ -1,6 +1,6 @@
 {
  "id": "ashby:rain-technologies:6d4020fd-980e-4413-b593-8665cd4ef4cf",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rain-technologies:6d4020fd-980e-4413-b593-8665cd4ef4cf",
   "ats": "ashby",
@@ -45,6 +45,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "19 questions"
   }
  ],
  "tailor": {
@@ -300,7 +305,7 @@
     "type": "textarea",
     "label": "How many years of hands-on experience do you have building UI test automation with Playwright? Describe one project where you used it: what did you build, and what was your specific contribution?",
     "required": true,
-    "answer": "I have hands-on Playwright experience across my last three roles: at least two years of day-to-day use, going back to Allstate in 2024, and I also ran Playwright tests across browsers at Pendo before that. The project I would point to is at Teladoc, where I architect and maintain a TypeScript and Playwright UI framework built on the Page Object Model. I designed the structure so that other testers can write new tests from reusable page components. I also manage the code and branching in GitHub, wire the suites into Jenkins, and work with developers and product during refinement to decide what is worth automating. At Allstate I wrote reusable Playwright scripts for frequently run business workflows. Rain's work with 3.5 million employees tells me that reliable UI flows matter a great deal, and that is the kind of automation I like building.",
+    "answer": "I have used Playwright in my last three roles, at Pendo for cross-browser regression runs, at Allstate for reusable scripts covering frequently run business workflows, and at Teladoc since March 2025, where I go deepest. I can't give a clean number of years for Playwright alone, but it sits within my 7+ years in QA automation. At Teladoc I architect and maintain the TypeScript and Playwright UI framework. I built it around the Page Object Model so people can write new tests from reusable pieces, and I manage the code and branching in GitHub. I also mentor other QA engineers on design and debugging, which fits Rain's goal of scaling a Playwright framework across squads.",
     "drafted": true
    },
    {
@@ -308,7 +313,7 @@
     "type": "textarea",
     "label": "Describe how you structured an automation framework you built or significantly extended. How did you apply the Page Object Model and object-oriented principles, and what would you change about it today?",
     "required": true,
-    "answer": "At Teladoc I architect a TypeScript and Playwright framework where each page or component has its own Page Object. Tests describe the behavior and the page classes own the locators and interactions, so a UI change is fixed in one place. At Allstate I extended a shared Selenium framework used by several product teams, building Java and Cucumber components with Gherkin, JDBC, and object-oriented design. That taught me to keep shared pieces small and well documented, so I also wrote down coverage, usage, and known gaps for the teams using it. Today I would put more effort into documenting conventions early and into making test runs more consistent across environments, with containerized runs as the direction I would take. I would also review page objects regularly so they do not grow into large classes that do too much.",
+    "answer": "At Teladoc I structured a TypeScript and Playwright framework around the Page Object Model, with page classes owning locators and actions so the tests read as business steps. At Allstate I extended a shared Selenium framework used by several product teams, adding Java and Cucumber components with Gherkin, JDBC checks, and object-oriented design so teams could reuse the same building blocks. Working across teams taught me that shared code needs clear documentation, so I wrote down coverage, usage, and known gaps. Today I would write that documentation earlier and set stricter conventions for page and component classes from the start. I would also run the suite in containers for consistent environments, since Docker is the area where I would be learning on the job at Rain.",
     "drafted": true
    },
    {
@@ -316,7 +321,7 @@
     "type": "textarea",
     "label": "Have you integrated automated tests into a CI/CD pipeline? Which tools did you use, and how did you handle flaky tests or failures in the pipeline?",
     "required": true,
-    "answer": "Yes. At Teladoc I integrate automated suites into Jenkins workflows so the team gets continuous feedback, with GitHub for code and branching. At Allstate I connected smoke and regression suites to CI and reviewed the results as release checkpoints, and at Pendo I built Java, TestNG, and Maven suites for critical user paths across browsers. When a test fails, I look at timing, locators, test data dependencies, and the behavior of the application before deciding whether it is flaky or a real defect. I try to fix the cause, such as a bad wait or shared data, rather than just rerunning the test. I have not yet worked deeply with Docker in these pipelines, but the CI side is something I do every week.",
+    "answer": "Yes. At Teladoc I integrate the automated suites into Jenkins workflows so the team gets continuous feedback, with the code in GitHub. At Allstate I connected smoke and regression suites to CI and used the results as release validation checkpoints. When a test fails, I first work out whether it is a real defect or a flaky test by looking at timing, locators, test data dependencies, and how the application behaved. I fix the cause rather than just rerunning, for example by correcting a wait or removing a shared data dependency. I have also used AI powered self-healing for locator problems.",
     "drafted": true
    },
    {
@@ -339,7 +344,7 @@
     "type": "textarea",
     "label": "Describe a specific way you’ve used AI tools (Copilot, ChatGPT, Claude, etc.) in your QA or automation work. What did you use it for, what did it get wrong, and how did you verify its output before relying on it?",
     "required": true,
-    "answer": "At Teladoc I apply AI-powered self-healing to help keep UI tests working when locators change, and I use it while diagnosing flaky tests. The main thing it can get wrong is quietly adapting to a change that is actually a defect, so a test passes when it should have flagged a problem. Because of that, I do not accept a healed locator or a suggested fix on trust. I check the failure against the same things I always examine: timing, locators, test data dependencies, and what the application is really doing. Then I confirm the fix by running the test repeatedly and reviewing it like any other code change in GitHub. I treat AI as a fast first draft that still needs my judgment.",
+    "answer": "At Teladoc I have used AI powered self-healing and AI assisted analysis to deal with brittle locators and flaky UI tests. It helps me find likely causes and repairs faster, especially when a UI change breaks a selector. The risk is that a suggestion can quietly adapt to a change that was actually a defect, or fix the symptom while the real cause is timing or test data. So I never accept a repair on trust. I check it against the application behavior and the acceptance criteria, rerun the test to see whether it is stable, and review the change like any other code. Rain describes itself as an AI Financial Health Platform, and I would want that same discipline of verifying AI output before it is relied on, particularly where money is involved.",
     "drafted": true
    },
    {

@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010775",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010775",
   "ats": "join",
@@ -43,6 +43,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -65,7 +70,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site is not automated yet"
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  },
  "slack": {
   "channel": "C0CQUED2657",

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:productivteam:zjpsxriGpG",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:productivteam:zjpsxriGpG",
   "ats": "jazzhr",
@@ -44,6 +44,11 @@
    "state": "tailored",
    "at": "2026-12-12T02:45:40.802Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T02:46:29.098Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -189,7 +194,7 @@
     "type": "textarea",
     "label": "Which test automation frameworks have you worked with, and at what level?",
     "required": true,
-    "answer": "I have worked most with Playwright and Selenium, and I have owned frameworks at both. At Teladoc I architect and maintain a TypeScript and Playwright framework built on Page Object Model, and at Allstate I enhanced a shared Selenium framework used by several product teams. At Pendo I implemented a Selenium framework for high-risk workflows, using Java, TestNG, Maven, Selenium Grid and Cucumber BDD with Gherkin. For APIs I have used REST Assured, Karate and Postman to check status codes, payloads and service behavior. I run these suites in Jenkins pipelines, and I have used Playwright in Java-free, TypeScript-based work as well as in reusable scripts for business workflows at Allstate.",
+    "answer": "My strongest current work is in Playwright with TypeScript, where I architect and maintain the UI framework at Teladoc using Page Object Model and run it in Jenkins. Before that I spent years in Selenium with Java, building Selenium Grid, TestNG and Maven suites at Pendo and extending a shared Selenium framework used by several product teams at Allstate. I have written Cucumber BDD tests with Gherkin on both stacks, and I have also used Playwright at Pendo and Allstate. For APIs I use REST Assured, Karate and Postman to check status codes, payloads and backend behavior. I would call my level hands-on and ownership-oriented: I design the structure, write the code, debug failures and mentor other QA engineers on it.",
     "drafted": true
    },
    {
@@ -197,7 +202,7 @@
     "type": "textarea",
     "label": "Which AI coding tools have you used, and what do you use them for in your testing work?",
     "required": true,
-    "answer": "My hands-on AI experience is in AI-powered self-healing for automated tests, which I apply at Teladoc alongside my own analysis of flaky tests. When a test fails, I look at timing, locators, test data dependencies and application behavior to decide whether the fix is in the test, the data or the product. I would rather not claim a long list of named coding assistants that I have not used in my work. What I can say is that I pick up new tooling quickly and I check its output the way I would a teammate's code. The way your pods use AI to generate, review and maintain tests, and then share what works with the team, is the part of this role I would most like to be part of.",
+    "answer": "The AI work on my resume is AI-powered self-healing in my Teladoc automation, along with AI testing more broadly. I use self-healing to cut down locator breakage, and I still diagnose flaky tests myself by looking at timing, locators, test data dependencies and application behavior. I don't want to claim specific AI coding assistants that I can't back up, but I'm comfortable adopting new tools and judging their output the way I would in a code review. That is why your automation-first, AI-assisted approach to quality engineering appeals to me, and I'd like to use AI to write and maintain tests faster while sharing what works with the team.",
     "drafted": true
    },
    {
