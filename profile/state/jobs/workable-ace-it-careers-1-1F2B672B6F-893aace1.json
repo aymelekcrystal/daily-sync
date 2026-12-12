@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:1F2B672B6F",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:ace-it-careers-1:1F2B672B6F",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:03:03.414Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,116 @@
   "problems": [
    "Teladoc: \"Investigate flaky tests by reviewing timing, locator strateg...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Bug report quality (key words, natural wording allowed: describe what went wrong, reproduce it), described as real QA work in your own words",
    "posting items not shown: Bug report quality"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/ace-it-careers-1/j/1F2B672B6F/apply/",
+  "fieldsHash": "67ee32bee823a968",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "What city, state, and ZIP code will you work from?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "What city, state, and ZIP code will you work from?",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   }
   ]
  }
 }

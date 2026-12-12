@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:tiled:95",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:tiled:95",
   "ats": "bamboohr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:04:09.372Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Allstate: \"Led manual test coverage across quote, billing and claim are...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: AI-assisted test authoring"
   ]
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://tiled.bamboohr.com/careers/95",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

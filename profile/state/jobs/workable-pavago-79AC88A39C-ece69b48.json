@@ -1,6 +1,6 @@
 {
  "id": "workable:pavago:79AC88A39C",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:pavago:79AC88A39C",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:05:35.822Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: required GitHub/portfolio link"
   }
  ],
  "tailor": {
@@ -41,5 +46,151 @@
    "summary copies words from the posting (\"end to end test automation\"), say it in her own words",
    "posting items not shown: Debugging and troubleshooting"
   ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/pavago/j/79AC88A39C/apply/",
+  "fieldsHash": "bdd55a8e46674bbb",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "How many years of hands-on experience do you have with Playwright and TypeScript? Please describe one production system where you actively used both. Include links (GitHub, portfolio, or code samples) if available.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Have you integrated E2E automation into a CI/CD pipeline?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Have you built or restructured an automation framework from scratch or taken full ownership of an existing one?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Please share your LinkedIn Profile URL.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "What is your salary expectation for this position? (In USD per month)",
+    "type": "textarea",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "How many years of hands-on experience do you have with Playwright and TypeScript? Please describe one production system where you actively used both. Include links (GitHub, portfolio, or code samples) if available.",
+    "required": true,
+    "need": "required GitHub/portfolio link"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "Have you integrated E2E automation into a CI/CD pipeline?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "Have you built or restructured an automation framework from scratch or taken full ownership of an existing one?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Please share your LinkedIn Profile URL.",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "What is your salary expectation for this position? (In USD per month)",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   }
+  ],
+  "manual": "required GitHub/portfolio link"
  }
 }

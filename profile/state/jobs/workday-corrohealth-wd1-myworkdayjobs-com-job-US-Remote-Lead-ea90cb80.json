@@ -1,6 +1,6 @@
 {
  "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:07:06.966Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://corrohealth.wd1.myworkdayjobs.com/corro/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

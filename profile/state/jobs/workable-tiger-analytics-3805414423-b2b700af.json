@@ -1,6 +1,6 @@
 {
  "id": "workable:tiger-analytics:3805414423",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:tiger-analytics:3805414423",
   "ats": "workable",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:08:20.512Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "9 questions"
   }
  ],
  "tailor": {
@@ -43,6 +48,153 @@
    "Pendo: \"Tested Power BI dashboards for product analytics, running DA...\" \"databricks\" already appears in two other bullets; repeats the phrase \"running dax measure\"",
    "summary does not reflect what the posting asks for, bring in: CI/CD integration, CI/CD pipelines, Root Cause Analysis",
    "posting items not shown: Row-level security testing, Root cause analysis and performance, Azure data platform experience"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/tiger-analytics/j/3805414423/apply/",
+  "fieldsHash": "77343c3dc8c9b80f",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Summary",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Are you authorized to work in US or Canada?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Will you require Tiger Analytics to sponsor you for work authorization now or in the future?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Headline",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "Summary",
+    "required": true,
+    "answer": "I am a QA automation engineer with more than seven years of experience building automation frameworks across UI, API, and database testing. At Teladoc I architect a TypeScript and Playwright framework, connect it to Jenkins CI/CD, and mentor other QA engineers on automation design and risk-based testing. I have also validated backend data by querying Oracle SQL and using JDBC, and I have used Python and SQL in my work, though I have not yet worked with Databricks or Power BI directly. I am drawn to Tiger Analytics because it helps Fortune 500 companies build with AI and cloud-native data platforms, and I want to bring my framework design and test strategy experience to that kind of work. I am ready to learn the data platform side quickly while contributing a solid foundation in reusable automation and shift-left quality practices.",
+    "drafted": true
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Are you authorized to work in US or Canada?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Will you require Tiger Analytics to sponsor you for work authorization now or in the future?",
+    "required": true,
+    "answer": "NO",
+    "standard": false
+   }
   ]
  }
 }

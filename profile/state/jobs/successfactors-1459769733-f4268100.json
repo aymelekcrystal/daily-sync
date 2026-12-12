@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1459769733",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:1459769733",
   "ats": "successfactors",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:03:15.517Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
   "problems": [
    "Allstate: \"Mapped GAMP 5 software categories and validation expectation...\" has a number or metric"
   ]
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.capgemini.com/job/Atlanta-Senior-Quality-Engineer-CSV-AI-Specialist-GA-30301/1459769733/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

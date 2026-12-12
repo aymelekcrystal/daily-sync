@@ -1,6 +1,6 @@
 {
  "id": "workable:tiger-analytics:5401236B24",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:tiger-analytics:5401236B24",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:06:51.667Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "9 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,149 @@
    "Teladoc: \"Coordinate release management across parallel Agile teams by...\" Teladoc needs at least 4 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary does not reflect what the posting asks for, bring in: SQL",
    "summary copies words from the posting (\"data ingestion medallion architecture layers\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/tiger-analytics/j/5401236B24/apply/",
+  "fieldsHash": "96e2d67e017007fa",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Are you authorized to work in US or Canada?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Headline",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "Summary",
+    "required": true,
+    "answer": "I am a QA Automation Engineer with more than 7 years of experience building automation strategies across UI, API, database, and end-to-end testing, most recently with Playwright, TypeScript, Java, and Jenkins CI/CD. I own QA work from requirement analysis and planning through defect tracking and test reporting, and I mentor other QA engineers on automation design, debugging, and risk-based testing. I have written SQL against Oracle to reconcile backend records with reported results, and I have used Jira for traceability and defect triage, which connects to the data validation and quality governance this Test Lead role covers. I have not worked hands-on with Databricks or Power BI, but I am keen to apply my automation and leadership experience to that kind of work. Tiger Analytics' focus on helping enterprises move toward AI and intelligent automation appeals to me, since I already work with AI powered self-healing in test automation.",
+    "drafted": true
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Are you authorized to work in US or Canada?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   }
   ]
  }
 }

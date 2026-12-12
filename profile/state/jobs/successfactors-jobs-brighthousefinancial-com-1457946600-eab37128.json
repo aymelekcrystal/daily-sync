@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.brighthousefinancial.com:1457946600",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:jobs.brighthousefinancial.com:1457946600",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:04:19.946Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "must haves not in Teladoc/Allstate bullets: Azure DevOps",
    "posting items not shown: Evidence capture"
   ]
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://jobs.brighthousefinancial.com/job/Charlotte-QMO-Test-Engineer-%28Charlotte%2C-NC-%28Hybrid%29-or-Remote%29-NC-28277/1457946600/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:budderfly:4735974006",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:budderfly:4735974006",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:03:34.695Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Allstate: \"Expanded a shared Selenium framework used by multiple insura...\" replace this bullet with one that shows a key posting requirement not covered yet: HVAC/R hands-on field work (key words, natural wording allowed: HVAC/R controls), described as real QA work in your own words",
    "posting items not shown: Remote multi-crew support, Issue logging and escalation, HVAC/R hands-on field work"
   ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.budderfly.com/open-positions/?gh_jid=4735974006",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

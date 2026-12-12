@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:neopollard:fk0zavc",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "recruiterbox:neopollard:fk0zavc",
   "ats": "recruiterbox",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:02:45.761Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "6 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,131 @@
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual-to-automated conversion (key words, natural wording allowed: reusable automated tests), described as real QA work in your own words",
    "summary copies words from the posting (\"test plans and test cases\"), say it in her own words",
    "posting items not shown: Manual-to-automated conversion, QA process knowledge"
+  ]
+ },
+ "form": {
+  "ats": "recruiterbox",
+  "url": "https://neopollard.hire.trakstar.com/jobs/fk0zavc/",
+  "fieldsHash": "5087ff7e2398ff27",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "How many years of experience do you have in online gaming, hospitality, customer success, or a relationship driven role.",
+    "type": "select",
+    "required": false,
+    "options": [
+     "0-2 years",
+     "2-4 years",
+     "5+ years"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "What state do you reside in?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "How many years of experience do you have in game testing?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Are you aware that this is a temporary role?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "What is your salary expectation?",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": false,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "What is your salary expectation?",
+    "required": false,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   }
   ]
  }
 }

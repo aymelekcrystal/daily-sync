@@ -1,6 +1,6 @@
 {
  "id": "workday:allstate.wd5.myworkdayjobs.com/job/US---Remote/Product-Engineer--Java--Observability---Test-Automation-_R36657",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:allstate.wd5.myworkdayjobs.com/job/US---Remote/Product-Engineer--Java--Observability---Test-Automation-_R36657",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:06:49.282Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
   "problems": [
    "Allstate: \"Validated an AI claims assistant by building prompt sets wit...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://allstate.wd5.myworkdayjobs.com/allstate_careers/job/US---Remote/Product-Engineer--Java--Observability---Test-Automation-_R36657-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

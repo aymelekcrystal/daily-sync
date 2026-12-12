@@ -1,6 +1,6 @@
 {
  "id": "oracle:egua.fa.us2.oraclecloud.com|CX_1:27174",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:egua.fa.us2.oraclecloud.com|CX_1:27174",
   "ats": "oracle",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T21:03:33.320Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T21:08:22.632Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "problems": [
    "summary copies words from the posting (\"web application qa analyst with\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://careers.conduent.com/us/en",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
