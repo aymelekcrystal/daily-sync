@@ -39,12 +39,17 @@ function isRaleigh(j: FeedJob): boolean {
   return /raleigh/i.test(j.why);
 }
 
+/** Office in another state: she would have to relocate, so these come last (job-radar kind "move"). */
+function isMove(j: FeedJob): boolean {
+  return j.kind === "move";
+}
+
 /**
- * Order: postings up to 30 days old first (remote, then Raleigh area), then 31-45 days (remote, then Raleigh);
- * newest first inside each tier.
+ * Order: postings up to 30 days old first (remote, then Raleigh area), then 31-45 days (remote, then Raleigh),
+ * and offices in other states (relocation) after all of those; newest first inside each tier.
  */
 export function rank(jobs: FeedJob[], now = new Date()): FeedJob[] {
-  const tier = (j: FeedJob) => (ageDays(j.posted, now) > 30 ? 2 : 0) + (isRaleigh(j) ? 1 : 0);
+  const tier = (j: FeedJob) => (isMove(j) ? 4 : 0) + (ageDays(j.posted, now) > 30 ? 2 : 0) + (isRaleigh(j) ? 1 : 0);
   return [...jobs].sort((a, b) => tier(a) - tier(b) || Date.parse(b.posted) - Date.parse(a.posted));
 }
 

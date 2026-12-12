@@ -42,7 +42,8 @@ async function inbox(msg) {
   const name = `${new Date().toISOString().replace(/[:.]/g, "-")}-${(msg.job || "page").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 80)}.json`;
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(msg, null, 1))));
   // only a real send starts the helper at once; answers saved while typing wait for its next run (saves Actions minutes)
-  await gh(`contents/profile/state/inbox/${msg.sent ? "" : "answers/"}${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: ${msg.sent ? "sent" : "answers"} ${msg.job || ""}`.trim(), content, branch: "main" }) });
+  // (automatic sends wait for the next run too: one run per send would use up the month's free minutes)
+  await gh(`contents/profile/state/inbox/${msg.sent && !msg.auto ? "" : "answers/"}${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: ${msg.sent ? "sent" : "answers"} ${msg.job || ""}`.trim(), content, branch: "main" }) });
   // answers she typed are usable at once, before the next run merges them
   if (cache.data) for (const a of msg.answers || []) cache.data.bank[a.key] = a.value;
   return true;
@@ -99,11 +100,61 @@ async function diskNewer() {
   } catch { /* keep running */ }
 }
 
+// ---- automatic sending: off until she switches it on in the options ----
+// Every few minutes one application the helper marked as complete (queue.json "auto") opens in a background tab with
+// send=1; the page code fills it, presses Submit only when every required box is filled, and reports back.
+// One tab at a time, each job tried once in 3 days. Robot checks are never solved: such a tab is left open for her.
+const AUTO_TAB_MS = 5 * 60 * 1000;
+const AUTO_RETRY_MS = 3 * 24 * 3600 * 1000;
+
+async function autoNote(id, text) {
+  const { autoLog = [] } = await chrome.storage.local.get("autoLog");
+  autoLog.unshift({ at: new Date().toISOString(), id, text });
+  await chrome.storage.local.set({ autoLog: autoLog.slice(0, 30) });
+}
+
+async function autoTick() {
+  const cur = (await chrome.storage.session.get("autoTab")).autoTab;
+  if (cur) {
+    if (Date.now() - cur.at < AUTO_TAB_MS) return;
+    // Submit was pressed but no confirmation came (robot check or an error on the page): that tab stays for her
+    if (!cur.clicked) await chrome.tabs.remove(cur.tabId).catch(() => {});
+    await autoNote(cur.id, cur.clicked ? "Submit pressed, no confirmation seen: the tab was left open for you" : "no result in 5 minutes");
+    await chrome.storage.session.remove("autoTab");
+  }
+  const { auto, autoTried = {} } = await chrome.storage.local.get(["auto", "autoTried"]);
+  if (!auto) return;
+  let q;
+  try { q = await queue(true); } catch { return; }
+  for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
+  const job = (q.jobs || []).find((j) => j.auto && j.go && !autoTried[j.id]);
+  if (!job) return;
+  autoTried[job.id] = Date.now();
+  await chrome.storage.local.set({ autoTried });
+  if ((await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id]) return; // Gönder was already used for it
+  try {
+    const tab = await chrome.tabs.create({ url: `${job.go}&send=1&auto=1`, active: false });
+    await chrome.storage.session.set({ autoTab: { tabId: tab.id, id: job.id, at: Date.now() } });
+  } catch { /* no browser window open right now */ }
+}
+
+async function autoReport(msg, sender) {
+  const cur = (await chrome.storage.session.get("autoTab")).autoTab;
+  if (!cur || !sender.tab || sender.tab.id !== cur.tabId) return;
+  if (msg.type === "auto:clicked") { await chrome.storage.session.set({ autoTab: { ...cur, clicked: true, at: Date.now() } }); return; }
+  await autoNote(cur.id, msg.sent ? "sent" : `not sent: ${String(msg.why || "").slice(0, 120)}`);
+  await chrome.storage.session.remove("autoTab");
+  await chrome.tabs.remove(cur.tabId).catch(() => {});
+}
+
 let installing = null;
 const ensure = () => (installing ??= install().finally(() => { installing = null; }));
-chrome.runtime.onInstalled.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); });
-chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); });
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === "update") { diskNewer(); ensure().catch(() => {}); } });
+chrome.runtime.onInstalled.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
+chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
+chrome.alarms.onAlarm.addListener((a) => {
+  if (a.name === "update") { diskNewer(); ensure().catch(() => {}); }
+  if (a.name === "auto") autoTick().catch(() => {});
+});
 
 async function handle(msg, sender) {
   // which job a tab is on (kept in session storage: the worker sleeps between messages)
@@ -123,6 +174,7 @@ async function handle(msg, sender) {
     }
     return { ok: true, data: await queue(msg.force) };
   }
+  if (msg.type === "auto:clicked" || msg.type === "auto:done") { await autoReport(msg, sender); return { ok: true }; }
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
   if (msg.type === "inbox") return { ok: true, data: await inbox(msg.body) };
   if (msg.type === "install") return { ok: true, data: await install() };

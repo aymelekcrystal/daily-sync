@@ -41,6 +41,9 @@ export const ProfileSchema = z.object({
     /** Stop new work past this many Actions minutes in the month. */
     minutesStop: z.number().int().positive(),
     maxAgeDays: z.number().int().positive(),
+    /** Automatic sending in her browser (extension option): a ready application qualifies only when its resume has at
+     *  most this many open check notes. 0 = only resumes that pass every check. */
+    autoMaxProblems: z.number().int().nonnegative().default(0),
     /** Reviews she has not touched (no send, no Atla) close by themselves after this many days; 0 = never. */
     expireDays: z.number().int().nonnegative().default(7),
     /** At most this many jobs from one company in 30 days (staffing firms post the same role in ten cities); 0 = no limit. */
@@ -55,7 +58,7 @@ export const ProfileSchema = z.object({
       /** Bullets and summary in one writing call (her choice after the side-by-side, 2026-12-08). */
       oneCall: z.boolean().default(true),
       /** Resumes written at the same time (Actions minutes are billed per run, not per resume). */
-      parallel: z.number().int().min(1).max(8).default(1),
+      parallel: z.number().int().min(1).max(16).default(1),
     })
     .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true, parallel: 1 }),
   /** Slack channel ids and her member id (not secrets); the bot token is the SLACK_BOT_TOKEN secret. */

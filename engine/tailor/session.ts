@@ -60,6 +60,17 @@ export interface FinalResume {
 /** Raw model output for the analysis step, before the code filter. */
 export type RawAnalysis = Partial<Record<keyof Analysis, unknown>>;
 
+/** Words of a bullet as a reader counts them: "CI/CD", "end-to-end" and "C#" are one word each. */
+export function phraseWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/\bend to end\b/g, "end-to-end")
+    .split(/\s+/)
+    .map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9#+]+$/g, "").replace(/[^a-z0-9#+]+/g, ""))
+    .filter(Boolean);
+}
+const TOOL_PHRASES = new Set(TOOL_WORDS.filter((t) => t.split(" ").length >= 3));
+
 export class Session {
   A: Analysis;
   r: Draft;
@@ -604,8 +615,12 @@ export class Session {
           if (toolCountAll.get(t)! > 2) flag(p, `"${t}" already appears in two other bullets`);
         }
       });
-      for (let i = 0; i + 2 < words.length; i++) {
-        const g = words.slice(i, i + 3);
+      // rule 6.28 "no repeated phrase of 3+ words": words are counted the way she reads them, so "CI/CD pipelines"
+      // is two words and "end-to-end" is one; a known tool name ("page object model") falls under the tool rule
+      const pw = phraseWords(p.text);
+      for (let i = 0; i + 2 < pw.length; i++) {
+        const g = pw.slice(i, i + 3);
+        if (TOOL_PHRASES.has(g.join(" "))) continue;
         // a tool name with a small word ("with cucumber bdd") is not a repeated phrase: rule 6.28 lets a tool
         // appear in two bullets, and the tool count above already checks that
         if (g.filter((w) => !STOP.has(w) && !toolWords.has(w)).length < 2) continue;

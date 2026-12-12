@@ -5,5 +5,9 @@
 <label>Key<input id="token" type="password" placeholder="github_pat_..."></label>
 <label>Repository<input id="repo" placeholder="aymelekcrystal/daily-sync"></label>
 <button id="save">Save and test</button> <span id="msg"></span>
+<hr style="margin:22px 0">
+<label style="display:flex;gap:10px;align-items:flex-start"><input id="auto" type="checkbox" style="width:auto;margin:3px 0 0">
+<span><b>Send complete applications by itself</b><br>While Chrome is open, an application that is completely filled (no blanks, no drafted text, resume passed its checks) opens in a background tab and is sent. Robot checks are never solved: such a tab stays open for you. Off = nothing is sent without your Gönder.</span></label>
+<div id="autolog" style="margin-top:10px;color:#555;font-size:13px"></div>
 <p id="upd" style="margin-top:18px;font-weight:600"></p>
 <script src="options.js"></script>

@@ -7,9 +7,9 @@
  *   5. final gate: every code check + PDF read back (one page, words intact). Anything left -> "please check".
  * A rate limit error stops here and is thrown to the caller: the job stays "picked" for the next run.
  */
-import { json, type Llm } from "../llm/llm.js";
+import { json, RateLimited, type Llm } from "../llm/llm.js";
 import { log } from "../core/log.js";
-import { analysisPrompt, bulletsPrompt, mergedPrompt, mustPrompt, repairPrompt, summaryFixPrompt, summaryPrompt } from "./prompts.js";
+import { analysisPrompt, bulletsPrompt, mergedPrompt, mustPrompt, polishPrompt, repairPrompt, summaryFixPrompt, summaryPrompt, WORDING_NOTE } from "./prompts.js";
 import { Session, type Learned, type Pick, type RawAnalysis, type FinalResume } from "./session.js";
 import type { BankBullet, Resume } from "./resume.js";
 import { cleanTitle, fmtTitle } from "./text.js";
@@ -87,6 +87,7 @@ export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> 
     s.r.summary = sum || s.R.summary.replace(/^[^,.]*?with 7\+ years/i, s.r.title + " with 7+ years");
     s.r.skills = s.orderSkills(s.r.skills);
     await repair(llm, s, 1);
+    await polish(llm, s);
   }
 
   const resume = s.finalResume();
@@ -175,6 +176,59 @@ export async function repair(llm: Llm, s: Session, round: number, maxRounds = 3)
   }
   if (after && after < before && round < maxRounds) return repair(llm, s, round + 1, maxRounds);
   if (after && round === 1 && round < maxRounds) return repair(llm, s, round + 1, maxRounds);
+}
+
+/**
+ * Wording polish after the repair rounds (rule 6.28): a bullet whose open notes are all about repeated words is
+ * reworded with as few changes as possible. Each rewording is kept only when the resume then has fewer open notes,
+ * so it can never make a resume worse. Two tries: the second one is told what its first try collided with.
+ */
+export async function polish(llm: Llm, s: Session, tries = 2): Promise<number> {
+  let fixed = 0;
+  const rejected = new Map<number, string[]>();
+  for (let t = 0; t < tries; t++) {
+    const probs = s.findProblems();
+    const live = s.picks.slice();
+    const todo = [...probs]
+      .filter(([, notes]) => notes.length > 0 && notes.every((n) => WORDING_NOTE.test(n)))
+      .map(([p, notes]) => ({ i: live.indexOf(p), text: p.text, notes, avoid: rejected.get(live.indexOf(p)) ?? [] }))
+      .filter((x) => x.i >= 0);
+    if (!todo.length) break;
+    let res: { fixes?: { i: number; text: string }[] } | undefined;
+    try {
+      res = await json<{ fixes?: { i: number; text: string }[] }>(llm, polishPrompt(s, todo), t === 0 ? "quick" : "write");
+    } catch (e) {
+      if (e instanceof RateLimited) throw e;
+      log.warn("wording polish skipped", { reason: (e as Error).message.slice(0, 80) });
+      break;
+    }
+    let cur = issueCount(s);
+    let kept = 0;
+    for (const f of res?.fixes ?? []) {
+      const p = live[Number(f.i)];
+      if (!p || !f.text || !todo.some((x) => x.i === Number(f.i))) continue;
+      const old = { ...p };
+      const mine = new Set(s.findProblems().get(p) ?? []);
+      if (!s.setText(p, String(f.text))) continue;
+      s.syncBulletTools();
+      const n = issueCount(s);
+      if (n < cur) {
+        cur = n;
+        kept++;
+      } else {
+        // what the new wording ran into, for the second try
+        const now = s.findProblems().get(p) ?? [];
+        const added = now.filter((w) => !mine.has(w)).slice(0, 3);
+        rejected.set(Number(f.i), added.length ? added : now.length ? ["nothing new, but the note above was still true for it"] : ["a problem in another bullet"]);
+        Object.assign(p, old);
+        s.syncBulletTools();
+      }
+    }
+    fixed += kept;
+    log.info("wording polish", { try: t + 1, asked: todo.length, kept, left: issueCount(s) });
+    if (!kept && !rejected.size) break;
+  }
+  return fixed;
 }
 
 /** Every must have tool in a Teladoc or Allstate bullet, and also in a Pendo bullet (6.35, 6.36). */

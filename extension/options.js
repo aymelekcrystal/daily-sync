@@ -15,3 +15,10 @@ $("save").onclick = async () => {
   $("msg").textContent = r.ok ? `Works: ${r.data.jobs.length} applications waiting.` : `Not working: ${r.error}`;
   showUpdate();
 };
+// automatic sending: her switch, and what it did lately
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+chrome.storage.local.get(["auto", "autoLog"]).then((c) => {
+  $("auto").checked = !!c.auto;
+  $("autolog").innerHTML = (c.autoLog || []).slice(0, 10).map((x) => `${esc(new Date(x.at).toLocaleString())} · ${esc(x.id)} · ${esc(x.text)}`).join("<br>");
+});
+$("auto").onchange = () => chrome.storage.local.set({ auto: $("auto").checked });

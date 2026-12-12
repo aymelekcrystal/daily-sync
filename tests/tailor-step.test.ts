@@ -90,4 +90,29 @@ describe("tailor step", () => {
     const notes = store.inState("tailored").map((t) => t.history.at(-1)!.note);
     expect(notes.every((n) => Number(/(\d+) model calls/.exec(n ?? "")?.[1]) < slow.usage.calls)).toBe(true);
   });
+
+  it("a posting found closed is skipped before any model call", async () => {
+    const { cfg, store } = setup(5);
+    const llm = good();
+    const r = await tailorStep(cfg, store, llm, assets(), { isClosed: async (url) => url.endsWith("/1") });
+    expect(r.closed).toBe(1);
+    expect(store.get("greenhouse:topstep:1")?.state).toBe("skipped");
+    expect(store.get("greenhouse:topstep:1")?.form?.closed).toBe(true);
+    expect(store.get("greenhouse:topstep:2")?.state).toBe("tailored");
+  });
+
+  it("a burst limit while writing many at once: waits, goes on two at a time, and finishes", async () => {
+    const { cfg, store } = setup(5);
+    const many = { ...cfg, profile: { ...cfg.profile, tailor: { ...cfg.profile.tailor, parallel: 10 } } };
+    const m = good();
+    const text = m.text.bind(m);
+    let first = true;
+    m.text = async (p, t) => {
+      if (first) { first = false; throw new RateLimited(); }
+      return text(p, t);
+    };
+    const r = await tailorStep(many, store, m, assets(), { limitWaitMs: 1 });
+    expect(r.stoppedByLimit).toBe(false);
+    expect(r.done).toBe(2);
+  });
 });

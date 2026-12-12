@@ -13,6 +13,7 @@ const ext = (f: string) => readFileSync(join(import.meta.dirname, "..", "extensi
 // the extension's page script with a fake chrome.runtime: queue, files and inbox are answered here
 const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
   window.__inbox = [];
+  window.__msgs = [];
   window.__store = ${JSON.stringify(store)};
   window.chrome = { runtime: {
     onMessage: { addListener() {} },
@@ -23,7 +24,7 @@ const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
         else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
         else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
         else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
-        else cb({ ok: true, data: null });
+        else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
       }, 5);
     } } };`;
 
@@ -113,4 +114,35 @@ run("chrome extension (page side)", () => {
     expect(await page.evaluate(() => (window as unknown as { __clicks?: number }).__clicks ?? 0)).toBe(0);
     await page.close();
   }, 30000);
+
+  it("automatic sending (auto=1): reports the click and the confirmed send to the extension, send does not start a run", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",
+      items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-autosend") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 25000 });
+    const w = await page.evaluate(() => ({ msgs: (window as unknown as { __msgs: { type: string; sent?: boolean }[] }).__msgs, inbox: (window as unknown as { __inbox: { sent: boolean; auto?: boolean }[] }).__inbox }));
+    expect(w.msgs.map((m) => m.type)).toEqual(["auto:clicked", "auto:done"]);
+    expect(w.msgs[1]).toMatchObject({ sent: true });
+    expect(w.inbox[0]).toMatchObject({ sent: true, auto: true });
+    await page.close();
+  }, 40000);
+
+  it("automatic sending never presses Submit with a required box empty: it reports why and stops", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", items: [{ n: 1, label: "First Name", answer: "Crystal" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-autosend") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.length > 0, undefined, { timeout: 25000 });
+    const w = await page.evaluate(() => ({ msgs: (window as unknown as { __msgs: { type: string; sent?: boolean; why?: string }[] }).__msgs, clicks: (window as unknown as { __clicks?: number }).__clicks ?? 0 }));
+    expect(w.msgs[0]).toMatchObject({ type: "auto:done", sent: false });
+    expect(w.msgs[0]!.why).toMatch(/required/);
+    expect(w.clicks).toBe(0);
+    await page.close();
+  }, 40000);
 });

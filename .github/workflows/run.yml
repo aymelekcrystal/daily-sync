@@ -1,10 +1,13 @@
 name: run
-# Twice a day (design 2), at :17 past the hour because full hours are delayed most often.
+# Four times a day, six hours apart, at :17 past the hour because full hours are delayed most often.
+# Six hours apart on purpose: each run then falls into its own 5-hour window of the Claude plan.
 on:
   schedule:
-    # UTC: 08:17 and 20:17 = 3:17 AM / 3:17 PM New York in winter (4:17 / 4:17 in summer).
+    # UTC 02:17, 08:17, 14:17, 20:17 = 9:17 PM, 3:17 AM, 9:17 AM, 3:17 PM New York in winter.
     # (A timezone key did not fire on 2026-12-09.)
+    - cron: "17 2 * * *"
     - cron: "17 8 * * *"
+    - cron: "17 14 * * *"
     - cron: "17 20 * * *"
   workflow_dispatch:
     inputs:

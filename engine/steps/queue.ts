@@ -17,7 +17,17 @@ import { neverLearn } from "../forms/guards.js";
 import { Ledger } from "../pick/ledger.js";
 import type { Slack } from "../slack/client.js";
 import { recordApplied } from "./applied.js";
-import { learnAnswers } from "./review.js";
+import { learnAnswers, reviewJob } from "./review.js";
+import { fixUrl, readyToSubmit } from "../slack/review.js";
+import type { JobRecord } from "../core/types.js";
+
+/** May her browser send this application without her? Nothing drafted by the model, nothing left open, resume checked. */
+export function autoOk(r: JobRecord, maxProblems: number): boolean {
+  if (r.state !== "posted" || !r.form || r.form.manual || r.form.closed || !r.tailor) return false;
+  if ((r.tailor.problems ?? []).length > maxProblems) return false;
+  if (r.form.items.some((i) => i.drafted || i.need)) return false;
+  return readyToSubmit(reviewJob(r), new Map()) && fixUrl(r.form.url, r.id).includes("#ds=");
+}
 
 export function writeQueue(cfg: Config, store: JobStore): number {
   const p = cfg.profile;
@@ -30,6 +40,10 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     salary: r.job.salary ?? "",
     resume: r.tailor?.pdfPath,
     cover: r.form?.coverPath,
+    // the extension may send this one by itself (only when she switched that on): the form is complete without any
+    // drafted text, nothing is left for her, and the resume passed its checks
+    auto: autoOk(r, p.limits.autoMaxProblems),
+    go: fixUrl(r.form?.url ?? r.job.url, r.id),
     items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer, drafted: i.drafted })),
   }));
   const bank: Record<string, string> = {

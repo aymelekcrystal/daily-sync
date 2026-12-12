@@ -5,7 +5,7 @@ so the engine can later run for someone else with their own profile.
 
 ## How it works
 
-1. **Find**: twice a day (`run.yml`, 03:17 and 15:17 New York) new postings come from job-radar's feed. Already
+1. **Find**: four times a day (`run.yml`, 9:17 PM, 3:17 AM, 9:17 AM and 3:17 PM New York; six hours apart so each run has its own 5-hour window of the Claude plan) new postings come from job-radar's feed. Already
    applied companies (ledger), the daily cap, `limits.perCompany` (postings of one company in 30 days) and
    `feed.titleExclude` (other professions that slipped into the feed) are respected. The same posting reached
    through two addresses is taken once.
@@ -27,8 +27,16 @@ so the engine can later run for someone else with their own profile.
    send starts `quick.yml` at once: the job is marked sent, added to the ledger, and moved to #applied with its
    resume and cover letter. Typed answers are learned at the next run; her rewrites of drafts become style
    examples for future drafts (`profile/essay_examples.json`).
-6. **Mail**: the application Gmail is read (IMAP, read only). Interview invites and recruiter next steps go to
-   #interviews with a link that opens the mail in Gmail.
+   **Automatic sending** (extension option, off by default): while her Chrome is open the extension opens one
+   application at a time that `queue.json` marks `auto` (complete form, no drafted text, resume within
+   `limits.autoMaxProblems` check notes) in a background tab and sends it. Robot checks are never solved. These
+   sends are written to `inbox/answers/`, so they are recorded at the next run and start no run of their own.
+6. **Mail**: the application Gmail is read (IMAP, read only), Spam folder included. Sorting leans toward showing
+   her a mail: an invitation, a test, a chaser or an offer is posted to #interviews even inside a "we received
+   your application" mail; later mail in the same conversation follows; personal-looking mail the rules cannot
+   place gets a second look by the quick model. Rejections, confirmations, newsletters and staffing pitches are
+   only counted. Checked in every scheduled run, and within minutes when job-radar's optional mail watch sees
+   new mail that looks like an invitation (`quick.yml` with `act=mail`).
 
 ## Layout
 

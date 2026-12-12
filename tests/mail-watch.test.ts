@@ -17,6 +17,79 @@ describe("mail sorting", () => {
   });
 });
 
+describe("mail sorting leans toward showing her a mail", () => {
+  const c = (subject: string, text: string, from = "Dana <dana@acme.com>") => classify({ subject, text, from });
+  it("an invitation inside a thank-you mail is an invitation", () => {
+    expect(c("Thank you for applying to Acme", "Thank you for applying. We were impressed and would like to schedule a phone screen. Are you available this week?")).toBe("interview");
+    expect(c("Your application to Acme", "Thanks for your interest! Please pick a time here: https://calendly.com/acme/intro")).toBe("interview");
+  });
+  it("a promise in a confirmation is not an invitation", () => {
+    expect(c("Thank you for applying", "We received your application. If your qualifications match our needs, a recruiter will contact you to schedule an interview.")).toBe("received");
+    expect(c("Application received", "Thank you for your interest. Our interview process usually has three rounds. Should you be selected, we will reach out to schedule a call.")).toBe("received");
+  });
+  it("'unfortunately' alone is not a rejection", () => {
+    expect(c("Re: QA Engineer", "Unfortunately Tuesday no longer works on our side. Are you available Wednesday at 2pm instead?")).toBe("interview");
+    expect(c("Update on your application", "Unfortunately we will not be moving forward at this time. We would love to connect in the future.")).toBe("rejection");
+  });
+  it("tests, calendar invitations and offers", () => {
+    expect(c("Acme QA Engineer: next step", "Please complete the assessment within 5 days: https://app.codility.com/test/abc")).toBe("interview");
+    expect(c("Invitation: Acme / Crystal intro @ Tue Dec 15, 2026 2pm", "", "Dana <dana@acme.com>")).toBe("interview");
+    expect(c("Good news", "We are happy to extend you an offer for the QA Engineer role.")).toBe("interview");
+    expect(c("Quick question", "We reviewed your resume and would love to interview you for the SDET role.")).toBe("interview");
+  });
+  it("real shapes from her inbox (texts shortened)", () => {
+    // a required extra step hidden in a confirmation
+    expect(c("Application Status and Next Steps for the QA Specialist position", "Thank you for applying to Acme. We have received your application.\n\nTo make your application stand out, we invite you to complete our Fun Challenge.\n\nIf you have not heard from us within 14 days, please consider your application unsuccessful.", "Acme <noreply@applytojob.com>")).toBe("interview");
+    // a chaser from an automated address
+    expect(c("Your acme application: still interested?", "We're just checking in about your application for the SDET role. We've tried to get in touch but haven't heard back. If you're still interested, please let us know you're availability so we can arrange a suitable time for a call.", "Ashley from acme <notifications@recruitment.acme.com>")).toBe("interview");
+    expect(c("Crystal, you're invited to an interview with Acme!", "Thanks for submitting your application to us! We wanted to invite you to share more about yourself. Will you be available for a video call? Please schedule 30 mins with me here: https://calendar.app.google/abc")).toBe("interview");
+    expect(c("Acme - Software System Tester- HR Phone Screen", "Okay great! Let's get you on the schedule for Tuesday at 1:30pm. I'll give you a call. Please reply to confirm.", "Amanda <recruiting+1@applytojob.com>")).toBe("interview");
+    expect(c("Reminder: Complete the Next Steps for Acme", "You have an assessment waiting.", "Criteria <do-not-reply@criteriacorp.com>")).toBe("interview");
+    // staffing pitches
+    expect(c("Excellent Opportunity for the position of API Testing Engineer - Remote Work", "Hope you are doing well. Job Title: API Testing Engineer\nLocation: Remote\nDuration: 12 months. Please share your updated resume and we can schedule a call.", "N <n@staffing.com>")).toBe("other");
+    expect(c("Remote II QA Automation Engineer II Full time", "Role: QA Automation Engineer\nLocation: Remote\nClient: Direct client\nLet me know a good time to schedule a call.", "M <m@staffing.com>")).toBe("other");
+    expect(c("Thank you for applying to the Senior QA Engineer role at Acme", "We received your application. If your background is a match, we will reach out to schedule an interview.", "Acme <no-reply@acme.com>")).toBe("received");
+  });
+  it("pitches, job alerts and newsletters stay out", () => {
+    expect(c("QA Tester || Remote || Contract position", "We have an urgent requirement. Would like to schedule a call.", "Raj <raj@staffing.com>")).toBe("other");
+    expect(c("New jobs for you", "Interview tips and 12 new QA jobs", "LinkedIn <jobs-noreply@linkedin.com>")).toBe("other");
+  });
+});
+
+describe("mail step", () => {
+  it("follows a conversation, asks the model about personal mail, keeps Spam apart", async () => {
+    const { mkdtempSync, mkdirSync, readFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { mailStep } = await import("../engine/steps/mail.js");
+    const dir = mkdtempSync(join(tmpdir(), "mail-"));
+    mkdirSync(join(dir, "state"));
+    const posts: string[] = [];
+    const slack = { post: async (_c: string, t: string) => void posts.push(t) } as never;
+    const cfg = { profileDir: dir, profile: { slack: { interviews: "C1" } } } as never;
+    const mail = (uid: number, subject: string, text: string, extra: object = {}) => ({ uid, from: "Dana <dana@acme.com>", subject, text, date: new Date(2026, 11, 1, 0, uid), thread: "t1", ...extra });
+    const asked: string[] = [];
+    const kinds = await mailStep(
+      cfg,
+      [
+        mail(1, "Interview with Acme", "We'd like to schedule a call."),
+        mail(2, "Re: Interview with Acme", "See you then, I sent the details.", { from: "Sam <sam@acme.com>" }),
+        mail(3, "Re: your resume", "Could you send me your updated resume for the position?", { from: "Kim <kim@other.com>", thread: "t2" }),
+        mail(4, "Hello", "About the position: nothing needed.", { from: "Lee <lee@third.com>", thread: "t3" }),
+        mail(5, "Interview invitation", "We would like to schedule an interview, pick a time.", { from: "X <x@scam.biz>", thread: "t4", spam: true }),
+      ],
+      slack,
+      false,
+      async (m) => (asked.push(m.subject), m.uid === 3),
+    );
+    expect(kinds.interview).toBe(4);
+    expect(asked).toEqual(["Re: your resume", "Hello"]);
+    expect(posts).toHaveLength(4);
+    expect(posts[3]).toContain("was in Spam");
+    expect(JSON.parse(readFileSync(join(dir, "state", "interview-senders.json"), "utf8"))).not.toContain("x@scam.biz");
+  });
+});
+
 describe("Gmail link in #interviews", () => {
   it("links the conversation in the application account", async () => {
     const { gmailLink, interviewText } = await import("../engine/mail/watch.js");

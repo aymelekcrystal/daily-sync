@@ -87,6 +87,34 @@ describe("full tailoring with a scripted model", () => {
     expect(teladoc.filter((b) => b === teladoc[0]).length).toBe(1);
   });
 
+  it("wording polish: a repeated phrase is reworded, a rewording that brings a new repeat is refused and tried again", async () => {
+    const good = "Performed regression testing on payment and loan application flows to confirm existing behavior after each application change.";
+    const repeat = "Performed regression testing on payment and loan application flows, covering edge and error cases after each application change.";
+    const worse = "Performed regression testing on payment and loan application flows, covering edge and error cases with clear reproduction steps.";
+    const bullets = JSON.parse(JSON.stringify(M.bullets));
+    bullets.jobs[3][1] = { new: repeat }; // "covering edge and error cases" is already in an Allstate bullet
+    const asked: string[] = [];
+    const m = new ScriptedLlm([
+      [/^Analyze this job posting/, () => M.analysis],
+      [/^You write the 3 sentence summary/, () => M.summary],
+      [/^You are tailoring the experience bullets/, () => bullets],
+      [/^Fix this resume summary/, () => M.summary.final],
+      [/^You are polishing a tailored resume/, () => ({ fixes: [] })],
+      [/^Rewrite each listed resume bullet/, () => ({ bullets: [] })],
+      [/^Reword the listed resume bullets/, (p) => {
+        asked.push(p.slice(p.indexOf("BULLETS TO REWORD")));
+        const i = Number(/\n(\d+): Performed regression testing on payment/.exec(asked[asked.length - 1]!)![1]);
+        return { fixes: [{ i, text: asked.length === 1 ? worse : good }] };
+      }],
+    ]);
+    const r = await tailor(m, { jd: JD, company: "Topstep", title: "Junior SDET", base: base(), learn: learned(), bank: bank(), header, usePlan: false });
+    expect(asked.length).toBe(2);
+    expect(asked[0]).toMatch(/Performed regression testing on payment[^\n]*\n   notes: repeats the phrase/);
+    expect(asked[1]).toMatch(/Performed regression testing on payment[^\n]*\n   notes: [^\n]*\n   your last try was not accepted: /);
+    expect(r.resume.jobs[3]!.bullets).toContain(good);
+    expect(r.problems.filter((x) => /payment and loan application flows/.test(x))).toEqual([]);
+  });
+
   it("a rate limit stops the tailoring and is thrown to the caller", async () => {
     const { RateLimited } = await import("../engine/llm/llm.js");
     const m = new ScriptedLlm([[/./, () => { throw new RateLimited(); }]]);

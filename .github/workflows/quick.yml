@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       job: { description: "job id (button)", required: false, default: "" }
-      act: { description: "ds_skip or refresh", required: false, default: "" }
+      act: { description: "ds_skip or refresh (with job), or mail (read the inbox now)", required: false, default: "" }
       user: { description: "Slack user who pressed it", required: false, default: "" }
 permissions:
   contents: write
@@ -47,6 +47,8 @@ jobs:
         if: steps.busy.outputs.skip != '1'
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DS_JOB: ${{ inputs.job }}
           DS_ACT: ${{ inputs.act }}
           DS_USER: ${{ inputs.user }}
