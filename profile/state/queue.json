@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T08:18:58.032Z",
+ "updated": "2026-12-12T09:14:40.372Z",
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -790,6 +790,65 @@
    ]
   },
   {
+   "id": "ashby:solvd:a25966b0-7121-43f3-a7e7-04a9a88292a0",
+   "state": "posted",
+   "company": "Solvd",
+   "title": "Senior/Lead Test Automation Engineer",
+   "url": "https://jobs.ashbyhq.com/Solvd/a25966b0-7121-43f3-a7e7-04a9a88292a0/application",
+   "salary": "",
+   "resume": "profile/state/pdf/ashby_solvd_a25966b0-7121-43f3-a7e7-04a9a88292a0/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 5,
+     "label": "Location",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Compensation Expectations",
+     "type": "number",
+     "required": false,
+     "answer": "105000"
+    },
+    {
+     "n": 7,
+     "label": "Do you currently have the legal right to work in the country where this role is based?",
+     "type": "radio",
+     "required": false
+    }
+   ]
+  },
+  {
    "id": "ashby:sovra:c7f61f46-b533-448c-94ec-7da3554d1b8b",
    "state": "posted",
    "company": "Sovra",
@@ -909,6 +968,173 @@
      "required": false,
      "answer": "I hold a Bachelor of Science from Hacettepe University and have worked in QA since May 2019, which is more than seven years, moving from manual testing at Affirm to automation roles at Pendo, Allstate and now Teladoc. In the implementation side of that work, I architect and maintain a TypeScript and Playwright framework at Teladoc, built a Selenium framework for high-risk workflows at Pendo, and enhanced a shared framework used by several product teams at Allstate. I also mentor QA engineers, write test strategies and traceability matrices from Jira requirements, and own QA from planning through defect tracking and reporting, which matches the test plan and stakeholder work in this posting. For the JavaScript requirement, I write TypeScript and JavaScript automation daily, use GitHub for branching, and run suites through Jenkins CI/CD. Python is part of my skill set, though most of my automation has been in Java and TypeScript, and my web testing has been through Playwright and Selenium rather than building tests around React, Vue or Angular specifically.",
      "drafted": true
+    }
+   ]
+  },
+  {
+   "id": "bamboohr:servbeyond:214",
+   "state": "posted",
+   "company": "Servbeyond",
+   "title": "Testing Specialist",
+   "url": "https://servbeyond.bamboohr.com/careers/214",
+   "salary": "$55.00–$68.00 Hourly",
+   "resume": "profile/state/pdf/bamboohr_servbeyond_214/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Veteran Status",
+     "type": "radio",
+     "required": false,
+     "answer": "Not a Veteran"
+    }
+   ]
+  },
+  {
+   "id": "bamboohr:servbeyond:215",
+   "state": "posted",
+   "company": "Servbeyond",
+   "title": "Quality Assurance Lead",
+   "url": "https://servbeyond.bamboohr.com/careers/215",
+   "salary": "$65.00–$75.00 per hour",
+   "resume": "profile/state/pdf/bamboohr_servbeyond_215/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Date Available",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Desired Pay",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 12,
+     "label": "Veteran Status",
+     "type": "radio",
+     "required": false,
+     "answer": "Not a Veteran"
     }
    ]
   },
@@ -1043,6 +1269,128 @@
      "type": "radio",
      "required": true,
      "answer": "Yes - I am located in the USA."
+    }
+   ]
+  },
+  {
+   "id": "breezy:seeknow:849648934e19",
+   "state": "posted",
+   "company": "Seek Now",
+   "title": "Software Development Engineer in Test",
+   "url": "https://seeknow.breezy.hr/p/849648934e19-software-development-engineer-in-test/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/breezy_seeknow_849648934e19/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Desired Salary",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 7,
+     "label": "Desired Salary",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 8,
+     "label": "Desired Salary",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "What is your desired annual salary (in US Dollars)?",
+     "type": "textarea",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 10,
+     "label": "If you were referred by a current Seek Now employee, please type their name here.",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "By providing your phone number you agree to receive informational text messages from Seek Now. Seek Now will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+     "type": "checkbox",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 12,
+     "label": "Are you legally allowed to work in the United States without sponsorship?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 13,
+     "label": "Were you referred by a current Seek Now employee?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Do you have 5+ years of software engineering experience, including 3+ years focused on test automation, SDET, or quality engineering?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Do you have hands-on experience building and maintaining automated tests within CI/CD pipelines (e.g., GitHub Actions, Jenkins, Azure DevOps, GitLab CI)?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Have you worked with legacy codebases to add automated test coverage, including refactoring, mocking, or characterization testing?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Do you regularly use AI coding tools (e.g., GitHub Copilot, Claude Code, Cursor) to develop or maintain automated tests?",
+     "type": "radio",
+     "required": true
     }
    ]
   },
@@ -1439,6 +1787,26 @@
    "items": []
   },
   {
+   "id": "eightfold:JR2012478",
+   "state": "posted",
+   "company": "NVIDIA Corporation",
+   "title": "Senior Formal Verification Engineer - LPU",
+   "url": "https://nvidia.eightfold.ai/careers/job/893393257442",
+   "salary": "",
+   "resume": "profile/state/pdf/eightfold_JR2012478/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "eightfold:JR2027898",
+   "state": "posted",
+   "company": "NVIDIA Corporation",
+   "title": "Senior System Verification Engineer",
+   "url": "https://nvidia.eightfold.ai/careers/job/893398184706",
+   "salary": "",
+   "resume": "profile/state/pdf/eightfold_JR2027898/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
    "id": "eightfold:JR43923",
    "state": "posted",
    "company": "Netflix",
@@ -1557,6 +1925,38 @@
      "label": "Self-ID Questions",
      "type": "multiselect",
      "required": true
+    }
+   ]
+  },
+  {
+   "id": "greenhouse:ayahealthcare:8411765",
+   "state": "posted",
+   "company": "Aya Healthcare Inc.",
+   "title": "Evaluation Engineer Lead",
+   "url": "https://www.ayahealthcare.com/register/",
+   "salary": "$175,000 – $185,000",
+   "resume": "profile/state/pdf/greenhouse_ayahealthcare_8411765/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 2,
+     "label": "Phone",
+     "type": "phone",
+     "required": false,
+     "answer": "9196355077"
+    },
+    {
+     "n": 3,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
     }
    ]
   },
@@ -2095,6 +2495,255 @@
    ]
   },
   {
+   "id": "greenhouse:ntconcepts:6270504004",
+   "state": "posted",
+   "company": "NT Concepts",
+   "title": "Associate Test Automation Engineer",
+   "url": "https://job-boards.greenhouse.io/ntconcepts/jobs/6270504004",
+   "salary": "$77,280 – $117,300",
+   "resume": "profile/state/pdf/greenhouse_ntconcepts_6270504004/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 5,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 6,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "What level of government security clearance do you currently hold?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Are you currently a U.S. Citizen?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 9,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 10,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 11,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "greenhouse:zetaglobal:6290630004",
+   "state": "posted",
+   "company": "Zeta Global",
+   "title": "Senior QA Engineer, Data Analytics",
+   "url": "https://job-boards.greenhouse.io/zetaglobal/jobs/6290630004",
+   "salary": "$160,000 – $180,000",
+   "resume": "profile/state/pdf/greenhouse_zetaglobal_6290630004/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 10,
+     "label": "Where do you currently reside?",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 11,
+     "label": "Desired Salary",
+     "type": "text",
+     "required": true,
+     "answer": "$170,000"
+    },
+    {
+     "n": 12,
+     "label": "Do you have any familial or close personal relationships with a current Zeta employee?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "How did you hear about this opportunity?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Are you able to work in the United States?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Will you now or in the future require sponsorship for Employment Visa status?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 16,
+     "label": "I identify my ethnicity as",
+     "type": "select",
+     "required": false,
+     "answer": "White or Caucasian"
+    },
+    {
+     "n": 17,
+     "label": "With which gender do you most identify?",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 18,
+     "label": "Disability Status",
+     "type": "select",
+     "required": false,
+     "answer": "No, I don't have a disability, or a history/record of having a disability"
+    },
+    {
+     "n": 19,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    },
+    {
+     "n": 20,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 21,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 22,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
    "id": "icims:careers-itcfederal.icims.com:1808",
    "state": "posted",
    "company": "Itcfederal",
@@ -2122,6 +2771,123 @@
    "url": "https://apply.clearcompany.com/known?jobId=807d7362-29d1-78e6-2374-13082ec091b1&source=JB-1014",
    "salary": "$140,000 – $160,000",
    "resume": "profile/state/pdf/indeed_indeed_in-04c7536ad41a86a8/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "indeed:indeed:in-2d8c9aae5231fad8",
+   "state": "posted",
+   "company": "Zotec Partners",
+   "title": "Principal Test Engineer I - SDET I",
+   "url": "https://zotecpartners.applytojob.com/apply/Ypbr9MrAaV/Principal-Test-Engineer-I-SDET-I?source=INDE&~",
+   "salary": "",
+   "resume": "profile/state/pdf/indeed_indeed_in-2d8c9aae5231fad8/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address - Street",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Address - City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "Address - State",
+     "type": "text",
+     "required": false,
+     "answer": "North Carolina"
+    },
+    {
+     "n": 8,
+     "label": "Address - ZIP",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "Desired salary",
+     "type": "text",
+     "required": false,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 11,
+     "label": "Are you legally eligible to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 12,
+     "label": "Will you now or in the future require visa sponsorship for employment at Zotec Partners?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 13,
+     "label": "Have you ever worked at Zotec Partners? Full-time, part-time, or as a contractor?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Do you currently live within a commutable distance to Carmel, IN?",
+     "type": "select",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "indeed:indeed:in-c14e9a1ff315e424",
+   "state": "posted",
+   "company": "Caesars Entertainment",
+   "title": "Senior QA Automation Engineer - C++",
+   "url": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/92860/apply/email",
+   "salary": "$130,000 – $150,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-c14e9a1ff315e424/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
   {
@@ -2230,6 +2996,16 @@
      "answer": "No"
     }
    ]
+  },
+  {
+   "id": "indeed:indeed:in-de9429dd9a77909d",
+   "state": "posted",
+   "company": "Visionary Integration Professionals",
+   "title": "UFT Senior Test Automation Engineer",
+   "url": "https://apply.clearcompany.com/trustvip?jobId=05cb3a93-0ccd-c774-20e0-d6c7e860b88f&source=JB-1014",
+   "salary": "$65 – $75 / hour",
+   "resume": "profile/state/pdf/indeed_indeed_in-de9429dd9a77909d/Crystal_Aymelek_Resume.pdf",
+   "items": []
   },
   {
    "id": "jazzhr:74mu12fD8n",
@@ -2452,6 +3228,80 @@
    ]
   },
   {
+   "id": "jazzhr:nitkatechnologies:bSpLAa5Pea",
+   "state": "posted",
+   "company": "Nitka Technologies",
+   "title": "QA Analyst",
+   "url": "https://nitkatechnologies.applytojob.com/apply/bSpLAa5Pea/QA-Analyst",
+   "salary": "",
+   "resume": "profile/state/pdf/jazzhr_nitkatechnologies_bSpLAa5Pea/Crystal_Aymelek_Resume.pdf",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address - Street",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Address - City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "Address - State",
+     "type": "text",
+     "required": false,
+     "answer": "North Carolina"
+    },
+    {
+     "n": 8,
+     "label": "Address - ZIP",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
    "id": "jazzhr:productivteam:zjpsxriGpG",
    "state": "posted",
    "company": "Productiv Team",
@@ -2646,6 +3496,16 @@
    "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/waXgStIpfs",
    "salary": "$115,000 – $165,000",
    "resume": "profile/state/pdf/jazzhr_waXgStIpfs/Crystal_Aymelek_Resume.pdf",
+   "items": []
+  },
+  {
+   "id": "jibe:careers.amd.com:105665",
+   "state": "posted",
+   "company": "Advanced Micro Devices, Inc",
+   "title": "Rack Scale Virtual Platform Validation Engineer",
+   "url": "https://careers.amd.com/jobs/105665?lang=en-us",
+   "salary": "",
+   "resume": "profile/state/pdf/jibe_careers_amd_com_105665/Crystal_Aymelek_Resume.pdf",
    "items": []
   },
   {
