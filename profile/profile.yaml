@@ -20,7 +20,7 @@ feed:
   jobsUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/jobs.json
   descUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/desc.json
   appliedEncUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/data/applied.enc
-  kinds: [ok, ece]
+  kinds: [ok, ece, move]   # move = office in another state: picked only after remote and Raleigh-area postings
   # titles of other professions that only share a word with QA ("AI Evaluator" for lawyers, tax experts, doctors)
   titleExclude:
     - '\b(legal|law|lawyer|attorney|paralegal|tax|accounting|accountant|auditing|payroll)\b'

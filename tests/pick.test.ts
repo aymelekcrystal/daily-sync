@@ -90,6 +90,18 @@ describe("pick", () => {
     expect(r.map((j) => j.id)).toEqual(["d", "c", "b", "a", "e"]);
   });
 
+  it("ranks an office in another state after every remote and Raleigh posting", () => {
+    const r = rank(
+      [
+        job({ id: "m", kind: "move", posted: "2026-12-09T00:00:00Z", why: "Relocation: office in Austin, TX" }),
+        job({ id: "old", posted: "2026-11-01T00:00:00Z" }),
+        job({ id: "ral", posted: "2026-12-01T00:00:00Z", why: "Raleigh area" }),
+      ],
+      NOW,
+    );
+    expect(r.map((j) => j.id)).toEqual(["ral", "old", "m"]);
+  });
+
   it("filters kinds, age, stale, platforms without a company link, and respects the cap", () => {
     const jobs = [
       job({ id: "1" }),
