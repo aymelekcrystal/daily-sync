@@ -110,14 +110,20 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await pickStep(cfg, store, { dryRun: false });
     markSlot(join(cfg.profileDir, "state"));
     await persist("pick");
-    await tailorStep(cfg, store, claude(cfg));
+    // one browser for "is this posting closed?": before a resume is written, and for older waiting reviews
+    const cc = closedChecker();
+    try {
+      await tailorStep(cfg, store, claude(cfg), undefined, { isClosed: cc.check });
+    } catch (e) {
+      await cc.close();
+      throw e;
+    }
     await persist("tailor");
     await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
     // a few older waiting reviews per run: postings that closed leave her list (a page load each, no Claude)
-    const cc = closedChecker();
     try {
       await recheckStep(cfg, store, slack, { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
     } finally {

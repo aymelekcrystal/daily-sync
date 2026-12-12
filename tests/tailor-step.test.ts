@@ -90,4 +90,14 @@ describe("tailor step", () => {
     const notes = store.inState("tailored").map((t) => t.history.at(-1)!.note);
     expect(notes.every((n) => Number(/(\d+) model calls/.exec(n ?? "")?.[1]) < slow.usage.calls)).toBe(true);
   });
+
+  it("a posting found closed is skipped before any model call", async () => {
+    const { cfg, store } = setup(5);
+    const llm = good();
+    const r = await tailorStep(cfg, store, llm, assets(), { isClosed: async (url) => url.endsWith("/1") });
+    expect(r.closed).toBe(1);
+    expect(store.get("greenhouse:topstep:1")?.state).toBe("skipped");
+    expect(store.get("greenhouse:topstep:1")?.form?.closed).toBe(true);
+    expect(store.get("greenhouse:topstep:2")?.state).toBe("tailored");
+  });
 });
