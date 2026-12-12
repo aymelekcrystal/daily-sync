@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.amd.com:105665",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.amd.com:105665",
   "ats": "jibe",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:11:40.245Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Allstate: \"Automated regression checks for an AI claims document summar...\" repeats the phrase \"on simulated hardware\"",
    "summary copies words from the posting (\"rack scale virtual platform validation engineer\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "jibe",
+  "url": "https://careers.amd.com/jobs/105665?lang=en-us",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

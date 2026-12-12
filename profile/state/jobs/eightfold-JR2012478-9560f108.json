@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR2012478",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "eightfold:JR2012478",
   "ats": "eightfold",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:05:09.031Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Draft SVA properties and flow script code, then review each ...\" replace this bullet with one that shows a key posting requirement not covered yet: Scripting for flow automation (key words, natural wording allowed: scripting skills, flow automation), described as real QA work in your own words",
    "posting items not shown: Scripting for flow automation"
   ]
+ },
+ "form": {
+  "ats": "eightfold",
+  "url": "https://nvidia.eightfold.ai/careers/job/893393257442",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR2027898",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "eightfold:JR2027898",
   "ats": "eightfold",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:05:52.447Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Allstate: \"Drafted Karate scenarios and step definitions for policy ser...\" does not relate to the posting",
    "Allstate: \"Integrated smoke and regression suites into existing CI/CD p...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "eightfold",
+  "url": "https://nvidia.eightfold.ai/careers/job/893398184706",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

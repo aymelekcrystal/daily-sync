@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-c14e9a1ff315e424",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-c14e9a1ff315e424",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:11:16.368Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -44,5 +49,13 @@
    "Teladoc: \"Create k6 load test scripts for visit scheduling and messagi...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: API and RESTful testing"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/92860/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

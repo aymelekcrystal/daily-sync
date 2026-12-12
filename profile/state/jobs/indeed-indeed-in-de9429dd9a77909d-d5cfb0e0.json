@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-de9429dd9a77909d",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-de9429dd9a77909d",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:10:15.163Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "summary does not reflect what the posting asks for, bring in: defect tracking",
    "summary copies words from the posting (\"uft senior test automation engineer\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "clearcompany",
+  "url": "https://apply.clearcompany.com/trustvip?jobId=05cb3a93-0ccd-c774-20e0-d6c7e860b88f&source=JB-1014",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ayahealthcare:8411765",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:ayahealthcare:8411765",
   "ats": "greenhouse",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:06:11.900Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "3 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,68 @@
   "problems": [
    "Allstate: \"Integrated regression suites for the AI claims summary tool ...\" repeats the phrase \"ai claims summary\"",
    "summary copies words from the posting (\"7 years of experience in software quality\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.ayahealthcare.com/register/",
+  "fieldsHash": "b06e9c653dd73a91",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "By leaving this box checked and clicking \"Get started now\", you acknowledge Aya will collect and use the personal information you provide in accordance with its California Applicant Privacy Notice and Terms of Use and that you have read and agree to be bound by these policies. You also agree to receive emails from or on behalf of Aya about employment opportunities and your employment with Aya.",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "I agree to receive SMS from Aya about job or employment opportunities. You may opt-out by replying STOP or ask for more information by replying HELP. Message frequency varies. Message and data rates may apply. You may review our Privacy Policy to learn how your data is used.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

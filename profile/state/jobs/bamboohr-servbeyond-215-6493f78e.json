@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:servbeyond:215",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:servbeyond:215",
   "ats": "bamboohr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:02:48.772Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -41,6 +46,191 @@
    "Teladoc: \"Own test planning for telehealth releases and write the mast...\" copies words from the posting (\"the master test plan covering\"), describe the same work in your own words",
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Dynamics 365 and Power Platform testing (key words, natural wording allowed: Dynamics 365), described as real QA work in your own words",
    "posting items not shown: Dynamics 365 and Power Platform testing"
+  ]
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://servbeyond.bamboohr.com/careers/215",
+  "fieldsHash": "fe3e89b8d4dc3cce",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Date Available",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Desired Pay",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Link to This Job",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Decline to Answer",
+     "Not a Veteran",
+     "Veteran"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Date Available",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Desired Pay",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "Not a Veteran",
+    "standard": true
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "icims:careers-mercuryinsurance.icims.com:7551",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "icims:careers-mercuryinsurance.icims.com:7551",
   "ats": "icims",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T09:08:56.895Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T09:12:46.778Z",
+   "note": "the posting is closed"
   }
  ],
  "tailor": {
@@ -43,5 +48,14 @@
    "Allstate: \"Wrote API tests in Karate for policy and claims web services...\" does not relate to the posting",
    "summary reads like a cover letter (\"I\")"
   ]
+ },
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-mercuryinsurance.icims.com/jobs/search?ss=1&notFound=1&mobile=false&width=1060&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first",
+  "closed": true
  }
 }
