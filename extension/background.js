@@ -111,6 +111,13 @@ async function autoNote(id, text) {
   const { autoLog = [] } = await chrome.storage.local.get("autoLog");
   autoLog.unshift({ at: new Date().toISOString(), id, text });
   await chrome.storage.local.set({ autoLog: autoLog.slice(0, 30) });
+  // an application that did not go is also written to the helper's files (no run starts for it), so the reason can
+  // be read and fixed without asking her to open the options page
+  if (text !== "sent") {
+    const name = `${new Date().toISOString().replace(/[:.]/g, "-")}-${String(id).replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60)}.json`;
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify({ at: new Date().toISOString(), job: id, text }, null, 1) + "\n")));
+    await gh(`contents/profile/state/autolog/${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: not sent ${id}`, content, branch: "main" }) }).catch(() => {});
+  }
 }
 
 async function autoTick() {
