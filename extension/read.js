@@ -141,7 +141,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
     [/^(are you|do you) (currently )?(located|based|living|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
     [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => yesNo(q, true, "fixed", c.answers.relocation)],
-    [/\b(18|eighteen) (years|yrs)\b.*\b(age|old)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over)\b/, (q) => yesNo(q, true, "fixed")],
+    [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over)\b/, (q) => yesNo(q, true, "fixed")],
     // EEO (her own answers)
     [/\bgender\b|\bsex\b/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
     [/\bhispanic\b|\blatino\b/, (q, c) => c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo")],

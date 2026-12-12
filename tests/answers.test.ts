@@ -151,5 +151,6 @@ describe("a date in three boxes", () => {
     expect([y.kind, m.kind, d.kind]).toEqual(["value", "value", "value"]);
     expect(`${(y as { value: string }).value}-${(m as { value: string }).value}-${(d as { value: string }).value}`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(answerFor(q("When did you graduate? - month"), ctx()).kind).toBe("ask");
+    expect(answerFor(q("Are you 18 years or older?", { type: "select", options: ["Yes", "No"] }), ctx())).toMatchObject({ kind: "value", value: "Yes" });
   });
 });
