@@ -118,12 +118,13 @@ const RULES: Rule[] = [
   // legal questions about her current employment terms: only she knows (asked once, then learned)
   [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
   [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
-  [/^(current )?(location|city)( city)?$|where are you (currently )?(located|based)|where do you (currently )?reside( city state)?$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+  [/^(current )?(location|city)( city)?$|where (are you|you are) (currently )?(located|based)|where do you (currently )?reside( city state)?$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
   [/^phone country( code)?$|^country code$/, (q) => choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
   [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
   [/\b(zip|postal)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
-  [/\b(street|address line|mailing address)\b/, (q) => (q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
+  [/\b(address (line )?2|apartment|apt|suite|unit)\b/, () => ({ kind: "skip", reason: "no second address line" })],
+  [/\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)
   [/\blinkedin\b/, (q, c) => (q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" })],
   [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],

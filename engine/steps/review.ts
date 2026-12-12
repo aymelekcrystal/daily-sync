@@ -16,6 +16,8 @@ import { matchOption, questionKey } from "../forms/answers.js";
 import type { Slack } from "../slack/client.js";
 import { isDraftable } from "../forms/draft.js";
 import { neverLearn } from "../forms/guards.js";
+import { Ledger } from "../pick/ledger.js";
+import { otherProfession } from "../pick/pick.js";
 import { shotPath } from "./prepare.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
@@ -228,8 +230,10 @@ export async function showOutcome(store: JobStore, slack: Slack, id: string): Pr
 /**
  * Waiting reviews she has not touched, least recently checked first (at most `max`, each at most every
  * `everyDays`):
- *   - with `reread`, a review that is not ready (do-it-yourself or open questions) goes through prepare again
- *     with the current reader and answers; its message is updated in place (same thread), or closed;
+ *   - with `reread`, the picker's current rules are applied first: a role for another profession, or a posting
+ *     that is in her list twice, is closed; then a review that is not ready (do-it-yourself or open questions)
+ *     goes through prepare again with the current reader and answers; its message is updated in place (same
+ *     thread), or closed;
  *   - every other one is only checked for a closed posting: closed ones are skipped and their message says so.
  * Reviews she reacted to or answered in the thread are left alone.
  */
@@ -238,7 +242,7 @@ export async function recheckStep(
   store: JobStore,
   slack: Slack,
   opts: { max: number; everyDays: number; reread: boolean; isClosed: (url: string) => Promise<boolean>; now?: Date },
-): Promise<{ reread: number; closed: number; checked: number }> {
+): Promise<{ reread: number; closed: number; checked: number; dropped: number }> {
   const s = slackCfg(cfg);
   const now = opts.now ?? new Date();
   const last = (r: JobRecord) => Date.parse(r.checkedAt ?? r.history.findLast((h) => h.state === "posted")?.at ?? "") || 0;
@@ -247,12 +251,32 @@ export async function recheckStep(
     .filter((r) => r.slack && !r.slack.applied && now.getTime() - last(r) >= opts.everyDays * 86_400_000)
     .sort((a, b) => last(a) - last(b))
     .slice(0, opts.max);
-  const out = { reread: 0, closed: 0, checked: 0 };
-  for (const rec of waiting) {
+  const out = { reread: 0, closed: 0, checked: 0, dropped: 0 };
+  const exclude = cfg.profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
+  const entry = (r: JobRecord) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: "", source: "autoapply" as const });
+  // what is already sent, and every waiting review seen so far in this pass: a second copy of one of them goes
+  const kept = store.inState("submitted", "unsure", "approved", "submitting", "manual").map(entry);
+  for (const rec of waiting.slice().sort((a, b) => Date.parse(a.history[0]?.at ?? "") - Date.parse(b.history[0]?.at ?? ""))) {
     const msg = await slack.message(rec.slack!.channel, rec.slack!.ts);
-    if (msg?.reactions?.some((r) => r.users.includes(s.owner))) continue; // any reaction of hers: she is on it
-    if ((await slack.replies(rec.slack!.channel, rec.slack!.ts)).some((r) => r.user === s.owner)) continue;
+    const hers = !!msg?.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack!.channel, rec.slack!.ts)).some((r) => r.user === s.owner);
+    if (hers) {
+      kept.push(entry(rec)); // any reaction or reply of hers: she is on it
+      continue;
+    }
     rec.checkedAt = now.toISOString();
+    if (opts.reread) {
+      const why = otherProfession(rec.job.title, exclude)
+        ? ":no_entry_sign: *Closed:* this role is for another profession, not software testing."
+        : new Ledger("", kept).check(rec.job) === "duplicate"
+          ? ":busts_in_silhouette: *Closed:* the same posting is in your list twice; the other copy stays."
+          : "";
+      if (why) {
+        await closeReview(store, slack, rec, now, why);
+        out.dropped++;
+        continue;
+      }
+    }
+    kept.push(entry(rec));
     const rj = reviewJob(rec);
     if (opts.reread && (rj.manual || !readyToSubmit(rj, new Map()))) {
       store.move(rec, "tailored", "form read again", now); // prepare then finds it closed, or the review is updated in place
@@ -269,9 +293,9 @@ export async function recheckStep(
   return out;
 }
 
-/** The posting is gone: the review is skipped and its message says so (buttons removed). */
-export async function closeReview(store: JobStore, slack: Slack, rec: JobRecord, now = new Date()): Promise<void> {
-  if (rec.state !== "skipped") store.move(rec, "skipped", "the posting is closed", now);
+/** The posting is gone (or the review is not worth her time): it is skipped and its message says why (buttons removed). */
+export async function closeReview(store: JobStore, slack: Slack, rec: JobRecord, now = new Date(), why = ":lock: *Closed:* the company no longer takes applications for this posting."): Promise<void> {
+  if (rec.state !== "skipped") store.move(rec, "skipped", why.replace(/^:\w+:\s*|\*/g, "").slice(0, 80), now);
   if (rec.slack && !rec.slack.applied)
-    await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), ":lock: *Closed:* the company no longer takes applications for this posting.")).catch(() => {});
+    await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), why)).catch(() => {});
 }

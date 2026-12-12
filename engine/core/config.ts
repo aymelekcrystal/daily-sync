@@ -18,6 +18,7 @@ export const ProfileSchema = z.object({
     phone: z.object({ digits: z.string().regex(/^\d{10}$/), display: z.string(), type: z.enum(["mobile", "home", "work"]) }),
     city: z.string(),
     state: z.string().length(2),
+    street: z.string().optional(),
     zip: z.string().optional(),
     country: z.string().default("United States"),
     linkedin: z.string().url().optional(),

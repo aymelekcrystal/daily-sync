@@ -24,6 +24,11 @@ export interface PickOptions {
 /** Titles that are plainly software testing: the "other profession" list never drops these. */
 const QA_TITLE = /\b(qa|sdet|qe|quality (assurance|engineer\w*)|test(er|ing)?|in test|automation)\b/i;
 
+/** "QA Engineer, Tax Platform" is her job; "Tax Specialist - AI Evaluator" is not. */
+export function otherProfession(title: string, exclude: readonly RegExp[] | undefined): boolean {
+  return !QA_TITLE.test(title) && !!exclude?.some((re) => re.test(title));
+}
+
 export interface PickResult {
   picked: FeedJob[];
   reasons: Record<string, number>;
@@ -46,8 +51,7 @@ export function rank(jobs: FeedJob[], now = new Date()): FeedJob[] {
 export function eligible(j: FeedJob, o: PickOptions): string | null {
   const now = o.now ?? new Date();
   if (o.known.has(j.id)) return "known";
-  // "QA Engineer, Tax Platform" is her job; "Tax Specialist - AI Evaluator" is not
-  if (!QA_TITLE.test(j.title) && o.titleExclude?.some((re) => re.test(j.title))) return "other profession";
+  if (otherProfession(j.title, o.titleExclude)) return "other profession";
   if (o.perCompany && (o.companyCounts?.get(normCompany(j.company)) ?? 0) >= o.perCompany) return "company limit";
   if (j.kind === "platform") {
     if (!j.direct_link || !j.link_ats) return "platform without company link";

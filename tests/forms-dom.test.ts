@@ -2,7 +2,8 @@ import { describe, expect, it, beforeAll, afterAll } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Browser } from "playwright-core";
-import { readFields, fillField, emptyFields } from "../engine/forms/dom.js";
+import { readFields, fillField, fillAll, emptyFields } from "../engine/forms/dom.js";
+import { hasForm } from "../engine/forms/adapters.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const run = existsSync(CHROME) ? describe : describe.skip;
@@ -54,6 +55,27 @@ run("generic form reader", () => {
     expect(f.find((x) => x.label === "Resume")).toMatchObject({ type: "file", required: true });
     expect(f.find((x) => x.label === "Which locale expertise do you have?")).toMatchObject({ type: "multiselect", required: true, options: ["Mainland China", "Russia"] });
     expect(f.find((x) => x.label === "I agree to the terms")).toMatchObject({ type: "checkbox", required: true });
+    await page.close();
+  });
+
+  it("Rippling: a dropdown that only says Select takes the question text before it; a refill catches boxes that emptied", async () => {
+    const page = await browser.newPage();
+    await page.goto(url.replace("form-basic", "form-rippling"));
+    const f = await readFields(page);
+    expect(f.find((x) => x.label === "Are you 18 years or older?")).toMatchObject({ type: "select", required: true });
+    expect(f.some((x) => x.label === "Select")).toBe(false);
+    const r = await fillAll(page, f, (x) => (/First name|City/.test(x.label) ? { value: "Raleigh" } : undefined));
+    expect(await page.inputValue("#city")).toBe("Raleigh"); // typed again after the page wiped it
+    expect(r.empty.map((x) => x.label).sort()).toEqual(["Are you 18 years or older?", "Email", "Resume"]);
+    await page.close();
+  });
+
+  it("a form hidden in the page is not a form yet", async () => {
+    const page = await browser.newPage();
+    await page.setContent('<input type="file"><div style="display:none"><input type="text"><input type="email"></div>');
+    expect(await hasForm(page)).toBe(false);
+    await page.setContent('<input type="file" style="display:none"><input type="text"><input type="email">');
+    expect(await hasForm(page)).toBe(true);
     await page.close();
   });
 

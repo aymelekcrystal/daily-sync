@@ -12,7 +12,7 @@ import type { JobStore } from "../core/store.js";
 import type { JobRecord, Question } from "../core/types.js";
 import { adapterFor, formTarget, hasForm, isClosed, openForm } from "../forms/adapters.js";
 import { answerFor } from "../forms/answers.js";
-import { emptyFields, fillField, readFields, type PageField } from "../forms/dom.js";
+import { fillAll, readFields, type PageField } from "../forms/dom.js";
 import { draftAnswers, isDraftable, loadExamples, type StyleExample } from "../forms/draft.js";
 import type { Llm } from "../llm/llm.js";
 import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
@@ -72,29 +72,26 @@ export const shotPath = (root: string, id: string) => join(root, ".tmp", "shots"
 /** Fill the form like it would be sent (never submits) and take a full-page screenshot for her review. */
 async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[], resume: string | undefined, out: string, cover?: string): Promise<number> {
   const byLabel = new Map(items.map((i) => [i.label, i]));
-  let errs = 0;
-  for (const f of fields) {
+  const r = await fillAll(page, fields, (f) => {
     const it = byLabel.get(f.label);
-    if (!it) continue;
-    let err: string | null = null;
-    if (f.type === "file") {
-      if (resume && it.answer?.startsWith("tailored resume")) err = await fillField(page, { field: f, file: resume });
-      else if (cover && it.answer?.startsWith("cover letter")) err = await fillField(page, { field: f, file: cover });
-    }
-    else if (it.answer !== undefined) err = await fillField(page, { field: f, value: it.answer });
-    if (err) errs++;
-  }
-  // check the page itself: a required box that is still empty is never "ready", whatever we meant to type
-  const empty = new Set(await emptyFields(page, fields.filter((f) => f.required)).catch(() => [] as string[]));
+    if (!it) return undefined;
+    if (f.type === "file") return resume && it.answer?.startsWith("tailored resume") ? { file: resume } : cover && it.answer?.startsWith("cover letter") ? { file: cover } : undefined;
+    return it.answer !== undefined ? { value: it.answer } : undefined;
+  });
+  // the page itself decides: a required box that is still empty is never "ready", whatever we meant to type
   let n = items.reduce((m, i) => Math.max(m, i.n), 0);
-  for (const f of fields.filter((x) => empty.has(x.key))) {
+  for (const f of r.empty) {
     const it = byLabel.get(f.label);
     if (it && it.answer !== undefined) Object.assign(it, { fillFailed: true });
-    else if (!it) items.push({ n: ++n, type: f.type, label: f.label, required: true, need: "required, not filled" });
+    else if (!it) {
+      const added: ReviewItem = { n: ++n, type: f.type, label: f.label, required: true, need: "required, not filled" };
+      items.push(added);
+      byLabel.set(f.label, added);
+    }
   }
   mkdirSync(join(out, ".."), { recursive: true });
   await page.screenshot({ path: out, fullPage: true, timeout: 20000 });
-  return errs;
+  return r.errors;
 }
 
 /** For do-it-yourself jobs: press the Apply / Application button once and give her that page's address. */
@@ -150,13 +147,18 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
         const ctx = await b.newContext();
         const page = await ctx.newPage();
         try {
-          const o = await openForm(page, a.applyUrl(t.url));
+          let o = await openForm(page, a.applyUrl(t.url));
+          // a page that loaded half-way (slow single page apps): one more try before giving the job to her
+          if (!o.reached && !o.closed && !o.captcha) o = await openForm(page, a.applyUrl(t.url));
           if (o.closed) rec.form = { ...base, closed: true };
           else if (!o.reached) rec.form = { ...base, url: page.url() && !/^about:/.test(page.url()) ? page.url() : base.url, manual: o.captcha ? "the site shows a bot check" : "the form did not open by itself (it may want a sign-in or an extra click)" };
           else {
             const fields: PageField[] = await readFields(page);
             const qs: Question[] = fields.map(({ key, label, type, required, options }) => ({ key, label, type, required, options }));
             const r = reviewItems(qs, cfg, rec, now);
+            // a real application asks at least who she is: without a name or email box we are looking at
+            // something else (a search box, a newsletter form, a first step), never "ready to send"
+            if (!r.manual && !qs.some((q) => q.type === "email" || /\b(e-?mail|name)\b/i.test(q.label))) r.manual = "the form looked incomplete";
             if (opts.llm && !r.manual) await draftOpen(opts.llm, r.items, rec, resumeText, examples);
             // required cover letter: written by Claude from the tailored resume (rules section 10), shown in Slack
             let coverPath: string | undefined;
@@ -317,7 +319,7 @@ export function closedChecker(): { check: (url: string) => Promise<boolean>; clo
         const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
         if (res && (res.status() === 404 || res.status() === 410)) return true;
         await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
-        return !(await hasForm(page)) && (await isClosed(page));
+        return !(await hasForm(page)) && (await isClosed(page, url));
       } finally {
         await ctx.close();
       }

@@ -127,7 +127,8 @@ describe("fixed rules before learned answers, honesty (independent review 2026-1
   it("a learned answer never overrides her rules or the automation question", () => {
     expect(answerFor(q("Website", { required: false }), learnedCtx({ website: "https://linkedin.com/in/x" })).kind).toBe("skip");
     expect(answerFor(q("Are you using an automated tool to apply?"), learnedCtx({ "are you using an automated tool to apply": "No" })).kind).toBe("manual");
-    expect(answerFor(q("Street address"), learnedCtx({ "street address": "Old Coach Road" }))).toEqual({ kind: "value", value: "Old Coach Road", source: "learned" });
+    expect(answerFor(q("Street address"), learnedCtx({ "street address": "Old Coach Road" }))).toEqual({ kind: "value", value: "Old Coach Road", source: "profile" });
+    expect(answerFor(q("Favourite test tool"), learnedCtx({ "favourite test tool": "Playwright" }))).toEqual({ kind: "value", value: "Playwright", source: "learned" });
   });
   it("AI-written-application questions go to her; AI experience questions do not", () => {
     for (const l of ["Did you use AI tools (such as ChatGPT) to complete this application? Please explain.", "Was your resume written by AI?", "Was this application completed by a human?", "Are you a real person?"])

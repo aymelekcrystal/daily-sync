@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formTarget } from "../engine/forms/adapters.js";
+import { adapterFor, formTarget } from "../engine/forms/adapters.js";
 import { FeedJob } from "../engine/core/types.js";
 
 const job = (o: Partial<FeedJob>) => FeedJob.parse({ id: "x", ats: "jazzhr", title: "QA", company: "Acme", url: "https://acme.applytojob.com/apply/jobs/details/abc", posted: "2026-12-10", kind: "ok", ...o });
@@ -30,5 +30,26 @@ describe("closed postings", () => {
   });
 });
 describe("closed postings: missing pages", () => {
+  it("more ways to say it", () => {
+    expect(closedPage("https://acme.hiringthing.com/job/123456", "That listing is no longer valid.")).toBe(true);
+    expect(closedPage("https://acme.csod.com/ux/ats/careersite/1/home/requisition/5512", "This job is not available.")).toBe(true);
+  });
+  it("sent back to the list of all jobs = gone; sign-in pages and the posting itself are not", () => {
+    const asked = "https://inabia.applytojob.com/apply/jobs/details/a8Xk29LmQ1";
+    expect(closedPage("https://inabia.applytojob.com/apply/jobs", "Current openings", asked)).toBe(true);
+    expect(closedPage(asked, "QA Engineer Apply Now", asked)).toBe(false);
+    expect(closedPage("https://inabia.applytojob.com/apply/a8Xk29LmQ1/QA", "QA Engineer", asked)).toBe(false);
+    expect(closedPage("https://inabia.applytojob.com/apply/login", "Sign in", asked)).toBe(false);
+    expect(closedPage("https://other.com/apply", "Jobs", asked)).toBe(false);
+  });
   it("Manatal 404 page", () => expect(closedPage("https://www.careers-page.com/24-mag/job/3W7999RV", "404 The page you requested was not found.")).toBe(true));
+});
+
+describe("adapterFor", () => {
+  it("known systems keep their rules, unknown ones get the generic path", () => {
+    expect(adapterFor("workday").needsAccount).toBe(true);
+    expect(adapterFor("ashby").applyUrl("https://jobs.ashbyhq.com/a/1")).toBe("https://jobs.ashbyhq.com/a/1/application");
+    expect(adapterFor("paylocity")).toMatchObject({ ats: "paylocity", needsAccount: false });
+    expect(adapterFor("paylocity").applyUrl("https://x/y")).toBe("https://x/y");
+  });
 });

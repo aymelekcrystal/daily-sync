@@ -62,16 +62,32 @@ const APPLY_RE = /^\s*(apply( now| here| online)?|apply for (this )?(job|positio
 
 /** What closed postings say (JazzHR "put on hold", join.com "archived", Workable "no longer available" ...). */
 const CLOSED_RE =
-  /\b(job|position|posting|role|vacancy|opening|requisition)\b[^.!\n]{0,60}\b(is )?(no longer (available|open|active|accepting)|has (been )?(filled|closed|expired|archived|removed)|was archived)|hiring for this position has been put on hold|no longer accepting applications|(job|posting|position) (not found|has expired|is closed|expired)|archived or the deadline has passed|this job (is )?(closed|expired)|^\s*404\b|the page you (requested|are looking for) (was|could) not (be )?found/i;
+  /\b(job|position|posting|role|vacancy|opening|requisition)\b[^.!\n]{0,60}\b(is )?(no longer (available|open|active|accepting)|has (been )?(filled|closed|expired|archived|removed)|was archived)|hiring for this position has been put on hold|no longer accepting applications|(job|posting|position) (not found|has expired|is closed|expired)|archived or the deadline has passed|this job (is )?(closed|expired)|^\s*404\b|the page you (requested|are looking for) (was|could) not (be )?found|(listing|job|position|posting) is (no longer valid|not available|unavailable)/i;
 
-/** The posting is gone: the page says so, or the site sent us to a "not found" address. Only asked when no form was found. */
-export async function isClosed(page: Page): Promise<boolean> {
-  return closedPage(page.url(), await page.evaluate(() => document.body?.innerText.slice(0, 6000) ?? "").catch(() => ""));
+/** The posting is gone: the page says so, or the site sent us somewhere else. Only asked when no form was found. */
+export async function isClosed(page: Page, asked?: string): Promise<boolean> {
+  return closedPage(page.url(), await page.evaluate(() => document.body?.innerText.slice(0, 6000) ?? "").catch(() => ""), asked);
 }
 
-/** Pure part of isClosed (tested). */
-export function closedPage(url: string, text: string): boolean {
-  return /[?&](not_found|notfound|error)=|\/(404|not-found|expired)\b/i.test(url) || CLOSED_RE.test(text);
+/**
+ * Pure part of isClosed (tested). `asked` is the address we opened: when the site answers with a shorter address
+ * on the same host that no longer names the posting (JazzHR sends a removed posting to its list of all jobs),
+ * the posting is gone. Sign-in pages are not "gone".
+ */
+export function closedPage(url: string, text: string, asked?: string): boolean {
+  if (/[?&](not_found|notfound|error)=|\/(404|not-found|expired)\b/i.test(url) || CLOSED_RE.test(text)) return true;
+  if (!asked) return false;
+  try {
+    const a = new URL(asked);
+    const b = new URL(url);
+    const id = a.pathname.split("/").filter((x) => /\d/.test(x) && x.length >= 5).pop();
+    if (!id || a.host !== b.host || url.includes(id)) return false;
+    if (/log-?in|sign-?in|auth|account|register|sso|captcha|challenge/i.test(url)) return false;
+    const path = b.pathname.replace(/\/+$/, "");
+    return path.length < a.pathname.length && a.pathname.startsWith(path);
+  } catch {
+    return false;
+  }
 }
 
 /** Open the posting and get to the form: when the page has no form yet, click its Apply button once or twice. */
@@ -95,7 +111,7 @@ export async function openForm(page: Page, url: string): Promise<{ reached: bool
   }
   if (await hasForm(page)) await settle(page);
   const reached = await hasForm(page);
-  return { reached, captcha: await hasCaptcha(page), closed: !reached && (await isClosed(page)) };
+  return { reached, captcha: await hasCaptcha(page), closed: !reached && (await isClosed(page, url)) };
 }
 
 /** React forms (BambooHR, ...) render their boxes in stages: wait until the number of boxes stops changing (max ~10 s). */
@@ -110,9 +126,11 @@ async function settle(page: Page): Promise<void> {
   }
 }
 
+/** A form she could type into: an upload box (often hidden behind a button) and at least two visible text boxes. */
 export async function hasForm(page: Page): Promise<boolean> {
   const files = await page.locator('input[type="file"]').count();
-  const texts = await page.locator('input:not([type]), input[type="email"], input[type="text"], input[type="tel"], textarea').count();
+  // visible only: JazzHR keeps the whole form in the page, hidden, until "Apply Now" is pressed
+  const texts = await page.locator('input:not([type]), input[type="email"], input[type="text"], input[type="tel"], textarea').filter({ visible: true }).count();
   return files > 0 && texts >= 2;
 }
 
