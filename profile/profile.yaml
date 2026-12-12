@@ -27,8 +27,8 @@ feed:
     - '\b(physician|nurse|pharmacist|bilingual|translator|interpreter)\b|\bmedical (ai )?(evaluat\w*|expert|specialist|reviewer)\b'
 
 limits:
-  dailyCap: 30          # December; raise to 35-50 from January
-  tailorPerRun: 15      # full (model) tailorings per run; 2 runs = her December cap of 30/day
+  dailyCap: 60          # her ask 2026-12-12: as many as there are; 4 runs x 15 resumes
+  tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
   minutesStop: 1800     # of the 2,000 free Actions minutes per month
   maxAgeDays: 45
   perCompany: 2         # at most 2 jobs per company in 30 days (one staffing firm posted 10 copies of its roles)

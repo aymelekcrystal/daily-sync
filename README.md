@@ -5,7 +5,7 @@ so the engine can later run for someone else with their own profile.
 
 ## How it works
 
-1. **Find**: twice a day (`run.yml`, 03:17 and 15:17 New York) new postings come from job-radar's feed. Already
+1. **Find**: four times a day (`run.yml`, 9:17 PM, 3:17 AM, 9:17 AM and 3:17 PM New York; six hours apart so each run has its own 5-hour window of the Claude plan) new postings come from job-radar's feed. Already
    applied companies (ledger), the daily cap, `limits.perCompany` (postings of one company in 30 days) and
    `feed.titleExclude` (other professions that slipped into the feed) are respected. The same posting reached
    through two addresses is taken once.
