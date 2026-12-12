@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:servbeyond:215",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "bamboohr:servbeyond:215",
   "ats": "bamboohr",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:02:48.772Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/bamboohr_servbeyond_215/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Own test planning for telehealth releases and write the mast...\" copies words from the posting (\"the master test plan covering\"), describe the same work in your own words",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Dynamics 365 and Power Platform testing (key words, natural wording allowed: Dynamics 365), described as real QA work in your own words",
+   "posting items not shown: Dynamics 365 and Power Platform testing"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ntconcepts:6270504004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:ntconcepts:6270504004",
   "ats": "greenhouse",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:07:11.451Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_ntconcepts_6270504004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests in the telehealth UI suites by revie...\" does not relate to the posting"
+  ]
+ }
 }

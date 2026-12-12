@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-de9429dd9a77909d",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-de9429dd9a77909d",
   "ats": "indeed",
@@ -26,6 +26,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:10:15.163Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-de9429dd9a77909d/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Integrate automated regression suites into existing Jenkins ...\" copies words from the posting (\"continuous integration and continuous delivery pipelines\"), describe the same work in your own words",
+   "Pendo: \"Executed Playwright tests across Chromium, Firefox and WebKi...\" repeats the phrase \"analyzed failures from\"",
+   "summary does not reflect what the posting asks for, bring in: defect tracking",
+   "summary copies words from the posting (\"uft senior test automation engineer\"), say it in her own words"
+  ]
+ }
 }

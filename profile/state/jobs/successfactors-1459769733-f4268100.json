@@ -26,5 +26,135 @@
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "CAPGEMINI SERVICE SAS",
+  "title": "Senior Quality Engineer - CSV AI Specialist",
+  "domain": "Computer System Validation of AI-enabled systems in regulated environments",
+  "tools": [
+   "GAMP 5"
+  ],
+  "must": [
+   "risk-based testing",
+   "GAMP 5",
+   "GxP regulations",
+   "Computer System Validation (CSV)",
+   "validation lifecycle activities",
+   "defect management",
+   "risk assessment",
+   "requirements review",
+   "traceability matrices",
+   "software validation principles",
+   "AI/ML systems"
+  ],
+  "nice": [],
+  "requirements": [
+   "5+ years of experience in Computer System Validation (CSV), Quality Assurance, or regulated system validation environments.",
+   "Strong understanding of GxP regulations, FDA 21 CFR Part 11, GAMP 5, and other applicable compliance frameworks.",
+   "Experience supporting validation lifecycle activities including requirements review, risk assessment, testing, defect management, and documentation.",
+   "Knowledge of AI/ML systems, software validation principles, and regulatory considerations for AI-enabled solutions.",
+   "Proven ability to create, maintain, and review validation documentation, compliance records, and audit evidence.",
+   "Strong analytical, communication, and stakeholder management skills with the ability to work effectively in cross-functional teams."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Validation activity execution",
+    "terms": [
+     "validation activities",
+     "Standard Operating Procedures (SOPs)"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "GxP compliance of AI systems",
+    "terms": [
+     "GxP requirements",
+     "regulatory expectations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Audit-ready validation documentation",
+    "terms": [
+     "audit-ready validation documentation",
+     "traceability matrices"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Risk-based testing and assessments",
+    "terms": [
+     "risk-based testing",
+     "validation assessments"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Validation lifecycle experience",
+    "terms": [
+     "validation lifecycle activities",
+     "defect management"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regulatory frameworks knowledge",
+    "terms": [
+     "GAMP 5",
+     "FDA 21 CFR Part 11"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI/ML and software validation knowledge",
+    "terms": [
+     "AI/ML systems",
+     "software validation principles"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality reviews",
+    "terms": [
+     "quality reviews"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Validation compliance procedures and templates",
+    "terms": [
+     "AI validation compliance procedures",
+     "templates"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Continuous improvement of validation practices",
+    "terms": [
+     "continuous improvement initiatives",
+     "test methodologies"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Compliance records and test evidence",
+    "terms": [
+     "compliance records",
+     "test evidence"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Support the planning, execution, and documentation of validation activities",
+   "Ensure AI systems comply with GxP requirements",
+   "Prepare, review, and maintain audit-ready validation documentation",
+   "Execute validation activities in accordance with approved Standard Operating Procedures (SOPs)",
+   "Perform risk-based testing, quality reviews, and validation assessments",
+   "Assist in the development and maintenance of AI validation compliance procedures",
+   "Contribute to continuous improvement initiatives"
+  ]
+ },
+ "needsFull": true
 }

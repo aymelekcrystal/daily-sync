@@ -27,5 +27,179 @@
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "ProgenyHealth LLC",
+  "title": "QA Manager - Software Development",
+  "domain": "healthcare payor and provider systems",
+  "tools": [
+   "Selenium",
+   "Playwright",
+   "Azure DevOps",
+   "Jenkins",
+   "GitHub Actions",
+   "GitLab CI",
+   "JMeter",
+   "LoadRunner",
+   "Azure",
+   "AWS",
+   "GCP",
+   "Claude Code",
+   "GitHub Copilot"
+  ],
+  "must": [
+   "test automation frameworks",
+   "regression testing",
+   "AI-driven testing tools",
+   "CI/CD tools",
+   "Selenium",
+   "Playwright",
+   "Azure DevOps",
+   "Jenkins",
+   "GitHub Actions",
+   "GitLab CI",
+   "Agile/Scrum methodologies"
+  ],
+  "nice": [
+   "performance testing tools",
+   "JMeter",
+   "LoadRunner",
+   "security testing practices",
+   "cloud-based testing infrastructure",
+   "Azure",
+   "AWS",
+   "GCP",
+   "Claude Code",
+   "GitHub Copilot",
+   "GPT-based tools"
+  ],
+  "requirements": [
+   "8+ years of experience in software QA, with 3+ years in a QA management or leadership role",
+   "Experience with healthcare payor and provider domain (claims, eligibility, EDI, EHR/EMR, or related domains) is a big plus",
+   "Demonstrated success in leading a transformation from manual to automated testing at an organizational or team level",
+   "Strong hands-on experience with test automation frameworks and tools (e.g., Selenium, Playwright, or similar)",
+   "Working knowledge of AI-driven testing tools and how to apply them to real-world QA challenges",
+   "Experience with CI/CD tools (Azure DevOps, Jenkins, GitHub Actions, GitLab CI, etc.)",
+   "Solid understanding of SDLC, Agile/Scrum methodologies, and QA best practices",
+   "Excellent communication skills, with the ability to work across technical and business/clinical stakeholders",
+   "Experience managing global/distributed QA teams across multiple time zones",
+   "Continued hands-on coding/scripting ability in automation (not purely managerial)",
+   "Familiarity with performance testing tools (JMeter, LoadRunner) and security testing practices",
+   "Knowledge of cloud platforms (Azure (preferred), AWS, GCP) and cloud-based testing infrastructure",
+   "Certifications such as ISTQB, CSTE, or Certified Scrum Master (CSM)",
+   "Hands-on experience using AI-assisted development tools such as Claude Code, GitHub Copilot, or GPT-based tools for test generation, code review, or workflow automation"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Quality strategy",
+    "terms": [
+     "quality strategy",
+     "regression testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation transformation",
+    "terms": [
+     "automation-first practices",
+     "test automation frameworks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Hands-on automation scripting",
+    "terms": [
+     "automated test scripts",
+     "review automation code"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-powered testing tools",
+    "terms": [
+     "AI-powered testing tools",
+     "AI-assisted test generation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD testing pipelines",
+    "terms": [
+     "CI/CD-integrated testing pipelines",
+     "continuous testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regulatory compliance testing",
+    "terms": [
+     "HIPAA",
+     "HITRUST"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "QA team leadership",
+    "terms": [
+     "QA team",
+     "mentor"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Interoperability validation",
+    "terms": [
+     "HL7",
+     "FHIR",
+     "X12 EDI"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Payor workflow testing",
+    "terms": [
+     "EDI transactions",
+     "claims processing",
+     "eligibility"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Release governance",
+    "terms": [
+     "release governance",
+     "UAT cycles",
+     "acceptance criteria"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "QA metrics reporting",
+    "terms": [
+     "QA metrics and KPIs"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Risk-based testing",
+    "terms": [
+     "risk-based testing"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Own the overall quality strategy for software development",
+   "Lead the transformation of QA teams from manual-heavy testing to scalable, automation-first practices",
+   "Design and implement test automation frameworks and strategy across web, API, and backend systems",
+   "Establish CI/CD-integrated testing pipelines to enable continuous testing and faster release cycles",
+   "Lead, mentor, and grow a QA team",
+   "Evaluate, pilot, and integrate AI-powered testing tools",
+   "Remain hands-on: build and troubleshoot automated test scripts, review automation code, and set technical standards for the team",
+   "Drive release governance and readiness across the QA function",
+   "Ensure test strategies account for HIPAA, HITRUST, and other regulatory/compliance requirements"
+  ]
+ },
+ "needsFull": true
 }

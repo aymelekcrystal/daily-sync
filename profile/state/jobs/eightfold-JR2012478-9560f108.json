@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR2012478",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "eightfold:JR2012478",
   "ats": "eightfold",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:05:09.031Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/eightfold_JR2012478/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Partner with architecture and RTL teams to specify propertie...\" copies words from the posting (\"rtl teams to specify properties\"), describe the same work in your own words",
+   "Allstate: \"Drafted property templates and loged parsing helpers with Gi...\" says nearly the same thing as \"Draft SVA properties and flow script code, then review each generated ...\"",
+   "Teladoc: \"Draft SVA properties and flow script code, then review each ...\" replace this bullet with one that shows a key posting requirement not covered yet: Scripting for flow automation (key words, natural wording allowed: scripting skills, flow automation), described as real QA work in your own words",
+   "posting items not shown: Scripting for flow automation"
+  ]
+ }
 }

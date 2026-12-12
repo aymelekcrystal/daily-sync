@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ayahealthcare:8411765",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:ayahealthcare:8411765",
   "ats": "greenhouse",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:06:11.900Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_ayahealthcare_8411765/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Integrated regression suites for the AI claims summary tool ...\" repeats the phrase \"ai claims summary\"",
+   "summary copies words from the posting (\"7 years of experience in software quality\"), say it in her own words"
+  ]
+ }
 }

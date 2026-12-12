@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.amd.com:105665",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:careers.amd.com:105665",
   "ats": "jibe",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:11:40.245Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_careers_amd_com_105665/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Develop GPU applications in C with CUDA and ROCm to run func...\" copies words from the posting (\"functional and performance validation of ai\"), describe the same work in your own words",
+   "Allstate: \"Automated regression checks for an AI claims document summar...\" repeats the phrase \"on simulated hardware\"",
+   "summary copies words from the posting (\"rack scale virtual platform validation engineer\"), say it in her own words"
+  ]
+ }
 }

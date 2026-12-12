@@ -1,6 +1,6 @@
 {
  "id": "icims:careers-mercuryinsurance.icims.com:7551",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "icims:careers-mercuryinsurance.icims.com:7551",
   "ats": "icims",
@@ -24,6 +24,24 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:08:56.895Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/icims_careers-mercuryinsurance_icims_com_7551/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Create JMeter performance tests for telehealth visit booking...\" glues a test type onto a tool name (\"JMeter performance tests\"), say what was tested instead",
+   "Teladoc: \"Integrate automated suites into the build process of existin...\" does not relate to the posting",
+   "Allstate: \"Applied risk based regression prioritization to sequence Sel...\" does not relate to the posting",
+   "Allstate: \"Connected smoke and regression suites to existing CI/CD pipe...\" repeats the phrase \"test execution results\"",
+   "Allstate: \"Wrote API tests in Karate for policy and claims web services...\" does not relate to the posting",
+   "summary reads like a cover letter (\"I\")"
+  ]
+ }
 }

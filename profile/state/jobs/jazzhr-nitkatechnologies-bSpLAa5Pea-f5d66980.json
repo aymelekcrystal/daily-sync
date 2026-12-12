@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:nitkatechnologies:bSpLAa5Pea",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:nitkatechnologies:bSpLAa5Pea",
   "ats": "jazzhr",
@@ -25,6 +25,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:11:51.674Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_nitkatechnologies_bSpLAa5Pea/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Maintain AI powered self healing locators and review AI gene...\" does not relate to the posting",
+   "Pendo: \"Analyzed requirements to write QA strategies and tested plan...\" copies words from the posting (\"risk based test selection to\"), describe the same work in your own words",
+   "Allstate: \"Tested web services and backend integration with REST Assure...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"test automation across ui api and integration testing\"), say it in her own words"
+  ]
+ }
 }

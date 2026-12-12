@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-2d8c9aae5231fad8",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-2d8c9aae5231fad8",
   "ats": "indeed",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:08:36.588Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-2d8c9aae5231fad8/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Ran smoke and regression suites in existing Jenkins build pi...\" CI/CD must be integrating tests into existing pipelines, not building pipelines",
+   "summary repeats the verb \"tests\"",
+   "summary reads like a cover letter (\"I\")"
+  ]
+ }
 }

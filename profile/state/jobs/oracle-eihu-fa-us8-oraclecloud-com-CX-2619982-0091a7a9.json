@@ -27,5 +27,198 @@
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Eihu",
+  "title": "Software Testing Senior (CPAC)",
+  "domain": "information systems products and services",
+  "tools": [
+   "Jenkins",
+   "GitHub Actions",
+   "Git",
+   "SVN",
+   "JMeter",
+   "Gatling",
+   "Java",
+   "Python",
+   "C#",
+   "JavaScript",
+   "JIRA",
+   "Bugzilla",
+   "AWS",
+   "Azure"
+  ],
+  "must": [
+   "test plans",
+   "test cases",
+   "test scripts",
+   "test procedures",
+   "manual testing",
+   "automated testing",
+   "Agile/Scrum methodologies",
+   "Software Development Life Cycle",
+   "CI/CD tools",
+   "version control systems",
+   "performance testing",
+   "defect tracking and management tools",
+   "security testing practices",
+   "functional testing",
+   "regression testing",
+   "integration testing",
+   "system testing",
+   "usability testing",
+   "UAT",
+   "risk-based testing",
+   "exploratory testing",
+   "context-driven testing",
+   "test management tools",
+   "DevOps practices",
+   "test reviews",
+   "testing COTS products"
+  ],
+  "nice": [
+   "cloud-based testing platforms",
+   "AWS",
+   "Azure"
+  ],
+  "requirements": [
+   "Proficiency in writing and executing test cases, test scripts, and test plans.",
+   "Experience in both manual and automated testing.",
+   "Experience with Agile/Scrum methodologies and understanding of the Software Development Life Cycle (SDLC).",
+   "Knowledge of different types of testing, including functional, regression, integration, system, usability, and UAT.",
+   "Bachelors and ten (10) years or more experience in Computer Science, Information Technology, Engineering, or a related field; or 18 years of experience can be substituted for degree; or Masters and three (3) years or more experience",
+   "Proven track record of working on complex software projects and ensuring high-quality deliverables.",
+   "Familiarity with continuous integration/continuous deployment (CI/CD) tools (e.g., Jenkins, GitHub Actions).",
+   "Familiarity with version control systems (e.g., Git, SVN).",
+   "Understanding of performance testing and tools (e.g., JMeter, Gatling).",
+   "Familiarity in languages such as Java, Python, C# or JavaScript.",
+   "Experience with defect tracking and management tools (e.g., JIRA, Bugzilla).",
+   "Experience in testing COTS products.",
+   "Understanding of security testing practices and tools.",
+   "Excellent analytical and problem-solving skills.",
+   "Strong communication and collaboration abilities.",
+   "Ability to work independently and as part of a team.",
+   "Attention to detail and commitment to delivering high-quality work.",
+   "Ability to prioritize multiple tasks and meet deadlines.",
+   "Ability to understand business requirements and translate them into effective test scenarios.",
+   "Experience with test management tools",
+   "Knowledge of DevOps practices and tools.",
+   "Ability to conduct test reviews and provide constructive feedback.",
+   "Strong understanding of risk-based testing, exploratory testing, and context-driven testing.",
+   "Familiarity with cloud-based testing platforms (e.g., AWS, Azure) is a plus.",
+   "Advanced certifications in testing or quality assurance (e.g., ISTQB, CSTE, CSQA) are preferred.",
+   "US Citizenship with the ability to obtain and maintain a Public Trust clearance"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test plans and test cases",
+    "terms": [
+     "test plans",
+     "test cases",
+     "test scripts"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test execution and defect reporting",
+    "terms": [
+     "freedom from defects",
+     "test results"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Problem resolution and open issues",
+    "terms": [
+     "open issues",
+     "problem resolution"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Manual and automated testing",
+    "terms": [
+     "manual and automated testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Risk-based and exploratory testing",
+    "terms": [
+     "risk-based testing",
+     "exploratory testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Verification activities",
+    "terms": [
+     "verification activities",
+     "work products"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test metrics and reporting",
+    "terms": [
+     "test metrics",
+     "reporting"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Stakeholder walk throughs",
+    "terms": [
+     "walk through",
+     "test case/script"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agile/Scrum and SDLC",
+    "terms": [
+     "Agile/Scrum methodologies",
+     "Software Development Life Cycle"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "CI/CD and DevOps",
+    "terms": [
+     "CI/CD tools",
+     "DevOps practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Performance and security testing",
+    "terms": [
+     "performance testing",
+     "security testing practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Defect tracking tools",
+    "terms": [
+     "defect tracking and management tools"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Develops and executes test plans, test cases, and test procedures",
+   "Writes test cases and scripts and identifies data for test scenarios",
+   "Performs and leads tests of software and/or IT systems",
+   "Performs verification activities on work products",
+   "Documents and communicates test results",
+   "Documents and works to resolve all complex problems",
+   "Creates daily test metrics and reporting",
+   "Conducts a walk through on test case/script",
+   "Reports progress on problem resolution to management",
+   "Devises improvements to current procedures"
+  ]
+ },
+ "needsFull": true
 }

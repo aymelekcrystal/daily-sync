@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR2027898",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "eightfold:JR2027898",
   "ats": "eightfold",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:05:52.447Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/eightfold_JR2027898/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Drafted Karate scenarios and step definitions for policy ser...\" does not relate to the posting",
+   "Allstate: \"Integrated smoke and regression suites into existing CI/CD p...\" does not relate to the posting"
+  ]
+ }
 }

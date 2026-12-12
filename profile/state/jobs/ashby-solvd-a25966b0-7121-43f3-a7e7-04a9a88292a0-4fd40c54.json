@@ -1,6 +1,6 @@
 {
  "id": "ashby:solvd:a25966b0-7121-43f3-a7e7-04a9a88292a0",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:solvd:a25966b0-7121-43f3-a7e7-04a9a88292a0",
   "ats": "ashby",
@@ -26,6 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:03:44.856Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_solvd_a25966b0-7121-43f3-a7e7-04a9a88292a0/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Script full user journeys through telehealth web and mobile ...\" copies words from the posting (\"resilient locators and web first assertions running across chromium firefox\"), describe the same work in your own words",
+   "Allstate: \"Integrated smoke and regression tests in the CI/CD pipelines...\" repeats the phrase \"ci cd pipelines\"",
+   "Pendo: \"Automated TypeScript browser tests with Playwright and custo...\" \"playwright\" already appears in two other bullets",
+   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, test cases",
+   "summary copies words from the posting (\"for web and mobile applications\"), say it in her own words"
+  ]
+ }
 }

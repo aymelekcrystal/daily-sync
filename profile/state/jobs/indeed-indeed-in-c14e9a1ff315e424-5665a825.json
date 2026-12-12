@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-c14e9a1ff315e424",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-c14e9a1ff315e424",
   "ats": "indeed",
@@ -26,6 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:11:16.368Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-c14e9a1ff315e424/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Applied gdb, core dumps and logs for debugging and fault fin...\" copies words from the posting (\"for debugging and fault finding\"), describe the same work in your own words",
+   "Pendo: \"Analyzed requirements and API specifications for analytics a...\" \"jira\" already appears in two other bullets",
+   "Allstate: \"Drafted Playwright test code for quoting workflows with GitH...\" replace this bullet with one that shows a key posting requirement not covered yet: API and RESTful testing (key words, natural wording allowed: API/RESTful service testing), described as real QA work in your own words",
+   "Teladoc: \"Create k6 load test scripts for visit scheduling and messagi...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: API and RESTful testing"
+  ]
+ }
 }

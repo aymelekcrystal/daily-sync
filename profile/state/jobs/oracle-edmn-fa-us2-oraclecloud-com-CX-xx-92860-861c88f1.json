@@ -27,5 +27,198 @@
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Edmn",
+  "title": "Senior QA Automation Engineer - C++",
+  "domain": "digital platforms",
+  "tools": [
+   "C++",
+   "Qt",
+   "Jenkins",
+   "GitLab CI/CD",
+   "k6",
+   "Jira",
+   "Zephyr",
+   "Kubernetes",
+   "Docker",
+   "Azure",
+   "AWS",
+   "javascript",
+   "Java",
+   "Scala",
+   "iOS",
+   "Android",
+   "Kiro",
+   "Amazon Bedrock"
+  ],
+  "must": [
+   "automation frameworks",
+   "API/RESTful service testing",
+   "UI testing",
+   "automation strategy development",
+   "risk-based testing",
+   "C++",
+   "CI/CD practices",
+   "Qt framework",
+   "Jenkins",
+   "GitLab CI/CD",
+   "core networking concepts",
+   "network traffic analytics tools",
+   "Kubernetes",
+   "Docker"
+  ],
+  "nice": [
+   "mobile (iOS/Android) automation",
+   "virtual mobile device providers",
+   "message queue-based systems",
+   "observability tooling",
+   "devops tooling",
+   "AI-assisted and spec-driven development",
+   "managed foundation model services",
+   "prompt engineering",
+   "guardrails",
+   "AI agents",
+   "Responsible AI",
+   "Kiro",
+   "Amazon Bedrock"
+  ],
+  "requirements": [
+   "5+ years of progressive experience as a QA Automation Engineer or SDET in an Agile environment, including demonstrated technical leadership.",
+   "Expertise in API/RESTful service testing, risk-based testing approaches, and automation strategy development",
+   "Proficiency in automation frameworks for API and UI testing, with experience in mobile (iOS/Android) automation preferred.",
+   "Deep understanding of CI/CD practices and experience with Jenkins or GitLab CI/CD",
+   "Ability to use C++ ecosystem for debugging and fault finding",
+   "Familiarity with Qt framework",
+   "Understanding of core networking concepts",
+   "Experience in using network traffic analytics tools",
+   "Experience in performance and load testing suites using tools like k6",
+   "Familiarity with issue-tracking tools such as Jira and strong organizational skills for documenting and managing test cases in tools such as Zephyr",
+   "Experience testing in cloud-native environments, with exposure to Kubernetes, Docker, and Azure/AWS",
+   "Strong coding Skills in C++ preferred. (Or demonstrated ability to learn quickly).",
+   "Experience interfacing with virtual mobile device providers for automation purposes is desired",
+   "Exposure to message queue-based systems, devops tooling and observability tooling.",
+   "Basic understanding of javascript, Java, Scala or at least one other language to support engineering collaboration."
+  ],
+  "alternatives": [
+   [
+    "Jenkins",
+    "GitLab CI/CD"
+   ],
+   [
+    "javascript",
+    "Java",
+    "Scala"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Quality ownership and signoff",
+    "terms": [
+     "quality signoff",
+     "end-to-end validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test strategy and planning",
+    "terms": [
+     "test strategies",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API and mobile automation frameworks",
+    "terms": [
+     "automation frameworks",
+     "testing APIs",
+     "mobile applications"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Non-functional and load testing",
+    "terms": [
+     "non-functional testing",
+     "load testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD test pipelines",
+    "terms": [
+     "test pipelines",
+     "CI/CD workflows"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "C++ debugging and fault finding",
+    "terms": [
+     "C++ ecosystem",
+     "debugging and fault finding"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Networking and traffic analysis",
+    "terms": [
+     "core networking concepts",
+     "network traffic analytics tools"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test suite maintenance",
+    "terms": [
+     "test suite",
+     "framework performance"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Coaching developers",
+    "terms": [
+     "unit and integration testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Risk and coverage gaps",
+    "terms": [
+     "automation coverage",
+     "testing best practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cloud-native testing",
+    "terms": [
+     "cloud-native environments",
+     "Kubernetes"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test case management",
+    "terms": [
+     "test cases",
+     "Zephyr"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Be the quality champion for your team",
+   "Craft in-depth test plans",
+   "maintain robust automation frameworks",
+   "Drive non-functional testing (NFT)",
+   "manage load testing for large features",
+   "Build, maintain, and optimize test pipelines within CI/CD workflows",
+   "Be the owner of your test suite",
+   "Coach developers on unit and integration testing"
+  ]
+ },
+ "needsFull": true
 }

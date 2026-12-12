@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:zetaglobal:6290630004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:zetaglobal:6290630004",
   "ats": "greenhouse",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:08:00.307Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_zetaglobal_6290630004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Developed Playwright scripts that connect UI steps, service ...\" repeats the phrase \"ci cd pipelines\"",
+   "Affirm: \"Performed regression testing on payment and loan workflows a...\" repeats the phrase \"payment and loan\"",
+   "summary copies words from the posting (\"product engineering and data science\"), say it in her own words"
+  ]
+ }
 }

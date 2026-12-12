@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:servbeyond:214",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "bamboohr:servbeyond:214",
   "ats": "bamboohr",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T09:02:40.668Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/bamboohr_servbeyond_214/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Diagnose flaky tests by reviewing traces, timing, locators a...\" does not relate to the posting",
+   "Affirm: \"Created functional and cross browser test cases for customer...\" repeats the phrase \"each case to\""
+  ]
+ }
 }
