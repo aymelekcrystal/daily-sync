@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:neopollard:fk0zavc",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "recruiterbox:neopollard:fk0zavc",
   "ats": "recruiterbox",
@@ -24,162 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:02:45.761Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Neopollard",
-  "title": "iGaming QA Analyst – Temporary Position",
-  "domain": "iLottery and iGaming games",
-  "tools": [
-   "Selenium",
-   "Playwright",
-   "Cypress",
-   "Appium",
-   "iOS",
-   "Android"
-  ],
-  "must": [
-   "game testing",
-   "test plans",
-   "test case creation",
-   "automated regression",
-   "QA processes",
-   "bug reporting",
-   "UAT",
-   "Selenium",
-   "Playwright",
-   "Cypress",
-   "Appium"
-  ],
-  "nice": [
-   "automation testing tools",
-   "scripting experience"
-  ],
-  "requirements": [
-   "BA/BS in a quantitative discipline –Information Technology or Business degree preferred or years of experience in lieu of degree",
-   "3+ years previous experience in game testing, ideally in the online gaming or iGaming space.",
-   "Strong understanding of QA processes, test case creation, and bug reporting.",
-   "Hands-on experience testing across multiple devices and platforms (desktop, mobile browsers, native apps).",
-   "An eye for detail and a passion for playing and analyzing games.",
-   "Ability to work independently and prioritize effectively in a fast-paced environment.",
-   "Familiarity with casino games (e.g., slots, blackjack, roulette) is a strong plus.",
-   "Bonus: Knowledge of automation testing tools or scripting experience.",
-   "This position is open to candidates residing in the following U.S. states: Colorado, Illinois, Indiana, Kansas, Massachusetts, Michigan, Minnesota, North Carolina, New Jersey, New Mexico, Ohio, Rhode Island, and Virginia."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Functional and performance testing",
-    "terms": [
-     "functionality",
-     "usability",
-     "performance"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Bug identification",
-    "terms": [
-     "bugs",
-     "glitches",
-     "inconsistencies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and test cases",
-    "terms": [
-     "test plans",
-     "test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test documentation",
-    "terms": [
-     "test documentation",
-     "UAT/Production"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated regression and functional tests",
-    "terms": [
-     "automated regression",
-     "functional test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Manual-to-automated conversion",
-    "terms": [
-     "high-yield manual test cases",
-     "reusable automated tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Multi-device and platform testing",
-    "terms": [
-     "multiple devices and platforms",
-     "native apps"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA process knowledge",
-    "terms": [
-     "QA processes",
-     "test case creation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Fix and release validation",
-    "terms": [
-     "Validate fixes",
-     "staging",
-     "production environments"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "UAT collaboration with Product",
-    "terms": [
-     "UAT scenarios",
-     "acceptance criteria"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Go-live and post-implementation testing",
-    "terms": [
-     "go-live activities",
-     "post-implementation testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Online game testing background",
-    "terms": [
-     "game testing",
-     "online gaming"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Test and verify the functionality, usability and performance of casino and online games",
-   "Identify bugs, glitches, or inconsistencies in gameplay, UI/UX, and game logic",
-   "Create, execute, and maintain comprehensive test plans and test cases",
-   "Write, maintain, and execute automated regression and functional test scripts",
-   "Identify high-yield manual test cases and convert them into stable, reusable automated tests",
-   "Validate fixes and game updates in both staging and production environments",
-   "Provide detailed test documentation on UAT/Production",
-   "Collaborate with internal teams, including Product to define UAT scenarios and acceptance criteria",
-   "Support go-live activities and post-implementation testing",
-   "Manage connection requests for UAT/Production and go-live logistics"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/recruiterbox_neopollard_fk0zavc/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual-to-automated conversion (key words, natural wording allowed: reusable automated tests), described as real QA work in your own words",
+   "summary copies words from the posting (\"test plans and test cases\"), say it in her own words",
+   "posting items not shown: Manual-to-automated conversion, QA process knowledge"
   ]
- },
- "needsFull": true
+ }
 }

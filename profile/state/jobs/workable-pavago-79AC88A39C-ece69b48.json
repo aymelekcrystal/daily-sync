@@ -1,6 +1,6 @@
 {
  "id": "workable:pavago:79AC88A39C",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:pavago:79AC88A39C",
   "ats": "workable",
@@ -24,168 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:05:35.822Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "Pavago",
-  "title": "QA Automation Engineer",
-  "domain": "B2B SaaS products",
-  "tools": [
-   "Playwright",
-   "TypeScript",
-   "Cypress"
-  ],
-  "must": [
-   "Playwright",
-   "TypeScript",
-   "E2E automation frameworks",
-   "CI/CD pipelines",
-   "DOM interaction",
-   "Network requests",
-   "Asynchronous behavior",
-   "Diagnosing flaky tests"
-  ],
-  "nice": [
-   "automation infrastructure from scratch",
-   "test data management strategies",
-   "B2B SaaS products",
-   "multi-tenant systems",
-   "permissions testing",
-   "AI-assisted testing workflows"
-  ],
-  "requirements": [
-   "Strong proficiency in TypeScript",
-   "Hands-on experience with Playwright",
-   "Proven experience building and maintaining E2E automation frameworks",
-   "Experience integrating automated testing into CI/CD pipelines",
-   "Deep understanding of:",
-   "DOM interaction",
-   "Network requests",
-   "Asynchronous behavior",
-   "Diagnosing flaky tests",
-   "Strong debugging and troubleshooting skills",
-   "Excellent written and verbal English communication skills",
-   "Strong Cypress background is acceptable if willing to transition to Playwright",
-   "Experience building automation infrastructure from scratch",
-   "Strong understanding of test data management strategies",
-   "Experience testing B2B SaaS products or multi-tenant systems",
-   "Familiarity with role-based access and permissions testing",
-   "Exposure to AI-assisted testing workflows and automation tools",
-   "Experience working in fast-moving startup or product-led environments"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "End-to-end test automation",
-    "terms": [
-     "E2E automation coverage",
-     "Playwright",
-     "TypeScript"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression coverage",
-    "terms": [
-     "regression coverage",
-     "frontend and backend systems"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automation framework development",
-    "terms": [
-     "automation frameworks",
-     "critical product workflows"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Flaky test elimination",
-    "terms": [
-     "flaky tests",
-     "framework reliability"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Async, DOM and network diagnosis",
-    "terms": [
-     "asynchronous behavior",
-     "DOM interactions",
-     "network requests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Debugging and troubleshooting",
-    "terms": [
-     "debugging and troubleshooting skills"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD pipeline integration",
-    "terms": [
-     "CI/CD pipelines",
-     "continuous testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test execution performance",
-    "terms": [
-     "test execution performance",
-     "framework stability"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test data and environments",
-    "terms": [
-     "test data strategies",
-     "test environments"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Engineering collaboration",
-    "terms": [
-     "frontend and backend engineers",
-     "feature development"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Release validation and quality planning",
-    "terms": [
-     "release validation",
-     "quality planning"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "AI-assisted testing",
-    "terms": [
-     "AI tools",
-     "exploratory testing",
-     "edge-case discovery"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Build, maintain, and expand E2E automation coverage",
-   "Develop scalable and maintainable automation frameworks",
-   "Identify, troubleshoot, and eliminate flaky tests",
-   "Integrate automation suites into CI/CD pipelines",
-   "Ensure strong regression coverage across frontend and backend systems",
-   "Diagnose issues related to asynchronous behavior, DOM interactions, and network requests",
-   "Collaborate directly with frontend and backend engineers during feature development",
-   "Improve test execution performance and framework stability",
-   "Utilize AI tools to support exploratory testing and edge-case discovery",
-   "Maintain test data strategies and reliable test environments"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_pavago_79AC88A39C/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Debugged and troubleshot failing Selenium and Java tests by ...\" replace this bullet with one that shows a key posting requirement not covered yet: Debugging and troubleshooting (key words, natural wording allowed: debugging and troubleshooting skills), described as real QA work in your own words",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
+   "summary copies words from the posting (\"end to end test automation\"), say it in her own words",
+   "posting items not shown: Debugging and troubleshooting"
   ]
- },
- "needsFull": true
+ }
 }

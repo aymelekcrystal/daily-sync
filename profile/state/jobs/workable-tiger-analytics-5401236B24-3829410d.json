@@ -1,6 +1,6 @@
 {
  "id": "workable:tiger-analytics:5401236B24",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:tiger-analytics:5401236B24",
   "ats": "workable",
@@ -24,165 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:06:51.667Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Tiger Analytics Inc.",
-  "title": "Test Lead",
-  "domain": "AI services; data engineering and Power BI analytics",
-  "tools": [
-   "Databricks",
-   "Apache Spark",
-   "PySpark",
-   "SQL",
-   "Power BI",
-   "DAX",
-   "JIRA",
-   "Confluence",
-   "Microsoft Azure",
-   "Azure Data Factory"
-  ],
-  "must": [
-   "Databricks",
-   "PySpark",
-   "SQL",
-   "Power BI",
-   "Apache Spark",
-   "Medallion Architecture",
-   "DAX",
-   "JIRA",
-   "Confluence",
-   "Azure Data Factory",
-   "Microsoft Azure",
-   "Agile/Scrum",
-   "CI/CD test automation pipelines",
-   "RLS",
-   "release management",
-   "test estimation"
-  ],
-  "nice": [],
-  "requirements": [
-   "Proven experience as a Test Delivery Manager or QA Program Manager leading enterprise Data Warehouse, Big Data, and BI testing programs.",
-   "This role requires proven leadership in Agile/Scrum delivery management, risk and dependency mitigation, resource planning, vendor/stakeholder governance, and executive-level quality reporting using JIRA and automated QA dashboards.",
-   "Strong conceptual and architectural understanding of Databricks, Apache Spark, PySpark, SQL, and Medallion Architecture (Bronze, Silver, Gold).",
-   "Solid understanding of Power BI ecosystem validation, including semantic models, star/snowflake schemas, DAX measures, RLS, and Power BI Service governance.",
-   "Hands-on expertise in Agile/Scrum delivery at scale, release management, test estimation, capacity planning, and SLA/KPI governance.",
-   "Proficiency in JIRA, Confluence, and test management/reporting tools for executive dashboarding and defect lifecycle tracking.",
-   "Strong background in risk management, stakeholder communication, cross-functional dependency coordination, and RCA governance.",
-   "Familiarity with Microsoft Azure cloud services, Azure Data Factory/Databricks workflows, and CI/CD test automation pipelines.",
-   "Ability to evaluate and champion automated data reconciliation and BI validation frameworks to reduce regression cycle times."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "End-to-end QA delivery and release readiness",
-    "terms": [
-     "release readiness",
-     "QA delivery"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Delivery roadmaps and capacity planning",
-    "terms": [
-     "delivery roadmaps",
-     "capacity planning"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test metrics, quality gates and KPIs",
-    "terms": [
-     "quality gates",
-     "defect leakage KPIs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Validation lifecycles and source-to-target reconciliation",
-    "terms": [
-     "source-to-target reconciliation",
-     "data ingestion"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Medallion Architecture layer validation",
-    "terms": [
-     "Medallion Architecture",
-     "Bronze, Silver, Gold"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Power BI release readiness and sign-off",
-    "terms": [
-     "semantic models",
-     "DAX measures",
-     "RLS"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Delivery risk and dependency mitigation",
-    "terms": [
-     "risk and dependency mitigation",
-     "cross-functional dependency coordination"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Triage governance and RCA for defects",
-    "terms": [
-     "triage governance",
-     "Root Cause Analysis (RCA)"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation and CI/CD integration",
-    "terms": [
-     "test automation coverage",
-     "CI/CD pipeline integration"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile/Scrum delivery at scale",
-    "terms": [
-     "Agile/Scrum delivery at scale",
-     "release management"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Azure cloud and data workflows",
-    "terms": [
-     "Azure Data Factory",
-     "Microsoft Azure"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Mentoring and managing QA staff",
-    "terms": [
-     "Mentor and manage",
-     "QA Engineers"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Own end-to-end QA delivery, release readiness, and quality governance",
-   "Define and track QA delivery roadmaps",
-   "Establish program-level test metrics",
-   "Govern end-to-end validation lifecycles",
-   "Oversee Power BI release readiness",
-   "Proactively identify delivery risks",
-   "Lead triage governance for critical production and UAT defects",
-   "Drive continuous improvement in test automation coverage",
-   "Mentor and manage Test Leads and QA Engineers"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_tiger-analytics_5401236B24/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote tests for an AI policy search that retrieves documents...\" does not relate to the posting",
+   "Teladoc: \"Coordinate release management across parallel Agile teams by...\" Teladoc needs at least 4 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: SQL",
+   "summary copies words from the posting (\"data ingestion medallion architecture layers\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

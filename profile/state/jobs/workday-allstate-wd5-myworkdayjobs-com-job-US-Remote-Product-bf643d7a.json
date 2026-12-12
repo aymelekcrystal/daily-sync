@@ -1,6 +1,6 @@
 {
  "id": "workday:allstate.wd5.myworkdayjobs.com/job/US---Remote/Product-Engineer--Java--Observability---Test-Automation-_R36657",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:allstate.wd5.myworkdayjobs.com/job/US---Remote/Product-Engineer--Java--Observability---Test-Automation-_R36657",
   "ats": "workday",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:06:49.282Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_allstate_wd5_myworkdayjobs_com_job_US---Remote_Product-Engineer--Java--Observability---Test-Automation-_R36657/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Validated an AI claims assistant by building prompt sets wit...\" does not relate to the posting"
+  ]
+ }
 }

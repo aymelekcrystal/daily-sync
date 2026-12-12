@@ -1,6 +1,6 @@
 {
  "id": "rippling:reserv:d904fd62-332e-482a-aba1-10ec9f62a089",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:reserv:d904fd62-332e-482a-aba1-10ec9f62a089",
   "ats": "rippling",
@@ -24,148 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:03:53.474Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "Reserv",
-  "title": "Quality Assurance",
-  "domain": "insurtech claims automation",
-  "tools": [],
-  "must": [
-   "root cause analysis",
-   "target audits",
-   "quality assurance",
-   "quality review",
-   "regulatory requirements",
-   "hypothesis development"
-  ],
-  "nice": [
-   "data analysis tools",
-   "dashboards",
-   "AI/LLM tools"
-  ],
-  "requirements": [
-   "Claims Experience: 3-5+ years of claims adjusting experience across multiple lines of business",
-   "Technical Expertise: Strong understanding of exposures, coverage, and regulatory requirements",
-   "QA/Audit Background: Previous quality assurance, audit, or quality review experience",
-   "Analytical Skills: Demonstrated ability to identify patterns, trends, and root causes in complex data",
-   "Communication: Excellent written and verbal communication skills, comfortable presenting findings to leadership",
-   "Strategic Thinking: Ability to see both details and big picture; hypothesis development and problem-solving skills",
-   "Candidates must reside in an eligible U.S. state throughout employment.",
-   "Experience working across multiple client accounts or business units",
-   "Track record of identifying and resolving systemic operational issues",
-   "Client-facing or account management experience",
-   "Experience with data analysis tools and dashboards",
-   "Familiarity with AI/LLM tools in claims or quality processes"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Hypothesis-driven investigations",
-    "terms": [
-     "hypotheses",
-     "detailed audits"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Strategic target audits",
-    "terms": [
-     "target audits",
-     "strategic target audits"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Proactive issue identification",
-    "terms": [
-     "Proactive Issue Identification",
-     "systemic issues"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Root cause analysis",
-    "terms": [
-     "root cause investigations",
-     "action plans"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Pattern and trend analysis",
-    "terms": [
-     "patterns, trends, and root causes",
-     "complex data"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality assurance and audit background",
-    "terms": [
-     "quality assurance",
-     "quality review"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regulatory knowledge",
-    "terms": [
-     "regulatory requirements",
-     "exposures"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Strategic analysis reviews",
-    "terms": [
-     "deep-dive reviews",
-     "seasoned claims judgment"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Account partnership",
-    "terms": [
-     "account management calls",
-     "quality advisor"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Accountability and escalation",
-    "terms": [
-     "escalate",
-     "action plans"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Collaboration on escalated issues",
-    "terms": [
-     "escalated issues",
-     "systemic improvements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Presenting findings to leadership",
-    "terms": [
-     "presenting findings",
-     "leadership"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Hypothesis-Driven Investigations",
-   "Proactive Issue Identification",
-   "Root Cause Analysis",
-   "Strategic Analysis",
-   "Account Partnership",
-   "Accountability & Escalation",
-   "Collaboration"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_reserv_d904fd62-332e-482a-aba1-10ec9f62a089/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test hypotheses on where telehealth scheduling and intake de...\" does not relate to the posting",
+   "Teladoc: \"Analyze complex test run and defect data in Datadog dashboar...\" does not relate to the posting",
+   "Teladoc: \"Mentor QA engineers on automation design, debugging techniqu...\" does not relate to the posting; Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Tested an AI claims intake assistant with prompt based cases...\" does not relate to the posting",
+   "Allstate: \"Performed targeted manual quality review of complex claims s...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

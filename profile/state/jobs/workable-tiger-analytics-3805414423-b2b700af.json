@@ -1,6 +1,6 @@
 {
  "id": "workable:tiger-analytics:3805414423",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:tiger-analytics:3805414423",
   "ats": "workable",
@@ -25,6 +25,24 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:08:20.512Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_tiger-analytics_3805414423/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Create evaluation datasets and test scenarios for an AI assi...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Row-level security testing (key words, natural wording allowed: Row-Level Security (RLS)), described as real QA work in your own words",
+   "Teladoc: \"Test retrieval augmented generation for a clinician knowledg...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Root cause analysis and performance (key words, natural wording allowed: Root Cause Analysis (RCA), BI performance bottlenecks), described as real QA work in your own words",
+   "Allstate: \"Developed evaluation datasets of adjuster questions and poli...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Azure data platform experience (key words, natural wording allowed: Hadoop/Hive ecosystems), described as real QA work in your own words",
+   "Pendo: \"Tested Power BI dashboards for product analytics, running DA...\" \"databricks\" already appears in two other bullets; repeats the phrase \"running dax measure\"",
+   "summary does not reflect what the posting asks for, bring in: CI/CD integration, CI/CD pipelines, Root Cause Analysis",
+   "posting items not shown: Row-level security testing, Root cause analysis and performance, Azure data platform experience"
+  ]
+ }
 }

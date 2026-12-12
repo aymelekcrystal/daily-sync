@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:testlio:8410174",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:testlio:8410174",
   "ats": "greenhouse",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:03:04.539Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_testlio_8410174/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Verify upcoming visits appear in the patient calendar right ...\" replace this bullet with one that shows a key posting requirement not covered yet: Physical cable box setup (key words, natural wording allowed: physical cable TV box, connected to your television), described as real QA work in your own words",
+   "posting items not shown: Physical cable box setup"
+  ]
+ }
 }

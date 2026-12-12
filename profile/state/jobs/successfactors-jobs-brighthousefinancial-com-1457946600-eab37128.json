@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.brighthousefinancial.com:1457946600",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:jobs.brighthousefinancial.com:1457946600",
   "ats": "successfactors",
@@ -26,166 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:04:19.946Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "BrightHouseFinancial",
-  "title": "QMO Test Engineer (Charlotte, NC (Hybrid) or Remote)",
-  "domain": "financial services: annuities and life insurance",
-  "tools": [
-   "Java",
-   "Python",
-   "Pyspark",
-   "Databricks",
-   "SQL",
-   "Azure data platforms",
-   "Azure DevOps",
-   "JIRA",
-   "Zephyr"
-  ],
-  "must": [
-   "test plans",
-   "message streams",
-   "complex SQL",
-   "ETL components",
-   "web services",
-   "big data solutions",
-   "test automation",
-   "automation framework",
-   "CI/CD and DevOps model",
-   "test case design",
-   "test planning",
-   "defect tracking",
-   "Java",
-   "Python",
-   "Pyspark",
-   "Databricks",
-   "Azure data platforms",
-   "Azure DevOps",
-   "JIRA",
-   "Zephyr"
-  ],
-  "nice": [],
-  "requirements": [
-   "This position requires an individual with strong knowledge in testing of ETL, webservices, message streams and data & analytics concepts.",
-   "Experience in developing test plans to support transformation programs in data & analytics.",
-   "Hands on experience in testing of ETL components, web services and big data solutions.",
-   "Experience in writing complex SQL.",
-   "Experienced in these technologies – Java, Python, Pyspark, Databricks and Azure data platforms.",
-   "Experienced in test automation and building automation framework.",
-   "Experienced in executing tests in a CI/CD and DevOps model.",
-   "Good understanding and prior experience of software development and QA life cycle processes (including test planning, test case design, execution, defect tracking and reporting).",
-   "Good knowledge of tools such as Azure DevOps, JIRA, Zephyr.",
-   "3-5 years of experience in a technology organization (preferably in financial services industry) with a focus on test engineering.",
-   "This position requires a good understanding of key IT disciplines (architecture, BSA, data integration, Service Management, Vendor Management) and must have a keen ability to work within a matrix of technical leaders, business leaders and stakeholders.",
-   "Excellent communication skills to collaborate with system integration teams, IT Solution Owners, and other stakeholders."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test planning and strategy",
-    "terms": [
-     "test plans",
-     "test planning"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case creation and defect logging",
-    "terms": [
-     "Test cases",
-     "log and review defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Evidence capture",
-    "terms": [
-     "capture evidence"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "ETL, web services and big data testing",
-    "terms": [
-     "ETL components",
-     "web services",
-     "big data solutions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation and CI/CD",
-    "terms": [
-     "test automation",
-     "CI/CD and DevOps model"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA metrics and best practices",
-    "terms": [
-     "establishing metrics",
-     "applying industry best practices"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Release QA coordination",
-    "terms": [
-     "QA aspects of releases",
-     "coordinating QA resources"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "UAT with business partners",
-    "terms": [
-     "UAT",
-     "business partners"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Change impact and mitigation",
-    "terms": [
-     "mitigation plans",
-     "potential impact of change"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Issue analysis",
-    "terms": [
-     "issue analysis"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Agile and waterfall delivery",
-    "terms": [
-     "agile and waterfall methods"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Traceability across delivery",
-    "terms": [
-     "traceability"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "creation and successful execution of test plans",
-   "Develop Test Design, create and execute Test cases",
-   "log and review defects found and capture evidence",
-   "Oversee all aspects of quality assurance",
-   "Act as a point of contact for all QA aspects of releases",
-   "Work with key stakeholders including business partners during UAT",
-   "Understand the potential impact of change",
-   "performing issue analysis"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_jobs_brighthousefinancial_com_1457946600/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky failures in suites running through existin...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Evidence capture (key words, natural wording allowed: capture evidence), described as real QA work in your own words",
+   "Allstate: \"Investigated failed policy service calls by comparing reques...\" does not relate to the posting",
+   "summary does not reflect what the posting asks for, bring in: test automation, test planning, defect tracking",
+   "must haves not in Teladoc/Allstate bullets: Azure DevOps",
+   "posting items not shown: Evidence capture"
   ]
- },
- "needsFull": true
+ }
 }

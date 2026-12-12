@@ -1,6 +1,6 @@
 {
  "id": "oracle:egua.fa.us2.oraclecloud.com|CX_1:27174",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:egua.fa.us2.oraclecloud.com|CX_1:27174",
   "ats": "oracle",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:03:33.320Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_egua_fa_us2_oraclecloud_com_CX_1_27174/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"web application qa analyst with\"), say it in her own words"
+  ]
+ }
 }

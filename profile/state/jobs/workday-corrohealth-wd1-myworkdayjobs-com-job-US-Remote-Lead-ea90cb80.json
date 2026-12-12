@@ -1,6 +1,6 @@
 {
  "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
   "ats": "workday",
@@ -26,6 +26,17 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:07:06.966Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_corrohealth_wd1_myworkdayjobs_com_job_US---Remote_Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

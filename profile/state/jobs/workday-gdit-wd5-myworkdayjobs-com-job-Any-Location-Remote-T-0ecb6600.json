@@ -27,5 +27,175 @@
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "GD Information Technology, Inc.",
+  "title": "Test Engineer Senior",
+  "domain": "Federal health claims processing (CMS ClaimsCore Integrations)",
+  "tools": [
+   "PostgreSQL",
+   "Java",
+   "Python",
+   "Quality Center (QC)/ALM",
+   "Jira",
+   "TestRail",
+   "HIGLAS"
+  ],
+  "must": [
+   "manual testing",
+   "automated test scripts",
+   "functional and system testing",
+   "test planning",
+   "defect management",
+   "test reporting",
+   "issue triage",
+   "data validation",
+   "source-to-target mapping",
+   "data conversion",
+   "test documentation",
+   "requirements traceability matrices",
+   "reconciliation",
+   "PostgreSQL"
+  ],
+  "nice": [
+   "automation testing",
+   "Java",
+   "Python",
+   "Quality Center (QC)/ALM",
+   "Jira",
+   "TestRail",
+   "HIGLAS",
+   "AI tools"
+  ],
+  "requirements": [
+   "8+ years of manual testing experience, including functional and system testing, test planning, execution, defect management, test reporting, and issue triage in collaboration with SMEs and technical teams, preferably supporting CMS or other Federal Health applications.",
+   "2+ years of experience designing, developing, and executing automated test scripts for web applications and APIs using industry-standard automation tools and frameworks.",
+   "1+ year of experience with PostgreSQL or other database platforms, performing data conversion, source-to-target mapping, and data validation.",
+   "Experience creating and maintaining test documentation, including test scripts, requirements traceability matrices, source-to-target mapping validation, and reconciliation activities to ensure data integrity and integration accuracy.",
+   "Bachelors degree, technical training, certification or equivalent practical experience.",
+   "Strong analytical and communication skills, with experience collaborating with SMEs and technical teams to research, analyze, and resolve issues.",
+   "Ability to obtain a CMS Public Trust clearance and meet the requirement of living in the United States for at least three of the last five years.",
+   "Work visa sponsorship will not be provided.",
+   "Experience with CMS systems, including Medicare Part A, Part B, DME, provider enrollment, claims processing, HIGLAS or other CMS financial management systems.",
+   "Experience with automation testing using Java or Python based frameworks, including the design, development, and execution of automated test scripts for web and API applications.",
+   "Experience using test management and defect tracking tools such as Quality Center (QC)/ALM, Jira, TestRail, or equivalent tools for test planning, execution, defect tracking, and reporting.",
+   "Proficiency in leveraging AI tools to enhance analysis, problem-solving, testing, and documentation activities.",
+   "Strong organizational skills with the ability to prioritize competing assignments, adapt to changing priorities, and deliver high-quality results within established deadlines."
+  ],
+  "alternatives": [
+   [
+    "Java",
+    "Python"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test planning, execution and defect management",
+    "terms": [
+     "test planning",
+     "defect management",
+     "issue triage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated test scripts for web and APIs",
+    "terms": [
+     "automated test scripts",
+     "web applications and APIs"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data validation and data conversion",
+    "terms": [
+     "data validation",
+     "data conversion",
+     "source-to-target mapping"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test documentation and traceability",
+    "terms": [
+     "test documentation",
+     "requirements traceability matrices"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Reconciliation for data integrity",
+    "terms": [
+     "reconciliation",
+     "data integrity"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "PostgreSQL database experience",
+    "terms": [
+     "PostgreSQL"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Collaboration with SMEs and technical teams",
+    "terms": [
+     "SMEs",
+     "technical teams"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test reporting",
+    "terms": [
+     "test reporting"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Automation with Java or Python frameworks",
+    "terms": [
+     "Java or Python based frameworks",
+     "automation testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test management and defect tracking tools",
+    "terms": [
+     "Quality Center (QC)/ALM",
+     "Jira",
+     "TestRail"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "AI tools for analysis and testing",
+    "terms": [
+     "AI tools"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "CMS systems experience",
+    "terms": [
+     "CMS systems",
+     "claims processing"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "testing for the ClaimsCore Integrations",
+   "analysis",
+   "data validation",
+   "collaboration with SMEs, technical teams, and stakeholders",
+   "issue triage in collaboration with SMEs and technical teams",
+   "test planning, execution, defect management",
+   "test reporting",
+   "test documentation"
+  ]
+ },
+ "needsFull": true
 }

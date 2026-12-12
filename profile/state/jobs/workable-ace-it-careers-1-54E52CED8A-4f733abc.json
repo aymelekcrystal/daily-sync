@@ -25,5 +25,136 @@
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Ace IT Careers",
+  "title": "Junior QA Analyst",
+  "domain": "manual software testing and application support",
+  "tools": [
+   "Jira"
+  ],
+  "must": [
+   "manual testing",
+   "manual software testing",
+   "defect reporting",
+   "test cases",
+   "expected results",
+   "regression tests",
+   "test scenarios",
+   "test execution records"
+  ],
+  "nice": [
+   "Jira",
+   "Agile teams",
+   "software development lifecycle"
+  ],
+  "requirements": [
+   "Foundational knowledge of manual testing, including test cases, expected results, and defect reporting.",
+   "Ability to reproduce a software issue and explain what happened in clear, concise writing.",
+   "Attention to detail and the ability to collaborate with technical and nontechnical teammates.",
+   "Up to one year of QA, software testing, or application support experience. Coursework, internships, and personal projects are welcome.",
+   "Familiarity with Jira or another issue tracker, Agile teams, or the software development lifecycle.",
+   "Applicants must be based in an approved location listed on this posting and be legally authorized to work in the United States."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Functional, smoke, and regression testing",
+    "terms": [
+     "regression tests",
+     "smoke"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Reproducing and documenting reported issues",
+    "terms": [
+     "Reproduce reported issues",
+     "supporting evidence"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Expected and actual result recording",
+    "terms": [
+     "expected and actual results"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Retesting fixes and related workflows",
+    "terms": [
+     "Retest fixes",
+     "regressions"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Turning requirements into test scenarios",
+    "terms": [
+     "test scenarios",
+     "product requirements"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Maintaining test cases and execution records",
+    "terms": [
+     "test cases",
+     "test execution records"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Foundational manual testing knowledge and defect reporting",
+    "terms": [
+     "manual testing",
+     "defect reporting"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Documenting issues in Jira",
+    "terms": [
+     "Jira",
+     "clear steps"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Working with developers and support teams",
+    "terms": [
+     "Work with developers",
+     "support teams"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Sharing findings in Agile team meetings",
+    "terms": [
+     "Agile team meetings",
+     "test findings"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Software development lifecycle familiarity",
+    "terms": [
+     "software development lifecycle"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Run functional, smoke, and regression tests for web applications",
+   "Reproduce reported issues",
+   "Retest fixes",
+   "Help turn product requirements into test scenarios",
+   "Maintain test cases and test execution records",
+   "Investigate reported issues",
+   "Verify fixes before release",
+   "Share test findings during Agile team meetings"
+  ]
+ },
+ "tailorFails": 1
 }

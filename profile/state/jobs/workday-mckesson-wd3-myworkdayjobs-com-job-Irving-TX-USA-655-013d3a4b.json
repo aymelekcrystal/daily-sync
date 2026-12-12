@@ -27,5 +27,233 @@
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "McKesson",
+  "title": "Performance Engineering - Sr. QA Manager",
+  "domain": "EMR/EHR healthcare platforms",
+  "tools": [
+   "JMeter",
+   "LoadRunner",
+   "k6",
+   "Gatling",
+   "NeoLoad",
+   "Java",
+   "Groovy",
+   "Python",
+   "Java Spring Boot",
+   "React",
+   "Selenium",
+   "Playwright",
+   "RestAssured",
+   "Jenkins",
+   "GitLab CI",
+   "Azure DevOps",
+   "Dynatrace",
+   "JVM",
+   "Oracle",
+   "PostgreSQL",
+   "MongoDB",
+   "Redis",
+   "Kubernetes",
+   "AWS",
+   "Azure",
+   "GCP",
+   "HL7",
+   "FHIR"
+  ],
+  "must": [
+   "performance tests",
+   "workload modeling",
+   "JMeter",
+   "LoadRunner",
+   "k6",
+   "Gatling",
+   "NeoLoad",
+   "protocol-level testing",
+   "distributed load generation",
+   "correlation",
+   "parameterization",
+   "Java",
+   "Groovy",
+   "Python",
+   "Selenium",
+   "Playwright",
+   "RestAssured",
+   "API automation",
+   "regression coverage targets",
+   "Java Spring Boot",
+   "React",
+   "CI/CD pipelines",
+   "Jenkins",
+   "GitLab CI",
+   "Azure DevOps",
+   "performance gates",
+   "Dynatrace",
+   "distributed tracing",
+   "system performance tuning",
+   "JVM",
+   "Oracle",
+   "PostgreSQL",
+   "MongoDB",
+   "Redis",
+   "query tuning",
+   "AI-assisted QA",
+   "test planning",
+   "release sign-off",
+   "NFR governance"
+  ],
+  "nice": [
+   "Kubernetes",
+   "container resource tuning",
+   "autoscaling",
+   "AWS",
+   "Azure",
+   "GCP",
+   "HL7",
+   "FHIR"
+  ],
+  "requirements": [
+   "12+ years of progressive Quality Engineering and/or Performance Engineering experience, including 4+ years in formal people management or engineering leadership roles managing QA teams of five or more engineers.",
+   "Ability to personally design, script, execute, analyze, and communicate performance tests and findings without relying solely on team execution.",
+   "Hands-on experience with JMeter, LoadRunner, k6, Gatling, NeoLoad, or equivalent tools, including advanced scripting, protocol-level testing, workload modeling, distributed load generation, correlation, and parameterization.",
+   "Ability to program and script in Java, Groovy, Python, or equivalent languages to build test scripts, utilities, custom extensions, and automation support.",
+   "Strong working knowledge of modern distributed architectures, including microservices, APIs, API gateways, event-driven systems, containers, Java Spring Boot services, and React-based frontend or micro-frontend applications.",
+   "Experience integrating quality and performance validation into CI/CD pipelines using Jenkins, GitLab CI, Azure DevOps, or equivalent platforms, with automated execution, pipeline reporting, performance gates, and release thresholds.",
+   "Strong understanding of system performance tuning across JVM internals, garbage collection, thread analysis, connection pools, application server configuration, OS and infrastructure utilization, and autoscaling behavior.",
+   "Practical experience with Dynatrace or comparable APM tools, distributed tracing, dashboards, alerting, proactive monitoring, and performance analysis across Oracle, PostgreSQL, MongoDB, Redis, query tuning, and indexing.",
+   "Strong troubleshooting capability across application code, JVM, database, network, infrastructure, and frontend layers, with the ability to translate findings into actionable engineering recommendations.",
+   "Ability to define and guide automation strategy using Selenium, Playwright, RestAssured, API automation, regression coverage targets, framework governance, coverage thresholds, and automation ratio tracking.",
+   "Hands-on experience using AI-assisted QA, test automation, code generation, analysis, or productivity tools to improve test coverage, delivery speed, engineering effectiveness, and quality outcomes.",
+   "Proven ability to lead QA strategy, test planning, QA process maturity, automation maturity, release sign-off, quality metrics, NFR governance, process improvement, and stakeholder communication across product portfolios.",
+   "Healthcare technology, EMR, EHR, clinical workflow, patient-facing platform, or other mission-critical healthcare product experience.",
+   "Experience building or scaling a Performance Engineering CoE, community of practice, shared tooling library, governance model, or internal enablement program.",
+   "Experience with Kubernetes, container resource tuning, autoscaling, and modern cloud platforms such as AWS, Azure, or GCP.",
+   "Knowledge of healthcare interoperability standards such as HL7 and FHIR, along with awareness of healthcare data sensitivity, HIPAA, audit readiness, and collaboration with compliance, security, and legal partners.",
+   "Regular collaboration with distributed engineering, QA, and DevOps teams across US and India time zones; the ability to communicate effectively across geographies and lead virtual teams is essential to success in this role.",
+   "This role is a hybrid position. The selected candidate is expected to work on-site at our Las Colinas office a minimum of two (2) days"
+  ],
+  "alternatives": [
+   [
+    "JMeter",
+    "LoadRunner",
+    "k6",
+    "Gatling",
+    "NeoLoad"
+   ],
+   [
+    "Java",
+    "Groovy",
+    "Python"
+   ],
+   [
+    "Selenium",
+    "Playwright",
+    "RestAssured"
+   ],
+   [
+    "Jenkins",
+    "GitLab CI",
+    "Azure DevOps"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Performance test execution",
+    "terms": [
+     "load",
+     "stress",
+     "spike",
+     "soak"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Workload models and baselines",
+    "terms": [
+     "workload models",
+     "performance baselines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Bottleneck diagnosis and tuning",
+    "terms": [
+     "bottlenecks",
+     "system performance tuning"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation strategy and coverage",
+    "terms": [
+     "automation coverage targets",
+     "regression coverage targets"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release readiness and governance",
+    "terms": [
+     "release readiness",
+     "go/no-go recommendations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD performance gates",
+    "terms": [
+     "CI/CD pipelines",
+     "performance gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Observability and APM",
+    "terms": [
+     "Dynatrace",
+     "distributed tracing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality metrics and NFR governance",
+    "terms": [
+     "quality metrics",
+     "NFR governance"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Team leadership and mentoring",
+    "terms": [
+     "managing QA teams",
+     "mentoring"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted QA productivity",
+    "terms": [
+     "AI-assisted QA",
+     "test cycle time",
+     "flaky automation"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Lead the Performance Engineering CoE",
+   "Design realistic workload models",
+   "Plan and execute load, stress, spike, soak, capacity, and scalability testing",
+   "Partner with development, architecture, DevOps, and database teams to identify and resolve bottlenecks",
+   "Define automation coverage targets",
+   "Establish and track quality metrics",
+   "Lead release readiness and QA governance reviews",
+   "Improve QA productivity",
+   "Partner with product, engineering, architecture, DevOps, and QA leaders during planning, design reviews, defect triage, release readiness, and product discussions",
+   "Support the Testing CoE"
+  ]
+ },
+ "needsFull": true
 }

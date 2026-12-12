@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:1F2B672B6F",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:ace-it-careers-1:1F2B672B6F",
   "ats": "workable",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T21:03:03.414Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_ace-it-careers-1_1F2B672B6F/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing timing, locator strateg...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Bug report quality (key words, natural wording allowed: describe what went wrong, reproduce it), described as real QA work in your own words",
+   "posting items not shown: Bug report quality"
+  ]
+ }
 }
