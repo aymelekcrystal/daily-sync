@@ -1,0 +1,31 @@
+{
+ "id": "jibe:careers.amd.com:105665",
+ "state": "picked",
+ "job": {
+  "id": "jibe:careers.amd.com:105665",
+  "ats": "jibe",
+  "board": "jibe/AMD",
+  "title": "Rack Scale Virtual Platform Validation Engineer",
+  "company": "Advanced Micro Devices, Inc",
+  "location": "Austin, Texas, United States",
+  "url": "https://careers.amd.com/jobs/105665?lang=en-us",
+  "posted": "2026-12-10T23:32:00+00:00",
+  "first_seen": "2026-12-11T17:15:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "ADVANCE YOUR CAREER. ADVANCE THE WORLD.\nAt AMD, we believe technology has the power to solve the world’s most important challenges. From advancing healthcare and scientific discovery to powering AI and the technologies people rely on every day, innovation at AMD is shaping the future.\nWhether you’re designing next-gen processors, enabling AI breakthroughs, or bringing leading edge products to market, every role at AMD contributes to something bigger — technology that moves the world forward. Join us and, together, we’ll advance your career.\nTHE ROLE:\nAMD is seeking a Rack Scale Virtual Platform Validation Engineer to join our Data Center GPU organization. Our products support rapidly expanding Data Center and High-Performance Computing infrastructure. You will be an integral member of the Platform Emulation team.\n## THE PERSON:\nYou will collaborate with innovative engineers to support the deployment of AMD Instinct products for AI/ML, supercomputing, and data center workloads, including Oracle Cloud Infrastructure (OCI) and Open Compute Project (OCP)-based platforms. You will leverage Software-in-the-Loop (SIL) methodologies and SIL Kit-based co-simulation to validate rack-scale virtual platforms before silicon availability.\n## KEY RESPONSIBILITIES:\n• Develop and execute Software-in-the-Loop (SIL) validation environments to verify firmware, drivers, GPU software stacks, and rack-scale virtual platform models.\n• Build, integrate, and debug SIL Kit-based co-simulation environments using QEMU, SimNow, virtual machines, and functional simulators, including participant configuration, virtual-time synchronization, and RPC services.\n• Validate GPU/CPU architecture, memory subsystems, cache coherency, and high-speed interconnects, including PCIe, XGMI, IFoE, UALink, and Ethernet.\n• Verify system boot flows, BIOS, device drivers, and rack-level management functionality, including BMC/AMC, Redfish, telemetry, power/thermal controls, secure boot, and firmware updates.\n• Develop GPU applications, automation, and debugging tools using C/C++, Python, Tcl, and ROCm/CUDA to improve pre-silicon validation efficiency.\n• Execute functional and performance validation of AI/ML workloads across virtual platforms and hardware emulation environments, correlating results with simulation and post-silicon data.\n• Validate , networking, and platform interfaces, including I2C/I3C, QSPI, GPIO, APML, and MCTP/PLDM, against OCI/OCP requirements.\n• Develop automated regressions, analyze hardware/software integration failures, and collaborate with cross-functional engineering teams to resolve functional and performance issues.\n## PREFERRED EXPERIENCE:\n• Strong understanding of GPU/CPU architecture, memory hierarchies, cache coherency, interconnects, and hardware/software integration.\n• Proficiency in C, C++, Python, Tcl, Linux/Unix environments, and shell scripting.\n• Hands-on experience with , Software-in-the-Loop (SIL), virtual platforms, and co-simulation frameworks such as SIL Kit.\n• Knowledge of firmware, BIOS, device drivers, system boot flows, rack-scale networking, and platform management interfaces.\n• Familiarity with simulation and emulation tools (QEMU, SimNow, OVS/SONiC, Vector CANoe), GPU programming frameworks (ROCm/CUDA), and AI/ML workload profiling.\n• Exposure to Verilog/SystemVerilog, RISC-V/ARM environments, Redfish/OpenBMC, OCI/OCP infrastructure, and secure-boot/RAS functionality, with strong debugging, problem-solving, and communication skills.\nLOCATION:\nAustin, TX\nThis role is not eligible for visa sponsorship.\n#LI-SL2\nBenefits offered are described: AMD benefits at a glance .\nAMD does not accept unsolicited resumes from headhunters, recruitment agencies, or fee-based recruitment services. AMD and its subsidiaries are equal opportunity, inclusive employers and will consider all applicants without regard to age, ancestry, color, marital status, medical condition, mental or physical disability, national origin, race, religion, political and/or third-party affiliation, sex, pregnancy, sexual orientation, gender identity, military or veteran status, or any other characteristic protected by law. We encourage applications from all qualified candidates and will accommodate applicants’ needs under the respective laws throughout all stages of the recruitment and selection process.\nAMD may use Artificial Intelligence to help screen, assess or select applicants for this position. AMD’s “Responsible AI Policy” is available here.\nThis posting is for an existing vacancy.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-12T08:59:40.297Z"
+  }
+ ]
+}
