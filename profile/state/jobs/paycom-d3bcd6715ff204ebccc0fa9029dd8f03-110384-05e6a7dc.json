@@ -1,6 +1,6 @@
 {
  "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
   "ats": "paycom",
@@ -48,6 +48,11 @@
    "state": "prepared",
    "at": "2026-12-12T02:46:29.098Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T02:53:30.036Z",
+   "note": "review updated"
   }
  ],
  "tailor": {

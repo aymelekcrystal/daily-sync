@@ -1,6 +1,6 @@
 {
  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
   "ats": "oracle",
@@ -48,6 +48,11 @@
    "state": "prepared",
    "at": "2026-12-12T02:46:29.098Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T02:53:29.970Z",
+   "note": "review updated"
   }
  ],
  "tailor": {

@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-04c7536ad41a86a8",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "indeed:indeed:in-04c7536ad41a86a8",
   "ats": "indeed",
@@ -50,6 +50,11 @@
    "state": "prepared",
    "at": "2026-12-12T02:46:29.098Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T02:53:26.573Z",
+   "note": "review updated"
   }
  ],
  "tailor": {
