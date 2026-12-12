@@ -174,6 +174,15 @@ function band(q: Question, amount: number): Answer | null {
 /** Her fixed rules come first (honesty, links, pay, start date, EEO, ...); a learned answer only fills what the
  *  rules leave open, so an answer saved on one form can never override them. */
 export function answerFor(q: Question, c: AnswerContext): Answer {
+  // one date asked in three small boxes ("... - month", "... - day", "... - year"): answer the date, give the part
+  const part = / - (month|day|year|mm|dd|yyyy)$/i.exec(q.label);
+  if (part) {
+    const whole = answerFor({ ...q, label: q.label.slice(0, part.index), type: "date" }, c);
+    const m = whole.kind === "value" && typeof whole.value === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(whole.value) : null;
+    if (!m) return whole.kind === "value" ? { kind: "ask", reason: "a date" } : whole;
+    const p = part[1]!.toLowerCase();
+    return { kind: "value", value: p.startsWith("y") ? m[1]! : p.startsWith("m") ? m[2]! : m[3]!, source: (whole as { source: string }).source };
+  }
   const key = questionKey(q.label);
   let ruled: Answer | undefined;
   for (const [re, f] of RULES) {

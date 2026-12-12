@@ -141,3 +141,15 @@ describe("fixed rules before learned answers, honesty (independent review 2026-1
     expect(similarKey("what are your years of test automation using java", ["years of test automation using java"])).toBe("years of test automation using java");
   });
 });
+
+describe("a date in three boxes", () => {
+  it("gives the part of the start date, asks for dates it does not know", () => {
+    const label = "If we were to move forward, when would be your earliest availability to start?";
+    const y = answerFor(q(`${label} - year`), ctx());
+    const m = answerFor(q(`${label} - month`), ctx());
+    const d = answerFor(q(`${label} - day`), ctx());
+    expect([y.kind, m.kind, d.kind]).toEqual(["value", "value", "value"]);
+    expect(`${(y as { value: string }).value}-${(m as { value: string }).value}-${(d as { value: string }).value}`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(answerFor(q("When did you graduate? - month"), ctx()).kind).toBe("ask");
+  });
+});

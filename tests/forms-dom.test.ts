@@ -64,9 +64,11 @@ run("generic form reader", () => {
     const f = await readFields(page);
     expect(f.find((x) => x.label === "Are you 18 years or older?")).toMatchObject({ type: "select", required: true });
     expect(f.some((x) => x.label === "Select")).toBe(false);
+    expect(f.filter((x) => x.label.startsWith("When can you start?")).map((x) => x.label)).toEqual(["When can you start? - month", "When can you start? - day", "When can you start? - year"]);
+    expect(f.some((x) => x.label === "Country")).toBe(true);
     const r = await fillAll(page, f, (x) => (/First name|City/.test(x.label) ? { value: "Raleigh" } : undefined));
     expect(await page.inputValue("#city")).toBe("Raleigh"); // typed again after the page wiped it
-    expect(r.empty.map((x) => x.label).sort()).toEqual(["Are you 18 years or older?", "Email", "Resume"]);
+    expect(r.empty.map((x) => x.label).sort()).toEqual(["Are you 18 years or older?", "Email", "Resume", "When can you start? - day", "When can you start? - month", "When can you start? - year"]);
     await page.close();
   });
 

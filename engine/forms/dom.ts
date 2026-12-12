@@ -36,23 +36,41 @@ export function readInPage(): PageField[] {
     return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0);
   };
   const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => txt(document.getElementById(id))).join(" "));
+  /** Text of a label that wraps its control, without the control, its options and its shown value. */
+  const without = (label: HTMLElement, el: HTMLElement): string => {
+    el.setAttribute("data-aa-self", "");
+    const c = label.cloneNode(true) as HTMLElement;
+    el.removeAttribute("data-aa-self");
+    // the label's own child that holds the control goes as a whole, when other text remains (Lever, Paylocity)
+    let top = c.querySelector("[data-aa-self]");
+    while (top && top.parentElement !== c) top = top.parentElement;
+    top?.remove();
+    if (txt(c)) return txt(c);
+    const d = label.cloneNode(true) as HTMLElement;
+    d.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown],[class*=single-value],[class*=placeholder]").forEach((x) => x.remove());
+    return txt(d);
+  };
   const labelOf = (el: HTMLElement): string => {
     const id = el.id;
     if (id) {
       const l = document.querySelector(`label[for="${CSS.escape(id)}"]`);
-      if (l && txt(l)) return txt(l);
+      if (l && l.contains(el) && without(l as HTMLElement, el)) return without(l as HTMLElement, el); // Paylocity: the label holds the box and its shown value
+      if (l && !l.contains(el) && txt(l)) return txt(l);
     }
     const lb = byIds(el.getAttribute("aria-labelledby"));
     if (lb) return lb;
     const al = clean(el.getAttribute("aria-label"));
+    // three small boxes for one date (Rippling): the question before them, plus which part this is
+    if (al && /^(month|day|year|mm|dd|yyyy)$/i.test(al)) {
+      const q = precedingText(el);
+      return q ? `${q} - ${al.toLowerCase()}` : al;
+    }
     // "Select" / "Search" say what the control is, not what is asked (Rippling dropdowns)
     if (al && !/^(select|search|choose|please select|select an option|select one)\W*$/i.test(al)) return al;
     const wrap = el.closest("label");
     if (wrap) {
-      // text of the label without the control itself (Lever puts the select and its options inside the label)
-      const c = wrap.cloneNode(true) as HTMLElement;
-      c.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown],[class*=single-value],[class*=placeholder]").forEach((x) => x.remove());
-      if (txt(c)) return txt(c);
+      const t = without(wrap as HTMLElement, el);
+      if (t) return t;
     }
     if ((el as HTMLInputElement).type === "checkbox" && el.parentElement && el.parentElement.querySelectorAll("input,select,textarea").length === 1) {
       const own = txt(el.parentElement); // "<div><input type=checkbox> I agree to the terms</div>"
