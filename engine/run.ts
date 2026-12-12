@@ -19,12 +19,13 @@ import { markSlot, slotTaken } from "./guards/slot.js";
 import { recordUsage } from "./guards/usage.js";
 import { mailSince, newMail } from "./mail/watch.js";
 import { ClaudeCli } from "./llm/claude-cli.js";
+import type { Llm } from "./llm/llm.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { closedChecker, draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, closeReview, expireStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
-import { mailStep } from "./steps/mail.js";
+import { mailStep, type MailJudge } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
 import { tidyStep } from "./steps/tidy.js";
@@ -41,6 +42,15 @@ const gmailCreds = () =>
   process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD ? { user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") } : undefined;
 
 const models: ClaudeCli[] = [];
+/** The quick model's second look at a personal-looking mail the rules could not place (start of the mail only). */
+const mailJudge = (llm: Llm): MailJudge => async (m) => {
+  const a = await llm.text(
+    `A job seeker's application inbox got this email. Answer with one word, YES or NO.\nYES = a recruiter or employer writes about an application she already made and expects something from her or tells her a next step (interview, call, scheduling, test, a question, an offer).\nNO = an advertisement or pitch for a job she did not apply to, a confirmation that an application was received, a rejection, a newsletter, anything else.\n\nFrom: ${m.from.slice(0, 120)}\nSubject: ${m.subject.slice(0, 200)}\n\n${m.text.replace(/\s+/g, " ").slice(0, 1500)}`,
+    "quick",
+  );
+  return !/^\W*no\b/i.test(a.trim());
+};
+
 const claude = (cfg: Config) => {
   if (!process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error("CLAUDE_CODE_OAUTH_TOKEN is not set");
   const m = new ClaudeCli({ models: cfg.profile.tailor.models });
@@ -76,7 +86,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     if (slack && gmail) {
       try {
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        await mailStep(cfg, mails, slack);
+        await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined);
         save();
       } catch (e) {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
