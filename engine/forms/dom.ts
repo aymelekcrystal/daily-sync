@@ -84,7 +84,7 @@ export function readInPage(): PageField[] {
   /** No label element at all: the plain text right before the control's box (Rippling question cards). */
   const precedingText = (el: HTMLElement): string => {
     let q: HTMLElement | null = el;
-    for (let i = 0; q && i < 5; i++, q = q.parentElement) {
+    for (let i = 0; q && i < 7; i++, q = q.parentElement) {
       const prev = q.previousElementSibling;
       if (prev && !prev.querySelector("input,select,textarea,[role=combobox],button")) {
         const t = txt(prev);

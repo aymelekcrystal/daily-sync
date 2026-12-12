@@ -22,8 +22,8 @@ for (const n of needles) {
     for (const f of fields) {
       const html = await page.locator(`[data-aa-key="${f.key}"]`).evaluate((e) => {
         let b: Element = e;
-        for (let i = 0; i < 4 && b.parentElement; i++) b = b.parentElement;
-        return b.outerHTML.replace(/\s+/g, " ").slice(0, 2500);
+        for (let i = 0; i < 6 && b.parentElement; i++) b = b.parentElement;
+        return b.outerHTML.replace(/\s+/g, " ").slice(0, 3500);
       }).catch((e: unknown) => String(e));
       console.log(`=== ${n} (${f.type})\n${html}\n`);
     }
