@@ -1,6 +1,6 @@
 {
  "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
   "ats": "rippling",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:59.182Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -273,5 +278,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895658.409439"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

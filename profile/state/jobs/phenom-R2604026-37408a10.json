@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2604026",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "phenom:R2604026",
   "ats": "phenom",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:56.048Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -62,5 +67,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895655.598599"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

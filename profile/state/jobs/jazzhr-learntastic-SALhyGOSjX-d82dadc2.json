@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:learntastic:SALhyGOSjX",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:learntastic:SALhyGOSjX",
   "ats": "jazzhr",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T22:00:52.560Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -69,5 +74,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796853652.021069"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "hiringthing:1081920",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "hiringthing:1081920",
   "ats": "hiringthing",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T15:55:40.244Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -67,5 +72,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796918139.677949"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
   "ats": "clearcompany",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T21:13:55.619Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -63,5 +68,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796937235.430669"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

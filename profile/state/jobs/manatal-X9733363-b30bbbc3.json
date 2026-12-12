@@ -1,6 +1,6 @@
 {
  "id": "manatal:X9733363",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:X9733363",
   "ats": "manatal",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T22:01:00.766Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "Closed: the same posting is in your list twice; the other copy stays."
   }
  ],
  "tailor": {
@@ -67,5 +72,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796853660.193299"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

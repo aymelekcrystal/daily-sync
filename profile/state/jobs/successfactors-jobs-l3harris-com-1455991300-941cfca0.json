@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1455991300",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1455991300",
   "ats": "successfactors",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T21:13:58.613Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -64,5 +69,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796937238.436929"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

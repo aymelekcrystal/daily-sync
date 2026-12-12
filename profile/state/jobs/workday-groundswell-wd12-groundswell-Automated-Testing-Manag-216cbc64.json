@@ -1,6 +1,6 @@
 {
  "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "workday:groundswell|wd12|groundswell:Automated-Testing-Manager_JR101086-1",
   "ats": "workday",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-11T01:48:21.833Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -60,5 +65,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796953701.675739"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

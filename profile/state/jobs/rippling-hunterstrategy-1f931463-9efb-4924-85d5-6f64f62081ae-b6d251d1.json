@@ -1,6 +1,6 @@
 {
  "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
   "ats": "rippling",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:58.368Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -268,5 +273,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895657.581489"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:3W7999RV",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "manatal:3W7999RV",
   "ats": "manatal",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T22:00:58.250Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -69,5 +74,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796853657.693459"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

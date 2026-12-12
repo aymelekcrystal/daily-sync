@@ -1,6 +1,6 @@
 {
  "id": "breezy:marlabs:7f18a0a6f79a",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "breezy:marlabs:7f18a0a6f79a",
   "ats": "breezy",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T15:55:36.127Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -197,5 +202,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796918134.790389"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

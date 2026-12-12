@@ -1,6 +1,6 @@
 {
  "id": "workable:volga-partners:EA6C9698EA",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workable:volga-partners:EA6C9698EA",
   "ats": "workable",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-11T10:29:08.280Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "Closed: this role is for another profession, not software testing."
   }
  ],
  "tailor": {
@@ -875,5 +880,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796984947.568679"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "join:https://join.com/companies/globalapptestingcom/17010771",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "join:https://join.com/companies/globalapptestingcom/17010771",
   "ats": "join",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-11T10:29:03.562Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "Closed: the same posting is in your list twice; the other copy stays."
   }
  ],
  "tailor": {
@@ -62,5 +67,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796984943.221049"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

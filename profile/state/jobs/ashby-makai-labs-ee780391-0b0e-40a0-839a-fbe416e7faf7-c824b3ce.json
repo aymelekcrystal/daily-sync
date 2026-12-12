@@ -1,6 +1,6 @@
 {
  "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "ashby:makai-labs:ee780391-0b0e-40a0-839a-fbe416e7faf7",
   "ats": "ashby",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T15:55:32.720Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -330,5 +335,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796918131.534959"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "oracle:ejta.fa.us6.oraclecloud.com|CX_2001:11505",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "oracle:ejta.fa.us6.oraclecloud.com|CX_2001:11505",
   "ats": "oracle",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:54.467Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -63,5 +68,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895654.148609"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

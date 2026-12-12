@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:8050000035710097",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:8050000035710097",
   "ats": "zoho_recruit",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-11T01:48:22.864Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -63,5 +68,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796953702.710889"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

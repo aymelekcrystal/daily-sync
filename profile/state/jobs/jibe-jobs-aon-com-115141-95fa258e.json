@@ -1,6 +1,6 @@
 {
  "id": "jibe:jobs.aon.com:115141",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "jibe:jobs.aon.com:115141",
   "ats": "jibe",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T22:00:55.379Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -64,5 +69,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796853654.810789"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

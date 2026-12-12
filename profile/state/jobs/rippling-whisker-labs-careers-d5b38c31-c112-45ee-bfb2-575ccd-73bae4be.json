@@ -1,6 +1,6 @@
 {
  "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "rippling:whisker-labs-careers:d5b38c31-c112-45ee-bfb2-575ccd767928",
   "ats": "rippling",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:41:00.005Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -292,5 +297,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895659.226369"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

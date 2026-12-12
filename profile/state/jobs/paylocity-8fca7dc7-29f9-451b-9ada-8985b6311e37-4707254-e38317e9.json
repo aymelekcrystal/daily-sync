@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
   "ats": "paylocity",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:55.549Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -67,5 +72,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895655.232159"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

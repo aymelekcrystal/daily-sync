@@ -1,6 +1,6 @@
 {
  "id": "avature:45429",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "avature:45429",
   "ats": "avature",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T15:55:34.720Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "Closed: this role is for another profession, not software testing."
   }
  ],
  "tailor": {
@@ -63,5 +68,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796918134.092399"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
   "ats": "oracle",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:54.106Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -62,5 +67,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895653.709619"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

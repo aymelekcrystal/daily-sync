@@ -1,6 +1,6 @@
 {
  "id": "oracle:ejta.fa.us6.oraclecloud.com:11505",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "oracle:ejta.fa.us6.oraclecloud.com:11505",
   "ats": "oracle",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T15:55:45.487Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "Closed: the same posting is in your list twice; the other copy stays."
   }
  ],
  "tailor": {
@@ -69,5 +74,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796918144.937379"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

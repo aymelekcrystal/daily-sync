@@ -1,6 +1,6 @@
 {
  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26526",
   "ats": "oracle",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T09:40:54.837Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -64,5 +69,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796895654.508489"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

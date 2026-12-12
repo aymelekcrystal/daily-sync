@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
   "ats": "dayforce",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T21:13:55.797Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -65,5 +70,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796937235.642719"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

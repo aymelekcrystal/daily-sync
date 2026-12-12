@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-04c7536ad41a86a8",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-04c7536ad41a86a8",
   "ats": "indeed",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-10T21:13:56.342Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -62,5 +67,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796937236.168719"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }

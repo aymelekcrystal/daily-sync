@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.gainwelltechnologies.com:1457822900",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "successfactors:jobs.gainwelltechnologies.com:1457822900",
   "ats": "successfactors",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-11T10:29:05.190Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T02:45:40.802Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -63,5 +68,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1796984944.898209"
- }
+ },
+ "checkedAt": "2026-12-12T02:45:40.802Z"
 }
