@@ -111,6 +111,13 @@ async function autoNote(id, text) {
   const { autoLog = [] } = await chrome.storage.local.get("autoLog");
   autoLog.unshift({ at: new Date().toISOString(), id, text });
   await chrome.storage.local.set({ autoLog: autoLog.slice(0, 30) });
+  // an application that did not go is also written to the helper's files (no run starts for it), so the reason can
+  // be read and fixed without asking her to open the options page
+  if (text !== "sent") {
+    const name = `${new Date().toISOString().replace(/[:.]/g, "-")}-${String(id).replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60)}.json`;
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify({ at: new Date().toISOString(), job: id, text }, null, 1) + "\n")));
+    await gh(`contents/profile/state/autolog/${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: not sent ${id}`, content, branch: "main" }) }).catch(() => {});
+  }
 }
 
 async function autoTick() {
@@ -149,7 +156,14 @@ async function autoReport(msg, sender) {
 
 let installing = null;
 const ensure = () => (installing ??= install().finally(() => { installing = null; }));
-chrome.runtime.onInstalled.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
+// after an update: what automatic sending did so far goes to the helper's files once (reasons of earlier tries)
+async function autoLogUpload() {
+  const { autoLog = [] } = await chrome.storage.local.get("autoLog");
+  if (!autoLog.length) return;
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(autoLog, null, 1) + "\n")));
+  await gh(`contents/profile/state/autolog/${new Date().toISOString().replace(/[:.]/g, "-")}-log.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "extension: automatic sending log", content, branch: "main" }) });
+}
+chrome.runtime.onInstalled.addListener(() => { autoLogUpload().catch(() => {}); ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
 chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
 chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === "update") { diskNewer(); ensure().catch(() => {}); }

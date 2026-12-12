@@ -309,10 +309,13 @@ export async function draftRequestsStep(cfg: Config, store: JobStore, llm: Llm, 
 
 /** "Is this posting closed?" with one browser for many pages (recheck step). Open = a form or no closed notice. */
 export function closedChecker(): { check: (url: string) => Promise<boolean>; close: () => Promise<void> } {
-  let browser: Browser | undefined;
+  // one launch even when several resumes ask at the same moment (a second browser would never be closed and keep
+  // the run alive after its last step)
+  let launching: Promise<Browser> | undefined;
   return {
     async check(url: string) {
-      browser ??= await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+      launching ??= chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+      const browser = await launching;
       const ctx = await browser.newContext();
       try {
         const page = await ctx.newPage();
@@ -325,7 +328,7 @@ export function closedChecker(): { check: (url: string) => Promise<boolean>; clo
       }
     },
     async close() {
-      await browser?.close();
+      await (await launching?.catch(() => undefined))?.close();
     },
   };
 }
