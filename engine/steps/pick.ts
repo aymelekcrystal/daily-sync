@@ -47,7 +47,8 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   }
   // what the engine already took (waiting, skipped, sent): the same posting or role is never taken twice, even
   // when it comes back under another id (found by the company scan and again in a dataset, or one role per state)
-  const taken: LedgerEntry[] = store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
+  // (a posting that was dropped only because it had closed does not block the role if the company posts it again)
+  const taken: LedgerEntry[] = store.all().filter((r) => !(r.state === "skipped" && r.form?.closed)).map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
   const titleExclude = profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
   const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, perCompany: profile.limits.perCompany, companyCounts, now });
   log.info("pick", { feed: feed.jobs.length, picked: r.picked.length, room, backlog, ...r.reasons });

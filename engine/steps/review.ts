@@ -285,6 +285,7 @@ export async function recheckStep(
     }
     out.checked++;
     if (await opts.isClosed(rec.form?.url ?? rec.job.url).catch(() => false)) {
+      if (rec.form) rec.form.closed = true;
       await closeReview(store, slack, rec, now);
       out.closed++;
     } else store.save(rec);
