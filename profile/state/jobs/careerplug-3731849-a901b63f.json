@@ -1,0 +1,31 @@
+{
+ "id": "careerplug:3731849",
+ "state": "picked",
+ "job": {
+  "id": "careerplug:3731849",
+  "ats": "careerplug",
+  "board": "careerplug/MasterApp Labs",
+  "title": "GenAI Evaluation Engineer",
+  "company": "MasterApp Labs",
+  "location": "Dallas-75201 Fully Remote - US, TX",
+  "url": "https://masterapp-labs.careerplug.com/jobs/3731849",
+  "posted": "2026-12-11T20:49:07+00:00",
+  "first_seen": "2026-12-12T17:00:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Title: GenAI Evaluation Engineer\nLocation: Dallas, TX (Remote)\nFunction: AI Quality Engineering\nPosition Type: Contract to hire\nRole summary\nYou will build and maintain the datasets, automated checks and regression suites used to evaluate generative AI applications. Working within the evaluation framework and standards set by the GenAI Test Architect, you will partner with developers and business subject-matter experts to find failures, reproduce them, verify fixes and report quality changes between releases.\nKey responsibilities Data and ground truth\n• Validate the data an application reasons over: source quality, freshness, coverage and lineage. Identify gaps that cap achievable accuracy before they are mistaken for model defects.\n• Establish ground truth with business subject-matter experts, record who approved it, and refresh it as business rules, source systems and reference data change.\n• Test retrieval corpora and indexes for staleness, duplication and conflicting records where the same entity is served by more than one source system.\nDatasets and rubrics\n• Create and maintain versioned evaluation datasets with realistic inputs, reference evidence, expected outcomes and scoring rubrics, within the Test Architect's framework.\n• Build single-turn and multi-turn conversation test sets. Generate synthetic edge cases where production data is limited.\n• Add approved, sanitised examples from production incidents and user feedback to the regression suite.\nAutomated evaluation\n• Implement Python checks for answer correctness, groundedness, citation accuracy and appropriate abstention.\n• Measure retrieval quality (such as recall and ranking) separately from generation, to show where a failure starts.\n• Use deterministic assertions wherever an outcome can be verified directly. Calibrate LLM-judge scores against human-reviewed examples and report how well they agree.\nAgent and workflow testing\n• Test agent tool selection, arguments, approval steps, retries and error handling.\n• When a workflow takes action, verify the final outcome directly in the downstream system (for example, the database record or API state).\nSafety and security testing\n• Run red-team and guardrail suites covering prompt injection, jailbreaks, sensitive-data leakage and unsafe tool use, and log the findings.\n• Test for unsafe tool use and excessive agency: actions outside approved scope, privilege escalation through chained tool calls, and failure to stop at an approval gate.\nCI/CD and regression analysis\n• Run evaluation suites in CI/CD with repeated runs where outputs vary, and compare results with a baseline.\n• Track latency, token usage and cost alongside quality scores.\n• Run evaluation under concurrency and sustained load where the application will face it, and report quality, latency and cost together rather than in isolation.\n• Investigate regressions by workflow and failure type, and separate real regressions from run-to-run noise.\nDefect investigation and reporting\n• Use logs and traces to reproduce defects.\n• Document inputs, component versions (model, prompt, dataset, index), expected behaviour, actual outcome and supporting evidence.\n• Communicate findings clearly to engineering and product teams.\nWorking inside a client team\n• Work within the client's own pipelines, repositories and standards rather than introducing a parallel toolchain.\n• Pair with client engineers so they can run, extend and eventually own the evaluation suites themselves.\nRequired qualifications\n• Strong Python skills; experience with automated testing, REST APIs, JSON, Git and CI/CD pipelines.\n• Hands-on experience building or running repeatable evaluations for at least one LLM, RAG or agentic AI application.\n• Ability to write test cases with clear acceptance criteria when several responses or execution paths may be valid.\n• Understanding of common LLM failure modes, including hallucination, retrieval misses and prompt injection.\n• Hands-on experience testing for prompt injection, jailbreaks, unsafe tool use and sensitive-data leakage, and documenting the findings.\n• Ability to analyse evaluation results, isolate failures using logs or traces, and explain findings to engineering and product teams.\n• Familiarity with Ragas, DeepEval, Promptfoo, LangSmith, Langfuse or an equivalent framework.\n• Exposure to red-teaming tools such as Garak or PyRIT.\n• Basic statistics for comparing runs: pass rates, variance and confidence intervals.\nThis is a remote position.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-12T17:48:37.390Z"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "careerplug:3731837",
+ "state": "picked",
+ "job": {
+  "id": "careerplug:3731837",
+  "ats": "careerplug",
+  "board": "careerplug/MasterApp Labs",
+  "title": "GenAI Test Architect",
+  "company": "MasterApp Labs",
+  "location": "Dallas-75201 Fully Remote - US, TX",
+  "url": "https://masterapp-labs.careerplug.com/jobs/3731837",
+  "posted": "2026-12-11T20:44:46+00:00",
+  "first_seen": "2026-12-12T17:00:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Job Title: GenAI Test Architect\nFunction: AI Quality Engineering\nLocation: Dallas, TX (Remote)\nPosition Type: Contract to hire\nRole summary\nWhat you will work on\nThis is a core role across several client AI development pods at once, each with a GenAI Evaluation Engineer embedded in it. The standards you set have to hold when you are not in the room, so the job is as much about building a model others can run as it is about running it yourself. The systems are agentic and retrieval-based, operating inside large enterprise estates where agents take real actions rather than answering questions.\nKey responsibilities\nTest strategy and architecture\n• Define risk-based test strategies across model outputs, retrieval pipelines, agent orchestration, tools and APIs, data quality and end-to-end business workflows.\n• Design and prototype reusable evaluation harnesses, versioned test datasets, scoring rubrics and regression suites.\n• Define coverage for single-turn, multi-turn and long-running agent scenarios, including edge cases built from synthetic data.\nData and ground truth\n• Own the standard for ground truth: what qualifies, who may sign it off, how it is versioned, and when it must be refreshed as business rules, source systems and reference data change.\n• Define how teams validate the data an application reasons over, covering source quality, freshness, coverage and lineage, and identify when data gaps rather than model behaviour are the limiting factor on achievable accuracy.\n• Metrics, thresholds and handling non-determinism\n• Set evaluation metrics and acceptance thresholds with product and engineering owners, covering quality, safety, latency and cost per task.\n• Decide when to use deterministic checks, LLM-as-judge scoring or human review, and set the minimum judge–human agreement required before LLM-judge results count as release evidence.\n• Define how to handle variable outputs: repeated-run sampling, pass-rate thresholds, statistical comparison against a baseline, and separating real regressions from flakiness.\n• Define the load and concurrency strategy for agent workloads, including model quota behaviour under contention, and set the point at which latency or cost failures block a release in the same way a quality failure would.\nRelease gates and evidence\n• Design CI/CD quality gates for changes to models, prompts, tools, retrieval indexes and knowledge bases.\n• Specify the evidence release owners need for go / no-go decisions, and make it reproducible and traceable to dataset, prompt, model and component versions.\n• Map evaluation evidence to governance frameworks such as the NIST AI RMF, ISO/IEC 42001 and the EU AI Act where clients require it.\nAgent safety and security\n• Define how teams verify tool permissions, human-in-the-loop approval controls, and downstream outcomes such as completed bookings or order updates.\n• Own the adversarial test strategy: prompt injection (direct and indirect), jailbreaks, sensitive-data leakage, guardrail bypass and misuse of tools.\nProduction quality\n• Partner with engineering, security and operations to define production monitoring, including drift caused by upstream model or provider updates.\n• Make sure incidents and user feedback become regression coverage.\nLeadership, mentoring and client enablement\n• Lead technical design reviews and set evaluation standards across teams.\n• Mentor GenAI Evaluation Engineers and quality engineers.\n• Present release risks and recommendations to clients and internal leaders in clear, non-technical terms.\n• Design the path by which a client's own engineers take over the evaluation suites, including what they must be able to run, extend and defend before handover, and close the capability gaps that remain.\nRequired qualifications\n• Track record of owning test architecture or technical quality strategy for complex, distributed software systems.\n• Strong foundation in API, integration and end-to-end testing; hands-on Python and CI/CD experience.\n• Practical experience designing evaluations for at least one production LLM, RAG or agentic AI application.\n• Ability to select datasets, metrics and scoring methods, and to justify release decisions when model outputs vary between runs.\n• Working knowledge of LLM-specific risks, including hallucination, prompt injection and data leakage.\n• Working knowledge of at least one AI governance framework, such as the NIST AI RMF or ISO/IEC 42001, and experience producing evidence that stands up against it.\n• Experience turning business and technical risks into measurable acceptance criteria.\n• Excellent written and verbal communication, including with client stakeholders.\n• Experience with evaluation frameworks such as Ragas, DeepEval, Promptfoo, Inspect or an internal evaluation platform.\n• Experience with LLM observability tools such as LangSmith, Langfuse or Arize Phoenix, or with OpenTelemetry-based tracing.\n• Experience with red-teaming tools such as Garak or PyRIT.\n• Familiarity with multi-agent architectures and protocols such as MCP.\nThis is a remote position.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-12T17:48:37.390Z"
+  }
+ ]
+}
