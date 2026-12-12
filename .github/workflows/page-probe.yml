@@ -10,7 +10,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -21,4 +21,5 @@ jobs:
           TEXTS: ${{ inputs.texts }}
         run: |
           IFS='|' read -ra T <<< "$TEXTS"
-          npx tsx scripts/page-probe.ts "$URL" "${T[@]}"
+          # url "survey": rehearse the prepare step on waiting jobs (texts = filter | max); nothing is saved or sent
+          if [ "$URL" = "survey" ]; then npx tsx scripts/form-survey.ts "${T[@]}"; else npx tsx scripts/page-probe.ts "$URL" "${T[@]}"; fi

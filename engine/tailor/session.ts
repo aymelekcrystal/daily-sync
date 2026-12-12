@@ -574,6 +574,7 @@ export class Session {
   findProblems(): Map<Pick, string[]> {
     const live = this.picks;
     const terms = this.toolTerms();
+    const toolWords = new Set(terms.flatMap((t) => t.split(" ")));
     const jdTerms = new Set([
       ...this.A.must.map(norm),
       ...this.A.responsibilities.join(" ").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4 && !STOP.has(w)),
@@ -605,7 +606,9 @@ export class Session {
       });
       for (let i = 0; i + 2 < words.length; i++) {
         const g = words.slice(i, i + 3);
-        if (g.filter((w) => !STOP.has(w)).length < 2) continue;
+        // a tool name with a small word ("with cucumber bdd") is not a repeated phrase: rule 6.28 lets a tool
+        // appear in two bullets, and the tool count above already checks that
+        if (g.filter((w) => !STOP.has(w) && !toolWords.has(w)).length < 2) continue;
         const k = g.join(" ");
         if (grams.has(k) && grams.get(k) !== p) {
           flag(p, `repeats the phrase "${k}"`);

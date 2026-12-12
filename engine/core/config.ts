@@ -29,6 +29,8 @@ export const ProfileSchema = z.object({
     appliedEncUrl: z.string().url(),
     /** Which job-radar tabs feed the engine. */
     kinds: z.array(z.string()).nonempty(),
+    /** Title patterns (regex, any case) never picked: jobs for another profession that only share a word with hers. */
+    titleExclude: z.array(z.string()).default([]),
   }),
   limits: z.object({
     /** Max new jobs picked per calendar day (US Eastern). */
@@ -40,6 +42,8 @@ export const ProfileSchema = z.object({
     maxAgeDays: z.number().int().positive(),
     /** Reviews she has not touched (no send, no Atla) close by themselves after this many days; 0 = never. */
     expireDays: z.number().int().nonnegative().default(7),
+    /** At most this many jobs from one company in 30 days (staffing firms post the same role in ten cities); 0 = no limit. */
+    perCompany: z.number().int().nonnegative().default(0),
   }),
   tailor: z
     .object({

@@ -11,6 +11,18 @@ console.log("reached:", JSON.stringify(reach), page.url());
 await page.waitForTimeout(3000);
 console.log("fields:", JSON.stringify((await readFields(page)).map((f) => [f.label, f.type, f.required])));
 for (const n of needles) {
+  if (n === "dump") {
+    // what a person sees: title, buttons and links, boxes, frames (to learn why a form was not reached)
+    const d = await page.evaluate(() => ({
+      title: document.title,
+      buttons: Array.from(document.querySelectorAll("button, a, [role=button], input[type=submit]")).map((e) => (e.textContent || (e as HTMLInputElement).value || "").replace(/\s+/g, " ").trim()).filter((t) => t && t.length < 60).slice(0, 60),
+      inputs: Array.from(document.querySelectorAll("input, textarea, select")).map((e) => `${e.tagName}:${e.getAttribute("type") ?? ""}:${e.getAttribute("name") ?? ""}`).slice(0, 40),
+      frames: Array.from(document.querySelectorAll("iframe")).map((f) => f.src.slice(0, 120)),
+      text: document.body.innerText.replace(/\s+/g, " ").slice(0, 1500),
+    }));
+    console.log("=== dump\n" + JSON.stringify(d, null, 1));
+    continue;
+  }
   const fl = /^fill:(.+?)=(.+)$/.exec(n);
   if (fl) {
     // the engine's own reader and filler on this page (never submits)

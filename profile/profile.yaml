@@ -19,12 +19,17 @@ feed:
   descUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/desc.json
   appliedEncUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/data/applied.enc
   kinds: [ok, ece]
+  # titles of other professions that only share a word with QA ("AI Evaluator" for lawyers, tax experts, doctors)
+  titleExclude:
+    - '\b(legal|law|lawyer|attorney|paralegal|tax|accounting|accountant|auditing|payroll)\b'
+    - '\b(physician|nurse|pharmacist|bilingual|translator|interpreter)\b|\bmedical (ai )?(evaluat\w*|expert|specialist|reviewer)\b'
 
 limits:
   dailyCap: 30          # December; raise to 35-50 from January
   tailorPerRun: 15      # full (model) tailorings per run; 2 runs = her December cap of 30/day
   minutesStop: 1800     # of the 2,000 free Actions minutes per month
   maxAgeDays: 45
+  perCompany: 2         # at most 2 jobs per company in 30 days (one staffing firm posted 10 copies of its roles)
   expireDays: 0         # off until Crystal decides (asked 2026-12-09; maybe a separate channel for 2+ week old reviews)
 
 tailor:

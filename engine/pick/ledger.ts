@@ -38,8 +38,11 @@ export class Ledger {
     for (const e of [...this.entries, ...extra]) {
       if (e.id && e.id === job.id) return "duplicate";
       const erid = e.reqId ?? reqIdOf(e.id ?? e.url ?? "");
-      if (rid && erid && rid === erid) return "duplicate";
+      // a short number is only unique inside one company's board ("oracle:25968"): it needs the same company too
+      if (rid && erid && rid === erid && (strongId(rid) || (c && normCompany(e.company) === c))) return "duplicate";
       if (e.url && sameUrl(e.url, job.url)) return "duplicate";
+      // one posting found twice (the company's board and an open dataset give it different ids and addresses)
+      if (e.id && e.url && idTail(e.id) === idTail(job.id) && host(e.url) && host(e.url) === host(job.url)) return "duplicate";
       if (normCompany(e.company) !== c || !c) continue;
       if (!e.title) {
         verdict = "uncertain"; // she applied to this company but the role is unknown
@@ -55,6 +58,24 @@ export class Ledger {
 
 function stripLevel(t: string): string {
   return t.replace(/\b(senior|junior|lead|staff|principal|1|2|3|4|remote|hybrid|us|usa)\b/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/** Long ids (UUIDs, 7+ characters) are unique on their own; "265" is not. */
+function strongId(rid: string): boolean {
+  return (rid.split(":").pop() ?? "").length >= 7;
+}
+
+/** Last part of a job-radar id: the posting's own number on its board. */
+function idTail(id: string): string {
+  return id.split(":").pop()!.toLowerCase();
+}
+
+function host(u: string): string {
+  try {
+    return new URL(u).host.toLowerCase();
+  } catch {
+    return "";
+  }
 }
 
 function sameUrl(a: string, b: string): boolean {

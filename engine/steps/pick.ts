@@ -6,6 +6,7 @@ import { etDate } from "../core/time.js";
 import type { LedgerEntry } from "../core/types.js";
 import { loadAppliedEnc, loadFeed } from "../pick/feed.js";
 import { Ledger } from "../pick/ledger.js";
+import { normCompany } from "../pick/normalize.js";
 import { pick } from "../pick/pick.js";
 
 export interface PickStepOptions {
@@ -37,7 +38,18 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const room = Math.max(0, Math.min(cap - pickedToday(store, now), profile.limits.tailorPerRun * 2 - backlog));
   const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
   const known = new Set(store.all().map((r) => r.id));
-  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room, known, ledger, extraApplied: applied, now });
+  // jobs per company taken in the last 30 days (skipped ones too: she already saw that company)
+  const companyCounts = new Map<string, number>();
+  for (const r of store.all()) {
+    if (now.getTime() - Date.parse(r.history[0]?.at ?? "") > 30 * 86_400_000) continue;
+    const c = normCompany(r.job.company);
+    companyCounts.set(c, (companyCounts.get(c) ?? 0) + 1);
+  }
+  // what the engine already took (waiting, skipped, sent): the same posting or role is never taken twice, even
+  // when it comes back under another id (found by the company scan and again in a dataset, or one role per state)
+  const taken: LedgerEntry[] = store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
+  const titleExclude = profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
+  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, perCompany: profile.limits.perCompany, companyCounts, now });
   log.info("pick", { feed: feed.jobs.length, picked: r.picked.length, room, backlog, ...r.reasons });
   if (!o.dryRun) for (const j of r.picked) store.create(j, feed.desc[j.id] ?? "", now);
   else for (const j of r.picked) log.info("would pick", { id: j.id, posted: j.posted.slice(0, 10) });
