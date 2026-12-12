@@ -1,5 +1,6 @@
 {
- "updated": "2026-12-12T16:59:07.123Z",
+ "updated": "2026-12-12T17:56:31.409Z",
+ "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
   {
@@ -1001,7 +1002,7 @@
    "url": "https://servbeyond.bamboohr.com/careers/214",
    "salary": "$55.00–$68.00 Hourly",
    "resume": "profile/state/pdf/bamboohr_servbeyond_214/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://servbeyond.bamboohr.com/careers/214#ds=bamboohr%3Aservbeyond%3A214",
    "items": [
     {
@@ -1172,7 +1173,7 @@
    "url": "https://marlabs.breezy.hr/p/7f18a0a6f79a-qa-engineer-ai-platform/apply",
    "salary": "",
    "resume": "profile/state/pdf/breezy_marlabs_7f18a0a6f79a/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://marlabs.breezy.hr/p/7f18a0a6f79a-qa-engineer-ai-platform/apply#ds=breezy%3Amarlabs%3A7f18a0a6f79a",
    "items": [
     {
@@ -1427,6 +1428,89 @@
    ]
   },
   {
+   "id": "careerplug:3708363",
+   "state": "posted",
+   "company": "S R INTERNATIONAL INC",
+   "title": "Lead Software Quality Engineer",
+   "url": "https://s-r-international-inc.careerplug.com/jobs/3708363/apps/new",
+   "salary": "",
+   "resume": "profile/state/pdf/careerplug_3708363/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://s-r-international-inc.careerplug.com/jobs/3708363/apps/new#ds=careerplug%3A3708363",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP Code",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Where are you currently living? (State and city)",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "What is your current work authorization status in the United States? (U.S. Citizen, Green Card Holder, H1B, OPT/CPT)",
+     "type": "textarea",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 10,
+     "label": "Do you have 8+ years of Software QA/Testing experience, 7+ years of test automation and CI/CD experience, hands-on expertise with Selenium/Playwright and API testing?",
+     "type": "textarea",
+     "required": true,
+     "answer": "Not quite on the first number: I have a little over seven years in software QA, starting in May 2019, so I fall just short of 8. I do meet the automation side, with more than seven years in test automation that began with Java and Selenium and grew into Playwright with TypeScript. At Teladoc I architect a Playwright framework with Page Object Model and run the suites in Jenkins, and at Allstate I connected smoke and regression suites to CI workflows. For API testing I have used Postman, REST Assured and Karate to check status codes, payloads and backend behavior, and I validate data with Oracle SQL and JDBC. I also mentor QA engineers and own QA work from requirements through reporting, which fits the lead part of this role.",
+     "drafted": true
+    }
+   ]
+  },
+  {
    "id": "careerplug:3719293",
    "state": "posted",
    "company": "Stealth Solutions, Inc.",
@@ -1613,6 +1697,168 @@
    "auto": false,
    "go": "https://unicon-systems.careerplug.com/account#ds=careerplug%3A3726891",
    "items": []
+  },
+  {
+   "id": "careerplug:3731837",
+   "state": "posted",
+   "company": "MasterApp Labs",
+   "title": "GenAI Test Architect",
+   "url": "https://masterapp-labs.careerplug.com/jobs/3731837/apps/new",
+   "salary": "",
+   "resume": "profile/state/pdf/careerplug_3731837/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://masterapp-labs.careerplug.com/jobs/3731837/apps/new#ds=careerplug%3A3731837",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP Code",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Are you willing and able to commute to Dallas, TX office as required for this position?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Will you now or in the future require employment visa sponsorship to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 10,
+     "label": "Are you willing to provide three professional references upon request?",
+     "type": "select",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "careerplug:3731849",
+   "state": "posted",
+   "company": "MasterApp Labs",
+   "title": "GenAI Evaluation Engineer",
+   "url": "https://masterapp-labs.careerplug.com/jobs/3731849/apps/new",
+   "salary": "",
+   "resume": "profile/state/pdf/careerplug_3731849/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://masterapp-labs.careerplug.com/jobs/3731849/apps/new#ds=careerplug%3A3731849",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP Code",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Are you willing and able to commute to Dallas, TX office as required for this position?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Will you now or in the future require employment visa sponsorship to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 10,
+     "label": "Are you willing to provide three professional references upon request?",
+     "type": "select",
+     "required": true
+    }
+   ]
   },
   {
    "id": "catsone:16876553",
@@ -1994,7 +2240,7 @@
    "url": "https://www.ayahealthcare.com/register/",
    "salary": "$175,000 – $185,000",
    "resume": "profile/state/pdf/greenhouse_ayahealthcare_8411765/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.ayahealthcare.com/register/#ds=greenhouse%3Aayahealthcare%3A8411765",
    "items": [
     {
@@ -2244,7 +2490,7 @@
    "url": "https://job-boards.greenhouse.io/glydways/jobs/5316138007",
    "salary": "",
    "resume": "profile/state/pdf/greenhouse_glydways_5316138007/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://job-boards.greenhouse.io/glydways/jobs/5316138007#ds=greenhouse%3Aglydways%3A5316138007",
    "items": [
     {
@@ -2654,6 +2900,74 @@
    ]
   },
   {
+   "id": "greenhouse:outsetmedical:8910146002",
+   "state": "posted",
+   "company": "Outset Medical",
+   "title": "Manager, Software Quality Engineering",
+   "url": "https://job-boards.greenhouse.io/outsetmedical/jobs/8910146002",
+   "salary": "$167,000 – $227,000",
+   "resume": "profile/state/pdf/greenhouse_outsetmedical_8910146002/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/outsetmedical/jobs/8910146002#ds=greenhouse%3Aoutsetmedical%3A8910146002",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 5,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 6,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 8,
+     "label": "What is your level of proficiency in English?",
+     "type": "select",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "greenhouse:zetaglobal:6290630004",
    "state": "posted",
    "company": "Zeta Global",
@@ -2818,6 +3132,30 @@
    ]
   },
   {
+   "id": "icims:7914",
+   "state": "posted",
+   "company": "HealthEdge",
+   "title": "Test Lead - Healthcare Payer Testing",
+   "url": "https://careers-healthedge.icims.com/jobs/7914/test-lead---healthcare-payer-testing%c2%a0/job?mobile=false&width=1264&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "salary": "$100,000 – $120,000",
+   "resume": "profile/state/pdf/icims_7914/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers-healthedge.icims.com/jobs/7914/test-lead---healthcare-payer-testing%c2%a0/job?mobile=false&width=1264&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=icims%3A7914",
+   "items": []
+  },
+  {
+   "id": "icims:9323",
+   "state": "posted",
+   "company": "HealthEdge",
+   "title": "Utilization Management QA RN",
+   "url": "https://careers-healthedge.icims.com/jobs/9323/utilization-management-qa-rn/job?mobile=false&width=1264&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "salary": "",
+   "resume": "profile/state/pdf/icims_9323/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers-healthedge.icims.com/jobs/9323/utilization-management-qa-rn/job?mobile=false&width=1264&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=icims%3A9323",
+   "items": []
+  },
+  {
    "id": "icims:careers-itcfederal.icims.com:1808",
    "state": "posted",
    "company": "Itcfederal",
@@ -2959,6 +3297,95 @@
      "label": "Do you currently live within a commutable distance to Carmel, IN?",
      "type": "select",
      "required": true
+    }
+   ]
+  },
+  {
+   "id": "indeed:indeed:in-9579d75db58e86a9",
+   "state": "posted",
+   "company": "BV Teck",
+   "title": "Database Test Engineer",
+   "url": "https://brightvisiontechnologies.applytojob.com/apply/FCF6LHX8ag/Database-Test-Engineer?source=INDE&~",
+   "salary": "$115,000 – $165,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-9579d75db58e86a9/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://brightvisiontechnologies.applytojob.com/apply/FCF6LHX8ag/Database-Test-Engineer?source=INDE&~#ds=indeed%3Aindeed%3Ain-9579d75db58e86a9",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address - Street",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Address - City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "Address - State",
+     "type": "text",
+     "required": false,
+     "answer": "North Carolina"
+    },
+    {
+     "n": 8,
+     "label": "Address - ZIP",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Are you living in the United States at present?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
     }
    ]
   },
@@ -4018,6 +4445,95 @@
    ]
   },
   {
+   "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
+   "state": "posted",
+   "company": "Veeva",
+   "title": "Software Engineer in Test",
+   "url": "https://jobs.lever.co/veeva/48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22/apply",
+   "salary": "$75,000 – $150,000",
+   "resume": "profile/state/pdf/lever_veeva_48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/veeva/48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22/apply#ds=lever%3Aveeva%3A48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
+   "items": [
+    {
+     "n": 1,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Current location",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 7,
+     "label": "Race",
+     "type": "select",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 8,
+     "label": "Veteran status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a veteran"
+    },
+    {
+     "n": 9,
+     "label": "Do you have the unrestricted right to work in the United States?",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 10,
+     "label": "Do you now, or in the future require sponsorship?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 11,
+     "label": "I understand that next steps will be sent via email and I have marked the sender addresses above as safe.",
+     "type": "checkbox",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "manatal:L3R5375W",
    "state": "posted",
    "company": "NANOSOFT CONSULTING TALENT PAGE",
@@ -4025,7 +4541,7 @@
    "url": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L3R5375W/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W/apply#ds=manatal%3AL3R5375W",
    "items": [
     {
@@ -4066,7 +4582,7 @@
    "url": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L95599RY/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY/apply#ds=manatal%3AL95599RY",
    "items": [
     {
@@ -4112,6 +4628,18 @@
    "items": []
   },
   {
+   "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:92860",
+   "state": "posted",
+   "company": "Edmn",
+   "title": "Senior QA Automation Engineer - C++",
+   "url": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/92860/apply/email",
+   "salary": "$130,000 – $150,000",
+   "resume": "profile/state/pdf/oracle_edmn_fa_us2_oraclecloud_com_CX_xx_92860/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/92860/apply/email#ds=oracle%3Aedmn.fa.us2.oraclecloud.com%7CCX_xx%3A92860",
+   "items": []
+  },
+  {
    "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
    "state": "posted",
    "company": "Eihu",
@@ -4121,6 +4649,30 @@
    "resume": "profile/state/pdf/oracle_eihu_fa_us8_oraclecloud_com_CX_2619633/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619633/apply/email#ds=oracle%3Aeihu.fa.us8.oraclecloud.com%7CCX%3A2619633",
+   "items": []
+  },
+  {
+   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619982",
+   "state": "posted",
+   "company": "Eihu",
+   "title": "Software Testing Senior (CPAC)",
+   "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619982/apply/email",
+   "salary": "",
+   "resume": "profile/state/pdf/oracle_eihu_fa_us8_oraclecloud_com_CX_2619982/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619982/apply/email#ds=oracle%3Aeihu.fa.us8.oraclecloud.com%7CCX%3A2619982",
+   "items": []
+  },
+  {
+   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619983",
+   "state": "posted",
+   "company": "SAIC",
+   "title": "Software Testing Senior (CPAC VAPARS)",
+   "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619983/apply/email",
+   "salary": "",
+   "resume": "profile/state/pdf/oracle_eihu_fa_us8_oraclecloud_com_CX_2619983/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619983/apply/email#ds=oracle%3Aeihu.fa.us8.oraclecloud.com%7CCX%3A2619983",
    "items": []
   },
   {
@@ -4160,6 +4712,18 @@
    "items": []
   },
   {
+   "id": "pageup:889/cw/en:533862",
+   "state": "posted",
+   "company": "Flight Centre",
+   "title": "Compleat Business/Quality Analyst - Remote, US",
+   "url": "https://careers.pageuppeople.com/889/cw/en/job/533862/compleat-businessquality-analyst-remote-us",
+   "salary": "$80,000 – $85,000",
+   "resume": "profile/state/pdf/pageup_889_cw_en_533862/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.pageuppeople.com/889/cw/en/job/533862/compleat-businessquality-analyst-remote-us#ds=pageup%3A889%2Fcw%2Fen%3A533862",
+   "items": []
+  },
+  {
    "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
    "state": "posted",
    "company": "Paycom employer",
@@ -4169,6 +4733,18 @@
    "resume": "profile/state/pdf/paycom_d3bcd6715ff204ebccc0fa9029dd8f03_110384/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://www.paycomonline.net/v4/ats/web.php/portal/d3bcd6715ff204ebccc0fa9029dd8f03/jobs/110384#ds=paycom%3Ad3bcd6715ff204ebccc0fa9029dd8f03%3A110384",
+   "items": []
+  },
+  {
+   "id": "paylocity:02158ba7-5239-4925-b0a9-83b54491b2d6:4726200",
+   "state": "posted",
+   "company": "ProgenyHealth LLC",
+   "title": "QA Manager - Software Development",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound",
+   "salary": "$150,000 – $180,000",
+   "resume": "profile/state/pdf/paylocity_02158ba7-5239-4925-b0a9-83b54491b2d6_4726200/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound#ds=paylocity%3A02158ba7-5239-4925-b0a9-83b54491b2d6%3A4726200",
    "items": []
   },
   {
@@ -4638,6 +5214,18 @@
    "items": []
   },
   {
+   "id": "phenom:R2619402",
+   "state": "posted",
+   "company": "Cencora",
+   "title": "Lead Engineer, Quality Engineering",
+   "url": "https://careers.cencora.com/us/en/job/R2619402/Lead-Engineer-Quality-Engineering",
+   "salary": "",
+   "resume": "profile/state/pdf/phenom_R2619402/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.cencora.com/us/en/job/R2619402/Lead-Engineer-Quality-Engineering#ds=phenom%3AR2619402",
+   "items": []
+  },
+  {
    "id": "recruiterbox:fk0zqda",
    "state": "posted",
    "company": "Starfish Storage Corporation",
@@ -4854,6 +5442,127 @@
    ]
   },
   {
+   "id": "rippling:forbes-advisor:451bbf4c-456b-4780-bdf5-5e4cd16041df",
+   "state": "posted",
+   "company": "Forbes Advisor",
+   "title": "Product Tester, SMB (Remote)",
+   "url": "https://ats.rippling.com/forbes-advisor/jobs/451bbf4c-456b-4780-bdf5-5e4cd16041df/apply?jobBoardSlug=forbes-advisor&jobId=451bbf4c-456b-4780-bdf5-5e4cd16041df&step=application",
+   "salary": "",
+   "resume": "profile/state/pdf/rippling_forbes-advisor_451bbf4c-456b-4780-bdf5-5e4cd16041df/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ats.rippling.com/forbes-advisor/jobs/451bbf4c-456b-4780-bdf5-5e4cd16041df/apply?jobBoardSlug=forbes-advisor&jobId=451bbf4c-456b-4780-bdf5-5e4cd16041df&step=application#ds=rippling%3Aforbes-advisor%3A451bbf4c-456b-4780-bdf5-5e4cd16041df",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 3,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Phone country code",
+     "type": "select",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 6,
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 7,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Are you 18 years or older?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 9,
+     "label": "Have you worked for Forbes Advisor before?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Are you authorized to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 11,
+     "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 12,
+     "label": "Where do you currently reside?",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 13,
+     "label": "month",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "day",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "year",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Preferred PronounsWhat gender pronouns do you prefer?",
+     "type": "text",
+     "required": false,
+     "answer": "Female"
+    }
+   ]
+  },
+  {
    "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
    "state": "posted",
    "company": "Hunter Strategy",
@@ -4861,7 +5570,7 @@
    "url": "https://ats.rippling.com/hunterstrategy/jobs/1f931463-9efb-4924-85d5-6f64f62081ae/apply?jobBoardSlug=hunterstrategy&jobId=1f931463-9efb-4924-85d5-6f64f62081ae&step=application",
    "salary": "$130,000 – $240,000",
    "resume": "profile/state/pdf/rippling_hunterstrategy_1f931463-9efb-4924-85d5-6f64f62081ae/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://ats.rippling.com/hunterstrategy/jobs/1f931463-9efb-4924-85d5-6f64f62081ae/apply?jobBoardSlug=hunterstrategy&jobId=1f931463-9efb-4924-85d5-6f64f62081ae&step=application#ds=rippling%3Ahunterstrategy%3A1f931463-9efb-4924-85d5-6f64f62081ae",
    "items": [
     {
@@ -5697,7 +6406,7 @@
    "url": "https://apply.workable.com/weekday-1/j/2291C2E6A0/apply/",
    "salary": "$25 – $45 / hour",
    "resume": "profile/state/pdf/workable_weekday-1_2291C2E6A0/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://apply.workable.com/weekday-1/j/2291C2E6A0/apply/#ds=workable%3Aweekday-1%3A2291C2E6A0",
    "items": [
     {
