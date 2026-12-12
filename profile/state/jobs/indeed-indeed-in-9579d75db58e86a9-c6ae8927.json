@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-9579d75db58e86a9",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-9579d75db58e86a9",
   "ats": "indeed",
@@ -26,6 +26,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:52:07.662Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-9579d75db58e86a9/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Own test planning, environment setup and test reporting for ...\" copies words from the posting (\"test evidence deployment steps and\"), describe the same work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Enhanced a shared Selenium framework used by several product...\" does not relate to the posting",
+   "Allstate: \"Applied risk based regression prioritization to sequence cla...\" does not relate to the posting; CI/CD must be integrating tests into existing pipelines, not building pipelines",
+   "summary does not reflect what the posting asks for, bring in: SQL"
+  ]
+ }
 }

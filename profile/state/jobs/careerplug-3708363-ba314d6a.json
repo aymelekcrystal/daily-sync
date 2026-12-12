@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3708363",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3708363",
   "ats": "careerplug",
@@ -26,167 +26,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:51:04.719Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "S R INTERNATIONAL INC",
-  "title": "Senior Software Quality Engineer / Team Lead",
-  "domain": "enterprise application quality assurance and test automation",
-  "tools": [
-   "Selenium",
-   "Playwright",
-   "Azure DevOps",
-   "GitHub",
-   "Jenkins",
-   "SQL"
-  ],
-  "must": [
-   "Selenium",
-   "Playwright",
-   "Azure DevOps",
-   "GitHub",
-   "Jenkins",
-   "SQL",
-   "CI/CD Pipelines",
-   "Test Automation Frameworks",
-   "Automated Functional Testing",
-   "Regression Testing",
-   "Integration Testing",
-   "API Testing",
-   "Data Validation",
-   "DevOps practices",
-   "Software Testing"
-  ],
-  "nice": [],
-  "requirements": [
-   "8+ years of experience in Software Quality Assurance, Software Testing, or Quality Engineering.",
-   "7+ years of experience designing, implementing, and supporting automated testing solutions integrated into CI/CD pipelines.",
-   "7+ years of experience working within SDLC methodologies, including Agile, Scrum, DevOps, and traditional development.",
-   "Experience testing enterprise applications, APIs, integrations, web applications, and cloud-based solutions.",
-   "Experience developing quality metrics, reporting, and quality improvement initiatives.",
-   "Experience designing and implementing test automation frameworks.",
-   "Experience with automated functional, regression, integration, and API testing.",
-   "Experience with CI/CD pipeline integration and DevOps practices.",
-   "Experience with Selenium, Playwright, Azure DevOps, GitHub, Jenkins, or similar platforms.",
-   "Knowledge of SQL and data validation techniques.",
-   "Bachelor's degree in Computer Science, Information Technology, Software Engineering, or a related field, or equivalent experience."
-  ],
-  "alternatives": [
-   [
-    "Selenium",
-    "Playwright",
-    "Azure DevOps",
-    "GitHub",
-    "Jenkins"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Quality assurance leadership",
-    "terms": [
-     "software quality assurance",
-     "quality engineering"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated testing frameworks",
-    "terms": [
-     "automated testing frameworks",
-     "reusable test assets"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD integration",
-    "terms": [
-     "CI/CD pipelines",
-     "SDLC processes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing strategies",
-    "terms": [
-     "testing strategies",
-     "security testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality standards and governance",
-    "terms": [
-     "quality standards",
-     "governance processes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Enterprise application testing",
-    "terms": [
-     "enterprise applications",
-     "web applications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test tooling",
-    "terms": [
-     "Selenium",
-     "Playwright"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality metrics and defect analysis",
-    "terms": [
-     "quality metrics",
-     "analyze defects"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Data validation",
-    "terms": [
-     "SQL",
-     "data validation techniques"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cross-team collaboration",
-    "terms": [
-     "technical and business teams"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Process improvement",
-    "terms": [
-     "quality maturity",
-     "process improvement efforts"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "SDLC and DevOps practice",
-    "terms": [
-     "SDLC methodologies",
-     "DevOps practices"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Lead software quality assurance and quality engineering activities across multiple projects and application teams",
-   "Design, implement, and maintain automated testing frameworks and reusable test assets",
-   "Integrate automated testing into SDLC processes and CI/CD pipelines",
-   "Develop and execute testing strategies for functional, regression, integration, performance, and security testing",
-   "Establish quality standards, testing best practices, and governance processes",
-   "Monitor quality metrics, analyze defects, and recommend continuous improvement initiatives",
-   "Collaborate with technical and business teams to ensure solutions meet quality, performance, and security requirements",
-   "Support organizational software quality maturity and process improvement efforts"
+ "tailorFails": 1,
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3708363/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
+   "summary copies words from the posting (\"years of experience in software quality assurance\"), say it in her own words"
   ]
- },
- "tailorFails": 1
+ }
 }

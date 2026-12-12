@@ -1,6 +1,6 @@
 {
  "id": "rippling:forbes-advisor:451bbf4c-456b-4780-bdf5-5e4cd16041df",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:forbes-advisor:451bbf4c-456b-4780-bdf5-5e4cd16041df",
   "ats": "rippling",
@@ -24,153 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:54:22.696Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Forbes Advisor",
-  "title": "Product Tester, SMB (Remote)",
-  "domain": "SMB software and financial services product testing",
-  "tools": [
-   "Excel"
-  ],
-  "must": [
-   "Excel",
-   "hands-on testing",
-   "written protocol",
-   "mystery shopping",
-   "scoring sheets"
-  ],
-  "nice": [],
-  "requirements": [
-   "5+ years in software QA, product testing, product support, implementation or a comparable role where you used software critically and wrote down what you found.",
-   "Genuinely into this software. You have opinions about the app you run your own money in, you have tried more accounting, budgeting or CRM tools than anyone ever asked you to, and you can tell inside ten minutes whether a product is any good. We would far rather hire the person who already follows this market than the person who will learn to.",
-   "A real user of these tools, not just a reviewer of them. Testing something you have never had a reason to use produces a worse review, every time.",
-   "Fluent in the vocabulary: seat-based versus usage pricing, onboarding and activation, SSO, open banking connections, API limits, SOC 2. You should know what each of those means, which of them actually matter to a small business, and which are a checkbox on a comparison page.",
-   "Able to interrogate your own results rather than file them. The question is never only whether the test ran cleanly, it is whether it answers what editorial set out to ask. If we test payroll software and the write-up does not say what happens when a filing deadline is missed, it is worthless to an editor, and you should catch that before the cycle starts rather than after.",
-   "An understanding that a free trial and a paid tier are different products, and that a review of one is not a review of the other.",
-   "The discipline to keep a mystery-shopping profile consistent, so that a difference in quotes is a difference between providers and not between your inputs.",
-   "Sharp eye for UX detail, and the vocabulary to describe why something is bad rather than just that it is.",
-   "Organised with credentials, subscriptions and renewal dates. This role quietly accumulates a lot of accounts, and it needs doing in a way Legal is comfortable with.",
-   "Comfortable on the phone and on live chat with sales and support teams as part of a mystery-shopping journey.",
-   "Rigorous by instinct. You control variables without being told to, and you notice when a result is too good to be true.",
-   "Confident in Excel: you will be building and filling structured scoring sheets every week.",
-   "You can write. Findings that nobody can read do not help an editor.",
-   "Genuinely detail-obsessed: you investigate the outlier before you publish it, not after a reader emails in.",
-   "Comfortable saying a product is bad, in writing, with evidence, when the commercial wind is blowing the other way.",
-   "Practical AI fluency. You understand which AI techniques can increase your output, when to use them and when not to. You can demonstrate their use in your day-to-day work, not just talk about the tools: show how you build repeatable workflows, check accuracy and turn time saved into more completed testing and clearer findings. Keep improving your approach as the tools evolve, and remain accountable for everything you produce.",
-   "Prior work in a testing lab, QA function, consumer reviews outlet or prod"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Hands-on testing to protocol",
-    "terms": [
-     "hands-on tests",
-     "written protocol"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Protocol design",
-    "terms": [
-     "design those protocols",
-     "repeatable"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Sample pipeline ownership",
-    "terms": [
-     "sample pipeline",
-     "account provisioning"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Feeding scoring models",
-    "terms": [
-     "scoring models",
-     "marketing page"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Excel scoring sheets",
-    "terms": [
-     "Excel",
-     "scoring sheets"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Findings write-ups for editors",
-    "terms": [
-     "findings",
-     "editor"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Mystery-shopping consistency",
-    "terms": [
-     "mystery-shopping profile",
-     "consistent"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Documentation with screenshots and recordings",
-    "terms": [
-     "screenshots",
-     "screen recordings"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Re-testing on a cadence",
-    "terms": [
-     "Re-test",
-     "defined cadence"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Auditable testing log",
-    "terms": [
-     "testing log",
-     "auditable"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "First protocol for new categories",
-    "terms": [
-     "first protocol",
-     "retro"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Renewal and subscription tracking",
-    "terms": [
-     "renewal dates",
-     "subscriptions"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Run hands-on tests to a written protocol",
-   "Help design those protocols",
-   "Own the sample pipeline for your categories",
-   "Feed test scores into the Data Research scoring models",
-   "flag loudly when a hands-on result contradicts what the marketing page claims",
-   "Re-test on a defined cadence",
-   "Write findings up clearly enough for an editor to build an article on",
-   "Keep the testing log auditable",
-   "Write the first protocol for a category we have not tested before",
-   "Document testing as you go"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_forbes-advisor_451bbf4c-456b-4780-bdf5-5e4cd16041df/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Feed verified test scores into scoring models and flag any t...\" Teladoc is the current job, use present tense",
+   "Teladoc: \"Test an AI symptom intake assistant by writing prompts with ...\" does not relate to the posting",
+   "Allstate: \"Kept one consistent mystery shopping profile of driver, addr...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

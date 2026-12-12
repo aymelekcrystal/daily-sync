@@ -27,5 +27,197 @@
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "ICW Group",
+  "title": "Quality Engineer II",
+  "domain": "P&C insurance carrier software",
+  "tools": [
+   "Playwright",
+   "Selenium",
+   "Cypress",
+   "REST Assured",
+   "Postman/Newman",
+   "Jenkins",
+   "GitHub Actions",
+   "Java",
+   "Python",
+   "JavaScript/TypeScript",
+   "Git",
+   "SQL",
+   "JMeter",
+   "k6"
+  ],
+  "must": [
+   "test strategy",
+   "test planning",
+   "API testing",
+   "regression testing",
+   "automated test suites",
+   "Playwright",
+   "Selenium",
+   "Cypress",
+   "REST Assured",
+   "Postman/Newman",
+   "Java",
+   "Python",
+   "JavaScript/TypeScript",
+   "SQL",
+   "CI/CD pipelines",
+   "Jenkins",
+   "GitHub Actions",
+   "Git",
+   "test automation pyramid",
+   "shift-left testing"
+  ],
+  "nice": [
+   "performance testing",
+   "JMeter",
+   "k6",
+   "AI-assisted testing tools"
+  ],
+  "requirements": [
+   "Demonstrated experience designing test strategies and owning end-to-end test planning for a product, team, or release.",
+   "Practical, hands-on proficiency in at least one programming language (Java, Python, JavaScript/TypeScript) with the ability to read, understand, and debug production code.",
+   "Hands-on experience building and maintaining automated tests using Playwright, Selenium, Cypress, REST Assured, or Postman/Newman.",
+   "Solid understanding of API testing concepts: request/response validation, status codes, error handling, and RESTful service patterns.",
+   "Working knowledge of SQL and database concepts – ability to write queries for data validation, verify data transformations, and support ETL testing.",
+   "Experience contributing automated tests to CI/CD pipelines (Jenkins, GitHub Actions) and understanding of continuous testing principles.",
+   "Bachelor’s degree in computer science, Information Systems, or related field (or equivalent experience); 3+ years in quality engineering or software testing with 2+ years in test automation.",
+   "Ability to work independently on moderately complex assignments with limited supervision; strong problem-solving skills drawing from prior experience and analysis.",
+   "Solid understanding of Agile/Scrum practices, shift-left testing, and the software development lifecycle.",
+   "Understanding of the test automation pyramid and strategic allocation of coverage across unit, API, UI, and data layers.",
+   "Familiarity with version control (Git), branching strategies, and pull request workflows.",
+   "Demonstrated ability to coordinate quality tasks, delegate work, and review the output of junior team members.",
+   "Good communication skills; able to influence within the team and communicate with contacts within and occasionally outside the department.",
+   "Exposure to performance testing concepts and tools (JMeter, k6, or equivalent).",
+   "Awareness of AI-assisted testing tools and willingness to adopt AI workflows for test generation and defect analysis.",
+   "Preferred skills include strong Insurance domain background, specifically in Claims Management and/or Insurance Billing business workflows."
+  ],
+  "alternatives": [
+   [
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "REST Assured",
+    "Postman/Newman"
+   ],
+   [
+    "JMeter",
+    "k6"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy and planning",
+    "terms": [
+     "test strategy",
+     "test planning"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality leadership and objectives",
+    "terms": [
+     "quality objectives",
+     "quality discussions"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional, regression, and exploratory testing",
+    "terms": [
+     "test cases",
+     "regression",
+     "exploratory testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated test suites",
+    "terms": [
+     "automated test suites",
+     "Playwright"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API testing",
+    "terms": [
+     "API-level testing",
+     "contract verification"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD pipeline testing",
+    "terms": [
+     "CI/CD pipelines",
+     "continuous testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect analysis and root cause analysis",
+    "terms": [
+     "root cause analysis",
+     "defects"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data integrity and ETL validation",
+    "terms": [
+     "data integrity",
+     "ETL pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Code reviews",
+    "terms": [
+     "code reviews",
+     "testability"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Quality metrics reporting",
+    "terms": [
+     "quality metrics",
+     "defect density"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Coaching junior team members",
+    "terms": [
+     "junior team members",
+     "coach"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agile and shift-left practices",
+    "terms": [
+     "shift-left",
+     "Agile/Scrum"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Own the complete test strategy and test planning",
+   "Act as the QE lead within the team",
+   "Develop, execute, and maintain comprehensive test plans, test cases, and test scripts",
+   "Build, maintain, and extend automated test suites",
+   "Execute API-level testing",
+   "Contribute automated tests to CI/CD pipelines",
+   "Validate data integrity across integrated systems",
+   "Identify, record, and thoroughly document defects",
+   "Coach, guide, and review the work of junior team members",
+   "Track and report quality metrics"
+  ]
+ },
+ "needsFull": true
 }

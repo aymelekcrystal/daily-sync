@@ -27,5 +27,171 @@
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Harris",
+  "title": "Quality Assurance Engineer",
+  "domain": "software quality assurance",
+  "tools": [
+   "Playwright",
+   "Selenium",
+   "Cypress",
+   "TypeScript",
+   "JavaScript",
+   "C#",
+   "Python",
+   "SQL",
+   "Azure DevOps",
+   "Jira",
+   "Aha",
+   "Postman",
+   "axe-core",
+   "Lighthouse",
+   "NVDA"
+  ],
+  "must": [
+   "functional and regression testing",
+   "automated testing",
+   "SQL",
+   "Playwright",
+   "Selenium",
+   "Cypress",
+   "TypeScript",
+   "JavaScript",
+   "C#",
+   "Python",
+   "Azure DevOps",
+   "Jira",
+   "Aha",
+   "Agile and Scrum delivery"
+  ],
+  "nice": [
+   "API testing",
+   "Postman",
+   "accessibility testing",
+   "axe-core",
+   "Lighthouse",
+   "NVDA",
+   "AI-assisted testing tools"
+  ],
+  "requirements": [
+   "Working SQL, enough to query and validate data independently.",
+   "Familiarity with at least one automation framework such as Playwright, Selenium or Cypress.",
+   "Some programming exposure in TypeScript, JavaScript, C# or Python.",
+   "Familiarity with source control or a work tracking tool such as Azure DevOps, Jira or Aha.",
+   "Understanding of Agile and Scrum delivery.",
+   "1+ years of software testing experience, including internship or placement experience.",
+   "Exposure to automated testing, whether professional, academic or self-taught.",
+   "Bachelor's degree in Computer Science, Information Systems, Engineering or a related field, or equivalent professional experience.",
+   "Attention to detail and the discipline to record results accurately.",
+   "Willingness to say when something is unclear rather than guess the expected result.",
+   "Clear written communication in defect reports and status updates.",
+   "Exposure to API testing with Postman or similar.",
+   "Exposure to accessibility testing or tools such as axe-core, Lighthouse or NVDA.",
+   "Exposure to AI-assisted testing tools.",
+   "Experience in payroll, finance, ERP or public sector software."
+  ],
+  "alternatives": [
+   [
+    "TypeScript",
+    "JavaScript",
+    "C#",
+    "Python"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Functional and regression testing",
+    "terms": [
+     "functional and regression testing",
+     "regression suite"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test case authoring",
+    "terms": [
+     "test cases",
+     "acceptance criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression suite maintenance",
+    "terms": [
+     "regression suite",
+     "coverage gaps"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test data and backend validation",
+    "terms": [
+     "test data",
+     "SQL"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data reconciliation",
+    "terms": [
+     "Reconcile data",
+     "integration work"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test automation",
+    "terms": [
+     "automated tests",
+     "triage failures"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted testing",
+    "terms": [
+     "AI-generated artefact",
+     "AI tools"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Accessibility testing",
+    "terms": [
+     "WCAG 2.1 Level AA",
+     "accessibility scans"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Defect management",
+    "terms": [
+     "steps to reproduce",
+     "Assign severity"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Agile collaboration",
+    "terms": [
+     "sprint planning",
+     "backlog refinement"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Execute functional, integration and regression test cases",
+   "Write test cases from requirements and acceptance criteria",
+   "Create and maintain test data",
+   "Validate results in the database using SQL",
+   "Run existing automated suites, triage failures",
+   "Raise defects and document steps to reproduce",
+   "Review every AI-generated artefact against the requirement",
+   "Run automated accessibility scans against WCAG 2.1 Level AA",
+   "Participate in sprint planning, backlog refinement and defect triage"
+  ]
+ },
+ "needsFull": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "icims:7914",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "icims:7914",
   "ats": "icims",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:51:37.877Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/icims_7914/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"boundary analysis equivalence partitioning and negative testing\"), say it in her own words"
+  ]
+ }
 }

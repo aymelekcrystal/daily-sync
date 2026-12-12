@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3731837",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3731837",
   "ats": "careerplug",
@@ -26,6 +26,17 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:51:38.576Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3731837/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

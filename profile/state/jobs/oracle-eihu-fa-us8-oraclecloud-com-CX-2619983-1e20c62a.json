@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619983",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619983",
   "ats": "oracle",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:53:48.547Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_eihu_fa_us8_oraclecloud_com_CX_2619983/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build and maintain a Playwright and TypeScript UI framework ...\" replace this bullet with one that shows a key posting requirement not covered yet: Test execution and defects (key words, natural wording allowed: Performs and leads tests, freedom from defects), described as real QA work in your own words",
+   "summary copies words from the posting (\"test plans test cases and test\"), say it in her own words",
+   "posting items not shown: Test execution and defects"
+  ]
+ }
 }

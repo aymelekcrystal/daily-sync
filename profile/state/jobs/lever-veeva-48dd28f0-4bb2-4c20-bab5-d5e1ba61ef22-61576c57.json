@@ -1,6 +1,6 @@
 {
  "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
   "ats": "lever",
@@ -24,192 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:51:14.967Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Veeva Systems",
-  "title": "Software Engineer in Test",
-  "domain": "Life Sciences SaaS platform",
-  "tools": [
-   "JavaScript",
-   "Java",
-   "Python",
-   "JUnit",
-   "TestNg",
-   "Cucumber",
-   "Playwright",
-   "GitHub Copilot",
-   "Gemini",
-   "Claude",
-   "AWS EC2",
-   "S3",
-   "DynamoDB",
-   "SQS",
-   "IAM",
-   "EKS",
-   "Jira",
-   "Confluence"
-  ],
-  "must": [
-   "software test automation",
-   "test cases",
-   "automated testing",
-   "Software QA methodologies",
-   "automation testing",
-   "black box",
-   "in-depth testing",
-   "regression coverage",
-   "AI-assisted engineering tools",
-   "JavaScript",
-   "Java",
-   "Python"
-  ],
-  "nice": [
-   "JUnit",
-   "TestNg",
-   "Cucumber",
-   "Playwright",
-   "white-box testing",
-   "infrastructure testing",
-   "Infrastructure Validation",
-   "cloud infrastructure technologies",
-   "AWS EC2",
-   "S3",
-   "DynamoDB",
-   "SQS",
-   "Load balancers",
-   "IAM",
-   "EKS",
-   "Jira",
-   "Confluence"
-  ],
-  "requirements": [
-   "Experience writing test cases and automating them, covering both sanity and in-depth testing including and not limited to boundary, negative, compatibility, and concurrency tests",
-   "Understanding of Software QA methodologies, tools, and approaches (black box and/or automated testing) in a software company with short release cycles",
-   "Experience using AI-assisted engineering tools such as GitHub Copilot, Gemini, Claude for efficient test automation development, debugging, and feature testing",
-   "Experience in JavaScript, Java, Python, or other object-oriented programming language.",
-   "Relevant work experience, including software development and/or software test automation",
-   "Bachelor's/Master’s degree in Computer Science, Software Engineering, or equivalent experience",
-   "Strong verbal and written communication skills"
-  ],
-  "alternatives": [
-   [
-    "JavaScript",
-    "Java",
-    "Python"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Test automation of features",
-    "terms": [
-     "Automate features",
-     "regression coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing documentation",
-    "terms": [
-     "test plans",
-     "test cases/scripts",
-     "bug reports"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Writing and automating test cases",
-    "terms": [
-     "writing test cases",
-     "automating them"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Sanity and in-depth test coverage",
-    "terms": [
-     "sanity and in-depth testing",
-     "boundary, negative, compatibility, and concurrency tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Software QA methodologies",
-    "terms": [
-     "Software QA methodologies",
-     "automated testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI-assisted test development",
-    "terms": [
-     "AI-assisted engineering tools",
-     "test automation development"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA test execution and verification",
-    "terms": [
-     "Conduct QA tests",
-     "verify outcomes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automation result triage",
-    "terms": [
-     "Triage",
-     "automation results"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Agile cross-functional collaboration",
-    "terms": [
-     "Agile team environment",
-     "short release cycles"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Architecture and code-level design reviews",
-    "terms": [
-     "architecture and code level",
-     "design/implementation reviews"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Technical quality leadership",
-    "terms": [
-     "technical quality expert",
-     "technical leadership"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Code coverage and quality process improvement",
-    "terms": [
-     "code coverage tools and metrics",
-     "new processes"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "functional and automation testing",
-   "Create testing-related documentation",
-   "Automate features for better regression coverage",
-   "Conduct QA tests and verify outcomes within schedules/timelines",
-   "Triage and/or assist with triaging of automation results",
-   "Work with software engineers, product managers, and other quality engineers in an Agile team environment",
-   "Operate at architecture and code level",
-   "Be the technical quality expert in functional areas",
-   "Conduct POCs and make recommendations",
-   "Be comfortable providing technical leadership to junior teammates"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_veeva_48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Conducted QA test runs on policy and claim screens across Ch...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

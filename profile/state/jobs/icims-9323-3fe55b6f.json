@@ -1,6 +1,6 @@
 {
  "id": "icims:9323",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "icims:9323",
   "ats": "icims",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:51:36.309Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/icims_9323/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom intake assistant by writing prompt cases ...\" does not relate to the posting"
+  ]
+ }
 }

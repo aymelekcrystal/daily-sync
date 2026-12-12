@@ -1,6 +1,6 @@
 {
  "id": "pageup:889/cw/en:533862",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "pageup:889/cw/en:533862",
   "ats": "pageup",
@@ -26,165 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:54:24.749Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Flight Centre",
-  "title": "Compleat Business/Quality Analyst - Remote, US",
-  "domain": "travel technology",
-  "tools": [
-   "Compleat Control platform",
-   "Azure DevOps",
-   "Concur",
-   "DEEM",
-   "Cytric",
-   "Sabre GDS",
-   "Amadeus GDS",
-   "Web Services",
-   "XML",
-   "SQL"
-  ],
-  "must": [
-   "Compleat Control platform",
-   "Sabre GDS",
-   "Web Services",
-   "XML",
-   "SQL"
-  ],
-  "nice": [
-   "Concur",
-   "DEEM",
-   "Cytric",
-   "Azure DevOps",
-   "Amadeus GDS",
-   "Agile/Scrum methodologies"
-  ],
-  "requirements": [
-   "Sabre GDS experience required.",
-   "Minimum 3 years' experience implementing and supporting the Compleat Control platform.",
-   "Basic understanding of Web Services, XML, and SQL databases.",
-   "Reliable, high-speed internet connectivity required to support core job responsibilities, including but not limited to video conferencing, access to company systems, and secure handling of company data .",
-   "Minimum 2 years' experience in a customer support environment.",
-   "Strong analytical and problem-solving skills.",
-   "Excellent verbal and written communication skills.",
-   "Strong technical aptitude and client-facing communication skills.",
-   "Experience supporting project delivery initiatives.",
-   "Strong technical documentation skills.",
-   "Knowledge of online booking tools (OBTs) such as Concur, DEEM, and Cytric preferred.",
-   "Knowledge of Azure DevOps and Agile/Scrum methodologies preferred.",
-   "Amadeus GDS experience preferred.",
-   "Formal project management experience preferred.",
-   "Training and facilitation experience preferred."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Tier 3 support and ticket resolution",
-    "terms": [
-     "3rd-level support",
-     "support tickets"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Knowledge base upkeep",
-    "terms": [
-     "knowledge base articles"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Implementation support",
-    "terms": [
-     "Support implementations",
-     "post-go-live activities"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements and user stories",
-    "terms": [
-     "user stories",
-     "acceptance criteria"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing and quality assurance",
-    "terms": [
-     "testing activities",
-     "quality assurance"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile ceremonies and sprint planning",
-    "terms": [
-     "Agile ceremonies",
-     "sprint planning"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile work item maintenance",
-    "terms": [
-     "Agile work items",
-     "Azure DevOps"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Backlog prioritization",
-    "terms": [
-     "backlog maintenance",
-     "prioritization"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Stakeholder communication",
-    "terms": [
-     "communicate with stakeholders",
-     "Gather requirements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Training materials",
-    "terms": [
-     "training materials"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Compleat Control platform support",
-    "terms": [
-     "Compleat Control platform"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Sabre GDS and technical foundations",
-    "terms": [
-     "Sabre GDS",
-     "Web Services",
-     "XML"
-    ],
-    "importance": "high"
-   }
-  ],
-  "responsibilities": [
-   "Provide 3rd-level support",
-   "Support implementations from project kickoff through launch",
-   "Perform testing activities and support quality assurance efforts",
-   "Manage support tickets to meet established service levels",
-   "Assist in defining and refining user stories, requirements, and acceptance criteria",
-   "Participate in Agile ceremonies",
-   "Maintain Agile work items",
-   "Update and maintain knowledge base articles",
-   "Assist in designing and documenting training materials",
-   "Gather requirements, communicate with stakeholders"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/pageup_889_cw_en_533862/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Apply AI powered self healing to keep locators stable, and d...\" does not relate to the posting",
+   "Allstate: \"Tested AI generated claim summaries against source documents...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

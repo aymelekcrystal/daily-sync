@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:outsetmedical:8910146002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:outsetmedical:8910146002",
   "ats": "greenhouse",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:51:55.720Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_outsetmedical_8910146002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Own test planning across the Software Development Lifecycle ...\" copies words from the posting (\"the software development lifecycle sdlc for\"), describe the same work in your own words",
+   "Teladoc: \"Develop verification test cases that trace to IEC 62304 soft...\" has a number or metric",
+   "Allstate: \"Applied risk based regression prioritization to sequence tes...\" has a tacked on purpose clause or inflated wording (\"business critical\"), end the sentence at the task"
+  ]
+ }
 }

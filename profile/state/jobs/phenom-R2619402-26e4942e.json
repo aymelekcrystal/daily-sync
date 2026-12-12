@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2619402",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:R2619402",
   "ats": "phenom",
@@ -24,100 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-12T17:53:41.978Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Cencora",
-  "title": "Lead Engineer, Quality Engineering",
-  "domain": "health",
-  "tools": [],
-  "must": [],
-  "nice": [
-   "software testing",
-   "test automation"
-  ],
-  "requirements": [
-   "6+ years of experience in quality engineering, test engineering, software engineering, quality assurance, or a related field required.",
-   "Bachelor's degree in computer science, software engineering, information technology, information systems, or a related field, or equivalent experience required.",
-   "Certification in quality engineering, software testing, test automation preferred.",
-   "Master's degree in computer science, software engineering, information technology, information systems, or a related field, or equivalent experience preferred."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Quality engineering standards and quality gates",
-    "terms": [
-     "quality engineering standards",
-     "quality gates"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation and defect prevention",
-    "terms": [
-     "test automation",
-     "defect prevention"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Release readiness and validation coverage",
-    "terms": [
-     "release readiness",
-     "validation coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Technical priorities for quality engineering practices",
-    "terms": [
-     "technical priorities",
-     "execution models"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Resolving complex quality engineering issues",
-    "terms": [
-     "defects",
-     "test coverage limitations"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Influencing teams and stakeholders on quality adoption",
-    "terms": [
-     "cross-functional stakeholders",
-     "risk-based validation"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Reusable quality patterns and validation assets",
-    "terms": [
-     "reusable quality patterns",
-     "validation assets"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Guiding engineers on quality practices and implementation",
-    "terms": [
-     "implementation approaches",
-     "technical decisions"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Leads the design and advancement of quality engineering standards",
-   "Drives complex quality initiatives",
-   "Defines technical priorities for quality engineering practices, tooling, and execution models",
-   "Builds reusable quality patterns, validation assets, and engineering guardrails",
-   "Influences engineering teams and cross-functional stakeholders",
-   "Resolves complex quality engineering issues",
-   "Guides engineers and peers on quality practices"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_R2619402/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate service contracts with Postman and REST Assured, ch...\" does not relate to the posting",
+   "Teladoc: \"Mentor engineers through GitHub pull request reviews, settin...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
- },
- "needsFull": true
+ }
 }
