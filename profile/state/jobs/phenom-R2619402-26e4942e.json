@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2619402",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:R2619402",
   "ats": "phenom",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:53:41.978Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Teladoc: \"Validate service contracts with Postman and REST Assured, ch...\" does not relate to the posting",
    "Teladoc: \"Mentor engineers through GitHub pull request reviews, settin...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.cencora.com/us/en/job/R2619402/Lead-Engineer-Quality-Engineering",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

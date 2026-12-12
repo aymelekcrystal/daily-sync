@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619982",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619982",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:52:00.977Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary does not reflect what the posting asks for, bring in: test cases, performance testing, risk-based testing, exploratory testing",
    "posting items not shown: Manual and automated testing"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619982/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

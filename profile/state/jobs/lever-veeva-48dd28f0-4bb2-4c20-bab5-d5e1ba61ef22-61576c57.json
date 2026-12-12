@@ -1,6 +1,6 @@
 {
  "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
   "ats": "lever",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:51:14.967Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -37,6 +42,213 @@
   "checksPassed": false,
   "problems": [
    "Allstate: \"Conducted QA test runs on policy and claim screens across Ch...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/veeva/48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22/apply",
+  "fieldsHash": "1639cee631463c13",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am a veteran",
+     "I am not a veteran",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Do you have the unrestricted right to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Do you now, or in the future require sponsorship?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "I understand that next steps will be sent via email and I have marked the sender addresses above as safe.",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Yes, Veeva Systems can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a veteran",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Do you have the unrestricted right to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Do you now, or in the future require sponsorship?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "checkbox",
+    "label": "I understand that next steps will be sent via email and I have marked the sender addresses above as safe.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

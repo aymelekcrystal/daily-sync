@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-9579d75db58e86a9",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-9579d75db58e86a9",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:52:07.662Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -42,6 +47,186 @@
    "Allstate: \"Enhanced a shared Selenium framework used by several product...\" does not relate to the posting",
    "Allstate: \"Applied risk based regression prioritization to sequence cla...\" does not relate to the posting; CI/CD must be integrating tests into existing pipelines, not building pipelines",
    "summary does not reflect what the posting asks for, bring in: SQL"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brightvisiontechnologies.applytojob.com/apply/FCF6LHX8ag/Database-Test-Engineer?source=INDE&~",
+  "fieldsHash": "edde12256d64501e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "US Citizen",
+     "Green Card holder / Lawful Permanent Resident",
+     "H-1B (currently employed, open to transfer)",
+     "H-1B (in grace period, looking for new sponsor)",
+     "H1b - (Currently unemployed, exploring opportunities willing to transfer)",
+     "H1b - looking for only C2C",
+     "H-4 EAD",
+     "L-2 EAD",
+     "F-1 OPT / STEM OPT",
+     "TN Visa",
+     "E-3 Visa (Australian)",
+     "B-1 / B-2 (visitor)",
+     "I am outside the US and would need new H-1B sponsorship"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Are you living in the United States at present?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Are you living in the United States at present?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3708363",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "careerplug:3708363",
   "ats": "careerplug",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:51:04.719Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "10 questions"
   }
  ],
  "tailorFails": 1,
@@ -42,6 +47,262 @@
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself",
    "summary copies words from the posting (\"years of experience in software quality assurance\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "careerplug",
+  "url": "https://s-r-international-inc.careerplug.com/jobs/3708363/apps/new",
+  "fieldsHash": "4e0da7dcc22f151c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "States",
+    "type": "select",
+    "required": false,
+    "options": [
+     "State",
+     "Alabama",
+     "Alaska",
+     "American Samoa",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "Dist. of Columbia",
+     "Florida",
+     "Georgia",
+     "Guam",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Marshall Islands",
+     "Massachusetts",
+     "Michigan",
+     "Micronesia",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Northern Marianas",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Palau",
+     "Pennsylvania",
+     "Puerto Rico",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Virgin Islands",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "ZIP Code",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Recent Job Title",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Recent Employer",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Where are you currently living? (State and city)",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "What is your current work authorization status in the United States? (U.S. Citizen, Green Card Holder, H1B, OPT/CPT)",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Do you have 8+ years of Software QA/Testing experience, 7+ years of test automation and CI/CD experience, hands-on expertise with Selenium/Playwright and API testing?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Referral code from a current employee",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "Text me updates about my application",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP Code",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "Where are you currently living? (State and city)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "What is your current work authorization status in the United States? (U.S. Citizen, Green Card Holder, H1B, OPT/CPT)",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Do you have 8+ years of Software QA/Testing experience, 7+ years of test automation and CI/CD experience, hands-on expertise with Selenium/Playwright and API testing?",
+    "required": true,
+    "answer": "Not quite on the first number: I have a little over seven years in software QA, starting in May 2019, so I fall just short of 8. I do meet the automation side, with more than seven years in test automation that began with Java and Selenium and grew into Playwright with TypeScript. At Teladoc I architect a Playwright framework with Page Object Model and run the suites in Jenkins, and at Allstate I connected smoke and regression suites to CI workflows. For API testing I have used Postman, REST Assured and Karate to check status codes, payloads and backend behavior, and I validate data with Oracle SQL and JDBC. I also mentor QA engineers and own QA work from requirements through reporting, which fits the lead part of this role.",
+    "drafted": true
+   }
   ]
  }
 }

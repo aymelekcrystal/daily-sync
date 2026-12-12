@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619983",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619983",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:53:48.547Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary copies words from the posting (\"test plans test cases and test\"), say it in her own words",
    "posting items not shown: Test execution and defects"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619983/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "pageup:889/cw/en:533862",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "pageup:889/cw/en:533862",
   "ats": "pageup",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:54:24.749Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Apply AI powered self healing to keep locators stable, and d...\" does not relate to the posting",
    "Allstate: \"Tested AI generated claim summaries against source documents...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "pageup",
+  "url": "https://careers.pageuppeople.com/889/cw/en/job/533862/compleat-businessquality-analyst-remote-us",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

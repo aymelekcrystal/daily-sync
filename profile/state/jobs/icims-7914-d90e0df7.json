@@ -1,6 +1,6 @@
 {
  "id": "icims:7914",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:7914",
   "ats": "icims",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:51:37.877Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
   "problems": [
    "summary copies words from the posting (\"boundary analysis equivalence partitioning and negative testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-healthedge.icims.com/jobs/7914/test-lead---healthcare-payer-testing%c2%a0/job?mobile=false&width=1264&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

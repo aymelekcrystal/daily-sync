@@ -1,6 +1,6 @@
 {
  "id": "paylocity:02158ba7-5239-4925-b0a9-83b54491b2d6:4726200",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:02158ba7-5239-4925-b0a9-83b54491b2d6:4726200",
   "ats": "paylocity",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:55:13.564Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Allstate: \"Tested complex rating and endorsement scenarios manually wit...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: AI-powered testing tools"
   ]
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

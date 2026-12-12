@@ -1,6 +1,6 @@
 {
  "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:92860",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:92860",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:54:07.606Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "summary copies words from the posting (\"frameworks for api and ui testing\"), say it in her own words",
    "posting items not shown: CI/CD test pipelines, C++ debugging and fault finding"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/92860/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

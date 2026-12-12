@@ -1,6 +1,6 @@
 {
  "id": "icims:9323",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:9323",
   "ats": "icims",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-12T17:51:36.309Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-12T17:55:15.230Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
   "problems": [
    "Teladoc: \"Test an AI symptom intake assistant by writing prompt cases ...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-healthedge.icims.com/jobs/9323/utilization-management-qa-rn/job?mobile=false&width=1264&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
