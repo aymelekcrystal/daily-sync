@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:outsetmedical:8910146002",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:outsetmedical:8910146002",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-12T17:55:15.230Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T17:56:24.798Z"
   }
  ],
  "tailor": {
@@ -435,5 +439,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797098183.963949"
  }
 }

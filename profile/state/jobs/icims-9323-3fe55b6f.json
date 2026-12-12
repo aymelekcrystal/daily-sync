@@ -1,6 +1,6 @@
 {
  "id": "icims:9323",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "icims:9323",
   "ats": "icims",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-12T17:55:15.230Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T17:56:25.422Z"
   }
  ],
  "tailor": {
@@ -53,5 +57,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797098185.141079"
  }
 }
