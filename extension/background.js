@@ -123,9 +123,9 @@ async function autoTick() {
     await chrome.storage.session.remove("autoTab");
   }
   const { auto, autoTried = {} } = await chrome.storage.local.get(["auto", "autoTried"]);
-  if (!auto) return;
   let q;
   try { q = await queue(true); } catch { return; }
+  if (!auto && !q.autoOn) return; // her checkbox, or switched on from the helper's settings (queue.json autoOn)
   for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
   const job = (q.jobs || []).find((j) => j.auto && j.go && !autoTried[j.id]);
   if (!job) return;

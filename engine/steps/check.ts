@@ -17,7 +17,7 @@ export async function checkStep(cfg: Config): Promise<boolean> {
   if (!sc) res.slack = "no channels in profile.yaml";
   else if (res.SLACK_BOT_TOKEN === "set") {
     const slack = new Slack();
-    const channels = [["applications", sc.applications], ["interviews", sc.interviews], ...(sc.applied ? [["applied", sc.applied]] : [])] as const;
+    const channels = [["applications", sc.applications], ["interviews", sc.interviews], ...(sc.applied ? [["applied", sc.applied]] : []), ...(sc.old ? [["old", sc.old]] : [])] as const;
     for (const [name, ch] of channels) {
       try {
         res[`slack ${name}`] = (await slack.isMember(ch)) ? "ok" : "bot is not in the channel: type /invite @Daily Sync there";

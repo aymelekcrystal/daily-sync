@@ -3,7 +3,10 @@ import { mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { JobStore } from "../engine/core/store.js";
-import { autoOk } from "../engine/steps/queue.js";
+import { AUTO_NOTE, autoOk, writeQueue } from "../engine/steps/queue.js";
+import { loadConfig } from "../engine/core/config.js";
+import { readFileSync, mkdirSync } from "node:fs";
+import { root } from "./helpers.js";
 
 const job = { id: "greenhouse:acme:1", ats: "greenhouse", board: "acme", title: "QA Engineer", company: "Acme", location: "Remote", url: "https://boards.greenhouse.io/acme/jobs/1", posted: "2026-12-08T00:00:00Z", first_seen: "", salary: "", kind: "ok", why: "", ai: false, via: "direct", direct_link: false, stale: false };
 const item = (o: object) => ({ n: 1, type: "text", label: "First Name", required: true, answer: "Crystal", ...o });
@@ -27,5 +30,32 @@ describe("automatic sending: which applications qualify", () => {
     expect(autoOk(rec([], [item({ answer: undefined })]), 0)).toBe(false);
     expect(autoOk(rec([], [item({ drafted: true })]), 0)).toBe(false);
     expect(autoOk(rec([], [item({})], { manual: "this site needs an account first" }), 0)).toBe(false);
+  });
+});
+
+describe("automatic sending: switch and trial cap in queue.json", () => {
+  it("marks at most autoTotal minus the automatic sends so far, and carries the switch", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "aa-"));
+    mkdirSync(join(tmp, "profile/state"), { recursive: true });
+    const real = loadConfig(root);
+    const cfg = { ...real, root: tmp, profileDir: join(tmp, "profile"), profile: { ...real.profile, limits: { ...real.profile.limits, autoSend: true, autoMaxProblems: 0, autoTotal: 3 } } };
+    const store = new JobStore(join(tmp, "profile/state"));
+    for (let i = 0; i < 5; i++) {
+      const r = store.create({ ...job, id: `greenhouse:acme:${i}`, url: `${job.url}${i}` }, "jd");
+      for (const st of ["tailored", "prepared", "posted"] as const) store.move(r, st);
+      r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: true, problems: [] };
+      r.form = { ats: "greenhouse", url: `${job.url}${i}`, fieldsHash: "", questions: [], items: [item({})] as never };
+      store.save(r);
+    }
+    const read = () => JSON.parse(readFileSync(join(tmp, "profile/state/queue.json"), "utf8"));
+    writeQueue(cfg, store);
+    expect(read().autoOn).toBe(true);
+    expect(read().jobs.filter((j: { auto: boolean }) => j.auto)).toHaveLength(3);
+    const first = store.get("greenhouse:acme:0")!;
+    store.move(first, "manual");
+    store.move(first, "submitted", AUTO_NOTE);
+    store.save(first);
+    writeQueue(cfg, store);
+    expect(read().jobs.filter((j: { auto: boolean }) => j.auto)).toHaveLength(2);
   });
 });
