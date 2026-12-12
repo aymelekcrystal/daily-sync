@@ -182,6 +182,34 @@ MUST HAVES NOT YET IN A TELADOC OR ALLSTATE BULLET (rewrite a Teladoc or Allstat
 Reply with JSON only: {"fixes":[{"i":number,"text":string}]}`;
 }
 
+/** Notes that only need other words, not other content: the same bullet said without the repeated words. */
+export const WORDING_NOTE = /^repeats the phrase "|^repeats ".*" from another bullet in the same job|already appears in two other bullets|already appears in [A-Z][\w ]*, rewrite this bullet without it|^opens with ".*" like another bullet|already opens two other bullets|copies words from the posting|uses a phrase lifted from the posting/;
+
+/**
+ * Last pass: bullets whose only open notes are about wording get a minimal rewording. The repair prompt replaces
+ * bullets, which often brings new repeats; here the content stays and only the named words change.
+ */
+export function polishPrompt(s: Session, todo: { i: number; text: string; notes: string[]; avoid: string[] }[]): string {
+  const live = s.picks;
+  const all = live.map((p, i) => `${i}: [${s.R.jobs[p.ji]!.company}] ${p.text}`).join("\n");
+  const list = todo
+    .map((t) => `${t.i}: ${t.text}\n   notes: ${t.notes.join("; ")}${t.avoid.length ? `\n   your last try was not accepted: ${t.avoid.join("; ")}` : ""}`)
+    .join("\n");
+  return `Reword the listed resume bullets. Each one says the right thing but repeats words that another bullet of the same resume already uses. Change as few words as possible.
+Rules:
+- Keep the meaning, the task, every tool name that is not named in the note, the tense, and the length within 3 words of the original. One sentence, ends with a period.
+- "repeats the phrase X": the bullet must not contain the words X next to each other in that order. Say that part with other plain words or another sentence order ("test cases for checkout" can become "checkout test cases").
+- "T already appears ...", "repeats T from another bullet": write the bullet without the tool T; describe the same work with what remains.
+- "opens with V" or "V already opens two other bullets": start with another plain past or present tense verb that fits the work.
+- "copies words from the posting (W)": describe the same work in her own plain words without that wording.
+- Do not bring in any run of three words that another bullet below already has. No numbers, no result clauses, no adjectives for strength.
+ALL BULLETS OF THE RESUME (for comparison, do not rewrite the others):
+${all}
+BULLETS TO REWORD:
+${list}
+Reply with JSON only: {"fixes":[{"i":number,"text":string}]}`;
+}
+
 export function mustPrompt(s: Session, list: import("./session.js").Pick[], plan: Map<import("./session.js").Pick, string[]>): string {
   const items = list
     .map((p, k) => `${k}: [${s.R.jobs[p.ji]!.company}, ${p.ji === 0 ? "present tense" : "past tense"}] MUST SHOW: ${plan.get(p)!.join(", ")}\n   CURRENT: ${p.text}`)
