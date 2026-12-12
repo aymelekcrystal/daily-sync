@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-2d8c9aae5231fad8",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "indeed:indeed:in-2d8c9aae5231fad8",
   "ats": "indeed",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-12T09:12:46.778Z",
    "note": "14 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T09:14:33.732Z"
   }
  ],
  "tailor": {
@@ -265,5 +269,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797066871.388789"
  }
 }

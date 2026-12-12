@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ntconcepts:6270504004",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:ntconcepts:6270504004",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-12T09:12:46.778Z",
    "note": "11 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T09:14:29.502Z"
   }
  ],
  "tailor": {
@@ -484,5 +488,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797066867.703579"
  }
 }

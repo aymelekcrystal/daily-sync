@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-de9429dd9a77909d",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "indeed:indeed:in-de9429dd9a77909d",
   "ats": "indeed",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-12T09:12:46.778Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T09:14:35.027Z"
   }
  ],
  "tailor": {
@@ -56,5 +60,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797066874.439809"
  }
 }

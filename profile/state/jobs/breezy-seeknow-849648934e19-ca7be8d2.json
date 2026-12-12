@@ -1,6 +1,6 @@
 {
  "id": "breezy:seeknow:849648934e19",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:seeknow:849648934e19",
   "ats": "breezy",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-12T09:12:46.778Z",
    "note": "manual: required GitHub/portfolio link"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T09:14:24.834Z"
   }
  ],
  "tailor": {
@@ -461,5 +465,9 @@
    }
   ],
   "manual": "required GitHub/portfolio link"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797066864.259149"
  }
 }
