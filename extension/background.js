@@ -156,7 +156,14 @@ async function autoReport(msg, sender) {
 
 let installing = null;
 const ensure = () => (installing ??= install().finally(() => { installing = null; }));
-chrome.runtime.onInstalled.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
+// after an update: what automatic sending did so far goes to the helper's files once (reasons of earlier tries)
+async function autoLogUpload() {
+  const { autoLog = [] } = await chrome.storage.local.get("autoLog");
+  if (!autoLog.length) return;
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(autoLog, null, 1) + "\n")));
+  await gh(`contents/profile/state/autolog/${new Date().toISOString().replace(/[:.]/g, "-")}-log.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "extension: automatic sending log", content, branch: "main" }) });
+}
+chrome.runtime.onInstalled.addListener(() => { autoLogUpload().catch(() => {}); ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
 chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
 chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === "update") { diskNewer(); ensure().catch(() => {}); }
