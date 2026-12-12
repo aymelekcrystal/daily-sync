@@ -1,6 +1,6 @@
 {
  "id": "rippling:reserv:d904fd62-332e-482a-aba1-10ec9f62a089",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "rippling:reserv:d904fd62-332e-482a-aba1-10ec9f62a089",
   "ats": "rippling",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-12T21:08:22.632Z",
    "note": "19 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T21:09:36.445Z"
   }
  ],
  "tailor": {
@@ -405,5 +409,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797109775.771659"
  }
 }

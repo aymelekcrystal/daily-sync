@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:testlio:8410174",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:testlio:8410174",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-12T21:08:22.632Z",
    "note": "11 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T21:09:34.638Z"
   }
  ],
  "tailor": {
@@ -468,5 +472,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797109773.938269"
  }
 }

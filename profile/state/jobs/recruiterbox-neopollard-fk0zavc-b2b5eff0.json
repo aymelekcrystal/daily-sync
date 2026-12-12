@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:neopollard:fk0zavc",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "recruiterbox:neopollard:fk0zavc",
   "ats": "recruiterbox",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-12T21:08:22.632Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T21:09:35.724Z"
   }
  ],
  "tailor": {
@@ -170,5 +174,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797109775.055339"
  }
 }

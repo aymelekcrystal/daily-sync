@@ -1,6 +1,6 @@
 {
  "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-12T21:08:22.632Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T21:09:41.205Z"
   }
  ],
  "tailor": {
@@ -51,5 +55,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797109780.896489"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1459769733",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "successfactors:1459769733",
   "ats": "successfactors",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-12T21:08:22.632Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-12T21:09:36.813Z"
   }
  ],
  "tailor": {
@@ -52,5 +56,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797109776.493509"
  }
 }
