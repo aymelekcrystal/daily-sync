@@ -80,11 +80,12 @@ export function closedPage(url: string, text: string, asked?: string): boolean {
   try {
     const a = new URL(asked);
     const b = new URL(url);
-    const id = a.pathname.split("/").filter((x) => /\d/.test(x) && x.length >= 5).pop();
-    if (!id || a.host !== b.host || url.includes(id)) return false;
-    if (/log-?in|sign-?in|auth|account|register|sso|captcha|challenge/i.test(url)) return false;
+    if (a.host !== b.host || /log-?in|sign-?in|auth|account|register|sso|captcha|challenge/i.test(url)) return false;
     const path = b.pathname.replace(/\/+$/, "");
-    return path.length < a.pathname.length && a.pathname.startsWith(path);
+    if (path.length >= a.pathname.length || !a.pathname.startsWith(path)) return false;
+    // what the site dropped from the address must be the posting itself (an id), not just a trailing "/apply"
+    const dropped = a.pathname.slice(path.length).split("/").filter(Boolean);
+    return dropped.some((x) => (/\d/.test(x) && x.length >= 4) || (/[a-z]/.test(x) && /[A-Z]/.test(x) && x.length >= 8));
   } catch {
     return false;
   }

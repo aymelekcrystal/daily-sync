@@ -41,6 +41,8 @@ describe("closed postings: missing pages", () => {
     expect(closedPage("https://inabia.applytojob.com/apply/a8Xk29LmQ1/QA", "QA Engineer", asked)).toBe(false);
     expect(closedPage("https://inabia.applytojob.com/apply/login", "Sign in", asked)).toBe(false);
     expect(closedPage("https://other.com/apply", "Jobs", asked)).toBe(false);
+    expect(closedPage("https://learntastic.applytojob.com/apply/jobs", "Jobs", "https://learntastic.applytojob.com/apply/jobs/details/SALhyGOSjX")).toBe(true);
+    expect(closedPage("https://acme.com/jobs/12345", "QA Engineer", "https://acme.com/jobs/12345/apply")).toBe(false);
   });
   it("Manatal 404 page", () => expect(closedPage("https://www.careers-page.com/24-mag/job/3W7999RV", "404 The page you requested was not found.")).toBe(true));
 });
