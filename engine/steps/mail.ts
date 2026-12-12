@@ -1,13 +1,14 @@
 /**
  * The application Gmail -> #interviews (design 7): interview invites and next steps from recruiters are posted
- * with a link that opens the mail in Gmail; later mail from a sender who already invited her counts too.
+ * with a link that opens the mail in Gmail; later mail from a person who already invited her (not a shared
+ * career-system address) counts too.
  * Rejections, confirmations, newsletters and recruiters offering other roles are only counted.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
-import { classify, interviewText, maybePersonal, type Mail } from "../mail/watch.js";
+import { classify, interviewText, maybePersonal, sharedSender, type Mail } from "../mail/watch.js";
 import type { Slack } from "../slack/client.js";
 
 const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
@@ -25,7 +26,8 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
   const state = join(cfg.profileDir, "state");
   const sendersFile = join(state, "interview-senders.json");
   const postedFile = join(state, "interview-posted.json");
-  const senders = readSet(sendersFile);
+  // only a person's own address counts: a career system's shared no-reply address writes for every company
+  const senders = new Set([...readSet(sendersFile)].filter((a) => a && !sharedSender(a)));
   const posted = readSet(postedFile);
   const threadsFile = join(state, "interview-threads.json");
   const threads = readSet(threadsFile);
@@ -49,7 +51,7 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
     kinds[k] = (kinds[k] ?? 0) + 1;
     if (list) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)} | ${m.from.replace(/\s+/g, " ").slice(0, 60)} | ${m.subject.slice(0, 100)}`);
     if (k !== "interview") continue;
-    if (!m.spam) senders.add(addr(m.from));
+    if (!m.spam && !sharedSender(m.from)) senders.add(addr(m.from));
     if (m.thread && !m.spam) threads.add(m.thread);
     const id = `${m.date.toISOString()}|${addr(m.from)}|${m.subject}`.slice(0, 300);
     if (slack && cfg.profile.slack && !posted.has(id)) {

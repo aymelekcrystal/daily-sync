@@ -68,7 +68,7 @@ Write the experience section fresh for this posting. Her original bullets below 
 2. For every bullet slot, write a strong bullet that shows her doing that work at that company. Ground it in the kind of work her originals show there, with the posting's tools written in as real work (tools are similar to each other, never question it).
 3. Teladoc and Allstate: every bullet speaks directly to this posting. Pendo and Affirm: most bullets speak to the posting, the rest show solid QA fundamentals from her originals, rewritten to the same standard. An original that does nothing for this posting is replaced, never kept because it exists. An original that is already strong and relevant may be reused or sharpened.
 4. Order: within each job the most relevant bullet first. The most important requirements go in Teladoc bullets 1 to 3. Every must have tool appears in a Teladoc or Allstate bullet, and must have tools also appear once in a Pendo bullet so the years of use are visible.
-${usePlan ? `5. Before writing, fill "plan" with one entry per bullet slot: which responsibility or requirement it serves and its opening verb.\n` : ""}
+${usePlan ? `5. Before writing, fill "plan" with one entry per bullet slot: which responsibility or requirement it serves, its opening verb and the tool names it will use. Check the plan against the hard rules (a verb opens at most two bullets and never two in one job, a tool in at most two bullets and never two in one job) before writing the bullets.\n` : ""}
 ${/\bhipaa\b/i.test(jd) ? `HEALTHCARE: the posting asks for HIPAA. At least one Teladoc bullet shows HIPAA and protected health information (PHI) in a real QA task, for example masked or synthetic patient test data, access control checks or audit logging tests.\n` : /\b(healthcare|health care|patient|clinical|medical|telehealth)\b/i.test(jd) ? `HEALTHCARE: the posting is in healthcare. Teladoc bullets use patient and clinician workflow language.\n` : ""}
 AI CONTENT
 ${jdAiHeavy(jd, A.title) ? `This is an AI role. Most Teladoc bullets (at least 4) and most Allstate bullets (at least 3) describe AI testing and evaluation work, using the posting's own AI terms: evaluating model outputs against expected answers, building evaluation datasets and test scenarios, regression tests across prompt and model changes, prompt injection and permission tests, LLM as a judge or human review checks, testing retrieval augmented generation, AI assisted test writing. Each is a believable QA task at that company. Pendo may have one or two.` : ai ? `This posting asks for AI. Teladoc has 2 or 3 bullets and Allstate has 2 or 3 bullets about AI work, using the posting's own AI terms. Each must be a believable QA task, for example testing an AI feature and evaluating its outputs against expected answers, writing test cases for prompts and model responses, using an AI coding assistant to draft and review test code, or AI powered self healing of locators. Say what was tested or built and how.` : `This posting does not ask for AI. Exactly one Teladoc bullet mentions AI (AI powered self healing of automated tests or AI assisted test writing). No other job mentions AI.`}
@@ -93,6 +93,8 @@ WHAT MAKES A BULLET STRONG (the most important part)
 HARD RULES
 - Teladoc is her current job: present tense. Other jobs: past tense.
 - Within one job, no two bullets start with the same verb and no tool is named in two bullets. No tool in more than two bullets overall. No two bullets say the same thing.
+- No run of three or more words appears in two bullets anywhere in the resume ("test cases for", "CI/CD pipelines", "before each release" may each be written once): vary the wording before you reply.
+- Never copy a run of four or more words from the posting text: say the same work in her own plain words.
 - No numbers, metrics or years in bullets. Only periods and commas between words: no slashes (except CI/CD), ampersands, dashes or semicolons.
 - Never write "senior" or "SDET" except inside "${A.title}".
 - CI/CD always means integrating tests into existing pipelines, never building pipelines.
@@ -100,7 +102,7 @@ HARD RULES
 ${learnBlock(learn)}
 ${bankTxt}
 ITEM FORMAT: an unchanged original is its id as a string ("1-4"); an adapted original is {"id":"1-2","text":"..."}; a brand new bullet is {"new":"..."}.
-Shape: {${usePlan ? `"plan":[{"job":number,"requirement":string,"adapts":string,"verb":string}],` : ""}"jobs":[[items for job 1],[job 2],[job 3],[job 4]]}
+Shape: {${usePlan ? `"plan":[{"job":number,"requirement":string,"adapts":string,"verb":string,"tools":[string]}],` : ""}"jobs":[[items for job 1],[job 2],[job 3],[job 4]]}
 
 ${jobsTxt}
 

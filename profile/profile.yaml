@@ -29,7 +29,7 @@ feed:
 limits:
   dailyCap: 60          # her ask 2026-12-12: as many as there are; 4 runs x 15 resumes
   tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
-  minutesStop: 1800     # of the 2,000 free Actions minutes per month
+  minutesStop: 1600    # her limit 2026-12-12: the cloud stops new work at 1,600 of the 2,000 free minutes
   maxAgeDays: 45
   perCompany: 2         # at most 2 jobs per company in 30 days (one staffing firm posted 10 copies of its roles)
   expireDays: 0         # off until Crystal decides (asked 2026-12-09; maybe a separate channel for 2+ week old reviews)
