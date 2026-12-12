@@ -15,7 +15,7 @@ import type { BankBullet, Resume } from "./resume.js";
 import { cleanTitle, fmtTitle } from "./text.js";
 import { buildFittedPdf, pdfBytes, type Header } from "./pdf.js";
 import { checkPdf } from "./pdfcheck.js";
-import { fastPath, type FixedSummaries } from "./fastpath.js";
+import { fastPathWhy, type FixedSummaries } from "./fastpath.js";
 
 export interface TailorInput {
   jd: string;
@@ -73,7 +73,11 @@ export async function tailor(llm: Llm, inp: TailorInput): Promise<TailorResult> 
   s.r.company = A.company;
 
   let fast = false;
-  if (inp.fixedSummaries) fast = fastPath(s, inp.fixedSummaries);
+  if (inp.fixedSummaries) {
+    const why = fastPathWhy(s, inp.fixedSummaries);
+    fast = why.length === 0;
+    if (!fast) log.info("fast path not used", { company: A.company, why: why.join("; ") });
+  }
   if (!fast && inp.onlyFast) throw new NeedsFull();
   if (!fast) {
     const [sum, bullets] = inp.oneCall ? await oneCall(llm, s, inp.usePlan) : await Promise.all([composeSummary(llm, s), json<{ jobs?: unknown[][] }>(llm, bulletsPrompt(s, inp.usePlan), "write")]);
