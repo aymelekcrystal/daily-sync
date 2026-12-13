@@ -1,6 +1,6 @@
 {
  "id": "workday:resolvetech.wd1.myworkdayjobs.com/job/US-Remote---TX/QA-Test-Manager-3---HHSC_R1323",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:resolvetech.wd1.myworkdayjobs.com/job/US-Remote---TX/QA-Test-Manager-3---HHSC_R1323",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:04:44.128Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Allstate: \"Led test planning and work assignments for QA engineers on a...\" replace this bullet with one that shows a key posting requirement not covered yet: Lead QA/test management roles (key words, natural wording allowed: QA/Test Lead, QA/Test Manager roles), described as real QA work in your own words",
    "posting items not shown: Lead QA/test management roles"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://resolvetech.wd1.myworkdayjobs.com/rts/job/US-Remote---TX/QA-Test-Manager-3---HHSC_R1323",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

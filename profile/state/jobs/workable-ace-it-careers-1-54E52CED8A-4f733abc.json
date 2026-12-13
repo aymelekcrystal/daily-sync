@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:54E52CED8A",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:ace-it-careers-1:54E52CED8A",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:01:46.277Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "7 questions"
   }
  ],
  "tailorFails": 1,
@@ -37,5 +42,132 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/ace-it-careers-1/j/54E52CED8A/apply/",
+  "fieldsHash": "75934e5fb0973631",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Which listed hiring location are you based in? Please enter your city and state.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Which listed hiring location are you based in? Please enter your city and state.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   }
+  ]
  }
 }

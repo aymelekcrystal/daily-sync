@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer-Senior_RQ233148",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer-Senior_RQ233148",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:02:33.462Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Allstate: \"Tested an AI assistant used by claims agents with prompt tes...\" does not relate to the posting",
    "summary does not reflect what the posting asks for, bring in: test planning, defect management, data validation"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Engineer-Senior_RQ233148",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

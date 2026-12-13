@@ -1,6 +1,6 @@
 {
  "id": "workday:roberthalf.wd1.myworkdayjobs.com/job/SAN-RAMON/QA-Automation-Engineer-II_JR-262303",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:roberthalf.wd1.myworkdayjobs.com/job/SAN-RAMON/QA-Automation-Engineer-II_JR-262303",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:05:07.213Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary copies words from the posting (\"and end to end testing\"), say it in her own words",
    "must have tools not in a Pendo bullet: GitHub"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://roberthalf.wd1.myworkdayjobs.com/roberthalfcareers/job/SAN-RAMON/QA-Automation-Engineer-II_JR-262303-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

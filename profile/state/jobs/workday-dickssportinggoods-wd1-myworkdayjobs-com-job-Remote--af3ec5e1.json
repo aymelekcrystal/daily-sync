@@ -1,6 +1,6 @@
 {
  "id": "workday:dickssportinggoods.wd1.myworkdayjobs.com/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:dickssportinggoods.wd1.myworkdayjobs.com/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:01:52.240Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Mentor QA engineers by pairing with them on test framework d...\" does not relate to the posting",
    "Allstate: \"Tested an internal claims assistant built on a large languag...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://dickssportinggoods.wd1.myworkdayjobs.com/DSG/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

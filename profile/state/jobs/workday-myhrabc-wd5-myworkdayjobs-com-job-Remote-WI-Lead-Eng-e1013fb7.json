@@ -1,6 +1,6 @@
 {
  "id": "workday:myhrabc.wd5.myworkdayjobs.com/job/Remote-WI/Lead-Engineer--Quality-Engineering_R2619402",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:myhrabc.wd5.myworkdayjobs.com/job/Remote-WI/Lead-Engineer--Quality-Engineering_R2619402",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:01:13.864Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Investigate flaky tests by reviewing timing, locators and te...\" does not relate to the posting",
    "Allstate: \"Applied risk based regression prioritization to sequence tes...\" repeats the phrase \"quoting and claims\"; does not relate to the posting; has a tacked on purpose clause or inflated wording (\"business critical\"), end the sentence at the task"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://myhrabc.wd5.myworkdayjobs.com/global/job/Remote-WI/Lead-Engineer--Quality-Engineering_R2619402",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

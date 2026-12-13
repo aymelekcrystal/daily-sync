@@ -1,6 +1,6 @@
 {
  "id": "workday:unisys.wd5.myworkdayjobs.com/job/Remote-PA-United-States-of-America/QA-Engineer---Test-Automation---Accessibility---Federal-Civilian_REQ577562",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:unisys.wd5.myworkdayjobs.com/job/Remote-PA-United-States-of-America/QA-Engineer---Test-Automation---Accessibility---Federal-Civilian_REQ577562",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:04:49.971Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
   "problems": [
    "Pendo: \"Developed Java test code with reusable fixtures for analytic...\" \"java\" already appears in two other bullets"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://unisys.wd5.myworkdayjobs.com/external/job/Remote-PA-United-States-of-America/QA-Engineer---Test-Automation---Accessibility---Federal-Civilian_REQ577562",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

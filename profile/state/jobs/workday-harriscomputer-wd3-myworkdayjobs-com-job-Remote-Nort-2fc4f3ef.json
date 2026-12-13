@@ -1,6 +1,6 @@
 {
  "id": "workday:harriscomputer.wd3.myworkdayjobs.com/job/Remote---North-Carolina/QA-Engineer_R0047310",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:harriscomputer.wd3.myworkdayjobs.com/job/Remote---North-Carolina/QA-Engineer_R0047310",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:02:12.479Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://harriscomputer.wd3.myworkdayjobs.com/1/job/Remote---North-Carolina/QA-Engineer_R0047310-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

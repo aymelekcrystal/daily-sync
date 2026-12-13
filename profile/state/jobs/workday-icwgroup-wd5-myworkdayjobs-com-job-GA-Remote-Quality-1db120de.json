@@ -1,6 +1,6 @@
 {
  "id": "workday:icwgroup.wd5.myworkdayjobs.com/job/GA---Remote/Quality-Engineer-II_JR101634",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:icwgroup.wd5.myworkdayjobs.com/job/GA---Remote/Quality-Engineer-II_JR101634",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:02:32.160Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Implemented Playwright suites in TypeScript and JavaScript f...\" \"playwright\" already appears in two other bullets",
    "Allstate: \"Integrated smoke and regression tests into CI/CD pipelines, ...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://icwgroup.wd5.myworkdayjobs.com/ICW/job/GA---Remote/Quality-Engineer-II_JR101634",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

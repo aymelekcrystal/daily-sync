@@ -1,6 +1,6 @@
 {
  "id": "workday:mckesson.wd3.myworkdayjobs.com/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:mckesson.wd3.myworkdayjobs.com/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:01:53.108Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Pendo: \"Developed JMeter scenarios for analytics ingestion APIs in a...\" \"java\" already appears in two other bullets",
    "posting items not shown: Team leadership and mentoring"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://mckesson.wd3.myworkdayjobs.com/external_careers/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

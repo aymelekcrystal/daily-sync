@@ -1,6 +1,6 @@
 {
  "id": "workday:groundswell|wd12|groundswell:Senior-Performance-Appian-Test-Engineer_JR101124",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:groundswell|wd12|groundswell:Senior-Performance-Appian-Test-Engineer_JR101124",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T03:01:38.419Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T03:05:08.555Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "Allstate: \"Built SQL scripts to seed claims database records for load r...\" does not relate to the posting",
    "summary copies words from the posting (\"years of experience in performance\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://groundswell.wd12.myworkdayjobs.com/groundswell/job/Remote---Virginia/Senior-Performance-Appian-Test-Engineer_JR101124",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
