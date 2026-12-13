@@ -145,4 +145,34 @@ run("chrome extension (page side)", () => {
     expect(w.clicks).toBe(0);
     await page.close();
   }, 40000);
+  it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
+      items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-jazzhr") + "#ds=" + encodeURIComponent("jazzhr:acme:3") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 25000 });
+    const w = await page.evaluate(() => ({ msgs: (window as unknown as { __msgs: { type: string; sent?: boolean; why?: string }[] }).__msgs, clicks: (window as unknown as { __clicks?: number }).__clicks ?? 0, consent: (window as unknown as { __consent?: number }).__consent ?? 0 }));
+    expect(w.consent).toBe(0);
+    expect(w.clicks).toBe(1);
+    expect(w.msgs.at(-1)).toMatchObject({ type: "auto:done", sent: true });
+    await page.close();
+  }, 40000);
+
+  it("the resume goes into Ashby's required Resume box, not the optional autofill box (2026-12-13)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:4", company: "Acme", title: "QA", url: "https://example.com/w", resume: "r.pdf",
+      items: [{ n: 1, label: "Full Name", answer: "Crystal Aymelek" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-ashby-autofill") + "#ds=" + encodeURIComponent("ashby:acme:4") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 25000 });
+    const w = await page.evaluate(() => ({ autofill: (window as unknown as { __autofill?: number }).__autofill ?? 0, msgs: (window as unknown as { __msgs: { type: string; sent?: boolean; why?: string }[] }).__msgs }));
+    expect(w.autofill).toBe(0);
+    expect(w.msgs.at(-1)).toMatchObject({ type: "auto:done", sent: true });
+    await page.close();
+  }, 40000);
 });

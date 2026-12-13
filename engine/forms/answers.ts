@@ -133,6 +133,12 @@ const RULES: Rule[] = [
   [/\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)/, (q, c) => salary(q, c)],
   [/\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
+  // work permission for another country only (her authorization is the US one): "authorized to work in Canada?" is No
+  // and she would need sponsorship there (a "Yes" here would be untrue; found on an automatic send 2026-12-13)
+  [/^(?!.*\b(united states|u s a?|usa|us|america|american)\b).*\b(canada|canadian|united kingdom|uk|britain|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel)\b/,
+    (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n(q.label)) ? yesNo(q, true, "fixed")
+      : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed")
+      : NEXT],
   [/\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
   [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
   [/\b(us |u s )?citizen(ship)?\b/, (q) => yesNo(q, true, "fixed")],

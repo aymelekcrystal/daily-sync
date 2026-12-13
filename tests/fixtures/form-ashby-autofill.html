@@ -1,0 +1,7 @@
+<!doctype html><html><body><form onsubmit="event.preventDefault()">
+<div class="ashby-application-form-autofill-input-root"><p>Autofill from resume</p><p>Upload your resume here to autofill key application fields.</p>
+<input type="file" id="autofill" onchange="window.__autofill=(window.__autofill||0)+1"></div>
+<div class="field-entry"><label class="title required" for="fn">Full Name</label><input id="fn" name="fn" required></div>
+<div class="field-entry"><label class="title required" for="_systemfield_resume">Resume</label><input type="file" id="_systemfield_resume" required></div>
+<button type="submit" onclick="window.__clicks=(window.__clicks||0)+1;setTimeout(()=>{document.body.innerHTML='<h1>Thank you for applying!</h1>'},300)">Submit Application</button>
+</form></body></html>

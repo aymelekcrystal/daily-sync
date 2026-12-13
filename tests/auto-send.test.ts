@@ -31,6 +31,13 @@ describe("automatic sending: which applications qualify", () => {
     expect(autoOk(rec([], [item({ drafted: true })]), 0)).toBe(false);
     expect(autoOk(rec([], [item({})], { manual: "this site needs an account first" }), 0)).toBe(false);
   });
+  it("a sign-up page or a form without her name does not (2026-12-13)", () => {
+    const contact = [item({ label: "Email", answer: "a@b.c" }), item({ n: 2, label: "Phone", answer: "1" })];
+    expect(autoOk(rec([], contact), 0)).toBe(false);
+    expect(autoOk(rec([], [item({})], { url: "https://www.ayahealthcare.com/register/" }), 0)).toBe(false);
+    expect(autoOk(rec([], [item({})], { url: "https://join.com/companies/x/1/apply/authentication" }), 0)).toBe(false);
+    expect(autoOk(rec([], [item({ label: "Full Name" })]), 0)).toBe(true);
+  });
 });
 
 describe("automatic sending: switch and trial cap in queue.json", () => {
