@@ -1,6 +1,6 @@
 {
  "id": "ashby:solvd:a25966b0-7121-43f3-a7e7-04a9a88292a0",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "ashby:solvd:a25966b0-7121-43f3-a7e7-04a9a88292a0",
   "ats": "ashby",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:21.339Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T16:36:04.302Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T16:36:04.302Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -195,7 +205,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797066860.029369"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797179764.435819",
+  "applied": true
  }
 }
