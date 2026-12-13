@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:servbeyond:214",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "bamboohr:servbeyond:214",
   "ats": "bamboohr",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:22.811Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T16:37:18.493Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T16:37:18.494Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -221,7 +231,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797066861.409069"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797179838.680369",
+  "applied": true
  }
 }
