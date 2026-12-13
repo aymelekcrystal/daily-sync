@@ -1,6 +1,6 @@
 {
  "id": "isolved_hire:weeghmanandbriggs:1910970",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "isolved_hire:weeghmanandbriggs:1910970",
   "ats": "isolved_hire",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:27:00.548Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Allstate: \"Coordinated User Acceptance Testing with claims and underwri...\" repeats the phrase \"user acceptance testing\"; replace this bullet with one that shows a key posting requirement not covered yet: User acceptance testing with stakeholders (key words, natural wording allowed: User Acceptance Testing (UAT)), described as real QA work in your own words",
    "posting items not shown: User acceptance testing with stakeholders"
   ]
+ },
+ "form": {
+  "ats": "isolved_hire",
+  "url": "https://weeghmanandbriggs.isolvedhire.com/jobs/1910970",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

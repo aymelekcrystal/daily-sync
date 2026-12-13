@@ -1,6 +1,6 @@
 {
  "id": "phenom:10164738",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:10164738",
   "ats": "phenom",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:27:14.789Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Allstate: \"Investigated production alerts on the claims portal by traci...\" replace this bullet with one that shows a key posting requirement not covered yet: Conviva alert diagnosis (key words, natural wording allowed: diagnosing Conviva alerts), described as real QA work in your own words",
    "posting items not shown: Conviva alert diagnosis"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://join.disneycareers.com/global/en/job/10164738/QE-Operator",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

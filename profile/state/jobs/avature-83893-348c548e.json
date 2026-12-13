@@ -1,6 +1,6 @@
 {
  "id": "avature:83893",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "avature:83893",
   "ats": "avature",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:26:29.904Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Allstate: \"Evaluated outputs of an AI claims assistant by running promp...\" does not relate to the posting",
    "Allstate: \"Defined a risk based regression strategy with developers, ra...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://jobs.lenovo.com/en_US/careers/Login?jobId=83893",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

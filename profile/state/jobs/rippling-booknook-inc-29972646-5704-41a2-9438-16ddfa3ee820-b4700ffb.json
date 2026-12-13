@@ -1,6 +1,6 @@
 {
  "id": "rippling:booknook-inc:29972646-5704-41a2-9438-16ddfa3ee820",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:booknook-inc:29972646-5704-41a2-9438-16ddfa3ee820",
   "ats": "rippling",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:29:18.186Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -36,5 +41,300 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/booknook-inc/jobs/29972646-5704-41a2-9438-16ddfa3ee820/apply?jobBoardSlug=booknook-inc&jobId=29972646-5704-41a2-9438-16ddfa3ee820&step=application",
+  "fieldsHash": "8e03f67e5c4c580c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Pronouns",
+    "type": "select",
+    "required": false,
+    "options": [
+     "She/her/hers",
+     "He/him/his",
+     "They/them/theirs",
+     "She/her/hers, they/them/theirs",
+     "He/him/his, they/them/theirs",
+     "Just use my name",
+     "Enter my pronouns"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Phone country code",
+    "type": "select",
+    "required": true,
+    "options": [
+     "+255 TZ - Tanzania",
+     "+380 UA - Ukraine",
+     "+256 UG - Uganda",
+     "+1 US - United States",
+     "+598 UY - Uruguay",
+     "+998 UZ - Uzbekistan",
+     "+39 VA - Vatican City"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn Link",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Are you permanently authorized to work in the US?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Will you now or in the future require sponsorship (STEM, OPT)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Select",
+    "type": "select",
+    "required": true,
+    "options": [
+     "AZ",
+     "CA",
+     "CO",
+     "FL",
+     "GA",
+     "IN"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Please identify your race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "American Indian or Alaskan Native",
+     "Asian",
+     "Black or African American",
+     "Middle Eastern or North African",
+     "White",
+     "Native Hawaiian or other Pacific Islander",
+     "Two or more races",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of a protected veteran",
+     "Choose not to disclose"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Phone country code",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "LinkedIn Link",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Are you permanently authorized to work in the US?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Will you now or in the future require sponsorship (STEM, OPT)?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Select",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Please identify your race",
+    "required": false,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
+  ]
  }
 }

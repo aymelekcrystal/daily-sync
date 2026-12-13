@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:entertainmentbenefitsgroup:744000162585909",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:entertainmentbenefitsgroup:744000162585909",
   "ats": "smartrecruiters",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:31:18.599Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -36,5 +41,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/EntertainmentBenefitsGroup/publication/4bfe98a1-a019-460e-85c0-42e20d41c285?dcr_ci=EntertainmentBenefitsGroup",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4558",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4558",
   "ats": "oracle",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:27:58.941Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Lead quality standards for kernel test suites and mentor jun...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4558",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2603051",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:R2603051",
   "ats": "phenom",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:26:46.453Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
    "Teladoc: \"Integrate automated suites into existing Jenkins CI/CD workf...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "Allstate: \"Created UAT scripts for quoting and claims stories with busi...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.icf.com/us/en/job/R2603051/Salesforce-QA-Tester-DHS-Public-Trust-Remote",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

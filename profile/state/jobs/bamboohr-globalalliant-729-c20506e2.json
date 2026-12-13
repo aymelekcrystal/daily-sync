@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:globalalliant:729",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:globalalliant:729",
   "ats": "bamboohr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:28:32.173Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "must haves not in Teladoc/Allstate bullets: Salesforce Flow",
    "posting items not shown: Salesforce application testing"
   ]
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://globalalliant.bamboohr.com/careers/729",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

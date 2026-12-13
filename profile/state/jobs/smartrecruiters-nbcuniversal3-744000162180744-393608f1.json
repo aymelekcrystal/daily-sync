@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:nbcuniversal3:744000162180744",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:nbcuniversal3:744000162180744",
   "ats": "smartrecruiters",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T20:29:19.749Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T20:31:20.143Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "tailor": {
@@ -36,5 +41,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/NBCUniversal3/publication/544003e2-3a1e-4b0d-86ab-01a981b43607?dcr_ci=NBCUniversal3",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }
