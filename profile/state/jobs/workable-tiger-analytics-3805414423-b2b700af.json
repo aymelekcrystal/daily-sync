@@ -1,6 +1,6 @@
 {
  "id": "workable:tiger-analytics:3805414423",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "workable:tiger-analytics:3805414423",
   "ats": "workable",
@@ -39,6 +39,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T21:09:39.709Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T17:08:39.417Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T17:08:39.477Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -202,7 +212,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797109779.028599"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797181719.562399",
+  "applied": true
  }
 }
