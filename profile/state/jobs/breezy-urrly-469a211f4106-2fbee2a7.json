@@ -1,6 +1,6 @@
 {
  "id": "breezy:urrly:469a211f4106",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "breezy:urrly:469a211f4106",
   "ats": "breezy",
@@ -38,6 +38,16 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:10.950Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T15:56:26.080Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T15:56:26.081Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "tailor": {
@@ -159,7 +169,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797151450.547999"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797177386.268849",
+  "applied": true
  }
 }
