@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:nitkatechnologies:bSpLAa5Pea",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "jazzhr:nitkatechnologies:bSpLAa5Pea",
   "ats": "jazzhr",
@@ -39,6 +39,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:37.366Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T16:41:26.621Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T16:41:26.622Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -187,7 +197,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797066875.100489"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797180086.726399",
+  "applied": true
  }
 }
