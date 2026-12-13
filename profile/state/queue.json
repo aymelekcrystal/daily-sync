@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T15:05:44.670Z",
+ "updated": "2026-12-13T15:57:16.750Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -1699,61 +1699,6 @@
      "label": "Do you regularly use AI coding tools (e.g., GitHub Copilot, Claude Code, Cursor) to develop or maintain automated tests?",
      "type": "radio",
      "required": true
-    }
-   ]
-  },
-  {
-   "id": "breezy:urrly:469a211f4106",
-   "state": "posted",
-   "company": "Urrly",
-   "title": "QA Engineer — Wearables, Mobile & Cloud",
-   "url": "https://urrly.breezy.hr/p/469a211f4106-qa-engineer-wearables-mobile-cloud/apply",
-   "salary": "$130,000 – $155,000 / year",
-   "resume": "profile/state/pdf/breezy_urrly_469a211f4106/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://urrly.breezy.hr/p/469a211f4106-qa-engineer-wearables-mobile-cloud/apply#ds=breezy%3Aurrly%3A469a211f4106",
-   "items": [
-    {
-     "n": 1,
-     "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "Full Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email Address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone Number",
-     "type": "text",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 5,
-     "label": "By providing your phone number you agree to receive informational text messages from Urrly. Urrly will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
-     "type": "checkbox",
-     "required": false,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 6,
-     "label": "Can you work in this role from within the United States?",
-     "type": "radio",
-     "required": true,
-     "answer": "Yes"
     }
    ]
   },
