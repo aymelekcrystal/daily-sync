@@ -1,6 +1,6 @@
 {
  "id": "manatal:L8XV73XR",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "manatal:L8XV73XR",
   "ats": "manatal",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-13T15:04:26.001Z",
    "note": "4 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T15:05:41.610Z"
   }
  ],
  "tailor": {
@@ -124,5 +128,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797174341.291819"
  }
 }

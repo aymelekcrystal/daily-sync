@@ -1,6 +1,6 @@
 {
  "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
   "ats": "ashby",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-13T15:04:26.001Z",
    "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T15:05:36.418Z"
   }
  ],
  "tailor": {
@@ -228,5 +232,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797174336.077609"
  }
 }
