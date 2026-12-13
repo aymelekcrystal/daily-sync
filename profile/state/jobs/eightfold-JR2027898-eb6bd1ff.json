@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR2027898",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "eightfold:JR2027898",
   "ats": "eightfold",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:26.123Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Senior Formal Verification Engineer - LPU\""
   }
  ],
  "tailor": {
@@ -59,6 +64,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797066865.547329"
+  "ts": "1797066865.547329",
+  "removed": true
  }
 }

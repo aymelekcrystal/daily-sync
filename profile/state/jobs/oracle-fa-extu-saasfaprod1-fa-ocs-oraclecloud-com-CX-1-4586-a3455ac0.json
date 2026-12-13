@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4586",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4586",
   "ats": "oracle",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:29.900Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Senior Software Development Engineer in Te"
   }
  ],
  "tailorFails": 1,
@@ -86,7 +91,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796918145.557469"
+  "ts": "1796918145.557469",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:fHJDuV70OV",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:fHJDuV70OV",
   "ats": "jazzhr",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:27.310Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Digital Accessibility QA Lead\" at this com"
   }
  ],
  "tailor": {
@@ -78,7 +83,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796918143.565179"
+  "ts": "1796918143.565179",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }

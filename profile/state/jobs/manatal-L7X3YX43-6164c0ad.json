@@ -1,6 +1,6 @@
 {
  "id": "manatal:L7X3YX43",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:L7X3YX43",
   "ats": "manatal",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:41.270Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Backend SQL Tester\" at this company asks f"
   }
  ],
  "tailor": {
@@ -131,6 +136,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174340.295899"
+  "ts": "1797174340.295899",
+  "removed": true
  }
 }

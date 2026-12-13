@@ -1,6 +1,6 @@
 {
  "id": "workable:tiger-analytics:5401236B24",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workable:tiger-analytics:5401236B24",
   "ats": "workable",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-12T21:09:40.464Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: you already applied to this company (one application per company)."
   }
  ],
  "tailor": {
@@ -196,6 +201,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797109779.758749"
+  "ts": "1797109779.758749",
+  "removed": true
  }
 }

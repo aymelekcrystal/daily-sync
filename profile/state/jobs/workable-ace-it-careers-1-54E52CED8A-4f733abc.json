@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:54E52CED8A",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workable:ace-it-careers-1:54E52CED8A",
   "ats": "workable",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:45.179Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: you already applied to this company (one application per company)."
   }
  ],
  "tailorFails": 1,
@@ -176,6 +181,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797131144.770969"
+  "ts": "1797131144.770969",
+  "removed": true
  }
 }

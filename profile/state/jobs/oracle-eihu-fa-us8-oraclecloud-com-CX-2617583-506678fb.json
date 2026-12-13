@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2617583",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2617583",
   "ats": "oracle",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: you already applied to this company (one application per company)."
   }
  ],
  "analysis": {

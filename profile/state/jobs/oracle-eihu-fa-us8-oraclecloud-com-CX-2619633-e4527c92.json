@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619633",
   "ats": "oracle",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:29.776Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Software Testing Senior (CPAC)\" at this co"
   }
  ],
  "tailor": {
@@ -76,7 +81,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796895653.709619"
+  "ts": "1796895653.709619",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }

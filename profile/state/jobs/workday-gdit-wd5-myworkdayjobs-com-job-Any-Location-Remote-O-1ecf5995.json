@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Oracle-EBS-Functional-Tester_RQ232808",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Oracle-EBS-Functional-Tester_RQ232808",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:45.584Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Test Engineer Senior\" at this company asks"
   }
  ],
  "tailor": {
@@ -60,6 +65,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797131145.407879"
+  "ts": "1797131145.407879",
+  "removed": true
  }
 }

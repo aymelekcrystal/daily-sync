@@ -1,6 +1,6 @@
 {
  "id": "ashby:deepgram:dbf72159-6a8f-4825-ae7c-124cfda76de4",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:deepgram:dbf72159-6a8f-4825-ae7c-124cfda76de4",
   "ats": "ashby",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:36.055Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: you already applied to this company (one application per company)."
   }
  ],
  "tailorFails": 1,
@@ -294,6 +299,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174335.629009"
+  "ts": "1797174335.629009",
+  "removed": true
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16846",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16846",
   "ats": "dayforce",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:25.528Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Salesforce Tester (REMOTE)\" at this compan"
   }
  ],
  "tailor": {
@@ -76,7 +81,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796980393.394369"
+  "ts": "1796980393.394369",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }

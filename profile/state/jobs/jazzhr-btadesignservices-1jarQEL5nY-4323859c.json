@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:btadesignservices:1jarQEL5nY",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:btadesignservices:1jarQEL5nY",
   "ats": "jazzhr",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:14.036Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:21:57.611Z",
+   "note": "Closed: one application per company: \"Mixed Signal Verification Engineer\" at thi"
   }
  ],
  "tailor": {
@@ -210,6 +215,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797151453.723679"
+  "ts": "1797151453.723679",
+  "removed": true
  }
 }
