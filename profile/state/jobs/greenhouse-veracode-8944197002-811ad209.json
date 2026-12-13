@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:veracode:8944197002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:veracode:8944197002",
   "ats": "greenhouse",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:41:20.949Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_veracode_8944197002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

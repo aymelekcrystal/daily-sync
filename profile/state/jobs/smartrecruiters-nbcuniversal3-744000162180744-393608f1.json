@@ -25,5 +25,180 @@
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "NBCUniversal",
+  "title": "Associate SDET (Software Development Engineer in Test)",
+  "domain": "Post Production Automation platform",
+  "tools": [
+   "QMetry",
+   "TestRail",
+   "Playwright",
+   "Cypress",
+   "Selenium",
+   "Git",
+   "Docker",
+   "Kubernetes",
+   "Terraform",
+   "Ansible"
+  ],
+  "must": [
+   "test automation",
+   "regression tests",
+   "performance testing",
+   "REST API",
+   "CI/CD pipelines",
+   "test cases",
+   "manual testing",
+   "root cause analysis",
+   "source control management",
+   "Playwright",
+   "Cypress",
+   "Selenium",
+   "QMetry",
+   "TestRail"
+  ],
+  "nice": [
+   "Git",
+   "Docker",
+   "Kubernetes",
+   "Terraform",
+   "Ansible",
+   "unit testing",
+   "Media Asset Management",
+   "Production Asset Management"
+  ],
+  "requirements": [
+   "Strong experience designing and maintaining automated UI, API, integration, regression, and performance test suites.",
+   "Experience with modern test automation frameworks such as Playwright, Cypress, Selenium, or similar technologies.",
+   "3+ years of experience in hybrid QA, SDET, Software Quality Engineering, or similar roles combining manual testing and test automation.",
+   "Experience with test management tools such as QMetry, TestRail, or similar platforms.",
+   "Experience with REST API and performance testing, including analysis of application behavior under load.",
+   "Experience creating and maintaining reusable test cases, test data, fixtures, and regression coverage for business-critical workflows.",
+   "Strong systems-level troubleshooting and debugging skills, with the ability to trace failures across UI, API, application services, test automation, databases, and infrastructure.",
+   "Demonstrated critical-thinking skills and the ability to analyze complex problems, identify risk, and recommend practical solutions.",
+   "Experience performing root cause analysis and converting production defects into preventative regression coverage.",
+   "Experience with source control management, preferably Git.",
+   "Familiarity with CI/CD pipelines and software build and deployment processes.",
+   "Ability to read and understand application code, logs, API responses, and system behavior to support defect investigation.",
+   "Strong cross-team collaboration skills with experience working across Development, DevOps, Architecture, Product, and operational teams.",
+   "Experience working in Agile, Scrum, or similar iterative software development environments.",
+   "Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent professional experience."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Automated test suites",
+    "terms": [
+     "automated UI",
+     "regression tests",
+     "performance"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Reusable test frameworks and data",
+    "terms": [
+     "reusable test frameworks",
+     "test data"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Critical workflow test cases",
+    "terms": [
+     "test cases",
+     "critical user workflows",
+     "edge-case scenarios"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Manual and exploratory testing",
+    "terms": [
+     "manual validation",
+     "exploratory and manual testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Requirements and acceptance criteria review",
+    "terms": [
+     "acceptance criteria",
+     "testability"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test failure troubleshooting",
+    "terms": [
+     "Troubleshoot test failures",
+     "automation defects",
+     "test data issues"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Root cause analysis and prevention",
+    "terms": [
+     "root cause analysis",
+     "regression coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD integration and quality gates",
+    "terms": [
+     "CI/CD pipelines",
+     "quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "REST API and performance testing",
+    "terms": [
+     "REST API",
+     "performance testing",
+     "under load"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test reporting and quality metrics",
+    "terms": [
+     "test reporting",
+     "dashboards",
+     "quality metrics"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Off-hours operational support",
+    "terms": [
+     "off-hours operational support",
+     "incident response"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test reliability and execution time",
+    "terms": [
+     "test reliability",
+     "execution time"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design, develop, and maintain automated UI, API, integration, performance, and regression tests",
+   "Develop and maintain reusable test frameworks, fixtures, utilities, test data, and automation standards",
+   "Create and maintain test cases for critical user workflows",
+   "Integrate automated testing into CI/CD pipelines and establish practical quality gates for software delivery",
+   "Perform exploratory and manual testing when automation is not appropriate",
+   "Troubleshoot test failures and application issues",
+   "Support root cause analysis for significant defects and production issues",
+   "Develop and maintain test reporting, dashboards, and quality metrics"
+  ]
+ },
+ "needsFull": true
 }

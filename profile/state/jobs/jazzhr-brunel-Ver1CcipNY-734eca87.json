@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:brunel:Ver1CcipNY",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:brunel:Ver1CcipNY",
   "ats": "jazzhr",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:42:50.648Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_brunel_Ver1CcipNY/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Compare outputs from two frontier agents on identical visit ...\" Teladoc needs at least 4 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "must have tools not in a Pendo bullet: Java"
+  ]
+ }
 }

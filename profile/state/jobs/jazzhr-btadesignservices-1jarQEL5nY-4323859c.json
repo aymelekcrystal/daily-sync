@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:btadesignservices:1jarQEL5nY",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:btadesignservices:1jarQEL5nY",
   "ats": "jazzhr",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:42:06.053Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_btadesignservices_1jarQEL5nY/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Apply AI assisted test writing to draft sequences, checkers ...\" replace this bullet with one that shows a key posting requirement not covered yet: Regression automation and coverage closure (key words, natural wording allowed: Linux regression automation), described as real QA work in your own words",
+   "summary copies words from the posting (\"senior digital verification engineer with\"), say it in her own words",
+   "posting items not shown: Regression automation and coverage closure"
+  ]
+ }
 }

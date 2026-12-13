@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:system:6262754004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:system:6262754004",
   "ats": "greenhouse",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:39:11.006Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_system_6262754004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Measured how often RAG pipelines for policy document search ...\" does not relate to the posting",
+   "Pendo: \"Validated in app guidance for hallucinations and tracked dri...\" \"python\" already appears in two other bullets"
+  ]
+ }
 }

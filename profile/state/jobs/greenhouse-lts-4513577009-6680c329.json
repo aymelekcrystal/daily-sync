@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:lts:4513577009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:lts:4513577009",
   "ats": "greenhouse",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:40:21.539Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_lts_4513577009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate model outputs from a patient intake assistant again...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: AI-powered testing (key words, natural wording allowed: AI-assisted products), described as real QA work in your own words",
+   "summary copies words from the posting (\"experience in manual and automated\"), say it in her own words",
+   "posting items not shown: AI-powered testing"
+  ]
+ }
 }

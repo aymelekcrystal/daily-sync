@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:resourcepro:z1ZGGXnBb2",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:resourcepro:z1ZGGXnBb2",
   "ats": "jazzhr",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:42:49.977Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_resourcepro_z1ZGGXnBb2/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Mentor manual testers into automation contributors through p...\" copies words from the posting (\"manual testers into automation contributors\"), describe the same work in your own words",
+   "Teladoc: \"Test telehealth service APIs with Postman and REST Assured, ...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: test strategy, CI/CD integration"
+  ]
+ }
 }

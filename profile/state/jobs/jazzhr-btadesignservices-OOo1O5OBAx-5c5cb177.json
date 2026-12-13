@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:btadesignservices:OOo1O5OBAx",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:btadesignservices:OOo1O5OBAx",
   "ats": "jazzhr",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:42:20.583Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_btadesignservices_OOo1O5OBAx/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Interpreted waveforms from regulator and converter blocks wi...\" does not relate to the posting",
+   "summary does not reflect what the posting asks for, bring in: test planning",
+   "summary copies words from the posting (\"mixed signal verification engineer with\"), say it in her own words"
+  ]
+ }
 }

@@ -25,5 +25,134 @@
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Delta Point Family of Companies",
+  "title": "Test Analyst - Delta Point",
+  "domain": "MRO/MRO-S program software and IT testing",
+  "tools": [],
+  "must": [
+   "test procedures",
+   "test cases",
+   "test scenarios",
+   "test design",
+   "testing methodologies",
+   "Agile testing",
+   "Agile software development",
+   "diagnostic testing",
+   "user-focused testing"
+  ],
+  "nice": [],
+  "requirements": [
+   "Experience performing software or IT system testing.",
+   "Experience developing test procedures and documenting test results.",
+   "Knowledge of testing methodologies, procedures, standards, and tools.",
+   "Familiarity with Agile software development and testing practices.",
+   "Strong analytical, troubleshooting, documentation, and communication skills.",
+   "Ability to collaborate effectively with technical and functional teams.",
+   "Air Force or DoD IT system test and evaluation experience preferred.",
+   "3+ years Air Force and Department of Defense Information Technology (IT) systems testing experience.",
+   "Experience in Air Force Test and Evaluation of IT Systems to include Agile testing, development of required documentation; test design; testing methods, standards, and tools; DoD and Air Force policies and processes required to ensure accreditation of deployed software."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test procedures and cases",
+    "terms": [
+     "test procedures",
+     "test cases",
+     "test scenarios"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing types and diagnostics",
+    "terms": [
+     "user-focused testing",
+     "diagnostic testing",
+     "troubleshooting"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Documenting results and defects",
+    "terms": [
+     "Document test results",
+     "defects"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Agile testing lifecycle",
+    "terms": [
+     "Agile testing",
+     "software development lifecycle"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect investigation with developers",
+    "terms": [
+     "resolve identified defects"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "DoD and Air Force compliance",
+    "terms": [
+     "DoD and Air Force testing policies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test and Evaluation of IT systems",
+    "terms": [
+     "Test and Evaluation of IT Systems"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Deployment and implementation testing",
+    "terms": [
+     "deployment and implementation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test records and status reporting",
+    "terms": [
+     "Maintain accurate test records",
+     "communicate testing status"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-team collaboration",
+    "terms": [
+     "collaborate effectively",
+     "technical and functional teams"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Standardized process improvement",
+    "terms": [
+     "standardized testing processes",
+     "continuous improvement"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Develop and execute test procedures, test cases, test scenarios, and supporting documentation.",
+   "Perform functional, integration, regression, system, and user-focused testing as applicable.",
+   "Document test results, defects, discrepancies, and system performance.",
+   "Perform diagnostic testing and troubleshooting to verify system functionality.",
+   "Support Agile testing activities throughout the software development lifecycle.",
+   "Work with developers, functional analysts, and stakeholders to investigate and resolve identified defects.",
+   "Support compliance with applicable DoD and Air Force testing policies, processes, standards, and documentation requirements.",
+   "Assist with testing associated with deployment and implementation of MRO/MRO-S production solutions."
+  ]
+ },
+ "needsFull": true
 }

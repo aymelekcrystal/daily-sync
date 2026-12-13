@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:natera:6250652004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:natera:6250652004",
   "ats": "greenhouse",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:39:13.962Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_natera_6250652004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary does not reflect what the posting asks for, bring in: GitLab CI, SQL, contract testing, test data management",
+   "summary copies words from the posting (\"principal software engineer in test\"), say it in her own words"
+  ]
+ }
 }

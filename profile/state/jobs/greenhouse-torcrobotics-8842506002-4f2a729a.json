@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:torcrobotics:8842506002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:torcrobotics:8842506002",
   "ats": "greenhouse",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:39:11.955Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_torcrobotics_8842506002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky automated tests by reviewing traces, timin...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: V&V simulation strategies (key words, natural wording allowed: V&V simulation strategies), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: Test Cases",
+   "posting items not shown: V&V simulation strategies"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:fundingo:3e68804f-3cec-4a6d-98c7-68e288c30b6c",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:fundingo:3e68804f-3cec-4a6d-98c7-68e288c30b6c",
   "ats": "ashby",
@@ -25,6 +25,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:39:14.027Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_fundingo_3e68804f-3cec-4a6d-98c7-68e288c30b6c/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI visit summary feature by evaluating model outputs...\" replace this bullet with one that shows a key posting requirement not covered yet: Agile/Scrum delivery (key words, natural wording allowed: Agile/Scrum development process), described as real QA work in your own words",
+   "posting items not shown: Agile/Scrum delivery"
+  ]
+ }
 }

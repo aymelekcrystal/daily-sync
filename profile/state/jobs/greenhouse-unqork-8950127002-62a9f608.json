@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:unqork:8950127002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:unqork:8950127002",
   "ats": "greenhouse",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:41:02.384Z",
+   "note": "10 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_unqork_8950127002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate responses from an AI symptom checker against expect...\" does not relate to the posting",
+   "Allstate: \"Applied AI powered self healing to locators in shared browse...\" does not relate to the posting",
+   "Pendo: \"Implemented Playwright and TypeScript browser tests with fix...\" \"github\" already appears in two other bullets",
+   "summary repeats the verb \"tests\""
+  ]
+ }
 }

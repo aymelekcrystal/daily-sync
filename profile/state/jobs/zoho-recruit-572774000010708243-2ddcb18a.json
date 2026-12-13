@@ -26,5 +26,149 @@
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Nöord Technologies Corporation",
+  "title": "Analyste QA",
+  "domain": "software development and quality assurance",
+  "tools": [
+   "SQL"
+  ],
+  "must": [
+   "tests automatisés",
+   "outils de test automatisés",
+   "SQL",
+   "plans d'essai",
+   "cas d'essai",
+   "tests de régression",
+   "boîte blanche",
+   "boîte noire"
+  ],
+  "nice": [
+   "tests de performance",
+   "tests de sécurité"
+  ],
+  "requirements": [
+   "Une expérience professionnelle avérée dans le développement de logiciels",
+   "Une expérience professionnelle avérée dans le domaine de l'assurance qualité des logiciels",
+   "Connaissance approfondie des méthodes, outils et processus d'assurance qualité des logiciels",
+   "Expérience dans la rédaction de plans d'essai et de cas d'essai clairs, concis et complets",
+   "Expérience pratique des tests de la boîte blanche et de la boîte noire",
+   "Expérience pratique des outils de test automatisés",
+   "Solide connaissance du SQL et des scripts",
+   "Expérience de travail dans un processus de développement Agile/Scrum",
+   "L'expérience en matière de tests de performance et/ou de sécurité est un plus",
+   "Diplôme en informatique, ingénierie ou une matière connexe",
+   "Minimum de quatre années d'expérience",
+   "Bilinguisme - français et anglais"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test plans and test cases",
+    "terms": [
+     "plans d'essai",
+     "cas d'essai"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation scripts",
+    "terms": [
+     "scripts d'automatisation",
+     "outils à source ouverte"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Bug tracking",
+    "terms": [
+     "suivre les bugs",
+     "documenter"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression testing",
+    "terms": [
+     "tests de régression"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Requirements and design review",
+    "terms": [
+     "exigences",
+     "spécifications",
+     "documents de conception technique"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "White box and black box testing",
+    "terms": [
+     "boîte blanche",
+     "boîte noire"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "SQL and scripting",
+    "terms": [
+     "SQL",
+     "scripts"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Agile/Scrum development process",
+    "terms": [
+     "Agile/Scrum"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test activity planning",
+    "terms": [
+     "activités de test"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Debugging and corrective actions",
+    "terms": [
+     "débogage",
+     "actions correctives"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "QA metrics",
+    "terms": [
+     "densité des défauts",
+     "nombre de défauts ouverts"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Root cause analysis and user training",
+    "terms": [
+     "causes des logiciels non conformes",
+     "former les utilisateurs"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "la conception et l'exécution de tests",
+   "développer et exécuter des tests automatisés",
+   "Créer des plans d'essai et des cas d'essai détaillés, complets et bien structurés",
+   "Identifier, enregistrer, documenter minutieusement et suivre les bugs",
+   "Effectuer des tests de régression approfondis lorsque les bogues sont résolus",
+   "Examiner les exigences, les spécifications et les documents de conception technique",
+   "Estimer, hiérarchiser, planifier et coordonner les activités de test",
+   "Concevoir, développer et exécuter des scripts d'automatisation en utilisant des outils à source ouverte"
+  ]
+ },
+ "needsFull": true
 }

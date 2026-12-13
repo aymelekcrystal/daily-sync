@@ -1,6 +1,6 @@
 {
  "id": "lever:zimperium:45e09048-ca09-4d15-ba2e-cddb451e7e41",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:zimperium:45e09048-ca09-4d15-ba2e-cddb451e7e41",
   "ats": "lever",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:42:35.931Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_zimperium_45e09048-ca09-4d15-ba2e-cddb451e7e41/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary repeats the verb \"tests\"",
+   "summary copies words from the posting (\"7 years of experience in\"), say it in her own words"
+  ]
+ }
 }

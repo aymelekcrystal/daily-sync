@@ -1,6 +1,6 @@
 {
  "id": "breezy:urrly:469a211f4106",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "breezy:urrly:469a211f4106",
   "ats": "breezy",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:40:09.471Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_urrly_469a211f4106/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build Python and TypeScript automated test suites for mobile...\" glues a test type onto a tool name (\"TypeScript automated test\"), say what was tested instead",
+   "Allstate: \"Implemented AI powered self healing for unstable locators in...\" does not relate to the posting",
+   "summary copies words from the posting (\"root causes in device and server logs and\"), say it in her own words"
+  ]
+ }
 }

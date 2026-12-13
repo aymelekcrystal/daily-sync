@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:leolabsinc:4514019009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:leolabsinc:4514019009",
   "ats": "greenhouse",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:39:01.842Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_leolabsinc_4514019009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

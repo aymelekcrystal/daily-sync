@@ -1,6 +1,6 @@
 {
  "id": "hiringthing:1036767",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "hiringthing:1036767",
   "ats": "hiringthing",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T08:41:52.759Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/hiringthing_1036767/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Evaluated an AI claims assistant by writing prompts and expe...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Reusable automation scripts (key words, natural wording allowed: formal test design strategies), described as real QA work in your own words",
+   "posting items not shown: Reusable automation scripts"
+  ]
+ }
 }

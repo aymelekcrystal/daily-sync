@@ -26,5 +26,183 @@
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Kissolutions",
+  "title": "QA Engineer",
+  "domain": "mobile platform quality engineering",
+  "tools": [
+   "Appium",
+   "Java",
+   "Cucumber",
+   "BrowserStack",
+   "Claude Code",
+   "Jira",
+   "Microcks",
+   "Android",
+   "iOS"
+  ],
+  "must": [
+   "Appium",
+   "Cucumber",
+   "automation frameworks",
+   "test case design",
+   "integration testing",
+   "API automation",
+   "exploratory and manual testing",
+   "manual and automation testing",
+   "QA processes",
+   "testing methodologies",
+   "Jira"
+  ],
+  "nice": [
+   "Java",
+   "BrowserStack",
+   "Claude Code",
+   "Microcks",
+   "contract testing",
+   "service virtualization",
+   "API mocking",
+   "microservices architecture",
+   "feature flags",
+   "progressive rollouts",
+   "app store submission",
+   "observability tooling",
+   "crash analytics",
+   "headless CMS"
+  ],
+  "requirements": [
+   "5+ years of professional QA / quality engineering experience, with strong depth in both manual and automation testing.",
+   "Strong understanding of QA principles, testing methodologies, and QA processes across the SDLC/STLC.",
+   "Strong experience in test case design and testing native Android and iOS mobile applications.",
+   "Hands-on experience with Appium and Cucumber; Java strongly preferred (our stack is Appium + Java + Cucumber + BrowserStack).",
+   "Experience in integration testing and API automation, with the ability to design, develop, and maintain automated integration test suites.",
+   "Experience designing, maintaining, and scaling automation frameworks - not just writing tests inside someone else's framework.",
+   "Demonstrated judgment about test placement: knowing what belongs where being able to argue for it.",
+   "Track record of influencing engineering teams toward automation by driving adoption, setting standards, and holding others accountable without formal authority.",
+   "Comfortable using AI tools (e.g., Claude Code) to improve QA productivity, test design, and automation development.",
+   "Ability to bring innovative ideas that improve quality, accelerate testing, and increase automation coverage.",
+   "Good working knowledge of Jira.",
+   "Strong analytical, debugging, and problem-solving skills.",
+   "Excellent communication and collaboration skills, including working effectively with distributed and vendor teams.",
+   "Experience with contract testing and service virtualization / API mocking (e.g. Microcks).",
+   "Experience with performance, accessibility, or security testing for mobile applications.",
+   "Experience testing applications backed by a BFF or microservices architecture.",
+   "Experience with feature flags, progressive rollouts, and testing in production-like conditions.",
+   "Familiarity with mobile release processes, app store submission, and staged rollouts.",
+   "Experience with observability tooling and using logs, traces, and crash analytics to investigate defects.",
+   "Experience with headless CMS or content-driven applications."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Own mobile platform quality",
+    "terms": [
+     "exploratory and manual testing",
+     "automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Shift testing left",
+    "terms": [
+     "shift testing left",
+     "story is shaped"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test placement and balanced suite",
+    "terms": [
+     "balanced testing model",
+     "unit, component, and contract layers"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation framework build and scale",
+    "terms": [
+     "automation framework",
+     "build and scale"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Integration and API automation",
+    "terms": [
+     "integration testing",
+     "API automation",
+     "integration test suites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Native mobile test case design",
+    "terms": [
+     "test case design",
+     "native Android and iOS"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Driving automation adoption and accountability",
+    "terms": [
+     "driving adoption",
+     "setting standards"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-augmented test design and automation",
+    "terms": [
+     "AI-augmented tooling",
+     "test design"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Quality engineering evolution",
+    "terms": [
+     "quality engineering",
+     "distributed, multi-team environment"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Debugging and problem-solving",
+    "terms": [
+     "debugging",
+     "problem-solving skills"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Contract testing and API mocking",
+    "terms": [
+     "contract testing",
+     "API mocking"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Observability and defect investigation",
+    "terms": [
+     "crash analytics",
+     "observability tooling"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "own quality for a large, complex mobile platform",
+   "shift testing left with developers, product, and design",
+   "move away from a top-heavy, E2E-dependent suite toward a balanced testing model",
+   "build and scale the automation framework",
+   "influence where tests live",
+   "use AI-augmented tooling to accelerate test design, triage, and automation development",
+   "hold engineering teams accountable for the coverage they own",
+   "bring ideas for how quality engineering should evolve across a distributed, multi-team environment"
+  ]
+ },
+ "needsFull": true
 }
