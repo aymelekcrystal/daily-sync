@@ -1,6 +1,6 @@
 {
  "id": "workday:talentmanagementsolution.wd3.myworkdayjobs.com/job/Remote---USA/Senior-Performance-Test-Engineer_R55696",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:talentmanagementsolution.wd3.myworkdayjobs.com/job/Remote---USA/Senior-Performance-Test-Engineer_R55696",
   "ats": "workday",
@@ -26,194 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:04:33.000Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Jonas",
-  "title": "Senior Performance Test Engineer",
-  "domain": "enterprise mortgage technology applications",
-  "tools": [
-   "LoadRunner",
-   "VuGen",
-   "Controller",
-   "Analysis",
-   "LoadRunner Enterprise",
-   "TruClient",
-   "C",
-   "JavaScript",
-   "SQL",
-   "Dynatrace",
-   "AppDynamics",
-   "New Relic",
-   "Splunk",
-   "OpenText Performance Engineering",
-   "JMeter",
-   "NeoLoad",
-   "k6",
-   "Azure DevOps",
-   "Jenkins",
-   "Azure",
-   "AWS"
-  ],
-  "must": [
-   "LoadRunner",
-   "VuGen scripting",
-   "Controller scenario design",
-   "Analysis reporting",
-   "performance testing",
-   "load and stress testing",
-   "correlation",
-   "parameterization",
-   "C",
-   "JavaScript",
-   "APM tools",
-   "SQL",
-   "database performance basics"
-  ],
-  "nice": [
-   "AI-driven LoadRunner scripting",
-   "OpenText Performance Engineering",
-   "generative AI tools",
-   "LoadRunner Enterprise",
-   "JMeter",
-   "NeoLoad",
-   "k6",
-   "CI/CD pipelines",
-   "Azure DevOps",
-   "Jenkins",
-   "Azure",
-   "AWS"
-  ],
-  "requirements": [
-   "7–10 years of hands-on LoadRunner experience (required), including VuGen scripting, Controller scenario design and Analysis reporting.",
-   "Proven experience performance testing enterprise web applications and APIs end to end.",
-   "Strong skills in correlation, parameterization and scripting in C or JavaScript within VuGen.",
-   "Experience with monitoring and APM tools, such as Dynatrace, AppDynamics, New Relic or Splunk.",
-   "Working knowledge of SQL and database performance basics.",
-   "Ability to explain results and risks clearly to both technical and business audiences.",
-   "Bachelor's degree in Computer Science or a related field, or equivalent experience.",
-   "Must be able to work hybrid in office near Jacksonville, FL or Sharon, PA",
-   "Experience with AI-driven LoadRunner scripting, such as using OpenText Performance Engineering AI features or generative AI tools to create, correlate and maintain VuGen scripts.",
-   "Experience with LoadRunner Enterprise (Performance Center) administration.",
-   "Exposure to other tools, such as JMeter, NeoLoad or k6.",
-   "Experience in mortgage, financial services or other regulated industries.",
-   "Experience testing cloud-hosted applications (Azure or AWS).",
-   "Experience adding performance tests to CI/CD pipelines, such as Azure DevOps or Jenkins.",
-   "Experience working with offshore or distributed teams."
-  ],
-  "alternatives": [
-   [
-    "LoadRunner",
-    "LoadRunner Enterprise"
-   ],
-   [
-    "C",
-    "JavaScript"
-   ],
-   [
-    "Azure",
-    "AWS"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Load, stress and scalability test design",
-    "terms": [
-     "Controller scenario design",
-     "scalability tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "VuGen scripting with correlation and parameterization",
-    "terms": [
-     "VuGen scripts",
-     "correlation",
-     "parameterization"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Enterprise web application and API performance testing",
-    "terms": [
-     "performance testing",
-     "enterprise web applications and APIs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Monitoring and APM bottleneck analysis",
-    "terms": [
-     "APM tools",
-     "bottlenecks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Root cause analysis and tuning",
-    "terms": [
-     "root causes",
-     "recommend tuning"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test reports and go/no-go recommendations",
-    "terms": [
-     "test reports",
-     "go/no-go recommendations"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SQL and database performance",
-    "terms": [
-     "SQL",
-     "database performance basics"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Workload models and SLAs",
-    "terms": [
-     "workload models",
-     "SLAs"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "CI/CD pipeline integration",
-    "terms": [
-     "CI/CD pipelines"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cloud-hosted application testing",
-    "terms": [
-     "cloud-hosted applications",
-     "Azure or AWS"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Process documentation",
-    "terms": [
-     "document processes"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Plan, design and run load, stress, endurance and scalability tests with LoadRunner",
-   "Build and maintain VuGen scripts across protocols",
-   "Monitor application, database and infrastructure metrics during test runs",
-   "Analyze results, find root causes and recommend tuning",
-   "Work with stakeholders to define workload models, performance requirements and SLAs",
-   "Present clear test reports and go/no-go recommendations for each release",
-   "Add performance testing to CI/CD pipelines where possible",
-   "Mentor team members and document processes"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_talentmanagementsolution_wd3_myworkdayjobs_com_job_Remote---USA_Senior-Performance-Test-Engineer_R55696/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate an AI symptom checker by running prompt sets agains...\" does not relate to the posting",
+   "Pendo: \"Created LoadRunner scripts for analytics dashboards, correla...\" uses AI sounding words (dynamic)"
   ]
- },
- "needsFull": true
+ }
 }

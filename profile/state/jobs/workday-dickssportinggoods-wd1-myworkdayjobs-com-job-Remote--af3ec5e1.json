@@ -1,6 +1,6 @@
 {
  "id": "workday:dickssportinggoods.wd1.myworkdayjobs.com/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:dickssportinggoods.wd1.myworkdayjobs.com/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
   "ats": "workday",
@@ -26,199 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:01:52.240Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "DICK'S Sporting Goods",
-  "title": "Manager, Test Engineering (REMOTE)",
-  "domain": "high-transaction retail systems",
-  "tools": [
-   "Selenium",
-   "Playwright",
-   "Cypress",
-   "Appium",
-   "Azure DevOps",
-   "GitHub Actions",
-   "Jenkins",
-   "GitLab CI",
-   "AWS",
-   "Azure",
-   "Google Cloud",
-   "Docker",
-   "Kubernetes",
-   "ChatGPT"
-  ],
-  "must": [
-   "automation frameworks",
-   "CI/CD pipelines",
-   "contract testing",
-   "test strategy",
-   "distributed systems",
-   "microservices",
-   "test data strategies",
-   "synthetic data generation",
-   "environment management",
-   "cloud-native technologies",
-   "containerized ecosystems",
-   "root-cause analysis",
-   "shift-left quality strategies",
-   "modern testing methodologies",
-   "automation architecture",
-   "quality engineering principles",
-   "DevOps practices",
-   "SDLC"
-  ],
-  "nice": [
-   "AI-assisted testing",
-   "intelligent automation tools",
-   "cloud-native architectures",
-   "containerized systems",
-   "contract testing practices"
-  ],
-  "requirements": [
-   "7-10 years experience in Test Engineering or quality assurance experience is required. Retail application experience is preferred.",
-   "Strong hands-on experience with automation frameworks (e.g., Selenium, Playwright, Cypress, Appium).",
-   "Expertise integrating automated tests into CI/CD pipelines (e.g., Azure DevOps, GitHub Actions, Jenkins, GitLab CI).",
-   "Familiarity with cloud-native technologies (e.g., AWS, Azure, Google Cloud) and containerized ecosystems (Docker, Kubernetes).",
-   "Working knowledge of distributed systems, microservices, and service-based architectures.",
-   "Deep understanding of testing across multiple layers: unit, API, integration, contract, UI, end-to-end.",
-   "Experience with test data strategies, synthetic data generation, and environment management.",
-   "Deep understanding of quality engineering principles, automation architecture, and modern testing methodologies.",
-   "Strong technical leadership and ability to guide QA Engineers and SDETs in automation, debugging, and test strategy",
-   "Strong knowledge of SDLC, DevOps practices, and shift-left quality strategies.",
-   "Excellent problem-solving skills, including root-cause analysis and long-term corrective action planning.",
-   "Strong communication skills for partnering with Product, Engineering, DevOps, and Architecture teams.",
-   "Bachelor's Degree in Computer Science or MIS, and/or related industry experience",
-   "CSQA/CSQTE, or ISTQB or equivalent certification is a plus",
-   "Familiarity with retail, eCommerce, or high-transaction ecosystems (preferred).",
-   "Strong experience with automation frameworks, CI/CD pipelines, and modern testing methodologies.",
-   "Experience working in complex, distributed systems environments.",
-   "6–10+ years in QA, SDET, or automation engineering roles.",
-   "2–5 years leading QA/SDET or cross-functional quality engineering teams.",
-   "Proven ability to improve automation depth and quality maturity at scale.",
-   "Experience scaling integration and contract testing practices.",
-   "Familiarity with cloud-native architectures and containerized systems.",
-   "Exposure to AI-assisted testing or intelligent automation tools.",
-   "Experience in retail, eCommerce, or high-transaction environments.",
-   "Strong communication skills and ability to influence cross-functional partners.",
-   "Cameras must be on during all virtual interviews.",
-   "AI tools are not permitted to be used by the candidate during any part of the interview process.",
-   "Offers are contingent upon a satisfactory background check which may include ID verification."
-  ],
-  "alternatives": [
-   [
-    "AI-assisted testing",
-    "intelligent automation tools"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Automation coverage and manual regression reduction",
-    "terms": [
-     "automation coverage",
-     "manual regression"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Escaped defects and release predictability",
-    "terms": [
-     "escaped defects",
-     "release predictability"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD pipeline test stability",
-    "terms": [
-     "CI/CD pipelines",
-     "test stability"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Portfolio-level quality KPIs and release readiness",
-    "terms": [
-     "quality KPIs",
-     "release readiness"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Release quality gates and readiness criteria",
-    "terms": [
-     "release quality gates",
-     "readiness criteria"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Root-cause analysis and remediation",
-    "terms": [
-     "root-cause analysis",
-     "long-term remediation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Hands-on team leadership and coaching",
-    "terms": [
-     "hands-on coaching",
-     "career paths"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Shift-left testing and testability in design",
-    "terms": [
-     "shift-left practices",
-     "architecture reviews"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Multi-layer testing including contract and API tests",
-    "terms": [
-     "contract testing",
-     "API"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test data and synthetic data",
-    "terms": [
-     "synthetic test data",
-     "test data strategies"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testable requirements with Product Managers",
-    "terms": [
-     "testable and measurable",
-     "Product Managers"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Distributed systems and microservices testing",
-    "terms": [
-     "distributed systems",
-     "microservices"
-    ],
-    "importance": "high"
-   }
-  ],
-  "responsibilities": [
-   "Lead and grow QA and SDET teams",
-   "Execute a unified automation strategy",
-   "Ensure automation integrates effectively with CI/CD pipelines and release workflows",
-   "Define and track portfolio-level quality KPIs",
-   "Establish consistent release quality gates and readiness criteria",
-   "Drive structured root-cause analysis and long-term remediation",
-   "Promote shift-left practices, embedding validation early in the SDLC",
-   "Introduce and scale modern testing practices such as contract testing"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_dickssportinggoods_wd1_myworkdayjobs_com_job_Remote---US_Manager--Test-Engineering--REMOTE-_202643392/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Mentor QA engineers by pairing with them on test framework d...\" does not relate to the posting",
+   "Allstate: \"Tested an internal claims assistant built on a large languag...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Oracle-EBS-Functional-Tester_RQ232808",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Oracle-EBS-Functional-Tester_RQ232808",
   "ats": "workday",
@@ -26,167 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:01:36.488Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "GD Information Technology, Inc.",
-  "title": "Oracle EBS Functional Tester",
-  "domain": "Healthcare General Ledger Accounting System (HIGLAS) at CMS",
-  "tools": [
-   "Oracle E-Business Suite",
-   "Oracle EBS",
-   "WebSphere",
-   "AutoSys",
-   "HP ALM",
-   "Java",
-   "SQL"
-  ],
-  "must": [
-   "Oracle E-Business Suite",
-   "HP ALM",
-   "test automation scripts",
-   "WebSphere",
-   "AutoSys",
-   "Middleware Testing",
-   "Web Service",
-   "ETL",
-   "Java forms",
-   "Agile environment"
-  ],
-  "nice": [
-   "middleware tools",
-   "Scheduler tools",
-   "agile team",
-   "Federal environment"
-  ],
-  "requirements": [
-   "5+ years of experience testing Oracle E-Business Suite based applications.",
-   "3+ years of experience working with HP ALM.",
-   "Experience building configurable & parametrized test automation scripts.",
-   "Experience testing/automating Web forms, Java forms, Web Service, backend services and ETL.",
-   "Experience working in an Agile environment.",
-   "Understanding of the data flow for Oracle financial modules – AR, AP, GL",
-   "Understanding of Middleware Tool (WebSphere)",
-   "Understanding of the Scheduler tool (AutoSys)",
-   "Bachelor's degree in computer science and 5+ years related experience or the equivalent or a MS degree and 3+ years of testing experience.",
-   "Must be well versed in all aspects of testing (e.g., analysis, planning, performance, automation, user acceptance) and able to speak to the needs for each.",
-   "The tester must have broad expertise in the field's concepts, practices, and procedures, and expertly performs a variety of complex tasks with minimal guidance.",
-   "Experience working with middleware tools, example: WebSphere",
-   "Experience working with Scheduler tools, example: AutoSys",
-   "Experience working in an agile team and ability to adapt to changes in scope and prioritization.",
-   "Experience in a Federal environment",
-   "HIGLAS, UFMS or NIH knowledge is preferred",
-   "Ability to obtain a Public Trust: candidate must have lived in the United States at least three (3) out of the last five (5) years and pass a public trust background investigation."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test planning and execution lifecycle",
-    "terms": [
-     "Test Planning",
-     "Execution",
-     "Close-out"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case and requirements ownership",
-    "terms": [
-     "test cases/requirements"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "End-to-end integration testing",
-    "terms": [
-     "end-to-end testing",
-     "integration"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Configurable test automation",
-    "terms": [
-     "test automation scripts",
-     "parametrized"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Web, API, regression and load testing",
-    "terms": [
-     "API",
-     "regression",
-     "load"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "User Acceptance Testing coordination",
-    "terms": [
-     "User Acceptance Testing (UAT)",
-     "UAT test plans"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "HP ALM test management",
-    "terms": [
-     "HP ALM"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Oracle financial modules data flow",
-    "terms": [
-     "Oracle financial modules",
-     "AR, AP, GL, PO, Projects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect logging and follow-up",
-    "terms": [
-     "defects",
-     "Production defects"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "SQL database validation",
-    "terms": [
-     "SQL queries",
-     "database validations"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Middleware and scheduler knowledge",
-    "terms": [
-     "WebSphere",
-     "AutoSys"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test evidence and CMMI compliance",
-    "terms": [
-     "evidence",
-     "CMMI level IV standards"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "designing, developing and owning test cases/requirements",
-   "Work on Test Planning, Preparing, Execution, and Close-out",
-   "Execute the end-to-end testing of the integration",
-   "Perform web, API, functional, regression, load, and end-to-end testing",
-   "Write and modify SQL queries to perform database validations",
-   "Document the test scripts and scenarios",
-   "Closely work with end users in view of User Acceptance Testing (UAT)",
-   "Capture the evidence of end-to-end testing as per CMMI level IV standards"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_gdit_wd5_myworkdayjobs_com_job_Any-Location--Remote_Oracle-EBS-Functional-Tester_RQ232808/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

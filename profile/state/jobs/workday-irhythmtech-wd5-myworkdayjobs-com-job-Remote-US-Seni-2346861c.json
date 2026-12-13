@@ -1,6 +1,6 @@
 {
  "id": "workday:irhythmtech.wd5.myworkdayjobs.com/job/Remote---US/Senior-Test-Automation-Engineer-I--SDET-_JR1890",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:irhythmtech.wd5.myworkdayjobs.com/job/Remote---US/Senior-Test-Automation-Engineer-I--SDET-_JR1890",
   "ats": "workday",
@@ -26,153 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:01:39.651Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "iRhythm Technologies, Inc.",
-  "title": "Senior Test Automation Engineer I (SDET)",
-  "domain": "cardiac monitoring devices and cloud-based SaaS platforms",
-  "tools": [
-   "Java",
-   "C#",
-   "TestNG",
-   "REST Assured",
-   "Selenium Web Driver",
-   "Playwright",
-   "Appium",
-   "Postman",
-   "Jira",
-   "Jama",
-   "Azure DevOps",
-   "Zio"
-  ],
-  "must": [
-   "Test Automation",
-   "Framework development",
-   "REST API based services",
-   "Object-Oriented programming language",
-   "Java",
-   "C#",
-   "TestNG",
-   "REST Assured",
-   "Selenium Web Driver",
-   "Playwright",
-   "Appium",
-   "Postman",
-   "Agile methodologies",
-   "Jira",
-   "Azure DevOps"
-  ],
-  "nice": [],
-  "requirements": [
-   "5+ years of Test Automation and Framework development",
-   "Expertise with an Object-Oriented programming language, especially: Java or C#",
-   "Experience working with testing tools such as TestNG, REST Assured, Selenium Web Driver, Playwright, Appium, Postman",
-   "Proficiency with Agile methodologies and workflow tools (such as Jira, Azure DevOps)",
-   "Excellent interpersonal, written, and verbal communication skills",
-   "Passion for quality and attention to detail",
-   "Experience working with medical devices a plus"
-  ],
-  "alternatives": [
-   [
-    "Java",
-    "C#"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Automation strategy",
-    "terms": [
-     "automation strategy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Scalable test frameworks",
-    "terms": [
-     "scalable test frameworks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated testing solutions",
-    "terms": [
-     "automated testing solutions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "REST API test automation",
-    "terms": [
-     "REST API based services"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI pipelines",
-    "terms": [
-     "continuous integration pipelines"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Reducing manual effort",
-    "terms": [
-     "reduce manual effort"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing reporting",
-    "terms": [
-     "reporting on testing efforts",
-     "Jira",
-     "Jama"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Stakeholder collaboration",
-    "terms": [
-     "Software Development and DevOps",
-     "cross-team stakeholders"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Mentoring and engineering excellence",
-    "terms": [
-     "mentor peers",
-     "engineering excellence"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cloud-based SaaS platforms",
-    "terms": [
-     "cloud-based SaaS platforms"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Medical device lifecycle",
-    "terms": [
-     "medical device development lifecycle"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Developing stable and reliable test automation, with an emphasis on REST API based services",
-   "develop scalable test frameworks",
-   "design automated testing solutions for a suite of applications",
-   "build robust continuous integration pipelines",
-   "Advocating for and contributing to improvements that reduce manual effort",
-   "Organizing and reporting on testing efforts for projects, leveraging tools such as Jira and Jama",
-   "Partnering with cross-team stakeholders to communicate results and coordinate efforts",
-   "mentor peers",
-   "Contributing to efforts that support the medical device development lifecycle"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_irhythmtech_wd5_myworkdayjobs_com_job_Remote---US_Senior-Test-Automation-Engineer-I--SDET-_JR1890/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" replace this bullet with one that shows a key posting requirement not covered yet: Stakeholder collaboration (key words, natural wording allowed: Software Development and DevOps), described as real QA work in your own words",
+   "summary reads like a cover letter (\"I\")",
+   "posting items not shown: Stakeholder collaboration"
   ]
- },
- "needsFull": true
+ }
 }

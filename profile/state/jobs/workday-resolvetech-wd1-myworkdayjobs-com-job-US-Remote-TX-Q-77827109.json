@@ -1,6 +1,6 @@
 {
  "id": "workday:resolvetech.wd1.myworkdayjobs.com/job/US-Remote---TX/QA-Test-Manager-3---HHSC_R1323",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:resolvetech.wd1.myworkdayjobs.com/job/US-Remote---TX/QA-Test-Manager-3---HHSC_R1323",
   "ats": "workday",
@@ -26,167 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:04:44.128Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "RTS",
-  "title": "QA Test Manager 3 - HHSC",
-  "domain": "EHR healthcare systems",
-  "tools": [
-   "Azure DevOps",
-   "ALM",
-   "Jira"
-  ],
-  "must": [
-   "ETL testing",
-   "data validation",
-   "data migration",
-   "functional testing",
-   "validation testing",
-   "test plans",
-   "test cases",
-   "traceability matrices",
-   "test evidence",
-   "test management tools"
-  ],
-  "nice": [
-   "EHR implementations",
-   "HL7",
-   "FHIR",
-   "CCD/A",
-   "ICD",
-   "CPT",
-   "HIPAA"
-  ],
-  "requirements": [
-   "Required Years of experience in QA/Test Lead or QA/Test Manager roles",
-   "Required Hands-on experience with data validation, data migration, and ETL testing.",
-   "Required Experience leading functional testing across EHR modules, including clinical, scheduling, orders, medications, documentation, and billing, with validation of end-to-end workflows across clinical and administrative roles.",
-   "Required Experience leading validation testing for data migration and conversion from legacy EHR and ancillary systems, including validation of patient, clinical, pharmacy, billing, and historical records for accuracy, completeness, and reconciliation.",
-   "Required Experience in ensuring SaaS configuration changes and vendor releases is fully tested",
-   "Required Coordinating testing of interfaces, inbound/outbound data feeds, and downstream reporting impacts.",
-   "Required Creating and maintaining test plans, test cases, traceability matrices, and test evidence.",
-   "Required Coordinating testing activities with vendors and multidisciplinary teams.",
-   "Required Proficiency with test management tools such as Azure DevOps, ALM, or Jira.",
-   "Required Create and maintain test plans, test cases, traceability matrices, and test evidence",
-   "Preferred Prior experience with EHR implementations (clinical, pharmacy, billing workflows)",
-   "Preferred Knowledge of healthcare data standards such as HL7, FHIR, CCD/A, ICD, and CPT, as applicable.",
-   "Preferred Understanding of HIPAA, privacy, security, and government healthcare compliance requirements.",
-   "Preferred Experience supporting state or public sector healthcare systems"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Lead QA/test management roles",
-    "terms": [
-     "QA/Test Lead",
-     "QA/Test Manager roles"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional testing across EHR modules",
-    "terms": [
-     "functional testing",
-     "EHR modules"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Data migration validation",
-    "terms": [
-     "data migration",
-     "validation testing",
-     "legacy EHR"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "ETL and data validation",
-    "terms": [
-     "ETL testing",
-     "data validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SaaS configuration and vendor release testing",
-    "terms": [
-     "SaaS configuration changes",
-     "vendor releases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Interface and data feed testing",
-    "terms": [
-     "interfaces",
-     "inbound/outbound data feeds",
-     "downstream reporting"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans, cases and traceability",
-    "terms": [
-     "test plans",
-     "test cases",
-     "traceability matrices",
-     "test evidence"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test management tools",
-    "terms": [
-     "test management tools"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Vendor and team coordination",
-    "terms": [
-     "vendors",
-     "multidisciplinary teams"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Healthcare data standards",
-    "terms": [
-     "HL7",
-     "FHIR",
-     "CCD/A",
-     "ICD",
-     "CPT"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Healthcare compliance",
-    "terms": [
-     "HIPAA",
-     "government healthcare compliance requirements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "State or public sector healthcare systems",
-    "terms": [
-     "state or public sector healthcare systems"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Leading functional testing across EHR modules",
-   "Leading validation testing for data migration and conversion",
-   "Ensuring SaaS configuration changes and vendor releases is fully tested",
-   "Coordinating testing of interfaces, inbound/outbound data feeds, and downstream reporting impacts",
-   "Creating and maintaining test plans, test cases, traceability matrices, and test evidence",
-   "Coordinating testing activities with vendors and multidisciplinary teams",
-   "Validation of end-to-end workflows across clinical and administrative roles"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_resolvetech_wd1_myworkdayjobs_com_job_US-Remote---TX_QA-Test-Manager-3---HHSC_R1323/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test HIPAA controls with masked and synthetic patient data, ...\" does not relate to the posting",
+   "Allstate: \"Led test planning and work assignments for QA engineers on a...\" replace this bullet with one that shows a key posting requirement not covered yet: Lead QA/test management roles (key words, natural wording allowed: QA/Test Lead, QA/Test Manager roles), described as real QA work in your own words",
+   "posting items not shown: Lead QA/test management roles"
   ]
- },
- "needsFull": true
+ }
 }

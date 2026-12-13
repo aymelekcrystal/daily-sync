@@ -1,6 +1,6 @@
 {
  "id": "workday:roberthalf.wd1.myworkdayjobs.com/job/SAN-RAMON/QA-Automation-Engineer-II_JR-262303",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:roberthalf.wd1.myworkdayjobs.com/job/SAN-RAMON/QA-Automation-Engineer-II_JR-262303",
   "ats": "workday",
@@ -26,219 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:05:07.213Z",
+   "note": "8 model calls"
   }
  ],
- "analysis": {
-  "company": "Protiviti",
-  "title": "QA Automation Engineer II",
-  "domain": "ServiceNow and enterprise application test automation",
-  "tools": [
-   "ServiceNow Automated Test Framework (ATF)",
-   "ServiceNow",
-   "Playwright",
-   "Selenium",
-   "AWS",
-   "Claude Code",
-   "GitHub Copilot",
-   "Model Context Protocol (MCP)",
-   "GitHub",
-   "GitLab",
-   "Jenkins",
-   "GitHub Actions",
-   "GitLab CI/CD",
-   "JavaScript/TypeScript",
-   "Python",
-   "Robot Framework"
-  ],
-  "must": [
-   "ServiceNow ATF",
-   "Playwright",
-   "Selenium",
-   "functional testing",
-   "regression testing",
-   "API testing",
-   "integration testing",
-   "end-to-end testing",
-   "JavaScript/TypeScript",
-   "Python",
-   "GitHub",
-   "GitLab",
-   "CI/CD pipelines",
-   "source control",
-   "AWS",
-   "cloud application testing",
-   "Claude Code",
-   "GitHub Copilot",
-   "AI-assisted development tools",
-   "test case generation",
-   "Jenkins",
-   "GitHub Actions",
-   "GitLab CI/CD",
-   "modern test automation frameworks"
-  ],
-  "nice": [
-   "Robot Framework",
-   "Model Context Protocol (MCP)",
-   "agentic AI",
-   "REST APIs",
-   "ServiceNow certifications",
-   "ServiceNow platform integrations",
-   "cloud-based environments"
-  ],
-  "requirements": [
-   "Strong hands-on experience with ServiceNow Automated Test Framework (ATF), including developing, maintaining, and executing automated test suites.",
-   "Experience with modern test automation frameworks such as Playwright, Selenium, or equivalent.",
-   "Proficiency in JavaScript/TypeScript, Python, or another programming language used for test automation.",
-   "Experience with functional, regression, API, integration, and end-to-end testing.",
-   "Experience testing enterprise applications and integrations, preferably in cloud-based environments such as AWS.",
-   "Working knowledge of GitHub or GitLab, source control and CI/CD pipelines.",
-   "Practical experience using AI-assisted development tools such as Claude Code, GitHub Copilot, or similar technologies to develop and maintain automated tests.",
-   "Experience applying AI to test case generation, automation script development, debugging, and test maintenance.",
-   "Familiarity with Robot Framework or other automation technologies.",
-   "Familiarity with Model Context Protocol (MCP), agentic AI, and AI-driven automation workflows.",
-   "Experience with AWS services and cloud application testing.",
-   "Experience with Jenkins, GitHub Actions, GitLab CI/CD, or similar pipeline technologies.",
-   "ServiceNow certifications or experience with ServiceNow platform integrations and REST APIs.",
-   "Strong troubleshooting, analytical and problem solving skills."
-  ],
-  "alternatives": [
-   [
-    "GitHub",
-    "GitLab"
-   ],
-   [
-    "JavaScript/TypeScript",
-    "Python"
-   ],
-   [
-    "Jenkins",
-    "GitHub Actions",
-    "GitLab CI/CD"
-   ],
-   [
-    "GitHub",
-    "GitLab",
-    "Jenkins"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "ServiceNow ATF test automation",
-    "terms": [
-     "ServiceNow ATF",
-     "automated test suites"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional and regression testing",
-    "terms": [
-     "functional and regression testing",
-     "regression testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated UI, API, integration and end-to-end tests",
-    "terms": [
-     "Playwright",
-     "Selenium",
-     "end-to-end tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Enterprise and cloud application automation",
-    "terms": [
-     "AWS",
-     "cloud-hosted applications"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "AI-assisted test development",
-    "terms": [
-     "AI-assisted development tools",
-     "test generation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agentic AI and MCP exploration",
-    "terms": [
-     "MCP integrations",
-     "agentic automation approaches"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "CI/CD pipeline integration",
-    "terms": [
-     "CI/CD pipelines",
-     "Jenkins"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Reusable automation frameworks",
-    "terms": [
-     "reusable automation frameworks"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cross-team collaboration on automation coverage",
-    "terms": [
-     "platform engineering teams",
-     "automation coverage"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "API and integration testing",
-    "terms": [
-     "API testing",
-     "integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Source control and pipeline knowledge",
-    "terms": [
-     "source control",
-     "GitHub or GitLab"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automation programming languages",
-    "terms": [
-     "JavaScript/TypeScript",
-     "Python"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Debugging and test maintenance",
-    "terms": [
-     "debugging",
-     "test maintenance"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, maintain, and execute automated test scripts",
-   "Own and continuously improve ServiceNow test automation suites",
-   "Build automated UI, API, integration, and end-to-end tests",
-   "Develop automation solutions for other enterprise and cloud-hosted applications",
-   "Leverage AI assisted development tools",
-   "Integrate automated testing into CI/CD pipelines",
-   "Develop reusable automation frameworks",
-   "Explore AI driven and agentic automation approaches",
-   "Continuously evaluate emerging automation and AI technologies",
-   "Collaborate with QA, development, and platform engineering teams"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_roberthalf_wd1_myworkdayjobs_com_job_SAN-RAMON_QA-Automation-Engineer-II_JR-262303/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Generate test cases and JavaScript scripts from telehealth a...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"and end to end testing\"), say it in her own words",
+   "must have tools not in a Pendo bullet: GitHub"
   ]
- },
- "needsFull": true
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:myhrabc.wd5.myworkdayjobs.com/job/Remote-WI/Lead-Engineer--Quality-Engineering_R2619402",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:myhrabc.wd5.myworkdayjobs.com/job/Remote-WI/Lead-Engineer--Quality-Engineering_R2619402",
   "ats": "workday",
@@ -26,103 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:01:13.864Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Cencora",
-  "title": "Lead Engineer, Quality Engineering",
-  "domain": "healthcare",
-  "tools": [],
-  "must": [],
-  "nice": [
-   "test automation"
-  ],
-  "requirements": [
-   "6+ years of experience in quality engineering, test engineering, software engineering, quality assurance, or a related field required.",
-   "Bachelor's degree in computer science, software engineering, information technology, information systems, or a related field, or equivalent experience required.",
-   "Certification in quality engineering, software testing, test automation preferred.",
-   "Master's degree in computer science, software engineering, information technology, information systems, or a related field, or equivalent experience preferred."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Quality engineering standards and validation",
-    "terms": [
-     "quality engineering standards",
-     "validation approaches",
-     "quality gates"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation and defect prevention",
-    "terms": [
-     "test automation",
-     "defect prevention"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Release readiness and validation coverage",
-    "terms": [
-     "release readiness",
-     "validation coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Technical priorities for quality practices and tooling",
-    "terms": [
-     "technical priorities",
-     "tooling",
-     "execution models"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Risk-based validation with cross-functional stakeholders",
-    "terms": [
-     "risk-based validation practices",
-     "cross-functional stakeholders"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Resolving quality engineering issues",
-    "terms": [
-     "defects",
-     "process gaps",
-     "test coverage limitations"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Guiding engineers and peers",
-    "terms": [
-     "quality practices",
-     "implementation approaches"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Reusable quality patterns and guardrails",
-    "terms": [
-     "reusable quality patterns",
-     "validation assets",
-     "engineering guardrails"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Leads the design and advancement of quality engineering standards",
-   "Drives complex quality initiatives",
-   "Resolves complex quality engineering issues",
-   "Influences engineering teams and cross-functional stakeholders",
-   "Defines technical priorities for quality engineering practices",
-   "Builds reusable quality patterns, validation assets, and engineering guardrails",
-   "Guides engineers and peers on quality practices"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_myhrabc_wd5_myworkdayjobs_com_job_Remote-WI_Lead-Engineer--Quality-Engineering_R2619402/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing timing, locators and te...\" does not relate to the posting",
+   "Allstate: \"Applied risk based regression prioritization to sequence tes...\" repeats the phrase \"quoting and claims\"; does not relate to the posting; has a tacked on purpose clause or inflated wording (\"business critical\"), end the sentence at the task"
   ]
- },
- "needsFull": true
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:groundswell|wd12|groundswell:Senior-Performance-Appian-Test-Engineer_JR101124",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:groundswell|wd12|groundswell:Senior-Performance-Appian-Test-Engineer_JR101124",
   "ats": "workday",
@@ -26,150 +26,22 @@
   {
    "state": "picked",
    "at": "2026-12-12T08:59:40.297Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:01:38.419Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "Groundswell",
-  "title": "Senior Performance Appian Test Engineer",
-  "domain": "federal agency technology solutions",
-  "tools": [
-   "Appian",
-   "JMeter",
-   "Groovy",
-   "SQL"
-  ],
-  "must": [
-   "performance testing",
-   "performance test plans",
-   "performance testing tools",
-   "JMeter",
-   "Groovy",
-   "Appian logs",
-   "SQL queries",
-   "stored procedures",
-   "performance test scripts",
-   "results analysis",
-   "performance metrics"
-  ],
-  "nice": [
-   "Appian applications"
-  ],
-  "requirements": [
-   "Proven experience designing, developing, and executing performance test plans, scripts, and scenarios, including results analysis and reporting",
-   "6+ years of experience in performance testing within complex enterprise environments",
-   "Proficiency with performance testing tools (e.g., JMeter, Groovy)",
-   "Experience analyzing performance data and identifying root causes across application, database, and infrastructure layers",
-   "Strong understanding of performance metrics such as response time, throughput, concurrency, and resource utilization",
-   "Proficiency in writing SQL queries and stored procedures",
-   "Proficient in analyzing Appian logs and system information to diagnose performance issues",
-   "Experience gathering throughput and SLA requirements from business stakeholders",
-   "Demonstrated knowledge of data objects and data architecture",
-   "2+ years of hands-on experience performance testing Appian applications (preferred)",
-   "5+ years of experience in a technical consulting or client-facing role",
-   "Experience mentoring or advising junior performance engineers",
-   "Strong problem-solving skills and attention to detail",
-   "Excellent communication and collaboration skills",
-   "Experience supporting performance efforts in structured or regulated environments (federal experience a plus)",
-   "Must be a U.S. citizen in accordance with contract requirements."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Performance strategy leadership",
-    "terms": [
-     "performance strategies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Scalability and reliability validation",
-    "terms": [
-     "system scalability and reliability"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance requirements validation",
-    "terms": [
-     "through put requirements"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance test plans and scripts",
-    "terms": [
-     "performance test plans",
-     "scripts",
-     "scenarios"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance data analysis and root causes",
-    "terms": [
-     "identifying root causes",
-     "performance data"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance metrics",
-    "terms": [
-     "response time",
-     "throughput",
-     "concurrency"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SQL and stored procedures",
-    "terms": [
-     "SQL queries",
-     "stored procedures"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Appian log analysis",
-    "terms": [
-     "Appian logs",
-     "system information"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SLA requirements gathering",
-    "terms": [
-     "SLA requirements",
-     "business stakeholders"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Data objects and data architecture",
-    "terms": [
-     "data objects",
-     "data architecture"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Junior engineer mentoring",
-    "terms": [
-     "mentoring",
-     "junior performance engineers"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "lead end to end performance strategies",
-   "execute performance strategies",
-   "validate system scalability and reliability",
-   "ensure the application meets defined performance and through put requirements",
-   "support performance testing efforts for a federal program",
-   "collaborate effectively with technical and business stakeholders"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_groundswell_wd12_groundswell_Senior-Performance-Appian-Test-Engineer_JR101124/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate system scalability and reliability for scheduling a...\" repeats the phrase \"scalability and reliability\"; copies words from the posting (\"validate system scalability and reliability\"), describe the same work in your own words",
+   "Teladoc: \"Review GitHub Copilot drafted Playwright and TypeScript test...\" does not relate to the posting",
+   "Allstate: \"Built SQL scripts to seed claims database records for load r...\" does not relate to the posting",
+   "summary copies words from the posting (\"years of experience in performance\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

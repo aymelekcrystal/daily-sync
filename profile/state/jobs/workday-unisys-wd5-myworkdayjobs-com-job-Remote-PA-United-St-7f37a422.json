@@ -1,6 +1,6 @@
 {
  "id": "workday:unisys.wd5.myworkdayjobs.com/job/Remote-PA-United-States-of-America/QA-Engineer---Test-Automation---Accessibility---Federal-Civilian_REQ577562",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:unisys.wd5.myworkdayjobs.com/job/Remote-PA-United-States-of-America/QA-Engineer---Test-Automation---Accessibility---Federal-Civilian_REQ577562",
   "ats": "workday",
@@ -26,171 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-12T17:48:37.390Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T03:04:49.971Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "Unisys",
-  "title": "QA Engineer – Test Automation & Accessibility - Federal Civilian",
-  "domain": "Federal civilian application sustainment and modernization",
-  "tools": [
-   "Selenium",
-   "Playwright",
-   "Windows",
-   "Linux",
-   "RHEL 7",
-   ".NET Framework 4.x",
-   "modern .NET",
-   "Java",
-   "SQL Server",
-   "Oracle",
-   "PostgreSQL",
-   "ColdFusion",
-   "Visual Basic 6"
-  ],
-  "must": [
-   "test automation frameworks",
-   "API testing",
-   "508/WCAG accessibility testing",
-   "accessibility testing",
-   "test plans",
-   "regression suites",
-   "CI/CD pipeline",
-   "AI-assisted engineering tools",
-   "Windows",
-   "Linux",
-   ".NET Framework 4.x",
-   "modern .NET",
-   "Java",
-   "SQL Server",
-   "Oracle"
-  ],
-  "nice": [
-   "PostgreSQL",
-   "ColdFusion",
-   "Visual Basic 6",
-   "RHEL 7",
-   "Legacy technology remediation"
-  ],
-  "requirements": [
-   "Experience with test automation frameworks (e.g., Selenium, Playwright) and API testing",
-   "Familiarity with 508/WCAG accessibility testing",
-   "Hands-on experience with AI-assisted engineering tools (e.g., AI code assistants, automated test generation, AI-aided code comprehension) — this program runs an AI-first software delivery model",
-   "Working experience in the portfolio's core environment: Windows and Linux platforms, .NET Framework 4.x / modern .NET and/or Java, and SQL Server or Oracle databases",
-   "Bachelor's degree or equivalent experience",
-   "U.S. citizenship or U.S. lawful permanent residency (green card) is required for this position due to federal contract requirements.",
-   "Must be able to obtain and maintain a federal agency Public Trust suitability determination prior to facility, system, or sensitive-information access.",
-   "Employment is contingent upon contract award, task-order funding, successful completion of a background investigation, and, where applicable, drug screening.",
-   "PostgreSQL exposure",
-   "Legacy technology remediation exposure (ColdFusion, Visual Basic 6, RHEL 7 upgrades, .NET Framework modernization)"
-  ],
-  "alternatives": [
-   [
-    "SQL Server",
-    "Oracle"
-   ],
-   [
-    ".NET Framework 4.x",
-    "modern .NET",
-    "Java"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Regression and maintenance testing",
-    "terms": [
-     "test plans",
-     "regression suites"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation and CI/CD integration",
-    "terms": [
-     "Automate regression tests",
-     "CI/CD pipeline"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Section 508 accessibility verification",
-    "terms": [
-     "Section 508",
-     "accessibility verification"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "API testing",
-    "terms": [
-     "API testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect documentation and fix verification",
-    "terms": [
-     "reproducible steps",
-     "verify fixes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI-assisted test generation",
-    "terms": [
-     "AI-assisted test-generation tooling",
-     "expand coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Core environment experience",
-    "terms": [
-     "Windows and Linux platforms",
-     "SQL Server or Oracle databases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, regression, and accessibility testing",
-    "terms": [
-     "functional, regression, and accessibility testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Incident response and service restoration",
-    "terms": [
-     "incident response",
-     "service restoration"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Security patching and release management",
-    "terms": [
-     "security patching",
-     "release management"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Legacy technology remediation",
-    "terms": [
-     "Legacy technology remediation",
-     ".NET Framework modernization"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Build and execute test plans and regression suites for maintenance releases",
-   "Automate regression tests and integrate them into the CI/CD pipeline",
-   "Support Section 508 accessibility verification",
-   "Document defects with reproducible steps and verify fixes",
-   "Use AI-assisted test-generation tooling to expand coverage",
-   "Plans and executes functional, regression, and accessibility testing for sustained client applications",
-   "Incident response and service restoration"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_unisys_wd5_myworkdayjobs_com_job_Remote-PA-United-States-of-America_QA-Engineer---Test-Automation---Accessibilit/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Developed Java test code with reusable fixtures for analytic...\" \"java\" already appears in two other bullets"
   ]
- },
- "needsFull": true
+ }
 }
