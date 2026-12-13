@@ -32,6 +32,8 @@ export const ProfileSchema = z.object({
     kinds: z.array(z.string()).nonempty(),
     /** Title patterns (regex, any case) never picked: jobs for another profession that only share a word with hers. */
     titleExclude: z.array(z.string()).default([]),
+    /** Like titleExclude, but also for titles that say QA/test ("Utilization Management QA RN", "ADAS ... Test Engineer"). */
+    titleExcludeAlways: z.array(z.string()).default([]),
   }),
   limits: z.object({
     /** Max new jobs picked per calendar day (US Eastern). */

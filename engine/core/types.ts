@@ -85,7 +85,8 @@ export interface JobRecord {
     /** The posting page says it is closed (or sends to "not found"): the job is skipped, nothing to review. */
     closed?: boolean;
   };
-  slack?: { channel: string; ts: string; askedOpen?: boolean; applied?: boolean };
+  /** removed: the review was deleted from Slack (closed posting, another profession, one per company). */
+  slack?: { channel: string; ts: string; askedOpen?: boolean; applied?: boolean; removed?: boolean };
   /** Last time a waiting review was checked for a closed posting (recheck step). */
   checkedAt?: string;
   answers?: Record<string, string>;

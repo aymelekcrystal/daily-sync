@@ -8,6 +8,8 @@ export interface SlackMessage {
   text?: string;
   thread_ts?: string;
   reactions?: { name: string; users: string[]; count: number }[];
+  files?: { id: string }[];
+  bot_id?: string;
 }
 
 export class Slack {
@@ -55,6 +57,18 @@ export class Slack {
   /** Delete one of the bot's own messages (its thread files stay unless deleted too). */
   async remove(channel: string, ts: string): Promise<void> {
     await this.call("chat.delete", { channel, ts });
+  }
+
+  /** Delete a review completely: the bot's files and replies in its thread first (a root deleted alone leaves
+   *  "This message was deleted" with the thread under it), then the message. */
+  async removeThread(channel: string, ts: string): Promise<void> {
+    const msgs = await this.replies(channel, ts).catch(() => [] as SlackMessage[]);
+    for (const m of msgs) {
+      if (m.ts === ts) continue;
+      for (const f of m.files ?? []) await this.call("files.delete", { file: f.id }).catch(() => {});
+      if (m.bot_id || !m.user) await this.remove(channel, m.ts).catch(() => {});
+    }
+    await this.remove(channel, ts);
   }
 
   /** Upload a file into a thread (or, without thread_ts, as its own message with an optional comment). */

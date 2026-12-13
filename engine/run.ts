@@ -8,7 +8,7 @@
  *   check | repost | redraft | mailcheck | mailback | pick | tailor | prepare | post | poll | submit
  * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig, type Config } from "./core/config.js";
 import { log } from "./core/log.js";
@@ -125,9 +125,16 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
-    // a few older waiting reviews per run: postings that closed leave her list (a page load each, no Claude)
+    // waiting reviews, oldest first: postings that closed are deleted from Slack (a page load each, no Claude).
+    // Her ask (2026-12-13): every waiting review once a day, in the night run (and in the first run of a day that
+    // had none); the other runs check a few.
+    const sweepFile = join(cfg.profileDir, "state", "sweep.json");
+    const lastSweep = existsSync(sweepFile) ? Date.parse((JSON.parse(readFileSync(sweepFile, "utf8")) as { at?: string }).at ?? "") || 0 : 0;
+    const etHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+    const sweep = etHour >= 20 || Date.now() - lastSweep > 20 * 3_600_000;
     try {
-      await recheckStep(cfg, store, slack, { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
+      await recheckStep(cfg, store, slack, sweep ? { max: 200, everyDays: 0.5, reread: false, isClosed: cc.check, parallel: 8 } : { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
+      if (sweep) writeFileSync(sweepFile, JSON.stringify({ at: new Date().toISOString() }) + "\n");
     } finally {
       await cc.close();
     }

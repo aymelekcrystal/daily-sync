@@ -69,11 +69,12 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   // (a posting that was dropped only because it had closed does not block the role if the company posts it again)
   const taken: LedgerEntry[] = store.all().filter((r) => !(r.state === "skipped" && r.form?.closed)).map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
   const titleExclude = profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
+  const titleExcludeAlways = profile.feed.titleExcludeAlways.map((p) => new RegExp(p, "i"));
   // her taste: once she has skipped a few jobs, twice as many candidates are taken and the ones like her skips dropped
   const taste = tasteFrom(store.all());
   const learning = !!o.llm && taste.skipped.length >= MIN_SKIPS;
   const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
-  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: learning ? room * 2 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, perCompany: profile.limits.perCompany, companyCounts, score, now });
+  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: learning ? room * 2 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
   const verdict = learning ? await judgeTaste(o.llm, taste, r.picked, feed.desc) : { drop: new Map<string, string>(), asked: false };
   if ("error" in verdict && verdict.error) log.warn("taste check failed: nothing dropped", { error: verdict.error });
   const dropped = r.picked.filter((j) => verdict.drop.has(j.id));

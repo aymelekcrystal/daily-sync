@@ -140,6 +140,7 @@ describe("move old reviews", () => {
       post: async (c: string) => (posts.push(c), "300.1"),
       upload: async () => {},
       remove: async (c: string, ts: string) => { removed.push(`${c}/${ts}`); },
+      removeThread: async (c: string, ts: string) => { removed.push(`${c}/${ts}`); },
     } as unknown as Slack;
     return { s, posts, removed };
   };
