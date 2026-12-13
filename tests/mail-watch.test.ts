@@ -135,3 +135,62 @@ describe("mistakes found in the 2026-12-12 backfill", () => {
     expect(JSON.parse(readFileSync(join(dir, "state", "interview-senders.json"), "utf8"))).toEqual(["dana@acme.com"]);
   });
 });
+
+describe("only mail that moves an application forward (2026-12-13)", () => {
+  const c = (subject: string, text: string, from = "Dana <dana@acme.com>") => classify({ subject, text, from });
+  it("a mention of interviews alone goes to the model, not straight to Slack", () => {
+    expect(c("Tips for your job search", "Five ways to prepare for an interview and stand out.", "Coach <coach@careers.example>")).toBe("maybe");
+    expect(c("Quick question", "We reviewed your resume and would love to interview you for the SDET role.")).toBe("interview");
+  });
+  it("a newsletter sender learned by mistake never makes its later mail an invitation", async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const { tmpdir } = await import("node:os");
+    const { mailStep } = await import("../engine/steps/mail.js");
+    const dir = mkdtempSync(join(tmpdir(), "m-"));
+    mkdirSync(join(dir, "state"));
+    writeFileSync(join(dir, "state/interview-senders.json"), JSON.stringify(["thebatch@deeplearning.ai", "news@site.example"]));
+    const cfg = { profileDir: dir, profile: {} } as never;
+    const kinds = await mailStep(cfg, [
+      { uid: 1, from: "The Batch <thebatch@deeplearning.ai>", subject: "Agents and more", date: new Date("2026-12-13"), text: "This week in AI" },
+      { uid: 2, from: "Site <news@site.example>", subject: "Weekly", date: new Date("2026-12-13"), text: "news" },
+    ]);
+    expect(kinds.interview ?? 0).toBe(0);
+  });
+  it("a model that cannot answer shows nothing", async () => {
+    const { mkdtempSync, mkdirSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const { tmpdir } = await import("node:os");
+    const { mailStep } = await import("../engine/steps/mail.js");
+    const dir = mkdtempSync(join(tmpdir(), "m-"));
+    mkdirSync(join(dir, "state"));
+    const kinds = await mailStep({ profileDir: dir, profile: {} } as never, [{ uid: 1, from: "Dana <dana@acme.com>", subject: "About the role", date: new Date("2026-12-13"), text: "We talked about interviews for your application." }], undefined, false, async () => { throw new Error("limit"); });
+    expect(kinds.interview ?? 0).toBe(0);
+  });
+});
+
+describe("mail clean: wrong #interviews posts are deleted (2026-12-13)", () => {
+  it("deletes posts that no longer pass and forgets their senders, keeps real invitations", async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync, readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const { tmpdir } = await import("node:os");
+    const { mailCleanStep } = await import("../engine/steps/mail.js");
+    const dir = mkdtempSync(join(tmpdir(), "m-"));
+    mkdirSync(join(dir, "state"));
+    const news = { uid: 1, from: "The Batch <thebatch@deeplearning.ai>", subject: "Agents and more", date: new Date("2026-12-04T14:04:07Z"), text: "This week in AI" };
+    const invite = { uid: 2, from: "Dana <dana@acme.com>", subject: "Interview for QA Engineer", date: new Date("2026-12-05T10:00:00Z"), text: "Are you available Tuesday for a phone screen?" };
+    const id = (m: typeof news) => `${m.date.toISOString()}|${/[\w.+-]+@[\w.-]+/.exec(m.from)![0]}|${m.subject}`;
+    writeFileSync(join(dir, "state/interview-posted.json"), JSON.stringify([id(news), id(invite)]));
+    writeFileSync(join(dir, "state/interview-senders.json"), JSON.stringify(["thebatch@deeplearning.ai"]));
+    const removed: string[] = [];
+    const slack = {
+      history: async () => [{ ts: "1.1", bot_id: "B", text: ":calendar: *Agents and more*\nFrom: x" }, { ts: "2.2", bot_id: "B", text: ":calendar: *Interview for QA Engineer*\nFrom: y" }],
+      removeThread: async (_c: string, ts: string) => { removed.push(ts); },
+    } as never;
+    const r = await mailCleanStep({ profileDir: dir, profile: { slack: { interviews: "C0INT" } } } as never, [news, invite], slack);
+    expect(r).toEqual({ kept: 1, removed: 1 });
+    expect(removed).toEqual(["1.1"]);
+    expect(JSON.parse(readFileSync(join(dir, "state/interview-posted.json"), "utf8"))).toEqual([id(invite)]);
+    expect(JSON.parse(readFileSync(join(dir, "state/interview-senders.json"), "utf8"))).toEqual(["dana@acme.com"]);
+  });
+});

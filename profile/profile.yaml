@@ -28,6 +28,13 @@ feed:
     # chip design verification (ASIC/FPGA/RTL), not software QA (2026-12-13: "Senior Digital Verification Engineer")
     - '\b(digital|mixed[- ]signal|analog|asic|fpga|rtl|soc|silicon|uvm|dft|design) verification\b|\bverification engineer\b.*\b(asic|fpga|rtl|soc|uvm)\b'
 
+  # never picked even when the title says QA/test (Crystal 2026-12-13: "a few applications had nothing to do with my field")
+  titleExcludeAlways:
+    - '\b(rn|lpn|nurse|nursing|utilization management)\b'
+    - '\b(adas|vehicle|automotive|avionics|aircraft|asic|fpga|rtl|uvm|silicon|mixed[- ]signal|analog|formal verification|pcb|firmware|embedded|electrical|mechanical|manufacturing|rack scale|hardware)\b'
+    - '\b(sme|subject matter expert|ai trainer|ai expert|business professional|product tester|consumer product|test real apps|flexible hours)\b'
+    - '\b(systems? administrator|configuration manager|help ?desk|service desk)\b'
+
 limits:
   dailyCap: 60          # her ask 2026-12-12: as many as there are; 4 runs x 15 resumes
   tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan

@@ -123,3 +123,30 @@ describe("waiting reviews: one per company", () => {
     expect(store.get("g2")!.state).toBe("posted");
   });
 });
+
+describe("nothing useless stays in Slack (2026-12-13)", () => {
+  it("a QA-titled role of another field is still another profession", async () => {
+    const { otherProfession } = await import("../engine/pick/pick.js");
+    const real = loadConfig(root);
+    const ex = real.profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
+    const al = real.profile.feed.titleExcludeAlways.map((p) => new RegExp(p, "i"));
+    for (const t of ["Utilization Management QA RN", "ADAS Vehicle Integration Test Engineer", "Business Professional - Enterprise AI Agent Testing", "U.S. Gov. SME - AI Evaluator | T1", "Systems Administrator Quality Assurance"])
+      expect(otherProfession(t, ex, al), t).toBe(true);
+    for (const t of ["QA Engineer", "Research Engineer, AI Evals", "SDET, Agentic AI (Desktop Apps)", "Senior QA Automation Engineer - C++", "Performance Test Engineer"])
+      expect(otherProfession(t, ex, al), t).toBe(false);
+  });
+  it("a closed review is deleted with its thread files, not left as 'Closed'", async () => {
+    const { closeReview } = await import("../engine/steps/review.js");
+    const store = new JobStore(join(mkdtempSync(join(tmpdir(), "c-")), "state"));
+    const r = store.create(job("x", "QA"), "", NOW);
+    for (const st of ["tailored", "prepared", "posted"] as const) store.move(r, st, undefined, NOW);
+    r.slack = { channel: "C0APP", ts: "1.1" };
+    store.save(r);
+    const calls: string[] = [];
+    const s = { removeThread: async (_c: string, ts: string) => { calls.push("rm " + ts); }, update: async () => { calls.push("update"); } } as unknown as Slack;
+    await closeReview(store, s, r, NOW);
+    expect(calls).toEqual(["rm 1.1"]);
+    expect(store.get("x")!.state).toBe("skipped");
+    expect(store.get("x")!.slack?.removed).toBe(true);
+  });
+});

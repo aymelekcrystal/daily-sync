@@ -14,6 +14,8 @@ export interface PickOptions {
   extraApplied: LedgerEntry[];
   /** Titles never picked (another profession sharing a word with hers). */
   titleExclude?: readonly RegExp[];
+  /** Titles never picked even when they say QA/test. */
+  titleExcludeAlways?: readonly RegExp[];
   /** Max jobs per company (normalized name) counting `companyCounts`; 0 / undefined = no limit. */
   perCompany?: number;
   /** Jobs per company already taken or applied to in the company window (profile limits.perCompanyDays). */
@@ -27,7 +29,8 @@ export interface PickOptions {
 const QA_TITLE = /\b(qa|sdet|qe|quality (assurance|engineer\w*)|test(er|ing)?|in test|automation)\b/i;
 
 /** "QA Engineer, Tax Platform" is her job; "Tax Specialist - AI Evaluator" is not. */
-export function otherProfession(title: string, exclude: readonly RegExp[] | undefined): boolean {
+export function otherProfession(title: string, exclude: readonly RegExp[] | undefined, always?: readonly RegExp[]): boolean {
+  if (always?.some((re) => re.test(title))) return true;
   return !QA_TITLE.test(title) && !!exclude?.some((re) => re.test(title));
 }
 
@@ -58,7 +61,7 @@ export function rank(jobs: FeedJob[], now = new Date()): FeedJob[] {
 export function eligible(j: FeedJob, o: PickOptions): string | null {
   const now = o.now ?? new Date();
   if (o.known.has(j.id)) return "known";
-  if (otherProfession(j.title, o.titleExclude)) return "other profession";
+  if (otherProfession(j.title, o.titleExclude, o.titleExcludeAlways)) return "other profession";
   if (o.perCompany && (o.companyCounts?.get(normCompany(j.company)) ?? 0) >= o.perCompany) return "company limit";
   if (j.kind === "platform") {
     if (!j.direct_link || !j.link_ats) return "platform without company link";

@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
-import { classify, interviewText, maybePersonal, sharedSender, type Mail } from "../mail/watch.js";
+import { bulkSender, classify, interviewText, maybePersonal, sharedSender, type Mail, type MailKind } from "../mail/watch.js";
 import type { Slack } from "../slack/client.js";
 
 const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
@@ -27,7 +27,7 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
   const sendersFile = join(state, "interview-senders.json");
   const postedFile = join(state, "interview-posted.json");
   // only a person's own address counts: a career system's shared no-reply address writes for every company
-  const senders = new Set([...readSet(sendersFile)].filter((a) => a && !sharedSender(a)));
+  const senders = new Set([...readSet(sendersFile)].filter((a) => a && !sharedSender(a) && !bulkSender(a)));
   const posted = readSet(postedFile);
   const threadsFile = join(state, "interview-threads.json");
   const threads = readSet(threadsFile);
@@ -39,15 +39,18 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
     writeFileSync(threadsFile, JSON.stringify([...threads].slice(-500)) + "\n");
   };
   for (const m of mails.sort((a, b) => a.date.getTime() - b.date.getTime())) {
-    let k = classify(m);
-    // later mail in a conversation that held an invitation, or from someone who invited her: shown too
-    if ((k === "other" || k === "received") && !m.spam && ((m.thread && threads.has(m.thread)) || senders.has(addr(m.from)))) k = "interview";
-    if (k === "other" && !m.spam && maybePersonal(m)) {
+    let k: MailKind = classify(m);
+    // later mail in a conversation that held an invitation, or from a person who invited her: shown too
+    if ((k === "other" || k === "received" || k === "maybe") && !m.spam && !bulkSender(m.from) && ((m.thread && threads.has(m.thread)) || senders.has(addr(m.from)))) k = "interview";
+    if ((k === "maybe" || (k === "other" && maybePersonal(m))) && !m.spam && !bulkSender(m.from)) {
       if (judge && judged < maxJudged) {
         judged++;
-        if (await judge(m).catch(() => true)) k = "interview"; // when the model cannot answer, she sees the mail
+        // her rule (2026-12-13): only mail that moves an application forward; a model error shows nothing
+        if (await judge(m).catch(() => false)) k = "interview";
+        else kinds.notForward = (kinds.notForward ?? 0) + 1;
       } else kinds.unsure = (kinds.unsure ?? 0) + 1;
     }
+    if (k === "maybe") k = "other";
     kinds[k] = (kinds[k] ?? 0) + 1;
     if (list) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)} | ${m.from.replace(/\s+/g, " ").slice(0, 60)} | ${m.subject.slice(0, 100)}`);
     if (k !== "interview") continue;
@@ -63,4 +66,41 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
   if (slack) save();
   log.info("mail", { total: mails.length, ...kinds });
   return kinds;
+}
+
+/**
+ * Her ask (2026-12-13): #interviews holds only mail that moves an application forward. Mail posted earlier is sorted
+ * again with the current rules; posts that do not pass are deleted from the channel, and the senders / conversations
+ * learned from them are forgotten (so their later mail is not shown either).
+ */
+export async function mailCleanStep(cfg: Config, mails: Mail[], slack: Slack, judge?: MailJudge): Promise<{ kept: number; removed: number }> {
+  const state = join(cfg.profileDir, "state");
+  const postedFile = join(state, "interview-posted.json");
+  const posted = readSet(postedFile);
+  const keep: Mail[] = [];
+  const wrong: Mail[] = [];
+  for (const m of mails) {
+    const id = `${m.date.toISOString()}|${addr(m.from)}|${m.subject}`.slice(0, 300);
+    if (!posted.has(id)) continue;
+    let k: MailKind = classify(m);
+    if (k === "maybe" || (k === "other" && maybePersonal(m))) k = judge && (await judge(m).catch(() => false)) ? "interview" : "other";
+    (k === "interview" && !bulkSender(m.from) ? keep : wrong).push(m);
+    if (!(k === "interview" && !bulkSender(m.from))) posted.delete(id);
+  }
+  const channel = cfg.profile.slack!.interviews;
+  const history = await slack.history(channel, String(Math.floor(Date.parse("2026-11-25T00:00:00Z") / 1000)));
+  let removed = 0;
+  for (const m of wrong) {
+    const head = `*${m.subject.replace(/[<>&]/g, "")}*`;
+    for (const h of history.filter((x) => (x.bot_id || !x.user) && (x.text ?? "").includes(head))) {
+      await slack.removeThread(channel, h.ts).catch((e) => log.warn("mail clean: could not delete", { error: String(e).slice(0, 100) }));
+      removed++;
+    }
+    log.info("mail clean: removed", { from: addr(m.from), subject: m.subject.slice(0, 80) });
+  }
+  writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
+  writeFileSync(join(state, "interview-senders.json"), JSON.stringify([...new Set(keep.filter((m) => !m.spam && !sharedSender(m.from) && !bulkSender(m.from)).map((m) => addr(m.from)))]) + "\n");
+  writeFileSync(join(state, "interview-threads.json"), JSON.stringify([...new Set(keep.filter((m) => m.thread && !m.spam).map((m) => m.thread!))]) + "\n");
+  log.info("mail clean", { kept: keep.length, removed });
+  return { kept: keep.length, removed };
 }

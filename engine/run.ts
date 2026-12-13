@@ -8,7 +8,7 @@
  *   check | repost | redraft | mailcheck | mailback | pick | tailor | prepare | post | poll | submit
  * Each step only touches jobs in its own input state, so a crashed run simply continues next time.
  */
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig, type Config } from "./core/config.js";
 import { log } from "./core/log.js";
@@ -25,7 +25,7 @@ import { pickStep } from "./steps/pick.js";
 import { closedChecker, draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, closeReview, expireStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
-import { mailStep, type MailJudge } from "./steps/mail.js";
+import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
 import { tidyStep } from "./steps/tidy.js";
@@ -45,10 +45,10 @@ const models: ClaudeCli[] = [];
 /** The quick model's second look at a personal-looking mail the rules could not place (start of the mail only). */
 const mailJudge = (llm: Llm): MailJudge => async (m) => {
   const a = await llm.text(
-    `A job seeker's application inbox got this email. Answer with one word, YES or NO.\nYES = a recruiter or employer writes about an application she already made and expects something from her or tells her a next step (interview, call, scheduling, test, a question, an offer).\nNO = an advertisement or pitch for a job she did not apply to, a confirmation that an application was received, a rejection, a newsletter, anything else.\n\nFrom: ${m.from.slice(0, 120)}\nSubject: ${m.subject.slice(0, 200)}\n\n${m.text.replace(/\s+/g, " ").slice(0, 1500)}`,
+    `A job seeker's application inbox got this email. Answer with one word, YES or NO.\nYES only when an employer or recruiter moves an application she already made forward: an interview invitation, a request for her availability, scheduling a call, an assessment or test to take, a next round, an offer.\nNO = a pitch for a job she did not apply to, a confirmation that an application was received, a status update with no next step for her, a rejection, a newsletter, a job alert, anything else. When unsure, NO.\n\nFrom: ${m.from.slice(0, 120)}\nSubject: ${m.subject.slice(0, 200)}\n\n${m.text.replace(/\s+/g, " ").slice(0, 1500)}`,
     "quick",
   );
-  return !/^\W*no\b/i.test(a.trim());
+  return /^\W*yes\b/i.test(a.trim());
 };
 
 const claude = (cfg: Config) => {
@@ -125,9 +125,16 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
-    // a few older waiting reviews per run: postings that closed leave her list (a page load each, no Claude)
+    // waiting reviews, oldest first: postings that closed are deleted from Slack (a page load each, no Claude).
+    // Her ask (2026-12-13): every waiting review once a day, in the night run (and in the first run of a day that
+    // had none); the other runs check a few.
+    const sweepFile = join(cfg.profileDir, "state", "sweep.json");
+    const lastSweep = existsSync(sweepFile) ? Date.parse((JSON.parse(readFileSync(sweepFile, "utf8")) as { at?: string }).at ?? "") || 0 : 0;
+    const etHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+    const sweep = etHour >= 20 || Date.now() - lastSweep > 20 * 3_600_000;
     try {
-      await recheckStep(cfg, store, slack, { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
+      await recheckStep(cfg, store, slack, sweep ? { max: 200, everyDays: 0.5, reread: false, isClosed: cc.check, parallel: 8 } : { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
+      if (sweep) writeFileSync(sweepFile, JSON.stringify({ at: new Date().toISOString() }) + "\n");
     } finally {
       await cc.close();
     }
@@ -242,6 +249,16 @@ async function main(): Promise<void> {
       writeQueue(cfg, store);
       logUsage(cfg);
       await statePersist(cfg, store)("drafts");
+      break;
+    }
+    case "mailclean": {
+      // her ask (2026-12-13): wrong #interviews posts are deleted (backup of the posted list in the state history)
+      const gmail = gmailCreds();
+      if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
+      const mails = await mailSince(gmail, new Date(process.env.MAIL_SINCE || "2026-12-01T00:00:00-05:00"));
+      await mailCleanStep(cfg, mails, slack(), process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined);
+      logUsage(cfg);
+      await statePersist(cfg, store)("mail clean");
       break;
     }
     case "mailcheck":
