@@ -1,6 +1,6 @@
 {
  "id": "workday:talentmanagementsolution.wd3.myworkdayjobs.com/job/Remote---USA/Senior-Performance-Test-Engineer_R55696",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:talentmanagementsolution.wd3.myworkdayjobs.com/job/Remote---USA/Senior-Performance-Test-Engineer_R55696",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-13T03:05:08.555Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T03:05:47.804Z"
   }
  ],
  "tailor": {
@@ -54,5 +58,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797131147.639479"
  }
 }

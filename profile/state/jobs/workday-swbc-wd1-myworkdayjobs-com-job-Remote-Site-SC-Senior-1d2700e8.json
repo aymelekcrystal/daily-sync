@@ -1,6 +1,6 @@
 {
  "id": "workday:swbc.wd1.myworkdayjobs.com/job/Remote-Site---SC/Senior-Test-Automation-Engineer_R0015836",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:swbc.wd1.myworkdayjobs.com/job/Remote-Site---SC/Senior-Test-Automation-Engineer_R0015836",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-13T03:05:08.555Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T03:05:47.611Z"
   }
  ],
  "tailor": {
@@ -51,5 +55,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797131147.441109"
  }
 }

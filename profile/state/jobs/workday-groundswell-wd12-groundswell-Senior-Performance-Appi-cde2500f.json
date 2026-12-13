@@ -1,6 +1,6 @@
 {
  "id": "workday:groundswell|wd12|groundswell:Senior-Performance-Appian-Test-Engineer_JR101124",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:groundswell|wd12|groundswell:Senior-Performance-Appian-Test-Engineer_JR101124",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-13T03:05:08.555Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T03:05:46.007Z"
   }
  ],
  "tailor": {
@@ -56,5 +60,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797131145.797379"
  }
 }

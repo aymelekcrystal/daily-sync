@@ -1,6 +1,6 @@
 {
  "id": "workday:mckesson.wd3.myworkdayjobs.com/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:mckesson.wd3.myworkdayjobs.com/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-13T03:05:08.555Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T03:05:46.826Z"
   }
  ],
  "tailor": {
@@ -56,5 +60,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797131146.659749"
  }
 }

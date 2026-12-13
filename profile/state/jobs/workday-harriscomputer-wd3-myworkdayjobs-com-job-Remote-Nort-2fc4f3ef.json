@@ -1,6 +1,6 @@
 {
  "id": "workday:harriscomputer.wd3.myworkdayjobs.com/job/Remote---North-Carolina/QA-Engineer_R0047310",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:harriscomputer.wd3.myworkdayjobs.com/job/Remote---North-Carolina/QA-Engineer_R0047310",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-13T03:05:08.555Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T03:05:46.224Z"
   }
  ],
  "tailor": {
@@ -51,5 +55,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797131146.048829"
  }
 }
