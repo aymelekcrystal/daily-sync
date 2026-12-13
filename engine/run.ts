@@ -108,7 +108,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       log.info("this slot already had a run: no new jobs now");
       return;
     }
-    await pickStep(cfg, store, { dryRun: false });
+    await pickStep(cfg, store, { dryRun: false, llm: claude(cfg) });
     markSlot(join(cfg.profileDir, "state"));
     await persist("pick");
     // one browser for "is this posting closed?": before a resume is written, and for older waiting reviews
@@ -216,7 +216,7 @@ async function main(): Promise<void> {
       if (!(await checkStep(cfg))) process.exitCode = 1;
       break;
     case "pick":
-      await pickStep(cfg, store, { dryRun });
+      await pickStep(cfg, store, { dryRun, llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined });
       break;
     case "tailor":
       await tailorStep(cfg, store, claude(cfg));
