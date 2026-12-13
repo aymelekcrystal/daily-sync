@@ -178,7 +178,7 @@ describe("mail clean: wrong #interviews posts are deleted (2026-12-13)", () => {
     const dir = mkdtempSync(join(tmpdir(), "m-"));
     mkdirSync(join(dir, "state"));
     const news = { uid: 1, from: "The Batch <thebatch@deeplearning.ai>", subject: "Agents and more", date: new Date("2026-12-04T14:04:07Z"), text: "This week in AI" };
-    const invite = { uid: 2, from: "Dana <dana@acme.com>", subject: "Interview for QA Engineer", date: new Date("2026-12-05T10:00:00Z"), text: "Are you available Tuesday for a phone screen?" };
+    const invite = { uid: 2, from: "Acme <acme-careers@pinpoint.email>", subject: "Interview for QA Engineer", date: new Date("2026-12-05T10:00:00Z"), text: "Are you available Tuesday for a phone screen?" };
     const id = (m: typeof news) => `${m.date.toISOString()}|${/[\w.+-]+@[\w.-]+/.exec(m.from)![0]}|${m.subject}`;
     writeFileSync(join(dir, "state/interview-posted.json"), JSON.stringify([id(news), id(invite)]));
     writeFileSync(join(dir, "state/interview-senders.json"), JSON.stringify(["thebatch@deeplearning.ai"]));
@@ -191,6 +191,7 @@ describe("mail clean: wrong #interviews posts are deleted (2026-12-13)", () => {
     expect(r).toEqual({ kept: 1, removed: 1 });
     expect(removed).toEqual(["1.1"]);
     expect(JSON.parse(readFileSync(join(dir, "state/interview-posted.json"), "utf8"))).toEqual([id(invite)]);
-    expect(JSON.parse(readFileSync(join(dir, "state/interview-senders.json"), "utf8"))).toEqual(["dana@acme.com"]);
+    // a shared career-system address is never learned as a person who invited her
+    expect(JSON.parse(readFileSync(join(dir, "state/interview-senders.json"), "utf8"))).toEqual([]);
   });
 });
