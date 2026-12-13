@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:38:12.502Z",
+ "updated": "2026-12-13T16:39:56.816Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -1562,89 +1562,6 @@
      "label": "Do you regularly use AI coding tools (e.g., GitHub Copilot, Claude Code, Cursor) to develop or maintain automated tests?",
      "type": "radio",
      "required": true
-    }
-   ]
-  },
-  {
-   "id": "careerplug:3708363",
-   "state": "posted",
-   "company": "S R INTERNATIONAL INC",
-   "title": "Lead Software Quality Engineer",
-   "url": "https://s-r-international-inc.careerplug.com/jobs/3708363/apps/new",
-   "salary": "",
-   "resume": "profile/state/pdf/careerplug_3708363/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://s-r-international-inc.careerplug.com/jobs/3708363/apps/new#ds=careerplug%3A3708363",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address",
-     "type": "text",
-     "required": false,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "City",
-     "type": "text",
-     "required": false,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 7,
-     "label": "ZIP Code",
-     "type": "text",
-     "required": false,
-     "answer": "27616"
-    },
-    {
-     "n": 8,
-     "label": "Where are you currently living? (State and city)",
-     "type": "textarea",
-     "required": true
-    },
-    {
-     "n": 9,
-     "label": "What is your current work authorization status in the United States? (U.S. Citizen, Green Card Holder, H1B, OPT/CPT)",
-     "type": "textarea",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 10,
-     "label": "Do you have 8+ years of Software QA/Testing experience, 7+ years of test automation and CI/CD experience, hands-on expertise with Selenium/Playwright and API testing?",
-     "type": "textarea",
-     "required": true,
-     "answer": "Not quite on the first number: I have a little over seven years in software QA, starting in May 2019, so I fall just short of 8. I do meet the automation side, with more than seven years in test automation that began with Java and Selenium and grew into Playwright with TypeScript. At Teladoc I architect a Playwright framework with Page Object Model and run the suites in Jenkins, and at Allstate I connected smoke and regression suites to CI workflows. For API testing I have used Postman, REST Assured and Karate to check status codes, payloads and backend behavior, and I validate data with Oracle SQL and JDBC. I also mentor QA engineers and own QA work from requirements through reporting, which fits the lead part of this role.",
-     "drafted": true
     }
    ]
   },
