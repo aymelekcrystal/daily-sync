@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:1F2B672B6F",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "workable:ace-it-careers-1:1F2B672B6F",
   "ats": "workable",
@@ -38,6 +38,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T21:09:38.502Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T17:05:27.392Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T17:05:27.393Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -160,7 +170,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797109777.582619"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797181527.591729",
+  "applied": true
  }
 }
