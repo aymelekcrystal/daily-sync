@@ -1,6 +1,6 @@
 {
  "id": "rippling:reserv:d904fd62-332e-482a-aba1-10ec9f62a089",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "rippling:reserv:d904fd62-332e-482a-aba1-10ec9f62a089",
   "ats": "rippling",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-12T21:09:36.445Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T17:03:52.023Z",
+   "note": "Atla"
   }
  ],
  "tailor": {
