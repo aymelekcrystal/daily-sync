@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:41:05.499Z",
+ "updated": "2026-12-13T16:44:16.404Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -2295,7 +2295,7 @@
    "url": "https://www.ayahealthcare.com/register/",
    "salary": "$175,000 – $185,000",
    "resume": "profile/state/pdf/greenhouse_ayahealthcare_8411765/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://www.ayahealthcare.com/register/#ds=greenhouse%3Aayahealthcare%3A8411765",
    "items": [
     {
@@ -5067,82 +5067,6 @@
    ]
   },
   {
-   "id": "jazzhr:nitkatechnologies:bSpLAa5Pea",
-   "state": "posted",
-   "company": "Nitka Technologies",
-   "title": "QA Analyst",
-   "url": "https://nitkatechnologies.applytojob.com/apply/bSpLAa5Pea/QA-Analyst",
-   "salary": "",
-   "resume": "profile/state/pdf/jazzhr_nitkatechnologies_bSpLAa5Pea/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://nitkatechnologies.applytojob.com/apply/bSpLAa5Pea/QA-Analyst#ds=jazzhr%3Anitkatechnologies%3AbSpLAa5Pea",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email Address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address - Street",
-     "type": "text",
-     "required": false,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "Address - City",
-     "type": "text",
-     "required": false,
-     "answer": "Raleigh"
-    },
-    {
-     "n": 7,
-     "label": "Address - State",
-     "type": "text",
-     "required": false,
-     "answer": "North Carolina"
-    },
-    {
-     "n": 8,
-     "label": "Address - ZIP",
-     "type": "text",
-     "required": false,
-     "answer": "27616"
-    },
-    {
-     "n": 9,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
    "id": "jazzhr:productivteam:zjpsxriGpG",
    "state": "posted",
    "company": "Productiv Team",
@@ -6162,7 +6086,7 @@
    "url": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L3R5375W/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W/apply#ds=manatal%3AL3R5375W",
    "items": [
     {
@@ -10366,7 +10290,11 @@
   "zip postal code": "27616",
   "email login": "aymelek.crystal@gmail.com",
   "will you now or in the future require work authorization sponsorship": "No",
-  "do you currently have the legal right to work in the country where this role is based": "Yes, I am authorized to work without sponsorship"
+  "do you currently have the legal right to work in the country where this role is based": "Yes, I am authorized to work without sponsorship",
+  "what level of government security clearance do you currently hold": "None",
+  "are you currently a u s citizen": "Yes",
+  "gender": "Female",
+  "are you hispanic latino": "No"
  },
  "ctx": {
   "profile": {
@@ -10452,7 +10380,11 @@
     "country": "+1",
     "phone": "(919) 635-5077",
     "will you now or in the future require work authorization sponsorship": "No",
-    "do you currently have the legal right to work in the country where this role is based": "Yes, I am authorized to work without sponsorship"
+    "do you currently have the legal right to work in the country where this role is based": "Yes, I am authorized to work without sponsorship",
+    "what level of government security clearance do you currently hold": "None",
+    "are you currently a u s citizen": "Yes",
+    "gender": "Female",
+    "are you hispanic latino": "No"
    }
   }
  }
