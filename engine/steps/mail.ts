@@ -84,8 +84,9 @@ export async function mailCleanStep(cfg: Config, mails: Mail[], slack: Slack, ju
     if (!posted.has(id)) continue;
     let k: MailKind = classify(m);
     if (k === "maybe" || (k === "other" && maybePersonal(m))) k = judge && (await judge(m).catch(() => false)) ? "interview" : "other";
-    (k === "interview" && !bulkSender(m.from) ? keep : wrong).push(m);
-    if (!(k === "interview" && !bulkSender(m.from))) posted.delete(id);
+    // a career system's no-reply address may carry a real invitation: the sorting decides, not the sender
+    (k === "interview" ? keep : wrong).push(m);
+    if (k !== "interview") posted.delete(id);
   }
   const channel = cfg.profile.slack!.interviews;
   const history = await slack.history(channel, String(Math.floor(Date.parse("2026-11-25T00:00:00Z") / 1000)));
