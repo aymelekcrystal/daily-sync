@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:04:15.321Z",
+ "updated": "2026-12-13T17:04:49.799Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -8031,7 +8031,9 @@
      "n": 8,
      "label": "Have you built or restructured an automation framework from scratch or taken full ownership of an existing one?",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "Yes. At Teladoc I architect and maintain a TypeScript and Playwright UI framework built on Page Object Model, and I own the GitHub branching, the Jenkins CI/CD integration, and the work of diagnosing flaky tests by looking at timing, locators, and test data dependencies. At Pendo I implemented a Selenium framework for high-risk workflows and organized the reusable components, and at Allstate I took a shared Selenium framework used by multiple product teams and enhanced it with Java and Cucumber BDD components. My first step into this work was at Affirm, where I turned stable manual scenarios into reusable Selenium tests with Page Object Model. Pavago's focus on Playwright and TypeScript with long-term framework stability matches the kind of ownership I already take on.",
+     "drafted": true
     },
     {
      "n": 9,
