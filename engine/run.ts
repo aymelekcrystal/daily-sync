@@ -25,7 +25,7 @@ import { pickStep } from "./steps/pick.js";
 import { closedChecker, draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
 import { actionStep, closeReview, expireStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
-import { mailStep, type MailJudge } from "./steps/mail.js";
+import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
 import { tidyStep } from "./steps/tidy.js";
@@ -45,10 +45,10 @@ const models: ClaudeCli[] = [];
 /** The quick model's second look at a personal-looking mail the rules could not place (start of the mail only). */
 const mailJudge = (llm: Llm): MailJudge => async (m) => {
   const a = await llm.text(
-    `A job seeker's application inbox got this email. Answer with one word, YES or NO.\nYES = a recruiter or employer writes about an application she already made and expects something from her or tells her a next step (interview, call, scheduling, test, a question, an offer).\nNO = an advertisement or pitch for a job she did not apply to, a confirmation that an application was received, a rejection, a newsletter, anything else.\n\nFrom: ${m.from.slice(0, 120)}\nSubject: ${m.subject.slice(0, 200)}\n\n${m.text.replace(/\s+/g, " ").slice(0, 1500)}`,
+    `A job seeker's application inbox got this email. Answer with one word, YES or NO.\nYES only when an employer or recruiter moves an application she already made forward: an interview invitation, a request for her availability, scheduling a call, an assessment or test to take, a next round, an offer.\nNO = a pitch for a job she did not apply to, a confirmation that an application was received, a status update with no next step for her, a rejection, a newsletter, a job alert, anything else. When unsure, NO.\n\nFrom: ${m.from.slice(0, 120)}\nSubject: ${m.subject.slice(0, 200)}\n\n${m.text.replace(/\s+/g, " ").slice(0, 1500)}`,
     "quick",
   );
-  return !/^\W*no\b/i.test(a.trim());
+  return /^\W*yes\b/i.test(a.trim());
 };
 
 const claude = (cfg: Config) => {
@@ -249,6 +249,16 @@ async function main(): Promise<void> {
       writeQueue(cfg, store);
       logUsage(cfg);
       await statePersist(cfg, store)("drafts");
+      break;
+    }
+    case "mailclean": {
+      // her ask (2026-12-13): wrong #interviews posts are deleted (backup of the posted list in the state history)
+      const gmail = gmailCreds();
+      if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
+      const mails = await mailSince(gmail, new Date(process.env.MAIL_SINCE || "2026-12-01T00:00:00-05:00"));
+      await mailCleanStep(cfg, mails, slack(), process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined);
+      logUsage(cfg);
+      await statePersist(cfg, store)("mail clean");
       break;
     }
     case "mailcheck":

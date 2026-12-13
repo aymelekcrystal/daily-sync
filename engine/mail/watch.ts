@@ -10,7 +10,8 @@ import { ImapFlow } from "imapflow";
 import { simpleParser } from "mailparser";
 import type { ImapOptions } from "./verify.js";
 
-export type MailKind = "interview" | "rejection" | "received" | "verification" | "other";
+/** maybe: only the text mentions an interview (no invitation, no interview subject): the model decides, else not shown. */
+export type MailKind = "interview" | "maybe" | "rejection" | "received" | "verification" | "other";
 
 export interface Mail {
   uid: number;
@@ -36,7 +37,7 @@ export function gmailLink(user: string, threadId?: string, messageId?: string): 
 
 // an invitation asks her to do something: pick a time, answer, take a test
 const INVITE =
-  /\b((would|'d|we'd|i'd) (like|love) to (schedule|set up|invite|arrange|speak|chat|talk|connect|meet|move)|invit(e|ing) you (to|for)|are you (available|free)|(your|some|of your) availability|(what|which) (times?|days?) (work|works|are you)|(select|choose|pick|book|find|reserve) (a|your) (time|slot)|schedul(e|ing) (a|an|your|some|the) (time|call|interview|chat|conversation|meeting|phone|video|session|intro)|phone (screen|interview)|screening (call|interview)|video interview|on-?site interview|interview (invitation|request|confirmation|details|schedule)|(technical|online|skills?|coding|written|take[- ]home) (assessment|test|challenge|exercise|assignment)|take[- ]home|(complete|finish) (the|this|your|an?) (assessment|test|challenge|questionnaire)|next (step|round|stage) (is|will be|would be|in (the|our) (interview|hiring))|mov(e|ed|ing) (you )?(forward|on|ahead) (to|with your|with you|in (the|our))|proceed(ing)? to the next|advanc(e|ed|ing) (you )?to|shortlisted|(extend|make) you an offer|offer letter|(let (us|me) know|share|send|provide|confirm) (us |me )?(your|you're|some|a few)? ?(availability|available times|times that work)|arrange a (suitable |convenient )?(time|call)|still interested in|haven'?t heard back|tried to (reach|get in touch|contact)|get you on the schedule|reply to confirm|invite you to (complete|take|participate))\b|\b(calendly\.com|goodtime\.io|cal\.com\/|savvycal\.com|chilipiper\.com|youcanbook\.me|zcal\.co|calendar\.app\.google|modernloop\.io|hackerrank\.com|codility\.com|codesignal\.com|testgorilla\.com|coderpad\.io|karat\.(com|io)|hirevue\.com|app\.ashbyhq\.com\/[^\s]*schedul)/i;
+  /\b((would|'d|we'd|i'd) (like|love) to (schedule|set up|invite|arrange|speak|chat|talk|connect|meet|move|interview)|(invite|selected|chosen) you (to|for) (an? )?interview|interview you\b|invit(e|ing) you (to|for)|are you (available|free)|(your|some|of your) availability|(what|which) (times?|days?) (work|works|are you)|(select|choose|pick|book|find|reserve) (a|your) (time|slot)|schedul(e|ing) (a|an|your|some|the) (time|call|interview|chat|conversation|meeting|phone|video|session|intro)|phone (screen|interview)|screening (call|interview)|video interview|on-?site interview|interview (invitation|request|confirmation|details|schedule)|(technical|online|skills?|coding|written|take[- ]home) (assessment|test|challenge|exercise|assignment)|take[- ]home|(complete|finish) (the|this|your|an?) (assessment|test|challenge|questionnaire)|next (step|round|stage) (is|will be|would be|in (the|our) (interview|hiring))|mov(e|ed|ing) (you )?(forward|on|ahead) (to|with your|with you|in (the|our))|proceed(ing)? to the next|advanc(e|ed|ing) (you )?to|shortlisted|(extend|make) you an offer|offer letter|(let (us|me) know|share|send|provide|confirm) (us |me )?(your|you're|some|a few)? ?(availability|available times|times that work)|arrange a (suitable |convenient )?(time|call)|still interested in|haven'?t heard back|tried to (reach|get in touch|contact)|get you on the schedule|reply to confirm|invite you to (complete|take|participate))\b|\b(calendly\.com|goodtime\.io|cal\.com\/|savvycal\.com|chilipiper\.com|youcanbook\.me|zcal\.co|calendar\.app\.google|modernloop\.io|hackerrank\.com|codility\.com|codesignal\.com|testgorilla\.com|coderpad\.io|karat\.(com|io)|hirevue\.com|app\.ashbyhq\.com\/[^\s]*schedul)/i;
 // calendar invitations and their updates
 const CALENDAR = /^\s*((updated )?invitation|accepted|declined|proposed new time|new event)\s*:|invitation from google calendar|\.ics\b/i;
 const INTERVIEW_SUBJECT = /\b(interview|phone screen|screening call|next steps?|availability|assessment|schedule (a|some) time|still interested)\b/i;
@@ -65,6 +66,11 @@ const LIST_FOOTER = /\bunsubscribe\b/i;
 const LIST_MARK = /\b(view (it |this (email |message )?)?in (your |a )?browser|(manage|update|change) (your )?(email |subscription |notification )?(preferences|settings|subscriptions)|email preferences|you('re| are) receiving this|you (received|are getting) this (email|message) because|sent to you because you (signed up|subscribed))\b/i;
 
 /** Shared sender addresses of career systems ("no-reply@ashbyhq.com" writes for every company): not a person. */
+/** Newsletters, job boards and no-reply addresses: their later mail never counts as a conversation with her. */
+export function bulkSender(from: string): boolean {
+  return BULK.test(from) || AUTOMATED.test(from);
+}
+
 export function sharedSender(from: string): boolean {
   return AUTOMATED.test(from) || /@([\w-]+\.)*(ashbyhq|greenhouse|lever|applytojob|myworkday|workday|icims|smartrecruiters|bamboohr|oracle|taleo|jobvite|workable|breezy|recruitee|rippling|paylocity|paycom|successfactors|ultipro|ukg|adp|pinpoint|teamtailor|gem)\.(com|io|co|email|hr)\b/i.test(from);
 }
@@ -87,7 +93,9 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   if (invite) return "interview";
   if (SOFT_NO.test(t)) return "rejection";
   if (RECEIVED.test(t) && !/\binterview\b/i.test(m.subject)) return "received";
-  if (INTERVIEW_SUBJECT.test(m.subject) || /\binterview(s|ing|ed)?\b/i.test(said)) return "interview";
+  if (INTERVIEW_SUBJECT.test(m.subject)) return "interview";
+  // her rule (2026-12-13): only mail that moves an application forward; a mention of interviews alone is not one
+  if (/\binterview(s|ing|ed)?\b/i.test(said)) return "maybe";
   return "other";
 }
 
