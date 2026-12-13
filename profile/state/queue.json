@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:07:12.580Z",
+ "updated": "2026-12-13T17:08:15.823Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -7788,68 +7788,6 @@
      "label": "Required.I hereby authorize [Company Name] to process my personal data included in my job application for recruitment purposes, in accordance with the General Data Protection Regulation (EU) 2016/679.",
      "type": "checkbox",
      "required": true
-    }
-   ]
-  },
-  {
-   "id": "workable:ace-it-careers-1:1F2B672B6F",
-   "state": "posted",
-   "company": "Ace IT Careers",
-   "title": "Junior Manual QA Tester",
-   "url": "https://apply.workable.com/ace-it-careers-1/j/1F2B672B6F/apply/",
-   "salary": "",
-   "resume": "profile/state/pdf/workable_ace-it-careers-1_1F2B672B6F/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/ace-it-careers-1/j/1F2B672B6F/apply/#ds=workable%3Aace-it-careers-1%3A1F2B672B6F",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": false,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 6,
-     "label": "What city, state, and ZIP code will you work from?",
-     "type": "text",
-     "required": true,
-     "answer": "27616"
-    },
-    {
-     "n": 7,
-     "label": "Are you legally authorized to work in the United States?",
-     "type": "radio",
-     "required": true,
-     "answer": "YES"
     }
    ]
   },
