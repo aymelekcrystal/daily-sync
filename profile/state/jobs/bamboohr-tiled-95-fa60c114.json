@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:tiled:95",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "bamboohr:tiled:95",
   "ats": "bamboohr",
@@ -38,6 +38,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T21:09:33.501Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T17:00:39.404Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T17:00:39.404Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -59,7 +69,8 @@
   "manual": "the site shows a bot check"
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797109773.106259"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797181239.606079",
+  "applied": true
  }
 }
