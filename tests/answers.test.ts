@@ -122,6 +122,17 @@ describe("answers found missing on waiting reviews (2026-12-09)", () => {
   });
 });
 
+describe("work permission for another country (automatic send 2026-12-13)", () => {
+  const yn = { type: "select" as const, options: ["Yes", "No"] };
+  it("answers No for Canada-only authorization and Yes for sponsorship there, US questions stay Yes/No", () => {
+    expect(val(answerFor(q("Are you authorized to work for any employer in Canada?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(q("Will you require sponsorship to work in the UK?", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Are you authorized to work in US or Canada?", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Are you legally authorized to work in the United States?", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Will you now or in the future require work authorization sponsorship?", yn), ctx()))).toBe("No");
+  });
+});
+
 describe("fixed rules before learned answers, honesty (independent review 2026-12-09)", () => {
   const learnedCtx = (learned: Record<string, string>) => ({ ...ctx(), answers: { ...cfg.answers, learned } });
   it("a learned answer never overrides her rules or the automation question", () => {

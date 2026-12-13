@@ -25,6 +25,8 @@ feed:
   titleExclude:
     - '\b(legal|law|lawyer|attorney|paralegal|tax|accounting|accountant|auditing|payroll)\b'
     - '\b(physician|nurse|pharmacist|bilingual|translator|interpreter)\b|\bmedical (ai )?(evaluat\w*|expert|specialist|reviewer)\b'
+    # chip design verification (ASIC/FPGA/RTL), not software QA (2026-12-13: "Senior Digital Verification Engineer")
+    - '\b(digital|mixed[- ]signal|analog|asic|fpga|rtl|soc|silicon|uvm|dft|design) verification\b|\bverification engineer\b.*\b(asic|fpga|rtl|soc|uvm)\b'
 
 limits:
   dailyCap: 60          # her ask 2026-12-12: as many as there are; 4 runs x 15 resumes

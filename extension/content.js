@@ -155,6 +155,9 @@
       if (!e || !state.job || (e.files && e.files.length)) return false;
       if (/cover/i.test(f.label)) return state.job.cover ? attach(e, state.job.cover, state.job.cover.split("/").pop()) : false;
       const files = state.fields.filter((x) => x.type === "file");
+      // Ashby's optional "Autofill from resume" box: a file there re-reads the form and the required Resume box stays
+      // empty (automatic send 2026-12-13), so only the required box gets it
+      if (!f.required && files.some((x) => x !== f && x.required && /resume|cv/i.test(x.label))) return false;
       const unlabeled = !/resume|cv|cover/i.test(f.label) && files.length === 1; // "Upload", "Attachment"...
       if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
@@ -312,16 +315,25 @@
     await sleep(2500); // let uploads and the site's own autofill settle
     const again = self.__dsRead().filter((f) => f.required && isEmpty(f));
     if (again.length) return autoSubmit(again);
-    const btn = [...document.querySelectorAll('button, input[type="submit"], [role="button"]')].filter(visible)
-      .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }))
-      .sort((x, y) => Number(SUBMIT_RE.test(y.t)) - Number(SUBMIT_RE.test(x.t))) // a button that says Submit first
-      .find(({ b, t }) => SUBMIT_RE.test(t) || (b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t)))?.b;
+    const btn = submitButton();
     if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); autoDone(false, "Submit button not found"); return; }
     await send({ type: "store:set", key: flag, value: new Date().toISOString() });
     panel("Everything is filled. <b>Sending...</b>");
     state.beforeText = document.body.innerText || "";
     if (isAuto()) send({ type: "auto:clicked" });
     btn.click();
+  }
+
+  // the page's Submit: a button (or a link styled as one, JazzHR's "SUBMIT APPLICATION") that says so first; a plain
+  // submit-type button only as a fallback, never one of a cookie / consent banner ("Dismiss", "Allow", "Reject all")
+  function submitButton() {
+    const CONSENT = /\b(cookie|cookies|consent|privacy|dismiss|allow|accept|reject|decline|agree|close|got it|ok|okay)\b/i;
+    const inBanner = (b) => !!b.closest('[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [id*="onetrust" i], [aria-label*="cookie" i]');
+    const all = [...document.querySelectorAll('button, input[type="submit"], [role="button"], a[id*="submit" i], a.btn, a.button, a[class*="submit" i]')].filter(visible)
+      .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }));
+    const said = all.find(({ b, t }) => SUBMIT_RE.test(t) && !inBanner(b));
+    if (said) return said.b;
+    return all.find(({ b, t }) => b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t) && !CONSENT.test(t) && !inBanner(b))?.b;
   }
 
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);

@@ -6,7 +6,9 @@ import { parseAppliedEnc, parseFeed } from "../engine/pick/feed.js";
 import { fernetDecrypt } from "../engine/pick/fernet.js";
 import { Ledger } from "../engine/pick/ledger.js";
 import { normCompany, normTitle, reqIdOf } from "../engine/pick/normalize.js";
-import { pick, rank } from "../engine/pick/pick.js";
+import { otherProfession, pick, rank } from "../engine/pick/pick.js";
+import { loadConfig } from "../engine/core/config.js";
+import { root } from "./helpers.js";
 import type { FeedJob } from "../engine/core/types.js";
 
 const fx = (f: string) => join(import.meta.dirname, "fixtures", f);
@@ -140,6 +142,14 @@ describe("pick: other professions and per-company limit", () => {
     const r = pick([job({ id: "a", title: "Mainland China Tax, Accounting & Auditing Specialist (SME) - AI Evaluator" }), job({ id: "b", title: "QA Engineer", company: "B", url: "u2" })], { ...base, titleExclude: [/\b(tax|accounting)\b/i] });
     expect(r.picked.map((j) => j.id)).toEqual(["b"]);
     expect(r.reasons["other profession"]).toBe(1);
+  });
+  it("her titleExclude drops chip design verification, keeps software verification and QA (2026-12-13)", () => {
+    const ex = loadConfig(root).profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
+    expect(otherProfession("Senior Digital Verification Engineer", ex)).toBe(true);
+    expect(otherProfession("Mixed-Signal Verification Engineer", ex)).toBe(true);
+    expect(otherProfession("Verification Engineer - ASIC", ex)).toBe(true);
+    expect(otherProfession("Software Verification Engineer", ex)).toBe(false);
+    expect(otherProfession("Verification & Validation Test Engineer", ex)).toBe(false);
   });
   it("takes at most perCompany jobs from one company, counting earlier ones", () => {
     const jobs = ["Database Test Engineer", "ETL Test Lead", "Mobile Test Architect"].map((t, i) => job({ id: `bv${i}`, title: t, url: `u${i}`, company: "Bright Vision Technologies" }));

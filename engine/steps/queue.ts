@@ -23,10 +23,17 @@ import type { JobRecord } from "../core/types.js";
 
 /** May her browser send this application without her? Nothing drafted by the model, nothing left open, resume checked. */
 export const AUTO_NOTE = "sent automatically (extension)";
+const ACCOUNT_PAGE = /\b(register|registration|sign-?up|sign-?in|log-?in|account|authentication|create-?profile)\b/i;
+const NAME_LABEL = /\b(first|full|legal|last|given|family)?\s*name\b/i;
+
 export function autoOk(r: JobRecord, maxProblems: number): boolean {
   if (r.state !== "posted" || !r.form || r.form.manual || r.form.closed || !r.tailor) return false;
   if ((r.tailor.problems ?? []).length > maxProblems) return false;
   if (r.form.items.some((i) => i.drafted || i.need)) return false;
+  // never by itself on a sign-up / sign-in page or a form that does not ask her name (2026-12-13: a staffing site's
+  // "register" page with only email + phone was marked for automatic sending)
+  if (ACCOUNT_PAGE.test(new URL(r.form.url, "https://x/").pathname)) return false;
+  if (!r.form.items.some((i) => NAME_LABEL.test(i.label))) return false;
   return readyToSubmit(reviewJob(r), new Map()) && fixUrl(r.form.url, r.id).includes("#ds=");
 }
 

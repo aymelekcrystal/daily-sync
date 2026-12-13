@@ -1,0 +1,8 @@
+<!doctype html><html><body>
+<div id="cookie-banner"><button type="submit" onclick="window.__consent=(window.__consent||0)+1">Dismiss</button><button type="submit" onclick="window.__consent=(window.__consent||0)+1">ALLOW</button></div>
+<form id="resumator-form" onsubmit="event.preventDefault()">
+<div><label for="fn">First Name *</label><input id="fn" name="fn" required></div>
+<div><label for="res">Resume *</label><input id="res" name="res" type="file" required></div>
+</form>
+<a id="resumator-submit-resume" href="#" class="btn" onclick="event.preventDefault();window.__clicks=(window.__clicks||0)+1;setTimeout(()=>{document.body.innerHTML='<h1>Thank you for applying!</h1>'},300)">SUBMIT APPLICATION</a>
+</body></html>
