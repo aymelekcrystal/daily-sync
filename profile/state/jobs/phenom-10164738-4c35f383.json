@@ -1,6 +1,6 @@
 {
  "id": "phenom:10164738",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:10164738",
   "ats": "phenom",
@@ -24,160 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:27:14.789Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "The Walt Disney Company",
-  "title": "QE Operator",
-  "domain": "media streaming playback quality control across web, mobile and connected devices",
-  "tools": [
-   "Charles",
-   "Fiddler",
-   "Conviva",
-   "JIRA",
-   "Jenkins"
-  ],
-  "must": [
-   "device troubleshooting/debugging",
-   "audio/video playback",
-   "quality control",
-   "issue tracking",
-   "mobile/connected device platforms",
-   "Conviva",
-   "Charles",
-   "Fiddler"
-  ],
-  "nice": [
-   "automation tools",
-   "Jenkins",
-   "JSON",
-   "XML",
-   "video streaming"
-  ],
-  "requirements": [
-   "Strong understanding of mobile/connected device platforms and applications and device troubleshooting/debugging.",
-   "Familiarity with proxy tools such as Charles and Fiddler for data capture and client/product debugging in real-time.",
-   "Familiarity with online video analytics tools such as Conviva software.",
-   "A minimum of 1-year experience in a live broadcast/production environment (internship experience applicable) or equivalent experience",
-   "Strong understanding of computer programs and applications.",
-   "A solid computer and technical background with experience working in new media and online organizations.",
-   "Strong communication skills and attention to detail.",
-   "Availability and willingness to work up to 40 hours per week (possibility of OT when available).",
-   "Flexible hours, but must be available to work nights, weekends, and holidays.",
-   "High School diploma or equivalent.",
-   "A team player, with an enthusiastic, congenial, and committed performance as an employee.",
-   "Familiarity with automation tools and Jenkins automation server",
-   "Familiarity with JSON, XML, and other data files"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "24/7 live event operational support",
-    "terms": [
-     "24/7 operational support",
-     "live events"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Live and VOD playback troubleshooting",
-    "terms": [
-     "audio/video playback",
-     "troubleshooting"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality control of video streaming",
-    "terms": [
-     "quality control",
-     "video streaming"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Issue diagnosis and escalation",
-    "terms": [
-     "issue diagnosis",
-     "escalation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Conviva alert diagnosis",
-    "terms": [
-     "diagnosing Conviva alerts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Issue tracking and JIRA tickets",
-    "terms": [
-     "issue tracking",
-     "JIRA ticket creation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SOP and QE principles",
-    "terms": [
-     "DTD SOP",
-     "fundamental principles of QE"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Daily reporting",
-    "terms": [
-     "daily reporting",
-     "EOD report oversight"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Live data capture for debugging",
-    "terms": [
-     "live data for debugging"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Device lab and proxy tools",
-    "terms": [
-     "QE device lab",
-     "Proxy tool"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Media Ops liaison and escalation",
-    "terms": [
-     "Liaise",
-     "Media Ops groups"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Training and client documentation",
-    "terms": [
-     "new hire training",
-     "technical client documentation"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "troubleshooting live and VOD audio/video playback and data issues",
-   "deliver quality control of live in app video streaming and data to front end users",
-   "Takes ownership of live events ensuring all relevant checks are being performed by QE Operators",
-   "Responsible for diagnosing Conviva alerts as they come in",
-   "Escalating client and application issues/bugs to development teams",
-   "Complete issue diagnosis, escalation and follow through",
-   "Responsible for organization of issues logged by operators; JIRA ticket creation as needed",
-   "EOD report oversight",
-   "Ability to capture and provide live data for debugging across all clients",
-   "Responsible for being the QE device lab \"quarterback\" being issue POC when team leads not available"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_10164738/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote DTD SOP documents for test case design and defect tria...\" does not relate to the posting",
+   "Allstate: \"Investigated production alerts on the claims portal by traci...\" replace this bullet with one that shows a key posting requirement not covered yet: Conviva alert diagnosis (key words, natural wording allowed: diagnosing Conviva alerts), described as real QA work in your own words",
+   "posting items not shown: Conviva alert diagnosis"
   ]
- },
- "needsFull": true
+ }
 }

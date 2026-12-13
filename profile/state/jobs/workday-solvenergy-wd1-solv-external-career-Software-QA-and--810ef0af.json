@@ -25,5 +25,168 @@
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "SOLV Energy",
+  "title": "Software QA and Support Engineer (Remote)",
+  "domain": "custom software for utility-scale solar: construction management, data monitoring, analytics, and reporting",
+  "tools": [
+   "TypeScript",
+   "React",
+   "iOS",
+   "Android",
+   "Rust",
+   "Python",
+   "Claude Code",
+   "Jira",
+   "Confluence",
+   "Git",
+   "Datadog"
+  ],
+  "must": [
+   "test automation",
+   "Jira",
+   "Confluence",
+   "Git",
+   "AI-assisted development",
+   "functional testing",
+   "regression testing",
+   "negative testing",
+   "exploratory testing",
+   "test cases"
+  ],
+  "nice": [
+   "data pipelines"
+  ],
+  "requirements": [
+   "B.S. in Engineering, Computer Science, or related field, or equivalent experience",
+   "7+ years of software QA experience",
+   "Hands-on experience designing and building test automation, not only maintaining existing frameworks",
+   "Proficiency in at least one modern programming language, and a track record of learning new ones",
+   "Experience making code changes in an existing codebase",
+   "Practical experience using AI-assisted development or testing tools",
+   "Experience testing software applications, identifying bugs, and validating features against product requirements",
+   "Proficiency in Jira, Confluence, and Git",
+   "Experience providing software support, including triage and troubleshooting",
+   "Clear, concise communication with technical and non-technical stakeholders, such as software engineering, field, and business leadership",
+   "Applicants must be legally authorized to work in the U.S. without requiring employer sponsorship now or in the future.",
+   "Evidence of solving complex technical problems end to end",
+   "A track record of learning new technologies, domains, and languages, and growing in scope over your career",
+   "Experience building tools or systems from scratch where none existed",
+   "Experience testing data pipelines, analytics, or systems whose expected results change over time",
+   "Critical thinking about how systems fail: finding root causes, not just symptoms",
+   "Autonomy within a lean, fast-paced team"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test automation design and maintenance",
+    "terms": [
+     "test automation",
+     "maintain"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test strategy for complex systems",
+    "terms": [
+     "test strategies",
+     "file ingestion"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional, regression, negative, and exploratory testing",
+    "terms": [
+     "regression",
+     "exploratory testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted testing and debugging",
+    "terms": [
+     "AI tools",
+     "AI-assisted development"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect diagnosis and fixes",
+    "terms": [
+     "fix defects",
+     "Git"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Tier 2 support and bug reports",
+    "terms": [
+     "Tier 2 support",
+     "reproducible bug reports"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test cases verified against requirements",
+    "terms": [
+     "test cases",
+     "product requirements"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Independent work management in Jira",
+    "terms": [
+     "Jira",
+     "release timelines"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Usage data and root causes for product team",
+    "terms": [
+     "Datadog",
+     "root causes"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Team wiki documentation",
+    "terms": [
+     "team wiki"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Data pipeline and analytics testing",
+    "terms": [
+     "data pipelines",
+     "analytics"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "System and integration understanding",
+    "terms": [
+     "integrations with other business platforms",
+     "design intent"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design, build, and maintain our test automation",
+   "Develop test strategies for complex, evolving systems",
+   "Use AI tools to accelerate test creation, failure triage, and debugging",
+   "Collaborate with other QA team member(s) to plan and execute functional, regression, negative, and exploratory testing",
+   "Diagnose and fix defects yourself",
+   "Provide Tier 2 support for our custom software",
+   "Write test cases and verify code changes against product requirements",
+   "Prioritize and manage testing work independently",
+   "Use testing results, support trends, and usage data to show the product team what needs to change",
+   "Document known fixes and testing practices in the team wiki"
+  ]
+ },
+ "needsFull": true
 }

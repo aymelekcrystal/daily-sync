@@ -27,5 +27,130 @@
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Accenture",
+  "title": "Microsoft Dynamics CRM Tester 6574867",
+  "domain": "Microsoft Dynamics CRM solutions",
+  "tools": [
+   "Microsoft Dynamics 365 Customer Insights",
+   "Microsoft Dynamics CRM Service"
+  ],
+  "must": [
+   "Manual Testing",
+   "Dynamics 365 Customer Insights",
+   "test cases",
+   "test plans"
+  ],
+  "nice": [
+   "Microsoft Dynamics CRM Service"
+  ],
+  "requirements": [
+   "Minimum of two years experience with Manual Testing",
+   "Minimum of two years experience with Microsoft Dynamics 365 Customer Insights",
+   "High school diploma or GED",
+   "Microsoft Dynamics CRM Service experience"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Manual test execution",
+    "terms": [
+     "manual tests",
+     "user stories"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test case design",
+    "terms": [
+     "designing test cases"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect identification and documentation",
+    "terms": [
+     "identifying and documenting defects"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test plan development",
+    "terms": [
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Manual Testing experience",
+    "terms": [
+     "Manual Testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Customer Insights experience",
+    "terms": [
+     "Customer Insights"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test result analysis",
+    "terms": [
+     "Analyze test results"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-functional collaboration",
+    "terms": [
+     "delivery teams"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Continuous improvement of testing",
+    "terms": [
+     "continuous improvement initiatives",
+     "testing approaches"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Testing documentation",
+    "terms": [
+     "documentation of testing activities"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Microsoft Dynamics CRM Service experience",
+    "terms": [
+     "Microsoft Dynamics CRM Service"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Reliable releases",
+    "terms": [
+     "reliable user ready releases"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "ensuring solution quality by executing manual tests against defined requirements user stories and expected behavior",
+   "designing test cases",
+   "identifying and documenting defects",
+   "collaborating closely with delivery teams to ensure reliable user ready releases",
+   "Develop comprehensive test plans and cases that align with project requirements and user expectations",
+   "Analyze test results to identify patterns and potential areas for improvement in the solution",
+   "Collaborate effectively with cross functional teams to enhance testing strategies and ensure high quality deliverables",
+   "Contribute to continuous improvement initiatives by sharing insights and proposing innovative testing approaches",
+   "Maintain clear and detailed documentation of testing activities to support transparency and knowledge sharing"
+  ]
+ },
+ "needsFull": true
 }

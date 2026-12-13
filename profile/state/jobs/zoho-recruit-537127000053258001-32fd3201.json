@@ -25,5 +25,172 @@
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "CTI Consulting",
+  "title": "Software Engineer in Test 182219",
+  "domain": "web applications and RESTful web services",
+  "tools": [
+   "Selenium",
+   "Java",
+   "Scrum",
+   "SQL",
+   "NoSQL",
+   "Gherkin"
+  ],
+  "must": [
+   "Selenium",
+   "Java",
+   "testing web applications",
+   "RESTful web services",
+   "Scrum",
+   "defect tracking tools",
+   "testing concepts",
+   "CI/CD",
+   "source control",
+   "code reviews",
+   "build processes",
+   "object-oriented design",
+   "Test Pyramid",
+   "test automation"
+  ],
+  "nice": [
+   "SQL",
+   "NoSQL",
+   "Behavior-Driven Development",
+   "Gherkin"
+  ],
+  "requirements": [
+   "Experience or knowledge of Selenium automation frameworks (Java-based)",
+   "Familiarity with Agile software development methodologies, including Scrum",
+   "Strong understanding of QA engineering, analysis, and testing concepts",
+   "Knowledge of defect tracking tools and processes",
+   "Experience or knowledge of testing web applications and RESTful web services (APIs)",
+   "Ability to contribute to defining and evolving the Test Pyramid for products",
+   "Familiarity with Continuous Integration and Continuous Deployment (CI/CD) practices",
+   "Experience and/or knowledge in both QA Engineering and Software Development",
+   "Proficiency or demonstrated ability to learn professional software development practices, including coding standards, code reviews, source control, build processes, design patterns, object-oriented design, and software design principles",
+   "Highly desired skills: Experience with SQL and NoSQL database systems",
+   "Familiarity with Behavior-Driven Development (BDD)",
+   "Gherkin experience is a plus",
+   "Computer Science degree, relevant coursework, or equivalent software development experience",
+   "Excellent written and verbal communication skills",
+   "Highly collaborative team player with the ability to work optimally in cross-functional teams",
+   "Strong problem identification and resolution skills",
+   "Continuous improvement mindset, viewing challenges and failures as opportunities to learn and grow",
+   "Appreciation for sustainable development practices, including maintaining a healthy work-life balance",
+   "A proactive QA mindset that assumes products may contain defects and works diligently with the team to identify and resolve them"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Functional automation frameworks and test cases",
+    "terms": [
+     "functional automation frameworks",
+     "test cases"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect triage and root cause analysis",
+    "terms": [
+     "defect triage",
+     "root cause analysis"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "User story refinement within Scrum",
+    "terms": [
+     "Scrum",
+     "User Stories"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing web applications and RESTful APIs",
+    "terms": [
+     "testing web applications",
+     "RESTful web services"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release deployment validation and CI/CD",
+    "terms": [
+     "production release deployments",
+     "CI/CD"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test Pyramid and QA strategy",
+    "terms": [
+     "Test Pyramid",
+     "QA strategy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect tracking and prioritization",
+    "terms": [
+     "defect tracking tools",
+     "defects/issues"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Source control and code reviews",
+    "terms": [
+     "source control",
+     "code reviews"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Object-oriented design and design patterns",
+    "terms": [
+     "object-oriented design",
+     "design patterns"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Iteration reviews and product demos",
+    "terms": [
+     "iteration reviews",
+     "product demos"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Mentoring junior team members",
+    "terms": [
+     "Mentor",
+     "junior QA"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "SQL, NoSQL and BDD",
+    "terms": [
+     "SQL",
+     "NoSQL",
+     "Gherkin"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design, develop, and maintain advanced functional automation frameworks and test cases",
+   "Lead and facilitate defect triage sessions",
+   "Drive and actively participate in the refinement and grooming of User Stories",
+   "Lead and collaborate as a senior Agile team member to design and deliver solutions for User Stories",
+   "Oversee and validate production release deployments",
+   "Proactively identify, log, and prioritize defects/issues",
+   "Provide leadership in iteration reviews and product demos",
+   "Mentor and guide junior QA and engineering team members"
+  ]
+ },
+ "needsFull": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:entertainmentbenefitsgroup:744000162585909",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:entertainmentbenefitsgroup:744000162585909",
   "ats": "smartrecruiters",
@@ -24,201 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:31:18.599Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Entertainment Benefits Group",
-  "title": "Quality Assurance Analyst",
-  "domain": "software solutions and existing websites",
-  "tools": [
-   "MySQL",
-   "SQL",
-   "CSS",
-   "HTML5",
-   "JavaScript",
-   "XML",
-   "JSON",
-   "SOAP UI",
-   "POSTMAN",
-   "Git",
-   "JIRA",
-   "TestRail"
-  ],
-  "must": [
-   "manual regression testing",
-   "end-to-end test plan",
-   "manual test cases",
-   "API integration testing",
-   "database testing",
-   "SQL complex queries",
-   "MySQL",
-   "SQL",
-   "Web Services",
-   "XML",
-   "JSON",
-   "SOAP UI",
-   "POSTMAN",
-   "Git",
-   "HTML5",
-   "CSS",
-   "JavaScript",
-   "browser compatibility",
-   "Web Standards",
-   "Accessibility Standards"
-  ],
-  "nice": [
-   "JIRA",
-   "TestRail",
-   "Mobile",
-   "E-Commerce systems"
-  ],
-  "requirements": [
-   "Manual regression testing support of existing websites",
-   "Responsible for creating an end-to-end test plan of projects; executing the plan and managing all activities in the plan to ensure that all the objectives are met and that the solution works as expected",
-   "Execute manual test cases, typically at a black box level",
-   "Log and track defects using the designated tracking system and tools",
-   "Application should be tested in terms of functionality, performance, reliability, stability and compatibility with other legacy- and / or external systems",
-   "Ensuring that every phase and feature of the software solution is tested and that any potential issue is identified and fixed before the product goes live",
-   "Analysis of requirements to produce test cases",
-   "Review of bug fixes and minor system enhancements to ensure expected results are achieved",
-   "Working with the developer team to provide continuous iterative feedback",
-   "Setting estimates and expectations for task completion, tracking on target deadlines",
-   "Other support tasks as required",
-   "3+ years of real-world manual QA experience",
-   "Experience in Quality Management Software and Processes",
-   "Familiarity with Software Development Life cycle (SDLC) and testing process",
-   "Experience in agile, waterfall, and/or scrum development methodology",
-   "Hands on experience in web applications and API QA",
-   "Experience in external API integration testing (REST APIs)",
-   "Solid knowledge of SQL complex queries, database testing.",
-   "Self-motivated and organized",
-   "Strong communication skills (written and verbal)",
-   "Ability to work both individually and with a team",
-   "Advanced knowledge of Web Standards, Accessibility Standards & Browser compatibility",
-   "A solid working knowledge of metrics and models in product quality engineering",
-   "An understanding of the importance of User Experience (UX) & User Interface (UI)",
-   "Experience in the demands of deadline-driven work",
-   "Ability to work on simultaneous projects of varying size and complexity from very small testing initiatives to testing during large projects",
-   "Ability to work with version control systems (Git)",
-   "Knowledge and experience in technical aspects of the software solution being tested",
-   "MySQL",
-   "CSS",
-   "HTML5",
-   "JavaScript",
-   "Web Services, XML, JSON",
-   "API integration (SOAP UI, POSTMAN, etc)",
-   "Experience with Mobile",
-   "Experience with E-Commerce systems",
-   "Experience with AGILE software development methodology",
-   "Experience with JIRA",
-   "Experience with TestRail"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Manual regression testing",
-    "terms": [
-     "regression testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "End-to-end test planning",
-    "terms": [
-     "end-to-end test plan"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case execution and creation",
-    "terms": [
-     "test cases",
-     "requirements"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect logging and tracking",
-    "terms": [
-     "defects",
-     "tracking system"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, performance, reliability and compatibility testing",
-    "terms": [
-     "functionality",
-     "performance",
-     "compatibility"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "API integration testing",
-    "terms": [
-     "API integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Database and SQL testing",
-    "terms": [
-     "database testing",
-     "SQL complex queries"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Web and accessibility standards",
-    "terms": [
-     "Web Standards",
-     "Accessibility Standards"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Browser compatibility",
-    "terms": [
-     "Browser compatibility"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Developer collaboration and feedback",
-    "terms": [
-     "developer team",
-     "continuous iterative feedback"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Estimates and deadline tracking",
-    "terms": [
-     "Setting estimates",
-     "on target deadlines"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Version control",
-    "terms": [
-     "version control systems"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Manual regression testing support of existing websites",
-   "Create an end-to-end test plan of projects",
-   "Execute manual test cases",
-   "Log and track defects",
-   "Analysis of requirements to produce test cases",
-   "Review of bug fixes and minor system enhancements",
-   "Working with the developer team to provide continuous iterative feedback",
-   "Setting estimates and expectations for task completion",
-   "Ensuring that every phase and feature of the software solution is tested"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/smartrecruiters_entertainmentbenefitsgroup_744000162585909/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

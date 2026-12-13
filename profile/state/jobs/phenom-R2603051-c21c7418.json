@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2603051",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:R2603051",
   "ats": "phenom",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:26:46.453Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_R2603051/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Teladoc: \"Integrate automated suites into existing Jenkins CI/CD workf...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Created UAT scripts for quoting and claims stories with busi...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

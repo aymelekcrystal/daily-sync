@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4558",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4558",
   "ats": "oracle",
@@ -24,157 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:27:58.941Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Fa Extu Saasfaprod1",
-  "title": "Senior Software Development Engineer in Test",
-  "domain": "Linux kernel and cloud platform infrastructure",
-  "tools": [
-   "Linux kernel",
-   "KVM",
-   "virtio",
-   "Python",
-   "Shell",
-   "Perl",
-   "C"
-  ],
-  "must": [
-   "automated test frameworks",
-   "test strategy",
-   "continuous testing infrastructure",
-   "test suites",
-   "Linux kernel",
-   "debugging tools",
-   "performance benchmarking",
-   "continuous testing/CI frameworks",
-   "build and test automation",
-   "Python",
-   "Shell",
-   "Perl",
-   "C",
-   "software validation",
-   "KVM",
-   "virtio"
-  ],
-  "nice": [],
-  "requirements": [
-   "Possess understanding of Linux kernel internals including hardware drivers (pcie, gpu hardware, ethernet devices, KVM, virtio, cgroups, memory management, file systems, block IO, TCP/IP stack)",
-   "Have extensive experience with Linux kernel and hardware debugging tools, performance benchmarking, and continuous testing/CI frameworks",
-   "Have solid experience in scripting (Python/Shell/Perl) with some experience in software validation in C",
-   "Have experience with both x86 and general-purpose/server-class arm64 architectures.",
-   "Have 5 years of relevant experience and a Bachelor's degree or its equivalent",
-   "Be a motivated self-starter and established technical leader who thrives on collaborating with others to solve highly complex infrastructure challenges"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Automated test framework design",
-    "terms": [
-     "automated test frameworks",
-     "scalable"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test strategy for Linux kernel",
-    "terms": [
-     "test strategy",
-     "custom Linux kernel"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Continuous testing infrastructure",
-    "terms": [
-     "continuous testing infrastructure",
-     "continuous testing/CI frameworks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Build and test automation",
-    "terms": [
-     "build and test automation infrastructure",
-     "continuous integration"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Hardware validation test suites",
-    "terms": [
-     "test suites",
-     "new hardware designs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Low-level system troubleshooting",
-    "terms": [
-     "troubleshooting",
-     "low-level system issues"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Linux kernel internals and drivers",
-    "terms": [
-     "Linux kernel internals",
-     "hardware drivers"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance benchmarking",
-    "terms": [
-     "performance benchmarking",
-     "debugging tools"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Scripting and software validation",
-    "terms": [
-     "Python/Shell/Perl",
-     "software validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "x86 and arm64 architecture experience",
-    "terms": [
-     "x86",
-     "arm64"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Kernel and VM porting",
-    "terms": [
-     "porting existing Akamai modifications",
-     "newer versions of the Linux kernel"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Technical leadership and mentoring",
-    "terms": [
-     "technical leadership",
-     "mentoring junior members"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "lead the test strategy for Akamai's custom Linux kernel",
-   "design scalable continuous testing infrastructure",
-   "Designing, building, and scaling advanced automated test frameworks",
-   "Architecting and enhancing existing build and test automation infrastructure",
-   "Debugging, isolating, and troubleshooting complex, low-level system issues",
-   "Developing test suites validating new hardware designs",
-   "facilitate porting existing Akamai modifications to newer versions of the Linux kernel and VM infrastructure software",
-   "Providing technical leadership, setting quality standards, and mentoring junior members of the organization"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_fa-extu-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_4558/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested an AI claims assistant by sending scripted prompts th...\" does not relate to the posting",
+   "Teladoc: \"Investigate low level system issues through troubleshooting ...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Teladoc: \"Lead quality standards for kernel test suites and mentor jun...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

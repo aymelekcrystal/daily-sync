@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:toshibaglobalcommercesolutions:5296697007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:toshibaglobalcommercesolutions:5296697007",
   "ats": "greenhouse",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:26:11.868Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_toshibaglobalcommercesolutions_5296697007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Maintain quality improvement processes with test management,...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: test coverage analysis, defect management",
+   "summary copies words from the posting (\"software test engineer iii with\"), say it in her own words"
+  ]
+ }
 }

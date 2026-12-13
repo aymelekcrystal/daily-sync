@@ -27,5 +27,129 @@
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Sierra Space",
+  "title": "Test Engineer I",
+  "domain": "aerospace systems and components",
+  "tools": [],
+  "must": [
+   "Verification and Validation",
+   "test procedures",
+   "logical troubleshooting techniques",
+   "requirements management",
+   "systems integration",
+   "system design",
+   "product non-conformances",
+   "Quality Assurance principles",
+   "schematics",
+   "service manuals"
+  ],
+  "nice": [
+   "engineering software tools",
+   "testing and validation"
+  ],
+  "requirements": [
+   "Requires Bachelor's degree in a related field (or equivalent work experience in lieu of degree).",
+   "Typically entry-level with 0 - 2 years of experience.",
+   "Conceptual knowledge of engineering principles and practices.",
+   "Familiarity working in multi-disciplinary design and development teams. Ability to work in a team and follow instructions from senior engineers.",
+   "Familiarity with requirements management, system design, and systems integration. Exposure to planning, conducting, and documenting Verification and Validation (V&V) activities.",
+   "Familiarity with Product and Quality Assurance principles and exposure to generation and disposition of product non-conformances.",
+   "Familiarity with schematics, service manuals, test procedures, and logical troubleshooting techniques.",
+   "To conform to U.S. Government international trade regulations, applicant must be a U.S. Citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State or U.S. Department of Commerce.",
+   "Proficiency with basic engineering software tools and applications related to testing and validation.",
+   "Strong organizational skills with the ability to handle multiple tasks and priorities effectively.",
+   "Demonstrated eagerness to learn and apply new concepts and methodologies in test engineering.",
+   "Commitment to continuous learning and professional development in aerospace engineering.",
+   "Good teamwork and collaboration skills to work effectively within cross-functional teams.",
+   "Strong communication skills to clearly and effectively convey basic technical information to diverse audiences.",
+   "Basic problem-solving skills and the ability to contribute to routine technical solutions."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Verification and validation activities",
+    "terms": [
+     "Verification and Validation (V&V) activities",
+     "planning, conducting, and documenting"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test data and reporting",
+    "terms": [
+     "test data",
+     "reports",
+     "technical information"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Non-conformance disposition",
+    "terms": [
+     "non-conformances",
+     "Quality Assurance principles"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Troubleshooting and test support",
+    "terms": [
+     "logical troubleshooting techniques",
+     "test procedures"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Schematics and service documentation",
+    "terms": [
+     "schematics",
+     "service manuals"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Multi-disciplinary integration",
+    "terms": [
+     "multi-disciplinary design and development teams",
+     "systems integration"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Requirements management and system design",
+    "terms": [
+     "requirements management",
+     "system design"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Engineering principles application",
+    "terms": [
+     "engineering principles and practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Engineering software tools",
+    "terms": [
+     "engineering software tools and applications"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "planning, conducting, and documenting of Verification and Validation (V&V) activities for aerospace systems and components",
+   "Use schematics, service manuals, test procedures, and logical troubleshooting techniques to support testing activities",
+   "Contribute to the generation and disposition of product non-conformances",
+   "Prepare and document test data, reports, and technical information",
+   "Collaborate with multi-disciplinary design and development teams",
+   "Develop a conceptual understanding of engineering principles and practices",
+   "Help develop solutions to routine technical problems",
+   "Communicate technical concepts and information clearly, both verbally and in writing"
+  ]
+ },
+ "needsFull": true
 }

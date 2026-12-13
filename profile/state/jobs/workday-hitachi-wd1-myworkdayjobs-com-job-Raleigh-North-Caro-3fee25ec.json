@@ -27,5 +27,134 @@
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Hitachi",
+  "title": "R&D Test Engineer - Power Systems",
+  "domain": "Grid-to-Rack power systems for data centers and AI infrastructure",
+  "tools": [
+   "Python",
+   "MATLAB",
+   "LabVIEW"
+  ],
+  "must": [
+   "test automation",
+   "verification and validation processes",
+   "prototype troubleshooting",
+   "electrical safety practices",
+   "protection coordination",
+   "oscilloscopes",
+   "power analyzers",
+   "data acquisition systems",
+   "measurement techniques",
+   "EMC standards"
+  ],
+  "nice": [],
+  "requirements": [
+   "Experience testing and commissioning power-electronic or electrical power systems, including prototype troubleshooting.",
+   "Experience working with oscilloscopes, power analyzers, current and voltage probes, sensors, and data acquisition systems.",
+   "Understanding of AC and DC power systems, power conversion technologies, protection coordination, grounding, and electrical safety practices.",
+   "Ability to select appropriate measurement techniques, assess bandwidth and uncertainty, and maintain calibrated test environments.",
+   "Experience with test automation and data processing tools such as Python, MATLAB, or LabVIEW.",
+   "Familiarity with verification and validation processes, technical documentation, and electrical safety and EMC standards.",
+   "Fluent English communication skills and willingness to support testing activities at laboratory and partner locations as required.",
+   "Bachelor's or master's degree in Electrical Engineering, Power Electronics, Power Systems, Automation, or a related discipline, or equivalent relevant experience.",
+   "Candidate must already have work authorization that would permit them to work for Hitachi Energy in the United States."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Prototype assembly and commissioning",
+    "terms": [
+     "prototype assembly",
+     "commissioning"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test circuits, fixtures and data acquisition",
+    "terms": [
+     "test circuits",
+     "fixtures",
+     "data acquisition solutions"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Verification and validation plans",
+    "terms": [
+     "verification and validation plans",
+     "test documentation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional, performance, endurance and reliability testing",
+    "terms": [
+     "reliability testing",
+     "power conversion"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "System behavior evaluation",
+    "terms": [
+     "power quality",
+     "grid disturbance testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test result investigation and measurement uncertainty",
+    "terms": [
+     "measurement uncertainty",
+     "root-cause investigations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated test sequences and reporting",
+    "terms": [
+     "automated test sequences",
+     "reporting tools"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Electrical safety, EMC and compliance testing",
+    "terms": [
+     "EMC",
+     "compliance testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Traceability between requirements and test evidence",
+    "terms": [
+     "traceability",
+     "test evidence"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Troubleshooting and technical problem-solving",
+    "terms": [
+     "troubleshooting",
+     "technical problem-solving"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Execute functional, performance, endurance, and reliability testing on power conversion, protection, and distribution systems",
+   "Develop test circuits, fixtures, measurement setups, and data acquisition solutions for power system validation",
+   "Translate system requirements and use cases into verification and validation plans, procedures, and test documentation",
+   "Develop and maintain automated test sequences, data collection workflows, and reporting tools",
+   "Support prototype assembly, instrumentation, commissioning, and design refinement activities",
+   "Investigate test results, quantify measurement uncertainty, document findings, and support root-cause investigations",
+   "Evaluate system behavior during efficiency, power quality, dynamic load response, redundancy, and grid disturbance testing",
+   "Support electrical safety, EMC, certification, and compliance testing activities"
+  ]
+ },
+ "needsFull": true
 }

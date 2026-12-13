@@ -27,5 +27,150 @@
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Trinity Health",
+  "title": "Quality Analyst Document Integrity & Mgt (Remote)",
+  "domain": "medical documentation quality in the EMR",
+  "tools": [
+   "EPIC",
+   "Meditech",
+   "Cerner",
+   "Epic",
+   "TC Epic",
+   "eScription One",
+   "QuickBase",
+   "Microsoft Windows",
+   "TC Epic Chart Correction tool"
+  ],
+  "must": [
+   "Microsoft Windows",
+   "electronic medical record systems",
+   "quality analysis methodology",
+   "EMR downstream systems",
+   "data analytics"
+  ],
+  "nice": [],
+  "requirements": [
+   "Superior knowledge of electronic medical record systems and other related HIM software applications.",
+   "At least five (5) years in an acute hospital setting, Health Information Management and demonstrated knowledge of quality analysis methodology.",
+   "Attention to detail, advanced problem-solving and high analytical skills required. Ability to analyze complex information and use problem-solving skills to determine appropriate outcomes.",
+   "Knowledge of hospital applications including EMR downstream systems and clinical workflows.",
+   "Advanced computing skills required; Microsoft Windows, web applications and other electronic resources.",
+   "Ability to make effective, timely decisions based upon sound judgement and data analytics, considering implications and consequences.",
+   "Ability to clearly communicate technical information to all levels of management and end users.",
+   "Excellent interpersonal communication skills are required for interacting with physicians, medical staff, customers and representatives from external departments.",
+   "High School Diploma or GED required. Associate's degree in HIM or Certified Healthcare Documentation Specialist (CHDS) preferred; or equivalent experience.",
+   "Able to accommodate a flexible, remote work schedule that supports departmental operations."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "EMR documentation audits",
+    "terms": [
+     "Electronic Medical Record (EMR) documentation",
+     "multiple EMRs"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Deep chart review",
+    "terms": [
+     "deep, in-depth review",
+     "accuracy and completeness"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Copy/paste infraction review",
+    "terms": [
+     "copy/paste infractions",
+     "Copy/Paste Copy/Forward policy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Structured quality review",
+    "terms": [
+     "structured quality review process",
+     "structured reports"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Joint Commission and CMS compliance",
+    "terms": [
+     "Joint Commission and CMS requirements"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Irregular findings escalation",
+    "terms": [
+     "irregular findings",
+     "Compliance Officer"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Provider in-basket messaging",
+    "terms": [
+     "in-basket messaging",
+     "critical error corrections"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Dictated report resolution",
+    "terms": [
+     "eScription One",
+     "dictation templates"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Vendor quality audits",
+    "terms": [
+     "random vendor quality audits"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "QuickBase database findings",
+    "terms": [
+     "QuickBase",
+     "database findings"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Blocked notes review",
+    "terms": [
+     "blocked notes",
+     "inappropriate information blocking"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Declined verbal order queue",
+    "terms": [
+     "Epic Declined Verbal Order Deficiency Queue"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "analyzing the quality of medical documentation within the electronic medical record (EMR)",
+   "Performs a deep, in-depth review of all aspects of a patient chart",
+   "Identifies and reports required elements and copy/paste infractions",
+   "Communicates directly with providers via in-basket messaging for any critical error corrections needed on structured reports",
+   "Responsible for daily resolution of the Epic Declined Verbal Order Deficiency Queue",
+   "review of blocked notes for inappropriate information blocking",
+   "Resolves eScription One pended reports",
+   "Maintains consistent and accurate database findings in QuickBase",
+   "Reports irregular findings to Manager for escalation to HIM Directors and/or Compliance Officer in a timely manner",
+   "Assists with the Chart Integrity process within Together Care (TC) Epic including note type corrections"
+  ]
+ },
+ "needsFull": true
 }

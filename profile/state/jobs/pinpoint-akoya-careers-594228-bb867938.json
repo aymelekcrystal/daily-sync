@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:akoya-careers:594228",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "pinpoint:akoya-careers:594228",
   "ats": "pinpoint",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:30:43.672Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/pinpoint_akoya-careers_594228/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Review user stories and design specs with the delivery team ...\" does not relate to the posting; copies words from the posting (\"and risk based test strategies\"), describe the same work in your own words",
+   "Allstate: \"Mentored QA engineers through code review of their pull requ...\" does not relate to the posting",
+   "Teladoc: \"Maintain containerized test infrastructure with Docker and K...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"senior software engineer in test\"), say it in her own words"
+  ]
+ }
 }

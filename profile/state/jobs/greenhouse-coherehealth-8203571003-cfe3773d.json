@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coherehealth:8203571003",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:coherehealth:8203571003",
   "ats": "greenhouse",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:26:49.952Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_coherehealth_8203571003/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test AI features that summarize patient intake notes, evalua...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Healthcare regulatory and compliance knowledge (key words, natural wording allowed: regulatory and compliance landscape), described as real QA work in your own words",
+   "Allstate: \"Evaluated an AI driven claims validation feature by comparin...\" does not relate to the posting",
+   "Allstate: \"Created reusable Playwright scripts for frequent policy work...\" does not relate to the posting",
+   "posting items not shown: Healthcare regulatory and compliance knowledge"
+  ]
+ }
 }

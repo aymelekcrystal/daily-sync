@@ -1,6 +1,6 @@
 {
  "id": "rippling:booknook-inc:29972646-5704-41a2-9438-16ddfa3ee820",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:booknook-inc:29972646-5704-41a2-9438-16ddfa3ee820",
   "ats": "rippling",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:29:18.186Z",
+   "note": "3 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_booknook-inc_29972646-5704-41a2-9438-16ddfa3ee820/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

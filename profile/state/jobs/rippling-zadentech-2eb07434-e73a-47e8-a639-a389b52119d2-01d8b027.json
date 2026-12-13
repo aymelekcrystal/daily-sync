@@ -1,6 +1,6 @@
 {
  "id": "rippling:zadentech:2eb07434-e73a-47e8-a639-a389b52119d2",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:zadentech:2eb07434-e73a-47e8-a639-a389b52119d2",
   "ats": "rippling",
@@ -24,130 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:29:31.755Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "Zaden Technologies, Inc.",
-  "title": "Simulation and Test Evidence Engineer",
-  "domain": "Air Force cyber testing of small edge devices",
-  "tools": [
-   "C",
-   "C++",
-   "Python",
-   "Embedded Linux"
-  ],
-  "must": [
-   "C",
-   "C++",
-   "Python",
-   "automated tests",
-   "test reports"
-  ],
-  "nice": [
-   "Embedded Linux",
-   "Cyber test",
-   "red-team support",
-   "intrusion detection"
-  ],
-  "requirements": [
-   "4 or more years building or running simulations of networked or embedded systems.",
-   "Software development in C, C++ or Python with automated tests.",
-   "Experience turning measured lab or simulation data into written test reports.",
-   "Embedded Linux.",
-   "Cyber test, red-team support or intrusion detection work.",
-   "Avionics or unmanned systems software.",
-   "An active clearance at any level.",
-   "Eligibility to obtain a Secret clearance, verified by Zaden's FSO.",
-   "You must be authorized to work in the U.S."
-  ],
-  "alternatives": [
-   [
-    "C",
-    "C++",
-    "Python"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Network simulations",
-    "terms": [
-     "network simulations",
-     "networked or embedded systems"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Repeatable runs with evidence",
-    "terms": [
-     "Make every run repeatable",
-     "evidence package"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Lab and hardware-in-the-loop testing",
-    "terms": [
-     "lab tests",
-     "hardware-in-the-loop"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Attack class test reports",
-    "terms": [
-     "test report",
-     "measured detection and containment times"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Software development with automated tests",
-    "terms": [
-     "Software development",
-     "automated tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Turning lab and simulation data into reports",
-    "terms": [
-     "measured lab or simulation data",
-     "test reports"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "University research collaboration",
-    "terms": [
-     "research team",
-     "independent test cases"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Embedded Linux and cyber testing experience",
-    "terms": [
-     "Embedded Linux",
-     "intrusion detection"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Secret clearance eligibility",
-    "terms": [
-     "Secret clearance"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Build and run network simulations",
-   "Make every run repeatable",
-   "Run lab tests on representative hardware",
-   "Write a test report for each attack class",
-   "Work side by side with a university research team",
-   "Build network simulations that scale from tens of nodes to thousands"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_zadentech_2eb07434-e73a-47e8-a639-a389b52119d2/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test AI generated visit scheduling suggestions by running pr...\" does not relate to the posting",
+   "Pendo: \"Automated Python and JavaScript scripts that simulate slow a...\" \"python\" already appears in two other bullets",
+   "summary copies words from the posting (\"simulation and test evidence engineer\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

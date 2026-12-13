@@ -1,6 +1,6 @@
 {
  "id": "avature:83893",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "avature:83893",
   "ats": "avature",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:26:29.904Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/avature_83893/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Evaluated outputs of an AI claims assistant by running promp...\" does not relate to the posting",
+   "Allstate: \"Defined a risk based regression strategy with developers, ra...\" does not relate to the posting"
+  ]
+ }
 }

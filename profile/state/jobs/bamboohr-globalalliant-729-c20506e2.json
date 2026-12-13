@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:globalalliant:729",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "bamboohr:globalalliant:729",
   "ats": "bamboohr",
@@ -24,6 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:28:32.173Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/bamboohr_globalalliant_729/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky UI tests by reviewing traces, timing, loca...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Salesforce application testing (key words, natural wording allowed: Salesforce application testing, hands-on), described as real QA work in your own words",
+   "Allstate: \"Designed end to end tests across quoting, policy issuance an...\" does not relate to the posting",
+   "summary copies words from the posting (\"regression and end to end testing\"), say it in her own words",
+   "must haves not in Teladoc/Allstate bullets: Salesforce Flow",
+   "posting items not shown: Salesforce application testing"
+  ]
+ }
 }

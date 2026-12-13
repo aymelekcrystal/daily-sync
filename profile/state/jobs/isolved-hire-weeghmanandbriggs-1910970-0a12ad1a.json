@@ -1,6 +1,6 @@
 {
  "id": "isolved_hire:weeghmanandbriggs:1910970",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "isolved_hire:weeghmanandbriggs:1910970",
   "ats": "isolved_hire",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T20:27:00.548Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/isolved_hire_weeghmanandbriggs_1910970/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Coordinated User Acceptance Testing with claims and underwri...\" repeats the phrase \"user acceptance testing\"; replace this bullet with one that shows a key posting requirement not covered yet: User acceptance testing with stakeholders (key words, natural wording allowed: User Acceptance Testing (UAT)), described as real QA work in your own words",
+   "posting items not shown: User acceptance testing with stakeholders"
+  ]
+ }
 }
