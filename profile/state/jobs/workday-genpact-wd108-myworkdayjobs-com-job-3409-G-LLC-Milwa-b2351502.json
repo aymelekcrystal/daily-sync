@@ -27,5 +27,135 @@
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Genpact",
+  "title": "Lead Engineer, Testing & QA 4C",
+  "domain": "Digital Provisioning Service test automation within AI and digital innovation",
+  "tools": [
+   "Terraform",
+   "AWS CloudFormation",
+   "AWS CDK",
+   "OCI",
+   "GitLab",
+   "Cucumber",
+   "Selenium",
+   "Playwright",
+   "TypeScript",
+   "JavaScript",
+   "Java",
+   "AWS Devops"
+  ],
+  "must": [
+   "Test Automation",
+   "Selenium Automation",
+   "Cucumber Testing Framework",
+   "Terraform",
+   "AWS Devops",
+   "Java",
+   "JavaScript",
+   "CI/CD pipelines"
+  ],
+  "nice": [],
+  "requirements": [
+   "Lead the test automation strategy and execution for the Digital Provisioning Service.",
+   "Manage and validate software releases through CI/CD pipelines.",
+   "Develop and maintain Infrastructure as Code using Terraform, AWS CloudFormation, and AWS CDK. Build and manage OCI containers and GitLab runners to enable scalable automation.",
+   "Collaborate with development and operations teams for seamless integration and deployment.",
+   "Implement and maintain automated test frameworks such as Cucumber, Selenium, and Playwright.",
+   "Develop and maintain test scripts in TypeScript, JavaScript, and Java.",
+   "Apply regex for data validation and parsing.",
+   "Required Skills AWS Devops, Cucumber Testing Framework, Java, JavaScript, Selenium Automation, Terraform, Test Automation",
+   "Language English (Required)"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test automation strategy",
+    "terms": [
+     "test automation strategy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release validation",
+    "terms": [
+     "CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Infrastructure as Code",
+    "terms": [
+     "Infrastructure as Code",
+     "Terraform",
+     "AWS CloudFormation",
+     "AWS CDK"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Containers and runners",
+    "terms": [
+     "OCI containers",
+     "GitLab runners"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Automated test frameworks",
+    "terms": [
+     "automated test frameworks",
+     "Cucumber",
+     "Selenium",
+     "Playwright"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test scripts",
+    "terms": [
+     "test scripts",
+     "TypeScript",
+     "JavaScript",
+     "Java"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data validation",
+    "terms": [
+     "regex",
+     "data validation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Integration and deployment",
+    "terms": [
+     "integration",
+     "deployment"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "AWS DevOps skills",
+    "terms": [
+     "AWS Devops"
+    ],
+    "importance": "high"
+   }
+  ],
+  "responsibilities": [
+   "Lead the test automation strategy and execution for the Digital Provisioning Service",
+   "Manage and validate software releases through CI/CD pipelines",
+   "Develop and maintain Infrastructure as Code using Terraform, AWS CloudFormation, and AWS CDK",
+   "Build and manage OCI containers and GitLab runners to enable scalable automation",
+   "Implement and maintain automated test frameworks such as Cucumber, Selenium, and Playwright",
+   "Develop and maintain test scripts in TypeScript, JavaScript, and Java",
+   "Collaborate with development and operations teams for seamless integration and deployment",
+   "Apply regex for data validation and parsing"
+  ]
+ },
+ "needsFull": true
 }

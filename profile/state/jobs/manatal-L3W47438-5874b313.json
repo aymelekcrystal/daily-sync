@@ -1,6 +1,6 @@
 {
  "id": "manatal:L3W47438",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L3W47438",
   "ats": "manatal",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:03:04.877Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L3W47438/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Designed a Java test framework with page object classes and ...\" \"web driver\" already appears in two other bullets",
+   "Pendo: \"Built TestNG suites for Selenium Grid runs verifying critica...\" \"selenium\" already appears in two other bullets"
+  ]
+ }
 }

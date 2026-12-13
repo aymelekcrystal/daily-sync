@@ -1,6 +1,6 @@
 {
  "id": "manatal:Y66734V9",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:Y66734V9",
   "ats": "manatal",
@@ -25,176 +25,19 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:03:16.785Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "ESRhealthcare and EXEC STAFF RECRUITERS",
-  "title": "Application Tech Specialist  Drupal QA",
-  "domain": "Drupal website development and QA testing",
-  "tools": [
-   "Drupal",
-   "Drupal 10/11",
-   "Git",
-   "GitHub",
-   "PHP",
-   "HTMLS",
-   "CSS3",
-   "SASS",
-   "Twig",
-   "Playwright"
-  ],
-  "must": [
-   "Drupal",
-   "PHP",
-   "Git",
-   "version control software",
-   "automated tests"
-  ],
-  "nice": [
-   "Drupal 10/11",
-   "Playwright",
-   "Drupal Site Building",
-   "Manual testing",
-   "Troubleshooting and debugging skills",
-   "GitHub Repo/Projects",
-   "Code review and deployment",
-   "HTMLS",
-   "CSS3",
-   "SASS",
-   "Twig"
-  ],
-  "requirements": [
-   "Experience with Drupal, version control software, including Git, and proficiency in PHP are required.",
-   "We need a highly skilled Drupal developer, not someone who has done Drupal or someone who has had exposure.",
-   "The ideal candidate will be adept at writing and executing automated tests, experienced with manual testing, proactive in keeping all tests up to date with the latest code changes, and adept at identifying and minimizing errors and vulnerabilities in the department's Drupal environment.",
-   "The selected candidate will possess strong analytical skills, attention to detail, and familiarity with the latest version of Drupal and its dependencies.",
-   "Experience with testing and testing tools.",
-   "Drupal 10/11",
-   "Experience with writing automated tests",
-   "Experience with Playwright",
-   "Troubleshooting and debugging skills",
-   "Manual testing",
-   "Drupal Site Building",
-   "Experience with version control and package management tools.",
-   "Experience with PHP, HTMLS, CSS3, SASS, Twig",
-   "GitHub Repo/Projects",
-   "Code review and deployment",
-   "Demonstrated understanding of accessibility standards and best practices for inclusive web development.",
-   "Ability to write secure code and tests following Drupal coding standards and security guidelines.",
-   "RELEVANT WORK EXPERIENCE: 4 to 6 yrs.",
-   "PREFERRED EDUCATION: 4 year college degree"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Automated testing",
-    "terms": [
-     "automated tests",
-     "automated test suites"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Manual testing",
-    "terms": [
-     "manual testing",
-     "automated and manual testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Pre-release test scripts",
-    "terms": [
-     "pre-release test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Keeping tests current",
-    "terms": [
-     "keeping all tests up to date",
-     "latest code changes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Troubleshooting and debugging",
-    "terms": [
-     "Troubleshoot issues",
-     "troubleshooting skills"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Drupal development and site building",
-    "terms": [
-     "Drupal Site Building",
-     "Drupal developer"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Code review and deployment",
-    "terms": [
-     "code review",
-     "deployment processes"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Accessibility standards",
-    "terms": [
-     "accessibility standards",
-     "website accessibility"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Secure code and security",
-    "terms": [
-     "secure code",
-     "security guidelines"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cloud-hosted environments",
-    "terms": [
-     "cloud-hosted website environments",
-     "cloud platform vendors"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Front-end technologies",
-    "terms": [
-     "Twig",
-     "SASS",
-     "CSS3"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Reproducing issues and documentation",
-    "terms": [
-     "write steps to replicate issues",
-     "provide documentation"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Create pre-release test scripts",
-   "Develop, apply, and implement tests and automated testing",
-   "Keeping tests up to date with latest code changes and deployments",
-   "Troubleshoot issues and provide insights on how to solve",
-   "Implement best practices and standards for website accessibility according to the latest published guidelines",
-   "Participate in code quality checks and deployment processes",
-   "Perform code updates to ensure websites remain stable and secure",
-   "Work directly with cloud platform vendors and infrastructure support teams",
-   "Collaborate with other team members and teams",
-   "Ensure all websites meet Judiciary standards for information security"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_Y66734V9/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"application tech specialist drupal qa\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

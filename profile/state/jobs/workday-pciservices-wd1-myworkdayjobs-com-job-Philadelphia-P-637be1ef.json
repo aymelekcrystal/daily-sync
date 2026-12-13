@@ -27,5 +27,172 @@
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "PCI Pharma Services",
+  "title": "Enterprise Applications Test Manager (Remote)",
+  "domain": "JD Edwards EnterpriseOne enterprise applications testing",
+  "tools": [
+   "JD Edwards EnterpriseOne",
+   "JDE",
+   "JDE AIS",
+   "Orchestrator"
+  ],
+  "must": [
+   "test strategy",
+   "test plans",
+   "regression testing",
+   "JD Edwards EnterpriseOne",
+   "System integration testing (SIT)",
+   "user acceptance testing (UAT)",
+   "end-to-end testing",
+   "test automation strategy",
+   "risk-based testing",
+   "defect management",
+   "Integration/API testing",
+   "data-driven automation",
+   "test cases",
+   "test environments",
+   "test data"
+  ],
+  "nice": [
+   "JD Edwards EnterpriseOne 9.2",
+   "JDE AIS",
+   "Orchestrator",
+   "REST/API-based integrations",
+   "ITGC testing"
+  ],
+  "requirements": [
+   "7+ years' experience in software testing, quality assurance or enterprise applications testing, including 3+ years in a Test Manager, Test Lead or equivalent leadership role.",
+   "Experience managing testing resources, third-party partners and multiple concurrent programmes or releases.",
+   "Strong understanding of change, release and environment management within an enterprise ERP landscape.",
+   "Strong test management and QA leadership experience within complex enterprise application environments.",
+   "Experience with test automation strategy and implementation, including UI, API and data-driven automation.",
+   "Proven experience developing and delivering test strategies, plans and governance across SIT, UAT, regression, integration and end-to-end testing.",
+   "Strong understanding of ERP business processes, particularly Finance, Procurement, Order-to-Cash, Procure-to-Pay, Inventory and Supply Chain.",
+   "Strong understanding of risk-based testing, impact assessment and regression strategy across interconnected business processes.",
+   "Strong working knowledge of JD Edwards EnterpriseOne 9.2, including its application architecture, environments, configurations, customizations and release/change processes.",
+   "Understanding of JDE AIS, Orchestrator and REST/API-based integrations, with the ability to define appropriate testing and automation approaches.",
+   "Degree or equivalent professional qualification in Computer Science, Information Technology, Business Systems, or a related discipline; or significant equivalent experience.",
+   "JD Edwards EnterpriseOne certification or formal JDE training.",
+   "Relevant professional testing certification, such as ISTQB Foundation or Advanced Test Manager.",
+   "ITIL Foundation or a comparable IT service-management qualification.",
+   "Knowledge of SOX compliance and ITGC testing, supported by relevant audit, risk or compliance training",
+   "Formal training in GxP, GMP, computerised-system validation, data integrity or 21 CFR Part 11 controls.",
+   "Ability to adjust working hours to meet the needs of the business.",
+   "As this is a global position the jobholder may be required to travel to other sites and locations globally across the US and abroad.",
+   "The job holder is responsible for adhering to PCI Standard Operating Procedures (SOPs), Health, Safety and Environmental rules, General Data Protection Regulations (GDPR), Good Manufacturing Practices (GMP) and other regulatory guidelines."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test strategy and governance",
+    "terms": [
+     "test strategy",
+     "governance"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test plans and quality gates",
+    "terms": [
+     "test plans",
+     "quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Lifecycle test coordination",
+    "terms": [
+     "end-to-end testing",
+     "regression testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Risk-based test coverage",
+    "terms": [
+     "risk-based test coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "JDE integration testing",
+    "terms": [
+     "JDE integrations",
+     "third-party applications"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect management and triage",
+    "terms": [
+     "defect management process",
+     "defect triage meetings"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Go/no-go release decisions",
+    "terms": [
+     "go/no-go release decisions",
+     "documented evidence"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation strategy",
+    "terms": [
+     "test automation strategy",
+     "data-driven automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test cases and scripts",
+    "terms": [
+     "test cases",
+     "test scripts"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test environments and data",
+    "terms": [
+     "test environments",
+     "test data"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Testing KPIs and reporting",
+    "terms": [
+     "testing KPIs",
+     "quality reporting"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "UAT coordination",
+    "terms": [
+     "UAT",
+     "business process owners"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Define and implement the overall JDE test strategy",
+   "Develop test plans, test schedules, entry/exit criteria, and quality gates",
+   "Lead testing in line with business analyst teams across relevant JD Edwards EnterpriseOne applications and business processes",
+   "Establish and manage the JDE defect management process",
+   "Coordinate testing across the full delivery lifecycle",
+   "Coordinate test execution across internal teams, business SMEs, suppliers, and third parties",
+   "Establish and monitor testing KPIs, metrics, dashboards, and quality reporting",
+   "Assess test results and provide input into go/no-go release decisions",
+   "Manage test environments, test data , and test dependencies",
+   "Manage relationships with external testing partners and implementation suppliers"
+  ]
+ },
+ "needsFull": true
 }

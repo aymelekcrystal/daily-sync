@@ -1,6 +1,6 @@
 {
  "id": "manatal:L33VY36W",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L33VY36W",
   "ats": "manatal",
@@ -24,150 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:01:50.749Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "JWay Group, Inc.",
-  "title": "QA Engineer (SFCC/eCommerce)",
-  "domain": "Salesforce Commerce Cloud eCommerce sites",
-  "tools": [
-   "Salesforce Commerce Cloud",
-   "SFCC",
-   "Demandware",
-   "Business Manager",
-   "Salesforce Clouds",
-   "Atlassian Suite",
-   "JIRA",
-   "Confluence"
-  ],
-  "must": [
-   "Salesforce Commerce Cloud",
-   "QA testing",
-   "integration testing",
-   "test cases",
-   "defect tracking systems",
-   "Business Manager",
-   "Atlassian Suite",
-   "JIRA",
-   "Confluence",
-   "ecommerce platform/s"
-  ],
-  "nice": [
-   "agile",
-   "software development lifecycle"
-  ],
-  "requirements": [
-   "Experience doing QA testing in SFCC (formerly Demandware) environments including familiarity with Business Manager",
-   "Minimum of 4 years experience with QA",
-   "Experience with testing ecommerce platform/s",
-   "Firm grasp of Salesforce Commerce Cloud features and extensions",
-   "Minimum of 2 + years of experience specific to Salesforce Commerce Cloud (Preferred)",
-   "Ability to switch between clients and projects quickly",
-   "Familiarity with the Atlassian Suite (JIRA, Confluence) or other defect tracking systems.",
-   "Strong knowledge of the software development lifecycle, roles, and work in an agile environment is a plus",
-   "Ability to work under minimal supervision with a team or on your own",
-   "Able to think critically and adapt quickly within a dynamic environment",
-   "Excellent interpersonal, oral, and written communication skills"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Core testing of SFCC sites",
-    "terms": [
-     "Salesforce Commerce Cloud",
-     "integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Unit, UI/UX and defect testing",
-    "terms": [
-     "UI/UX",
-     "defect"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case and script creation",
-    "terms": [
-     "test cases",
-     "scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "End-to-end eCommerce site launches",
-    "terms": [
-     "end-to-end",
-     "eCommerce site launches"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA process design and documentation",
-    "terms": [
-     "QA processes",
-     "document"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Ecommerce platform testing experience",
-    "terms": [
-     "ecommerce platform/s"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SFCC Business Manager and features",
-    "terms": [
-     "Business Manager",
-     "features and extensions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect tracking in Atlassian tools",
-    "terms": [
-     "Atlassian Suite",
-     "defect tracking systems"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test efficiency and infrastructure improvements",
-    "terms": [
-     "test efficiency",
-     "infrastructure improvements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing of vendor applications and other Salesforce Clouds",
-    "terms": [
-     "other vendor applications",
-     "other Salesforce Clouds"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Agile and software development lifecycle knowledge",
-    "terms": [
-     "agile environment",
-     "software development lifecycle"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Perform unit, UI/UX, defect, system and integration testing on Salesforce Commerce Cloud based sites",
-   "Design, develop, document, and implement QA processes company wide",
-   "Create and document test cases and scripts for larger projects including end-to-end eCommerce site launches",
-   "Perform additional testing as needed with other vendor applications and other Salesforce Clouds",
-   "Contribute to an ongoing process of improving test efficiency and accuracy by influencing process, tool, and infrastructure improvements",
-   "Work closely with Project Managers, Business Analysts, Engineers, and Designers to ensure the highest level of quality product is delivered",
-   "Participate in team meetings, working with developers, business analysts, project managers, user advocates, and other testers"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L33VY36W/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design test cases and automate scripts for end to end eComme...\" copies words from the posting (\"end to end ecommerce site launches\"), describe the same work in your own words",
+   "Pendo: \"Reviewed requirements and user stories in Jira across the At...\" \"confluence\" already appears in two other bullets",
+   "Teladoc: \"Validate storefront order flows against vendor integrations ...\" replace this bullet with one that shows a key posting requirement not covered yet: Ecommerce platform testing experience (key words, natural wording allowed: ecommerce platform/s), described as real QA work in your own words",
+   "Teladoc: \"Perform regression testing on the ecommerce platform after e...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "posting items not shown: Ecommerce platform testing experience"
   ]
- },
- "needsFull": true
+ }
 }

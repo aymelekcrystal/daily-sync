@@ -1,6 +1,6 @@
 {
  "id": "manatal:L8XV73XR",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L8XV73XR",
   "ats": "manatal",
@@ -25,6 +25,23 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:04:13.082Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L8XV73XR/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Complex SQL query creation (key words, natural wording allowed: Create complex SQL queries, SQL query creation), described as real QA work in your own words",
+   "Allstate: \"Validated web service payloads and backend integration behav...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Test case creation and execution (key words, natural wording allowed: test case creation, building test cases), described as real QA work in your own words",
+   "summary names tools or languages (sql), keep the summary to concepts",
+   "must have tools not in a Pendo bullet: SQL, Oracle, JSON, JIRA",
+   "posting items not shown: Complex SQL query creation, Test case creation and execution, XML and JSON generation and validation"
+  ]
+ }
 }

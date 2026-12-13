@@ -1,6 +1,6 @@
 {
  "id": "ashby:deepgram:dbf72159-6a8f-4825-ae7c-124cfda76de4",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:deepgram:dbf72159-6a8f-4825-ae7c-124cfda76de4",
   "ats": "ashby",
@@ -26,185 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:01:31.548Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Deepgram",
-  "title": "People AI Operations Specialist",
-  "domain": "voice AI platform; People Operations",
-  "tools": [
-   "Ashby",
-   "Slack",
-   "Metaview",
-   "BambooHR",
-   "Lattice",
-   "Pave",
-   "Carta",
-   "OysterHR",
-   "SequoiaOne",
-   "Ethena",
-   "Notion",
-   "Glean",
-   "Google Workspace",
-   "Okta",
-   "Python",
-   "SQL",
-   "TypeScript",
-   "JavaScript",
-   "Apps Script"
-  ],
-  "must": [
-   "Python",
-   "SQL",
-   "REST APIs",
-   "webhooks",
-   "JSON",
-   "LLMs",
-   "AI tooling",
-   "prompt design",
-   "tool/function calling"
-  ],
-  "nice": [
-   "BambooHR",
-   "OysterHR",
-   "SequoiaOne",
-   "Ashby",
-   "Metaview",
-   "Lattice",
-   "Pave",
-   "Carta",
-   "Ethena",
-   "Slack",
-   "Notion",
-   "Glean",
-   "Google Workspace",
-   "Okta",
-   "TypeScript",
-   "JavaScript",
-   "Apps Script"
-  ],
-  "requirements": [
-   "1–3 years of experience in software engineering, automation, internal tools, technical People or talent operations, or a similar role. Self-taught, hands-on experience building and shipping real tools counts just as much.",
-   "Working proficiency in Python and SQL (TypeScript/JavaScript or Apps Script a plus), and comfort working with REST APIs, webhooks, and JSON.",
-   "Familiarity with People systems such as BambooHR, OysterHR, SequoiaOne, Ashby, Metaview, Lattice, Pave, Carta, and Ethena is a plus; you can learn the specific tools on the job.",
-   "Familiarity with our collaboration and identity stack (Slack, Notion, Glean, Google Workspace, and Okta) is a plus.",
-   "Experience building dashboards, reporting, or people analytics, as well as bots, agents, apps, workflows, internal knowledge bases, or ticketing and service-desk automations.",
-   "Hands-on experience building with LLMs and AI tooling, such as prompt design, tool/function calling, webhooks, MCP, or agent"
-  ],
-  "alternatives": [
-   [
-    "TypeScript",
-    "JavaScript",
-    "Apps Script"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "AI-first workflow design",
-    "terms": [
-     "AI-first workflows",
-     "AI agents"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "API and webhook integration",
-    "terms": [
-     "APIs",
-     "webhooks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Manual process automation",
-    "terms": [
-     "manual People workflows",
-     "AI-powered systems"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Python and SQL proficiency",
-    "terms": [
-     "Python",
-     "SQL"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "LLM and AI tooling experience",
-    "terms": [
-     "LLMs",
-     "AI tooling"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Human-in-the-loop controls and safeguards",
-    "terms": [
-     "human-in-the-loop controls",
-     "safeguards"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Debugging, maintenance, and scaling",
-    "terms": [
-     "Debug, maintain, and scale"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Prototyping and user testing",
-    "terms": [
-     "Prototype quickly",
-     "test with real users"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Measuring impact",
-    "terms": [
-     "Measure",
-     "saves time"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Dashboards and people analytics",
-    "terms": [
-     "dashboards",
-     "people analytics"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Documentation for others",
-    "terms": [
-     "document them so others can maintain them"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Architecture and productionizing with Engineering and IT",
-    "terms": [
-     "architecture",
-     "productionizing successful prototypes"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Turn manual People workflows into automated, AI-powered systems",
-   "Build AI agents and workflows",
-   "Integrate AI systems with existing tools",
-   "Configure and connect our People tools beyond AI",
-   "Establish appropriate human-in-the-loop controls, escalation paths, permissions, and safeguards",
-   "Debug, maintain, and scale the systems you build",
-   "Build people analytics and dashboards",
-   "Measure whether what you build actually saves time",
-   "Prototype quickly, test with real users, learn from what works, and iterate"
+ "tailorFails": 1,
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_deepgram_dbf72159-6a8f-4825-ae7c-124cfda76de4/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Maintain the regression harness for the virtual care chat as...\" replace this bullet with one that shows a key posting requirement not covered yet: Debugging, maintenance, and scaling (key words, natural wording allowed: Debug, maintain, and scale), described as real QA work in your own words",
+   "posting items not shown: Debugging, maintenance, and scaling"
   ]
- },
- "tailorFails": 1
+ }
 }

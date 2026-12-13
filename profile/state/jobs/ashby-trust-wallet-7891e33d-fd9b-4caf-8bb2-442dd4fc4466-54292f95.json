@@ -1,6 +1,6 @@
 {
  "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
   "ats": "ashby",
@@ -25,6 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:02:02.063Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_trust-wallet_7891e33d-fd9b-4caf-8bb2-442dd4fc4466/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Write Claude Code skills and contribution guidelines that on...\" copies words from the posting (\"claude code skills and contribution guidelines\"), describe the same work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Developed reusable Playwright scripts for frequently execute...\" does not relate to the posting",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
+ }
 }

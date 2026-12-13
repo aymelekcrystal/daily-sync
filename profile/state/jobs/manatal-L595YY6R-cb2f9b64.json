@@ -1,6 +1,6 @@
 {
  "id": "manatal:L595YY6R",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L595YY6R",
   "ats": "manatal",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:02:23.979Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L595YY6R/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Improve test efficiency by investigating flaky tests through...\" replace this bullet with one that shows a key posting requirement not covered yet: QA team leadership (key words, natural wording allowed: Lead the QA team, guide the team), described as real QA work in your own words",
+   "must have tools not in a Pendo bullet: Salesforce Commerce Cloud",
+   "posting items not shown: QA team leadership"
+  ]
+ }
 }

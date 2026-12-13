@@ -25,5 +25,180 @@
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "SAIC",
+  "title": "QA Analyst",
+  "domain": "IRS enforcement revenue data and mainframe-to-Linux modernization",
+  "tools": [
+   "ERIS",
+   "IBM mainframe",
+   "Linux",
+   "SAP Data Services",
+   "SQL",
+   "DB2",
+   "COBOL",
+   "JCL",
+   "SORT",
+   "IEBGENER",
+   "FTP",
+   "Python",
+   "Microsoft Office 365",
+   "Excel",
+   "SharePoint",
+   "Word",
+   "Access",
+   "Sybase IQ",
+   "Compliance Data Warehouse"
+  ],
+  "must": [
+   "system testing",
+   "SQL",
+   "SAP Data Services",
+   "DB2",
+   "COBOL",
+   "JCL",
+   "SORT",
+   "IEBGENER",
+   "FTP",
+   "Python",
+   "Microsoft Office 365",
+   "data validation",
+   "system test plans",
+   "system test cases",
+   "test scripts",
+   "system defects"
+  ],
+  "nice": [
+   "Sybase IQ",
+   "columnar database technologies"
+  ],
+  "requirements": [
+   "BS and 5 years of overall experience (4 years experience in lieu of degree).",
+   "Ability to obtain and maintain a public trust requiring U.S. Citizenship or Green Card.",
+   "Experience with SQL and SAP Data Services ETL scripts (Extract, Transform, Load).",
+   "Experience running data extracts in DB2 (e.g., creating tables and extracting data).",
+   "Basic knowledge of COBOL (ability to read and write simple COBOL programs).",
+   "Knowledge of JCL (Job Control Language) for data extraction and sorting.",
+   "Knowledge of IBM utilities such as SORT and IEBGENER.",
+   "Knowledge of FTP for data transfer and file movement.",
+   "Knowledge of Python (ability to read and understand code).",
+   "Experience using Microsoft Office 365 applications (Excel, SharePoint, Word, Access) to create reports, analyze data, and develop documentation.",
+   "Hands-on experience performing system testing activities, including:",
+   "Writing system test plans.",
+   "Developing data validation processes.",
+   "Executing system test cases and/or scripts.",
+   "Documenting system defects and test results.",
+   "Experience with IRS, federal financial, or large-scale revenue/financial systems.",
+   "Familiarity with Sybase IQ or similar columnar database technologies.",
+   "Experience working on modernization or migration projects from mainframe to open systems.",
+   "Strong analytical, problem-solving, and troubleshooting skills, especially related to data quality and data transformation.",
+   "Strong written and verbal communication skills, with the ability to explain complex technical issues to non-technical stakeholders."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "IV&V of programming changes",
+    "terms": [
+     "IV&V",
+     "independent verification and validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release and modification testing",
+    "terms": [
+     "January software release",
+     "document testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Mainframe to Linux transition testing",
+    "terms": [
+     "mainframe environment",
+     "Linux/SAP Data Services"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Deployment certification",
+    "terms": [
+     "Certify software configurations",
+     "verify proper deployment"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Statistics output validation",
+    "terms": [
+     "Review and validate statistics outputs",
+     "production statistics reports"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Data anomaly investigation",
+    "terms": [
+     "data anomalies",
+     "remediation actions"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Post-production validation",
+    "terms": [
+     "post-production validation",
+     "production run"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Segmentation testing",
+    "terms": [
+     "segmentation testing",
+     "business populations"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "CDW reports and stored procedures testing",
+    "terms": [
+     "Compliance Data Warehouse (CDW)",
+     "stored procedures"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test plans, cases and scripts",
+    "terms": [
+     "test plans",
+     "test cases",
+     "test scripts"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect documentation and tracking",
+    "terms": [
+     "track defects through resolution",
+     "Document test results"
+    ],
+    "importance": "high"
+   }
+  ],
+  "responsibilities": [
+   "Perform independent verification and validation (IV&V)",
+   "Plan, execute, and document testing for each January software release",
+   "Test ERIS reports and stored procedures on the Compliance Data Warehouse (CDW)",
+   "Develop and execute system test plans, test cases, and test scripts",
+   "Conduct ad hoc investigations into data transformation and replication activities",
+   "Perform post-production validation",
+   "Certify software configurations and verify proper deployment of application components",
+   "Document test results, defects, and issues clearly and comprehensively",
+   "Review and validate statistics outputs",
+   "Execute segmentation testing as needed"
+  ]
+ },
+ "needsFull": true
 }

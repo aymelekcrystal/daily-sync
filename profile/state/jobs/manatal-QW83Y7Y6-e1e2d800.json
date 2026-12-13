@@ -1,6 +1,6 @@
 {
  "id": "manatal:QW83Y7Y6",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:QW83Y7Y6",
   "ats": "manatal",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:03:27.580Z",
+   "note": "3 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_QW83Y7Y6/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

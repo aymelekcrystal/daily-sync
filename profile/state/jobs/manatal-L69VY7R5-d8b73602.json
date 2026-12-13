@@ -1,6 +1,6 @@
 {
  "id": "manatal:L69VY7R5",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L69VY7R5",
   "ats": "manatal",
@@ -25,6 +25,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:01:23.319Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L69VY7R5/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

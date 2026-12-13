@@ -1,6 +1,6 @@
 {
  "id": "ashby:vultr:b86215dc-54b8-4917-8b8c-3c09343dd4c5",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:vultr:b86215dc-54b8-4917-8b8c-3c09343dd4c5",
   "ats": "ashby",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:01:17.667Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_vultr_b86215dc-54b8-4917-8b8c-3c09343dd4c5/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom checker by writing cases for prompts and ...\" does not relate to the posting",
+   "Allstate: \"Developed reusable Playwright scripts for quote and renewal ...\" does not relate to the posting",
+   "Allstate: \"Validated quote and policy services running on cloud infrast...\" does not relate to the posting"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:L56Y3Y55",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L56Y3Y55",
   "ats": "manatal",
@@ -25,6 +25,20 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:00:37.259Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L56Y3Y55/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary uses weak links like \"via\" or \"coverage for\"",
+   "summary copies words from the posting (\"and quality metrics to stakeholders\"), say it in her own words"
+  ]
+ }
 }

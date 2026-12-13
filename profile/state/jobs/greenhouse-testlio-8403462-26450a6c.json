@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:testlio:8403462",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:testlio:8403462",
   "ats": "greenhouse",
@@ -24,107 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:00:40.492Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Testlio",
-  "title": "Freelance Product Tester (Remote) | Test AT&T U-verse & Cox",
-  "domain": "TV guide testing",
-  "tools": [
-   "AT&T U-verse",
-   "Cox"
-  ],
-  "must": [],
-  "nice": [],
-  "requirements": [
-   "Live in the United States.",
-   "Have an active AT&T U-verse or Cox cable TV subscription .",
-   "Use a physical cable TV box connected to your television.",
-   "Have access to popular entertainment and movie channels.",
-   "Be comfortable following simple instructions in English.",
-   "Be available on Tuesdays or Wednesdays for approximately 1 hour per week."
-  ],
-  "alternatives": [
-   [
-    "AT&T U-verse",
-    "Cox"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "TV guide testing",
-    "terms": [
-     "TV guide",
-     "program listings"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Cable box navigation",
-    "terms": [
-     "cable TV box",
-     "TV guide"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Photographing listings",
-    "terms": [
-     "photos of the listings"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Sharing results",
-    "terms": [
-     "Sharing your results"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Active TV subscription",
-    "terms": [
-     "active AT&T U-verse or Cox cable TV subscription"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Channel access",
-    "terms": [
-     "popular entertainment and movie channels"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Following instructions",
-    "terms": [
-     "simple instructions"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Weekly availability",
-    "terms": [
-     "Tuesdays or Wednesdays"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Remote work",
-    "terms": [
-     "100% Remote"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "help us check that upcoming TV programs appear correctly in your cable TV guide",
-   "Opening the TV guide on your cable box",
-   "Checking program listings, dates, times, and channels",
-   "Taking a few photos of the listings",
-   "Sharing your results with our team",
-   "Complete all testing activities from the comfort of your home"
+ "tailorFails": 1,
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_testlio_8403462/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Validated listing payloads with REST Assured and Karate, com...\" does not relate to the posting",
+   "Allstate: \"Developed reusable Playwright scripts for frequently run lis...\" does not relate to the posting",
+   "Teladoc: \"Validate the listings service behind a guide screen with Pos...\" replace this bullet with one that shows a key posting requirement not covered yet: Sharing results (key words, natural wording allowed: Sharing your results), described as real QA work in your own words",
+   "posting items not shown: Sharing results"
   ]
- },
- "tailorFails": 1
+ }
 }

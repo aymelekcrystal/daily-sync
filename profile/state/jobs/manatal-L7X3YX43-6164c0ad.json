@@ -1,6 +1,6 @@
 {
  "id": "manatal:L7X3YX43",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L7X3YX43",
   "ats": "manatal",
@@ -25,6 +25,23 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:04:24.512Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L7X3YX43/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Planned functional and regression test cases for quoting and...\" repeats the phrase \"quoting and claims\"; does not relate to the posting",
+   "Pendo: \"Implemented a Selenium framework in C# with reusable page ob...\" \"selenium\" already appears in two other bullets",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" replace this bullet with one that shows a key posting requirement not covered yet: CI/CD development (key words, natural wording allowed: CICD development), described as real QA work in your own words",
+   "summary copies words from the posting (\"software development engineer in test\"), say it in her own words",
+   "posting items not shown: CI/CD development"
+  ]
+ }
 }

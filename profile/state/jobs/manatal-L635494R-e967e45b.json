@@ -1,6 +1,6 @@
 {
  "id": "manatal:L635494R",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:L635494R",
   "ats": "manatal",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T14:58:40.397Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-13T15:02:24.829Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L635494R/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky automated tests by reviewing timing, locat...\" does not relate to the posting",
+   "Allstate: \"Drafted test plans for shared framework and policy service c...\" replace this bullet with one that shows a key posting requirement not covered yet: Test plans (key words, natural wording allowed: Create Test Plans), described as real QA work in your own words",
+   "posting items not shown: Test plans"
+  ]
+ }
 }
