@@ -1,6 +1,6 @@
 {
  "id": "rippling:booknook-inc:29972646-5704-41a2-9438-16ddfa3ee820",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "rippling:booknook-inc:29972646-5704-41a2-9438-16ddfa3ee820",
   "ats": "rippling",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T20:31:20.143Z",
    "note": "15 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T20:32:46.176Z"
   }
  ],
  "tailor": {
@@ -336,5 +340,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797193965.090519"
  }
 }

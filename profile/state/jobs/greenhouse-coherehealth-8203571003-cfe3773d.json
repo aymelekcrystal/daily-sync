@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coherehealth:8203571003",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:coherehealth:8203571003",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T20:31:20.143Z",
    "note": "28 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T20:32:39.457Z"
   }
  ],
  "tailor": {
@@ -773,5 +777,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797193958.368919"
  }
 }

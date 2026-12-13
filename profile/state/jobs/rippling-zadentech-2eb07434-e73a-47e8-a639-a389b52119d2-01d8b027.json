@@ -1,6 +1,6 @@
 {
  "id": "rippling:zadentech:2eb07434-e73a-47e8-a639-a389b52119d2",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "rippling:zadentech:2eb07434-e73a-47e8-a639-a389b52119d2",
   "ats": "rippling",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T20:31:20.143Z",
    "note": "11 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T20:32:47.127Z"
   }
  ],
  "tailor": {
@@ -272,5 +276,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797193966.231219"
  }
 }

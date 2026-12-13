@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:akoya-careers:594228",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "pinpoint:akoya-careers:594228",
   "ats": "pinpoint",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T20:31:20.143Z",
    "note": "25 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T20:32:45.035Z"
   }
  ],
  "tailor": {
@@ -790,5 +794,9 @@
     "need": "required, not filled"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797193964.109429"
  }
 }
