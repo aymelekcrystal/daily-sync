@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:04:49.799Z",
+ "updated": "2026-12-13T17:05:06.542Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -7163,61 +7163,6 @@
      "label": "A background check may be required for this role. If we make an offer to you, will you consent to a background check?",
      "type": "select",
      "required": true
-    }
-   ]
-  },
-  {
-   "id": "recruiterbox:neopollard:fk0zavc",
-   "state": "posted",
-   "company": "Neopollard",
-   "title": "iGaming QA Analyst – Temporary Position",
-   "url": "https://neopollard.hire.trakstar.com/jobs/fk0zavc/",
-   "salary": "",
-   "resume": "profile/state/pdf/recruiterbox_neopollard_fk0zavc/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://neopollard.hire.trakstar.com/jobs/fk0zavc/#ds=recruiterbox%3Aneopollard%3Afk0zavc",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": false,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "text",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 5,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 6,
-     "label": "What is your salary expectation?",
-     "type": "text",
-     "required": false,
-     "answer": "$95,000 - $115,000"
     }
    ]
   },
