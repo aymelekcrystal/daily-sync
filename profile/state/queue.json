@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:08:17.480Z",
+ "updated": "2026-12-13T17:10:48.520Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -7853,164 +7853,6 @@
    ]
   },
   {
-   "id": "workable:pavago:79AC88A39C",
-   "state": "posted",
-   "company": "Pavago",
-   "title": "QA Automation Engineer",
-   "url": "https://apply.workable.com/pavago/j/79AC88A39C/apply/",
-   "salary": "",
-   "resume": "profile/state/pdf/workable_pavago_79AC88A39C/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/pavago/j/79AC88A39C/apply/#ds=workable%3Apavago%3A79AC88A39C",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 6,
-     "label": "How many years of hands-on experience do you have with Playwright and TypeScript? Please describe one production system where you actively used both. Include links (GitHub, portfolio, or code samples) if available.",
-     "type": "textarea",
-     "required": true
-    },
-    {
-     "n": 7,
-     "label": "Have you integrated E2E automation into a CI/CD pipeline?",
-     "type": "textarea",
-     "required": true
-    },
-    {
-     "n": 8,
-     "label": "Have you built or restructured an automation framework from scratch or taken full ownership of an existing one?",
-     "type": "textarea",
-     "required": true,
-     "answer": "Yes. At Teladoc I architect and maintain a TypeScript and Playwright UI framework built on Page Object Model, and I own the GitHub branching, the Jenkins CI/CD integration, and the work of diagnosing flaky tests by looking at timing, locators, and test data dependencies. At Pendo I implemented a Selenium framework for high-risk workflows and organized the reusable components, and at Allstate I took a shared Selenium framework used by multiple product teams and enhanced it with Java and Cucumber BDD components. My first step into this work was at Affirm, where I turned stable manual scenarios into reusable Selenium tests with Page Object Model. Pavago's focus on Playwright and TypeScript with long-term framework stability matches the kind of ownership I already take on.",
-     "drafted": true
-    },
-    {
-     "n": 9,
-     "label": "Please share your LinkedIn Profile URL.",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 10,
-     "label": "What is your salary expectation for this position? (In USD per month)",
-     "type": "textarea",
-     "required": true,
-     "answer": "$95,000 - $115,000"
-    }
-   ]
-  },
-  {
-   "id": "workable:tiger-analytics:3805414423",
-   "state": "posted",
-   "company": "Tiger Analytics Inc.",
-   "title": "Test Architect",
-   "url": "https://apply.workable.com/tiger-analytics/j/3805414423/apply/",
-   "salary": "",
-   "resume": "profile/state/pdf/workable_tiger-analytics_3805414423/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/tiger-analytics/j/3805414423/apply/#ds=workable%3Atiger-analytics%3A3805414423",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Headline",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 5,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 6,
-     "label": "Summary",
-     "type": "textarea",
-     "required": true,
-     "answer": "I am a QA automation engineer with more than seven years of experience building automation frameworks across UI, API, and database testing. At Teladoc I architect a TypeScript and Playwright framework, connect it to Jenkins CI/CD, and mentor other QA engineers on automation design and risk-based testing. I have also validated backend data by querying Oracle SQL and using JDBC, and I have used Python and SQL in my work, though I have not yet worked with Databricks or Power BI directly. I am drawn to Tiger Analytics because it helps Fortune 500 companies build with AI and cloud-native data platforms, and I want to bring my framework design and test strategy experience to that kind of work. I am ready to learn the data platform side quickly while contributing a solid foundation in reusable automation and shift-left quality practices.",
-     "drafted": true
-    },
-    {
-     "n": 7,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 8,
-     "label": "Are you authorized to work in US or Canada?",
-     "type": "radio",
-     "required": true,
-     "answer": "YES"
-    },
-    {
-     "n": 9,
-     "label": "Will you require Tiger Analytics to sponsor you for work authorization now or in the future?",
-     "type": "radio",
-     "required": true,
-     "answer": "NO"
-    }
-   ]
-  },
-  {
    "id": "workable:tiger-analytics:5401236B24",
    "state": "posted",
    "company": "Tiger Analytics Inc.",
@@ -9694,7 +9536,7 @@
   "name": "Crystal Aymelek",
   "email": "aymelek.crystal@gmail.com",
   "email address": "aymelek.crystal@gmail.com",
-  "phone": "(919) 635-5077",
+  "phone": "919-635-5077",
   "phone number": "9196355077",
   "city": "Raleigh",
   "state": "NC",
@@ -9729,7 +9571,7 @@
   "confirm your primary working timezone by selecting the region that best applies to you": "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo.",
   "what type of device are you using laptop macbook etc": "Windows",
   "please indicate the specific device you have": "Dell",
-  "are you legally authorized to work in the united states": "Yes",
+  "are you legally authorized to work in the united states": "YES",
   "will you now or in the future require sponsorship for employment visa status e g h 1b visa status": "No",
   "it is required that a successful candidate be a california resident or someone who is willing to relocate to california if you are not in california are you willing to relocate": "Yes",
   "number": "+1 919 635-5077",
@@ -9817,14 +9659,14 @@
     "confirm your primary working timezone by selecting the region that best applies to you": "Americas (UTC-10 to UTC-3) – Includes regions such as Hawaii, Los Angeles, New York, São Paulo.",
     "what type of device are you using laptop macbook etc": "Windows",
     "please indicate the specific device you have": "Dell",
-    "are you legally authorized to work in the united states": "Yes",
+    "are you legally authorized to work in the united states": "YES",
     "will you now or in the future require sponsorship for employment visa status e g h 1b visa status": "No",
     "it is required that a successful candidate be a california resident or someone who is willing to relocate to california if you are not in california are you willing to relocate": "Yes",
     "number": "+1 919 635-5077",
     "zip postal code": "27616",
     "email login": "aymelek.crystal@gmail.com",
     "country": "+1",
-    "phone": "(919) 635-5077",
+    "phone": "919-635-5077",
     "will you now or in the future require work authorization sponsorship": "No",
     "do you currently have the legal right to work in the country where this role is based": "Yes, I am authorized to work without sponsorship",
     "what level of government security clearance do you currently hold": "None",
