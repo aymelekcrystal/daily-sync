@@ -223,7 +223,7 @@ export async function moveOldStep(cfg: Config, store: JobStore, slack: Slack, no
     if (!(now.getTime() - since > days * 86_400_000)) continue;
     const msg = await slack.message(rec.slack.channel, rec.slack.ts).catch(() => undefined);
     if (!msg) continue; // could not read it: try again next run
-    const hers = !!msg.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack.channel, rec.slack.ts)).some((r) => r.user === s.owner);
+    const hers = !!msg.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack.channel, rec.slack.ts).catch(() => [])).some((r) => r.user === s.owner);
     if (hers) continue;
     const rj = reviewJob(rec);
     const blocks = rec.state === "manual" ? decidedBlocks(rj, ":raised_hand: *Not sent yet.* Press *Düzelt* to finish it in your browser.", rec.id) : reviewBlocks(rj, rec.id);
@@ -322,8 +322,20 @@ export async function recheckStep(
   const kept = store.inState("submitted", "unsure", "approved", "submitting", "manual").map(entry);
   const toCheck: JobRecord[] = [];
   for (const rec of waiting.slice().sort((a, b) => Date.parse(a.history[0]?.at ?? "") - Date.parse(b.history[0]?.at ?? ""))) {
-    const msg = await slack.message(rec.slack!.channel, rec.slack!.ts);
-    const hers = !!msg?.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack!.channel, rec.slack!.ts)).some((r) => r.user === s.owner);
+    let msg;
+    try {
+      msg = await slack.message(rec.slack!.channel, rec.slack!.ts);
+    } catch {
+      continue; // Slack did not answer: try again next run
+    }
+    if (!msg) {
+      // the review is no longer in Slack (deleted there): nothing she can act on, so the job leaves her list
+      rec.slack!.removed = true;
+      store.move(rec, "skipped", "review not in Slack anymore", now);
+      out.dropped++;
+      continue;
+    }
+    const hers = !!msg.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack!.channel, rec.slack!.ts).catch(() => [])).some((r) => r.user === s.owner);
     if (hers) {
       kept.push(entry(rec)); // any reaction or reply of hers: she is on it
       continue;

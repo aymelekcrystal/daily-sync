@@ -104,6 +104,14 @@ describe("recheck", () => {
     expect(updates[0]).toContain("no longer takes applications");
     expect(updates[0]).not.toContain("ds_skip");
   });
+  it("a review deleted from Slack does not stop the run: the job leaves her list (run of 2026-12-13 20:34Z)", async () => {
+    const { cfg, store } = setup();
+    const s = { message: async () => undefined, replies: async () => { throw new Error("slack conversations.replies: thread_not_found"); } } as unknown as Slack;
+    const r = await recheckStep(cfg, store, s, { max: 10, everyDays: 0, reread: false, isClosed: async () => false });
+    expect(r.dropped).toBe(1);
+    expect(store.get("g:a:1")!.state).toBe("skipped");
+    expect(store.get("g:a:1")!.slack?.removed).toBe(true);
+  });
   it("leaves reviews she reacted to or answered alone, and checks each one at most every few days", async () => {
     const { cfg, store } = setup();
     expect((await recheckStep(cfg, store, slackWith([{ name: "eyes", users: [ME], count: 1 }]).s, { max: 10, everyDays: 0, reread: true, isClosed: async () => true })).closed).toBe(0);
