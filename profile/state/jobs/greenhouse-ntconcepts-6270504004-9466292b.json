@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ntconcepts:6270504004",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "greenhouse:ntconcepts:6270504004",
   "ats": "greenhouse",
@@ -38,6 +38,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:29.502Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T16:38:53.264Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T16:38:53.265Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -490,7 +500,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797066867.703579"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797179933.439769",
+  "applied": true
  }
 }
