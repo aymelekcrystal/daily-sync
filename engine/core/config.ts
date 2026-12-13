@@ -54,6 +54,8 @@ export const ProfileSchema = z.object({
     moveOldDays: z.number().int().nonnegative().default(14),
     /** At most this many jobs from one company in 30 days (staffing firms post the same role in ten cities); 0 = no limit. */
     perCompany: z.number().int().nonnegative().default(0),
+    /** The window perCompany counts in: earlier applications and waiting reviews of a company within this many days. */
+    perCompanyDays: z.number().int().positive().default(30),
   }),
   tailor: z
     .object({

@@ -16,8 +16,10 @@ export interface PickOptions {
   titleExclude?: readonly RegExp[];
   /** Max jobs per company (normalized name) counting `companyCounts`; 0 / undefined = no limit. */
   perCompany?: number;
-  /** Jobs per company the engine already took in the last 30 days. */
+  /** Jobs per company already taken or applied to in the company window (profile limits.perCompanyDays). */
   companyCounts?: ReadonlyMap<string, number>;
+  /** Lower = asks for less experience: of one company's fitting openings the lowest is taken (her rule 2026-12-13). */
+  score?: (j: FeedJob) => number;
   now?: Date;
 }
 
@@ -76,8 +78,14 @@ export function pick(jobs: FeedJob[], o: PickOptions): PickResult {
   const picked: FeedJob[] = [];
   const seen: LedgerEntry[] = [];
   const counts = new Map(o.companyCounts ?? []);
-  for (const j of rank(jobs, o.now)) {
-    const why = eligible(j, { ...o, extraApplied: [...o.extraApplied, ...seen], companyCounts: counts });
+  const ranked = rank(jobs, o.now);
+  const byCompany = new Map<string, FeedJob[]>();
+  for (const j of ranked) byCompany.set(normCompany(j.company), [...(byCompany.get(normCompany(j.company)) ?? []), j]);
+  const ids = new Set<string>();
+  for (const j0 of ranked) {
+    if (ids.has(j0.id)) continue;
+    const opts = { ...o, extraApplied: [...o.extraApplied, ...seen], companyCounts: counts };
+    const why = eligible(j0, opts);
     if (why) {
       reasons[why] = (reasons[why] ?? 0) + 1;
       continue;
@@ -86,6 +94,14 @@ export function pick(jobs: FeedJob[], o: PickOptions): PickResult {
       reasons["daily cap"] = (reasons["daily cap"] ?? 0) + 1;
       continue;
     }
+    // the company's opening that asks for the fewest years (never one that would mean relocating instead of not)
+    let j = j0;
+    if (o.score) {
+      const others = (byCompany.get(normCompany(j0.company)) ?? []).filter((x) => x !== j0 && !ids.has(x.id) && (!isMove(x) || isMove(j0)) && !eligible(x, opts));
+      for (const x of others) if (o.score(x) < o.score(j)) j = x;
+      if (j !== j0) reasons["fewer years at the same company"] = (reasons["fewer years at the same company"] ?? 0) + 1;
+    }
+    ids.add(j.id);
     picked.push(j);
     counts.set(normCompany(j.company), (counts.get(normCompany(j.company)) ?? 0) + 1);
     // the same role posted twice in one feed (two boards) must not be picked twice

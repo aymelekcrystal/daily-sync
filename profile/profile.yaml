@@ -33,7 +33,8 @@ limits:
   tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
   minutesStop: 1600    # her limit 2026-12-12: the cloud stops new work at 1,600 of the 2,000 free minutes
   maxAgeDays: 45
-  perCompany: 2         # at most 2 jobs per company in 30 days (one staffing firm posted 10 copies of its roles)
+  perCompany: 1         # her rule 2026-12-13: one application per company (never two different resumes to one company);
+  perCompanyDays: 180   #   of several fitting openings the one asking for the fewest years is taken
   autoSend: true        # her browser sends complete applications by itself (Crystal 2026-12-12: trial of 10)
   autoMaxProblems: 3    # only resumes with at most this many open check notes
   autoTotal: 10         # trial cap: stops after 10 automatic sends in total (0 = no cap)

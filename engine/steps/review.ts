@@ -18,6 +18,8 @@ import { isDraftable } from "../forms/draft.js";
 import { neverLearn } from "../forms/guards.js";
 import { Ledger } from "../pick/ledger.js";
 import { otherProfession } from "../pick/pick.js";
+import { normCompany } from "../pick/normalize.js";
+import { experienceScore } from "../pick/years.js";
 import { shotPath } from "./prepare.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
@@ -340,4 +342,52 @@ export async function closeReview(store: JobStore, slack: Slack, rec: JobRecord,
   if (rec.state !== "skipped") store.move(rec, "skipped", why.replace(/^:\w+:\s*|\*/g, "").slice(0, 80), now);
   if (rec.slack && !rec.slack.applied)
     await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), why)).catch(() => {});
+}
+
+/**
+ * Her rule (2026-12-13): one application per company, never two different resumes to one company. Waiting reviews
+ * of a company she already applied to are closed; of several waiting reviews of one company the one asking for the
+ * fewest years stays and the others are closed. A review she reacted to or answered stays (she is on it).
+ */
+export async function onePerCompanyStep(cfg: Config, store: JobStore, slack: Slack, now = new Date()): Promise<number> {
+  const s = slackCfg(cfg);
+  const days = cfg.profile.limits.perCompanyDays;
+  if (cfg.profile.limits.perCompany !== 1) return 0;
+  // waiting reviews, and picked jobs no resume was written for yet (picked before the rule)
+  const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied), ...store.inState("picked")];
+  const waitIds = new Set(waiting.map((r) => r.id));
+  const inWindow = (at: string) => !(now.getTime() - Date.parse(at) > days * 86_400_000);
+  const applied = new Set<string>();
+  for (const r of store.inState("submitted", "unsure", "approved", "submitting")) if (inWindow(r.history.at(-1)?.at ?? "")) applied.add(normCompany(r.job.company));
+  for (const e of new Ledger(join(cfg.profileDir, "ledger.json")).entries) if (!(e.id && waitIds.has(e.id)) && inWindow(e.appliedAt)) applied.add(normCompany(e.company));
+  const groups = new Map<string, JobRecord[]>();
+  for (const r of waiting) groups.set(normCompany(r.job.company), [...(groups.get(normCompany(r.job.company)) ?? []), r]);
+  const hers = async (r: JobRecord) => {
+    if (!r.slack) return false;
+    const msg = await slack.message(r.slack!.channel, r.slack!.ts).catch(() => undefined);
+    return !!msg?.reactions?.some((x) => x.users.includes(s.owner)) || (await slack.replies(r.slack!.channel, r.slack!.ts).catch(() => [])).some((x) => x.user === s.owner);
+  };
+  const score = (r: JobRecord) => experienceScore(r.job.title, r.description);
+  let closed = 0;
+  for (const [company, recs] of groups) {
+    const done = applied.has(company);
+    if (!done && recs.length < 2) continue;
+    const touched = new Set<string>();
+    for (const r of recs) if (await hers(r)) touched.add(r.id);
+    let keep: JobRecord | undefined;
+    if (!done) {
+      const pool = touched.size ? recs.filter((r) => touched.has(r.id)) : recs;
+      keep = pool.slice().sort((a, b) => score(a) - score(b) || Number(a.state === "picked") - Number(b.state === "picked") || Date.parse(a.history[0]?.at ?? "") - Date.parse(b.history[0]?.at ?? ""))[0];
+    }
+    for (const r of recs) {
+      if (r === keep || touched.has(r.id)) continue;
+      const why = done
+        ? ":office: *Closed:* you already applied to this company (one application per company)."
+        : `:office: *Closed:* one application per company: "${keep!.job.title}" at this company asks for less experience.`;
+      await closeReview(store, slack, r, now, why);
+      closed++;
+    }
+  }
+  if (closed) log.info("one per company: closed", { reviews: closed });
+  return closed;
 }
