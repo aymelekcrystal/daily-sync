@@ -1,6 +1,6 @@
 {
  "id": "icims:7914",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "icims:7914",
   "ats": "icims",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-12T17:56:25.105Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-13T16:50:21.164Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-13T16:50:21.165Z",
+   "note": "sent by her (extension)"
   }
  ],
  "tailor": {
@@ -59,7 +69,8 @@
   "manual": "this site needs an account first"
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797098184.832959"
+  "channel": "C0CR48N0UHF",
+  "ts": "1797180621.293899",
+  "applied": true
  }
 }
