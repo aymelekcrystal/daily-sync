@@ -3,7 +3,8 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import { etDate } from "../core/time.js";
-import type { LedgerEntry } from "../core/types.js";
+import type { FeedJob, LedgerEntry } from "../core/types.js";
+import { experienceScore } from "../pick/years.js";
 import { loadAppliedEnc, loadFeed } from "../pick/feed.js";
 import { Ledger } from "../pick/ledger.js";
 import { normCompany } from "../pick/normalize.js";
@@ -22,6 +23,21 @@ export interface PickStepOptions {
 
 /** Note on a job dropped because it looks like the ones she skipped (not one of her own skips). */
 export const TASTE_NOTE = "looks like jobs you skipped";
+
+/** Applications and waiting reviews per company (normalized name) in the last `days` days. */
+export function companyCountsFor(store: JobStore, applied: LedgerEntry[], days: number, now = new Date()): Map<string, number> {
+  const counts = new Map<string, number>();
+  const add = (company: string) => counts.set(normCompany(company), (counts.get(normCompany(company)) ?? 0) + 1);
+  const inWindow = (at: string) => !(now.getTime() - Date.parse(at) > days * 86_400_000); // no date: counted
+  const mine = new Set<string>();
+  for (const r of store.all()) {
+    if (r.state === "skipped" || r.state === "failed" || !inWindow(r.history[0]?.at ?? "")) continue;
+    add(r.job.company);
+    mine.add(r.id);
+  }
+  for (const e of applied) if (!(e.id && mine.has(e.id)) && inWindow(e.appliedAt)) add(e.company);
+  return counts;
+}
 
 function pickedToday(store: JobStore, now = new Date()): number {
   const today = etDate(now);
@@ -45,13 +61,9 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const room = Math.max(0, Math.min(cap - pickedToday(store, now), profile.limits.tailorPerRun * 2 - backlog));
   const ledger = new Ledger(join(cfg.profileDir, "ledger.json"));
   const known = new Set(store.all().map((r) => r.id));
-  // jobs per company taken in the last 30 days (skipped ones too: she already saw that company)
-  const companyCounts = new Map<string, number>();
-  for (const r of store.all()) {
-    if (now.getTime() - Date.parse(r.history[0]?.at ?? "") > 30 * 86_400_000) continue;
-    const c = normCompany(r.job.company);
-    companyCounts.set(c, (companyCounts.get(c) ?? 0) + 1);
-  }
+  // her rule (2026-12-13): one application per company. Counted in the window: what is sent or waiting for her in
+  // Slack (not skipped or failed ones), and every application in her lists (ledger, Telegram "Applied")
+  const companyCounts = companyCountsFor(store, [...ledger.entries, ...applied], profile.limits.perCompanyDays, now);
   // what the engine already took (waiting, skipped, sent): the same posting or role is never taken twice, even
   // when it comes back under another id (found by the company scan and again in a dataset, or one role per state)
   // (a posting that was dropped only because it had closed does not block the role if the company posts it again)
@@ -60,7 +72,8 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   // her taste: once she has skipped a few jobs, twice as many candidates are taken and the ones like her skips dropped
   const taste = tasteFrom(store.all());
   const learning = !!o.llm && taste.skipped.length >= MIN_SKIPS;
-  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: learning ? room * 2 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, perCompany: profile.limits.perCompany, companyCounts, now });
+  const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
+  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: learning ? room * 2 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, perCompany: profile.limits.perCompany, companyCounts, score, now });
   const verdict = learning ? await judgeTaste(o.llm, taste, r.picked, feed.desc) : { drop: new Map<string, string>(), asked: false };
   if ("error" in verdict && verdict.error) log.warn("taste check failed: nothing dropped", { error: verdict.error });
   const dropped = r.picked.filter((j) => verdict.drop.has(j.id));
