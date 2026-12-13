@@ -1,6 +1,6 @@
 {
  "id": "hiringthing:1036767",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "hiringthing:1036767",
   "ats": "hiringthing",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T08:42:52.301Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T08:44:13.358Z"
   }
  ],
  "tailor": {
@@ -471,5 +475,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797151453.057399"
  }
 }

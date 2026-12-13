@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:resourcepro:z1ZGGXnBb2",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:resourcepro:z1ZGGXnBb2",
   "ats": "jazzhr",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T08:42:52.301Z",
    "note": "24 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T08:44:14.792Z"
   }
  ],
  "tailor": {
@@ -465,5 +469,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797151454.455499"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:torcrobotics:8842506002",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:torcrobotics:8842506002",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T08:42:52.301Z",
    "note": "21 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T08:44:12.641Z"
   }
  ],
  "tailor": {
@@ -778,5 +782,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797151452.240369"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:lts:4513577009",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:lts:4513577009",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-13T08:42:52.301Z",
    "note": "manual: form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T08:44:11.354Z"
   }
  ],
  "tailor": {
@@ -888,5 +892,9 @@
    }
   ],
   "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797151451.220979"
  }
 }

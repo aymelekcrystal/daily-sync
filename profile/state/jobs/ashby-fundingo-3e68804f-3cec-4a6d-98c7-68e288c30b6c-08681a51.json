@@ -1,6 +1,6 @@
 {
  "id": "ashby:fundingo:3e68804f-3cec-4a6d-98c7-68e288c30b6c",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:fundingo:3e68804f-3cec-4a6d-98c7-68e288c30b6c",
   "ats": "ashby",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-13T08:42:52.301Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-13T08:44:10.510Z"
   }
  ],
  "tailor": {
@@ -136,5 +140,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797151450.181099"
  }
 }
