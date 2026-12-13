@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:44:16.404Z",
+ "updated": "2026-12-13T16:46:28.549Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -3432,74 +3432,6 @@
      "type": "select",
      "required": false,
      "answer": "I am not a protected veteran"
-    }
-   ]
-  },
-  {
-   "id": "greenhouse:outsetmedical:8910146002",
-   "state": "posted",
-   "company": "Outset Medical",
-   "title": "Manager, Software Quality Engineering",
-   "url": "https://job-boards.greenhouse.io/outsetmedical/jobs/8910146002",
-   "salary": "$167,000 – $227,000",
-   "resume": "profile/state/pdf/greenhouse_outsetmedical_8910146002/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://job-boards.greenhouse.io/outsetmedical/jobs/8910146002#ds=greenhouse%3Aoutsetmedical%3A8910146002",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Country",
-     "type": "select",
-     "required": true,
-     "answer": "United States +1"
-    },
-    {
-     "n": 5,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 6,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 7,
-     "label": "LinkedIn Profile",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 8,
-     "label": "What is your level of proficiency in English?",
-     "type": "select",
-     "required": true
     }
    ]
   },
