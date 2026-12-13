@@ -1,6 +1,6 @@
 {
  "id": "ashby:fundingo:3e68804f-3cec-4a6d-98c7-68e288c30b6c",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:fundingo:3e68804f-3cec-4a6d-98c7-68e288c30b6c",
   "ats": "ashby",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:39:14.027Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "6 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,97 @@
   "problems": [
    "Teladoc: \"Test an AI visit summary feature by evaluating model outputs...\" replace this bullet with one that shows a key posting requirement not covered yet: Agile/Scrum delivery (key words, natural wording allowed: Agile/Scrum development process), described as real QA work in your own words",
    "posting items not shown: Agile/Scrum delivery"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Fundingo/3e68804f-3cec-4a6d-98c7-68e288c30b6c/application",
+  "fieldsHash": "1b1c09919ee09907",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "LinkedIn Profile URL",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Salary Expectations",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "url",
+    "label": "LinkedIn Profile URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Salary Expectations",
+    "required": true,
+    "answer": "$100,000",
+    "standard": true
+   }
   ]
  }
 }

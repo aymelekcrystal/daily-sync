@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:unqork:8950127002",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:unqork:8950127002",
   "ats": "greenhouse",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:41:02.384Z",
    "note": "10 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Implemented Playwright and TypeScript browser tests with fix...\" \"github\" already appears in two other bullets",
    "summary repeats the verb \"tests\""
   ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://unqork.com/career-details/?gh_jid=8950127002",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

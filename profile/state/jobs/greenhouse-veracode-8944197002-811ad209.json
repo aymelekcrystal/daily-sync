@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:veracode:8944197002",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:veracode:8944197002",
   "ats": "greenhouse",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:41:20.949Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -36,5 +41,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.veracode.com/job-post/?gh_jid=8944197002",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

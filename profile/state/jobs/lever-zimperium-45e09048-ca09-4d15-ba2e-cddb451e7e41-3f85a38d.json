@@ -1,6 +1,6 @@
 {
  "id": "lever:zimperium:45e09048-ca09-4d15-ba2e-cddb451e7e41",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:zimperium:45e09048-ca09-4d15-ba2e-cddb451e7e41",
   "ats": "lever",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:42:35.931Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,250 @@
   "problems": [
    "summary repeats the verb \"tests\"",
    "summary copies words from the posting (\"7 years of experience in\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/zimperium/45e09048-ca09-4d15-ba2e-cddb451e7e41/apply",
+  "fieldsHash": "9bcd858d647f1019",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Are you comfortable working in a hybrid position?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Are you able to commute to our Dallas, Texas location?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Are you able to commute regularly to our Dallas, TX office?",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Are you legally authorized to work for any employers in the United States?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Will you need now or in the future, any type of sponsorship?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Are you comfortable working in a hybrid position?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Are you able to commute to our Dallas, Texas location?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Are you legally authorized to work for any employers in the United States?",
+    "required": false,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Will you need now or in the future, any type of sponsorship?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   }
   ]
  }
 }

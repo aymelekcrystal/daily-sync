@@ -1,6 +1,6 @@
 {
  "id": "breezy:urrly:469a211f4106",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:urrly:469a211f4106",
   "ats": "breezy",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:40:09.471Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "6 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,114 @@
    "Teladoc: \"Build Python and TypeScript automated test suites for mobile...\" glues a test type onto a tool name (\"TypeScript automated test\"), say what was tested instead",
    "Allstate: \"Implemented AI powered self healing for unstable locators in...\" does not relate to the posting",
    "summary copies words from the posting (\"root causes in device and server logs and\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://urrly.breezy.hr/p/469a211f4106-qa-engineer-wearables-mobile-cloud/apply",
+  "fieldsHash": "91ead169250724bd",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Experience Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "By providing your phone number you agree to receive informational text messages from Urrly. Urrly will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Can you work in this role from within the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "checkbox",
+    "label": "By providing your phone number you agree to receive informational text messages from Urrly. Urrly will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "radio",
+    "label": "Can you work in this role from within the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   }
   ]
  }
 }

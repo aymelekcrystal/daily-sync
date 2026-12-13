@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:resourcepro:z1ZGGXnBb2",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:resourcepro:z1ZGGXnBb2",
   "ats": "jazzhr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:42:49.977Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "24 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,426 @@
    "Teladoc: \"Mentor manual testers into automation contributors through p...\" copies words from the posting (\"manual testers into automation contributors\"), describe the same work in your own words",
    "Teladoc: \"Test telehealth service APIs with Postman and REST Assured, ...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary does not reflect what the posting asks for, bring in: test strategy, CI/CD integration"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://resourcepro.applytojob.com/apply/z1ZGGXnBb2/Senior-Engineer-Quality-Assurance",
+  "fieldsHash": "b9413e4248984330",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Who referred you to this position? Enter their first and last name here.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Desired salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "In 150 characters or fewer, tell us what makes you unique. Try to be creative and say something that will catch our eye!",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "What is your full legal name as it appears on a government-issued ID?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "What is your preferred name?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Do you currently reside full time in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Will you now or in the future require employer sponsorship for work authorization or employment visa status (e.g., F-1 OPT or STEM OPT, H-1B, TN, O-1, to name a few)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Do you currently or have you previously worked for ReSource Pro, MIS, Helix, or Lowry?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Were you referred by a current ReSource Pro, MIS, Helix, or Lowry Employee? If so, who?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "How many years of hands-on test automation experience do you have, and have you owned a configuration-driven framework from design through production across multiple deployments or clients?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "5+ years in QA, including 4+ years of hands-on automation, and I have owned a framework end-to-end with client/tenant variance handled via configuration and CI/CD integration.",
+     "5+ years in QA with 2–3 years of automation experience, mostly contributing to or maintaining an existing internal test suite.",
+     "4+ years of automation experience on a single product/deployment, with limited CI/CD integration or configuration-driven reuse.",
+     "Primarily manual QA and test management experience, with little to no hands-on automation code ownership."
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "This is a billable consulting role on enterprise insurance platforms (such as policy or claims administration) where you own test strategy, defect triage, release recommendations, and engagement setup. Which best describes your background?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Sustained client-facing billable delivery experience—setting up test environments/tools, leading test strategy, driving client defect triage, and making release readiness calls.",
+     "Strong enterprise QA background on internal products or long-term teams, without direct billable client management or external stakeholder defect triage.",
+     "Experience supporting client projects occasionally as a contributor, while someone else owned the test strategy, client communication, and release sign-off.",
+     "Consulting experience primarily outside software QA or focused strictly on execution without test planning or release recommendations."
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Which best reflects your experience acting as a technical anchor across time zones for a distributed or offshore QA pod?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I regularly review automation code, enforce coding standards, administer test management tools, and coach manual testers to transition into automation contributors.",
+     "I have worked alongside offshore or distributed QA engineers on shared sprints, though I haven't formally reviewed their automation code or mentored them into automation.",
+     "I have mentored junior team members occasionally, but I have not collaborated across time zones with an offshore pod.",
+     "I prefer working independently on my own test cases and automation scripts rather than reviewing others' code or mentoring."
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "What base salary range are you targeting for this full-time, exempt U.S. remote position?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "$70,000 – $81,999",
+     "$82,000 – $93,999",
+     "$94,000 – $95,999",
+     "$96,000 – $107,999",
+     "$108,000 +"
+    ]
+   },
+   {
+    "key": "f25",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Female",
+     "Male"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Race/Ethnicity",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Hispanic or Latino",
+     "White, not Hispanic or Latino",
+     "Black or African-American, not Hispanic or Latino",
+     "Asian, not Hispanic or Latino",
+     "Native Hawaiian or Other Pacific Islander, not Hispanic or Latino",
+     "American Indian or Alaskan Native, not Hispanic or Latino",
+     "Two or More Races, not Hispanic or Latino",
+     "MENA (Middle Eastern and North African)"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "I consent to receive SMS/text messages regarding my job application with ReSource Pro. These messages may include updates on my application status, interview invitations, reminders, and other information directly related to this job application. Message frequency will vary. Message and data rates may apply. Reply HELP for help or STOP to cancel.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": true,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Desired salary",
+    "required": true,
+    "answer": "$90,000",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "In 150 characters or fewer, tell us what makes you unique. Try to be creative and say something that will catch our eye!",
+    "required": true,
+    "answer": "I turn flaky tests into trusted ones, and I mentor testers into automation engineers along the way. Seven years, four companies, one habit: leave it sturdier.",
+    "drafted": true
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "What is your full legal name as it appears on a government-issued ID?",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "What is your preferred name?",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Do you currently reside full time in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "Will you now or in the future require employer sponsorship for work authorization or employment visa status (e.g., F-1 OPT or STEM OPT, H-1B, TN, O-1, to name a few)",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Do you currently or have you previously worked for ReSource Pro, MIS, Helix, or Lowry?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "text",
+    "label": "Were you referred by a current ReSource Pro, MIS, Helix, or Lowry Employee? If so, who?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "select",
+    "label": "How many years of hands-on test automation experience do you have, and have you owned a configuration-driven framework from design through production across multiple deployments or clients?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "select",
+    "label": "This is a billable consulting role on enterprise insurance platforms (such as policy or claims administration) where you own test strategy, defect triage, release recommendations, and engagement setup. Which best describes your background?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "select",
+    "label": "Which best reflects your experience acting as a technical anchor across time zones for a distributed or offshore QA pod?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "select",
+    "label": "What base salary range are you targeting for this full-time, exempt U.S. remote position?",
+    "required": true,
+    "answer": "$82,000 – $93,999",
+    "standard": true
+   },
+   {
+    "n": 23,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 24,
+    "type": "select",
+    "label": "Race/Ethnicity",
+    "required": false,
+    "answer": "White, not Hispanic or Latino",
+    "standard": true
+   }
   ]
  }
 }

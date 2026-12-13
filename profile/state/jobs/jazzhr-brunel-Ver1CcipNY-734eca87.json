@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:brunel:Ver1CcipNY",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:brunel:Ver1CcipNY",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T08:42:50.648Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T08:42:52.301Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,236 @@
   "problems": [
    "Teladoc: \"Compare outputs from two frontier agents on identical visit ...\" Teladoc needs at least 4 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "must have tools not in a Pendo bullet: Java"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://brunel.applytojob.com/apply/Ver1CcipNY/AI-Trainer-Coding",
+  "fieldsHash": "47c7558fa421c6d7",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Are you currently located in Australia, Canada, Ireland, New Zealand, the United Kingdom, or the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Are you fluent in English at a native or bilingual professional level?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "How many years of professional software engineering experience do you have writing, testing, deploying, and maintaining production code?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Which programming languages do you have hands-on professional experience with?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Please share your LinkedIn profile URL below",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Have you already completed an assessment through the DataAnnotation platform?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Are you currently located in Australia, Canada, Ireland, New Zealand, the United Kingdom, or the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Are you fluent in English at a native or bilingual professional level?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "How many years of professional software engineering experience do you have writing, testing, deploying, and maintaining production code?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Which programming languages do you have hands-on professional experience with?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "Please share your LinkedIn profile URL below",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Have you already completed an assessment through the DataAnnotation platform?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }
