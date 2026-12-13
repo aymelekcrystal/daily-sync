@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:10:08.480Z",
+ "updated": "2026-12-13T16:36:29.873Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -959,67 +959,6 @@
      "n": 15,
      "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
      "type": "textarea",
-     "required": false
-    }
-   ]
-  },
-  {
-   "id": "ashby:solvd:a25966b0-7121-43f3-a7e7-04a9a88292a0",
-   "state": "posted",
-   "company": "Solvd",
-   "title": "Senior/Lead Test Automation Engineer",
-   "url": "https://jobs.ashbyhq.com/Solvd/a25966b0-7121-43f3-a7e7-04a9a88292a0/application",
-   "salary": "",
-   "resume": "profile/state/pdf/ashby_solvd_a25966b0-7121-43f3-a7e7-04a9a88292a0/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://jobs.ashbyhq.com/Solvd/a25966b0-7121-43f3-a7e7-04a9a88292a0/application#ds=ashby%3Asolvd%3Aa25966b0-7121-43f3-a7e7-04a9a88292a0",
-   "items": [
-    {
-     "n": 1,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "Full Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 5,
-     "label": "Location",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 6,
-     "label": "Compensation Expectations",
-     "type": "number",
-     "required": false,
-     "answer": "105000"
-    },
-    {
-     "n": 7,
-     "label": "Do you currently have the legal right to work in the country where this role is based?",
-     "type": "radio",
      "required": false
     }
    ]
