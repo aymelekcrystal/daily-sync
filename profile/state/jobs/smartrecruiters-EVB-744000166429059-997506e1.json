@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:EVB:744000166429059",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "smartrecruiters:EVB:744000166429059",
   "ats": "smartrecruiters",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:33.093Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:32:49.594Z",
+   "note": "Closed: this role is for another profession, not software testing."
   }
  ],
  "tailor": {
@@ -78,7 +83,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937238.059119"
+  "ts": "1796937238.059119",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }

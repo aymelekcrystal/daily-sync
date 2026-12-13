@@ -1,6 +1,6 @@
 {
  "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:rivianvw.tech:1364b719-88f8-4b34-85a9-9faed5b8cb24",
   "ats": "ashby",
@@ -81,6 +81,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:23.059Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:32:49.594Z",
+   "note": "Closed: this role is for another profession, not software testing."
   }
  ],
  "tailor": {
@@ -414,7 +419,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796836179.674619"
+  "ts": "1796836179.674619",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }

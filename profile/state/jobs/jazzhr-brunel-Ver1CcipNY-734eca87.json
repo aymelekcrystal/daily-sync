@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:brunel:Ver1CcipNY",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:brunel:Ver1CcipNY",
   "ats": "jazzhr",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:13.683Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:32:49.594Z",
+   "note": "Closed: this role is for another profession, not software testing."
   }
  ],
  "tailor": {
@@ -283,6 +288,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797151453.395569"
+  "ts": "1797151453.395569",
+  "removed": true
  }
 }

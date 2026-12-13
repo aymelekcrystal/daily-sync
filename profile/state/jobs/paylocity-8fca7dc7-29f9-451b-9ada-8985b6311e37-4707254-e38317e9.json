@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "paylocity:8fca7dc7-29f9-451b-9ada-8985b6311e37:4707254",
   "ats": "paylocity",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:31.643Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-13T20:32:49.594Z",
+   "note": "Closed: this role is for another profession, not software testing."
   }
  ],
  "tailor": {
@@ -404,7 +409,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796895655.232159"
+  "ts": "1796895655.232159",
+  "removed": true
  },
  "checkedAt": "2026-12-12T02:45:40.802Z"
 }
