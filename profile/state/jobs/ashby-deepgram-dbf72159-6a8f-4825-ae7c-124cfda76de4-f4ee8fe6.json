@@ -1,6 +1,6 @@
 {
  "id": "ashby:deepgram:dbf72159-6a8f-4825-ae7c-124cfda76de4",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:deepgram:dbf72159-6a8f-4825-ae7c-124cfda76de4",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-13T15:01:31.548Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T15:04:26.001Z",
+   "note": "13 questions"
   }
  ],
  "tailorFails": 1,
@@ -41,6 +46,246 @@
   "problems": [
    "Teladoc: \"Maintain the regression harness for the virtual care chat as...\" replace this bullet with one that shows a key posting requirement not covered yet: Debugging, maintenance, and scaling (key words, natural wording allowed: Debug, maintain, and scale), described as real QA work in your own words",
    "posting items not shown: Debugging, maintenance, and scaling"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Deepgram/dbf72159-6a8f-4825-ae7c-124cfda76de4/application",
+  "fieldsHash": "d63fc2232c098121",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the country where this role is located?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you now or in the future require visa sponsorship to work in the country where this role is located?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Full Legal Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Preferred First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Preferred Last Name (if applicable)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Home Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f13",
+    "label": "Share a link to, or a short description of, a tool, automation, or AI workflow you built.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "What is your level of hands-on experience writing Python or SQL, or building automations with APIs or webhooks?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "no experience",
+     "some experience",
+     "lots of experience",
+     "expert level"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f29",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the country where this role is located?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you now or in the future require visa sponsorship to work in the country where this role is located?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Full Legal Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Preferred First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Home Location",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Share a link to, or a short description of, a tool, automation, or AI workflow you built.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

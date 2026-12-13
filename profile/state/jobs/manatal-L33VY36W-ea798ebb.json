@@ -1,6 +1,6 @@
 {
  "id": "manatal:L33VY36W",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:L33VY36W",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T15:01:50.749Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T15:04:26.001Z",
+   "note": "4 questions"
   }
  ],
  "tailor": {
@@ -41,6 +46,82 @@
    "Teladoc: \"Validate storefront order flows against vendor integrations ...\" replace this bullet with one that shows a key posting requirement not covered yet: Ecommerce platform testing experience (key words, natural wording allowed: ecommerce platform/s), described as real QA work in your own words",
    "Teladoc: \"Perform regression testing on the ecommerce platform after e...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "posting items not shown: Ecommerce platform testing experience"
+  ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/jway-group-inc/job/L33VY36W/apply",
+  "fieldsHash": "af7b0a7d93630a16",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

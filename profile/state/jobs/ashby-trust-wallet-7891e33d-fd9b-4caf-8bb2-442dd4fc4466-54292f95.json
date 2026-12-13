@@ -1,6 +1,6 @@
 {
  "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
   "ats": "ashby",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-13T15:02:02.063Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T15:04:26.001Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,188 @@
    "Teladoc: \"Write Claude Code skills and contribution guidelines that on...\" copies words from the posting (\"claude code skills and contribution guidelines\"), describe the same work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "Allstate: \"Developed reusable Playwright scripts for frequently execute...\" does not relate to the posting",
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/trust-wallet/7891e33d-fd9b-4caf-8bb2-442dd4fc4466/application",
+  "fieldsHash": "a2072fd9bded5adb",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Do you require visa sponsorship where you're based?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Full Legal Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f8",
+    "label": "Local phone number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Why do you want to join Trust Wallet? Tell us what draws you to us and what you'd bring, in a few sentences.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Describe your own crypto or trading use: which wallets, chains and DEXs have you used? Limited experience is fine.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "We're big fans of AI at Trust Wallet. Which AI tool or agent couldn't you live without, and what's one way it's made your life better?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Describe a product you tested manually. What did you cover, and what was the most important bug you found?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "How do you plan and run exploratory testing on a new feature with no spec? Give a recent example.",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Do you require visa sponsorship where you're based?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Full Legal Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "phone",
+    "label": "Local phone number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Why do you want to join Trust Wallet? Tell us what draws you to us and what you'd bring, in a few sentences.",
+    "required": true,
+    "answer": "Trust Wallet's focus on self-custody, helping people own and control their digital assets while keeping Web3 easier and safer to use, is what draws me in. For a wallet, a flaky or missed bug affects people's money, so building quality gates into CI/CD matters a lot to me. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, run it in Jenkins pipelines, and diagnose flaky tests by looking at timing, locators and test data dependencies. I also mentor QA engineers and plan coverage by risk, which fits the way you describe testing. I have not worked on mobile or Web3 products directly, but I would bring strong TypeScript and CI/CD habits and I am keen to build that depth with your team.",
+    "drafted": true
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Describe your own crypto or trading use: which wallets, chains and DEXs have you used? Limited experience is fine.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "We're big fans of AI at Trust Wallet. Which AI tool or agent couldn't you live without, and what's one way it's made your life better?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Describe a product you tested manually. What did you cover, and what was the most important bug you found?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "How do you plan and run exploratory testing on a new feature with no spec? Give a recent example.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

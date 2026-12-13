@@ -1,6 +1,6 @@
 {
  "id": "manatal:QW83Y7Y6",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:QW83Y7Y6",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T15:03:27.580Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T15:04:26.001Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -36,5 +41,136 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/vets-hired/job/QW83Y7Y6/apply",
+  "fieldsHash": "fb220b3a362d8ef4",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Are you a Veteran or Active Duty?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Please share your ethnicity?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "African American",
+     "Asian",
+     "Hispanic",
+     "Caucasian",
+     "I'm not interested in providing this information"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Are you a Military Spouse?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Are you a Veteran or Active Duty?",
+    "required": true,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Please share your ethnicity?",
+    "required": true,
+    "need": "no option matches \"White\""
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Are you a Military Spouse?",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  }
 }

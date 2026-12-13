@@ -1,6 +1,6 @@
 {
  "id": "ashby:vultr:b86215dc-54b8-4917-8b8c-3c09343dd4c5",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:vultr:b86215dc-54b8-4917-8b8c-3c09343dd4c5",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-13T15:01:17.667Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T15:04:26.001Z",
+   "note": "10 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,163 @@
    "Teladoc: \"Test an AI symptom checker by writing cases for prompts and ...\" does not relate to the posting",
    "Allstate: \"Developed reusable Playwright scripts for quote and renewal ...\" does not relate to the posting",
    "Allstate: \"Validated quote and policy services running on cloud infrast...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Vultr/b86215dc-54b8-4917-8b8c-3c09343dd4c5/application",
+  "fieldsHash": "f3b1cd546b1a8bfa",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you now or in the future require sponsorship for employment visa status?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Are you currently employed?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Which U.S. State are you located in?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "What are your compensation expectations?",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship for employment visa status?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Are you currently employed?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Which U.S. State are you located in?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "What are your compensation expectations?",
+    "required": true,
+    "answer": "$88,000",
+    "standard": true
+   }
   ]
  }
 }

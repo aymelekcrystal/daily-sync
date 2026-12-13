@@ -1,6 +1,6 @@
 {
  "id": "manatal:L7X3YX43",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:L7X3YX43",
   "ats": "manatal",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-13T15:04:24.512Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-13T15:04:26.001Z",
+   "note": "4 questions"
   }
  ],
  "tailor": {
@@ -42,6 +47,82 @@
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" replace this bullet with one that shows a key posting requirement not covered yet: CI/CD development (key words, natural wording allowed: CICD development), described as real QA work in your own words",
    "summary copies words from the posting (\"software development engineer in test\"), say it in her own words",
    "posting items not shown: CI/CD development"
+  ]
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/knack-solutions/job/L7X3YX43/apply",
+  "fieldsHash": "af7b0a7d93630a16",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }
