@@ -1,6 +1,6 @@
 {
  "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
   "ats": "lever",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T14:28:19.258Z",
    "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:52.162Z"
   }
  ],
  "tailor": {
@@ -289,5 +293,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258591.806569"
  }
 }

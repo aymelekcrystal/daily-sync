@@ -1,6 +1,6 @@
 {
  "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
   "ats": "ashby",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T14:28:19.258Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:48.505Z"
   }
  ],
  "tailor": {
@@ -132,5 +136,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258588.118579"
  }
 }

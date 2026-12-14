@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:upstart:8353713",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:upstart:8353713",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T14:28:19.258Z",
    "note": "19 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:50.960Z"
   }
  ],
  "tailor": {
@@ -477,5 +481,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258590.592109"
  }
 }

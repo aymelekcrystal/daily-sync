@@ -1,6 +1,6 @@
 {
  "id": "applicantpro:niksoft:4268592",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "applicantpro:niksoft:4268592",
   "ats": "applicantpro",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T14:28:19.258Z",
    "note": "4 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:48.091Z"
   }
  ],
  "tailor": {
@@ -123,5 +127,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258587.670009"
  }
 }

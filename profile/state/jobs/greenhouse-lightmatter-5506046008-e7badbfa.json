@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:lightmatter:5506046008",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:lightmatter:5506046008",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T14:28:19.258Z",
    "note": "17 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:50.169Z"
   }
  ],
  "tailor": {
@@ -849,5 +853,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258589.789769"
  }
 }
