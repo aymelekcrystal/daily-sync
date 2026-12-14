@@ -23,7 +23,7 @@ import type { Llm } from "./llm/llm.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { closedChecker, draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
-import { actionStep, closeReview, expireStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
+import { actionStep, closeReview, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -80,6 +80,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await expireStep(cfg, store, slack);
       await moveOldStep(cfg, store, slack);
       await onePerCompanyStep(cfg, store, slack);
+      await fitReviewStep(cfg, store, slack, claude(cfg)); // waiting reviews never judged for fit (once each)
       await persist("poll");
       await submitStep(cfg, store, { slack, persist });
       await persist("submit");

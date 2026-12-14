@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
@@ -9,7 +10,8 @@ import { loadAppliedEnc, loadFeed } from "../pick/feed.js";
 import { Ledger } from "../pick/ledger.js";
 import { normCompany } from "../pick/normalize.js";
 import { pick } from "../pick/pick.js";
-import { judgeTaste, MIN_SKIPS, tasteFrom } from "../pick/taste.js";
+import { backgroundOf, candidateOf, FIT_NOTE, judgeFit } from "../pick/fit.js";
+import { tasteFrom } from "../pick/taste.js";
 import type { Llm } from "../llm/llm.js";
 
 export interface PickStepOptions {
@@ -17,12 +19,9 @@ export interface PickStepOptions {
   /** Lower than the profile cap when the run's budget says so; never higher. */
   capOverride?: number;
   now?: Date;
-  /** Quick model for her taste (jobs like the ones she skipped are dropped before a resume is written). */
+  /** Model for the fit check (postings outside her background or like the ones she skipped are dropped before a resume is written). */
   llm?: Llm;
 }
-
-/** Note on a job dropped because it looks like the ones she skipped (not one of her own skips). */
-export const TASTE_NOTE = "looks like jobs you skipped";
 
 /** Applications and waiting reviews per company (normalized name) in the last `days` days. */
 export function companyCountsFor(store: JobStore, applied: LedgerEntry[], days: number, now = new Date()): Map<string, number> {
@@ -70,21 +69,32 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const taken: LedgerEntry[] = store.all().filter((r) => !(r.state === "skipped" && r.form?.closed)).map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
   const titleExclude = profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
   const titleExcludeAlways = profile.feed.titleExcludeAlways.map((p) => new RegExp(p, "i"));
-  // her taste: once she has skipped a few jobs, twice as many candidates are taken and the ones like her skips dropped
+  // fit check (2026-12-14): three times as many candidates are taken (about half of a real sample did not fit), the model reads each posting's requirements against
+  // her resume and her own skips/sends, and the ones that do not fit are dropped. A failed call keeps the posting.
   const taste = tasteFrom(store.all());
-  const learning = !!o.llm && taste.skipped.length >= MIN_SKIPS;
+  const judging = !!o.llm;
   const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
-  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: learning ? room * 2 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
-  const verdict = learning ? await judgeTaste(o.llm, taste, r.picked, feed.desc) : { drop: new Map<string, string>(), asked: false };
-  if ("error" in verdict && verdict.error) log.warn("taste check failed: nothing dropped", { error: verdict.error });
-  const dropped = r.picked.filter((j) => verdict.drop.has(j.id));
-  const kept = r.picked.filter((j) => !verdict.drop.has(j.id)).slice(0, room);
-  for (const j of dropped) log.info("taste: dropped", { id: j.id, title: j.title.slice(0, 70), why: verdict.drop.get(j.id) ?? "" });
-  log.info("pick", { feed: feed.jobs.length, picked: kept.length, room, backlog, herSkips: taste.skipped.length, tasteDropped: dropped.length, ...r.reasons });
+  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 3 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
+  const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
+  const fit = judging ? await judgeFit(o.llm, background, taste, r.picked.map((j) => candidateOf(j, feed.desc[j.id] ?? "")), "write", now, { twice: true }) : { verdicts: new Map(), errors: [] as string[] };
+  for (const e of fit.errors) log.warn("fit check failed for a batch: its postings are kept", { error: e });
+  const dropped = r.picked.filter((j) => fit.verdicts.get(j.id)?.ok === false);
+  const kept = r.picked.filter((j) => fit.verdicts.get(j.id)?.ok !== false).slice(0, room);
+  for (const j of dropped) log.info("fit: dropped", { id: j.id, title: j.title.slice(0, 70), why: fit.verdicts.get(j.id)?.why ?? "" });
+  log.info("pick", { feed: feed.jobs.length, picked: kept.length, room, backlog, herSkips: taste.skipped.length, fitDropped: dropped.length, ...r.reasons });
   if (!o.dryRun) {
-    for (const j of kept) store.create(j, feed.desc[j.id] ?? "", now);
+    for (const j of kept) {
+      const rec = store.create(j, feed.desc[j.id] ?? "", now);
+      const v = fit.verdicts.get(j.id);
+      if (v) { rec.fit = v; store.save(rec); }
+    }
     // kept as skipped (never posted): not judged again, and the report can list them
-    for (const j of dropped) if (!store.has(j.id)) store.move(store.create(j, feed.desc[j.id] ?? "", now), "skipped", `${TASTE_NOTE}: ${verdict.drop.get(j.id)}`.slice(0, 120), now);
+    for (const j of dropped) {
+      if (store.has(j.id)) continue;
+      const rec = store.create(j, feed.desc[j.id] ?? "", now);
+      rec.fit = fit.verdicts.get(j.id);
+      store.move(rec, "skipped", `${FIT_NOTE}: ${rec.fit?.why ?? ""}`.slice(0, 120), now);
+    }
   }
   else for (const j of kept) log.info("would pick", { id: j.id, posted: j.posted.slice(0, 10) });
   return kept.length;

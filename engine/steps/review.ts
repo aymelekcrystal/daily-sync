@@ -20,7 +20,9 @@ import { Ledger } from "../pick/ledger.js";
 import { otherProfession } from "../pick/pick.js";
 import { normCompany } from "../pick/normalize.js";
 import { experienceScore } from "../pick/years.js";
-import { herSkip } from "../pick/taste.js";
+import { herSkip, tasteFrom } from "../pick/taste.js";
+import { backgroundOf, candidateOf, FIT_NOTE, judged, judgeFit } from "../pick/fit.js";
+import type { Llm } from "../llm/llm.js";
 import { shotPath } from "./prepare.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
@@ -444,4 +446,39 @@ export async function onePerCompanyStep(cfg: Config, store: JobStore, slack: Sla
   }
   if (closed) log.info("one per company: closed", { reviews: closed });
   return closed;
+}
+
+/**
+ * The fit check for what is already waiting (2026-12-14: "it still fills applications for jobs that don't fit my
+ * background"): waiting reviews and picked jobs that were never judged are judged once; a review that does not fit is
+ * deleted from Slack (she has not reacted to it or answered in its thread), a picked job is skipped before a resume
+ * is written. A batch whose call fails stays unjudged and is tried again next run.
+ */
+export async function fitReviewStep(cfg: Config, store: JobStore, slack: Slack, llm: Llm | undefined, o: { max?: number; now?: Date } = {}): Promise<{ judged: number; closed: number }> {
+  const now = o.now ?? new Date();
+  const s = slackCfg(cfg);
+  if (!llm) return { judged: 0, closed: 0 };
+  const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied), ...store.inState("picked")].filter((r) => !judged(r)).slice(0, o.max ?? 200);
+  if (!waiting.length) return { judged: 0, closed: 0 };
+  const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
+  const { verdicts, errors } = await judgeFit(llm, background, tasteFrom(store.all()), waiting.map((r) => candidateOf(r.job, r.description)), "write", now, { twice: true });
+  for (const e of errors) log.warn("fit check failed for a batch: tried again next run", { error: e });
+  let closed = 0;
+  for (const r of waiting) {
+    const v = verdicts.get(r.id);
+    if (!v) continue;
+    r.fit = v;
+    store.save(r);
+    if (v.ok) continue;
+    if (r.slack) {
+      const msg = await slack.message(r.slack.channel, r.slack.ts).catch(() => undefined);
+      const hers = !!msg?.reactions?.some((x) => x.users.includes(s.owner)) || (await slack.replies(r.slack.channel, r.slack.ts).catch(() => [])).some((x) => x.user === s.owner);
+      if (hers) continue;
+    }
+    log.info("fit: closed", { id: r.id, title: r.job.title.slice(0, 70), why: v.why });
+    await closeReview(store, slack, r, now, `:dart: *Closed:* ${FIT_NOTE}: ${v.why}`);
+    closed++;
+  }
+  log.info("fit check of waiting reviews", { judged: verdicts.size, closed, failedBatches: errors.length });
+  return { judged: verdicts.size, closed };
 }
