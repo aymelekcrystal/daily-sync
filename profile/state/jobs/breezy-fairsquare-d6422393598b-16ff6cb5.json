@@ -1,6 +1,6 @@
 {
  "id": "breezy:fairsquare:d6422393598b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:fairsquare:d6422393598b",
   "ats": "breezy",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:24:10.864Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,143 @@
   "problems": [
    "Allstate: \"Tested an AI claims assistant by comparing model responses w...\" does not relate to the posting",
    "summary copies words from the posting (\"and end to end testing\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://fairsquare.breezy.hr/p/d6422393598b-software-quality-assurance-engineer/apply",
+  "fieldsHash": "638c5e19cc33c3ff",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Desired Salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Desired Salary",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Hourly",
+     "Weekly",
+     "Monthly",
+     "Yearly"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Experience Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "By providing your phone number you agree to receive informational text messages from FairSquare. FairSquare will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Desired Salary",
+    "required": true,
+    "answer": "$103,000",
+    "standard": true
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Desired Salary",
+    "required": true,
+    "need": "no salary band fits the posting midpoint"
+   },
+   {
+    "n": 8,
+    "type": "checkbox",
+    "label": "By providing your phone number you agree to receive informational text messages from FairSquare. FairSquare will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
   ]
  }
 }

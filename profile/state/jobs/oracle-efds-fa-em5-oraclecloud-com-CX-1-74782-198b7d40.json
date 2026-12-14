@@ -1,6 +1,6 @@
 {
  "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:74782",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:74782",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:25:05.994Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
   "problems": [
    "Teladoc: \"Evaluate an AI symptom intake assistant by writing test scen...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/74782/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

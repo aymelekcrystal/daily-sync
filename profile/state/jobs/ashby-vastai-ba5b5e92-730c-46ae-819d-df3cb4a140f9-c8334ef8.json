@@ -1,6 +1,6 @@
 {
  "id": "ashby:vastai:ba5b5e92-730c-46ae-819d-df3cb4a140f9",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:vastai:ba5b5e92-730c-46ae-819d-df3cb4a140f9",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:23:08.237Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "5 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,86 @@
   "checksPassed": false,
   "problems": [
    "summary copies words from the posting (\"web applications and backend services\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/vastai/ba5b5e92-730c-46ae-819d-df3cb4a140f9/application",
+  "fieldsHash": "947ce4ac32af90ca",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you able to commute to our office in Los Angeles (Westwood) 5 days a week?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you able to commute to our office in Los Angeles (Westwood) 5 days a week?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

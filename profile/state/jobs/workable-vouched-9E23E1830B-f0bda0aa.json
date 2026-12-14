@@ -1,6 +1,6 @@
 {
  "id": "workable:vouched:9E23E1830B",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:vouched:9E23E1830B",
   "ats": "workable",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:27:08.699Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "5 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,90 @@
    "Teladoc: \"Build a TypeScript and Playwright framework with Page Object...\" copies words from the posting (\"identity verification flows end to end\"), describe the same work in your own words",
    "summary does not reflect what the posting asks for, bring in: AI-powered tooling, CI/CD pipelines, unit testing, exploratory testing",
    "summary repeats the verb \"tests\""
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/vouched/j/9E23E1830B/apply/",
+  "fieldsHash": "edc68101b175e7d2",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

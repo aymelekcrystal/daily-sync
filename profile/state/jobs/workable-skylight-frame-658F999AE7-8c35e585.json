@@ -1,6 +1,6 @@
 {
  "id": "workable:skylight-frame:658F999AE7",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:skylight-frame:658F999AE7",
   "ats": "workable",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:26:32.344Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -37,5 +42,141 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/skylight-frame/j/658F999AE7/apply/",
+  "fieldsHash": "eb77f28bd0c9c070",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "How do you choose what and how to test?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Can you describe a time when you pushed back on a release or product decision and what the outcome was?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Are you legally authorized to work in the United States without sponsorship?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "How do you choose what and how to test?",
+    "required": true,
+    "answer": "I start with risk: what could hurt a customer or the business most if it broke, and how likely it is to break. I do that early, while product and engineering are refining the work, so we agree on acceptance criteria and automation scope before anything is built. Then I match the method to the risk. Stable, high-traffic paths go into automated UI and API checks, and anything that needs judgment gets exploratory testing. At Allstate I used risk-based prioritization to run business-critical regression first, and at Teladoc I still use that approach to decide what to automate. For Skylight, that would mean putting subscription and purchase flows near the top of the list, since a mistake there directly affects a family's trust.",
+    "drafted": true
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "Can you describe a time when you pushed back on a release or product decision and what the outcome was?",
+    "required": true,
+    "answer": "At Allstate I reviewed smoke and regression results as release checkpoints, so I was often the one saying a build was not ready. I remember raising concerns when failures touched business-critical workflows, even though the schedule was tight. I brought the evidence: reproduction steps, environment details, and severity, so the conversation stayed about the risk and not about opinions. I also offered a narrower option, such as fixing the critical issue and retesting only the affected areas, so the team had a way forward. I can't give exact numbers for how it turned out, but the approach worked because the team could see the facts and decide together. I care about that kind of open, respectful pushback, and it is the kind Skylight says it values.",
+    "drafted": true
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States without sponsorship?",
+    "required": true,
+    "answer": "NO",
+    "standard": false
+   }
+  ]
  }
 }

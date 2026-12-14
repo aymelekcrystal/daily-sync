@@ -1,6 +1,6 @@
 {
  "id": "workable:scalepex:5D5BB16506",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:scalepex:5D5BB16506",
   "ats": "workable",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:26:06.293Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,175 @@
   "problems": [
    "summary repeats the verb \"tests\"",
    "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/scalepex/j/5D5BB16506/apply/",
+  "fieldsHash": "6f748be1983d0d35",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Summary",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "How many years of experience in software quality assurance and test automation do you have?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Do you have hands-on experience with automated API and UI testing?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Do you have experience in Healthcare technology or EHR systems experience?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Do you have familiarity with HL7 FHIR standards and RESTful APIs?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Do you have experience with cloud platforms such as AWS, Azure, or GCP.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "textarea",
+    "label": "Summary",
+    "required": true,
+    "answer": "I am a QA automation engineer with more than seven years of experience across UI, API, and end-to-end testing. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, validate services with Postman and REST Assured, and run suites through Jenkins CI/CD. Earlier at Allstate and Pendo I built and extended Selenium and Cucumber frameworks, wrote Karate and REST Assured API checks, and used JMeter for basic performance testing. I also mentor other QA engineers and own QA work from requirements through reporting. Scalepex's work on healthcare tools built around HL7 FHIR APIs and EHR data appeals to me, because I enjoy API and data integrity testing and already work in a healthcare setting at Teladoc. I have not worked directly with FHIR or cloud platforms, but I would bring solid framework and API skills to the team and learn those quickly.",
+    "drafted": true
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "How many years of experience in software quality assurance and test automation do you have?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Do you have hands-on experience with automated API and UI testing?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Do you have experience in Healthcare technology or EHR systems experience?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Do you have familiarity with HL7 FHIR standards and RESTful APIs?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Do you have experience with cloud platforms such as AWS, Azure, or GCP.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:24:22.398Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,137 @@
   "problems": [
    "Teladoc: \"Test an AI symptom intake assistant by comparing its answers...\" replace this bullet with one that shows a key posting requirement not covered yet: Environmental and standards testing (key words, natural wording allowed: thermal, vibration, electrical safety qualification), described as real QA work in your own words",
    "posting items not shown: Environmental and standards testing"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/1x/fe350cca-d648-4c64-a054-be804bcd1729/application",
+  "fieldsHash": "153fd091d74fefef",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you require visa sponsorship now or in the future?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Primary Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Why 1X?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn profile",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "GitHub, portfolio, publications, personal pages , etc...",
+    "type": "url",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you require visa sponsorship now or in the future?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Primary Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

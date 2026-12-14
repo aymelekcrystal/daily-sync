@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.duke.edu:1458354500",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.duke.edu:1458354500",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T20:25:51.686Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "summary does not reflect what the posting asks for, bring in: automated test cases",
    "posting items not shown: Epic EHR system experience"
   ]
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.duke.edu/job/Durham-Application-Analyst-QA-Analyst-II-NC-27710/1458354500/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
