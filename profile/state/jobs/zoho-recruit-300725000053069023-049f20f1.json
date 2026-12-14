@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:300725000053069023",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:300725000053069023",
   "ats": "zoho_recruit",
@@ -25,177 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T02:26:05.815Z",
+   "note": "8 model calls"
   }
  ],
- "analysis": {
-  "company": "MADIFF Polska",
-  "title": "Java QA Automation Engineer / SDET",
-  "domain": "financial services software",
-  "tools": [
-   "Java",
-   "SQL",
-   "Selenium WebDriver",
-   "REST Assured",
-   "JUnit",
-   "TestNG",
-   "Git",
-   "Spring Boot",
-   "Cucumber",
-   "Maven",
-   "Gradle",
-   "Jenkins",
-   "GitLab CI",
-   "Azure DevOps",
-   "Docker",
-   "JMeter"
-  ],
-  "must": [
-   "Java",
-   "test automation",
-   "API testing",
-   "Selenium WebDriver",
-   "REST Assured",
-   "JUnit",
-   "TestNG",
-   "SQL",
-   "CI/CD pipelines",
-   "Git",
-   "automated tests",
-   "regression tests",
-   "integration tests",
-   "object-oriented programming",
-   "release testing"
-  ],
-  "nice": [
-   "Spring Boot",
-   "microservices",
-   "Cucumber",
-   "BDD frameworks",
-   "Maven",
-   "Gradle",
-   "Jenkins",
-   "GitLab CI",
-   "Azure DevOps",
-   "Docker",
-   "containerised environments",
-   "JMeter",
-   "performance testing"
-  ],
-  "requirements": [
-   "Strong hands-on Java programming skills",
-   "Experience developing automated tests independently",
-   "Experience with Selenium WebDriver, REST Assured, JUnit or TestNG",
-   "Practical experience with API and web services testing",
-   "Strong SQL skills",
-   "Experience with Git and CI/CD pipelines",
-   "Good understanding of object-oriented programming",
-   "3 to 5 years of commercial experience in QA Automation or SDET roles",
-   "Understanding of Agile and Scrum",
-   "Good English communication skills"
-  ],
-  "alternatives": [
-   [
-    "JUnit",
-    "TestNG"
-   ],
-   [
-    "Maven",
-    "Gradle"
-   ],
-   [
-    "Jenkins",
-    "GitLab CI",
-    "Azure DevOps"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Java test automation",
-    "terms": [
-     "Java",
-     "automated tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation frameworks",
-    "terms": [
-     "test automation frameworks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, regression and integration tests",
-    "terms": [
-     "regression",
-     "integration tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "REST API and web services testing",
-    "terms": [
-     "REST APIs",
-     "web services"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SQL data validation",
-    "terms": [
-     "SQL queries",
-     "validate data"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD integration",
-    "terms": [
-     "CI/CD pipelines"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect investigation and reporting",
-    "terms": [
-     "software defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Selenium and REST Assured experience",
-    "terms": [
-     "Selenium WebDriver",
-     "REST Assured"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile delivery and release testing",
-    "terms": [
-     "code reviews",
-     "release testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Object-oriented programming",
-    "terms": [
-     "object-oriented programming"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop and maintain automated tests using Java",
-   "Build and improve test automation frameworks",
-   "Develop automated functional, regression, API and integration tests",
-   "Test REST APIs, web services and system integrations",
-   "Write SQL queries to validate data and investigate defects",
-   "Integrate automated tests into CI/CD pipelines",
-   "Identify, investigate and report software defects",
-   "Participate in Agile ceremonies, code reviews and release testing"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_300725000053069023/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Reviewed pull requests for shared framework changes, checkin...\" does not relate to the posting",
+   "summary names tools or languages (java), keep the summary to concepts",
+   "summary copies words from the posting (\"functional regression api and integration tests\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

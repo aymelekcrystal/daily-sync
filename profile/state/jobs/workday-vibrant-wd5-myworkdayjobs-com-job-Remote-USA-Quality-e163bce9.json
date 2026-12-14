@@ -1,6 +1,6 @@
 {
  "id": "workday:vibrant.wd5.myworkdayjobs.com/job/Remote-USA/Quality-Engineer_JR100331",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:vibrant.wd5.myworkdayjobs.com/job/Remote-USA/Quality-Engineer_JR100331",
   "ats": "workday",
@@ -26,183 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-12T20:59:58.966Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T02:23:09.956Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Vibrant Emotional Health",
-  "title": "Quality Engineer",
-  "domain": "emotional health crisis response platform",
-  "tools": [
-   "AccelQ",
-   "Postman",
-   "Claude Code",
-   "Salesforce",
-   "Genesys",
-   "Mabl",
-   "Tosca",
-   "Selenium",
-   "GitHub Actions",
-   "Jenkins",
-   "GitLab CI"
-  ],
-  "must": [
-   "AccelQ",
-   "test automation platform",
-   "API testing",
-   "regression testing",
-   "smoke testing",
-   "integration testing",
-   "functional testing",
-   "manual testing",
-   "CI/CD pipelines",
-   "Postman",
-   "Salesforce",
-   "root cause analysis",
-   "test and defect management tools",
-   "end-to-end",
-   "user acceptance"
-  ],
-  "nice": [
-   "Genesys",
-   "GitHub Actions",
-   "Jenkins",
-   "GitLab CI",
-   "Claude Code",
-   "SaaS cloud-based test environments",
-   "Agile environment"
-  ],
-  "requirements": [
-   "Bachelor’s degree in Computer Science, Engineering or related field, or 5 years of equivalent work experience.",
-   "3+ years of manual software testing experience.",
-   "2+ years of hands-on experience with at least one modern test automation platform (e.g., AccelQ, Mabl, Tosca, Selenium, etc.).",
-   "2+ years of experience testing integrated Salesforce applications and customizations. Cloud telephony services (such as Genesys) designed to work with contact centers, and Salesforce integrations, is a plus.",
-   "2+ years of experience in both UI and API testing tools is a plus.",
-   "2+ years of experience taking part in testing activities across scrum teams and ceremonies within an Agile environment is preferred.",
-   "2+ years of experience with CI/CD tools such as GitHub Actions, Jenkins, GitLab CI, or similar is a plus.",
-   "Testing certification(s) are a plus.",
-   "Ability to identify quality risks and testing gaps affecting sprint deliverables and proposes solutions.",
-   "Ability to analyze test results and defect patterns, perform root cause analysis, and propose alternative testing approaches.",
-   "Strong familiarity with test and defect management tools.",
-   "Strong analytical, problem-solving, root cause analysis, and organizational skills with keen attention to detail, especially associated with logic/coding capabilities and using automation tools.",
-   "Ability to write clear positive and negative test cases, build automation logic, analyze and debug automation failures, utilize automation standards, and communicate issues effectively.",
-   "Proficiency in a variety of testing types: unit, smoke, functionality, regression, integration, user acceptance, end-to-end, API.",
-   "Expertise with modern and multiple testing methodologies and best practices.",
-   "Exposure to SaaS cloud-based test environments preferred.",
-   "Excellent communication and collaboration skills.",
-   "Must be able to remain in a stationary position 50% of the time while reviewing data on a screen.",
-   "Will frequently communicate over video calls with internal and external stakeholders to provide status updates and potential roadblocks."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Automated test suites",
-    "terms": [
-     "automated test suites",
-     "AccelQ"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Manual test execution",
-    "terms": [
-     "manual test cases",
-     "sprint"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect logging and closure",
-    "terms": [
-     "reported defects",
-     "closure"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automation failure troubleshooting",
-    "terms": [
-     "troubleshoot automation failures",
-     "root cause analysis"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "REST API test suites",
-    "terms": [
-     "REST API test suites",
-     "Postman"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD integration",
-    "terms": [
-     "CI/CD pipelines",
-     "continuous testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, regression, smoke and integration testing",
-    "terms": [
-     "regression testing",
-     "smoke testing",
-     "integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Manual test scenarios for automation",
-    "terms": [
-     "manual test scenarios",
-     "automation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality risks and testing gaps",
-    "terms": [
-     "quality risks",
-     "testing gaps"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Positive and negative test cases",
-    "terms": [
-     "positive and negative test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test data and environment support",
-    "terms": [
-     "test data preparation",
-     "environment coordination"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing coverage with AI tools",
-    "terms": [
-     "testing coverage",
-     "Claude Code"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Build and execute tests",
-   "Build and maintain our automated test suites",
-   "Ensure testing activities are executed",
-   "Deliver release confidence across sprints",
-   "Ensure any reported defects are followed through to closure",
-   "Maintain, develop and execute manual test cases",
-   "Utilize AccelQ to create and maintain automated test scenarios and test suites",
-   "Integrate automated tests into CI/CD pipelines",
-   "Build out REST API test suites using tools such as Postman and AccelQ",
-   "Analyze test results, troubleshoot automation failures, and log clearly-defined defects"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_vibrant_wd5_myworkdayjobs_com_job_Remote-USA_Quality-Engineer_JR100331/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Evaluated responses from an AI claims assistant against expe...\" does not relate to the posting",
+   "Teladoc: \"Draft and review TypeScript test code for telehealth visit f...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
- },
- "needsFull": true
+ }
 }

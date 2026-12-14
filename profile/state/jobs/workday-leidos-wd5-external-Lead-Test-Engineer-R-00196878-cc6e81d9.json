@@ -1,6 +1,6 @@
 {
  "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
   "ats": "workday",
@@ -25,215 +25,17 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T02:23:49.027Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Leidos",
-  "title": "Lead Test Engineer",
-  "domain": "Air traffic management automation platform (Homeland Sector)",
-  "tools": [
-   "Selenium",
-   "JUnit",
-   "pytest",
-   "Java",
-   "JavaScript",
-   "Jenkins",
-   "GitLab CI",
-   "GitHub Actions",
-   "JMeter",
-   "Gatling",
-   "Python",
-   "Docker",
-   "Kubernetes",
-   "REST Assured",
-   "Postman/Newman",
-   "L-CAP"
-  ],
-  "must": [
-   "test automation frameworks",
-   "CI/CD pipelines",
-   "Selenium",
-   "JUnit",
-   "pytest",
-   "Java",
-   "JavaScript",
-   "Jenkins",
-   "GitLab CI",
-   "GitHub Actions",
-   "performance testing",
-   "integration testing",
-   "API testing",
-   "JMeter",
-   "Gatling",
-   "service virtualization",
-   "contract testing",
-   "chaos engineering",
-   "data-driven test automation",
-   "operational scenario-based testing",
-   "test management",
-   "test plans"
-  ],
-  "nice": [
-   "Python",
-   "Docker",
-   "Kubernetes",
-   "REST Assured",
-   "Postman/Newman",
-   "test-driven development",
-   "behavior-driven development",
-   "security testing tools",
-   "AI-assisted development tools",
-   "microservices",
-   "event-driven architectures"
-  ],
-  "requirements": [
-   "Bachelor’s degree in Computer Science, Software Engineering, or related discipline with 8+ years of experience, or Master’s degree with 6+ years (additional experience, education and training may be considered in lieu of degree)",
-   "Strong experience with test automation frameworks (Selenium, JUnit, pytest, or equivalent) and Java or JavaScript test development",
-   "Expert integrating automated testing into CI/CD pipelines using Jenkins, GitLab CI, GitHub Actions, or similar tools",
-   "High experience with performance, integration, and API testing for distributed systems using tools such as JMeter or Gatling",
-   "Knowledge of distributed service testing , including service virtualization, contract testing, chaos engineering, and data-driven test automation",
-   "Experience with operational scenario-based testing, behavioral validation, root cause analysis, and defect investigation",
-   "Familiarity with Agile/SAFe testing, quality engineering principles, test management, and defect tracking tools",
-   "Ability to obtain and maintain a Public Trust",
-   "U.S. citizenship required",
-   "Successful completion of background investigations as required by the government customer",
-   "Python scripting and test development proficiency",
-   "Experience testing microservices and event-driven architectures",
-   "Knowledge of containerized test environments (Docker, Kubernetes)",
-   "Experience with API testing frameworks (REST Assured, Postman/Newman)",
-   "Familiarity with security testing tools and practices",
-   "Experience in aviation, defense, or safety-critical testing domains",
-   "Knowledge of test-driven development (TDD) and behavior-driven development (BDD)",
-   "Experience with AI-assisted development tools (e.g., code generation, automated testing, intelligent debugging)",
-   "Experience testing legacy-to-modern migration verifying functional equivalence between old and new systems"
-  ],
-  "alternatives": [
-   [
-    "Java",
-    "JavaScript"
-   ],
-   [
-    "Selenium",
-    "JUnit",
-    "pytest"
-   ],
-   [
-    "Jenkins",
-    "GitLab CI",
-    "GitHub Actions"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Test automation frameworks",
-    "terms": [
-     "test automation frameworks",
-     "microservices-based"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD test integration",
-    "terms": [
-     "CI/CD pipelines",
-     "quality gates"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance testing",
-    "terms": [
-     "performance testing",
-     "load and stress conditions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Integration and API testing",
-    "terms": [
-     "integration testing",
-     "API testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Distributed service testing",
-    "terms": [
-     "distributed service testing",
-     "service virtualization",
-     "contract testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Operational scenario testing",
-    "terms": [
-     "operational scenario-based testing",
-     "operational ATC workflows"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and strategies",
-    "terms": [
-     "test plans and strategies",
-     "sprint and PI objectives"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect and root cause analysis",
-    "terms": [
-     "defect patterns",
-     "test metrics",
-     "root cause analysis"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Legacy behavior verification",
-    "terms": [
-     "legacy system behavior",
-     "data-driven verification"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testability and quality requirements",
-    "terms": [
-     "testability and quality requirements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test environment and data management",
-    "terms": [
-     "test environment configuration",
-     "test data management"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Containerized and event-driven testing",
-    "terms": [
-     "containerized test environments",
-     "event-driven architectures"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design and implement test automation frameworks for microservices-based platform components",
-   "Integrate automated tests into CI/CD pipelines",
-   "Conduct performance testing",
-   "Execute integration testing across platform services, APIs, and external system interfaces",
-   "Design and execute test scenarios based on operational ATC workflows",
-   "Develop distributed service validation frameworks",
-   "Develop test plans and strategies aligned with sprint and PI objectives",
-   "Analyze defect patterns and test metrics",
-   "Build and maintain reusable test libraries and utilities",
-   "Mentor junior test engineers"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_leidos_wd5_external_Lead-Test-Engineer_R-00196878/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

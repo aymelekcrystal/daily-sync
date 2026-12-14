@@ -1,6 +1,6 @@
 {
  "id": "teamtailor:stillfrontgroup:b22f337b-2696-479b-8cd5-da3e0e5dd640",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "teamtailor:stillfrontgroup:b22f337b-2696-479b-8cd5-da3e0e5dd640",
   "ats": "teamtailor",
@@ -24,185 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-13T08:35:54.835Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T02:23:33.653Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Stillfrontgroup",
-  "title": "QA Automation Engineer, Mobile Games - Freelance",
-  "domain": "mobile strategy game port from Adobe AIR to Unity",
-  "tools": [
-   "Claude",
-   "Adobe AIR",
-   "Unity",
-   "Appium",
-   "AltTester",
-   "GameDriver",
-   "Unity Test Framework",
-   "Python",
-   "C#",
-   "Cursor",
-   "Copilot",
-   "Jira",
-   "Flash",
-   "iOS",
-   "Android"
-  ],
-  "must": [
-   "test strategy",
-   "test plans",
-   "test automation",
-   "regression testing",
-   "smoke tests",
-   "sanity checks",
-   "running tests in CI",
-   "Python",
-   "C#",
-   "Appium",
-   "AltTester",
-   "GameDriver",
-   "Unity Test Framework",
-   "Jira"
-  ],
-  "nice": [
-   "visual regression testing",
-   "replay-based testing",
-   "agentic tooling",
-   "analytics and tracking validation",
-   "Adobe AIR",
-   "Flash",
-   "Unity client testing"
-  ],
-  "requirements": [
-   "You have tested at least one live mobile game with a significant user base, through store release and live updates. This is a hard requirement.",
-   "6+ years of hands-on QA experience in games, with a focus on test automation and a solid understanding of the bug life cycle and testing methodologies.",
-   "Hands-on mobile and game test automation, for example Appium, AltTester, GameDriver, Unity Test Framework or comparable tools, and scripting in Python, C# or a similar language, including running tests in CI.",
-   "You work autonomously: you own your test approach, set priorities with the project lead and raise risks early, without needing day-to-day direction.",
-   "Practical experience using AI tools (Claude, Cursor, Copilot or similar) in QA: generating and maintaining tests, triaging failures, writing tooling. You know where they help and where they don’t.",
-   "Understanding of client-server games: you can read network traffic and tell a client bug from a server bug.",
-   "Experience testing payments and in-app purchases on iOS and Android.",
-   "Fluent English; you can explain complex technical issues to cross-functional teams."
-  ],
-  "alternatives": [
-   [
-    "Adobe AIR",
-    "Flash",
-    "Unity client testing"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Test strategy and plans",
-    "terms": [
-     "test strategy",
-     "test plans"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated side-by-side tests",
-    "terms": [
-     "automated tests",
-     "pixel diffs",
-     "state comparison"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Smoke, sanity and regression testing",
-    "terms": [
-     "smoke tests",
-     "sanity checks",
-     "full regression testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI-assisted test work",
-    "terms": [
-     "AI tools like Claude",
-     "test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Live mobile game experience",
-    "terms": [
-     "live mobile game",
-     "store release",
-     "live updates"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Payments and in-app purchases",
-    "terms": [
-     "payments and in-app purchases",
-     "store builds"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect reporting in Jira",
-    "terms": [
-     "defects",
-     "Jira"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Analytics event checks",
-    "terms": [
-     "analytics events",
-     "data team"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Device matrix and performance tracking",
-    "terms": [
-     "device matrix",
-     "real devices",
-     "frame rate"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Release support",
-    "terms": [
-     "release candidates",
-     "store certification",
-     "tested rollback path"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Client-server understanding",
-    "terms": [
-     "client-server games",
-     "network traffic"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Localisation and handover",
-    "terms": [
-     "localisation",
-     "test suite"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design the test strategy and test plans",
-   "Build automated tests that run the AIR client and the Unity client side by side",
-   "Perform smoke tests, sanity checks and full regression testing for every port build",
-   "Test what players feel",
-   "Run a device matrix on real devices",
-   "Identify, document and report defects in Jira",
-   "Support the release in a first market and then on all stores",
-   "Use AI tools like Claude as a real part of your work",
-   "Hand over a test suite and documentation"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/teamtailor_stillfrontgroup_b22f337b-2696-479b-8cd5-da3e0e5dd640/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested in app purchases and premium payment flows on store b...\" does not relate to the posting",
+   "Allstate: \"Wrote test cases for prompts and modeled responses of an AI ...\" does not relate to the posting",
+   "Teladoc: \"Write and update test scripts, group crash logs by root caus...\" replace this bullet with one that shows a key posting requirement not covered yet: AI-assisted test work (key words, natural wording allowed: AI tools like Claude), described as real QA work in your own words",
+   "posting items not shown: AI-assisted test work"
   ]
- },
- "needsFull": true
+ }
 }

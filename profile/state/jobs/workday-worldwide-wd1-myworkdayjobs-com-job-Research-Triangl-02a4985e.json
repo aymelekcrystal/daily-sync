@@ -1,6 +1,6 @@
 {
  "id": "workday:worldwide.wd1.myworkdayjobs.com/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:worldwide.wd1.myworkdayjobs.com/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
   "ats": "workday",
@@ -26,153 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-13T20:23:15.200Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T02:24:31.850Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "Worldwide",
-  "title": "Senior Business Analyst, AI Evaluation & Value Realization",
-  "domain": "clinical research and AI evaluation",
-  "tools": [],
-  "must": [
-   "business analysis",
-   "eliciting and documenting requirements",
-   "measurable baselines",
-   "process maps",
-   "traceability",
-   "evaluation criteria",
-   "data literacy",
-   "human-in-the-loop concepts"
-  ],
-  "nice": [
-   "GxP",
-   "computerized-system validation",
-   "responsible AI frameworks",
-   "controlled comparisons",
-   "stage-gated technology evaluation",
-   "Lean Six Sigma",
-   "IIBA"
-  ],
-  "requirements": [
-   "Demonstrated experience eliciting and documenting requirements, mapping current- and future-state workflows, establishing measurable baselines, analyzing comparison or before-and-after results, and maintaining traceability from business need through solution and outcome.",
-   "Strong understanding of AI, automation, data, and human-in-the-loop concepts, with the ability to evaluate areas such as output quality, grounding, acceptable variability, error tolerance, human review, monitoring, and auditability.",
-   "Strong data literacy and the ability to challenge assumptions, assess attribution and confounding factors, communicate evidence limitations, and create concise, executive-ready recommendations.",
-   "Bachelor’s degree in business, operations, information technology, life sciences, healthcare administration, data or analytics, or a related field, or equivalent practical experience, plus a minimum of seven years of business analysis, process analysis, technology evaluation, operational improvement, or value-realization experience in a complex enterprise.",
-   "Experience facilitating working sessions with business sponsors, subject matter experts, technical teams, control functions, and technology vendors or third-party solution providers.",
-   "Ability to influence without direct authority, work effectively across concurrent initiatives, and translate between business, clinical, operational, technical, financial, and control-function stakeholders.",
-   "Proficiency in English, with the ability to work across the hours needed to support US-based business stakeholders and global delivery partners.",
-   "Experience in clinical research, pharmaceutical, biotechnology, healthcare, medical device, or another regulated environment is preferred, along with familiarity with areas such as GxP, computerized-system validation, responsible AI frameworks, controlled comparisons, or stage-gated technology evaluation. Relevant IIBA, product ownership, process improvement, analytics, Lean Six Sigma, or change-management certification is beneficial but not required."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Discovery and intake for AI opportunities",
-    "terms": [
-     "discovery and intake",
-     "value hypothesis"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "POC and POV charters",
-    "terms": [
-     "charters",
-     "kill criteria"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements and process mapping",
-    "terms": [
-     "process maps",
-     "decision rules"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Baselines and evaluation approaches",
-    "terms": [
-     "defensible baselines",
-     "adoption and activity measures"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Evidence collection and tracking",
-    "terms": [
-     "evidence collection",
-     "human overrides"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Expected versus observed results and value cases",
-    "terms": [
-     "expected versus observed results",
-     "value cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regulated and sensitive use cases",
-    "terms": [
-     "GxP processes",
-     "validation specialists"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Decision-ready gate scorecards",
-    "terms": [
-     "gate scorecards",
-     "evidence packages"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Reusable evaluation standards",
-    "terms": [
-     "evaluation standards",
-     "templates"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Working sessions with stakeholders",
-    "terms": [
-     "working sessions",
-     "control functions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI evaluation understanding",
-    "terms": [
-     "output quality",
-     "auditability"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Data literacy and challenging assumptions",
-    "terms": [
-     "challenge assumptions",
-     "confounding factors"
-    ],
-    "importance": "high"
-   }
-  ],
-  "responsibilities": [
-   "Lead discovery and intake for AI opportunities",
-   "Lead business analysis across AI Proof of Concept (POC) and Proof of Value (POV) initiatives",
-   "Develop POC and POV charters",
-   "Translate business, clinical, operational, data, and AI needs into clear requirements",
-   "Establish defensible baselines and evaluation approaches",
-   "Coordinate business participation and evidence collection",
-   "Evaluate expected versus observed results",
-   "Prepare concise, decision-ready gate scorecards and evidence packages",
-   "Partner with Quality, Privacy, Security, Legal, Records Management, and validation specialists",
-   "Improve reusable evaluation standards, templates, baselines, measurement methods"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_worldwide_wd1_myworkdayjobs_com_job_Research-Triangle-Park-North-Carolina_Senior-Business-Analyst--AI-Evaluation/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Built regression tests and curated question sets for an AI c...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }
