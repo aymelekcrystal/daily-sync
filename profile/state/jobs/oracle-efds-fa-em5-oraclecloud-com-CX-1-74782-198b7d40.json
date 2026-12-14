@@ -1,6 +1,6 @@
 {
  "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:74782",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:74782",
   "ats": "oracle",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:25:05.994Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_efds_fa_em5_oraclecloud_com_CX_1_74782/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate an AI symptom intake assistant by writing test scen...\" does not relate to the posting"
+  ]
+ }
 }

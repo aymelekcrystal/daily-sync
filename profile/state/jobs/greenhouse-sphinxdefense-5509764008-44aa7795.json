@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:sphinxdefense:5509764008",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:sphinxdefense:5509764008",
   "ats": "greenhouse",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:23:51.937Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_sphinxdefense_5509764008/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Allstate: \"Validated web services and backend integration behavior with...\" does not relate to the posting",
+   "summary copies words from the posting (\"senior software test automation engineer\"), say it in her own words"
+  ]
+ }
 }

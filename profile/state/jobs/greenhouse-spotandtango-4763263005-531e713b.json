@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:spotandtango:4763263005",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:spotandtango:4763263005",
   "ats": "greenhouse",
@@ -26,6 +26,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:18.836Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_spotandtango_4763263005/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

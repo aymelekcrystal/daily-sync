@@ -1,6 +1,6 @@
 {
  "id": "workable:scalepex:5D5BB16506",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:scalepex:5D5BB16506",
   "ats": "workable",
@@ -25,169 +25,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:26:06.293Z",
+   "note": "4 model calls"
   }
  ],
- "analysis": {
-  "company": "Scalepex",
-  "title": "Senior Software Development Engineer in Test (SDET) - Remote",
-  "domain": "digital healthcare technology",
-  "tools": [
-   "AWS",
-   "Azure",
-   "GCP",
-   "Docker"
-  ],
-  "must": [
-   "API testing",
-   "UI automation",
-   "test automation frameworks",
-   "functional testing",
-   "regression testing",
-   "integration testing",
-   "performance testing",
-   "QA methodologies",
-   "SDLC",
-   "cloud platforms",
-   "programming or scripting language"
-  ],
-  "nice": [
-   "HL7 FHIR standards",
-   "RESTful APIs",
-   "CI/CD pipelines",
-   "DevOps practices",
-   "Docker",
-   "containerized environments",
-   "security and compliance testing",
-   "Agile/Scrum methodologies",
-   "object-oriented programming"
-  ],
-  "requirements": [
-   "3+ years of experience in software quality assurance and test automation.",
-   "Strong hands-on experience with automated API and UI testing.",
-   "Experience building and maintaining test automation frameworks.",
-   "Knowledge of functional, regression, integration, and performance testing.",
-   "Strong understanding of QA methodologies and SDLC best practices.",
-   "Proficiency in at least one programming or scripting language.",
-   "Experience with cloud platforms such as AWS, Azure, or GCP.",
-   "Experience testing commercial web applications and complex data integrations.",
-   "Strong debugging, troubleshooting, and problem-solving skills.",
-   "Excellent communication skills and ability to collaborate with distributed teams.",
-   "Healthcare technology or EHR systems experience.",
-   "Familiarity with HL7 FHIR standards and RESTful APIs.",
-   "Experience with CI/CD pipelines and DevOps practices.",
-   "Knowledge of Docker and containerized environments.",
-   "Experience with security and compliance testing.",
-   "Familiarity with Agile/Scrum methodologies.",
-   "Understanding of object-oriented programming.",
-   "Bachelor's degree in Computer Science, Engineering, or equivalent experience."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "API testing and validation",
-    "terms": [
-     "automated API testing",
-     "Validate API functionality"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test automation frameworks",
-    "terms": [
-     "automated testing frameworks",
-     "test automation frameworks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "UI automation",
-    "terms": [
-     "UI automation",
-     "UI testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test types",
-    "terms": [
-     "regression testing",
-     "performance tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test planning and cases",
-    "terms": [
-     "test plans",
-     "test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD integration",
-    "terms": [
-     "Integrate automated testing into CI/CD pipelines"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect management",
-    "terms": [
-     "track software defects",
-     "troubleshoot"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "End-to-end coverage",
-    "terms": [
-     "end-to-end testing coverage"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cross-team collaboration",
-    "terms": [
-     "testable requirements",
-     "distributed teams"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Cloud platforms",
-    "terms": [
-     "cloud platforms"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Security and compliance testing",
-    "terms": [
-     "security and compliance testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Healthcare interoperability",
-    "terms": [
-     "HL7 FHIR APIs",
-     "electronic health record (EHR) data"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, and maintain automated testing frameworks",
-   "Create and execute functional, regression, integration, and performance tests",
-   "Develop comprehensive test plans, test cases, and automation strategies",
-   "Validate API functionality, data integrity, application performance, and reliability",
-   "Integrate automated testing into CI/CD pipelines",
-   "Ensure end-to-end testing coverage across multiple applications",
-   "Identify, troubleshoot, document, and track software defects",
-   "Collaborate with engineering teams, product owners, and stakeholders to define testable requirements",
-   "Partner with DevOps, engineering, and security teams to improve software quality and compliance",
-   "Evaluate and implement new testing tools and best practices"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_scalepex_5D5BB16506/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary repeats the verb \"tests\"",
+   "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }

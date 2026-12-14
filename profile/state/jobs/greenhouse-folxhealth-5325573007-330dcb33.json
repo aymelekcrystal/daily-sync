@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:folxhealth:5325573007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:folxhealth:5325573007",
   "ats": "greenhouse",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:23:29.315Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_folxhealth_5325573007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build and maintain Playwright and TypeScript automated tests...\" glues a test type onto a tool name (\"TypeScript automated tests\"), say what was tested instead",
+   "summary repeats the verb \"tests\""
+  ]
+ }
 }

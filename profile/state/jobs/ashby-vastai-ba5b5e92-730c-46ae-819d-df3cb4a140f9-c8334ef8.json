@@ -1,6 +1,6 @@
 {
  "id": "ashby:vastai:ba5b5e92-730c-46ae-819d-df3cb4a140f9",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:vastai:ba5b5e92-730c-46ae-819d-df3cb4a140f9",
   "ats": "ashby",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:23:08.237Z",
+   "note": "4 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_vastai_ba5b5e92-730c-46ae-819d-df3cb4a140f9/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"web applications and backend services\"), say it in her own words"
+  ]
+ }
 }

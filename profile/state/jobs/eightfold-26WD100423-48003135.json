@@ -1,6 +1,6 @@
 {
  "id": "eightfold:26WD100423",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "eightfold:26WD100423",
   "ats": "eightfold",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:08.667Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/eightfold_26WD100423/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary repeats the verb \"tests\""
+  ]
+ }
 }

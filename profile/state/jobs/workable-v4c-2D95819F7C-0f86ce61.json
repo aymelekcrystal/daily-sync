@@ -1,6 +1,6 @@
 {
  "id": "workable:v4c:2D95819F7C",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "workable:v4c:2D95819F7C",
   "ats": "workable",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T20:24:14.352Z",
+   "note": "the posting is closed"
   }
  ],
  "analysis": {
@@ -187,5 +192,13 @@
    "Partner with engineers to identify automation candidates"
   ]
  },
- "needsFull": true
+ "needsFull": true,
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/j/2D95819F7C",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
 }

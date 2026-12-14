@@ -1,6 +1,6 @@
 {
  "id": "breezy:fairsquare:d6422393598b",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "breezy:fairsquare:d6422393598b",
   "ats": "breezy",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:10.864Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_fairsquare_d6422393598b/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested an AI claims assistant by comparing model responses w...\" does not relate to the posting",
+   "summary copies words from the posting (\"and end to end testing\"), say it in her own words"
+  ]
+ }
 }

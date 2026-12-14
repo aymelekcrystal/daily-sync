@@ -1,6 +1,6 @@
 {
  "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
   "ats": "ashby",
@@ -26,6 +26,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:22.398Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_1x_fe350cca-d648-4c64-a054-be804bcd1729/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom intake assistant by comparing its answers...\" replace this bullet with one that shows a key posting requirement not covered yet: Environmental and standards testing (key words, natural wording allowed: thermal, vibration, electrical safety qualification), described as real QA work in your own words",
+   "posting items not shown: Environmental and standards testing"
+  ]
+ }
 }

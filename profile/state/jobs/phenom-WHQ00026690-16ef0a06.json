@@ -1,6 +1,6 @@
 {
  "id": "phenom:WHQ00026690",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:WHQ00026690",
   "ats": "phenom",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:25:29.958Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_WHQ00026690/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build and maintain a Playwright and TypeScript UI framework ...\" does not relate to the posting",
+   "Allstate: \"Built evaluation datasets of coverage and claim questions an...\" does not relate to the posting",
+   "summary does not reflect what the posting asks for, bring in: application performance testing, SQL"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.duke.edu:1458354500",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:careers.duke.edu:1458354500",
   "ats": "successfactors",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:25:51.686Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_careers_duke_edu_1458354500/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Diagnose flaky automated tests by reviewing traces, timing, ...\" replace this bullet with one that shows a key posting requirement not covered yet: Epic EHR system experience (key words, natural wording allowed: Build experience), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: automated test cases",
+   "posting items not shown: Epic EHR system experience"
+  ]
+ }
 }

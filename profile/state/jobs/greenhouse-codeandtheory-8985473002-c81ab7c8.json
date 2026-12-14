@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:codeandtheory:8985473002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:codeandtheory:8985473002",
   "ats": "greenhouse",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:39.142Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_codeandtheory_8985473002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested quote and claims pages for WCAG accessibility standar...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

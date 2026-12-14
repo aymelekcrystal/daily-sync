@@ -1,6 +1,6 @@
 {
  "id": "icims:183747",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "icims:183747",
   "ats": "icims",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T20:20:59.463Z",
+   "note": "the posting is closed"
   }
- ]
+ ],
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-peraton.icims.com/jobs/183747/senior-test-automation-engineer/job?in_iframe=1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
 }
