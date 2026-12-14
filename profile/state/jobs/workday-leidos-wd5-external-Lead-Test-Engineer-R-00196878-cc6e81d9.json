@@ -1,6 +1,6 @@
 {
  "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
   "ats": "workday",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-14T02:27:09.489Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T02:27:48.129Z"
   }
  ],
  "tailor": {
@@ -50,5 +54,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797215267.975239"
  }
 }

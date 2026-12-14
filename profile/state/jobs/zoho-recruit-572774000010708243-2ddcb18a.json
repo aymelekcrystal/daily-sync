@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:572774000010708243",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "zoho_recruit:572774000010708243",
   "ats": "zoho_recruit",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-14T02:27:09.489Z",
    "note": "manual: the form asks for the code in a picture"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T02:27:50.279Z"
   }
  ],
  "tailor": {
@@ -554,5 +558,9 @@
    }
   ],
   "manual": "the form asks for the code in a picture"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797215270.120929"
  }
 }

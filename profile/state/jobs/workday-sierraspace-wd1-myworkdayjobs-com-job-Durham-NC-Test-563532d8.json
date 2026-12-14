@@ -1,6 +1,6 @@
 {
  "id": "workday:sierraspace.wd1.myworkdayjobs.com/job/Durham-NC/Test-Engineer-II_R26366",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:sierraspace.wd1.myworkdayjobs.com/job/Durham-NC/Test-Engineer-II_R26366",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T02:27:09.489Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T02:27:48.462Z"
   }
  ],
  "tailor": {
@@ -56,5 +60,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797215268.326959"
  }
 }

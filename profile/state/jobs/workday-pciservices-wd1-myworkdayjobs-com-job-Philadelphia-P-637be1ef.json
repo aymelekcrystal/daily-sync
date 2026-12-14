@@ -1,6 +1,6 @@
 {
  "id": "workday:pciservices.wd1.myworkdayjobs.com/job/Philadelphia-PA-USA/Enterprise-Applications-Test-Manager_JR120642",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:pciservices.wd1.myworkdayjobs.com/job/Philadelphia-PA-USA/Enterprise-Applications-Test-Manager_JR120642",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T02:27:09.489Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T02:27:48.299Z"
   }
  ],
  "tailor": {
@@ -54,5 +58,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797215268.158819"
  }
 }
