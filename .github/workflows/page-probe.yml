@@ -16,10 +16,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
+      - if: inputs.url == 'fit'
+        run: npm install -g @anthropic-ai/claude-code@2.1.337 && claude --version
       - env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.url == 'fit' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           URL: ${{ inputs.url }}
           TEXTS: ${{ inputs.texts }}
         run: |
           IFS='|' read -ra T <<< "$TEXTS"
           # url "survey": rehearse the prepare step on waiting jobs (texts = filter | max); nothing is saved or sent
+          # url "fit": rehearse the fit check on waiting reviews (texts = extra job ids); nothing is saved or deleted
+          if [ "$URL" = "fit" ]; then npx tsx scripts/fit-dry.ts "${T[@]}"; exit; fi
           if [ "$URL" = "survey" ]; then npx tsx scripts/form-survey.ts "${T[@]}"; else npx tsx scripts/page-probe.ts "$URL" "${T[@]}"; fi

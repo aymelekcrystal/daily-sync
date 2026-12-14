@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../engine/core/config.js";
 import { JobStore } from "../engine/core/store.js";
-import { expireStep, moveOldStep, pollStep, postStep, recheckStep } from "../engine/steps/review.js";
+import { expireStep, fitReviewStep, moveOldStep, pollStep, postStep, recheckStep } from "../engine/steps/review.js";
 import type { Slack, SlackMessage } from "../engine/slack/client.js";
 import { root } from "./helpers.js";
 
@@ -171,5 +171,44 @@ describe("move old reviews", () => {
     const later = new Date(posted + 20 * 86_400_000);
     expect(await moveOldStep(withOld(c0), store, slackWith([{ name: "eyes", users: [ME], count: 1 }]).s, later)).toBe(0);
     expect(await moveOldStep(c0, store, slackWith().s, later)).toBe(0);
+  });
+});
+
+describe("fit check of waiting reviews", () => {
+  const llm = (answer: string) => ({ name: "fake", usage: { calls: 0, inputTokens: 0, outputTokens: 0 }, prompts: [] as string[], async text(p: string) { this.prompts.push(p); return answer; } });
+  const slackWith = (reactions: SlackMessage["reactions"] = []) => {
+    const removed: string[] = [];
+    const s = {
+      message: async () => ({ ts: "100.1", reactions }),
+      replies: async () => [{ ts: "100.1", user: "BOT", text: "root" }],
+      removeThread: async (c: string, ts: string) => { removed.push(`${c}/${ts}`); },
+    } as unknown as Slack;
+    return { s, removed };
+  };
+  const withResume = (c: ReturnType<typeof setup>["cfg"]) => (copyFileSync(join(root, "profile/base_resume.txt"), join(c.profileDir, "base_resume.txt")), c);
+  it("deletes a waiting review that does not fit, once, and keeps the verdict", async () => {
+    const { cfg, store } = setup();
+    const f = slackWith();
+    const m = llm('{"verdicts":[{"id":"g:a:1","fit":false,"why":"self-driving vehicle testing"}]}');
+    expect(await fitReviewStep(withResume(cfg), store, f.s, m)).toEqual({ judged: 1, closed: 1 });
+    expect(f.removed).toEqual(["C0APP/100.1"]);
+    const r = store.get("g:a:1")!;
+    expect(r.state).toBe("skipped");
+    expect(r.fit?.ok).toBe(false);
+    expect(r.history.at(-1)?.note).toMatch(/does not fit your background/);
+    expect(await fitReviewStep(cfg, store, f.s, m)).toEqual({ judged: 0, closed: 0 });
+    expect(m.prompts).toHaveLength(1);
+  });
+  it("keeps a review that fits, one she reacted to, and everything when the call fails", async () => {
+    const a = setup();
+    expect(await fitReviewStep(withResume(a.cfg), a.store, slackWith().s, llm('{"verdicts":[{"id":"g:a:1","fit":true,"why":"web QA"}]}'))).toEqual({ judged: 1, closed: 0 });
+    expect(a.store.get("g:a:1")!.state).toBe("posted");
+    const b = setup();
+    const f = slackWith([{ name: "eyes", users: [ME], count: 1 }]);
+    expect(await fitReviewStep(withResume(b.cfg), b.store, f.s, llm('{"verdicts":[{"id":"g:a:1","fit":false,"why":"x"}]}'))).toEqual({ judged: 1, closed: 0 });
+    expect(f.removed).toEqual([]);
+    const c = setup();
+    expect(await fitReviewStep(withResume(c.cfg), c.store, slackWith().s, llm("no json"))).toEqual({ judged: 0, closed: 0 });
+    expect(c.store.get("g:a:1")!.fit).toBeUndefined();
   });
 });

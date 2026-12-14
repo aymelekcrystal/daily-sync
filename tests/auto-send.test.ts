@@ -17,6 +17,7 @@ function rec(problems: string[], items: object[], extra: object = {}) {
   r.state = "posted";
   r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: !problems.length, problems };
   r.form = { ats: "greenhouse", url: job.url, fieldsHash: "", questions: [], items: items as never, ...extra };
+  r.fit = { ok: true, why: "software QA", at: "2026-12-14T00:00:00Z" };
   return r;
 }
 
@@ -38,6 +39,14 @@ describe("automatic sending: which applications qualify", () => {
     expect(autoOk(rec([], [item({})], { url: "https://join.com/companies/x/1/apply/authentication" }), 0)).toBe(false);
     expect(autoOk(rec([], [item({ label: "Full Name" })]), 0)).toBe(true);
   });
+  it("never sends by itself without a fit verdict, or when the posting does not fit her background", () => {
+    const none = rec([], [item({})]);
+    delete none.fit;
+    expect(autoOk(none, 0)).toBe(false);
+    const no = rec([], [item({})]);
+    no.fit = { ok: false, why: "self-driving vehicle testing, 5+ years required", at: "" };
+    expect(autoOk(no, 0)).toBe(false);
+  });
 });
 
 describe("automatic sending: switch and trial cap in queue.json", () => {
@@ -52,6 +61,7 @@ describe("automatic sending: switch and trial cap in queue.json", () => {
       for (const st of ["tailored", "prepared", "posted"] as const) store.move(r, st);
       r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: true, problems: [] };
       r.form = { ats: "greenhouse", url: `${job.url}${i}`, fieldsHash: "", questions: [], items: [item({})] as never };
+      r.fit = { ok: true, why: "software QA", at: "" };
       store.save(r);
     }
     const read = () => JSON.parse(readFileSync(join(tmp, "profile/state/queue.json"), "utf8"));
