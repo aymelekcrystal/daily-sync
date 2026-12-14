@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:156977000027288302",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:156977000027288302",
   "ats": "zoho_recruit",
@@ -25,159 +25,29 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T22:27:44.175Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "Shuru Technologies Private Limited",
-  "title": "Software Development Engineer in Test",
-  "domain": "AI, Product and Technology Engineering",
-  "tools": [
-   "Rest Assured",
-   "Java",
-   "Playwright",
-   "TypeScript",
-   "K6",
-   "Kase",
-   "Jira"
-  ],
-  "must": [
-   "API automation",
-   "Rest Assured",
-   "Playwright",
-   "TypeScript",
-   "Java",
-   "K6",
-   "performance testing",
-   "web automation",
-   "mobile automation",
-   "API testing",
-   "CI/CD pipelines",
-   "Kase",
-   "Jira",
-   "test strategies"
-  ],
-  "nice": [],
-  "requirements": [
-   "Strong hands-on experience in API automation using Rest Assured and Java - mandatory.",
-   "Strong experience with Playwright and TypeScript -mandatory.",
-   "Experience in either web automation or mobile automation- mandatory.",
-   "Hands-on experience with K6 for performance testing- mandatory.",
-   "Good understanding of API testing, HTTP protocols, authentication, databases, and distributed systems.",
-   "Experience with Kase or similar test management platforms.",
-   "Experience using Jira for project and defect tracking.",
-   "Strong programming, debugging, and problem-solving skills.",
-   "Experience working with CI/CD pipelines and modern engineering practices.",
-   "Ability to design test strategies independently and automation approaches."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "API automation frameworks",
-    "terms": [
-     "API automation frameworks",
-     "Rest Assured"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Playwright automation",
-    "terms": [
-     "Playwright",
-     "TypeScript"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Web or mobile automation testing",
-    "terms": [
-     "automation testing",
-     "web or mobile applications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, integration, regression and end-to-end suites",
-    "terms": [
-     "test suites",
-     "regression",
-     "end-to-end"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance and load testing",
-    "terms": [
-     "performance and load testing",
-     "K6"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Backend and API validation",
-    "terms": [
-     "Validate APIs",
-     "backend services",
-     "databases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD test integration",
-    "terms": [
-     "CI/CD pipelines",
-     "test coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Debugging and root-cause analysis",
-    "terms": [
-     "Debug failures",
-     "root-cause analysis"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test management and defect tracking",
-    "terms": [
-     "Kase",
-     "Jira"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test strategy and quality risks",
-    "terms": [
-     "quality risks",
-     "test strategies"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Production-quality automation code",
-    "terms": [
-     "production-quality automation code"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design and maintain scalable API automation frameworks",
-   "Build and maintain automation using Playwright with TypeScript",
-   "Perform automation testing for at least one of web or mobile applications",
-   "Create comprehensive functional, integration, regression, and end-to-end test suites",
-   "Perform performance and load testing using K6",
-   "Validate APIs, backend services, databases, integrations, and distributed workflows",
-   "Integrate automated tests into CI/CD pipelines",
-   "Manage test cases and execution using Kase",
-   "Debug failures, perform root-cause analysis"
-  ]
- },
- "needsFull": true,
  "fit": {
   "ok": true,
   "why": "Hands-on SDET work with Rest Assured, Playwright and TypeScript; K6 is a learnable tool.",
   "at": "2026-12-14T22:15:16.834Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_156977000027288302/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote test scaffolding, assertions and data builders with Gi...\" does not relate to the posting",
+   "Teladoc: \"Evaluate an AI symptom intake assistant by writing prompt te...\" replace this bullet with one that shows a key posting requirement not covered yet: Web or mobile automation testing (key words, natural wording allowed: automation testing, web or mobile applications), described as real QA work in your own words",
+   "Allstate: \"Designed end to end and integration test suites for claim in...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary copies words from the posting (\"with developers and product teams\"), say it in her own words",
+   "posting items not shown: Web or mobile automation testing"
+  ]
  }
 }

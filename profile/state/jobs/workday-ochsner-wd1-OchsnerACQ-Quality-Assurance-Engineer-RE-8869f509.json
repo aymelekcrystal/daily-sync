@@ -1,6 +1,6 @@
 {
  "id": "workday:ochsner|wd1|OchsnerACQ:Quality-Assurance-Engineer_REQ_00272563-2",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:ochsner|wd1|OchsnerACQ:Quality-Assurance-Engineer_REQ_00272563-2",
   "ats": "workday",
@@ -24,163 +24,23 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T22:26:30.813Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Ochsner",
-  "title": "Quality Assurance Engineer",
-  "domain": "agentic conversational AI platform",
-  "tools": [
-   "DeepEval"
-  ],
-  "must": [
-   "DeepEval",
-   "conversational AI testing",
-   "quality assurance",
-   "testing methodologies",
-   "defect-tracking tools",
-   "fallback handling",
-   "escalation logic",
-   "intent accuracy",
-   "API/integration testing",
-   "software development lifecycle",
-   "test cases",
-   "test plans",
-   "automated test scripts",
-   "integration testing"
-  ],
-  "nice": [
-   "AI/machine learning",
-   "natural language processing",
-   "chatbot testing"
-  ],
-  "requirements": [
-   "Required - 3 years Software; quality assurance and testing methodologies; and defect-tracking tools. Requires conversational AI testing experience (intent accuracy, fallback handling, escalation logic)",
-   "Preferred - Familiarity with AI/machine learning and natural language processing concepts, particularly for conversational AI or chatbot testing.",
-   "Understanding of the software development lifecycle and API/integration testing.",
-   "Ability to design and execute detailed test cases across multiple scenarios.",
-   "Strong attention to detail and quality standards.",
-   "Ability to collaborate and communicate effectively with engineers and product teams to resolve defects.",
-   "Documentation and reporting of test outcomes.",
-   "Ability to balance speed of testing with thoroughness and accuracy while maintaining consistency and discipline in the testing process."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Evaluation infrastructure ownership",
-    "terms": [
-     "evaluation infrastructure",
-     "automated evaluation platform"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated evaluation suites and judges",
-    "terms": [
-     "DeepEval test suites",
-     "LLM-as-judge evaluators"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and evaluation rubrics",
-    "terms": [
-     "test plans",
-     "evaluation rubrics"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test strategies for conversation quality",
-    "terms": [
-     "test strategies",
-     "conversation flow accuracy"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case design and execution",
-    "terms": [
-     "test cases",
-     "edge cases",
-     "failure points"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated test scripts and frameworks",
-    "terms": [
-     "automated test scripts",
-     "frameworks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect tracking through resolution",
-    "terms": [
-     "defects",
-     "confirm fixes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Conversational AI testing experience",
-    "terms": [
-     "conversational AI testing",
-     "intent accuracy",
-     "fallback handling",
-     "escalation logic"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "API and integration testing",
-    "terms": [
-     "API/integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Misuse testing for compliance risk",
-    "terms": [
-     "as misused",
-     "compliance risk"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test documentation and release reporting",
-    "terms": [
-     "test documentation",
-     "release readiness"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Manual and exploratory QA",
-    "terms": [
-     "exploratory QA",
-     "manual testing"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Owns the automated evaluation platform",
-   "Develops and implements quality standards",
-   "Defines functional and non-functional test strategies",
-   "Designs and executes test cases",
-   "Builds and maintains automated test scripts and frameworks",
-   "Identifies, documents, and tracks defects through resolution",
-   "Maintains test documentation and reports on quality assurance activities",
-   "Tests the product both as intended and as misused"
-  ]
- },
- "needsFull": true,
  "fit": {
   "ok": true,
   "why": "Conversational AI testing and automation; matches her AI testing background",
   "at": "2026-12-14T22:15:16.834Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_ochsner_wd1_OchsnerACQ_Quality-Assurance-Engineer_REQ_00272563-2/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

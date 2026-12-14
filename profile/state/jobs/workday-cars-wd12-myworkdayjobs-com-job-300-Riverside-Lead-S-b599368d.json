@@ -1,6 +1,6 @@
 {
  "id": "workday:cars.wd12.myworkdayjobs.com/job/300-Riverside/Lead-Software-Quality-Test-Engineer--Playwright-_JR11360",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:cars.wd12.myworkdayjobs.com/job/300-Riverside/Lead-Software-Quality-Test-Engineer--Playwright-_JR11360",
   "ats": "workday",
@@ -26,140 +26,25 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T22:26:18.809Z",
+   "note": "3 model calls"
   }
  ],
- "analysis": {
-  "company": "Cars.com LLC",
-  "title": "Lead Software Quality Test Engineer (Playwright)",
-  "domain": "automotive commerce, Dealer Inspire platform",
-  "tools": [
-   "Playwright",
-   "Dealer Inspire"
-  ],
-  "must": [
-   "Playwright",
-   "test automation",
-   "regression tests",
-   "functional tests",
-   "integration tests",
-   "system-wide testing",
-   "security tests",
-   "performance tests",
-   "test cases",
-   "debugging code"
-  ],
-  "nice": [
-   "building mock services",
-   "testing integrations"
-  ],
-  "requirements": [
-   "In-depth knowledge in testing web-based applications at the web service and UI layers using Playwright.",
-   "Minimum 8+ years experience as a Software Engineer, Software Engineer in Test or related functions",
-   "Testing may be required with or without a functioning user interface; testing integrations, performance, and building mock services a plus",
-   "Advanced knowledge of debugging code and software development languages and testing tools",
-   "Strong attention to detail, debugging code, excellent software troubleshooting skills",
-   "Ability to collect and analyze data and test results to report on results, coverage and conclusions",
-   "Excellent mentoring and communica",
-   "Experience being a technical leader and influencing stakeholders across design, engineering, and technology, both within your own organization and across an enterprise",
-   "This function will require an individual with excellent programming and technical skills, ability to establish new practices, and ability to coach and train others to integrate software testing in the current software engineering environment"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Automation strategy and testing solutions",
-    "terms": [
-     "automation strategies",
-     "testing solutions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression suites for new and existing code",
-    "terms": [
-     "regression suites",
-     "new code"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, integration and performance automation",
-    "terms": [
-     "automation scripts",
-     "performance tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Security and system-wide testing",
-    "terms": [
-     "security tests",
-     "system-wide testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Web UI and web service testing with Playwright",
-    "terms": [
-     "Playwright",
-     "web service and UI layers"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing code as it is being built",
-    "terms": [
-     "testing code as it's being built"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Mentoring and leading SDETs",
-    "terms": [
-     "mentor and lead other SDET(s)"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test coverage measurement and reporting",
-    "terms": [
-     "test coverage",
-     "reporting of results"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing best practices across the SDLC",
-    "terms": [
-     "software testing best practices",
-     "software development lifecycle (SDLC)"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Collaboration with engineers and product managers",
-    "terms": [
-     "Collaborate with engineers and product managers"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Develop automation strategies and testing solutions",
-   "Develop and implement automated testing strategies for software products",
-   "Design and execution of automation scripts across functional, integrational and performance tests",
-   "Evaluate software functionality and design and execute test cases that exercise code under development",
-   "Mentor and lead other SDET(s) in the team",
-   "Lead the establishing of process, practices and tools of software testing/automation",
-   "Finalize and document test practices, educating the project teams they work with",
-   "Understand test coverage achieved and measure on metrics for the communication and reporting of results",
-   "Run test programs to ensure that testing protocols evaluate the software correctly"
-  ]
- },
- "needsFull": true,
  "fit": {
   "ok": true,
   "why": "Hands-on Playwright SDET lead; 8+ years acceptable; remote",
   "at": "2026-12-14T22:15:16.834Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_cars_wd12_myworkdayjobs_com_job_300-Riverside_Lead-Software-Quality-Test-Engineer--Playwright-_JR11360/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"lead software quality test engineer\"), say it in her own words"
+  ]
  }
 }
