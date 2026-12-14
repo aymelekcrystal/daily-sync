@@ -73,6 +73,7 @@ export function fitPrompt(background: string, t: Taste, cs: FitCandidate[]): str
     "Decide only from what the posting says. Never guess ('likely', 'probably'): when the posting does not say, it is FIT.",
     "A plain software QA/test posting is FIT even if it shares a word with a skipped one. Senior titles are fine when the work is software testing.",
     "Mobile, web, desktop, API, data/ETL, accessibility, performance and manual testing of software are all her kind of work; a domain or tool listed as preferred / nice to have is fine.",
+    "Her resume shows web, mobile (iOS/Android), API and database testing. Judge the job itself, not the company's product: software QA at a hardware or medical company is FIT unless the job tests the physical product.",
     "",
     "POSTINGS:",
     ...cs.map((c) => `=== [${c.id}] ${c.title} · ${c.company} · ${c.location}\n${c.text}`),
