@@ -21,7 +21,7 @@ import { otherProfession } from "../pick/pick.js";
 import { normCompany } from "../pick/normalize.js";
 import { experienceScore } from "../pick/years.js";
 import { herSkip, tasteFrom } from "../pick/taste.js";
-import { backgroundOf, candidateOf, FIT_NOTE, judgeFit } from "../pick/fit.js";
+import { backgroundOf, candidateOf, FIT_NOTE, judged, judgeFit } from "../pick/fit.js";
 import type { Llm } from "../llm/llm.js";
 import { shotPath } from "./prepare.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
@@ -458,7 +458,7 @@ export async function fitReviewStep(cfg: Config, store: JobStore, slack: Slack, 
   const now = o.now ?? new Date();
   const s = slackCfg(cfg);
   if (!llm) return { judged: 0, closed: 0 };
-  const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied), ...store.inState("picked")].filter((r) => !r.fit).slice(0, o.max ?? 200);
+  const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied), ...store.inState("picked")].filter((r) => !judged(r)).slice(0, o.max ?? 200);
   if (!waiting.length) return { judged: 0, closed: 0 };
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
   const { verdicts, errors } = await judgeFit(llm, background, tasteFrom(store.all()), waiting.map((r) => candidateOf(r.job, r.description)), "write", now);

@@ -12,13 +12,24 @@ import type { JobRecord } from "../core/types.js";
 import { json, type Llm, type Tier } from "../llm/llm.js";
 import type { Taste, TasteExample } from "./taste.js";
 
-export const BATCH = 10;
-const REQ_CHARS = 1400;
+export const BATCH = 8;
+/** Raised whenever the rules below change: waiting reviews judged by older rules are judged again (once). */
+export const FIT_VERSION = 2;
+/** Below this much posting text there is nothing to judge: the posting is kept but never sent by itself. */
+export const THIN_CHARS = 300;
+const HEAD_CHARS = 900;
+const REQ_CHARS = 2600;
+const SIGNAL_CHARS = 900;
+const WHOLE_CHARS = HEAD_CHARS + REQ_CHARS + SIGNAL_CHARS;
 
 export interface FitVerdict {
   ok: boolean;
   why: string;
   at: string;
+  /** Rules version that gave this verdict. */
+  v?: number;
+  /** The posting had too little text to judge: kept for her to look at, never sent by itself. */
+  thin?: boolean;
 }
 
 export interface FitCandidate {
@@ -29,17 +40,45 @@ export interface FitCandidate {
   text: string;
 }
 
-const HEAD = /^(?:#+\s*)?[^\n]{0,60}\b(requirements?|qualifications?|you have|you bring|what you.?ll need|what we.?re looking for|must.?haves?|skills|experience|about you|who you are|ideal candidate)\b[^\n]{0,40}$/im;
+// Where the requirements start. Postings often arrive as one long line, so this is searched in running text, not
+// only in headings; a strong phrase wins over the first loose one.
+const REQ_STRONG = /\b(?:minimum|required|basic|essential)\s+(?:qualifications?|requirements?|skills|experience)\b|\b(?:qualifications?|requirements?)\s*:|\bwhat (?:you.?ll|you will|you) (?:need|bring)\b|\bmust.?haves?\b|\bwhat we.?re looking for\b|\bwho you are\b|\babout you\b|\byou have\b/i;
+const REQ_LOOSE = /\b(?:qualifications?|requirements?|ideal candidate|skills (?:and|&) experience|experience (?:and|&) skills)\b/i;
+// Sentences that decide a verdict wherever they stand: years, clearance, citizenship, language, place of work, management.
+const SIGNAL = /\b\d{1,2}\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(?:or more\s+)?(?:years?|yrs)\b|clearance|ts\/sci|top secret|public trust|citizen|sponsor|bilingual|fluen|proficien\w* in (?!the\b)|\blanguages?\s*:|on-?site|hybrid|in[- ]office|relocat|time ?zone|\bCET\b|must (?:reside|live|be (?:located|based))|based in|\blocation\s*:|direct reports|people manage|managing (?:a )?teams?|certification (?:is )?required|must (?:have|possess|hold)/i;
 
-/** The requirements part of a posting (where the years and domain are), else what follows the company intro. */
-export function requirementsOf(desc: string, n = REQ_CHARS): string {
-  const d = desc.replace(/\r/g, "");
-  const m = HEAD.exec(d);
-  const from = m ? m.index : Math.min(d.length, Math.floor(d.length / 3));
-  const req = d.slice(from, from + n);
-  // the role summary (first lines after the intro) says what the job IS; keep a little of it too
-  const intro = d.slice(0, 500);
-  return `${intro}\n…\n${req}`.replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+function at(d: string, re: RegExp, from: number): number {
+  const m = re.exec(d.slice(from));
+  return m ? from + m.index : -1;
+}
+
+/**
+ * What the model reads of a posting. A short posting is read whole. Of a long one: its opening (what the job is),
+ * the requirements part, and every other sentence that states years, clearance, citizenship, language, place of work
+ * or management, wherever it stands. (Review 2026-12-14: the first version read 1,400 characters from the first line
+ * that held a word like "experience"; minimum qualifications, "Location: Hannover - Germany", "Languages: Russian"
+ * and "5+ years of management experience" were outside it in 180 of 189 postings.)
+ */
+export function requirementsOf(desc: string): string {
+  const d = desc.replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+  if (d.length <= WHOLE_CHARS) return d;
+  const head = d.slice(0, HEAD_CHARS);
+  let from = at(d, REQ_STRONG, 300);
+  if (from < 0) from = at(d, REQ_LOOSE, 300);
+  if (from < 0) from = Math.floor(d.length / 3);
+  from = Math.max(from, HEAD_CHARS);
+  const req = d.slice(from, from + REQ_CHARS);
+  const rest = `${d.slice(HEAD_CHARS, from)}\n${d.slice(from + REQ_CHARS)}`;
+  const seen = new Set<string>();
+  let signals = "";
+  for (const s of rest.split(/\n|(?<=[.;!?•·])\s+/)) {
+    const t = s.trim().slice(0, 220);
+    if (t.length < 12 || !SIGNAL.test(t) || seen.has(t)) continue;
+    seen.add(t);
+    if (signals.length + t.length > SIGNAL_CHARS) break;
+    signals += `${t}\n`;
+  }
+  return [head, "…", req, ...(signals ? ["… (other lines of the posting)", signals.trim()] : [])].join("\n");
 }
 
 export function candidateOf(j: { id: string; title: string; company: string; location?: string }, desc: string): FitCandidate {
@@ -58,21 +97,26 @@ export function fitPrompt(background: string, t: Taste, cs: FitCandidate[]): str
     "Postings she SKIPPED herself (not interested):",
     ex(t.skipped),
     "",
-    "Postings she APPLIED to herself:",
+    "Postings she chose to apply to herself:",
     ex(t.sent),
     "",
     "Say FIT only when a hiring manager would see her as a realistic candidate AND the work is the kind she wants:",
     "software QA / test automation / SDET / manual or functional testing of software, web, mobile, API or data, and AI evaluation or AI testing work.",
+    "She lives in North Carolina, USA, and works in English: a remote job open to the US, or an office anywhere in the US, is fine.",
     "Say NO when any of these holds:",
     "- the core work is testing physical things: vehicles, autonomous vehicles, aircraft, robots, embedded/firmware, electronics, hardware, chips, medical devices, manufacturing, construction/MEP, labs;",
-    "- the posting REQUIRES hands-on experience in a domain or tool she does not have (e.g. '5+ years of vehicle testing', 'HIL/SIL', 'GxP/CSV validation', 'SAP/Salesforce/Guidewire testing expert', 'PLC'), not just 'nice to have';",
-    "- the job is mainly something else: people manager / head / director, business or data analyst, product or project manager, developer with a little testing, sysadmin, IT support, sales, quality auditor (ISO, manufacturing QA), call-center QA;",
+    "- the posting REQUIRES hands-on experience in a domain or tool she does not have (e.g. '5+ years of vehicle testing', 'HIL/SIL', 'GxP/CSV validation', 'SAP/Salesforce/Guidewire testing expert', 'PLC', 'LoadRunner', games QA, healthcare claims), not just 'nice to have';",
+    "- the job is mainly something else: people manager / head / director, business or data analyst, product or project manager, developer or platform/infrastructure engineer with a little testing, sysadmin, IT support, sales, quality auditor (ISO, manufacturing QA), call-center QA, penetration testing / red team, content review, data labeling, broadcast or operations monitoring;",
+    "- it REQUIRES years of people-management experience (e.g. '5+ years of management experience'). Mentoring, or leading a small QA team hands-on, is fine;",
     "- it requires an ACTIVE security clearance now (Secret, Top Secret, TS/SCI). She is a US citizen without a clearance: citizenship, Public Trust or 'able to obtain a clearance' are fine;",
     "- the required minimum is 10 or more years (she has 7+; 8 or 9 years is fine);",
+    "- the job is outside the United States: an office in another country, or remote but tied to another country or to European/Asian working hours. 'Remote worldwide' and US + Canada are fine;",
+    "- it requires a language other than English (e.g. 'Languages: Russian and English', bilingual French);",
     "- it clearly matches the kind of postings she skipped.",
-    "Decide only from what the posting says. Never guess ('likely', 'probably'): when the posting does not say, it is FIT.",
-    "A plain software QA/test posting is FIT even if it shares a word with a skipped one. Senior titles are fine when the work is software testing.",
-    "Mobile, web, desktop, API, data/ETL, accessibility, performance and manual testing of software are all her kind of work; a domain or tool listed as preferred / nice to have is fine.",
+    "Decide only from what the posting says, and read all of it: a requirement counts wherever it stands, also under '(other lines of the posting)'.",
+    "Something listed under preferred / nice to have / bonus / a plus never makes a NO. Never guess ('likely', 'probably'): when the posting does not say, it is FIT.",
+    "A plain software QA/test posting is FIT even if it shares a word with a skipped one. Senior, lead and staff titles are fine when the work is hands-on software testing.",
+    "Mobile, web, desktop, API, data/ETL, accessibility, performance and manual testing of software are all her kind of work. A general-purpose test tool or language she can pick up (C#, Cypress, UFT, k6, JMeter) is not a missing domain.",
     "Her resume shows web, mobile (iOS/Android), API and database testing. Judge the job itself, not the company's product: software QA at a hardware or medical company is FIT unless the job tests the physical product.",
     "",
     "POSTINGS:",
@@ -89,33 +133,43 @@ export function backgroundOf(baseResume: string): string {
 }
 
 /**
- * Judge postings in batches. Returns a verdict per id the model answered; ids it skipped or batches that failed are
- * missing (the caller decides: picking keeps them, automatic sending does not send them).
+ * Judge postings in batches. Returns a verdict per id the model answered. Ids it left out and batches that failed
+ * are asked once more; what is still missing has no verdict (the caller decides: picking keeps those postings,
+ * automatic sending does not send them). A posting with almost no text is not asked about: it is kept, marked thin.
  */
 export async function judgeFit(llm: Llm | undefined, background: string, t: Taste, cs: FitCandidate[], tier: Tier = "write", now = new Date()): Promise<{ verdicts: Map<string, FitVerdict>; errors: string[] }> {
   const verdicts = new Map<string, FitVerdict>();
-  const errors: string[] = [];
+  let errors: string[] = [];
   if (!llm || !cs.length) return { verdicts, errors };
-  for (let i = 0; i < cs.length; i += BATCH) {
-    const batch = cs.slice(i, i + BATCH);
-    const ids = new Set(batch.map((c) => c.id));
-    try {
-      const a = await json<{ verdicts?: { id?: unknown; fit?: unknown; why?: unknown }[] }>(llm, fitPrompt(background, t, batch), tier);
-      for (const v of a.verdicts ?? []) {
-        if (typeof v.id !== "string" || !ids.has(v.id) || typeof v.fit !== "boolean") continue;
-        verdicts.set(v.id, { ok: v.fit, why: String(v.why ?? "").slice(0, 120), at: now.toISOString() });
+  const at = now.toISOString();
+  for (const c of cs) if (c.text.length < THIN_CHARS) verdicts.set(c.id, { ok: true, why: "posting text too short to judge", at, v: FIT_VERSION, thin: true });
+  const ask = async (todo: FitCandidate[]) => {
+    for (let i = 0; i < todo.length; i += BATCH) {
+      const batch = todo.slice(i, i + BATCH);
+      const ids = new Set(batch.map((c) => c.id));
+      try {
+        const a = await json<{ verdicts?: { id?: unknown; fit?: unknown; why?: unknown }[] }>(llm, fitPrompt(background, t, batch), tier);
+        for (const v of a.verdicts ?? []) {
+          if (typeof v.id !== "string" || !ids.has(v.id) || typeof v.fit !== "boolean") continue;
+          verdicts.set(v.id, { ok: v.fit, why: String(v.why ?? "").slice(0, 120), at, v: FIT_VERSION });
+        }
+      } catch (e) {
+        errors.push((e as Error).message.slice(0, 120));
       }
-    } catch (e) {
-      errors.push((e as Error).message.slice(0, 120));
     }
+  };
+  const missing = () => cs.filter((c) => !verdicts.has(c.id));
+  await ask(missing());
+  if (missing().length) {
+    errors = [];
+    await ask(missing());
   }
   return { verdicts, errors };
 }
 
 export const FIT_NOTE = "does not fit your background";
 
-/** Waiting reviews and picked jobs that were never judged (posted before the check existed). */
-export function unjudged(records: JobRecord[]): JobRecord[] {
-  return records.filter((r) => !r.fit);
+/** Was this job judged by the current rules? (Older verdicts are judged again.) */
+export function judged(r: JobRecord): boolean {
+  return !!r.fit && r.fit.v === FIT_VERSION;
 }
-

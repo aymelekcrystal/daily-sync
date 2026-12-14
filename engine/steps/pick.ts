@@ -69,12 +69,12 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const taken: LedgerEntry[] = store.all().filter((r) => !(r.state === "skipped" && r.form?.closed)).map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
   const titleExclude = profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
   const titleExcludeAlways = profile.feed.titleExcludeAlways.map((p) => new RegExp(p, "i"));
-  // fit check (2026-12-14): twice as many candidates are taken, the model reads each posting's requirements against
+  // fit check (2026-12-14): three times as many candidates are taken (about half of a real sample did not fit), the model reads each posting's requirements against
   // her resume and her own skips/sends, and the ones that do not fit are dropped. A failed call keeps the posting.
   const taste = tasteFrom(store.all());
   const judging = !!o.llm;
   const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
-  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 2 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
+  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 3 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
   const fit = judging ? await judgeFit(o.llm, background, taste, r.picked.map((j) => candidateOf(j, feed.desc[j.id] ?? "")), "write", now) : { verdicts: new Map(), errors: [] as string[] };
   for (const e of fit.errors) log.warn("fit check failed for a batch: its postings are kept", { error: e });

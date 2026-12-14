@@ -186,8 +186,16 @@ describe("fit check of waiting reviews", () => {
     return { s, removed };
   };
   const withResume = (c: ReturnType<typeof setup>["cfg"]) => (copyFileSync(join(root, "profile/base_resume.txt"), join(c.profileDir, "base_resume.txt")), c);
+  // the posting needs real text: one with almost none is not judged (kept, marked thin)
+  const setupLong = () => {
+    const x = setup();
+    const r = x.store.get("g:a:1")!;
+    r.description = "We test self-driving vehicles on public roads and need a hands-on systems test engineer. ".repeat(5);
+    x.store.save(r);
+    return x;
+  };
   it("deletes a waiting review that does not fit, once, and keeps the verdict", async () => {
-    const { cfg, store } = setup();
+    const { cfg, store } = setupLong();
     const f = slackWith();
     const m = llm('{"verdicts":[{"id":"g:a:1","fit":false,"why":"self-driving vehicle testing"}]}');
     expect(await fitReviewStep(withResume(cfg), store, f.s, m)).toEqual({ judged: 1, closed: 1 });
@@ -200,14 +208,14 @@ describe("fit check of waiting reviews", () => {
     expect(m.prompts).toHaveLength(1);
   });
   it("keeps a review that fits, one she reacted to, and everything when the call fails", async () => {
-    const a = setup();
+    const a = setupLong();
     expect(await fitReviewStep(withResume(a.cfg), a.store, slackWith().s, llm('{"verdicts":[{"id":"g:a:1","fit":true,"why":"web QA"}]}'))).toEqual({ judged: 1, closed: 0 });
     expect(a.store.get("g:a:1")!.state).toBe("posted");
-    const b = setup();
+    const b = setupLong();
     const f = slackWith([{ name: "eyes", users: [ME], count: 1 }]);
     expect(await fitReviewStep(withResume(b.cfg), b.store, f.s, llm('{"verdicts":[{"id":"g:a:1","fit":false,"why":"x"}]}'))).toEqual({ judged: 1, closed: 0 });
     expect(f.removed).toEqual([]);
-    const c = setup();
+    const c = setupLong();
     expect(await fitReviewStep(withResume(c.cfg), c.store, slackWith().s, llm("no json"))).toEqual({ judged: 0, closed: 0 });
     expect(c.store.get("g:a:1")!.fit).toBeUndefined();
   });

@@ -24,6 +24,12 @@ export function herSkip(r: JobRecord): boolean {
   return note === "Atla" || note === "skipped by her";
 }
 
+/** Her own sends: submitted, not sent automatically, and not judged unfit. */
+export function herSend(r: JobRecord): boolean {
+  if (r.state !== "submitted" || r.fit?.ok === false) return false;
+  return !r.history.some((h) => /sent automatically/i.test(h.note ?? ""));
+}
+
 function gist(text: string, n = 300): string {
   return text.replace(/\s+/g, " ").trim().slice(0, n);
 }
@@ -33,6 +39,8 @@ const example = (r: JobRecord): TasteExample => ({ title: r.job.title, company: 
 export function tasteFrom(records: JobRecord[]): Taste {
   const newest = (a: JobRecord, b: JobRecord) => (b.history.at(-1)?.at ?? "").localeCompare(a.history.at(-1)?.at ?? "");
   const skipped = records.filter(herSkip).sort(newest).slice(0, MAX_EXAMPLES).map(example);
-  const sent = records.filter((r) => r.state === "submitted").sort(newest).slice(0, MAX_EXAMPLES).map(example);
+  // only what she sent herself: an application the system sent by itself says nothing about her taste
+  // (2026-12-14: the automatically sent AeroVect vehicle-test job was shown to the fit check as "she applied")
+  const sent = records.filter(herSend).sort(newest).slice(0, MAX_EXAMPLES).map(example);
   return { skipped, sent };
 }

@@ -45,6 +45,9 @@ describe("automatic sending: which applications qualify", () => {
     expect(autoOk(none, 0)).toBe(false);
     const no = rec([], [item({})]);
     no.fit = { ok: false, why: "self-driving vehicle testing, 5+ years required", at: "" };
+    const thin = rec([], [item({ label: "Full Name" })]);
+    thin.fit = { ok: true, why: "posting text too short to judge", at: "", thin: true };
+    expect(autoOk(thin, 0)).toBe(false);
     expect(autoOk(no, 0)).toBe(false);
   });
 });

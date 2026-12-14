@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import type { Llm } from "../engine/llm/llm.js";
-import { backgroundOf, BATCH, candidateOf, fitPrompt, judgeFit, requirementsOf } from "../engine/pick/fit.js";
+import { backgroundOf, BATCH, candidateOf, FIT_VERSION, fitPrompt, judged, judgeFit, requirementsOf } from "../engine/pick/fit.js";
+import { tasteFrom } from "../engine/pick/taste.js";
+import type { JobRecord } from "../engine/core/types.js";
 
 function fakeLlm(answers: (string | Error)[]): Llm & { prompts: string[] } {
   const prompts: string[] = [];
@@ -21,7 +23,8 @@ We are seeking a Systems Test Engineer to lead V&V of our self-driving vehicles.
 • Experience with DOORS, Jama`;
 
 const t = { skipped: [{ title: "MEP Quality Assurance Agent", company: "Budderfly", gist: "" }], sent: [{ title: "QA Engineer", company: "Tiled", gist: "" }] };
-const c = (id: string, title: string, desc = "") => candidateOf({ id, title, company: "Co", location: "Remote" }, desc);
+const LONG = "Plain software QA role testing web applications with Playwright, API tests in CI/CD. ".repeat(5);
+const c = (id: string, title: string, desc = LONG) => candidateOf({ id, title, company: "Co", location: "Remote" }, desc);
 
 describe("fit check: does the posting fit her background", () => {
   it("reads the requirements part of a posting, with the role summary", () => {
@@ -52,16 +55,67 @@ describe("fit check: does the posting fit her background", () => {
   });
   it("judges in batches, and a failed batch gives no verdicts (picking keeps those postings)", async () => {
     const cs = Array.from({ length: BATCH + 2 }, (_, i) => c(`j${i}`, "QA Engineer"));
-    const llm = fakeLlm([new Error("limit"), '{"verdicts":[{"id":"j10","fit":true,"why":"ok"},{"id":"j11","fit":"yes"}]}']);
+    const llm = fakeLlm([new Error("limit"), `{"verdicts":[{"id":"j${BATCH}","fit":true,"why":"ok"},{"id":"j${BATCH + 1}","fit":"yes"}]}`]);
     const v = await judgeFit(llm, "bg", t, cs);
-    expect(llm.prompts).toHaveLength(2);
-    expect(v.errors[0]).toMatch(/limit/);
-    expect([...v.verdicts.keys()]).toEqual(["j10"]); // "yes" is not a boolean: no verdict
+    expect(llm.prompts).toHaveLength(4); // two batches, then what is still missing is asked once more
+    expect([...v.verdicts.keys()]).toEqual([`j${BATCH}`]); // "yes" is not a boolean: no verdict
+    expect(v.verdicts.get(`j${BATCH}`)?.v).toBe(FIT_VERSION);
   });
   it("asks nothing without a model or candidates", async () => {
     expect((await judgeFit(undefined, "bg", t, [c("a", "QA")])).verdicts.size).toBe(0);
     const llm = fakeLlm(["{}"]);
     expect((await judgeFit(llm, "bg", t, [])).verdicts.size).toBe(0);
     expect(llm.prompts).toHaveLength(0);
+  });
+  it("asks once more for a batch that failed or an id the model left out", async () => {
+    const llm = fakeLlm(['{"verdicts":[{"id":"a","fit":true,"why":"ok"}]}', '{"verdicts":[{"id":"b","fit":false,"why":"vehicle testing"}]}']);
+    const v = await judgeFit(llm, "bg", t, [c("a", "QA"), c("b", "Test Engineer")]);
+    expect(v.verdicts.get("a")?.ok).toBe(true);
+    expect(v.verdicts.get("b")?.ok).toBe(false);
+    expect(llm.prompts[1]).not.toContain("[a]");
+    const failed = fakeLlm([new Error("limit"), '{"verdicts":[{"id":"a","fit":true,"why":"ok"},{"id":"b","fit":true,"why":"ok"}]}']);
+    const w = await judgeFit(failed, "bg", t, [c("a", "QA"), c("b", "QA")]);
+    expect(w.errors).toEqual([]);
+    expect(w.verdicts.size).toBe(2);
+  });
+  it("a posting with almost no text is kept but marked thin, without asking the model", async () => {
+    const llm = fakeLlm(["{}"]);
+    const v = await judgeFit(llm, "bg", t, [c("p", "QA/Test Engineer", "TIAG is hiring an experienced Software Test Automation Engineer...")]);
+    expect(v.verdicts.get("p")).toMatchObject({ ok: true, thin: true });
+    expect(llm.prompts).toHaveLength(0);
+  });
+  it("reads a long posting's requirements wherever they stand: location, language, clearance, management years", () => {
+    const filler = (w: string) => `${w} we build great software together and value every teammate. `.repeat(30);
+    const long = [
+      "Senior QA Automation Engineer. Experience the future of design with us.",
+      filler("Intro"),
+      "Location: Hannover - Germany",
+      filler("Duties"),
+      "Minimum Qualifications: 5+ years of management experience in Quality Engineering. Proficiency in Python.",
+      filler("Benefits"),
+      "Languages: Russian and English (working proficiency).",
+      "An active final Secret clearance on your start date.",
+      filler("Legal"),
+    ].join("\n");
+    const r = requirementsOf(long);
+    expect(r.length).toBeLessThan(5200);
+    for (const must of ["Experience the future", "Hannover - Germany", "5+ years of management experience", "Languages: Russian", "active final Secret clearance"]) expect(r).toContain(must);
+    expect(requirementsOf("short posting")).toBe("short posting");
+  });
+  it("the rules name what the first version missed", () => {
+    const p = fitPrompt("bg", t, [c("a", "QA")]);
+    for (const must of [/people-management experience/, /outside the United States/, /language other than English/, /North Carolina/, /penetration testing/]) expect(p).toMatch(must);
+  });
+  it("only her own sends are examples: not automatic sends, not jobs judged unfit", () => {
+    const rec = (id: string, note: string, fit?: boolean): JobRecord => ({ id, state: "submitted", job: { id, title: id, company: "Co", url: "u", location: "", posted: "" } as JobRecord["job"], description: "", history: [{ state: "posted", at: "1" }, { state: "submitted", at: "2", note }], ...(fit === undefined ? {} : { fit: { ok: fit, why: "", at: "" } }) });
+    const taste = tasteFrom([rec("hers", "sent by her (extension)"), rec("auto", "sent automatically (extension)"), rec("cloud", "sent automatically"), rec("unfit", "sent by her (extension)", false)]);
+    expect(taste.sent.map((x) => x.title)).toEqual(["hers"]);
+  });
+  it("a verdict from older rules counts as not judged", () => {
+    const r = { fit: { ok: true, why: "", at: "" } } as JobRecord;
+    expect(judged(r)).toBe(false);
+    r.fit!.v = FIT_VERSION;
+    expect(judged(r)).toBe(true);
+    expect(judged({} as JobRecord)).toBe(false);
   });
 });
