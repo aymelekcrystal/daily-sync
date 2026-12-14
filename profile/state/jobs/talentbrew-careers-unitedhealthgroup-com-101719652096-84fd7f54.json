@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:101719652096",
   "ats": "talentbrew",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:33.420Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T02:27:51.682Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "tailor": {
@@ -77,11 +82,13 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)",
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937238.637089"
+  "ts": "1796937238.637089",
+  "removed": true
  },
- "checkedAt": "2026-12-12T02:45:40.802Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z"
 }

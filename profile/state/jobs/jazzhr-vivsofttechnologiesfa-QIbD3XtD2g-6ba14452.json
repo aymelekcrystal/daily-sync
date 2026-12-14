@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:vivsofttechnologiesfa:QIbD3XtD2g",
   "ats": "jazzhr",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:28.029Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T02:27:51.682Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "tailor": {
@@ -281,11 +286,13 @@
     "answer": "I AM NOT A PROTECTED VETERAN",
     "standard": true
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796980395.501619"
+  "ts": "1796980395.501619",
+  "removed": true
  },
- "checkedAt": "2026-12-12T02:45:40.802Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z"
 }
