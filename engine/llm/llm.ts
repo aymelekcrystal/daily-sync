@@ -41,7 +41,34 @@ function parseJsonLoose(t: string): unknown {
   } catch {
     const a = s.indexOf("{"),
       b = s.lastIndexOf("}");
-    if (a >= 0 && b > a) return JSON.parse(s.slice(a, b + 1));
+    if (a >= 0 && b > a) {
+      try {
+        return JSON.parse(s.slice(a, b + 1));
+      } catch {
+        // text or a second object after the first one (seen 2026-12-14: "... after JSON at position 1746"): the first
+        // complete object wins
+        const first = firstObject(s, a);
+        if (first) return JSON.parse(first);
+      }
+    }
     throw new Error("model answer is not JSON");
   }
+}
+
+/** The first balanced {...} from index `a`, braces inside strings ignored. */
+function firstObject(s: string, a: number): string | undefined {
+  let depth = 0,
+    inStr = false,
+    esc = false;
+  for (let i = a; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (c === "\\") esc = true;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return s.slice(a, i + 1);
+  }
+  return undefined;
 }
