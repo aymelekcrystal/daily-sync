@@ -26,5 +26,160 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Vouched",
+  "title": "Senior QA/SDET",
+  "domain": "identity verification platform",
+  "tools": [
+   "Claude Code",
+   "Cursor",
+   "GitHub Copilot",
+   "TypeScript/JavaScript",
+   "Python",
+   "Java",
+   "Kotlin/Swift",
+   "iOS",
+   "Android"
+  ],
+  "must": [
+   "AI-powered tooling",
+   "test automation frameworks",
+   "CI/CD pipelines",
+   "test strategy",
+   "unit testing",
+   "exploratory testing",
+   "release validation",
+   "quality gates",
+   "regression datasets",
+   "test planning"
+  ],
+  "nice": [],
+  "requirements": [
+   "The ability to use AI tools to scaffold test suites, generate edge-case scenarios, accelerate failure triage, and build internal tooling that engineering can rely on is essential and not optional.",
+   "A critical component of this role is the fluent use of modern AI-powered tooling to accelerate test development.",
+   "6+ years of experience in software quality engineering, including at least 3 years as an SDET or test automation engineer within a software engineering organization.",
+   "Strong programming skills in at least one language used for test automation (TypeScript/JavaScript, Python, Java, or Kotlin/Swift) and a track record of writing clean, maintainable test code.",
+   "Hands-on experience building and scaling test automation framewo",
+   "Security and compliance are central to this role. Because Vouched handles sensitive personal and identity data, we expect you to treat security, privacy, and regulatory compliance as first-class, non-negotiable quality requirements.",
+   "Experience working with distributed teams, strong written and verbal communication skills, and a bias toward action are essential."
+  ],
+  "alternatives": [
+   [
+    "TypeScript/JavaScript",
+    "Python",
+    "Java",
+    "Kotlin/Swift"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy ownership",
+    "terms": [
+     "test strategy",
+     "risk coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation frameworks",
+    "terms": [
+     "test automation frameworks",
+     "automated suites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD quality gates",
+    "terms": [
+     "CI/CD pipelines",
+     "quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "End-to-end identity verification testing",
+    "terms": [
+     "identity verification flows",
+     "end to end"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Security and privacy testing",
+    "terms": [
+     "security",
+     "PII handling"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Synthetic test data",
+    "terms": [
+     "synthetic test data"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect triage and root cause",
+    "terms": [
+     "root-cause defects",
+     "escaped bug"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-accelerated test development",
+    "terms": [
+     "AI-powered tooling",
+     "test development"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Compliance test evidence",
+    "terms": [
+     "traceable test evidence",
+     "change-validation records"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Performance and reliability testing",
+    "terms": [
+     "latency and throughput targets"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "ML model validation",
+    "terms": [
+     "regression datasets",
+     "accuracy benchmarks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Quality metrics reporting",
+    "terms": [
+     "defect escape rate",
+     "automation coverage"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Define and own the test strategy",
+   "Design, build, and maintain scalable test automation frameworks",
+   "Integrate automated tests into CI/CD pipelines as quality gates",
+   "Own release validation and sign-off",
+   "Validate identity verification flows end to end",
+   "Leverage AI-powered tooling",
+   "Test for security and privacy",
+   "Build and curate safe, synthetic test data",
+   "Drive performance, load, and reliability testing",
+   "Partner with ML engineers"
+  ]
+ },
+ "needsFull": true
 }

@@ -25,5 +25,185 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Availity",
+  "title": "Quality Engineer I",
+  "domain": "healthcare revenue cycle and engagement platform",
+  "tools": [
+   "JIRA",
+   "JavaScript",
+   "Python",
+   "C#",
+   "VS Code",
+   "Eclipse",
+   "AWS",
+   "Azure",
+   "GitLab CI",
+   "Insomnia",
+   "Postman",
+   "Cucumber",
+   "Selenium WebDriver",
+   "Java",
+   "SQL",
+   "HTML",
+   "CSS"
+  ],
+  "must": [
+   "JavaScript",
+   "Python",
+   "C#",
+   "test automation",
+   "test plans",
+   "test cases",
+   "regression",
+   "functional testing",
+   "cross browser",
+   "API testing",
+   "source control workflows",
+   "GitLab CI",
+   "continuous integration tools",
+   "cloud concepts",
+   "bugs and defects",
+   "test management",
+   "JIRA"
+  ],
+  "nice": [
+   "Agile/Scrum",
+   "Cucumber",
+   "Selenium WebDriver",
+   "AWS"
+  ],
+  "requirements": [
+   "Working knowledge of JavaScript, Python, C# (or similar languages used for test automation and tooling)",
+   "Exposure to writing test automation, front end and/or back end, with a desire to grow automation skills",
+   "Familiarity with test management and manual/automated testing tools for regression, cross browser, and functional testing",
+   "Exposure to API testing with tools such as Insomnia or Postman",
+   "Ability to write clear, reproducible, high quality bugs and defects",
+   "Familiarity with an IDE (VS Code, Eclipse, or similar) to run and debug automated tests, and basic source control workflows (commit changes, create pull/merge requests)",
+   "Exposure to continuous integration tools (GitLab CI for pipeline execution and test integration)",
+   "Basic understanding of cloud concepts (AWS, Azure including environments, deployments, and cloud‑hosted architectures)",
+   "1+ years of experience in quality assurance and testing best practices (internships, co-ops, or project work considered)",
+   "Exposure to an Agile/Scrum environment preferred; we operate in 2-week sprints",
+   "Exposure to Cucumber and Selenium WebDriver is preferred",
+   "Foundational knowledge of underlying technologies supporting the applications under test i.e., REST API’s, HTML, CSS, JavaScript, Java, SQL, SFTP, microservices, and cloud architecture",
+   "Ability to work within team and cross-functionally to deliver outcomes and demonstrate partnership and collaboration at all stages of the SDLC, working to raise Quality throughout the Availity organization",
+   "AWS experience is a plus"
+  ],
+  "alternatives": [
+   [
+    "VS Code",
+    "Eclipse"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test planning",
+    "terms": [
+     "test plans",
+     "test scenarios",
+     "test cases"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation",
+    "terms": [
+     "automated tests",
+     "test automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression, cross browser and functional testing",
+    "terms": [
+     "regression",
+     "cross browser",
+     "functional testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect reporting",
+    "terms": [
+     "bugs and defects"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Programming languages",
+    "terms": [
+     "JavaScript",
+     "Python",
+     "C#"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API testing",
+    "terms": [
+     "API testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "IDE and source control",
+    "terms": [
+     "IDE",
+     "source control workflows"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Continuous integration pipelines",
+    "terms": [
+     "GitLab CI",
+     "continuous integration tools"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cloud concepts",
+    "terms": [
+     "cloud concepts"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Project tracking in JIRA",
+    "terms": [
+     "JIRA",
+     "project planning and tracking"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Validation and documentation",
+    "terms": [
+     "compliance standards",
+     "Validating and documenting"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "AI-assisted testing",
+    "terms": [
+     "AI-assisted tools",
+     "test completeness"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "continuously improving the quality of the company’s product line",
+   "developing test plans, test scenarios and test cases",
+   "Conducting automated tests",
+   "evaluate the test results, prepare change requests, and generate measures to assess the product quality",
+   "Validating and documenting the completion of testing and development processes",
+   "Utilizing JIRA for project planning and tracking",
+   "Collaborating with the Product Owner and Engineers on a regular basis",
+   "Participating in daily stand ups, sprint planning and refinement meetings"
+  ]
+ },
+ "needsFull": true
 }

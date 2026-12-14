@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:newfireglobal:606794",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "pinpoint:newfireglobal:606794",
   "ats": "pinpoint",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:27:53.565Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/pinpoint_newfireglobal_606794/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Write and peer review complex SQL queries inside automated r...\" copies words from the posting (\"and peer review complex sql queries\"), describe the same work in your own words",
+   "summary does not reflect what the posting asks for, bring in: SQL, test cases, Data Validation, Root Cause Analysis"
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:coforma:510809",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "pinpoint:coforma:510809",
   "ats": "pinpoint",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:28:29.294Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/pinpoint_coforma_510809/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

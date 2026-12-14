@@ -1,6 +1,6 @@
 {
  "id": "breezy:zact-inc:ad4e8b4a2a69",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "breezy:zact-inc:ad4e8b4a2a69",
   "ats": "breezy",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:43.608Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_zact-inc_ad4e8b4a2a69/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Drafted step definitions and tested data builders with GitHu...\" does not relate to the posting"
+  ]
+ }
 }

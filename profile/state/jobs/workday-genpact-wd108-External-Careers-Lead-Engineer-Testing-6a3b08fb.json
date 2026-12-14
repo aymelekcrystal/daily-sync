@@ -25,5 +25,132 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Genpact",
+  "title": "Lead Engineer, Testing & QA",
+  "domain": "AI and digital innovation",
+  "tools": [],
+  "must": [
+   "Quality Assurance (QA)"
+  ],
+  "nice": [],
+  "requirements": [
+   "Quality Assurance (QA)",
+   "English (OVERALL - Proficient - C2)",
+   "“Los Angeles California-based candidates are not eligible for this role”"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "QA planning and execution",
+    "terms": [
+     "QA planning",
+     "test execution"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test strategy and automation",
+    "terms": [
+     "test strategies",
+     "test cases",
+     "automation frameworks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test types coverage",
+    "terms": [
+     "regression",
+     "UAT testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect analysis",
+    "terms": [
+     "root cause analysis",
+     "defects"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD testing",
+    "terms": [
+     "CI/CD testing practices",
+     "automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Leading and mentoring QA engineers",
+    "terms": [
+     "mentor QA engineers"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality metrics and release readiness",
+    "terms": [
+     "quality metrics",
+     "test coverage",
+     "release readiness"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Testing scope and acceptance criteria",
+    "terms": [
+     "acceptance criteria",
+     "testing scope"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Compliance and governance",
+    "terms": [
+     "compliance",
+     "governance requirements"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Audits and process improvement",
+    "terms": [
+     "audits",
+     "process improvement initiatives"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Delivery and quality risk mitigation",
+    "terms": [
+     "delivery and quality risks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Tool and methodology evaluation",
+    "terms": [
+     "new testing tools",
+     "methodologies"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Lead QA planning, test execution, and quality assurance activities",
+   "Design and maintain test strategies, test cases, and automation frameworks",
+   "Manage and mentor QA engineers",
+   "Drive functional, integration, regression, performance, and UAT testing activities",
+   "Implement CI/CD testing practices",
+   "Analyze defects, perform root cause analysis",
+   "Collaborate with development, product, and business teams to define testing scope and acceptance criteria",
+   "Monitor quality metrics, test coverage, and release readiness",
+   "Ensure compliance with quality, security, risk, and governance requirements",
+   "Identify and mitigate delivery and quality risks"
+  ]
+ },
+ "needsFull": true
 }

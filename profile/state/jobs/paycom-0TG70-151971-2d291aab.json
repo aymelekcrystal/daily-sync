@@ -1,6 +1,6 @@
 {
  "id": "paycom:0TG70:151971",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paycom:0TG70:151971",
   "ats": "paycom",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:27:17.376Z",
+   "note": "3 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paycom_0TG70_151971/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

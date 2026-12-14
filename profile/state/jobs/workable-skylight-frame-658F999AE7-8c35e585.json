@@ -26,5 +26,126 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Skylight",
+  "title": "Senior QA Engineer",
+  "domain": "smart family calendar app, mobile in-app purchasing and subscriptions",
+  "tools": [
+   "Android",
+   "iOS"
+  ],
+  "must": [
+   "in-app purchases",
+   "subscription lifecycle management",
+   "third-party payment integrations",
+   "automated tests",
+   "Agile testing",
+   "software testing methodologies",
+   "SDLC",
+   "Android",
+   "iOS"
+  ],
+  "nice": [],
+  "requirements": [
+   "Experience testing in-app purchases, subscription lifecycle management, and third-party payment integrations on Android + iOS devices",
+   "Extensive experience (5+ years) in independently assessing quality risks, making informed testing decisions, and influencing product outcomes",
+   "History of contributing to automated tests on Android + iOS platforms",
+   "Strong understanding of the SDLC, Agile testing, and software testing methodologies",
+   "Proven ability to apply systems-level thinking to business requirements through the lens of the customer experience",
+   "Strong troubleshooting, analytical, and problem-solving skills",
+   "Clear and effective verbal and written communication"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "In-app purchase and subscription testing",
+    "terms": [
+     "in-app purchase flows",
+     "subscription lifecycles",
+     "third-party payment systems"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test plans and risk identification",
+    "terms": [
+     "test plans",
+     "identify risk"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Exploratory testing",
+    "terms": [
+     "exploratory testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated test development",
+    "terms": [
+     "automated tests",
+     "define, design, implement, and maintain"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Android and iOS device testing",
+    "terms": [
+     "Android",
+     "iOS"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Bug reporting",
+    "terms": [
+     "bug reporting"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "SDLC and Agile testing knowledge",
+    "terms": [
+     "SDLC",
+     "Agile testing",
+     "software testing methodologies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Android hardware and firmware testing",
+    "terms": [
+     "Android-based software",
+     "custom hardware and firmware"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-stack test automation",
+    "terms": [
+     "tech stacks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Testing efficiency across QA team",
+    "terms": [
+     "testing efficiency",
+     "QA team members"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Validating in-app purchase flows, subscription lifecycles and integrations with third-party payment systems",
+   "Performing exploratory testing of mobile app features and user experiences",
+   "Define, design, implement, and maintain automated tests across and between our tech stacks",
+   "Collaborating with product and engineering during project scoping and refinement to identify risk and establish test plans",
+   "Testing Android-based software running on custom hardware and firmware",
+   "Collaborating with QA team members across domains to improve testing efficiency and foster a sustainable workload amongst the team"
+  ]
+ },
+ "needsFull": true
 }

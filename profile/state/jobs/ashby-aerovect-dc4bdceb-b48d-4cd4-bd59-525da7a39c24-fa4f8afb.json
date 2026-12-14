@@ -1,6 +1,6 @@
 {
  "id": "ashby:aerovect:dc4bdceb-b48d-4cd4-bd59-525da7a39c24",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:aerovect:dc4bdceb-b48d-4cd4-bd59-525da7a39c24",
   "ats": "ashby",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:55.424Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_aerovect_dc4bdceb-b48d-4cd4-bd59-525da7a39c24/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Review scripts from QA teammates in pull requests and walk t...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated test execution (key words, natural wording allowed: closed course), described as real QA work in your own words",
+   "posting items not shown: Manual and automated test execution"
+  ]
+ }
 }

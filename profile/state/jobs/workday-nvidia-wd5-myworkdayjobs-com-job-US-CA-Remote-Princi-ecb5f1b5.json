@@ -27,5 +27,145 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "NVIDIA",
+  "title": "Principal Test Design Staff Engineer - Networking",
+  "domain": "networking hardware production test",
+  "tools": [
+   "NVLink",
+   "SmartNICs",
+   "DPUs"
+  ],
+  "must": [
+   "production test solutions",
+   "test strategies",
+   "test plans",
+   "test release deployment"
+  ],
+  "nice": [
+   "production testing",
+   "test architecture",
+   "failure diagnosis"
+  ],
+  "requirements": [
+   "Hands-on experience developing software and production test solutions.",
+   "Experience defining test strategies that balance coverage, reliability, test time, and manufacturing requirements.",
+   "Experience defining statements of work (SOWs), developing test plans, and coordinating test release deployment at manufacturing sites.",
+   "15+ years of experience in product engineering, including technical leadership in production operations for systems such as PCs, servers, or networking devices.",
+   "Experience guiding technical decisions and coordinating delivery across engineering and operations teams.",
+   "Background with working directly with contract manufacturers (CMs), joint design manufacturers (JDMs), and original design manufacturers (ODMs).",
+   "The ability to explain technical tradeoffs, build agreement across teams, and support collaboration across locations and time zones.",
+   "A bachelor’s or master’s degree in Computer Science, Electrical Engineering, or Information Systems (or equivalent experience).",
+   "Bay Area location preferred, with the ability to work onsite with Santa Clara test engineering teams"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Production test solutions",
+    "terms": [
+     "production test solutions"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test strategy and architecture",
+    "terms": [
+     "test strategies",
+     "test architecture"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test plans and SOWs",
+    "terms": [
+     "test plans",
+     "statements of work"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test release deployment at manufacturing sites",
+    "terms": [
+     "test release deployment",
+     "manufacturing sites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Technical leadership in production operations",
+    "terms": [
+     "technical leadership",
+     "production operations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Technical decisions and delivery across teams",
+    "terms": [
+     "technical decisions",
+     "coordinating delivery"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Work with CMs, JDMs and ODMs",
+    "terms": [
+     "contract manufacturers (CMs)",
+     "joint design manufacturers (JDMs)",
+     "original design manufacturers (ODMs)"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Failure diagnosis and test coverage for complex hardware",
+    "terms": [
+     "failure diagnosis",
+     "test architecture"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Security requirements in test methods",
+    "terms": [
+     "security requirements",
+     "test methods"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Shared software and test flow reuse",
+    "terms": [
+     "reuse software",
+     "test flows"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "New platform projects from planning",
+    "terms": [
+     "new platform projects"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Explaining technical tradeoffs",
+    "terms": [
+     "technical tradeoffs"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Partner with Santa Clara test engineering teams to develop production tests",
+   "Guide test architecture, coverage, and failure diagnosis for complex hardware platforms",
+   "Coordinate technical decisions, priorities, and dependencies across teams",
+   "Collaborate with CPU and GPU test diagnostics teams to reuse software, components, and test flows",
+   "Work with security teams to incorporate security requirements into test methods and workflows",
+   "Participate in new platform projects from the planning stage",
+   "Help teams evaluate and adapt existing test capabilities to reduce duplicate development and shorten production timelines",
+   "Represent TDE in technical discussions, planning sessions, and reviews"
+  ]
+ },
+ "needsFull": true
 }

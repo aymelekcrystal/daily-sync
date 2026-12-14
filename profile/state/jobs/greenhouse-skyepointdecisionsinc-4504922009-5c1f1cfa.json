@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:skyepointdecisionsinc:4504922009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:skyepointdecisionsinc:4504922009",
   "ats": "greenhouse",
@@ -24,6 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:23:58.389Z",
+   "note": "3 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_skyepointdecisionsinc_4504922009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

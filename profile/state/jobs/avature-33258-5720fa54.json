@@ -1,6 +1,6 @@
 {
  "id": "avature:33258",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "avature:33258",
   "ats": "avature",
@@ -25,6 +25,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:56.982Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/avature_33258/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote Java and Cucumber test code with GitHub Copilot drafti...\" does not relate to the posting",
+   "Allstate: \"Evaluated AI generated quote recommendations by comparing mo...\" does not relate to the posting",
+   "Teladoc: \"Maintain test data management for telehealth suites, buildin...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  ]
+ }
 }

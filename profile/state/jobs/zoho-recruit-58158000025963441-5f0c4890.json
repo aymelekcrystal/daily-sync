@@ -27,5 +27,225 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Exavalu Solutions India Pvt Ltd",
+  "title": "QA Manager",
+  "domain": "P&C insurance API migration",
+  "tools": [
+   "Postman",
+   "REST Assured",
+   "Karate",
+   "Swagger/OpenAPI",
+   "SQL",
+   "Jira",
+   "Azure DevOps",
+   "qTest",
+   "Guidewire InsuranceSuite",
+   "PolicyCenter",
+   "BillingCenter",
+   "ClaimCenter",
+   "Duck Creek",
+   "JMeter",
+   "NeoLoad",
+   "AWS",
+   "Azure"
+  ],
+  "must": [
+   "API testing",
+   "integration testing",
+   "Migration Testing",
+   "regression testing",
+   "reconciliation testing",
+   "test strategy development",
+   "test plans",
+   "Postman",
+   "REST Assured",
+   "Karate",
+   "SQL",
+   "Jira",
+   "Azure DevOps",
+   "qTest",
+   "defect management",
+   "CI/CD pipelines",
+   "CI/CD practices",
+   "automation frameworks",
+   "REST APIs",
+   "API contracts",
+   "HTTP methods",
+   "status codes",
+   "JSON/XML"
+  ],
+  "nice": [
+   "Guidewire InsuranceSuite",
+   "PolicyCenter",
+   "BillingCenter",
+   "ClaimCenter",
+   "Duck Creek",
+   "API gateway migration",
+   "microservices",
+   "cloud modernization",
+   "SOAP-to-REST migration",
+   "JMeter",
+   "NeoLoad",
+   "AWS",
+   "Azure",
+   "Agile delivery",
+   "insurance rating",
+   "premium calculation"
+  ],
+  "requirements": [
+   "10+ years of overall QA and software testing experience.",
+   "Proven experience as a QA Lead, Test Lead, QA Manager, or Test Manager.",
+   "Strong experience in the P&C insurance domain.",
+   "Hands-on experience in Workers’ Compensation, Commercial Property, General Liability, and/or GL/WC Audit.",
+   "Strong experience in API testing and integration testing.",
+   "Experience with insurance API migration, modernization, or platform transformation programs.",
+   "Expertise in functional, regression, end-to-end, migration, and reconciliation testing.",
+   "Strong understanding of REST APIs, JSON/XML, HTTP methods, status codes, and API contracts.",
+   "Experience with Postman, REST Assured, Karate, or similar API testing tools.",
+   "Strong SQL skills for backend validation and data reconciliation.",
+   "Experience with test management and defect tracking tools such as Jira, Azure DevOps, or qTest.",
+   "Knowledge of automation frameworks and CI/CD practices.",
+   "Strong test estimation, planning, risk management, and delivery governance skills.",
+   "Excellent communication, stakeholder management, and leadership capabilities."
+  ],
+  "alternatives": [
+   [
+    "Postman",
+    "REST Assured",
+    "Karate"
+   ],
+   [
+    "PolicyCenter",
+    "BillingCenter",
+    "ClaimCenter"
+   ],
+   [
+    "AWS",
+    "Azure"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy and planning",
+    "terms": [
+     "test strategy",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect triage and root-cause analysis",
+    "terms": [
+     "defect triage",
+     "root-cause analysis"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional parity validation",
+    "terms": [
+     "functional parity",
+     "business rules"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API contract and payload validation",
+    "terms": [
+     "API contracts",
+     "request/response payloads"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Source-to-target data reconciliation",
+    "terms": [
+     "source-to-target data reconciliation",
+     "SQL"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data mapping and integrity",
+    "terms": [
+     "data mapping",
+     "data integrity"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression suites",
+    "terms": [
+     "regression suites",
+     "regression testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation strategy and CI/CD integration",
+    "terms": [
+     "automation strategy",
+     "CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Insurance workflow and premium validation",
+    "terms": [
+     "premium calculation",
+     "audit workflows"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Status reporting and quality metrics",
+    "terms": [
+     "quality metrics",
+     "mitigation plans"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Authentication, authorization and access control",
+    "terms": [
+     "authentication",
+     "authorization",
+     "access-control"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Negative, boundary and exception testing",
+    "terms": [
+     "negative",
+     "boundary",
+     "exception scenarios"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cutover readiness and parallel testing",
+    "terms": [
+     "cutover readiness",
+     "parallel testing"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Lead end-to-end QA activities for the Insurance API Migration Program",
+   "Define and own the overall test strategy",
+   "Validate functional parity between legacy and target APIs",
+   "Perform source-to-target data reconciliation using SQL and API responses",
+   "Design and execute regression suites",
+   "Validate API contracts, request/response payloads, HTTP status codes, headers, and error handling",
+   "Drive defect triage, root-cause analysis, and resolution tracking",
+   "Define automation strategy and framework requirements",
+   "Integrate automated tests into CI/CD pipelines",
+   "Provide regular status updates, quality metrics, risks, issues, and mitigation plans to leadership"
+  ]
+ },
+ "needsFull": true
 }

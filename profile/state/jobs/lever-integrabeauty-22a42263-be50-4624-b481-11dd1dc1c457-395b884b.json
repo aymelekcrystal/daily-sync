@@ -1,6 +1,6 @@
 {
  "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
   "ats": "lever",
@@ -26,6 +26,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:26:56.717Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_integrabeauty_22a42263-be50-4624-b481-11dd1dc1c457/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

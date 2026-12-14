@@ -1,6 +1,6 @@
 {
  "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
   "ats": "ashby",
@@ -24,6 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:25:10.485Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_quo_5fae1d50-08ca-45fa-8155-3c2b389db517/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate AI generated visit summaries against clinician appr...\" does not relate to the posting",
+   "Allstate: \"Tested an AI claims assistant by scoring its answers against...\" does not relate to the posting"
+  ]
+ }
 }

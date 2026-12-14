@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:kitu:81M9YwlyqG",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:kitu:81M9YwlyqG",
   "ats": "jazzhr",
@@ -24,6 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:46.652Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_kitu_81M9YwlyqG/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Developed Java and TestNG suites on Selenium Grid for critic...\" replace this bullet with one that shows a key posting requirement not covered yet: Automated test development (key words, natural wording allowed: automate testing), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: QA automation, browser automation",
+   "posting items not shown: Automated test development"
+  ]
+ }
 }

@@ -25,5 +25,140 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Forbes Advisor",
+  "title": "Product Testing Lead (Remote)",
+  "domain": "consumer product testing and original research",
+  "tools": [],
+  "must": [
+   "product testing",
+   "test plans",
+   "test strategies",
+   "test methodology",
+   "QA",
+   "third-party lab work"
+  ],
+  "nice": [],
+  "requirements": [
+   "Demonstrable experience building test plans and test strategies from nothing, rather than executing someone else's. We will ask you to walk us through one in detail.",
+   "A clear view of how to make a test repeatable across two different testers working in two different places. That is the central methodological problem of this function.",
+   "Experience commissioning third-party lab work: scoping an assay, reading a certificate of analysis, and knowing the difference between a result that is significant and one that sits inside the method's margin of error.",
+   "Experience setting up something that did not exist before. This is a build and a job at the same time: you will be testing from day one while designing the function around it, not disappearing for six months to write process.",
+   "Around 10 years in product testing, QA, consumer reviews, lab operations or a comparable evidence-generating function, with ownership of test methodology across a meaningful part of it.",
+   "3+ years managing testers or a comparable team. You will be managing two people from day one, and we expect you to raise the standard of their work rather than simply allocate it.",
+   "The judgement to open a new category well: what it takes to test properly, what instruments it needs, and when the honest answer is that we should not cover it yet.",
+   "A journalistic instinct for which findings are worth publishing, and the confidence to argue for them with editors who did not commission them.",
+   "Comfortable holding an independence line with commercial colleagues, politely an"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Protocol library development",
+    "terms": [
+     "protocol library",
+     "reproducible"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Line management of testers",
+    "terms": [
+     "Line manage",
+     "Product Testers"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Third-party lab relationships",
+    "terms": [
+     "third-party lab relationships",
+     "assay panels"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Lab data interpretation",
+    "terms": [
+     "complex lab data"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Chain-of-custody and blind-submission policy",
+    "terms": [
+     "chain-of-custody",
+     "blind-submission policy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Hands-on testing to written protocol",
+    "terms": [
+     "written protocol",
+     "structured"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing calendar against editorial roadmap",
+    "terms": [
+     "testing calendar",
+     "editorial roadmap"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Scoring model integration and spec contradictions",
+    "terms": [
+     "scoring models",
+     "spec sheet"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Repeatable testing across testers",
+    "terms": [
+     "repeatable",
+     "two different testers"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Re-testing on a defined cadence",
+    "terms": [
+     "Re-test",
+     "defined cadence"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Sample pipeline management",
+    "terms": [
+     "sample pipeline",
+     "retention"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Auditable testing log",
+    "terms": [
+     "testing log",
+     "auditable"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Develop and manage the protocol library",
+   "Line manage the two Product Testers",
+   "Own the third-party lab relationships",
+   "Own the chain-of-custody and blind-submission policy",
+   "Own the testing calendar against the editorial roadmap",
+   "Partner with the Senior Data Research Analysts",
+   "Run hands-on tests to a written protocol",
+   "Own the supplier relationships"
+  ]
+ },
+ "needsFull": true
 }

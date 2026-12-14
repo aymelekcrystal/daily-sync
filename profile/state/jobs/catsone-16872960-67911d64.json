@@ -1,6 +1,6 @@
 {
  "id": "catsone:16872960",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "catsone:16872960",
   "ats": "catsone",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:04.637Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/catsone_16872960/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Own test plans for telehealth releases, set entry and exit c...\" copies words from the posting (\"entry and exit criteria and\"), describe the same work in your own words"
+  ]
+ }
 }

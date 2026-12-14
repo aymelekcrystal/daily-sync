@@ -1,6 +1,6 @@
 {
  "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
   "ats": "ashby",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:48.911Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_credo_ai_3751ac3b-1f01-40e8-a0a4-6fb95e161d81/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test retrieval augmented generation answers for a telehealth...\" does not relate to the posting",
+   "Allstate: \"Built AI assistant evaluation datasets from policy documents...\" does not relate to the posting",
+   "Allstate: \"Wrote regression tests for prompt and modeled changes to a c...\" does not relate to the posting",
+   "summary does not reflect what the posting asks for, bring in: CI/CD quality gates, CI/CD pipelines"
+  ]
+ }
 }

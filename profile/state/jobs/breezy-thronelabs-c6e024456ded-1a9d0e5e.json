@@ -1,6 +1,6 @@
 {
  "id": "breezy:thronelabs:c6e024456ded",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "breezy:thronelabs:c6e024456ded",
   "ats": "breezy",
@@ -25,6 +25,22 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:25:08.638Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_thronelabs_c6e024456ded/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Apply AI powered self healing to keep locators stable across...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: API and database testing (key words, natural wording allowed: API, database testing), described as real QA work in your own words",
+   "Allstate: \"Verified claims web services with Karate, checking payload s...\" replace this bullet with one that shows a key posting requirement not covered yet: Test automation with AI tools (key words, natural wording allowed: test and process automation), described as real QA work in your own words",
+   "must have tools not in a Pendo bullet: Python",
+   "posting items not shown: API and database testing, Test automation with AI tools"
+  ]
+ }
 }

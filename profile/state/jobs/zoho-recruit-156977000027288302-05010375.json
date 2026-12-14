@@ -26,5 +26,152 @@
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Shuru Technologies Private Limited",
+  "title": "Software Development Engineer in Test",
+  "domain": "AI, Product and Technology Engineering",
+  "tools": [
+   "Rest Assured",
+   "Java",
+   "Playwright",
+   "TypeScript",
+   "K6",
+   "Kase",
+   "Jira"
+  ],
+  "must": [
+   "API automation",
+   "Rest Assured",
+   "Playwright",
+   "TypeScript",
+   "Java",
+   "K6",
+   "performance testing",
+   "web automation",
+   "mobile automation",
+   "API testing",
+   "CI/CD pipelines",
+   "Kase",
+   "Jira",
+   "test strategies"
+  ],
+  "nice": [],
+  "requirements": [
+   "Strong hands-on experience in API automation using Rest Assured and Java - mandatory.",
+   "Strong experience with Playwright and TypeScript -mandatory.",
+   "Experience in either web automation or mobile automation- mandatory.",
+   "Hands-on experience with K6 for performance testing- mandatory.",
+   "Good understanding of API testing, HTTP protocols, authentication, databases, and distributed systems.",
+   "Experience with Kase or similar test management platforms.",
+   "Experience using Jira for project and defect tracking.",
+   "Strong programming, debugging, and problem-solving skills.",
+   "Experience working with CI/CD pipelines and modern engineering practices.",
+   "Ability to design test strategies independently and automation approaches."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "API automation frameworks",
+    "terms": [
+     "API automation frameworks",
+     "Rest Assured"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Playwright automation",
+    "terms": [
+     "Playwright",
+     "TypeScript"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Web or mobile automation testing",
+    "terms": [
+     "automation testing",
+     "web or mobile applications"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional, integration, regression and end-to-end suites",
+    "terms": [
+     "test suites",
+     "regression",
+     "end-to-end"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Performance and load testing",
+    "terms": [
+     "performance and load testing",
+     "K6"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Backend and API validation",
+    "terms": [
+     "Validate APIs",
+     "backend services",
+     "databases"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD test integration",
+    "terms": [
+     "CI/CD pipelines",
+     "test coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Debugging and root-cause analysis",
+    "terms": [
+     "Debug failures",
+     "root-cause analysis"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test management and defect tracking",
+    "terms": [
+     "Kase",
+     "Jira"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test strategy and quality risks",
+    "terms": [
+     "quality risks",
+     "test strategies"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Production-quality automation code",
+    "terms": [
+     "production-quality automation code"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design and maintain scalable API automation frameworks",
+   "Build and maintain automation using Playwright with TypeScript",
+   "Perform automation testing for at least one of web or mobile applications",
+   "Create comprehensive functional, integration, regression, and end-to-end test suites",
+   "Perform performance and load testing using K6",
+   "Validate APIs, backend services, databases, integrations, and distributed workflows",
+   "Integrate automated tests into CI/CD pipelines",
+   "Manage test cases and execution using Kase",
+   "Debug failures, perform root-cause analysis"
+  ]
+ },
+ "needsFull": true
 }

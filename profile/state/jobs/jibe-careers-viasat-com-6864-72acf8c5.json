@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.viasat.com:6864",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:careers.viasat.com:6864",
   "ats": "jibe",
@@ -24,6 +24,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:27:13.755Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_careers_viasat_com_6864/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Prepared test plans and procedures from customer needs for q...\" repeats the phrase \"test plans and\""
+  ]
+ }
 }
