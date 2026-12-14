@@ -1,6 +1,6 @@
 {
  "id": "workable:bask-health-1:18C0A53BDE",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:bask-health-1:18C0A53BDE",
   "ats": "workable",
@@ -24,167 +24,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:27:53.661Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "Bask Health",
-  "title": "AI Evaluation Engineer",
-  "domain": "direct-to-consumer telehealth software platform",
-  "tools": [
-   "Cursor",
-   "Claude Code",
-   "Python",
-   "TypeScript",
-   "JavaScript",
-   "Git"
-  ],
-  "must": [
-   "Python",
-   "TypeScript",
-   "JavaScript",
-   "Git",
-   "software testing methodologies",
-   "test case design",
-   "automated tests",
-   "API testing",
-   "regression testing",
-   "automated testing pipelines",
-   "prompt engineering"
-  ],
-  "nice": [],
-  "requirements": [
-   "3+ years of professional experience in software engineering, AI engineering, test automation, quality engineering, or a closely related technical field.",
-   "Experience developing automated tests for production software applications.",
-   "Strong programming skills in Python, TypeScript, JavaScript, or comparable languages.",
-   "Familiarity with large language models and modern AI-powered applications.",
-   "Understanding of software testing methodologies and test case design.",
-   "Experience building automated testing scripts, frameworks, or validation tools.",
-   "Familiarity with API testing and backend application integrations.",
-   "Understanding of prompt engineering and common AI model failure modes.",
-   "Ability to evaluate AI-generated responses against expected requirements.",
-   "Experience working with structured data and validating application outputs.",
-   "Familiarity with regression testing and software release processes.",
-   "Experience debugging application failures and reproducing technical issues.",
-   "Understanding of authentication, authorization, and secure application behavior.",
-   "Familiarity with databases and application data models.",
-   "Experience working with Git and collaborative software development workflows.",
-   "Understanding of continuous integration and automated testing pipelines.",
-   "Familiarity"
-  ],
-  "alternatives": [
-   [
-    "Python",
-    "TypeScript",
-    "JavaScript"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Evaluation workflows",
-    "terms": [
-     "evaluation workflows"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated tests for LLM outputs",
-    "terms": [
-     "automated tests",
-     "large language model outputs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Evaluation datasets",
-    "terms": [
-     "evaluation datasets"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression testing",
-    "terms": [
-     "regression tests",
-     "regressions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Structured output validation",
-    "terms": [
-     "schema compliance",
-     "structured model outputs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Tool calling and permissions",
-    "terms": [
-     "tool calling",
-     "application permissions"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Unsupported claims review",
-    "terms": [
-     "unsupported claims",
-     "misleading information"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Prompt injection and unauthorized tool use",
-    "terms": [
-     "prompt injection",
-     "unauthorized tool-use attempts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "RAG grounding",
-    "terms": [
-     "grounding",
-     "retrieval-augmented generation"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Edge case testing",
-    "terms": [
-     "unusual inputs",
-     "difficult edge cases"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Production quality monitoring",
-    "terms": [
-     "Monitor production evaluation signals",
-     "quality regressions"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Release workflow integration",
-    "terms": [
-     "release workflows",
-     "evaluation checks"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design and implement evaluation workflows for AI-powered applications across Bask Health",
-   "Build automated tests for large language model outputs and AI application behavior",
-   "Develop evaluation datasets that represent realistic user requests and product workflows",
-   "Implement checks for response accuracy, relevance, completeness, and consistency",
-   "Evaluate AI-generated content for unsupported claims and misleading information",
-   "Build evaluations for AI tool calling and authorized action execution",
-   "Test retrieval-augmented generation systems for grounding and information relevance",
-   "Develop evaluation cases for prompt injection and unauthorized tool-use attempts",
-   "Develop regression tests that identify unexpected changes in AI behavior"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_bask-health-1_18C0A53BDE/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

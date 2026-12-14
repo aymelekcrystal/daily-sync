@@ -27,5 +27,167 @@
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "GoHealth Urgent Care",
+  "title": "Quality Engineer",
+  "domain": "healthcare technology for urgent care",
+  "tools": [
+   "Azure DevOps",
+   "Jira",
+   "QMetry",
+   "BrowserStack",
+   "Epic",
+   "eClinicalWorks",
+   "HL7"
+  ],
+  "must": [
+   "manual testing",
+   "regression testing",
+   "integration testing",
+   "API testing",
+   "exploratory testing",
+   "test plans",
+   "test case management",
+   "test automation",
+   "CI/CD quality gates",
+   "cross-browser validation",
+   "regression strategy",
+   "end-to-end workflows",
+   "production defect prevention",
+   "observability"
+  ],
+  "nice": [
+   "Azure DevOps",
+   "Jira",
+   "QMetry",
+   "BrowserStack",
+   "Epic",
+   "eClinicalWorks",
+   "HL7",
+   "electronic medical records",
+   "patient registration",
+   "payment workflows",
+   "revenue cycle processes",
+   "accessibility standards",
+   "ADA considerations",
+   "inclusive design principles",
+   "ADA-informed testing"
+  ],
+  "requirements": [
+   "3+ years of hands-on experience performing manual, exploratory, regression, integration, API, web-based, mobile, or enterprise application testing, or equivalent demonstrated ability through software quality, engineering, automation, support, or technical product work.",
+   "Demonstrated ability to create thoughtful test plans, execute detailed manual validation, ask strong questions, connect business context to technical behavior, identify risk early, validate end-to-end workflows, and explain defects clearly to technical and non-technical partners.",
+   "Experience with, or strong interest in growing into, quality engineering practices such as test case management, test automation, API validation, CI/CD quality gates, accessibility and ADA-informed testing, cross-browser validation, regression strategy, observability, and production defect prevention.",
+   "Experience partnering throughout the full software development lifecycle to influence quality up front, clarify requirements, assess testability, surface risks before development is complete, and support informed go/no-go production readiness decisions.",
+   "Experience working within agile delivery teams using common planning, sprint, test management, pipeline, and cross-browser testing tools to support story refinement, sprint execution, test coverage, release readiness, and continuous delivery practices.",
+   "Bachelor's degree in Computer Science, Information Systems, Engineering, Healthcare Informatics, or a related field.",
+   "Equivalent combination of education and relevant experience may be considered."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test case design and execution",
+    "terms": [
+     "test cases",
+     "manual validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation",
+    "terms": [
+     "test automation",
+     "repeatable checks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression and release readiness",
+    "terms": [
+     "regression coverage",
+     "release readiness"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API testing and validation",
+    "terms": [
+     "API testing",
+     "API validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD quality gates",
+    "terms": [
+     "CI/CD quality gates",
+     "pipeline quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Requirements and risk partnering",
+    "terms": [
+     "clarify requirements",
+     "assess risk"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Urgent care workflow validation",
+    "terms": [
+     "urgent care workflows",
+     "insurance capture"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cross-browser validation",
+    "terms": [
+     "cross-browser validation"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Accessibility testing",
+    "terms": [
+     "ADA-informed testing",
+     "accessibility"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Defect investigation and communication",
+    "terms": [
+     "investigate defects",
+     "explain defects clearly"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test management practices",
+    "terms": [
+     "test management practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Observability and defect prevention",
+    "terms": [
+     "observability",
+     "production defect prevention"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design, document, execute, and maintain manual, exploratory, regression, integration, end-to-end, and risk-based test cases for web, mobile, API, integration, and back-end services",
+   "Develop and maintain repeatable testing approaches, including automation where appropriate",
+   "Partner with product owners, software engineers, operations, clinical stakeholders, and support teams to clarify requirements, assess risk, improve testability, investigate defects, validate fixes, and strengthen quality controls before release",
+   "Validate key urgent care workflows, including patient registration, insurance capture, payments, EMR integration, messaging, operational tools, and related digital products",
+   "Evaluate product changes against real operational workflows, end-user needs, and business outcomes",
+   "Supports scalable quality practices across product engineering delivery teams"
+  ]
+ },
+ "needsFull": true
 }

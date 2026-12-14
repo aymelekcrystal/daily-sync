@@ -1,6 +1,6 @@
 {
  "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
   "ats": "lever",
@@ -26,6 +26,23 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:46.091Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_cin7_325282f6-b60f-4d14-a6cc-12ce6d0f6b83/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested an AI claims assistant with injected prompts and role...\" does not relate to the posting",
+   "Teladoc: \"Automate manual test reporting with AI powered scripts that ...\" replace this bullet with one that shows a key posting requirement not covered yet: AI-powered reporting automation (key words, natural wording allowed: AI-powered automation), described as real QA work in your own words",
+   "Allstate: \"Expanded testing with GitHub Copilot to draft test cases fro...\" replace this bullet with one that shows a key posting requirement not covered yet: Explaining data meaning and origin (key words, natural wording allowed: explain what data means, where it comes from), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: SQL",
+   "posting items not shown: AI-powered reporting automation, Explaining data meaning and origin"
+  ]
+ }
 }

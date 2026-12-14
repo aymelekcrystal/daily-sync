@@ -1,6 +1,6 @@
 {
  "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
   "ats": "rippling",
@@ -24,197 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:28:03.804Z",
+   "note": "6 model calls"
   }
  ],
- "analysis": {
-  "company": "SH/FT",
-  "title": "QA Specialist - Dynamic Email",
-  "domain": "digital marketing email for financial services",
-  "tools": [
-   "Adobe",
-   "Salesforce",
-   "Optimizely",
-   "Braze",
-   "Salesforce Marketing Cloud",
-   "Mantis",
-   "Workfront",
-   "Adobe Workfront",
-   "Movable Ink",
-   "Email on Acid",
-   "Inbox Monster",
-   "Litmus",
-   "Jira",
-   "Azure DevOps",
-   "VoiceOver",
-   "NVDA",
-   "JAWS",
-   "Google Workspace",
-   "Basecamp",
-   "Figma",
-   "AMPscript",
-   "Deque axe",
-   "HTML"
-  ],
-  "must": [
-   "Salesforce Marketing Cloud",
-   "WCAG 2.1 AA",
-   "HTML",
-   "Mantis",
-   "Workfront",
-   "Email on Acid",
-   "Inbox Monster",
-   "screen reader",
-   "render tests",
-   "live production testing",
-   "test plans",
-   "Google Workspace"
-  ],
-  "nice": [
-   "AMPscript",
-   "Movable Ink",
-   "Deque axe",
-   "Adobe Workfront",
-   "Basecamp",
-   "Figma",
-   "automated accessibility audit tools",
-   "personalization strings",
-   "dynamic content logic"
-  ],
-  "requirements": [
-   "Direct operational experience validating responsive HTML communications, predominantly across Salesforce Marketing Cloud or equivalent enterprise campaign execution tools.",
-   "Practical understanding of WCAG 2.1 AA accessibility guidelines, including alt tags, ARIA attributes, and semantic document markup.",
-   "Proven history auditing real-time dynamic content and audience personalization against technical briefs, user criteria, and test scenarios.",
-   "Proficiency documenting, routing, and managing issue remediation within corporate ticket management platforms like Mantis, Jira, or Azure DevOps.",
-   "Background supporting highly regulated sectors such as banking, insurance, or health, managing multi-tier governance workflows and legal sign-offs.",
-   "2–4 years focused on editorial review, creative verification, or marketing quality assurance within client-facing agency networks or corporate environments.",
-   "Ability to read basic HTML well enough to inspect links, alt text, heading tags and font declarations.",
-   "Exceptional attention to detail, with strong command of grammar, spelling, punctuation and style guides.",
-   "Ability to use a screen reader (VoiceOver, NVDA or JAWS) to verify accessible content.",
-   "Comfort with email render and testing tools such as Email on Acid, Litmus or Inbox Monster.",
-   "Clear, concise written communication, especially bug reports that a developer can act on without a follow-up call.",
-   "Proficiency with Google Workspace and spreadsheets, for working with test plans, data files and change logs.",
-   "Strong organization and prioritization across several concurrent projects with shifting deadlines.",
-   "Accountability: you own your QA sign-off and treat every missed error as a learning opportunity, not someone else's problem.",
-   "Learning: you are curious about the technical side of email and eager to grow your skills toward Technical QA.",
-   "Teamwork: you see QA as a partner to creative and development, not a gatekeeper, and you jump in when others are at capacity.",
-   "Candor: you give direct, kind and specific feedback, and you ask questions early rather than assume.",
-   "Composure: you stay calm and methodical during Live Testing crunches and same-day turnarounds, with compliance top of mind."
-  ],
-  "alternatives": [
-   [
-    "VoiceOver",
-    "NVDA",
-    "JAWS"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Creative proofing",
-    "terms": [
-     "creative proofing",
-     "brand guidelines"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Email testing in Salesforce Marketing Cloud",
-    "terms": [
-     "Salesforce Marketing Cloud Sandbox",
-     "test plan"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Dynamic content and personalization testing",
-    "terms": [
-     "dynamic content",
-     "audience personalization"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "WCAG accessibility testing",
-    "terms": [
-     "WCAG 2.1 AA",
-     "screen reader"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Render testing across devices and clients",
-    "terms": [
-     "render tests",
-     "email clients"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Bug logging and fix verification in Mantis",
-    "terms": [
-     "Mantis",
-     "reproducible bugs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Live production testing",
-    "terms": [
-     "live production testing",
-     "same-day turnarounds"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Legal and compliance review readiness",
-    "terms": [
-     "disclosures",
-     "legal review"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Technical QA HTML code reviews",
-    "terms": [
-     "HTML code reviews",
-     "heading structure"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "File package and naming checks",
-    "terms": [
-     "file packages",
-     "naming conventions"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Team process participation",
-    "terms": [
-     "daily scrum",
-     "retrospectives"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Workfront documentation",
-    "terms": [
-     "Workfront",
-     "proofreading checklist"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Proof every creative round before client delivery",
-   "Test coded emails in the Salesforce Marketing Cloud Sandbox",
-   "Verify accessibility against WCAG 2.1 AA",
-   "Confirm personalized and dynamic content renders correctly for each test record",
-   "Run render tests across devices and email clients",
-   "Log clear, reproducible bugs in Mantis and verify fixes before closing them",
-   "Support live production testing in the week before deployment",
-   "Assist with HTML code reviews"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_shift_3cb5209a-19e2-497d-b527-5223fec5e3cb/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate dynamic content and audience personalization per te...\" uses AI sounding words (dynamic); copies words from the posting (\"dynamic content and audience personalization\"), describe the same work in your own words",
+   "Pendo: \"Verified responsive HTML layouts for product update emails w...\" \"html\" already appears in two other bullets"
   ]
- },
- "needsFull": true
+ }
 }

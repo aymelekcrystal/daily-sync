@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:100488854368",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:100488854368",
   "ats": "talentbrew",
@@ -24,166 +24,20 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:27:40.079Z",
+   "note": "5 model calls"
   }
  ],
- "analysis": {
-  "company": "UnitedHealth Group",
-  "title": "EPIC Tapestry Systems Quality Analyst - Remote",
-  "domain": "healthcare payer operations and Epic systems",
-  "tools": [
-   "Epic",
-   "Epic Tapestry",
-   "Microsoft Excel",
-   "SQL"
-  ],
-  "must": [
-   "Epic application",
-   "quality assurance reviews",
-   "system configuration",
-   "business rules",
-   "Microsoft Excel",
-   "Epic certification",
-   "application builds",
-   "testing"
-  ],
-  "nice": [
-   "Epic Tapestry",
-   "SQL",
-   "data-analysis and reporting tools",
-   "root cause analysis",
-   "claims adjudication",
-   "contract implementation",
-   "test scenarios"
-  ],
-  "requirements": [
-   "Current or Epic certification in at least one Epic application or module. The certification may be active or inactive and does not need to be in Epic Tapestry",
-   "3+ years of experience supporting Epic applications through configuration, build, systems analysis, testing, quality assurance, issue resolution, implementation, upgrades, or production support",
-   "3+ years of experience in healthcare payer operations, managed care, health plan operations, claims, eligibility, benefits, contract administration, provider reimbursement, or a closely related healthcare business environment",
-   "Experience interpreting complex healthcare business requirements, payer contracts, provider contracts, reimbursement terms, or business rules and translating them into system configuration, workflows, or technical requirements",
-   "Experience reviewing, validating, testing, auditing, or quality-checking system configuration, application builds, business rules, or operational processes",
-   "Intermediate to advanced Microsoft Excel skills for analysis, reporting, tracking, reconciliation, or requirements validation",
-   "Demonstrated ability and willingness to obtain or reactivate role-specific Epic certifications after hire, based on business needs and training availability. The hiring team anticipates completion within approximately one year",
-   "Demonstrated solid analytical skills and attention to detail, including the ability to break complex information into logical components and evaluate whether system outcomes align with requirements",
-   "Ability to travel up to 10%, primarily as needed for Epic training or certification",
-   "Epic Tapestry experience or certification",
-   "Epic certification or hands-on experience in Contracts, Eligibility, Benefits, Claims, or related payer workflows",
-   "Experience with healthcare payer configuration, claims adjudication, contract implementation, provider reimbursement, or payment operations",
-   "Experience performing root cause analysis and resolving complex application or operational issues.",
-   "Experience supporting system upgrades, new functionality, implementations, testing cycles, or go-live activities",
-   "Experience coordinating retroactive claims correction or reprocessing",
-   "Experience creating build documentation, quality audit records, test scenarios, or implementation documentation",
-   "SQL experience or experience using comparable data-analysis and reporting tools",
-   "Demonstrated ability to communicate effectively with technical and nontechnical stakeholders and to explain detailed business and system information clearly"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Contract and requirements translation",
-    "terms": [
-     "payer and provider contracts",
-     "business requirements"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Epic builds and business rules",
-    "terms": [
-     "Configure and maintain Epic application builds",
-     "business rules"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality assurance reviews of builds",
-    "terms": [
-     "quality assurance reviews",
-     "application builds"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Issue resolution and reprocessing",
-    "terms": [
-     "corrective action",
-     "retroactive claims reprocessing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Excel reporting and tracking",
-    "terms": [
-     "Microsoft Excel",
-     "reconciliation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Epic certification",
-    "terms": [
-     "Epic certification",
-     "role-specific Epic certifications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Go-live and implementation support",
-    "terms": [
-     "go-live readiness",
-     "new health plans"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Build and test documentation",
-    "terms": [
-     "build documentation",
-     "test evidence"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Regulatory alignment",
-    "terms": [
-     "regulatory",
-     "operational requirements"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Stakeholder partnership",
-    "terms": [
-     "Partner with business operations",
-     "health plans"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Root cause analysis",
-    "terms": [
-     "root cause analysis"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing cycles and go-live",
-    "terms": [
-     "testing cycles",
-     "go-live activities"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Perform quality assurance reviews of application builds",
-   "Configure and maintain Epic application builds and business rules",
-   "Review payer and provider contracts, reimbursement terms, and healthcare business requirements",
-   "Identify build or processing issues",
-   "Support new features, upgrades, new health plans, new payers, benefit plans, and member implementations",
-   "Develop and maintain build documentation, test evidence, quality audit materials, process documentation, and implementation records",
-   "Partner with business operations, IT, project teams, health plans, vendors, clients, and other internal stakeholders",
-   "Help ensure solutions align with applicable regulatory, health plan, client, and operational requirements",
-   "Use Microsoft Excel for reporting, tracking, contract analysis, validation, and organization of detailed requirements"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_100488854368/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Track test scenarios, defects and coverage in Microsoft Exce...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: quality assurance reviews"
   ]
- },
- "needsFull": true
+ }
 }

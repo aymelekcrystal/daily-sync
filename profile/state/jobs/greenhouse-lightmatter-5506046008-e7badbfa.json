@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:lightmatter:5506046008",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:lightmatter:5506046008",
   "ats": "greenhouse",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:26:04.952Z",
+   "note": "7 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_lightmatter_5506046008/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Run validation tests on AI generated visit summaries, compar...\" does not relate to the posting",
+   "Allstate: \"Automated frequently run policy and claims workflow checks w...\" does not relate to the posting",
+   "must have tools not in a Pendo bullet: Python"
+  ]
+ }
 }

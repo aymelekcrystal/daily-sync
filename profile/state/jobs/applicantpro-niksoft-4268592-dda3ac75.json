@@ -1,6 +1,6 @@
 {
  "id": "applicantpro:niksoft:4268592",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "applicantpro:niksoft:4268592",
   "ats": "applicantpro",
@@ -26,6 +26,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:26:39.855Z",
+   "note": "9 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/applicantpro_niksoft_4268592/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Pendo: \"Reviewed requirements in Jira, designing test plans for Sale...\" \"salesforce\" already appears in two other bullets",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
+ }
 }

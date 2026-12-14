@@ -1,6 +1,6 @@
 {
  "id": "rippling:conceptplus:7d091707-1b69-461e-b548-5c54733b3891",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:conceptplus:7d091707-1b69-461e-b548-5c54733b3891",
   "ats": "rippling",
@@ -24,128 +24,21 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:28:00.493Z",
+   "note": "7 model calls"
   }
  ],
- "analysis": {
-  "company": "Concept Plus",
-  "title": "Sr. QA Manager",
-  "domain": "technology solutions for federal agencies",
-  "tools": [],
-  "must": [
-   "quality assurance",
-   "quality control",
-   "verification and validation",
-   "software testing",
-   "software metrics",
-   "software quality assurance plans"
-  ],
-  "nice": [],
-  "requirements": [
-   "Experience in verification and validation, software testing and integration, and software metrics, and applying them to software quality assessment.",
-   "Experience in quality assurance and quality control of IT systems.",
-   "Five (5) years of relevant experience.",
-   "IT-II Non-Critical Sensitive designation or Tier 3 (T3).",
-   "US Citizen"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Evaluate software and documentation",
-    "terms": [
-     "evaluating software",
-     "documentation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Software quality assurance plans",
-    "terms": [
-     "software quality assurance plans"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Formal and informal reviews",
-    "terms": [
-     "formal and informal reviews",
-     "development lifecycle"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Quality control resource planning",
-    "terms": [
-     "Determine the resources",
-     "information technology quality control"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA and QC of IT systems",
-    "terms": [
-     "quality assurance and quality control",
-     "IT systems"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Verification and validation",
-    "terms": [
-     "verification and validation",
-     "software testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Software metrics for quality assessment",
-    "terms": [
-     "software metrics",
-     "software quality assessment"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Integration and implementation",
-    "terms": [
-     "integration",
-     "implementation"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "High-level analysis and design",
-    "terms": [
-     "high-level analysis",
-     "design"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Technical problem resolution",
-    "terms": [
-     "Resolve problems",
-     "specialized solutions"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Related support processes",
-    "terms": [
-     "maintenance and repair",
-     "logistical support"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "establish and maintain the process for evaluating software and associated documentation on client processes",
-   "Develop software quality assurance plans",
-   "Conduct formal and informal reviews at predetermined points in the development lifecycle",
-   "Determine the resources required for information technology quality control",
-   "Apply subject matter knowledge to high-level analysis, design, development, modeling, simulation, integration, installation, documentation, and implementation",
-   "Resolve problems requiring intimate technical knowledge, applying principles and methods to specialized solutions",
-   "Support related processes including environmental, scientific, maintenance and repair, and logistical support activities as applicable"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_conceptplus_7d091707-1b69-461e-b548-5c54733b3891/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Estimate the environments, test data, engineers and automati...\" copies words from the posting (\"for information technology quality control\"), describe the same work in your own words",
+   "Allstate: \"Validated premium rating calculations with JDBC queries and ...\" does not relate to the posting",
+   "summary has 4 sentences, needs exactly 3"
   ]
- },
- "needsFull": true
+ }
 }

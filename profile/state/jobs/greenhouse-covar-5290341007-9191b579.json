@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:covar:5290341007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:covar:5290341007",
   "ats": "greenhouse",
@@ -24,6 +24,22 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:58.880Z",
+   "note": "8 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_covar_5290341007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Reviewed formal release approval gates for insurance system ...\" does not relate to the posting",
+   "Teladoc: \"Turn the planned feature sequence for each release into test...\" replace this bullet with one that shows a key posting requirement not covered yet: Commercialization strategy and roadmap (key words, natural wording allowed: commercialization strategy, product roadmap), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: DoW test and evaluation",
+   "posting items not shown: Commercialization strategy and roadmap"
+  ]
+ }
 }

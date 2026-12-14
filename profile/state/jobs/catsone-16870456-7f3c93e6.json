@@ -1,6 +1,6 @@
 {
  "id": "catsone:16870456",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "catsone:16870456",
   "ats": "catsone",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:28.578Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/catsone_16870456/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Developed reusable Playwright test scripts for policy quote ...\" does not relate to the posting"
+  ]
+ }
 }

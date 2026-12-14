@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:unanet:8165813003",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:unanet:8165813003",
   "ats": "greenhouse",
@@ -25,6 +25,17 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:11.865Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_unanet_8165813003/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

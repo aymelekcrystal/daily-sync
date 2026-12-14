@@ -27,5 +27,155 @@
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "Groove Global LLC",
+  "title": "Workday Test Manager",
+  "domain": "Workday implementations (ERP and HCM)",
+  "tools": [
+   "Workday",
+   "Workday HCM",
+   "Jira",
+   "Azure DevOps"
+  ],
+  "must": [
+   "Workday implementations",
+   "regression testing",
+   "system integration testing (SIT)",
+   "user acceptance testing (UAT)",
+   "end-to-end testing",
+   "defect management",
+   "test plans",
+   "test scenarios",
+   "testing status reports",
+   "defect logs"
+  ],
+  "nice": [
+   "Jira",
+   "Azure DevOps",
+   "Workday HCM",
+   "Workday business processes",
+   "data conversion"
+  ],
+  "requirements": [
+   "Bachelor's degree in Business, Information Technology, Computer Science, or a related field, or equivalent professional experience.",
+   "5+ years of experience in enterprise technology implementations, software testing, or quality assurance.",
+   "3+ years of experience managing testing activities for large-scale ERP or HCM implementations.",
+   "Experience supporting Workday implementations, including testing coordination and execution.",
+   "Strong understanding of SIT, UAT, regression testing, end-to-end testing, and defect management.",
+   "Experience developing and managing test plans, test scenarios, scripts, defect logs, and testing status reports.",
+   "Demonstrated ability to coordinate cross-functional business stakeholders, technical teams, and implementation partners.",
+   "Strong project management, organizational, analytical, and problem-solving skills.",
+   "Excellent written and verbal communication skills, with the ability to effectively engage stakeholders at all levels.",
+   "Ability to manage competing priorities, identify risks, and drive accountability in a fast-paced consulting environment.",
+   "Prior experience serving as a client-side Test Manager for Workday implementations.",
+   "Experience with Workday HCM, Financial Management, Payroll, or related functional areas.",
+   "Understanding of Workday business processes, integrations, security, reporting, and data conversion.",
+   "Experience working directly with system integrators and third-party implementation partners.",
+   "Familiarity with testing and defect management tools such as Jira, Azure DevOps, or similar platforms.",
+   "Experience supporting large-scale business transformation initiatives or enterprise system deployments."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Testing strategy and planning",
+    "terms": [
+     "testing strategy",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test execution coordination",
+    "terms": [
+     "system integration testing (SIT)",
+     "user acceptance testing (UAT)",
+     "regression testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test scenarios and scripts",
+    "terms": [
+     "test scenarios",
+     "scripts"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect management",
+    "terms": [
+     "defect tracking",
+     "defect triage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "UAT sign-off",
+    "terms": [
+     "UAT sign-off"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Business requirement validation",
+    "terms": [
+     "business requirements",
+     "critical business processes"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Stakeholder and partner coordination",
+    "terms": [
+     "business process owners",
+     "implementation partners"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing status reporting",
+    "terms": [
+     "testing status meetings",
+     "testing progress"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Go-live readiness and cutover",
+    "terms": [
+     "go-live readiness assessments",
+     "cutover activities"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Security, reporting, and data testing",
+    "terms": [
+     "security requirements",
+     "data scenarios"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Testing process improvement",
+    "terms": [
+     "testing processes"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Develop and manage the overall client-side testing strategy, plan, schedule, and deliverables",
+   "Coordinate client participation in system integration testing (SIT), user acceptance testing (UAT), regression testing, and end-to-end business process testing",
+   "Manage defect tracking, prioritization, escalation, and resolution",
+   "Coordinate UAT sign-off with business process owners and project leadership",
+   "Partner with business process owners and subject matter experts to develop, review, and validate test scenarios and scripts",
+   "Monitor testing progress, completion rates, defect trends, and overall testing readiness",
+   "Support go-live readiness assessments, cutover activities, and post-production stabilization",
+   "Facilitate testing status meetings, defect triage sessions, and readiness reviews",
+   "Communicate testing status, risks, issues, and dependencies to project leadership and key stakeholders"
+  ]
+ },
+ "needsFull": true
 }

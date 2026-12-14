@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:upstart:8353713",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:upstart:8353713",
   "ats": "greenhouse",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:37.941Z",
+   "note": "6 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_upstart_8353713/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"end to end quality testing\"), say it in her own words"
+  ]
+ }
 }

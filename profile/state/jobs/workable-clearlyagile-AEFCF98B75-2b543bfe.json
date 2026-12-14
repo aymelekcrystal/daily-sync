@@ -26,5 +26,154 @@
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
   }
- ]
+ ],
+ "analysis": {
+  "company": "ClearlyAgile",
+  "title": "Lead Quality Engineer",
+  "domain": "web applications, HubSpot workflows, APIs, internal tools, product analytics",
+  "tools": [
+   "HubSpot",
+   "Playwright",
+   "Cypress",
+   "Selenium",
+   "Postman",
+   "Jira",
+   "Confluence"
+  ],
+  "must": [
+   "automated tests",
+   "test plans",
+   "acceptance test coverage",
+   "regression",
+   "smoke",
+   "integration",
+   "flaky tests",
+   "test reliability",
+   "defect lifecycle management",
+   "release readiness",
+   "regression risk",
+   "test coverage",
+   "Playwright",
+   "Cypress",
+   "Selenium",
+   "Postman",
+   "Jira",
+   "Confluence"
+  ],
+  "nice": [],
+  "requirements": [
+   "5+ years of QA, Test Automation, or Quality Engineering experience.",
+   "2+ years of experience building or maintaining automated tests.",
+   "Experience testing modern web applications, APIs, integrations, and business workflows.",
+   "Has established or significantly matured a QA/automation practice — testing standards, coverage strategy, tooling — not just operated inside one someone else built.",
+   "Experience with tools such as Playwright, Cypress, Selenium, Postman, or similar.",
+   "Experience with Jira and Confluence in an Agile/Scrum environment.",
+   "Experience creating regression, smoke, integration, and acceptance test coverage.",
+   "Strong ability to translate requirements and acceptance criteria into clear test plans and automated validation.",
+   "Familiarity with AI-assisted QA tools, test generation, self-healing tests, or low-code/no-code automation platforms.",
+   "Ability to troubleshoot failed tests, isolate defects, identify flaky tests, and improve test reliability.",
+   "Strong understanding of release readiness, defect lifecycle management, regression risk, and test coverage.",
+   "Self-directed — can set the quality agenda and drive it without day-to-day direction — and communicates clearly with Product, Design, and Engineering"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Quality strategy ownership",
+    "terms": [
+     "quality strategy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation and AI-assisted testing",
+    "terms": [
+     "automation",
+     "AI-assisted testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing web apps, APIs, and workflows",
+    "terms": [
+     "web applications",
+     "APIs",
+     "business workflows"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Building and maintaining automated tests",
+    "terms": [
+     "automated tests"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression, smoke, integration, and acceptance coverage",
+    "terms": [
+     "regression",
+     "acceptance test coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Translating requirements into test plans",
+    "terms": [
+     "acceptance criteria",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Troubleshooting and test reliability",
+    "terms": [
+     "flaky tests",
+     "test reliability"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release readiness and defect management",
+    "terms": [
+     "release readiness",
+     "defect lifecycle management"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing standards and coverage strategy",
+    "terms": [
+     "testing standards",
+     "coverage strategy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression risk and test coverage",
+    "terms": [
+     "regression risk",
+     "test coverage"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agile/Scrum tooling",
+    "terms": [
+     "Jira",
+     "Confluence",
+     "Agile/Scrum"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "own how to prove products are ready to ship",
+   "set the quality strategy",
+   "lead it through tools and processes",
+   "pairing strong QA fundamentals with modern automation and AI-assisted testing",
+   "build a testing practice that scales as we grow",
+   "release faster, catch defects earlier"
+  ]
+ },
+ "needsFull": true
 }

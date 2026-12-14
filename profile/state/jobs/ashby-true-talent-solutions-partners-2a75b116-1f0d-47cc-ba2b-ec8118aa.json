@@ -1,6 +1,6 @@
 {
  "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
   "ats": "ashby",
@@ -26,6 +26,19 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:24.242Z",
+   "note": "5 model calls"
   }
- ]
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_true-talent-solutions-partners_2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"with customers to diagnose system failures and\"), say it in her own words"
+  ]
+ }
 }
