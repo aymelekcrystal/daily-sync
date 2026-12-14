@@ -1,6 +1,6 @@
 {
  "id": "workday:availity|wd1|availity_careers_us:Quality-Engineer-I_R0008638",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:availity|wd1|availity_careers_us:Quality-Engineer-I_R0008638",
   "ats": "workday",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T22:27:16.913Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T22:27:45.591Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -45,5 +50,13 @@
    "Pendo: \"Automated functional and regression tests for critical analy...\" \"jira\" already appears in two other bullets",
    "summary reads like a cover letter (\"I\")"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://availity.wd1.myworkdayjobs.com/Availity_Careers_US/job/Remote---United-States/Quality-Engineer-I_R0008638",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:gohealthuc.wd12.myworkdayjobs.com/job/Remote/Quality-Engineer_JR112650",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:gohealthuc.wd12.myworkdayjobs.com/job/Remote/Quality-Engineer_JR112650",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T22:26:55.066Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T22:27:45.591Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://gohealthuc.wd12.myworkdayjobs.com/external/job/Remote/Quality-Engineer_JR112650-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

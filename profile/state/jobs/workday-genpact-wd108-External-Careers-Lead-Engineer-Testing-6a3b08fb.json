@@ -1,6 +1,6 @@
 {
  "id": "workday:genpact|wd108|External_Careers:Lead-Engineer--Testing---QA-4C_JR10035360",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:genpact|wd108|External_Careers:Lead-Engineer--Testing---QA-4C_JR10035360",
   "ats": "workday",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T22:26:48.933Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T22:27:45.591Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -42,5 +47,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/3409-Genpact-LLC-Connecticut-WFH---Virtual-US/Lead-Engineer--Testing---QA-4C_JR10035360",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:ochsner|wd1|OchsnerACQ:Quality-Assurance-Engineer_REQ_00272563-2",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:ochsner|wd1|OchsnerACQ:Quality-Assurance-Engineer_REQ_00272563-2",
   "ats": "workday",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T22:26:30.813Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T22:27:45.591Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -42,5 +47,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://ochsner.wd1.myworkdayjobs.com/OchsnerACQ/job/New-Orleans---New-Orleans-Region---Louisiana/Quality-Assurance-Engineer_REQ_00272563-2",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
