@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:upstart:8353713",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:upstart:8353713",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:25:37.941Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "19 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,438 @@
   "checksPassed": false,
   "problems": [
    "summary copies words from the posting (\"end to end quality testing\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://careers.upstart.com/jobs/product-quality-manager-unsecured-lending-united-states?gh_jid=8353713",
+  "fieldsHash": "60ab484d1f710fb5",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name 6b9efbea",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name 233c4ee4",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email ef0ed446",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Please choose the category/categories",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "Accounting",
+     "Auto Department",
+     "Auto Retail",
+     "Capital Markets",
+     "Capital Markets Mid Office",
+     "Compliance",
+     "Compliance Group",
+     "Data Analytics",
+     "Data Analytics Department",
+     "Data Engineering",
+     "Engineering",
+     "Engineering Department",
+     "Finance",
+     "Finance & Capital Markets Department",
+     "Finance Group",
+     "General and Administrative Group",
+     "Growth",
+     "Growth Department",
+     "Info Sec Ops",
+     "InfoSec",
+     "Internal Audit",
+     "Investor Services",
+     "IT",
+     "IT Support",
+     "Legal",
+     "Legal & Government Affairs Department",
+     "Legal Group",
+     "Lending Partnerships Department",
+     "Machine Learning",
+     "Machine Learning Department",
+     "Operations",
+     "Operations Department",
+     "Partner Operations",
+     "Partner Services Group",
+     "People",
+     "People and G&A Department",
+     "Product",
+     "Product Department",
+     "Product Design",
+     "Public Relations (Inactive)",
+     "Recruiting",
+     "Sales",
+     "Servicing",
+     "Strategic Partnerships",
+     "Z - DO NOT USE",
+     "Risk & Compliance Department"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Categories",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f5",
+    "label": "Please choose the location(s)",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "United States",
+     "Austin, Texas, United States",
+     "Burlingame, California, United States",
+     "Columbus, Ohio, United States",
+     "Easton, Ohio, United States",
+     "New York, United States",
+     "San Carlos, California, United States",
+     "United States"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Locations",
+    "type": "select",
+    "required": false,
+    "options": [
+     "United States",
+     "Austin, Texas, United States",
+     "Burlingame, California, United States",
+     "Columbus, Ohio, United States",
+     "Easton, Ohio, United States",
+     "New York, United States",
+     "San Carlos, California, United States"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "First Name 9ce6d486",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Last Name 632537a8",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Phone Number 92e52a6a",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Email a3961217",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Resume d3b69512",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Cover Letter 6065c39b",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "What is your current location? Please note we are unable to hire candidates based in Quebec at this time. 780df334",
+    "type": "select",
+    "required": true,
+    "options": [
+     "United States",
+     "Canada (outside of Quebec)"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Do you need, or will you need in the future, any immigration-related support or sponsorship from the Company in order to begin or continue employment with the Company? This includes support (such as J-1, F-1 CPT letter or STEM OPT Training Plan), visa sponsorship for employment (H-1B, H-1B1, E-3, O-1, or TN), and any EAD holders that will need longer term employment authorization (temporary work visa or permanent residency). 0572a972",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Before applying, how familiar were you with Upstart? e088a419",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I was already familiar with Upstart",
+     "I had heard of Upstart, but didn’t know much",
+     "I learned about Upstart through this job posting or from a recruiter"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Before applying, how did you hear about Upstart? 2ae6f1dc",
+    "type": "select",
+    "required": true,
+    "options": [
+     "A recruiter contacted me (email)",
+     "A recruiter contacted me (LinkedIn message)",
+     "Referred by a current Upstart employee",
+     "Referred by someone outside Upstart (friend or former coworker)",
+     "LinkedIn job post",
+     "LinkedIn company page",
+     "Upstart careers website",
+     "Upstart blog or content",
+     "Indeed",
+     "Built In",
+     "Hired",
+     "Another job site",
+     "Instagram",
+     "X (Twitter)",
+     "TikTok",
+     "YouTube",
+     "News article or press coverage",
+     "General online search",
+     "I use Upstart as a customer or partner",
+     "Other"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Have you been employed by Upstart before? 6faf413d",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "LinkedIn Profile 5f8e4b7e",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Website c2ab1d96",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f20",
+    "label": "Location 21cee44b",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "Veteran Status c4ab67e2",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I don't wish to answer",
+     "I identify as one or more of the classifications of a protected veteran",
+     "I am not a protected veteran"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Race efb2739e",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Decline To Self Identify",
+     "Two or More Races",
+     "Native Hawaiian or Other Pacific Islander",
+     "White",
+     "Hispanic or Latino",
+     "Black or African American",
+     "Asian",
+     "American Indian or Alaskan Native"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Gender 7e848576",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Decline To Self Identify",
+     "Female",
+     "Male"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Burlingame, CA",
+     "Columbus, OH",
+     "Austin, TX",
+     "New York City, NY",
+     "Remote"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name 6b9efbea",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name 233c4ee4",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email ef0ed446",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "First Name 9ce6d486",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Last Name 632537a8",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone Number 92e52a6a",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "email",
+    "label": "Email a3961217",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume d3b69512",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "What is your current location? Please note we are unable to hire candidates based in Quebec at this time. 780df334",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Do you need, or will you need in the future, any immigration-related support or sponsorship from the Company in order to begin or continue employment with the Company? This includes support (such as J-1, F-1 CPT letter or STEM OPT Training Plan), visa sponsorship for employment (H-1B, H-1B1, E-3, O-1, or TN), and any EAD holders that will need longer term employment authorization (temporary work visa or permanent residency). 0572a972",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Before applying, how familiar were you with Upstart? e088a419",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Before applying, how did you hear about Upstart? 2ae6f1dc",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Have you been employed by Upstart before? 6faf413d",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "LinkedIn Profile 5f8e4b7e",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "Location 21cee44b",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "Veteran Status c4ab67e2",
+    "required": true,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Race efb2739e",
+    "required": true,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "select",
+    "label": "Gender 7e848576",
+    "required": true,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 19,
+    "type": "multiselect",
+    "label": "",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

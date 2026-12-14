@@ -1,6 +1,6 @@
 {
  "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:25:46.091Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "12 questions"
   }
  ],
  "tailor": {
@@ -43,6 +48,246 @@
    "Allstate: \"Expanded testing with GitHub Copilot to draft test cases fro...\" replace this bullet with one that shows a key posting requirement not covered yet: Explaining data meaning and origin (key words, natural wording allowed: explain what data means, where it comes from), described as real QA work in your own words",
    "summary does not reflect what the posting asks for, bring in: SQL",
    "posting items not shown: AI-powered reporting automation, Explaining data meaning and origin"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/cin7/325282f6-b60f-4d14-a6cc-12ce6d0f6b83/apply",
+  "fieldsHash": "532b619fe6111355",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Do you currently require sponsorship for employment in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "In the future, will you require sponsorship for employment in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "What is your desired salary?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Where are you currently located?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am a veteran",
+     "I am not a veteran",
+     "Decline to self-identify"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Do you currently require sponsorship for employment in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "In the future, will you require sponsorship for employment in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "What is your desired salary?",
+    "required": true,
+    "answer": "$93,000",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Where are you currently located?",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a veteran",
+    "standard": true
+   }
   ]
  }
 }

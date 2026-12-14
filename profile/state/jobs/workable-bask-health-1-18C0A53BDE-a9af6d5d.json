@@ -1,6 +1,6 @@
 {
  "id": "workable:bask-health-1:18C0A53BDE",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:bask-health-1:18C0A53BDE",
   "ats": "workable",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:27:53.661Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "manual: required GitHub/portfolio link"
   }
  ],
  "tailor": {
@@ -36,5 +41,228 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/bask-health-1/j/18C0A53BDE/apply/",
+  "fieldsHash": "692ef8df1c54c380",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "What are your salary expectations? Please include the amount and currency",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Please provide a link to your LinkedIn profile, if available",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Please leave your GitHub or portfolio link if you have one",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Cover letter",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Do you have at least 3 years of professional experience in software engineering, AI engineering, test automation, quality engineering, or a related technical field?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Have you built automated evaluation frameworks, test suites, or validation tools for AI-powered applications, large language models, or production software systems?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Will you now or in the future require visa sponsorship?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "What are your salary expectations? Please include the amount and currency",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Please provide a link to your LinkedIn profile, if available",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Please leave your GitHub or portfolio link if you have one",
+    "required": true,
+    "need": "required GitHub/portfolio link"
+   },
+   {
+    "n": 10,
+    "type": "file",
+    "label": "Cover letter",
+    "required": true,
+    "need": "cover letter needed"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Do you have at least 3 years of professional experience in software engineering, AI engineering, test automation, quality engineering, or a related technical field?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Have you built automated evaluation frameworks, test suites, or validation tools for AI-powered applications, large language models, or production software systems?",
+    "required": true,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Will you now or in the future require visa sponsorship?",
+    "required": true,
+    "answer": "NO",
+    "standard": false
+   }
+  ],
+  "manual": "required GitHub/portfolio link"
  }
 }

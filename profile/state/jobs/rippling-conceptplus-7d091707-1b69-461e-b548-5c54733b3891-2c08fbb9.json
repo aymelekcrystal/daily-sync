@@ -1,6 +1,6 @@
 {
  "id": "rippling:conceptplus:7d091707-1b69-461e-b548-5c54733b3891",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:conceptplus:7d091707-1b69-461e-b548-5c54733b3891",
   "ats": "rippling",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:28:00.493Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "17 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,348 @@
    "Teladoc: \"Estimate the environments, test data, engineers and automati...\" copies words from the posting (\"for information technology quality control\"), describe the same work in your own words",
    "Allstate: \"Validated premium rating calculations with JDBC queries and ...\" does not relate to the posting",
    "summary has 4 sentences, needs exactly 3"
+  ]
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/conceptplus/jobs/7d091707-1b69-461e-b548-5c54733b3891/apply?jobBoardSlug=conceptplus&jobId=7d091707-1b69-461e-b548-5c54733b3891&step=application",
+  "fieldsHash": "5bbd521e76aa1f13",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Pronouns",
+    "type": "select",
+    "required": false,
+    "options": [
+     "She/her/hers",
+     "He/him/his",
+     "They/them/theirs",
+     "She/her/hers, they/them/theirs",
+     "He/him/his, they/them/theirs",
+     "Just use my name",
+     "Enter my pronouns"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Phone country code",
+    "type": "select",
+    "required": true,
+    "options": [
+     "+380 UA - Ukraine",
+     "+256 UG - Uganda",
+     "+1 US - United States",
+     "+598 UY - Uruguay",
+     "+998 UZ - Uzbekistan",
+     "+39 VA - Vatican City",
+     "+1 VC - St. Vincent & Grenadines"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Current US Residency Status: please select your current residency status in the United States",
+    "type": "select",
+    "required": true,
+    "options": [
+     "US Citizen",
+     "Permanent Resident (Green Card Holder)",
+     "Work Visa Holder (e.g., H-1B, L-1, O-1)",
+     "Student Visa Holder (e.g., F-1, J-1)",
+     "Not Applicable"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "If yes, please provide the dates of employment and the position(s) held.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Minimum Salary:Please enter your minimum salary expectation (in USD per year)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "What is your current Security Clearance level?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "None",
+     "Public Trust",
+     "Secret",
+     "Top Secret (TS)",
+     "TS/SCI (and above)"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Are you currently subject to any restrictive covenant, non-compete agreement, non-solicitation, confidentiality, or other contractual restriction with a current or previous employer that could limit, restrict, or prohibit your ability to perform the duties of the position for which you are applying?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "None",
+     "Public Trust",
+     "Secret",
+     "Top Secret (TS)",
+     "TS/SCI (and above)",
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Are you a current or former federal employee?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "What agency did you work for?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "What were the dates of your federal service?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f18",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Please identify your race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "American Indian or Alaskan Native",
+     "Asian",
+     "Black or African American",
+     "Middle Eastern or North African",
+     "White",
+     "Native Hawaiian or other Pacific Islander",
+     "Two or more races",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of a protected veteran",
+     "Choose not to disclose"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Phone country code",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Current US Residency Status: please select your current residency status in the United States",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "If yes, please provide the dates of employment and the position(s) held.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Minimum Salary:Please enter your minimum salary expectation (in USD per year)",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "What is your current Security Clearance level?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Are you currently subject to any restrictive covenant, non-compete agreement, non-solicitation, confidentiality, or other contractual restriction with a current or previous employer that could limit, restrict, or prohibit your ability to perform the duties of the position for which you are applying?",
+    "required": true,
+    "need": "your non-compete / covenant situation"
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Are you a current or former federal employee?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Please identify your race",
+    "required": false,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

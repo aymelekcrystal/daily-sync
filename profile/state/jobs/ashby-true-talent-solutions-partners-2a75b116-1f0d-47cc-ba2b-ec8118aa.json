@@ -1,6 +1,6 @@
 {
  "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:25:24.242Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "5 questions"
   }
  ],
  "tailor": {
@@ -39,6 +44,93 @@
   "checksPassed": false,
   "problems": [
    "summary copies words from the posting (\"with customers to diagnose system failures and\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/application",
+  "fieldsHash": "41e4e2789a08c54b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Do you have work authorization for the country this role is based in?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Do you have work authorization for the country this role is based in?",
+    "required": false,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

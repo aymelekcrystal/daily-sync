@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:100488854368",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:100488854368",
   "ats": "talentbrew",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:27:40.079Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -39,5 +44,13 @@
    "Teladoc: \"Track test scenarios, defects and coverage in Microsoft Exce...\" Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary does not reflect what the posting asks for, bring in: quality assurance reviews"
   ]
+ },
+ "form": {
+  "ats": "talentbrew",
+  "url": "https://careers.unitedhealthgroup.com/job/eden-prairie/epic-tapestry-systems-quality-analyst-remote/34088/100488854368",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

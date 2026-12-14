@@ -1,6 +1,6 @@
 {
  "id": "rippling:forbes-advisor:eb2f6f3f-30d1-4f0e-9569-44ad45bc901b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:forbes-advisor:eb2f6f3f-30d1-4f0e-9569-44ad45bc901b",
   "ats": "rippling",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:28:17.441Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "16 questions"
   }
  ],
  "tailor": {
@@ -37,6 +42,286 @@
   "checksPassed": false,
   "problems": [
    "Teladoc: \"Define the chain of custody and blind submission policy for ...\" copies words from the posting (\"the chain of custody and blind submission policy\"), describe the same work in your own words"
+  ]
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/forbes-advisor/jobs/eb2f6f3f-30d1-4f0e-9569-44ad45bc901b/apply?jobBoardSlug=forbes-advisor&jobId=eb2f6f3f-30d1-4f0e-9569-44ad45bc901b&step=application",
+  "fieldsHash": "7e12ad0bc03b713c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Pronouns",
+    "type": "select",
+    "required": false,
+    "options": [
+     "She/her/hers",
+     "He/him/his",
+     "They/them/theirs",
+     "She/her/hers, they/them/theirs",
+     "He/him/his, they/them/theirs",
+     "Just use my name",
+     "Enter my pronouns"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Phone country code",
+    "type": "select",
+    "required": true,
+    "options": [
+     "+380 UA - Ukraine",
+     "+256 UG - Uganda",
+     "+1 US - United States",
+     "+598 UY - Uruguay",
+     "+998 UZ - Uzbekistan",
+     "+39 VA - Vatican City",
+     "+1 VC - St. Vincent & Grenadines"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Are you 18 years or older?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Have you worked for Forbes Advisor before?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Are you authorized to work in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Where do you currently reside?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "month",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "day",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Preferred PronounsWhat gender pronouns do you prefer?",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Phone country code",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Are you 18 years or older?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Have you worked for Forbes Advisor before?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Are you authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Where do you currently reside?",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "month",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "day",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "year",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Preferred PronounsWhat gender pronouns do you prefer?",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   }
   ]
  }
 }

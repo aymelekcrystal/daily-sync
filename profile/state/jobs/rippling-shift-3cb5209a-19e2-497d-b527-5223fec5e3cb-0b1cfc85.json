@@ -1,6 +1,6 @@
 {
  "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
   "ats": "rippling",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T14:28:03.804Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "17 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,321 @@
   "problems": [
    "Teladoc: \"Validate dynamic content and audience personalization per te...\" uses AI sounding words (dynamic); copies words from the posting (\"dynamic content and audience personalization\"), describe the same work in your own words",
    "Pendo: \"Verified responsive HTML layouts for product update emails w...\" \"html\" already appears in two other bullets"
+  ]
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/shift/jobs/3cb5209a-19e2-497d-b527-5223fec5e3cb/apply?jobBoardSlug=shift&jobId=3cb5209a-19e2-497d-b527-5223fec5e3cb&step=application",
+  "fieldsHash": "0998b6843b6881f3",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Pronouns",
+    "type": "select",
+    "required": false,
+    "options": [
+     "She/her/hers",
+     "He/him/his",
+     "They/them/theirs",
+     "She/her/hers, they/them/theirs",
+     "He/him/his, they/them/theirs",
+     "Just use my name",
+     "Enter my pronouns"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Phone country code",
+    "type": "select",
+    "required": true,
+    "options": [
+     "+380 UA - Ukraine",
+     "+256 UG - Uganda",
+     "+1 US - United States",
+     "+598 UY - Uruguay",
+     "+998 UZ - Uzbekistan",
+     "+39 VA - Vatican City",
+     "+1 VC - St. Vincent & Grenadines"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Phone number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn Link",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Will you now or in the future require visa sponsorship or C2C?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "What are your compensation expectations for this position? Please provide a range.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "month",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "day",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "year",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Please identify your race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose",
+     "American Indian or Alaskan Native",
+     "Asian",
+     "Black or African American",
+     "Middle Eastern or North African",
+     "White",
+     "Native Hawaiian or other Pacific Islander",
+     "Two or more races"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Are you Hispanic/Latino?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Non-binary",
+     "Choose not to disclose",
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Veteran Status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am not a protected veteran",
+     "I identify as one or more of the classifications of a protected veteran",
+     "Choose not to disclose"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Phone country code",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Phone number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "LinkedIn Link",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Will you now or in the future require visa sponsorship or C2C?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "What are your compensation expectations for this position? Please provide a range.",
+    "required": true,
+    "answer": "$66,000",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "month",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "day",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "year",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Please identify your race",
+    "required": false,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "Are you Hispanic/Latino?",
+    "required": false,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }
