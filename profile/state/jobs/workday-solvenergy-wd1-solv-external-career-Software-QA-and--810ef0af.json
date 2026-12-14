@@ -1,6 +1,6 @@
 {
  "id": "workday:solvenergy|wd1|solv_external_career:Software-QA-and-Support-Engineer_J14036",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:solvenergy|wd1|solv_external_career:Software-QA-and-Support-Engineer_J14036",
   "ats": "workday",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:22:32.670Z",
    "note": "2 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -36,5 +41,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://solvenergy.wd1.myworkdayjobs.com/SOLV_External_Career/job/Remote---CA/Software-QA-and-Support-Engineer_J14036",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:pciservices.wd1.myworkdayjobs.com/job/Philadelphia-PA-USA/Enterprise-Applications-Test-Manager_JR120642",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:pciservices.wd1.myworkdayjobs.com/job/Philadelphia-PA-USA/Enterprise-Applications-Test-Manager_JR120642",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:23:19.272Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Pendo: \"Ran Playwright regression testing across Chromium, Firefox a...\" glues a test type onto a tool name (\"Playwright regression testing\"), say what was tested instead",
    "summary copies words from the posting (\"and end to end testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://pciservices.wd1.myworkdayjobs.com/external/job/Philadelphia-PA-USA/Enterprise-Applications-Test-Manager_JR120642",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

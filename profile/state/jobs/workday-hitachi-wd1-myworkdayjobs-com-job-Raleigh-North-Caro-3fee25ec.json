@@ -1,6 +1,6 @@
 {
  "id": "workday:hitachi.wd1.myworkdayjobs.com/job/Raleigh-North-Carolina-United-States/R-D-Test-Engineer---Power-Systems---_R0149357",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:hitachi.wd1.myworkdayjobs.com/job/Raleigh-North-Carolina-United-States/R-D-Test-Engineer---Power-Systems---_R0149357",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:22:35.368Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -42,5 +47,13 @@
    "Teladoc: \"Evaluate scheduling service behavior under sudden load spike...\" replace this bullet with one that shows a key posting requirement not covered yet: System behavior evaluation (key words, natural wording allowed: power quality, grid disturbance testing), described as real QA work in your own words",
    "posting items not shown: System behavior evaluation"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Raleigh-North-Carolina-United-States/R-D-Test-Engineer---Power-Systems---_R0149357",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

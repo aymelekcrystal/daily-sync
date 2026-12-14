@@ -1,6 +1,6 @@
 {
  "id": "workday:trinityhealth.wd1.myworkdayjobs.com/job/Livonia-Michigan/Quality-Analyst_00709028",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:trinityhealth.wd1.myworkdayjobs.com/job/Livonia-Michigan/Quality-Analyst_00709028",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:22:24.749Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://trinityhealth.wd1.myworkdayjobs.com/jobs/job/Livonia-Michigan/Quality-Analyst_00709028",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

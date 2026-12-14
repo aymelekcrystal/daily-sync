@@ -1,6 +1,6 @@
 {
  "id": "workday:accenture.wd103.myworkdayjobs.com/job/NY---New-York/Microsoft-Dynamics-CRM-Tester-6574867_14876871",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:accenture.wd103.myworkdayjobs.com/job/NY---New-York/Microsoft-Dynamics-CRM-Tester-6574867_14876871",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:23:09.286Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -43,5 +48,13 @@
    "summary uses banned words (dynamic)",
    "posting items not shown: Testing documentation"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://accenture.wd103.myworkdayjobs.com/accenturecareers/job/NY---New-York/Microsoft-Dynamics-CRM-Tester-6574867_14876871",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

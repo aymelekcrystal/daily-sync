@@ -1,6 +1,6 @@
 {
  "id": "teamtailor:stillfrontgroup:b22f337b-2696-479b-8cd5-da3e0e5dd640",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "teamtailor:stillfrontgroup:b22f337b-2696-479b-8cd5-da3e0e5dd640",
   "ats": "teamtailor",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:23:33.653Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Teladoc: \"Write and update test scripts, group crash logs by root caus...\" replace this bullet with one that shows a key posting requirement not covered yet: AI-assisted test work (key words, natural wording allowed: AI tools like Claude), described as real QA work in your own words",
    "posting items not shown: AI-assisted test work"
   ]
+ },
+ "form": {
+  "ats": "teamtailor",
+  "url": "https://goodgamestudios.teamtailor.com/jobs/8776394-qa-automation-engineer-mobile-games-freelance",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

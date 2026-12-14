@@ -1,6 +1,6 @@
 {
  "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
   "ats": "workday",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:23:49.027Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -37,5 +42,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://leidos.wd5.myworkdayjobs.com/External/job/Gaithersburg-MD/Lead-Test-Engineer_R-00196878",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

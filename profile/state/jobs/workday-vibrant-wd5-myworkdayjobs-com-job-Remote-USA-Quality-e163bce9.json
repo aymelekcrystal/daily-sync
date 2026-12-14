@@ -1,6 +1,6 @@
 {
  "id": "workday:vibrant.wd5.myworkdayjobs.com/job/Remote-USA/Quality-Engineer_JR100331",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:vibrant.wd5.myworkdayjobs.com/job/Remote-USA/Quality-Engineer_JR100331",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:23:09.956Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Allstate: \"Evaluated responses from an AI claims assistant against expe...\" does not relate to the posting",
    "Teladoc: \"Draft and review TypeScript test code for telehealth visit f...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://vibrant.wd5.myworkdayjobs.com/VEH_EXTERNAL_CAREER_SITE/job/Remote-USA/Quality-Engineer_JR100331-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:genpact.wd108.myworkdayjobs.com/job/3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual/Lead-Engineer--Testing---QA-4C_JR10036039",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:genpact.wd108.myworkdayjobs.com/job/3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual/Lead-Engineer--Testing---QA-4C_JR10036039",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:24:24.719Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Allstate: \"Created a test set for an AI claims summarization feature, p...\" does not relate to the posting",
    "Allstate: \"Drafted Gherkin scenarios from claims requirements with GitH...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual/Lead-Engineer--Testing---QA-4C_JR10036039",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

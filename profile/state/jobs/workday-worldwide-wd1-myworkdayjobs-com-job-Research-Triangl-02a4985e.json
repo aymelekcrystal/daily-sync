@@ -1,6 +1,6 @@
 {
  "id": "workday:worldwide.wd1.myworkdayjobs.com/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:worldwide.wd1.myworkdayjobs.com/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-14T02:24:31.850Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T02:27:09.489Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -40,5 +45,13 @@
   "problems": [
    "Allstate: \"Built regression tests and curated question sets for an AI c...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://worldwide.wd1.myworkdayjobs.com/external/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
