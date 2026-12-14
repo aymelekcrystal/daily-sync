@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.viasat.com:6864",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.viasat.com:6864",
   "ats": "jibe",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:27:13.755Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -38,5 +43,13 @@
   "problems": [
    "Allstate: \"Prepared test plans and procedures from customer needs for q...\" repeats the phrase \"test plans and\""
   ]
+ },
+ "form": {
+  "ats": "jibe",
+  "url": "https://careers-viasat.icims.com/jobs/6864/login?mobile=false&width=1150&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

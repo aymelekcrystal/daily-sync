@@ -1,6 +1,6 @@
 {
  "id": "catsone:16872960",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "catsone:16872960",
   "ats": "catsone",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:24:04.637Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -37,6 +42,145 @@
   "checksPassed": false,
   "problems": [
    "Teladoc: \"Own test plans for telehealth releases, set entry and exit c...\" copies words from the posting (\"entry and exit criteria and\"), describe the same work in your own words"
+  ]
+ },
+ "form": {
+  "ats": "catsone",
+  "url": "https://cosourcingpartners.catsone.com/careers/8557/jobs/16872960-Quality-Lead/apply",
+  "fieldsHash": "4a2c96644f6a76c2",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Title",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Zip Code",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Phone",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Pay Type",
+    "type": "select",
+    "required": false,
+    "options": [
+     "W2",
+     "W2 with Per Diem",
+     "C2C",
+     "1099"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)",
+    "fillFailed": true
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "State",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Zip Code",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Phone",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
   ]
  }
 }

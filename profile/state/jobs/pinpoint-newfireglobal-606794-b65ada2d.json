@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:newfireglobal:606794",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "pinpoint:newfireglobal:606794",
   "ats": "pinpoint",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:27:53.565Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "15 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,271 @@
   "problems": [
    "Teladoc: \"Write and peer review complex SQL queries inside automated r...\" copies words from the posting (\"and peer review complex sql queries\"), describe the same work in your own words",
    "summary does not reflect what the posting asks for, bring in: SQL, test cases, Data Validation, Root Cause Analysis"
+  ]
+ },
+ "form": {
+  "ats": "pinpoint",
+  "url": "https://newfireglobal.pinpointhq.com/en/postings/fa24f02a-fb0e-4860-ad50-162a8de60b79/applications/new",
+  "fieldsHash": "08d538460800950f",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Attach Résumé / CV",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "How many years of experience do you have in roles similar to the one you are applying for?Please specify only the years of experience relevant to similar positions, not your total professional experience.",
+    "type": "select",
+    "required": false,
+    "options": [
+     "0 to 3 years",
+     "3 to 5 years",
+     "5 to 8 years",
+     "More than 8 years"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "What is your monthly expected compensation? Please express it in USD.",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Who referred you?If you have been referred, please share the full name of the contractor or employee that referred you",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Please select your country of residencePlease note that employment will be contingent upon providing documentation verifying your legal work authorization in the country of residence, in accordance with applicable law.",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Argentina",
+     "Bosnia and Herzegovina",
+     "Brazil",
+     "Bulgaria",
+     "Colombia",
+     "Costa Rica",
+     "Croatia",
+     "Hungary",
+     "India",
+     "Indonesia",
+     "Malaysia",
+     "Mexico",
+     "Philippines",
+     "Poland",
+     "Portugal",
+     "Romania",
+     "Spain",
+     "Sri Lanka",
+     "Ukraine",
+     "United States",
+     "Other"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "Tell me about a reporting or data issue you investigated using SQL. How did you trace it back to the source or ETL process, identify the root cause, and verify the fix?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Tell me about a time you created a test plan from scratch for a report or data extract. How did you validate the business calculations, what edge cases did you include, and how did you determine the expected results?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "https://example.com",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "3.Questions",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "3.Questions",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "3.Questions",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "3.Questions",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Allow us to process your personal information.",
+    "type": "checkbox",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Attach Résumé / CV",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "number",
+    "label": "What is your monthly expected compensation? Please express it in USD.",
+    "required": true,
+    "need": "hourly posting, number field"
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Please select your country of residencePlease note that employment will be contingent upon providing documentation verifying your legal work authorization in the country of residence, in accordance with applicable law.",
+    "required": false,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "Tell me about a reporting or data issue you investigated using SQL. How did you trace it back to the source or ETL process, identify the root cause, and verify the fix?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Tell me about a time you created a test plan from scratch for a report or data extract. How did you validate the business calculations, what edge cases did you include, and how did you determine the expected results?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "https://example.com",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "3.Questions",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "3.Questions",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "3.Questions",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "3.Questions",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "checkbox",
+    "label": "Allow us to process your personal information.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

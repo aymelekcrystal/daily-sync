@@ -1,6 +1,6 @@
 {
  "id": "ashby:aerovect:dc4bdceb-b48d-4cd4-bd59-525da7a39c24",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:aerovect:dc4bdceb-b48d-4cd4-bd59-525da7a39c24",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:24:55.424Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "5 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,89 @@
   "problems": [
    "Teladoc: \"Review scripts from QA teammates in pull requests and walk t...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated test execution (key words, natural wording allowed: closed course), described as real QA work in your own words",
    "posting items not shown: Manual and automated test execution"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/AeroVect/dc4bdceb-b48d-4cd4-bd59-525da7a39c24/application",
+  "fieldsHash": "9fbc92fc0688c59f",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Anything additional to add?",
+    "type": "textarea",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

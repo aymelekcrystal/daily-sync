@@ -1,6 +1,6 @@
 {
  "id": "breezy:bitdeer:aa5d90212578",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:bitdeer:aa5d90212578",
   "ats": "breezy",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:24:33.811Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "6 questions"
   }
  ],
  "tailor": {
@@ -37,6 +42,113 @@
   "checksPassed": false,
   "problems": [
    "Teladoc: \"Investigate flaky Playwright tests by reviewing traces, timi...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://bitdeer.breezy.hr/p/aa5d90212578-cloud-validation-release-engineer/apply",
+  "fieldsHash": "ee37467ef91e72fc",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Which location are you applying for",
+    "type": "select",
+    "required": true,
+    "options": [
+     "San Jose, CA",
+     "Austin, TX"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Experience Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Will you require sponsorship, now or in the future, for work authorization in the United States?",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Which location are you applying for",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Will you require sponsorship, now or in the future, for work authorization in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   }
   ]
  }
 }

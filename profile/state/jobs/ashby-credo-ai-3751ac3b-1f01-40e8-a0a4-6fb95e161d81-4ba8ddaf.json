@@ -1,6 +1,6 @@
 {
  "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:24:48.911Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "8 questions"
   }
  ],
  "tailor": {
@@ -40,6 +45,170 @@
    "Allstate: \"Built AI assistant evaluation datasets from policy documents...\" does not relate to the posting",
    "Allstate: \"Wrote regression tests for prompt and modeled changes to a c...\" does not relate to the posting",
    "summary does not reflect what the posting asks for, bring in: CI/CD quality gates, CI/CD pipelines"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/credo.ai/3751ac3b-1f01-40e8-a0a4-6fb95e161d81/application",
+  "fieldsHash": "ef2a569ea13e1351",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Do you hold permanent US work authorization?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f5",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Linkedin Profile",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "What draws you to Credo AI?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "News",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Linkedin Jobs",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Credo AI Employee",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "Credo AI Website",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Data Consent",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I agree",
+     "No, I do not agree"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Do you hold permanent US work authorization?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Linkedin Profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

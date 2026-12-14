@@ -1,6 +1,6 @@
 {
  "id": "avature:33258",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "avature:33258",
   "ats": "avature",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:24:56.982Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -41,5 +46,13 @@
    "Allstate: \"Evaluated AI generated quote recommendations by comparing mo...\" does not relate to the posting",
    "Teladoc: \"Maintain test data management for telehealth suites, buildin...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://jobsearch.harman.com/en_US/careers/ApplicationMethods?jobId=33258",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

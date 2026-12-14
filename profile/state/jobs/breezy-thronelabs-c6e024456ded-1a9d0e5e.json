@@ -1,6 +1,6 @@
 {
  "id": "breezy:thronelabs:c6e024456ded",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:thronelabs:c6e024456ded",
   "ats": "breezy",
@@ -30,6 +30,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:25:08.638Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "7 questions"
   }
  ],
  "tailor": {
@@ -41,6 +46,126 @@
    "Allstate: \"Verified claims web services with Karate, checking payload s...\" replace this bullet with one that shows a key posting requirement not covered yet: Test automation with AI tools (key words, natural wording allowed: test and process automation), described as real QA work in your own words",
    "must have tools not in a Pendo bullet: Python",
    "posting items not shown: API and database testing, Test automation with AI tools"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://thronelabs.breezy.hr/p/c6e024456ded-software-quality-assurance-engineer/apply",
+  "fieldsHash": "5c422dcaca7502e9",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone Number",
+    "type": "checkbox",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Testing our product means regular hands-on time with physical units in our lab, especially during onboarding and firmware releases. This means on average, you will work from the warehouse 3 days a week. Are you comfortable with that?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "API testing",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "API testing",
+     "Database testing / SQL",
+     "Mobile app testing (iOS)",
+     "Mobile app testing (Android)",
+     "AWS Services (e.g. Lambda, CloudWatch)",
+     "Log investigation in observability tools (OpenSearch, Datadog, Grafana, Sentry, etc.)",
+     "Test automation in JavaScript, TypeScript",
+     "Test automation in Python",
+     "Testing IoT, firmware, or hardware products"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "checkbox",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 6,
+    "type": "radio",
+    "label": "Testing our product means regular hands-on time with physical units in our lab, especially during onboarding and firmware releases. This means on average, you will work from the warehouse 3 days a week. Are you comfortable with that?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "multiselect",
+    "label": "API testing",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

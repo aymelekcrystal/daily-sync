@@ -1,6 +1,6 @@
 {
  "id": "paycom:0TG70:151971",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paycom:0TG70:151971",
   "ats": "paycom",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:27:17.376Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -36,5 +41,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "paycom",
+  "url": "https://www.paycomonline.net/v4/ats/web.php/portal/9b1b64445ccefe55d99df4452d21ae80/jobs/151971",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

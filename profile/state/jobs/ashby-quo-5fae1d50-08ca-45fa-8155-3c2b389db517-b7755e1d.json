@@ -1,6 +1,6 @@
 {
  "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-14T08:25:10.485Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "14 questions"
   }
  ],
  "tailor": {
@@ -38,6 +43,270 @@
   "problems": [
    "Teladoc: \"Evaluate AI generated visit summaries against clinician appr...\" does not relate to the posting",
    "Allstate: \"Tested an AI claims assistant by scoring its answers against...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/quo/5fae1d50-08ca-45fa-8155-3c2b389db517/application",
+  "fieldsHash": "32e7c48c5270a52c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "If you are based in the United States, would you require support to transfer an active H-1B Visa to work at Quo?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "LinkedIn URL",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f10",
+    "label": "Why are you interested in working at Quo?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "What interests you about this particular role?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Website - https://example.com...",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "We would like to hire this role into the United States or Canada. Please confirm your current residence.",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Canada",
+     "United States",
+     "Neither"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Are you legally authorized to work in the United States or Canada without requiring sponsorship now or in the future?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Website",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Acknowledge/Confirm"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f30",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "If you are based in the United States, would you require support to transfer an active H-1B Visa to work at Quo?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "url",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Why are you interested in working at Quo?",
+    "required": true,
+    "answer": "Small businesses get stuck choosing between clunky enterprise phone systems and their personal phones, and I like that Quo is built for the businesses that have been underserved. Bringing calls, texts, and customer information into one platform is a product that people rely on every day, so quality matters a great deal. Being trusted by more than 120,000 companies tells me the testing behind it has to hold up as the team keeps moving fast. I have spent seven years making automation dependable across web, API, and CI, and I would like to do that for a product with real customers like these.",
+    "drafted": true
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "What interests you about this particular role?",
+    "required": true,
+    "answer": "What stands out to me is that this role owns the shared platform underneath the feature teams, including the Playwright framework and the API contract harness, instead of writing one-off tests. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model that other people build tests on, and I validate service contracts with Postman and REST Assured. I also enjoy the flaky test work you describe, and I already diagnose timing, locators, test data, and application behavior to tell a bad test from a real problem. At Allstate I improved a Selenium framework shared by several product teams, so I know the value of clear documentation and patterns that others can use. Partnering with backend, web, and mobile engineers on a small Quality Engineering team is the way I like to work.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States or Canada without requiring sponsorship now or in the future?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }
