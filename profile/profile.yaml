@@ -36,9 +36,9 @@ feed:
     - '\b(systems? administrator|configuration manager|help ?desk|service desk)\b'
 
 limits:
-  dailyCap: 60          # her ask 2026-12-12: as many as there are; 4 runs x 15 resumes
+  dailyCap: 30          # her choice 2026-12-14: 2 runs x 15 resumes so the free minutes last the month
   tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
-  minutesStop: 1600    # her limit 2026-12-12: the cloud stops new work at 1,600 of the 2,000 free minutes
+  minutesStop: 1950    # her choice 2026-12-14: 2 runs a day, stop new work just under the 2,000 free minutes (sends + mail keep a margin)
   maxAgeDays: 45
   perCompany: 1         # her rule 2026-12-13: one application per company (never two different resumes to one company);
   perCompanyDays: 180   #   of several fitting openings the one asking for the fewest years is taken

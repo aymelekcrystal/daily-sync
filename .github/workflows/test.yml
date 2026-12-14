@@ -1,7 +1,8 @@
 name: test
 on:
-  # code changes only: the state commits (runs, her Chrome saving answers) must not spend Actions minutes
-  push:
+  # pull requests only: a push to the work branch and the merge to main used to run the same checks twice,
+  # and state commits (runs, her Chrome saving answers) must never spend Actions minutes
+  pull_request:
     paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json"]
 permissions:
   contents: read
