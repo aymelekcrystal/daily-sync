@@ -30,7 +30,7 @@ export function autoOk(r: JobRecord, maxProblems: number): boolean {
   if (r.state !== "posted" || !r.form || r.form.manual || r.form.closed || !r.tailor) return false;
   if ((r.tailor.problems ?? []).length > maxProblems) return false;
   // never by itself unless the fit check said the posting fits her background (2026-12-14: AeroVect vehicle testing)
-  if (r.fit?.ok !== true || r.fit.thin) return false;
+  if (r.fit?.ok !== true || r.fit.thin || r.fit.unsure) return false;
   if (r.form.items.some((i) => i.drafted || i.need)) return false;
   // never by itself on a sign-up / sign-in page or a form that does not ask her name (2026-12-13: a staffing site's
   // "register" page with only email + phone was marked for automatic sending)

@@ -67,6 +67,18 @@ describe("fit check: does the posting fit her background", () => {
     expect(v.verdicts.get("a")?.why).toBe('vehicle testing required ("5+ years of vehicle testing")');
     expect(v.verdicts.get("b")?.why).toBe("web QA");
   });
+  it("reads twice when asked: a disagreement makes the posting unsure, kept and not for automatic sending", async () => {
+    const llm = fakeLlm(['{"verdicts":[{"id":"a","fit":true,"why":"web QA"},{"id":"b","fit":false,"why":"vehicle testing"}]}', '{"verdicts":[{"id":"a","quote":"Web3 required","fit":false,"why":"needs Web3"},{"id":"b","fit":false,"why":"vehicles"}]}']);
+    const v = await judgeFit(llm, "bg", t, [c("a", "QA"), c("b", "Test Engineer")], "write", new Date(), { twice: true });
+    expect(llm.prompts).toHaveLength(2);
+    expect(llm.prompts[1]!.indexOf("[b]")).toBeLessThan(llm.prompts[1]!.indexOf("[a]")); // other order the second time
+    expect(v.verdicts.get("a")).toMatchObject({ ok: true, unsure: true, why: 'borderline: needs Web3 ("Web3 required")' });
+    expect(v.verdicts.get("b")).toMatchObject({ ok: false, why: "vehicle testing" });
+    expect(v.verdicts.get("b")?.unsure).toBeUndefined();
+    const failing = fakeLlm(['{"verdicts":[{"id":"a","fit":false,"why":"x"}]}', new Error("limit")]);
+    const w = await judgeFit(failing, "bg", t, [c("a", "QA")], "write", new Date(), { twice: true });
+    expect(w.verdicts.get("a")).toMatchObject({ ok: false });
+  });
   it("asks nothing without a model or candidates", async () => {
     expect((await judgeFit(undefined, "bg", t, [c("a", "QA")])).verdicts.size).toBe(0);
     const llm = fakeLlm(["{}"]);

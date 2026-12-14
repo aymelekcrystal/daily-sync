@@ -70,7 +70,7 @@ export interface JobRecord {
   /** The fast path was already tried and the job needs full tailoring: later runs do not try it again. */
   needsFull?: boolean;
   /** Does the posting fit her background (engine/pick/fit.ts)? Automatic sending needs ok: true. */
-  fit?: { ok: boolean; why: string; at: string; v?: number; thin?: boolean };
+  fit?: { ok: boolean; why: string; at: string; v?: number; thin?: boolean; unsure?: boolean };
   /** Filled by later steps. */
   tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[] };
   form?: {

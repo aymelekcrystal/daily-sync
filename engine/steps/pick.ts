@@ -76,7 +76,7 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
   const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 3 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
-  const fit = judging ? await judgeFit(o.llm, background, taste, r.picked.map((j) => candidateOf(j, feed.desc[j.id] ?? "")), "write", now) : { verdicts: new Map(), errors: [] as string[] };
+  const fit = judging ? await judgeFit(o.llm, background, taste, r.picked.map((j) => candidateOf(j, feed.desc[j.id] ?? "")), "write", now, { twice: true }) : { verdicts: new Map(), errors: [] as string[] };
   for (const e of fit.errors) log.warn("fit check failed for a batch: its postings are kept", { error: e });
   const dropped = r.picked.filter((j) => fit.verdicts.get(j.id)?.ok === false);
   const kept = r.picked.filter((j) => fit.verdicts.get(j.id)?.ok !== false).slice(0, room);

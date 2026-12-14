@@ -30,6 +30,8 @@ export interface FitVerdict {
   v?: number;
   /** The posting had too little text to judge: kept for her to look at, never sent by itself. */
   thin?: boolean;
+  /** Two readings disagreed (a borderline posting): kept for her to look at, never deleted and never sent by itself. */
+  unsure?: boolean;
 }
 
 export interface FitCandidate {
@@ -139,14 +141,15 @@ export function backgroundOf(baseResume: string): string {
  * Judge postings in batches. Returns a verdict per id the model answered. Ids it left out and batches that failed
  * are asked once more; what is still missing has no verdict (the caller decides: picking keeps those postings,
  * automatic sending does not send them). A posting with almost no text is not asked about: it is kept, marked thin.
+ * With `twice`, every posting is read a second time and a disagreement makes it "unsure".
  */
-export async function judgeFit(llm: Llm | undefined, background: string, t: Taste, cs: FitCandidate[], tier: Tier = "write", now = new Date()): Promise<{ verdicts: Map<string, FitVerdict>; errors: string[] }> {
+export async function judgeFit(llm: Llm | undefined, background: string, t: Taste, cs: FitCandidate[], tier: Tier = "write", now = new Date(), o: { twice?: boolean } = {}): Promise<{ verdicts: Map<string, FitVerdict>; errors: string[] }> {
   const verdicts = new Map<string, FitVerdict>();
   let errors: string[] = [];
   if (!llm || !cs.length) return { verdicts, errors };
   const at = now.toISOString();
   for (const c of cs) if (c.text.length < THIN_CHARS) verdicts.set(c.id, { ok: true, why: "posting text too short to judge", at, v: FIT_VERSION, thin: true });
-  const ask = async (todo: FitCandidate[]) => {
+  const ask = async (todo: FitCandidate[], verdicts: Map<string, FitVerdict>) => {
     for (let i = 0; i < todo.length; i += BATCH) {
       const batch = todo.slice(i, i + BATCH);
       const ids = new Set(batch.map((c) => c.id));
@@ -164,10 +167,25 @@ export async function judgeFit(llm: Llm | undefined, background: string, t: Tast
     }
   };
   const missing = () => cs.filter((c) => !verdicts.has(c.id));
-  await ask(missing());
+  await ask(missing(), verdicts);
   if (missing().length) {
     errors = [];
-    await ask(missing());
+    await ask(missing(), verdicts);
+  }
+  // Second reading (review 2026-12-14: about 1 posting in 20 is borderline and got a different verdict from one
+  // rehearsal to the next). The same postings are read again in another order; where the two readings disagree the
+  // posting is "unsure": she sees it, and it is neither deleted nor sent by itself. A failed second reading changes nothing.
+  if (o.twice) {
+    const again = new Map<string, FitVerdict>();
+    const kept = errors;
+    await ask(cs.filter((c) => verdicts.has(c.id) && !verdicts.get(c.id)!.thin).reverse(), again);
+    errors = kept;
+    for (const [id, b] of again) {
+      const a = verdicts.get(id)!;
+      if (a.ok === b.ok) continue;
+      const no = a.ok ? b : a;
+      verdicts.set(id, { ok: true, why: `borderline: ${no.why}`.slice(0, 240), at, v: FIT_VERSION, unsure: true });
+    }
   }
   return { verdicts, errors };
 }

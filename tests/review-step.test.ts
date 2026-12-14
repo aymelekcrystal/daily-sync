@@ -205,7 +205,7 @@ describe("fit check of waiting reviews", () => {
     expect(r.fit?.ok).toBe(false);
     expect(r.history.at(-1)?.note).toMatch(/does not fit your background/);
     expect(await fitReviewStep(cfg, store, f.s, m)).toEqual({ judged: 0, closed: 0 });
-    expect(m.prompts).toHaveLength(1);
+    expect(m.prompts).toHaveLength(2); // read twice, then never asked again
   });
   it("keeps a review that fits, one she reacted to, and everything when the call fails", async () => {
     const a = setupLong();

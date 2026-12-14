@@ -461,7 +461,7 @@ export async function fitReviewStep(cfg: Config, store: JobStore, slack: Slack, 
   const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied), ...store.inState("picked")].filter((r) => !judged(r)).slice(0, o.max ?? 200);
   if (!waiting.length) return { judged: 0, closed: 0 };
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
-  const { verdicts, errors } = await judgeFit(llm, background, tasteFrom(store.all()), waiting.map((r) => candidateOf(r.job, r.description)), "write", now);
+  const { verdicts, errors } = await judgeFit(llm, background, tasteFrom(store.all()), waiting.map((r) => candidateOf(r.job, r.description)), "write", now, { twice: true });
   for (const e of errors) log.warn("fit check failed for a batch: tried again next run", { error: e });
   let closed = 0;
   for (const r of waiting) {

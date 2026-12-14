@@ -48,6 +48,9 @@ describe("automatic sending: which applications qualify", () => {
     const thin = rec([], [item({ label: "Full Name" })]);
     thin.fit = { ok: true, why: "posting text too short to judge", at: "", thin: true };
     expect(autoOk(thin, 0)).toBe(false);
+    const unsure = rec([], [item({ label: "Full Name" })]);
+    unsure.fit = { ok: true, why: "borderline: needs Web3", at: "", unsure: true };
+    expect(autoOk(unsure, 0)).toBe(false);
     expect(autoOk(no, 0)).toBe(false);
   });
 });
