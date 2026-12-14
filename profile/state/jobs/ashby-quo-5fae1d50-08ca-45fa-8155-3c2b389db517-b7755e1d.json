@@ -1,0 +1,320 @@
+{
+ "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
+ "state": "posted",
+ "job": {
+  "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
+  "ats": "ashby",
+  "board": "ashby/quo",
+  "title": "QA Automation Engineer (SDET), Web",
+  "company": "Quo",
+  "location": "Remote - United States & Canada",
+  "url": "https://jobs.ashbyhq.com/quo/5fae1d50-08ca-45fa-8155-3c2b389db517",
+  "posted": "2026-11-11T16:10:12+00:00",
+  "first_seen": "2026-11-26T01:15:00+00:00",
+  "salary": "$136,000 – $159,000",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Small businesses represent 99.9% of all companies, yet they're still forced to choose between clunky, outdated enterprise phone systems or their personal phones. This multi-billion dollar market has been overlooked for decades, left to cobble together solutions that slow them down instead of helping them grow.\nQuo is changing that. We bring calls, texts, and customer information together into one easy-to-use, AI-powered platform. We're not just building a phone system. We're setting a new standard for how businesses connect with their customers.\nDriven by our values, we move fast, build with determination, and obsess over delivering value to the businesses that have been underserved for far too long.\nToday, Quo is trusted by more than 120,000 companies and rated #1 in customer satisfaction on G2. We're backed by Y Combinator, Tiger Global, Craft Ventures, Slow Ventures, and other top-tier investors. It's safe to say we're onto something big.\n## About the Role\nWe're looking for a QA Automation Engineer (SDET), Web to help build and maintain the shared test automation platform that Quo's engineering teams rely on. This is a mid-level role on our growing Quality Engineering team — one of two Automation Engineer hires (this web-focused role and a mobile-focused counterpart) opening alongside a Quality Ambassador req from the same headcount round.\nPer our Test Automation Philosophy & Ownership Framework, feature teams own the tests that validate what they build, at every layer including end-to-end; our Automation Engineers own the shared platform underneath — the frameworks, harnesses, and canonical patterns (Playwright, our API contract harness) — plus the specific cross-team suites nobody else owns, like web smoke tests. You'll help build and maintain that platform, not absorb test-writing from feature teams.\nYou'll join a small, fast-moving Quality Engineering team that's actively redefining how automation and manual QA work together, reporting to our Director of Quality Engineering.\n## Some of the things you'll do:\n• Own and extend our shared web test platform: the Playwright framework feature teams build their own tests on top of, and our API contract harness, working alongside our mobile automation engineer who owns the Maestro side\n• Contribute to coverage-gap audits across backend API and end-to-end tests, turning findings into real, owned test coverage\n• Diagnose and drive down flaky tests in CI — telling the difference between a flaky test, an unstable environment, and a real regression\n• Help maintain and extend tooling that turns customer-reported bugs into scoped coverage-gap work\n• Own specific cross-team suites nobody else owns, including web smoke tests\n• Partner constantly with backend, web, and mobile engineers to embed testing patterns into their workflow\n• Help socialize canonical testing patterns and standards to squads as they mature\n## About You\n• 3+ years of professional software engineering or SDET experience, with meaningful time spent building and maintaining test automation, not just writing individual test cases\n• Strong TypeScript/Node.js skills, with hands-on experience in tools like Playwright (web E2E) and Vitest (backend/unit)\n• Comfortable reasoning about cost/confidence tradeoffs — which layer of the test pyramid actually earns its cost for a given risk, rather than defaulting to end-to-end for everything\n• Interested in building shared harnesses and canonical patterns other engineers build on top of, not just adding one-off tests\n• Able to systematically diagnose and drive down flake rate in CI\n• Understands how to validate a public or internal API's contract (auth, request/response shapes, error codes) independent of full end-to-end coverage\n• Comfortable working from coverage and defect-escape dashboards to prioritize what gets automated next\n• Collaborative by default — you'll partner constantly with backend, web, and mobile developers\n## Nice to have:\n• Exposure to declarative, YAML-based mobile test automation (Maestro or similar)\n• Comfort reading someone else's test suite, extending it with new coverage, and debugging why a test broke\n• Experience working in a fast-moving, still-forming engineering organization\n## Compensation\nThe annual base salary range for this position is as follow, plus equity and benefits:\n• SF Bay Area, Los Angeles, Seattle, Portland, Boston, New York, and Washington, DC Metro: $136,000 - $159,000 USD\n• All other US Locations: $122,000 - $143,000 USD\n• Canada: $124,000 - $145,000 CAD\nThe ranges displayed reflect the target for new hire salaries, and within each range, individual pay is determined by your skills and experience, as well as relevant education. Your recruiter can share more and answer questions about the specific salary range during the hiring process.\nSalary is just one component of Quo’s total compensation package. Your total rewards package will include equity, extensive medical coverage, a monthly lifestyle stipend, and a flexible PTO policy.\n## Who we are\nWe're a remote-first company with a culture of trust, autonomy, and action. As we rapidly grow, we're intentionally building communities in a handful of hub cities while continuing to hire great talent wherever they happen to live. If you're looking for a place to do your best work, we'd love to hear from you.\nAnd remember, there's no such thing as a 'perfect' candidate. We're looking for optimists with grit and determination, who are excited to face the challenges of a growing startup. Quo is the type of company where you can grow, and we encourage you to apply for this role even if you don't think you meet all the requirements.\nWe are committed to creating an inclusive and diverse work environment. It is important that you are able to bring your authentic self to work every day. We do not discriminate on the basis of race, religion, color, national origin, gender, sexual orientation, age, marital status, veteran status, or disability status. #LI-Remote #PostLI",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:25:10.485Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "14 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:29:58.406Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_quo_5fae1d50-08ca-45fa-8155-3c2b389db517/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Evaluate AI generated visit summaries against clinician appr...\" does not relate to the posting",
+   "Allstate: \"Tested an AI claims assistant by scoring its answers against...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/quo/5fae1d50-08ca-45fa-8155-3c2b389db517/application",
+  "fieldsHash": "32e7c48c5270a52c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "If you are based in the United States, would you require support to transfer an active H-1B Visa to work at Quo?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "LinkedIn URL",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f10",
+    "label": "Why are you interested in working at Quo?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "What interests you about this particular role?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Website - https://example.com...",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "We would like to hire this role into the United States or Canada. Please confirm your current residence.",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Canada",
+     "United States",
+     "Neither"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Are you legally authorized to work in the United States or Canada without requiring sponsorship now or in the future?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Website",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Acknowledge/Confirm"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f30",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "If you are based in the United States, would you require support to transfer an active H-1B Visa to work at Quo?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "url",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Why are you interested in working at Quo?",
+    "required": true,
+    "answer": "Small businesses get stuck choosing between clunky enterprise phone systems and their personal phones, and I like that Quo is built for the businesses that have been underserved. Bringing calls, texts, and customer information into one platform is a product that people rely on every day, so quality matters a great deal. Being trusted by more than 120,000 companies tells me the testing behind it has to hold up as the team keeps moving fast. I have spent seven years making automation dependable across web, API, and CI, and I would like to do that for a product with real customers like these.",
+    "drafted": true
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "What interests you about this particular role?",
+    "required": true,
+    "answer": "What stands out to me is that this role owns the shared platform underneath the feature teams, including the Playwright framework and the API contract harness, instead of writing one-off tests. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model that other people build tests on, and I validate service contracts with Postman and REST Assured. I also enjoy the flaky test work you describe, and I already diagnose timing, locators, test data, and application behavior to tell a bad test from a real problem. At Allstate I improved a Selenium framework shared by several product teams, so I know the value of clear documentation and patterns that others can use. Partnering with backend, web, and mobile engineers on a small Quality Engineering team is the way I like to work.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States or Canada without requiring sponsorship now or in the future?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797236997.603169"
+ }
+}

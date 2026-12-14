@@ -1,0 +1,461 @@
+{
+ "id": "jazzhr:testpros:AM7w5shSwm",
+ "state": "posted",
+ "job": {
+  "id": "jazzhr:testpros:AM7w5shSwm",
+  "ats": "jazzhr",
+  "board": "jazzhr/testpros",
+  "title": "Senior Accessibility QA Specialist - DHS Trusted Tester Certified Part Time & Remote)",
+  "company": "TestPros",
+  "location": "Remote",
+  "url": "https://testpros.applytojob.com/apply/AM7w5shSwm/Senior-Accessibility-QA-Specialist-DHS-Trusted-Tester-Certified-Part-Time-Remote",
+  "posted": "2026-11-03T00:00:00+00:00",
+  "first_seen": "2026-12-08T21:00:00+00:00",
+  "salary": "$40 – $75 / hour",
+  "kind": "ok",
+  "why": "Remote US (confirmed from the description)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "TestPros delivers innovative independent IT assessment solutions to critical challenges facing the nation and the world. We support the U.S. Federal Government and Commercial clients within the continental USA. TestPros is dedicated to making lives better, safer and more secure.\nWork Location: Remote — U.S.-based\nEmployment Type: Contract / Project-Based\nProject: Anticipated Higher Education Digital Accessibility Remediation Program — Subject to Contract Award\nStart: Future projects in 2027 (not an immediate job opening)\n## Position Summary\nTestPros is seeking an experienced Senior Accessibility QA Specialist with an active DHS Trusted Tester certification to support a potential university-wide document accessibility remediation program.\nThe selected professional will be responsible for validating remediated digital documents, identifying accessibility deficiencies, conducting manual and automated testing, and ensuring delivered materials meet WCAG 2.1 Level AA, PDF/UA, and applicable Section 508 standards.\nThe ideal candidate will have experience evaluating digital accessibility for universities, colleges, government agencies, or other complex organizations, with particular emphasis on PDF accessibility and assistive technology testing.\n## Key Responsibilities\n• Conduct accessibility quality assurance and validation of remediated PDF, Word, PowerPoint, Excel, and other digital documents.\n• Perform manual and automated accessibility testing against WCAG 2.1 AA, PDF/UA, and Section 508 requirements.\n• Use assistive technologies, including JAWS, NVDA, and keyboard-only navigation, to verify accessibility.\n• Evaluate document structure, headings, reading order, tables, forms, alternative text, and interactive content.\n• Validate accessibility of complex academic materials, scientific documents, and student-facing content.\n• Identify and document accessibility defects, classify issues, and recommend corrective actions.\n• Coordinate with document remediation specialists to resolve deficiencies and minimize rework.\n• Verify corrected documents and perform final acceptance testing before delivery.\n• Prepare accessibility validation reports, defect summaries, and quality assurance documentation.\n• Support quality metrics, first-pass acceptance targets, and turnaround commitments.\n• Assist with development and improvement of accessibility testing procedures and quality control processes.\n• Participate in project meetings and provide technical guidance on accessibility compliance.\n## Required Qualifications\n• Current DHS Trusted Tester certification for Section 508 accessibility compliance.\n• Demonstrated experience conducting manual accessibility testing and validation.\n• Hands-on experience evaluating accessible PDF documents and other digital content.\n• Experience supporting accessibility initiatives for higher education, government, healthcare, or similarly complex organizations.\n• Strong knowledge of WCAG 2.1 AA, Section 508, and PDF accessibility standards.\n• Proficiency using JAWS, NVDA, Adobe Acrobat Accessibility Checker, PAC, or comparable accessibility testing tools.\n• Experience reviewing remediation results and producing detailed accessibility testing reports.\n• Ability to identify critical accessibility defects and verify their correction.\n• Strong analytical, technical documentation, and communication skills.\n## Preferred Qualifications\n• Prior university or college accessibility testing experience , including academic documents, course materials, learning management systems, and student services content.\n• Experience supporting large-scale ADA Title II or Section 508 compliance initiatives.\n• IAAP Accessible Document Specialist (ADS), CPACC, or Web Accessibility Specialist certification.\n• Experience validating complex STEM documents, mathematical notation, fillable forms, and scanned materials.\n• Experience with PDF/UA conformity assessment and manual testing of accessible documents.\n• Familiarity with FERPA, HIPAA, and secure handling of sensitive documents.\n• Experience working within defined accessibility QA performance metrics and remediation SLAs.\n## Information Requested From Applicants\nPlease provide:\n• Current resume.\n• Verification of active DHS Trusted Tester certification.\n• Summary of university, higher education, government, or comparable accessibility testing experience.\n• Description of PDF and document accessibility validation projects.\n• Redacted accessibility reports or testing deliverable examples, if available.\n• Availability, preferred hourly rate, and U.S. work location.\nThis is an anticipated project-based opportunity contingent upon contract award.\nRate: $40-75/hr (1099 or Corp. To Corp.). This range represents a good-faith estimate and is not a guarantee; final compensation is determined by factors such as experience, qualifications, and government contract labor rate requirements and may fall outside the stated range.\nEqual Opportunity Employer\nTestPros is an equal-opportunity employer and does not discriminate in employment based on race, color, religion, sex (including pregnancy and gender identity), national origin, political affiliation, sexual orientation, marital status, disability, genetic information, age, membership in an employee organization, retaliation, parental status, military service, or any other non-merit factor.\nOffer Considerations\nTestPros considers several factors when extending an offer, including but not limited to, Federal Government contract labor categories and contract wage rates, relevant prior work experience, specific skills and competencies, geographic location, education, and certifications.\nFederal Compliance\nAs a federal contractor, TestPros is subject to all federal and state mandates and/or other customer requirements.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:36.363Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "24 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:51.782Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_testpros_AM7w5shSwm/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Run accessibility quality assurance on remediated PDF docume...\" has a number or metric",
+   "summary copies words from the posting (\"senior accessibility qa specialist with\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://testpros.applytojob.com/apply/AM7w5shSwm/Senior-Accessibility-QA-Specialist-DHS-Trusted-Tester-Certified-Part-Time-Remote",
+  "fieldsHash": "62fc3c4aa809e1d1",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "What's your citizenship / employment eligibility?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "No answer",
+     "I am a U.S. Citizen/Permanent Resident",
+     "Non-citizen allowed to work for any employer",
+     "Non-citizen allowed to work for current employer",
+     "Non-citizen seeking work authorization",
+     "I am a Canadian Citizen/Permanent Resident",
+     "Other"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "What's your highest level of education completed?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "No answer",
+     "GED or Equivalent",
+     "High School",
+     "Some College",
+     "College - Associates",
+     "College - Bachelor of Arts",
+     "College - Bachelor of Fine Arts",
+     "College - Bachelor of Science",
+     "College - Master of Arts",
+     "College - Master of Science",
+     "College - Master of Fine Arts",
+     "College - Master of Business Administration",
+     "College - Doctorate",
+     "Medical Doctor",
+     "Other"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "College or University",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Desired salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Earliest start date?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Do you have experience with remediation of digital documents? Please describe",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Do you have experience with WCAG 2.1 AA, Section 508, and PDF/UA accessibility standards?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "are you looking for a 1099 or corp-to-corp opportunity? This role is not available as a W2 position. What rate are you looking for?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Can you please confirm if you are a U.S. citizen or Green Card holder? Unfortunately, we’re unable to consider candidates on other visa types for this role.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Do you have an ADS certification? what is the certification number? Do you have an active DHS Trusted Tester certification? What is the certification number?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Do you have experience with university, higher education, government, or large-scale document remediation projects? Describe the types and approximate volumes of documents previously remediated.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Female",
+     "Male"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Race/Ethnicity",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Hispanic or Latino",
+     "White, not Hispanic or Latino",
+     "Black or African-American, not Hispanic or Latino",
+     "Asian, not Hispanic or Latino",
+     "Native Hawaiian or Other Pacific Islander, not Hispanic or Latino",
+     "American Indian or Alaskan Native, not Hispanic or Latino",
+     "Two or More Races, not Hispanic or Latino",
+     "MENA (Middle Eastern and North African)"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f23",
+    "label": "Date",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f24",
+    "label": "Veteran status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I IDENTIFY AS ONE OR MORE OF THE CLASSIFICATIONS OF PROTECTED VETERAN LISTED ABOVE",
+     "I AM NOT A PROTECTED VETERAN",
+     "I DON’T WISH TO ANSWER"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "Please check one of the boxes below",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "YES, I HAVE A DISABILITY, OR HAVE HAD ONE IN THE PAST",
+     "NO, I DO NOT HAVE A DISABILITY AND HAVE NOT HAD ONE IN THE PAST",
+     "I DO NOT WANT TO ANSWER"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What's your citizenship / employment eligibility?",
+    "required": true,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "What's your highest level of education completed?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "College or University",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Desired salary",
+    "required": true,
+    "answer": "$58 per hour",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "Earliest start date?",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "textarea",
+    "label": "Do you have experience with remediation of digital documents? Please describe",
+    "required": true,
+    "answer": "I have not remediated digital documents as a dedicated role, and I want to be upfront about that. My background is in QA: seven years of writing detailed defect reports with reproduction steps, evidence, severity, and environment details, and verifying fixes through retesting until closure. That is the same loop a remediation validation role depends on, and I am comfortable reviewing someone else's corrected work against a written specification. I would be building document-specific accessibility skills on top of that foundation.",
+    "drafted": true
+   },
+   {
+    "n": 16,
+    "type": "textarea",
+    "label": "Do you have experience with WCAG 2.1 AA, Section 508, and PDF/UA accessibility standards?",
+    "required": true,
+    "answer": "I do not have hands-on professional experience with WCAG 2.1 AA, Section 508, or PDF/UA, and I would rather say so plainly than overstate it. What I do bring is a habit of testing against documented requirements, building traceability matrices, and checking behavior across browsers and workflows, which I did at Pendo and Teladoc. I also write clear test documentation that other people can act on. Your program's focus on standards-based validation is an area I would need to grow into.",
+    "drafted": true
+   },
+   {
+    "n": 17,
+    "type": "textarea",
+    "label": "are you looking for a 1099 or corp-to-corp opportunity? This role is not available as a W2 position. What rate are you looking for?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "textarea",
+    "label": "Can you please confirm if you are a U.S. citizen or Green Card holder? Unfortunately, we’re unable to consider candidates on other visa types for this role.",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 19,
+    "type": "textarea",
+    "label": "Do you have an ADS certification? what is the certification number? Do you have an active DHS Trusted Tester certification? What is the certification number?",
+    "required": true,
+    "answer": "No, I do not currently hold an IAAP ADS certification or an active DHS Trusted Tester certification, so I have no certification numbers to provide. I understand the Trusted Tester certification is a required qualification for this role, and I did not want to imply otherwise. If the program is open to candidates who would pursue it before the 2027 start, I would be glad to talk about that. I am drawn to TestPros because the work supports a university-wide accessibility remediation program, which is a concrete way to make materials usable for students.",
+    "drafted": true
+   },
+   {
+    "n": 20,
+    "type": "textarea",
+    "label": "Do you have experience with university, higher education, government, or large-scale document remediation projects? Describe the types and approximate volumes of documents previously remediated.",
+    "required": true,
+    "answer": "No, I have not worked on university, higher education, government, or large-scale document remediation projects, and I cannot give document volumes. My experience is in software QA for companies including Teladoc, Allstate, Pendo, and Affirm, where I worked on large shared automation frameworks used by multiple product teams and ran regression suites as release checkpoints. That has taught me to keep quality work organized and documented across high volumes of test cases. I know this is a gap for the role, and I wanted to answer it honestly.",
+    "drafted": true
+   },
+   {
+    "n": 21,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 22,
+    "type": "select",
+    "label": "Race/Ethnicity",
+    "required": false,
+    "answer": "White, not Hispanic or Latino",
+    "standard": true
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "Name",
+    "required": false,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 24,
+    "type": "radio",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I AM NOT A PROTECTED VETERAN",
+    "standard": true
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258591.377899"
+ }
+}

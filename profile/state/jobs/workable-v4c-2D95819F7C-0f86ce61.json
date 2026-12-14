@@ -1,0 +1,204 @@
+{
+ "id": "workable:v4c:2D95819F7C",
+ "state": "skipped",
+ "job": {
+  "id": "workable:v4c:2D95819F7C",
+  "ats": "workable",
+  "board": "workable/v4c",
+  "title": "Databricks QA Engineer",
+  "company": "V4C.ai",
+  "location": "United States",
+  "url": "https://apply.workable.com/j/2D95819F7C",
+  "posted": "2026-11-13T00:00:00+00:00",
+  "first_seen": "2026-11-13T12:45:00+00:00",
+  "salary": "$70 – $80 / hour",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "## About V4C\nV4C is a pure-play Databricks partner, and in under two years we have earned 850+ Databricks certifications across 325+ customers and been named Databricks' 2026 Partner of the Year (C&SI Emerging).\nAs a Databricks QA Engineer on our data engineering team you will own the quality gate for enterprise data platforms, working directly with customers. You will work on live enterprise data platforms alongside one of the most heavily Databricks-certified delivery teams in the market.\n## The Role\nThis is a QA role for people who understand data engineering, not general software QA pointed at a data project. You will validate Lakehouse pipelines, which means reasoning about row counts, schema drift, late-arriving data, and silent transformation errors no UI will ever surface. Our approach is automation-first: suites in Python and PySpark, running in CI, blocking promotion when they fail. You own release sign-off, which makes you the last person between a customer and bad data in production.\nResponsibilities\n• Own test strategy and release sign-off on engagements, including documented test plans covering scope, risk, and coverage\n• Build and maintain automated test suites in Python and PySpark (pytest), integrated into CI pipelines\n• Validate data pipelines end to end: ingestion, Medallion layer transformations, Delta Lake tables, and ELT workflows\n• Implement data quality rules as code, including Lakeflow expectations and reusable validation frameworks\n• Run regression validation after code changes and maintain CI quality gates that block merge or promotion on failure\n• Partner with engineers to identify automation candidates and raise the coverage bar across the practice\nRequirements\n• 5+ years in QA automation or test engineering, including meaningful time testing data pipelines rather than applications alone\n• A data engineering background: you can read a pipeline, reason about a transformation, and write the SQL to verify it\n• Expert-level SQL\n• Experience with Medallion architecture, Delta Lake, and ELT-based data platforms\n• Experience building automated suites that run in CI and gate deployment\n• Demonstrable hands-on experience working on Databricks or similar platforms\nPreferences\n• Healthcare or life sciences experience preferred but not required\n• Existing Databricks certification(s)\n• Hands-on experience with Unity Catalog, Lakeflow pipelines, or Databricks Asset Bundles\n• Experience with Azure DevOps pipelines, or equivalent CI tooling (GitHub Actions, GitLab CI)\n• Familiarity with contract-based data validation standards such as ODCS\n• Experience using LLM agents or MCP-connected tooling to run validations, triage failures, or draft defect reports\n• Consulting or client-facing background\nBenefits\nPay Rate: $70 – $80 per hour (1099 independent contractor).\nThis is a contract engagement rather than a salaried employee role. Where a rate lands within the range depends on depth of data-pipeline testing experience and automation capability. Open to contractors anywhere in the United States.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T20:24:14.352Z",
+   "note": "the posting is closed"
+  }
+ ],
+ "analysis": {
+  "company": "V4C.ai",
+  "title": "Databricks QA Engineer",
+  "domain": "enterprise data platforms, Lakehouse pipelines on Databricks",
+  "tools": [
+   "Databricks",
+   "Python",
+   "PySpark",
+   "pytest",
+   "Delta Lake",
+   "Lakeflow",
+   "Unity Catalog",
+   "Databricks Asset Bundles",
+   "Azure DevOps",
+   "GitHub Actions",
+   "GitLab CI",
+   "SQL",
+   "MCP"
+  ],
+  "must": [
+   "SQL",
+   "Python",
+   "PySpark",
+   "pytest",
+   "Delta Lake",
+   "Databricks",
+   "Medallion architecture",
+   "automated test suites",
+   "CI pipelines",
+   "regression validation",
+   "test plans",
+   "test strategy",
+   "data quality rules"
+  ],
+  "nice": [
+   "Unity Catalog",
+   "Lakeflow pipelines",
+   "Databricks Asset Bundles",
+   "Azure DevOps pipelines",
+   "GitHub Actions",
+   "GitLab CI",
+   "ODCS",
+   "LLM agents",
+   "MCP-connected tooling"
+  ],
+  "requirements": [
+   "5+ years in QA automation or test engineering, including meaningful time testing data pipelines rather than applications alone",
+   "A data engineering background: you can read a pipeline, reason about a transformation, and write the SQL to verify it",
+   "Expert-level SQL",
+   "Experience with Medallion architecture, Delta Lake, and ELT-based data platforms",
+   "Experience building automated suites that run in CI and gate deployment",
+   "Demonstrable hands-on experience working on Databricks or similar platforms"
+  ],
+  "alternatives": [
+   [
+    "Azure DevOps pipelines",
+    "GitHub Actions",
+    "GitLab CI"
+   ],
+   [
+    "Unity Catalog",
+    "Lakeflow pipelines",
+    "Databricks Asset Bundles"
+   ],
+   [
+    "LLM agents",
+    "MCP-connected tooling"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy and release sign-off",
+    "terms": [
+     "test strategy",
+     "release sign-off"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Documented test plans",
+    "terms": [
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated test suites in CI",
+    "terms": [
+     "automated test suites",
+     "CI pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "End-to-end pipeline validation",
+    "terms": [
+     "Medallion layer transformations",
+     "Delta Lake tables",
+     "ELT workflows"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data quality rules as code",
+    "terms": [
+     "data quality rules",
+     "Lakeflow expectations"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression validation and CI quality gates",
+    "terms": [
+     "regression validation",
+     "CI quality gates"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing data pipelines",
+    "terms": [
+     "testing data pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "SQL verification of transformations",
+    "terms": [
+     "Expert-level SQL",
+     "transformation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Pipeline data quality reasoning",
+    "terms": [
+     "row counts",
+     "schema drift",
+     "late-arriving data"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Automation candidates and coverage",
+    "terms": [
+     "automation candidates",
+     "coverage bar"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Own test strategy and release sign-off on engagements",
+   "Build and maintain automated test suites in Python and PySpark (pytest), integrated into CI pipelines",
+   "Validate data pipelines end to end",
+   "Implement data quality rules as code",
+   "Run regression validation after code changes",
+   "Maintain CI quality gates that block merge or promotion on failure",
+   "Partner with engineers to identify automation candidates"
+  ]
+ },
+ "needsFull": true,
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/j/2D95819F7C",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
+}

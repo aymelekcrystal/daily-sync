@@ -1,0 +1,135 @@
+{
+ "id": "applicantpro:niksoft:4268592",
+ "state": "posted",
+ "job": {
+  "id": "applicantpro:niksoft:4268592",
+  "ats": "applicantpro",
+  "board": "applicantpro/NikSoft Systems Corp.",
+  "title": "Senior Salesforce Quality Assurance Tester",
+  "company": "NikSoft Systems Corp.",
+  "location": "USA, 00000",
+  "url": "https://niksoft.applicantpro.com/jobs/4268592",
+  "posted": "2026-11-05T00:00:00+00:00",
+  "first_seen": "2026-12-11T17:15:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "The Senior Salesforce Tester will own the end-to-end QA lifecycle, ensuring the continuous delivery of high-quality, secure, and resilient capabilities on the Salesforce platform. In this role, you will design comprehensive test strategies, build robust test plans including test data, and drive defect lifecycle management within a fast-paced Agile framework.\nAs a key member of the engineering team, you will bridge the gap between technical execution and business intent. You will collaborate closely with Salesforce architects, developers, and business analysts to translate complex business requirements and multi-system integrations into scalable testing infrastructure. The ideal candidate brings a forward-thinking mindset to automation, selecting tools and frameworks that minimize maintenance overhead while maximizing platform test coverage.\nAn understanding of DoD and federal government security standards, policies, and impact levels is essential to ensure that all deployed capabilities remain secure, compliant, and highly available.\nQualifications:\n• Industry Experience: 5+ years of dedicated hands on experience as a Salesforce Quality Assurance Tester.\n• Salesforce Platform Knowledge: 5+ years of hands-on Salesforce platform experience. Comprehensive understanding of platform security models, custom objects, page layouts, validation rules, and modern declarative automation ( Salesforce Flows ).\n• UI & Component Testing: Proven experience navigating and testing complex Salesforce Lightning UI, custom Lightning Web Components (LWC), and authenticated/guest Experience Cloud environments.\n• Modern Test Automation: Hands-on experience building automated test suites using modern Salesforce-centric or web-automation tools (e.g., Provar, Copado Robotic Testing, Playwright, Selenium, or Cypress ).\n• API & Data Testing: Strong knowledge of REST/SOAP APIs, JSON data structures, API testing tools (e.g., Postman), and data-driven testing strategies.\n• Agile Frameworks: Solid experience working in a mature Agile/SCRUM development environment utilizing modern DevSecOps pipeline workflows.\n• Security & Compliance: Familiarity with federal IT security standards, Controlled Unclassified Information (CUI) handling, and access controls within a government cloud environment.\nTypical Duties/Abilities:\n• Test Strategy & Execution: Design, maintain, and execute comprehensive test plans, test scenarios, and automated/manual test scripts based on user stories, technical architecture, and acceptance criteria.\n• Test Automation & Optimization: Build and maintain scalable, data-driven automation frameworks targeting Salesforce UI, Lightning Web Components (LWCs), back-end logic, and end-to-end business flows to support continuous integration and deployment (CI/CD).\n• Integration & API Validation: Define and execute end-to-end test cases validating complex cross-system integrations, data synchronizations, and REST/SOAP API contracts.\n• Agile Collaboration: Actively participate in daily Standups, Sprint Planning, Backlog Refinement, and Story Pointing sessions, advocating for testability and quality safeguards early in the product lifecycle.\n• Defect & Release Management: Manage the full defect lifecycle, performing root-cause analysis, collaborating with developers on triage, and spearheading regression testing events prior to production deployments.\n• Metrics & Reporting: Establish, track, and present actionable QA metrics, automation coverage reports, and defect trends to leadership and the Program Management Office (PMO).\nSoft Skills\n• Exceptional Communication: Excellent verbal and written communication skills are paramount. Must demonstrate an ability to translate highly technical testing metrics, automation trade-offs, and quality risks into clear, actionable insights for leadership and non-technical stakeholders.\n• Collaboration & Influence: Proven track record of taking proactive solution ownership, building consensus across development teams, and championing a culture of quality.\n• Analytical Problem Solving: Strong critical thinking skills with a methodical approach to diagnosing complex, multi-system integration failures and platform limitations.\nEducation/Certifications:\n• Education: BS degree in Information Technology, Computer Science, or a related technical discipline (or equivalent experience).\n• Certifications (Highly Desired): Salesforce Certified Administrator, Salesforce Certified Platform App Builder, or relevant software testing certifications (e.g., ISTQB).\n**MUST BE A US CITIZEN AND BE ABLE TO COMPLETE THE GOVERNMENT'S BACKGROUND INVESTIGATION**",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:26:39.855Z",
+   "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "4 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:48.091Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/applicantpro_niksoft_4268592/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Pendo: \"Reviewed requirements in Jira, designing test plans for Sale...\" \"salesforce\" already appears in two other bullets",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
+ },
+ "form": {
+  "ats": "applicantpro",
+  "url": "https://niksoft.applicantpro.com/jobs/4268592",
+  "fieldsHash": "1f6215b7d22ef197",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "Location (city, state or zip code)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Resume File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Search the FAQ here",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Accept Terms of Service",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Name",
+    "required": false,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": false,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Location (city, state or zip code)",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume File",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258587.670009"
+ }
+}

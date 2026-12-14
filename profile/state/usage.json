@@ -159,5 +159,49 @@
   "limited": 0,
   "minutes": 10,
   "parallel": 10
+ },
+ {
+  "at": "2026-12-14T08:30:08.354Z",
+  "step": "run",
+  "calls": 99,
+  "inputTokens": 521117,
+  "outputTokens": 568577,
+  "costUsd": 4.54,
+  "limited": 0,
+  "minutes": 10,
+  "parallel": 10
+ },
+ {
+  "at": "2026-12-14T14:29:55.425Z",
+  "step": "run",
+  "calls": 101,
+  "inputTokens": 533311,
+  "outputTokens": 506878,
+  "costUsd": 4.64,
+  "limited": 0,
+  "minutes": 9,
+  "parallel": 10
+ },
+ {
+  "at": "2026-12-14T17:23:18.771Z",
+  "step": "run",
+  "calls": 2,
+  "inputTokens": 2509,
+  "outputTokens": 61,
+  "costUsd": 0,
+  "limited": 0,
+  "minutes": 1,
+  "parallel": 10
+ },
+ {
+  "at": "2026-12-14T20:28:35.878Z",
+  "step": "run",
+  "calls": 86,
+  "inputTokens": 493390,
+  "outputTokens": 466993,
+  "costUsd": 4.55,
+  "limited": 0,
+  "minutes": 9,
+  "parallel": 10
  }
 ]

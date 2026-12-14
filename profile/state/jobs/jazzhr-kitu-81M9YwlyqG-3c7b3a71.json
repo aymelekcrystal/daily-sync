@@ -1,0 +1,259 @@
+{
+ "id": "jazzhr:kitu:81M9YwlyqG",
+ "state": "posted",
+ "job": {
+  "id": "jazzhr:kitu:81M9YwlyqG",
+  "ats": "jazzhr",
+  "board": "jazzhr/kitu",
+  "title": "QA Engineer",
+  "company": "Kitu Systems, Inc.",
+  "location": "Remote",
+  "url": "https://kitu.applytojob.com/apply/81M9YwlyqG/QA-Engineer",
+  "posted": "2026-11-13T00:00:00+00:00",
+  "first_seen": "2026-11-19T19:32:44+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "About Kitu\nKitu Systems is a global leader in smart energy platforms and services. Our solutions help utility companies, manufacturers, enterprises, and residential customers make the most of clean energy resources including solar, battery storage and electric vehicles. Kitu Systems solves the complex information and communication technology challenges for utilities, installers, and system owners to enable the distributed, interconnected, and intelligent energy network of the future.\nAbout the Role\nWe have an exciting role for a QA Engineer . Team responsibilities include developing scripts and tools to automate testing, building network environments for system testing, performing system tests, performing first level triage of issues discovered through test activities, and driving bug resolution with the development team.\nExcellent candidates for this role will enjoy being hands on, will be excited to make positive transformational changes in our organization, and will want to be a champion of best-in-class testing practices.\nWhat You Will Be Doing\n• Designing, developing, and implementing automated test frameworks, scripts, and tools\n• Utilizing CircleCI for continuous integration and continuous deployment of automated tests in the cloud environment\n• Participating in code reviews to ensure high-quality test code and adherence to best practices\n• Collaborating with the development team to understand software requirements and identify test cases\n• Understanding Behavior Driven Development (BDD) and developing test specs from user stories\n• Creating and maintaining test documentation, including test plans, test cases, and test data\n• Collaborating with cross-functional teams to ensure comprehensive test coverage and timely delivery of quality software\n• Executing automated tests and analyzing test results to identify defects and performance issues\n• Performing manual and exploratory testing to validate new features and uncover edge cases that automation misses\n• Performing first level triage of bugs discovered through test activities\n• Driving bug resolution with the development team\nBasic Qualifications\n• Strong proficiency in Python programming language\n• Extensive experience in QA automation and test automation frameworks\n• Knowledge of web application testing concepts, including HTML, CSS, JavaScript, and browser automation\n• Familiarity with software development life cycle (SDLC) and Agile methodologies\n• Strong analytical and problem-solving skills, with attention to detail\n• Excellent verbal and written communication skills, with the ability to effectively collaborate with cross-functional\nteams\n• Ability to work independently, manage priorities, and meet project deadlines\nPreferred Qualifications\n• BS in Computer Science/Engineering or related work experience\n• Experience with C/C++, Java, or JavaScript\n• Experience with continuous integration/continuous deployment (CI/CD) tools, particularly CircleCI\n• Knowledge of cloud platforms and experience deploying tests via the cloud\n• Experience with other programming languages and automation frameworks\n• Experience with Behavior Driven Development (BDD) and Gherkin language\n• Knowledge of API testing and familiarity with tools like Postman\n• Understanding of containerization and container orchestration tools such as Docker and Kubernetes\n• Experience with performance testing and load testing tools\n• Familiarity with version control systems such as Git\nWhat We Offer\n• Remote flexible\n• Competitive salary + equity\n• Growth opportunities\n• Generous PTO, medical, dental and vision\n• 401(k)\nPlease note\n• Candidate must be eligible to work in the US with no Visa sponsorship\n• US Candidates only please\n• No third-party candidates\nDiversity, Inclusion and Equal Opportunity\nKitu Systems values our employees and recognizes that all individuals have the ability to make an impact. We are an equal opportunity employer and prohibit discrimination and harassment of any kind. Kitu is committed to the principle of equal employment opportunity for all employees and to providing employees with a work environment free of discrimination and harassment. All employment decisions at Kitu Systems are based on business needs, job requirements and individual qualifications, without regard to race, color, creed, religion or belief, gender, age, sexual orientation, national origin, disability, veteran status, family or parental status, or any other legally protected status.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:46.652Z",
+   "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:03.772Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_kitu_81M9YwlyqG/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Developed Java and TestNG suites on Selenium Grid for critic...\" replace this bullet with one that shows a key posting requirement not covered yet: Automated test development (key words, natural wording allowed: automate testing), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: QA automation, browser automation",
+   "posting items not shown: Automated test development"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://kitu.applytojob.com/apply/81M9YwlyqG/QA-Engineer",
+  "fieldsHash": "3ce6d6534b4fe2da",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "What's your citizenship / employment eligibility?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "No answer",
+     "I am a U.S. Citizen/Permanent Resident",
+     "Non-citizen allowed to work for any employer",
+     "Non-citizen allowed to work for current employer",
+     "Non-citizen seeking work authorization",
+     "I am a Canadian Citizen/Permanent Resident",
+     "Other"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Desired salary",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "Earliest start date?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "In 150 characters or fewer, tell us what makes you unique. Try to be creative and say something that will catch our eye!",
+    "type": "textarea",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What's your citizenship / employment eligibility?",
+    "required": false,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Desired salary",
+    "required": false,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Earliest start date?",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797237003.051089"
+ }
+}

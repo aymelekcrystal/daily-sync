@@ -1,0 +1,301 @@
+{
+ "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
+ "state": "posted",
+ "job": {
+  "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
+  "ats": "lever",
+  "board": "lever/cin7",
+  "title": "Business Intelligence & AI Analyst",
+  "company": "Cin7",
+  "location": "Denver, CO",
+  "url": "https://jobs.lever.co/cin7/325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
+  "posted": "2026-11-03T16:44:12+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$85,000 – $100,000",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Cin7 is a fast-growing global software company that provides solutions for modern-day product sellers. We help these sellers connect and simplify their operations, keep track of their inventory at scale, and help them sell their products across multiple sales channels around the world.\nCin7 is expanding very quickly with a mission to empower product sellers to thrive by making selling as easy as buying. We are committed to this mission to become the leading Inventory Management Software brand in the world.\nServing over 8,000 customers globally, processing more than 125 million orders per year, and supporting over $35B of Gross Merchandise Value, Cin7 has been rated best overall in inventory management software in 2024 by Forbes Advisor.\n## How you'll make an impact:\nOwning Power BI dashboards and datasets end to end means tracing data from source systems through Azure Data Factory into Fabric, building the semantic models and DAX measures behind self-service reporting, and making sure what leadership sees is accurate. This is a build-and-maintain role first and ad hoc analysis second, and it calls for sound judgment on AI: knowing where automation genuinely improves a reporting workflow and where it doesn’t.\n## What you'll do:\n• Design, build, and maintain Power BI datasets, data models, and dashboards — not just visuals, but the relationships and measures underneath them\n• Understand and be able to explain how data flows from source systems through Azure Data Factory into Fabric and into Power BI, well enough to diagnose issues independently rather than escalating every anomaly\n• Partner with stakeholders across departments to gather requirements and translate them into technical specs\n• Own data accuracy and quality for reporting outputs — troubleshoot and resolve issues as they surface, not just flag them for someone else\n• Document data models, datasets, and reporting logic for team continuity and QA\n• Actively build AI into the daily workflow — using AI tools to draft queries, DAX/Power Query logic, and documentation, and proactively identifying where AI or automation can replace manual reporting steps — while independently validating correctness before anything reaches a stakeholder\n• Identify and build AI-powered automation for manual reporting workflows, expanding self-service analytics and offsetting capacity constraints without added headcount\n• Grow into Cin7’s broader Customer Operations systems over time — ChurnZero, Salesforce, ZenDesk — with training provided as needed. Not an immediate priority for this role, but baseline ChurnZero configuration is expected of every Customer Ops team member, given how central it is to the function.\n## What you'll bring:\n• Bachelor's degree in a relevant field (information systems, computer science, business analytics, or similar) — or demonstrated equivalent experience with a track record in BI-specific roles\n• 2+ years of hands-on Power BI experience: building datasets and data models, not just consuming or lightly editing existing dashboards — relationships, DAX measures, Power Query\n• Working knowledge of SQL, framed as a diagnostic/conceptual skill (reading and validating data, understanding joins/keys/grain) rather than daily production querying\n• Demonstrated ability to explain what data means and where it comes from, not just how to reproduce a report\n• AI-native fluency, demonstrated rather than claimed: able to build AI tools into daily BI workflows (query drafting, DAX/Power Query, documentation, automation), independently validate their output before it reaches a stakeholder, and bring a practical sense of what these tools are and aren't good at\n## It's a nice to have if you bring:\n• Direct exposure to Microsoft Fabric (lakehouses, dataflows) or Azure Data Factory\n• Experience owning a BI dataset/model end-to-end at a prior job, not just building on top of one someone else designed\n## In return, we offer:\nCompetitive benefits include medical, dental, vision, and a 401k company match program.\nA flexible PTO policy, allowing you the time you need to recharge.\nA diverse team, where everyone helps each other and inclusion is a core value.\nRemote work flexibility allows you to maintain a work-life balance in a way that suits your needs.\nFrequent company-sponsored events so you can get to know your coworkers.\nWhy CIN7?\nCIN7 is a leader in one of the most exciting software verticals right now, and we're growing exponentially. We're looking to add people to our team who are passionate about working with a fast growth tech company.\nAt CIN7, we make great products available to everyone. Every month, millions of sales orders flow through our platform reducing the cost, effort and time for product sellers so they can quickly get products to customers and build their brands without worrying about their operations. We pride ourselves on providing Inventory Management and Supply Chain software to help medium-large product businesses thrive in a highly competitive, digital world. CIN7 centrally manages inventory across multiple locations and channels, connecting 500+ systems to support receiving, selling and shipping stock.\nWe value diversity at Cin7, and bring people into the heart of everything we do. We hire, recruit, and promote without regard to race, color, religion, sex, sexual orientation, gender identity or expression, national origin, pregnancy or maternity, veteran status or any other status protected by applicable law. We understand the importance of creating a safe and comfortable work environment and encourage individualism and authenticity in every member of our team\nIn accordance with the Colorado Equal Pay for Equal Work Act, the approximate annual base compensation range is listed above. The actual offer, reflecting the total compensation package and benefits, will be determined by a number of factors including the applicant's experience, knowledge, skills, and abilities, as well as internal equity among our team.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:46.091Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:52.162Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_cin7_325282f6-b60f-4d14-a6cc-12ce6d0f6b83/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested an AI claims assistant with injected prompts and role...\" does not relate to the posting",
+   "Teladoc: \"Automate manual test reporting with AI powered scripts that ...\" replace this bullet with one that shows a key posting requirement not covered yet: AI-powered reporting automation (key words, natural wording allowed: AI-powered automation), described as real QA work in your own words",
+   "Allstate: \"Expanded testing with GitHub Copilot to draft test cases fro...\" replace this bullet with one that shows a key posting requirement not covered yet: Explaining data meaning and origin (key words, natural wording allowed: explain what data means, where it comes from), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: SQL",
+   "posting items not shown: AI-powered reporting automation, Explaining data meaning and origin"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/cin7/325282f6-b60f-4d14-a6cc-12ce6d0f6b83/apply",
+  "fieldsHash": "532b619fe6111355",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Do you currently require sponsorship for employment in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "In the future, will you require sponsorship for employment in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "What is your desired salary?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Where are you currently located?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am a veteran",
+     "I am not a veteran",
+     "Decline to self-identify"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Do you currently require sponsorship for employment in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "In the future, will you require sponsorship for employment in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "What is your desired salary?",
+    "required": true,
+    "answer": "$93,000",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Where are you currently located?",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a veteran",
+    "standard": true
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258591.806569"
+ }
+}

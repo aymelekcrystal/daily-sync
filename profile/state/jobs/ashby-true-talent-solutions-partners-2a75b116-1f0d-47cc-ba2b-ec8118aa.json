@@ -1,0 +1,144 @@
+{
+ "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
+ "state": "posted",
+ "job": {
+  "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
+  "ats": "ashby",
+  "board": "ashby/true-talent-solutions-partners",
+  "title": "Full-Stack Engineer, Agent Evaluation & Reliability",
+  "company": "True Talent Solutions Partners",
+  "location": "San Francisco",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
+  "posted": "2026-12-10T17:40:32+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$120K - $180K",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About the Role\nJoin an early-stage data and infrastructure team building backend systems and product features for agent evaluation and reliability. This backend-leaning full-stack role works closely with engineering leadership and enterprise customers, with ownership of architecture and product decisions.\n## What You'll Do\n• Build and operate backend systems for agent evaluation and continuous improvement.\n• Design data models for evaluation datasets, experiment runs, agent traces, knowledge versions, findings, and customer-defined quality criteria.\n• Develop and support enterprise integrations, including authentication, OAuth, webhooks, incremental syncs, backfills, rate limits, retries, and monitoring.\n• Take features from technical design through implementation, deployment, monitoring, customer feedback, and iteration.\n• Work directly with customers to diagnose system failures and turn specific needs into reusable product capabilities.\n• Build full-stack product features that make the underlying infrastructure useful to customers.\n## What We're Looking For\n• Two to four years of experience building backend systems at a startup.\n• Production experience with TypeScript and Node.js or Bun, PostgreSQL, and queue or worker systems.\n• Experience owning projects end to end, from design through deployment and iteration.\n• Experience building enterprise integrations, including OAuth flows, webhooks, incremental syncs, backfills, and rate-limit handling.\n• Experience evaluating nondeterministic agent systems as well as conventional unit testing.\n• Hands-on production or substantial side-project experience with agent infrastructure, LLM evaluation, tracing, or agent memory systems.\n• Based in the United States and willing to work on-site in San Francisco.\n## Compensation & Benefits\nBase salary: $120,000 to $180,000 annually. Visa sponsorship is available.\n## Location\nOn-site in San Francisco, California, United States.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T14:25:24.242Z",
+   "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T14:28:19.258Z",
+   "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T14:29:48.505Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_true-talent-solutions-partners_2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"with customers to diagnose system failures and\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/application",
+  "fieldsHash": "41e4e2789a08c54b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Do you have work authorization for the country this role is based in?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Do you have work authorization for the country this role is based in?",
+    "required": false,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797258588.118579"
+ }
+}

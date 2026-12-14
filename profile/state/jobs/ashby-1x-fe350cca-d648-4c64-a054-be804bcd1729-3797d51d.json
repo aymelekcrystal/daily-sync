@@ -1,0 +1,189 @@
+{
+ "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
+ "state": "posted",
+ "job": {
+  "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
+  "ats": "ashby",
+  "board": "ashby/1x",
+  "title": "Test Engineer",
+  "company": "1X",
+  "location": "San Carlos, CA",
+  "url": "https://jobs.ashbyhq.com/1x/fe350cca-d648-4c64-a054-be804bcd1729",
+  "posted": "2026-12-14T17:56:17+00:00",
+  "first_seen": "2026-12-14T18:00:00+00:00",
+  "salary": "$126K - $155K",
+  "kind": "move",
+  "why": "Relocation: office in San Carlos, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Role Name: Test Engineer\nDepartment: Test and Validation (Quality Engineering)\nLocation: San Carlos, CA\nAbout 1X\nWe’re building humanoid robots that work in any space humans exist with the mission to create an abundance of labor. Simple, but it’s not.\nTo do this right, we have to solve robotics, AI, software, hardware, manufacturing and operations at the same time, at scale, in a form factor that has to be safe. If you’re inspired by this, you’ll thrive here. We’ve been at this since 2014 and we’re at the point where the hard problems are behind us and the hard work is in front of us.\nNEO is our flagship - a general purpose robot designed to move, learn, and operate in the real world alongside real people. We’re not demoing it, we're shipping it. We’re excited to meet you, if this excites you.\nIf you’ve spent your career working on problems that matter and want to see them actually reach the world - this is that moment. We’re scaling, we’re hiring with intention, and we need people who want to build something that will genuinely change how humans spend their time safely creating abundance for all.\nAbout the Team:\nThe Test and Validation team is responsible for validating the reliability and durability of NEO, from the component level to the system level. We design the tests, build the fixtures, run the hardware to its limits, and turn the results into evidence the rest of the company builds on.\nYour Charter: Turn engineering questions into tests that answer them. You will take reliability and durability objectives from Design and Reliability Engineering, develop the test methods, fixtures, instrumentation, and data collection to run them, execute the tests, and deliver repeatable data the engineers can act on. NEO cannot ship at scale without proof that its components and systems last, and this role produces that proof.\nKey Outcomes:\n• Component and system durability evidence: Plan and execute reliability tests from actuator and rope level through full-robot duty cycles, and close them out with documented results.\n• Test systems that work: Design, build, and bring up fixtures, instrumentation, and data acquisition for new tests, from requirements through first good data.\n• Fast failure learning: Reproduce failures, separate test-system issues from product issues, and hand engineering a root cause with data behind it.\n• Data that drives decisions: Turn logs and telemetry into clear reports and dashboards that show trends, margins, and failure signatures.\n• Environmental and standards testing: Run thermal, vibration, and electrical safety qualification and keep the chambers, shaker, and hipot equipment productive.\nKey Competencies:\n• Hands-on builder: Comfortable with fixtures, wiring, and DAQ, and gets a test running before the plan is perfect.\n• Test system thinker: Understands how the mechanical, electrical, and software pieces of a test setup interact, and designs for repeatability.\n• Instrumentation and data acquisition: Knows how to pick a sensor, wire it, sample it correctly, and trust the result.\n• Failure investigator: Isolates product failures from test-rig failures and chases root cause with data.\n• Data to decisions: Turns logs and telemetry into plots and short reports that engineers act on.\n• Owns the result: Runs the test to completion, keeps the lab ready, and says clearly when something doesn’t look right.\nMinimum Requirements:\n• Bachelor’s degree in Mechanical, Electrical, Mechatronics, or a related engineering discipline, or equivalent hands-on experience.\n• 2+ years in test, validation, or reliability engineering on complex electromechanical hardware.\n• Hands-on experience building and running tests with data acquisition systems, sensors, power supplies, actuators, and custom fixtures.\n• Able to write or generate code to automate a test or analyze its data, in any language and with whatever tools get it done.\n• Experience investigating hardware failures and documenting root cause with data.\nPreferred Skills:\n• Robotics, actuators, legged or high-degree-of-freedom systems\n• Long-duration durability or reliability test programs\n• Environmental and vibration testing (thermal chambers, shakers, HALT)\n• Electrical safety or standards testing (UL, IEC, ISO)\n• Python or dashboarding for test data\n• CAD for fixture design\nWhat does a successful 1X Team Member look like:\nTeam members at 1X who thrive here are builders. They move fast, own their work completely, and treat time like it’s the one thing you can’t get back - because it is. They say what they mean, finish what they start, and hold themselves to a standard before anyone has to ask. We push each other to be better, and we do it with honesty and respect.\nCompensation Range:\n$126,000 - $155,000 + equity\nBenefits:\n• Comprehensive medical, dental, and vision coverage\n• Generous paid time off, company holidays, and parental leave\n• 401(k) plan with company match (100% on the first 3% of contributions, 50% on the next 2%)\n• Flexible Spending Accounts (FSA) and Health Savings Accounts (HSA) options\n• Commuter benefits (transit and parking)\n• Short-term and long-term disability, and life insurance\n• Employee Assistance Program (EAP) for mental health, financial, and personal support\n• Onsite snacks and catered lunches\nEqual Opportunity Employer\n1X is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, gender, gender identity or expression, sexual orientation, national origin, ancestry, citizenship, age, marital status, medical condition, genetic information, disability, military or veteran status, justice system impact, or any other characteristic protected under applicable federal, state, or local law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:22.398Z",
+   "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "7 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:21.373Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_1x_fe350cca-d648-4c64-a054-be804bcd1729/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom intake assistant by comparing its answers...\" replace this bullet with one that shows a key posting requirement not covered yet: Environmental and standards testing (key words, natural wording allowed: thermal, vibration, electrical safety qualification), described as real QA work in your own words",
+   "posting items not shown: Environmental and standards testing"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/1x/fe350cca-d648-4c64-a054-be804bcd1729/application",
+  "fieldsHash": "153fd091d74fefef",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you require visa sponsorship now or in the future?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Primary Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Why 1X?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn profile",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "GitHub, portfolio, publications, personal pages , etc...",
+    "type": "url",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you require visa sponsorship now or in the future?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Primary Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280100.244289"
+ }
+}

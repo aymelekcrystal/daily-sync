@@ -1,0 +1,168 @@
+{
+ "id": "workable:clearlyagile:AEFCF98B75",
+ "state": "posted",
+ "job": {
+  "id": "workable:clearlyagile:AEFCF98B75",
+  "ats": "workable",
+  "board": "workable/clearlyagile",
+  "title": "Lead Quality Engineer",
+  "company": "ClearlyAgile",
+  "location": "Tampa, Florida",
+  "url": "https://apply.workable.com/j/AEFCF98B75",
+  "posted": "2026-11-02T00:00:00+00:00",
+  "first_seen": "2026-12-08T21:00:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Looking for a Lead Quality Engineer for a Platforms & Engineering team to own how to prove products are ready to ship across our web applications, HubSpot workflows, APIs, internal tools, and product analytics. This isn't traditional manual QA, and it isn't the last line of defense. You'll set the quality strategy and lead it through tools and processes pairing strong QA fundamentals with modern automation and AI-assisted testing so we release faster, catch defects earlier, and build a testing practice that scales as we grow.\nRequirements\n5+ years of QA, Test Automation, or Quality Engineering experience. ● 2+ years of experience building or maintaining automated tests. ● Experience testing modern web applications, APIs, integrations, and business workflows. ● Has established or significantly matured a QA/automation practice — testing standards, coverage strategy, tooling — not just operated inside one someone else built. ● Experience with tools such as Playwright, Cypress, Selenium, Postman, or similar. ● Experience with Jira and Confluence in an Agile/Scrum environment. ● Experience creating regression, smoke, integration, and acceptance test coverage. ● Strong ability to translate requirements and acceptance criteria into clear test plans and automated validation. ● Familiarity with AI-assisted QA tools, test generation, self-healing tests, or low-code/no-code automation platforms. ● Ability to troubleshoot failed tests, isolate defects, identify flaky tests, and improve test reliability. ● Strong understanding of release readiness, defect lifecycle management, regression risk, and test coverage. ● Self-directed — can set the quality agenda and drive it without day-to-day direction — and communicates clearly with Product, Design, and Engineering\nBenefits\nABOUT THE COMPANY\nClearlyAgile is one of the fastest growing Agile companies in the Tampa Bay area. We foster career growth and are focused on having fun while delivering quality products and services to our clients. With Unlimited Paid Time Off; 10 Paid Holidays; Medical, Vision, and Dental benefits; Employee Ownership; 401(k); paid training certifications; and very competitive compensation plans, ClearlyAgile strives to listen to and invest in its most important asset…its people.\nOur Mission : Transform our customer’s businesses using Agile methodologies and principles to help them succeed in a flexible, collaborative, self-organizing and fast-paced environment.\nOur Values : We hire and reward based on our core values.\n• Show Your Passion - Have passion for what you do. Be an active learner with a commitment to grow. Attend and participate in events!\n• Be a Champion of Agile - Spread the word. Back it up with examples, case studies, and data points. Lead by example.\n• Teamwork - Be cooperative and collaborative while maintaining a team-first mindset.\n• Customer-centric - Always focus on the client and their customers. See the world from their perspectives.\n• Quality - Maintain a sense of pride in the quality of your work and the collective work of the team.\n• Be a Leader - Empower yourself to make decisions and don’t be paralyzed by fear of failure.\nWe are an equal opportunity employer and committed to a diverse workforce.\nTo learn more about us visit our website at www.clearlyagile.com .",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:26:23.656Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:30.791Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_clearlyagile_AEFCF98B75/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary repeats the verb \"tests\"",
+   "summary copies words from the posting (\"with product design and engineering\"), say it in her own words",
+   "must have tools not in a Pendo bullet: Jira"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/clearlyagile/j/AEFCF98B75/apply/",
+  "fieldsHash": "da1a7f0257929dec",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280109.885739"
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
+ "state": "posted",
+ "job": {
+  "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
+  "ats": "lever",
+  "board": "lever/integrabeauty",
+  "title": "Conversational AI Specialist",
+  "company": "Integrabeauty",
+  "location": "Remote (+1 more)",
+  "url": "https://jobs.lever.co/integrabeauty/22a42263-be50-4624-b481-11dd1dc1c457",
+  "posted": "2026-11-06T15:46:09+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$70,000 – $95,000",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Who We Are:\nAt Integra, we are a team of relentless innovators driven by a passion to push boundaries, move fast, and redefine what’s possible in consumer goods. Headquartered in Dania Beach, Florida, with key operations in Ohio, we thrive on agility-pivoting with purpose, taking bold risks, and continuously raising the bar for modern product innovation.\nWe engineer cutting-edge digital platforms and scale high-performance products across online marketplaces, mobile, social, and retail channels. As the engine behind category-defining brands like L’ange and OFIR, Integra Beauty is actively paving the way for unlimited brand incubation. Every product we launch and every platform we build is rooted in an unwavering focus on the consumer experience and a drive for real, measurable results. We want to continue to grow our team of exceptional talent that is action-oriented, adapts effortlessly to shifting landscapes, and are ready to shape the future of modern consumer brands!\nAbout The Role:\nYou will own the performance of our AI customer service agent, built on Siena AI. Your core benchmark is resolution rate: the percentage of customer conversations the AI handles accurately and autonomously from start to finish without requiring human intervention. In this role, you will audit live customer interactions, identify failure patterns, and rapidly execute solutions- whether that means rewriting LLM prompts, clarifying internal business policies, or refining handoff boundaries.\nThe Ideal Candidate:\nStrong writing skills. You’ve written product documentation, knowledge base articles, help articles, FAQs, or marketing copy.\nPrompt authoring experience. You know how to write prompts for LLMs, especially declarative constraints and conditional statements. You also understand, at least roughly, how these models behave and why they fail.\nCX platform experience. You’ve worked hands-on in Gladly, Zendesk, Gorgias, or similar.\nDTC e-commerce knowledge. You’re familiar with Shopify, orders, shipping and tracking, returns, product subscriptions, and similar systems.\nRisk judgment. You can tell a question the AI should answer from one that needs a human, and you err on the side of protecting the customer and the company.\nCollaboration. You communicate clearly with frontline agents and leadership, and you know when an issue is beyond your scope.\n## Duties and Responsibilities\nMonitor AI conversation outcomes, find failure patterns, and prioritize fixes by impact.\nReview automated conversations and change the LLM prompts to fix an issue or steer future conversations.\nWrite prompts for new customer intents using declarative constraints and conditional logic.\nTurn loosely documented business rules into consistent written policies the AI can follow. Ask the right questions when the rules are unclear.\nDecide when the AI should hand off to a human instead of answering. This matters most for product-safety complaints, money disputes, and anything it isn’t authorized to promise.\nMaintain knowledge content. Write and update the help articles, FAQs, and policy documentation the AI draws on.\nTake issue reports from CX agents, keep CX leadership updated on performance and changes, and escalate technical issues to the right team.\n## Qualifications\n1–3+ years of experience in AI Prompt Engineering, Conversational Design, or Technical Writing within an e-commerce environment and experience within corporate Customer Experience (CX).\nDemonstrated hands-on experience writing prompts for LLMs using conditional logic, system instructions, and negative/declarative constraints, with a clear understanding of LLM limitations and hallucination patterns.\nHands-on experience working within enterprise CX and ticketing platforms (e.g., Zendesk, Gorgias, Gladly, or similar platforms).\nStrong operational understanding of DTC e-commerce tools, specifically Shopify Plus, order processing, shipping/tracking APIs, returns/exchanges, subscriptions, and ERP order flows (e.g., NetSuite).\nExceptional written communication skills with experience drafting FAQs, knowledge bases, customer-facing policies, or product documentation.\nKeen ability to discern routine queries suitable for AI resolution from sensitive issues requiring human empathy, brand protection, or executive escalation.\nProven ability to work cross-functionally alongside frontline CX agents, fulfillment supervisors, and executive leadership.\n## Preferred Qualifications\nDirect experience configuring, tuning, or administering Siena AI or similar e-commerce automated AI agents (e.g., Gorgias AI, Gladly AI, Sierra).\nExperience in DTC Beauty, Personal Care, Hair Care, or Consumer Goods (CPG) ecosystems.\nFamiliarity with fulfillment center operations, warehouse management systems (WMS), or physical order assembly workflows.\n## Benefits\nMedical, Dental, Vision, Life Insurance\n401k plan\nAdditional Opt-In Insurances\nVacation + Sick Time Pay\nL'ange Hair Product Stipend- a quarterly stipend to help you refresh your favorite L'ange products and also try new products!\n## Key Integra Competencies (All candidates are expected to demonstrate, regardless of role)\nAction Oriented\nSituational Adaptability\nDrives Results\n## Role-Specific Competencies to Emphasize\nCultivates Innovation & AI Adoption\nOptimizes Work Processes\nCommunicates Effectively\nCustomer Focus\nProblem Analysis & Critical Judgment",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:26:56.717Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "manual: form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:04.582Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_integrabeauty_22a42263-be50-4624-b481-11dd1dc1c457/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/integrabeauty/22a42263-be50-4624-b481-11dd1dc1c457/apply",
+  "fieldsHash": "9f0542ca0477305f",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Which location are you applying for?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Remote",
+     "Groveport, Ohio"
+    ]
+   },
+   {
+    "key": "f1",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "A customer asks: \"Can I add one more item to the order I placed 30 minutes ago?\" Write a 3–5 bullet prompt instruction (using conditional logic and negative constraints) directing an LLM how to respond and when to escalate.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "A customer messages demanding to cancel an order placed 20 minutes ago. In Shopify, the status is marked as \"Unfulfilled.\" Why might allowing the AI to automatically cancel the order and issue a refund lead to a loss of product or revenue?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Which CX/AI platforms (such as Siena AI, Gorgias, Zendesk, or Gladly) and e-commerce tools have you personally configured or audited in live customer interactions, and what is one real failure pattern or escalation issue you spotted in live transcripts and how did you fix it?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "Give a specific scenario where an autonomous AI customer service agent should immediately halt the conversation and hand off to a human (even if a policy document could technically answer the question), and explain how you map decision trees, escalation handoffs, and data flows across storefront/order systems (such as Shopify, NetSuite, or APIs) and CX platforms.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "\"Which setups have you personally configured, administered, or audited live customer interactions in?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "\"Briefly name the AI agent or bot platform you worked in most recently and your primary responsibility with it.\"",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Will you now or in the future require sponsorship or any support to work in the United States?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Will you now or in the future require sponsorship?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Disability status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes, I have a disability, or have had one in the past",
+     "No, I do not have a disability and have not had one in the past",
+     "I do not want to answer"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "\"Which setups have you personally configured, administered, or audited live customer interactions in?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "\"Briefly name the AI agent or bot platform you worked in most recently and your primary responsibility with it.\"",
+    "required": true,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "Will you now or in the future require sponsorship or any support to work in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Will you now or in the future require sponsorship?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Disability status",
+    "required": false,
+    "answer": "No, I do not have a disability and have not had one in the past",
+    "standard": true
+   }
+  ],
+  "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797237004.249109"
+ }
+}

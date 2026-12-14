@@ -1,0 +1,162 @@
+{
+ "id": "breezy:bitdeer:aa5d90212578",
+ "state": "posted",
+ "job": {
+  "id": "breezy:bitdeer:aa5d90212578",
+  "ats": "breezy",
+  "board": "breezy/bitdeer",
+  "title": "Cloud Validation & Release Engineer",
+  "company": "Bitdeer Technologies Group",
+  "location": "Remote San Jose, CA (+2 more)",
+  "url": "https://bitdeer.breezy.hr/p/aa5d90212578-cloud-validation-release-engineer",
+  "posted": "2026-11-12T02:05:12+00:00",
+  "first_seen": "2026-11-14T04:00:01+00:00",
+  "salary": "$145,000 – $260,000 / year",
+  "kind": "ece",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "About Bitdeer Technologies Group\nBitdeer is a world-leading technology company for AI and Bitcoin mining infrastructure.\nBitdeer is committed to providing comprehensive Bitcoin mining solutions for its customers and building AI computational infrastructure to support the AI revolution. Bitdeer handles complex processes involved in computing such as equipment procurement, transport logistics, data center design and construction, equipment management, and daily operations. Bitdeer also offers advanced cloud capabilities to customers with high demand for artificial intelligence.\nHeadquartered in Singapore, Bitdeer has deployed data centers across multiple countries, including the United States, Norway, Bhutan, and Ethiopia.\nTo learn more, visit https://ir.bitdeer.com/\nPosition Overview\nAs release velocity and the GPU / driver SKU matrix grow across regions, you will own the quality gate — regression, compatibility, acceptance, and release validation — so the platform ships fast without trading speed for production incidents.\nKey Responsibilities\n• Build and run regression, compatibility, and acceptance suites across GPU SKUs, drivers, and images.\n• Own release validation and staged, region-by-region rollout gates.\n• Automate validation pipelines and maintain the compatibility matrix.\n• Triage and track defects; partner with Compute, Storage, and Control Plane on root cause.\n• Define release acceptance criteria and the sign-off process.\nJob Requirement:\n• 3+ years in QA / validation / release engineering for infrastructure or platform products.\n• Test-automation skills (Python, CI / CD).\n• Experience with compatibility / regression testing across complex hardware-software matrices.\n• Familiarity with GPU / HPC stacks a plus.\n• Detail-oriented, strong ownership of quality gates.\n--------------------------------------------------------------------\nBitdeer is committed to providing equal employment opportunities in accordance with country, state, and local laws. Bitdeer does not discriminate against employees or applicants based on conditions such as race, color, gender identity and/or expression, sexual orientation, marital and/or parental status, religion, political opinion, nationality, ethnic background or social origin, social status, disability, age, indigenous status, and union.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T08:24:33.811Z",
+   "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T08:28:30.922Z",
+   "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:29:59.468Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_bitdeer_aa5d90212578/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky Playwright tests by reviewing traces, timi...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://bitdeer.breezy.hr/p/aa5d90212578-cloud-validation-release-engineer/apply",
+  "fieldsHash": "ee37467ef91e72fc",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Which location are you applying for",
+    "type": "select",
+    "required": true,
+    "options": [
+     "San Jose, CA",
+     "Austin, TX"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Experience Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Will you require sponsorship, now or in the future, for work authorization in the United States?",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Which location are you applying for",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Will you require sponsorship, now or in the future, for work authorization in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797236998.813279"
+ }
+}

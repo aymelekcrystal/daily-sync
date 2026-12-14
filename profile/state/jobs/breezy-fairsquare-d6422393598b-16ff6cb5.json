@@ -1,0 +1,195 @@
+{
+ "id": "breezy:fairsquare:d6422393598b",
+ "state": "posted",
+ "job": {
+  "id": "breezy:fairsquare:d6422393598b",
+  "ats": "breezy",
+  "board": "breezy/fairsquare",
+  "title": "Software Quality Assurance Engineer",
+  "company": "FairSquare",
+  "location": "Atlanta, GA",
+  "url": "https://fairsquare.breezy.hr/p/d6422393598b-software-quality-assurance-engineer",
+  "posted": "2026-12-12T00:14:51+00:00",
+  "first_seen": "2026-12-12T17:30:01+00:00",
+  "salary": "$90,000 – $115,000 / year",
+  "kind": "move",
+  "why": "Relocation: office in Atlanta, GA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Software Quality Assurance Engineer\n$90,000-$115,000 Base Salary. Position eligible for additional incentives including bonus, 401(k) match, health and welfare benefits, amazing culture, growth opportunity and more!!\nFull Time/Exempt. Hybrid, 3-days onsite/2-days remote in Atlanta (Cumberland/Galleria area).\nAbout the Role\nAbout the role FairSquare is looking for a proactive QA Engineer with strong Salesforce, API, UI, and end-to-end testing experience, plus hands-on test automation and AI-assisted QA skills. You'll own quality across multiple applications, integrations, and business workflows, working closely with Engineering, Product, and business stakeholders from requirements through production release.\nWhat you'll do\n• Review requirements, acceptance criteria, architecture, and dependencies to build risk-based test strategies.\n• Perform functional, integration, regression, exploratory, API, UI, and end-to-end testing across connected systems.\n• Validate Salesforce workflows, custom objects, Flows, validation rules, permissions, and integrations.\n• Create and manage test data covering positive, negative, boundary, and edge cases.\n• Isolate application, integration, data, and environment issues, and keep requirements, tests, and defects traceable.\n• Report testing progress, quality risks, and release readiness. Support UAT, QA sign-off, and post-production validation.\n• Build and maintain scalable UI and API automation with Playwright and TypeScript (or similar).\n• Create reusable components, fixtures, utilities, and test data solutions.\n• Expand smoke, regression, and end-to-end coverage, and integrate suites into CI/CD (GitHub Actions, Jenkins, or similar).\n• Investigate automation failures and improve test reliability and maintainability.\n• Use AI tools such as Claude Code or GitHub Copilot to speed up test design, automation, test data generation, and defect investigation.\n• Use and contribute to shared AI agents, skills, and workflows for the QA team.\n• Use AI to find coverage gaps and edge cases, and to analyze logs and failure patterns.\n• Review all AI-generated tests and scripts independently, following security, privacy, and data governance standards.\nWhat you'll bring\n• 5+ years in software QA or quality engineering\n• 3+ years testing Salesforce applications, workflows, and integrations\n• 2+ years of hands-on UI and API automation (Playwright preferred, or Cypress/Selenium)\n• Strong REST API testing skills: JSON payloads, authentication, and integration validation (Postman or similar)\n• Proficiency in TypeScript, JavaScript, Python, or Java\n• Hands-on experience using AI tools to improve testing and automation\n• SQL and SOQL for backend and Salesforce data validation\n• Experience with Git, CI/CD, and Agile\n• Strong troubleshooting and communication skills, with the ability to own deliverables and manage competing priorities\nNice to have\n• FinTech, lending, banking, or financial services experience\n• Building AI agents or reusable skills, agent orchestration, or MCP\n• AWS, microservices, Docker, or Kubernetes\n• Log analysis with CloudWatch or OpenSearch\n• Testing async workflows, webhooks, decision engines, and third-party integrations\n• Performance testing (JMeter, Gatling, or similar)\n• Setting up quality metrics and automation reporting\n• Mobile (iOS/Android) testing\nWhy FairSquare?\n• Positive, energetic, passionate, business casual environment with management who are committed to your success.\n• We’re committed to fostering talent and providing opportunities for personal and professional growth.\n• Health insurance for you and your family, matching 401K retirement plans, and education stipends.\n• Numerous employee events throughout the year, including our annual traditions such as a Annual Party, Concerts & Sporting Events and more.\nFairSquare serves the small business community. Since 1999, we have provided more than $3 billion in funding to over 50,000 customers to support their working capital and equipment financing needs. We are one of the country's largest private providers of small business loans, having funded more than $3 billion to help small businesses grow. Our personal approach helps strengthen small business owners and we pride ourselves on being a resource they can trust. We are believers in small business owners.\nFairSquare is an Equal Opportunity Employer.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-14T20:20:38.119Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-14T20:24:10.864Z",
+   "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-14T20:27:10.268Z",
+   "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:23.507Z"
+  }
+ ],
+ "tailor": {
+  "pdfPath": "profile/state/pdf/breezy_fairsquare_d6422393598b/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested an AI claims assistant by comparing model responses w...\" does not relate to the posting",
+   "summary copies words from the posting (\"and end to end testing\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://fairsquare.breezy.hr/p/d6422393598b-software-quality-assurance-engineer/apply",
+  "fieldsHash": "638c5e19cc33c3ff",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Desired Salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Desired Salary",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Hourly",
+     "Weekly",
+     "Monthly",
+     "Yearly"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Experience Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "By providing your phone number you agree to receive informational text messages from FairSquare. FairSquare will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Desired Salary",
+    "required": true,
+    "answer": "$103,000",
+    "standard": true
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Desired Salary",
+    "required": true,
+    "need": "no salary band fits the posting midpoint"
+   },
+   {
+    "n": 8,
+    "type": "checkbox",
+    "label": "By providing your phone number you agree to receive informational text messages from FairSquare. FairSquare will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280102.445689"
+ }
+}
