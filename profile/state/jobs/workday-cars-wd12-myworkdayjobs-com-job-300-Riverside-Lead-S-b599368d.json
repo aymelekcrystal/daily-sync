@@ -1,6 +1,6 @@
 {
  "id": "workday:cars.wd12.myworkdayjobs.com/job/300-Riverside/Lead-Software-Quality-Test-Engineer--Playwright-_JR11360",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:cars.wd12.myworkdayjobs.com/job/300-Riverside/Lead-Software-Quality-Test-Engineer--Playwright-_JR11360",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T22:27:45.591Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T22:28:05.276Z"
   }
  ],
  "fit": {
@@ -59,5 +63,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797287284.740129"
  }
 }

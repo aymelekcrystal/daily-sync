@@ -1,6 +1,6 @@
 {
  "id": "workday:availity|wd1|availity_careers_us:Quality-Engineer-I_R0008638",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:availity|wd1|availity_careers_us:Quality-Engineer-I_R0008638",
   "ats": "workday",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T22:27:45.591Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T22:28:04.624Z"
   }
  ],
  "fit": {
@@ -58,5 +62,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797287284.085409"
  }
 }
