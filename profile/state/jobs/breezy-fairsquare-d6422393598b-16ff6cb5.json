@@ -1,6 +1,6 @@
 {
  "id": "breezy:fairsquare:d6422393598b",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:fairsquare:d6422393598b",
   "ats": "breezy",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:23.507Z"
   }
  ],
  "tailor": {
@@ -183,5 +187,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280102.445689"
  }
 }

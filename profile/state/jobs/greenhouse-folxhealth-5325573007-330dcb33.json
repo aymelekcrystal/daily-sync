@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:folxhealth:5325573007",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:folxhealth:5325573007",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:26.524Z"
   }
  ],
  "tailor": {
@@ -534,5 +538,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280105.504979"
  }
 }

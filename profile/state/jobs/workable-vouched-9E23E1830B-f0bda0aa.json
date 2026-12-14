@@ -1,6 +1,6 @@
 {
  "id": "workable:vouched:9E23E1830B",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:vouched:9E23E1830B",
   "ats": "workable",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:34.021Z"
   }
  ],
  "tailor": {
@@ -130,5 +134,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280112.972919"
  }
 }

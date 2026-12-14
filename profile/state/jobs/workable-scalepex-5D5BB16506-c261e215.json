@@ -1,6 +1,6 @@
 {
  "id": "workable:scalepex:5D5BB16506",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:scalepex:5D5BB16506",
   "ats": "workable",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "11 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:31.840Z"
   }
  ],
  "tailor": {
@@ -214,5 +218,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280110.849389"
  }
 }

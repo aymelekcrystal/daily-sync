@@ -1,6 +1,6 @@
 {
  "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:1x:fe350cca-d648-4c64-a054-be804bcd1729",
   "ats": "ashby",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "7 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:21.373Z"
   }
  ],
  "tailor": {
@@ -177,5 +181,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280100.244289"
  }
 }

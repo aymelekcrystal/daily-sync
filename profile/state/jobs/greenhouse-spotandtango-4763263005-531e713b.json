@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:spotandtango:4763263005",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:spotandtango:4763263005",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:28.207Z"
   }
  ],
  "tailor": {
@@ -51,5 +55,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280107.743159"
  }
 }

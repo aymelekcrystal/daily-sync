@@ -1,6 +1,6 @@
 {
  "id": "ashby:vastai:ba5b5e92-730c-46ae-819d-df3cb4a140f9",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:vastai:ba5b5e92-730c-46ae-819d-df3cb4a140f9",
   "ats": "ashby",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-14T20:27:10.268Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T20:28:22.391Z"
   }
  ],
  "tailor": {
@@ -125,5 +129,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797280101.432049"
  }
 }
