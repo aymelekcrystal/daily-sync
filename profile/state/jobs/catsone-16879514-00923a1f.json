@@ -1,6 +1,6 @@
 {
  "id": "catsone:16879514",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "catsone:16879514",
   "ats": "catsone",
@@ -151,6 +151,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:25.312Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires an active Top Secret clearance, w"
   }
  ],
  "tailor": {
@@ -348,7 +353,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796836183.451329"
+  "ts": "1796836183.451329",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires an active Top Secret clearance, which she does not hold. (\"Top Secret Clearance\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

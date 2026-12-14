@@ -1,6 +1,6 @@
 {
  "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:rwazi:5bd84902-9aca-48b4-9cfe-ac06fd66240c",
   "ats": "ashby",
@@ -152,6 +152,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:23.345Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Data-quality management of AI datasets, le"
   }
  ],
  "tailor": {
@@ -443,7 +448,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796836180.411729"
+  "ts": "1796836180.411729",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Data-quality management of AI datasets, leading reviewers; not software test automation. (\"4+ years in data quality or QA for AI training data, annotation, content operations\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

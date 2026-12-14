@@ -1,6 +1,6 @@
 {
  "id": "phenom:R2603051",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "phenom:R2603051",
   "ats": "phenom",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T20:32:44.049Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Salesforce platform testing role (\"Salesfo"
   }
  ],
  "tailor": {
@@ -60,6 +65,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797193963.580209"
+  "ts": "1797193963.580209",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Salesforce platform testing role (\"Salesforce QA Tester DHS Public Trust- Remote\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

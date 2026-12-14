@@ -1,6 +1,6 @@
 {
  "id": "catsone:16872960",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "catsone:16872960",
   "ats": "catsone",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:02.100Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires 10+ years; strategy and governanc"
   }
  ],
  "tailor": {
@@ -189,6 +194,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797237001.416789"
+  "ts": "1797237001.416789",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years; strategy and governance role with no hands-on testing. (\"10+ years leading QA and testing for complex, multidisciplinary IT projects\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

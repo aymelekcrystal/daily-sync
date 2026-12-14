@@ -1,6 +1,6 @@
 {
  "id": "manatal:L3R5375W",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:L3R5375W",
   "ats": "manatal",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:29.211Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Pega platform testing required; also proce"
   }
  ],
  "tailor": {
@@ -143,7 +148,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796853659.578599"
+  "ts": "1796853659.578599",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Pega platform testing required; also process-review QA with 5+ years (\"PEGA Web Application Testing\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

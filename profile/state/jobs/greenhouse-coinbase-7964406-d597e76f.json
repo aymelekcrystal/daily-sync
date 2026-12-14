@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:coinbase:7964406",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:coinbase:7964406",
   "ats": "greenhouse",
@@ -151,6 +151,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:25.784Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Infrastructure/platform engineer role (Go,"
   }
  ],
  "tailor": {
@@ -177,7 +182,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796836184.895919"
+  "ts": "1796836184.895919",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Infrastructure/platform engineer role (Go, Kubernetes, Terraform), not QA automation. (\"Deep experience in test infrastructure, including test execution at scale, flaky-test detection\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

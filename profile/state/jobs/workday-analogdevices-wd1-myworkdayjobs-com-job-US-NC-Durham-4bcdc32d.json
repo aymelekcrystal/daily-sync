@@ -1,6 +1,6 @@
 {
  "id": "workday:analogdevices.wd1.myworkdayjobs.com/job/US-NC-Durham/Staff-Design-Evaluation-Engineer_R267985",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "workday:analogdevices.wd1.myworkdayjobs.com/job/US-NC-Durham/Staff-Design-Evaluation-Engineer_R267985",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-14T14:21:49.994Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Semiconductor hardware lab validation, not"
   }
  ],
  "analysis": {
@@ -212,5 +217,11 @@
    "Anticipate change in project direction"
   ]
  },
- "needsFull": true
+ "needsFull": true,
+ "fit": {
+  "ok": false,
+  "why": "Semiconductor hardware lab validation, not software testing (\"6+ years of hands-on experience in semiconductor post-silicon validation, characterization, and debug\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

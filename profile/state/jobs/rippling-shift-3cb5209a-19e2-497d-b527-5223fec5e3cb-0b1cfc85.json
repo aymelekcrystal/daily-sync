@@ -1,6 +1,6 @@
 {
  "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
   "ats": "rippling",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T14:29:53.342Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Content/editorial email QA, not software t"
   }
  ],
  "tailor": {
@@ -366,6 +371,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797258592.975539"
+  "ts": "1797258592.975539",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Content/editorial email QA, not software test automation. (\"80% of its scope to comprehensive Content QA—auditing creative assets\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

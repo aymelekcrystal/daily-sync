@@ -1,6 +1,6 @@
 {
  "id": "manatal:L56Y3Y55",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:L56Y3Y55",
   "ats": "manatal",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:39.144Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Salesforce CPQ platform testing; also non-"
   }
  ],
  "tailor": {
@@ -128,6 +133,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174338.814379"
+  "ts": "1797174338.814379",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Salesforce CPQ platform testing; also non-US shift hours (\"Develop and maintain automated test scripts using Provar for Salesforce CPQ applications.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

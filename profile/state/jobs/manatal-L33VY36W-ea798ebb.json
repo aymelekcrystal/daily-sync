@@ -1,6 +1,6 @@
 {
  "id": "manatal:L33VY36W",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:L33VY36W",
   "ats": "manatal",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:38.430Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Testing one enterprise platform (Salesforc"
   }
  ],
  "tailor": {
@@ -130,6 +135,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174337.508299"
+  "ts": "1797174337.508299",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Testing one enterprise platform (Salesforce Commerce Cloud) with required experience (\"Perform unit, UI/UX, defect, system and integration testing on Salesforce Commerce Cloud based sites.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

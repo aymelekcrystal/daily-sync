@@ -1,6 +1,6 @@
 {
  "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:plotly:b4996190-f3fd-4628-8cce-a858f52ed7ee",
   "ats": "ashby",
@@ -136,6 +136,11 @@
   {
    "state": "posted",
    "at": "2026-12-09T17:09:39.635Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Mainly platform/CI-CD engineer, Kubernetes"
   }
  ],
  "tailor": {
@@ -309,7 +314,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796836178.886359"
+  "ts": "1796836178.886359",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Mainly platform/CI-CD engineer, Kubernetes and Go; location Canada. (\"Canada (+1 more)\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

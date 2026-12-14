@@ -1,6 +1,6 @@
 {
  "id": "applicantpro:niksoft:4268592",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "applicantpro:niksoft:4268592",
   "ats": "applicantpro",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T14:29:48.091Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Salesforce platform testing required; also"
   }
  ],
  "tailor": {
@@ -130,6 +135,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797258587.670009"
+  "ts": "1797258587.670009",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Salesforce platform testing required; also federal background investigation focus. (\"5+ years of dedicated hands on experience as a Salesforce Quality Assurance Tester\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:datasystemsanalystsinc:5501713008",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:datasystemsanalystsinc:5501713008",
   "ats": "greenhouse",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:26.105Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires active Secret clearance. (\"Active"
   }
  ],
  "tailor": {
@@ -991,7 +996,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937235.825889"
+  "ts": "1796937235.825889",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires active Secret clearance. (\"Active or Current DoD Secret Clearance\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

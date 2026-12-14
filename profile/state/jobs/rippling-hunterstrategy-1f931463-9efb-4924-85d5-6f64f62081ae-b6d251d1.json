@@ -1,6 +1,6 @@
 {
  "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
   "ats": "rippling",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:32.478Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires active Secret clearance now. (\"An"
   }
  ],
  "tailor": {
@@ -292,7 +297,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796895657.581489"
+  "ts": "1796895657.581489",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires active Secret clearance now. (\"An active final Secret clearance on your start date.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

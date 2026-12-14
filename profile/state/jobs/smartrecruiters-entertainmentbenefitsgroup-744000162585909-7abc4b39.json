@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:entertainmentbenefitsgroup:744000162585909",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "smartrecruiters:entertainmentbenefitsgroup:744000162585909",
   "ats": "smartrecruiters",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T20:32:47.652Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Must live in Florida; North Carolina not a"
   }
  ],
  "tailor": {
@@ -56,6 +61,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797193967.188119"
+  "ts": "1797193967.188119",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Must live in Florida; North Carolina not allowed. (\"This role is Work from Home (WFH) from Florida.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

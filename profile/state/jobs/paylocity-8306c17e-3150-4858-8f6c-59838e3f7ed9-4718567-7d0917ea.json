@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "paylocity:8306c17e-3150-4858-8f6c-59838e3f7ed9:4718567",
   "ats": "paylocity",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:30.998Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires healthcare claims processing expe"
   }
  ],
  "tailor": {
@@ -412,7 +417,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937236.758629"
+  "ts": "1796937236.758629",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires healthcare claims processing experience (\"At least 1 year of healthcare claims processing experience .\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

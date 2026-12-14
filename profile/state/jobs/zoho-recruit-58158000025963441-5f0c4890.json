@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:58158000025963441",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "zoho_recruit:58158000025963441",
   "ats": "zoho_recruit",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires 10+ years, plus a manager role an"
   }
  ],
  "analysis": {
@@ -247,5 +252,11 @@
    "Provide regular status updates, quality metrics, risks, issues, and mitigation plans to leadership"
   ]
  },
- "needsFull": true
+ "needsFull": true,
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years, plus a manager role and P&C insurance domain. (\"10+ years of overall QA and software testing experience.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

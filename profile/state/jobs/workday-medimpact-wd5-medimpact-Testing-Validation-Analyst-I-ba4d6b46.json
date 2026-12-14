@@ -1,6 +1,6 @@
 {
  "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:medimpact|wd5|medimpact:Testing---Validation-Analyst-II_JR102553",
   "ats": "workday",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:34.469Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Benefit configuration validation of claims"
   }
  ],
  "tailor": {
@@ -76,7 +81,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796953701.859449"
+  "ts": "1796953701.859449",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Benefit configuration validation of claims adjudication, healthcare claims domain (\"analyze claims adjudication outcomes to identify discrepancies\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

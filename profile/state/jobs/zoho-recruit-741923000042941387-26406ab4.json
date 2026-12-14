@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:741923000042941387",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "zoho_recruit:741923000042941387",
   "ats": "zoho_recruit",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:34.861Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires meteorology domain expertise; par"
   }
  ],
  "tailor": {
@@ -766,7 +771,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796953702.516379"
+  "ts": "1796953702.516379",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires meteorology domain expertise; part-time. (\"we're specifically seeking someone with a strong interest or background and significant knowledge in meteorolo\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

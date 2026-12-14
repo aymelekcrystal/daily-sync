@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:770609000004500370",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "zoho_recruit:770609000004500370",
   "ats": "zoho_recruit",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:35.145Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Mainly IT QA/audit with no-code platforms;"
   }
  ],
  "tailor": {
@@ -612,7 +617,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796984949.415589"
+  "ts": "1796984949.415589",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Mainly IT QA/audit with no-code platforms; not her software automation work. (\"At least 3 years of relevant experience in IT quality assurance and audit roles.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

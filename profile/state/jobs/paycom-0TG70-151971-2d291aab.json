@@ -1,6 +1,6 @@
 {
  "id": "paycom:0TG70:151971",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "paycom:0TG70:151971",
   "ats": "paycom",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:04.943Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires 8+ years of performance testing w"
   }
  ],
  "tailor": {
@@ -56,6 +61,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797237004.627889"
+  "ts": "1797237004.627889",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires 8+ years of performance testing with LoadRunner/NeoLoad, which she lacks. (\"Advanced knowledge of performance testing using LoadRunner (VuGen, Controller or LoadRunner Enterprise, Analys\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:torcrobotics:8842506002",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:torcrobotics:8842506002",
   "ats": "greenhouse",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:12.641Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Autonomous vehicle validation, requires AV"
   }
  ],
  "tailor": {
@@ -785,7 +790,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797151452.240369"
+  "ts": "1797151452.240369",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Autonomous vehicle validation, requires AV simulation experience (\"simulation test campaigns for autonomous vehicle V&V efforts\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

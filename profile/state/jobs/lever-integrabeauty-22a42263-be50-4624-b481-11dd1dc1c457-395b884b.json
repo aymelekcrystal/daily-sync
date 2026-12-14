@@ -1,6 +1,6 @@
 {
  "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
   "ats": "lever",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:04.582Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Prompt writing and CX support role, not te"
   }
  ],
  "tailor": {
@@ -334,6 +339,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797237004.249109"
+  "ts": "1797237004.249109",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Prompt writing and CX support role, not testing. (\"Hands-on experience working within enterprise CX and ticketing platforms (e.g., Zendesk, Gorgias, Gladly\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

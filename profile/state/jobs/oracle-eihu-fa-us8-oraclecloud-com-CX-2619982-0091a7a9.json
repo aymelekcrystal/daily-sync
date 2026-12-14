@@ -1,6 +1,6 @@
 {
  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619982",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619982",
   "ats": "oracle",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-12T17:56:27.569Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires 10+ years of experience at bachel"
   }
  ],
  "tailor": {
@@ -62,7 +67,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797098187.254489"
+  "ts": "1797098187.254489",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years of experience at bachelor's level. (\"Bachelors and ten (10) years or more experience in Computer Science, Information Technology\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

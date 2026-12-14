@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ayahealthcare:8411765",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:ayahealthcare:8411765",
   "ats": "greenhouse",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:27.633Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Lead role defining vision and managing tea"
   }
  ],
  "tailor": {
@@ -113,7 +118,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797066866.192859"
+  "ts": "1797066866.192859",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Lead role defining vision and managing team; mainly people leadership. (\"Hire, coach, and develop Evaluation Engineers and build cross-functional partnerships.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

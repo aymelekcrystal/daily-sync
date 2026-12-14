@@ -1,6 +1,6 @@
 {
  "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
- "state": "manual",
+ "state": "skipped",
  "job": {
   "id": "ashby:reliable-robotics:cf32cb72-1c56-4eba-bbe0-a3c154f692fd",
   "ats": "ashby",
@@ -141,6 +141,11 @@
    "state": "manual",
    "at": "2026-12-09T16:52:01.519Z",
    "note": "robot check after submit (seen on the after-submit screenshot)"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Aircraft embedded software, HIL and flight"
   }
  ],
  "tailor": {
@@ -396,10 +401,17 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796832187.966729"
+  "ts": "1796832187.966729",
+  "removed": true
  },
  "result": {
   "confirmation": "none",
   "note": "The site showed a robot check (pick the pictures) when I pressed Submit, so it did not go."
+ },
+ "fit": {
+  "ok": false,
+  "why": "Aircraft embedded software, HIL and flight hardware testing required. (\"Experience with software testing in unit test and Hardware-In-The-Loop environments\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

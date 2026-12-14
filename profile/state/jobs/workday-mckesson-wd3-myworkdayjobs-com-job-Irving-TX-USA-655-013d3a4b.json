@@ -1,6 +1,6 @@
 {
  "id": "workday:mckesson.wd3.myworkdayjobs.com/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:mckesson.wd3.myworkdayjobs.com/job/Irving-TX-USA---6555-North-State-Highway-161-P001/Performance-Engineering---Sr-QA-Manager_JR0150283",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:46.826Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires years of people management; 12+ y"
   }
  ],
  "tailor": {
@@ -63,7 +68,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797131146.659749"
+  "ts": "1797131146.659749",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires years of people management; 12+ years required (\"4+ years in formal people management or engineering leadership roles managing QA teams of five or more enginee\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

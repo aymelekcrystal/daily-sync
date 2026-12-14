@@ -1,6 +1,6 @@
 {
  "id": "workday:nvidia.wd5.myworkdayjobs.com/job/US-CA-Remote/Principal-Test-Design-Staff-Engineer---Networking_JR2027519",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "workday:nvidia.wd5.myworkdayjobs.com/job/US-CA-Remote/Principal-Test-Design-Staff-Engineer---Networking_JR2027519",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-14T08:21:05.850Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Hardware production testing, 15+ years req"
   }
  ],
  "analysis": {
@@ -167,5 +172,11 @@
    "Represent TDE in technical discussions, planning sessions, and reviews"
   ]
  },
- "needsFull": true
+ "needsFull": true,
+ "fit": {
+  "ok": false,
+  "why": "Hardware production testing, 15+ years required (\"15+ years of experience in product engineering, including technical leadership in production operations\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

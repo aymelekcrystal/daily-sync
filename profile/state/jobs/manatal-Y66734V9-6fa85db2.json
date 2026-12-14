@@ -1,6 +1,6 @@
 {
  "id": "manatal:Y66734V9",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:Y66734V9",
   "ats": "manatal",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:43.027Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Needs a full-stack Drupal/PHP developer, w"
   }
  ],
  "tailor": {
@@ -127,6 +132,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174342.652929"
+  "ts": "1797174342.652929",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Needs a full-stack Drupal/PHP developer, which she is not. (\"Experience with Drupal, version control software, including Git, and proficiency in PHP are required.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

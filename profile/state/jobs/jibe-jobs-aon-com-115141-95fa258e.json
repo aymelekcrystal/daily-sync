@@ -1,6 +1,6 @@
 {
  "id": "jibe:jobs.aon.com:115141",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jibe:jobs.aon.com:115141",
   "ats": "jibe",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:28.230Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Call-center quality review, not software t"
   }
  ],
  "tailor": {
@@ -78,7 +83,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796853654.810789"
+  "ts": "1796853654.810789",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Call-center quality review, not software testing. (\"Monitor (phone and non-phone) customer interactions\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

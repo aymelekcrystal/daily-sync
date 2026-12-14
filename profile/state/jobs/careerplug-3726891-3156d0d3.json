@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3726891",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "careerplug:3726891",
   "ats": "careerplug",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:24.734Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: SAP FICO platform testing with required SA"
   }
  ],
  "tailor": {
@@ -81,7 +86,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796918138.438959"
+  "ts": "1796918138.438959",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "SAP FICO platform testing with required SAP experience. (\"6+ years testing SAP projects\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "taleo:5541",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "taleo:5541",
   "ats": "taleo",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:33.558Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Active Secret clearance required; not soft"
   }
  ],
  "tailor": {
@@ -76,7 +81,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796984945.229359"
+  "ts": "1796984945.229359",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Active Secret clearance required; not software QA (\"Security Clearance Required: Secret\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

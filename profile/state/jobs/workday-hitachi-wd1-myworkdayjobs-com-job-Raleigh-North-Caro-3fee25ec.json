@@ -1,6 +1,6 @@
 {
  "id": "workday:hitachi.wd1.myworkdayjobs.com/job/Raleigh-North-Carolina-United-States/R-D-Test-Engineer---Power-Systems---_R0149357",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:hitachi.wd1.myworkdayjobs.com/job/Raleigh-North-Carolina-United-States/R-D-Test-Engineer---Power-Systems---_R0149357",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T02:27:47.943Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Tests physical power hardware in labs (\"Pr"
   }
  ],
  "tailor": {
@@ -62,6 +67,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797215267.776509"
+  "ts": "1797215267.776509",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Tests physical power hardware in labs (\"Practical experience testing and commissioning power-electronic or electrical power systems, including prototy\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

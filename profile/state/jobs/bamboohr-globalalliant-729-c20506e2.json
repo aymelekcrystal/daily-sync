@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:globalalliant:729",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "bamboohr:globalalliant:729",
   "ats": "bamboohr",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T20:32:36.492Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires Salesforce testing experience and"
   }
  ],
  "tailor": {
@@ -62,6 +67,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797193956.018009"
+  "ts": "1797193956.018009",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires Salesforce testing experience and 10+ years. (\"5+ years of hands-on Salesforce application testing experience.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

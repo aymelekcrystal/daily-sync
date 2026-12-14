@@ -1,6 +1,6 @@
 {
  "id": "manatal:L8XV73XR",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:L8XV73XR",
   "ats": "manatal",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:41.610Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires Workday/PRISM platform experience"
   }
  ],
  "tailor": {
@@ -131,6 +136,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174341.291819"
+  "ts": "1797174341.291819",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires Workday/PRISM platform experience (\"Previous experience and knowledge of PRISM and Workday required.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

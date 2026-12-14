@@ -1,6 +1,6 @@
 {
  "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "dayforce:kgs|CANDIDATEPORTAL:16922",
   "ats": "dayforce",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:25.658Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Salesforce platform testing requiring Sale"
   }
  ],
  "tailor": {
@@ -79,7 +84,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937235.642719"
+  "ts": "1796937235.642719",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Salesforce platform testing requiring Salesforce experience. (\"Demonstrated experience testing Salesforce applications, including custom configurations, Apex triggers, Light\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

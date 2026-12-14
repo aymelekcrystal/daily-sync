@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1455991300",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1455991300",
   "ats": "successfactors",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:33.360Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires 12 years, plus clearance and lead"
   }
  ],
  "tailor": {
@@ -78,7 +83,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937238.436929"
+  "ts": "1796937238.436929",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires 12 years, plus clearance and leadership role (\"Bachelor’s Degree in Engineering, Computer Science, Data Science, Statistics, or related technical field with \")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

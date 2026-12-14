@@ -1,6 +1,6 @@
 {
  "id": "workday:accenture.wd103.myworkdayjobs.com/job/NY---New-York/Microsoft-Dynamics-CRM-Tester-6574867_14876871",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:accenture.wd103.myworkdayjobs.com/job/NY---New-York/Microsoft-Dynamics-CRM-Tester-6574867_14876871",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T02:27:47.569Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires Microsoft Dynamics platform exper"
   }
  ],
  "tailor": {
@@ -63,6 +68,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797215267.422759"
+  "ts": "1797215267.422759",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires Microsoft Dynamics platform experience. (\"Minimum of two years experience with Microsoft Dynamics 365 Customer Insights\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

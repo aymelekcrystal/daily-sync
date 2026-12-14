@@ -1,6 +1,6 @@
 {
  "id": "catsone:16876553",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "catsone:16876553",
   "ats": "catsone",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:24.984Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Medidata Rave platform testing; recruiting"
   }
  ],
  "tailor": {
@@ -210,7 +215,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796980392.917349"
+  "ts": "1796980392.917349",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Medidata Rave platform testing; recruiting Latin America-based candidates. (\"Hands-on experience testing or validating Medidata Rave\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

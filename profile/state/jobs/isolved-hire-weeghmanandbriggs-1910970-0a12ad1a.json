@@ -1,6 +1,6 @@
 {
  "id": "isolved_hire:weeghmanandbriggs:1910970",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "isolved_hire:weeghmanandbriggs:1910970",
   "ats": "isolved_hire",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T20:32:41.354Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Salesforce platform testing experience req"
   }
  ],
  "tailor": {
@@ -59,6 +64,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797193960.774129"
+  "ts": "1797193960.774129",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Salesforce platform testing experience required. (\"Minimum of 5 years of experience conducting functional, integration, and system testing with Salesforce produc\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:testpros:AM7w5shSwm",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:testpros:AM7w5shSwm",
   "ats": "jazzhr",
@@ -39,6 +39,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T14:29:51.782Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires DHS Trusted Tester certification "
   }
  ],
  "tailor": {
@@ -456,6 +461,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797258591.377899"
+  "ts": "1797258591.377899",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires DHS Trusted Tester certification she lacks; not an immediate opening. (\"Current DHS Trusted Tester certification for Section 508 accessibility compliance.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

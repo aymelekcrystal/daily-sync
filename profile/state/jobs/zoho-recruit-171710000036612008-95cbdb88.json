@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:171710000036612008",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "zoho_recruit:171710000036612008",
   "ats": "zoho_recruit",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:34.531Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires 10+ years of experience. (\"10 yea"
   }
  ],
  "tailor": {
@@ -472,7 +477,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796984948.320659"
+  "ts": "1796984948.320659",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years of experience. (\"10 years' experience in a software testing capacity, with a minimum of 3 years in a true lead role\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

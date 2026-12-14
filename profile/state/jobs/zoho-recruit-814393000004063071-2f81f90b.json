@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:814393000004063071",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "zoho_recruit:814393000004063071",
   "ats": "zoho_recruit",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:35.268Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Salesforce platform testing requiring Sale"
   }
  ],
  "tailor": {
@@ -668,7 +673,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796953702.889099"
+  "ts": "1796953702.889099",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Salesforce platform testing requiring Salesforce experience. (\"6 years of working experience with Salesforce and Salesforce Experience Cloud projects.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

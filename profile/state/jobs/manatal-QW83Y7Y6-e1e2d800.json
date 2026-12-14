@@ -1,6 +1,6 @@
 {
  "id": "manatal:QW83Y7Y6",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "manatal:QW83Y7Y6",
   "ats": "manatal",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:42.630Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires provider portal domain experience"
   }
  ],
  "tailor": {
@@ -179,6 +184,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797174342.289249"
+  "ts": "1797174342.289249",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Requires provider portal domain experience in healthcare claims (\"Experience in business and/or system testing in provider portal application experience. (Examples: Vista & Lin\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:talentmanagementsolution.wd3.myworkdayjobs.com/job/Remote---USA/Senior-Performance-Test-Engineer_R55696",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:talentmanagementsolution.wd3.myworkdayjobs.com/job/Remote---USA/Senior-Performance-Test-Engineer_R55696",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:47.804Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Requires years of hands-on LoadRunner, whi"
   }
  ],
  "tailor": {
@@ -61,7 +66,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797131147.639479"
+  "ts": "1797131147.639479",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "Requires years of hands-on LoadRunner, which she lacks. (\"7–10 years of hands-on LoadRunner experience (required)\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }

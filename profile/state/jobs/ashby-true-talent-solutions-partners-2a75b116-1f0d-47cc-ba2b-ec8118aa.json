@@ -1,6 +1,6 @@
 {
  "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
   "ats": "ashby",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T14:29:48.505Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Backend/full-stack developer role, not QA;"
   }
  ],
  "tailor": {
@@ -139,6 +144,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797258588.118579"
+  "ts": "1797258588.118579",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Backend/full-stack developer role, not QA; on-site San Francisco. (\"Two to four years of experience building backend systems at a startup.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

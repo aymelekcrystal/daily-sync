@@ -1,6 +1,6 @@
 {
  "id": "phenom:10164738",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "phenom:10164738",
   "ats": "phenom",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T20:32:43.519Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Live broadcast operations monitoring, not "
   }
  ],
  "tailor": {
@@ -60,6 +65,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797193963.051789"
+  "ts": "1797193963.051789",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Live broadcast operations monitoring, not software test automation (\"A minimum of 1-year experience in a live broadcast/production environment\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:worldwide.wd1.myworkdayjobs.com/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:worldwide.wd1.myworkdayjobs.com/job/Research-Triangle-Park-North-Carolina/Senior-Business-Analyst--AI-Evaluation---Value-Realization_JR103242",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T02:27:49.530Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Business analyst role, not QA or testing. "
   }
  ],
  "tailor": {
@@ -60,6 +65,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797215269.384949"
+  "ts": "1797215269.384949",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Business analyst role, not QA or testing. (\"minimum of seven years of business analysis, process analysis, technology evaluation, operational improvement\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.duke.edu:1458354500",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "successfactors:careers.duke.edu:1458354500",
   "ats": "successfactors",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T20:28:29.824Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: Application analyst with change control, E"
   }
  ],
  "tailor": {
@@ -62,6 +67,13 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797280109.356259"
+  "ts": "1797280109.356259",
+  "removed": true
+ },
+ "fit": {
+  "ok": false,
+  "why": "Application analyst with change control, Epic-type platform admin work. (\"Troubleshooting of Service Now as it relates to Maestro Care change management\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
  }
 }

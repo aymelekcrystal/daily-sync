@@ -1,6 +1,6 @@
 {
  "id": "workday:dickssportinggoods.wd1.myworkdayjobs.com/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:dickssportinggoods.wd1.myworkdayjobs.com/job/Remote---US/Manager--Test-Engineering--REMOTE-_202643392",
   "ats": "workday",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:45.383Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-14T22:15:16.834Z",
+   "note": "Closed: does not fit your background: People manager role requiring years of man"
   }
  ],
  "tailor": {
@@ -61,7 +66,14 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797131145.208609"
+  "ts": "1797131145.208609",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z"
+ "checkedAt": "2026-12-14T02:27:51.682Z",
+ "fit": {
+  "ok": false,
+  "why": "People manager role requiring years of management experience. (\"2–5 years leading QA/SDET or cross-functional quality engineering teams.\")",
+  "at": "2026-12-14T22:15:16.834Z",
+  "v": 2
+ }
 }
