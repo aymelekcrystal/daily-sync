@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:newfireglobal:606794",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "pinpoint:newfireglobal:606794",
   "ats": "pinpoint",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "15 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:06.592Z"
   }
  ],
  "tailor": {
@@ -309,5 +313,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797237005.932769"
  }
 }

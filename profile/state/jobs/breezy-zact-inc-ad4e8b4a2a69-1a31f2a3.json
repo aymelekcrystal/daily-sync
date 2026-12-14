@@ -1,6 +1,6 @@
 {
  "id": "breezy:zact-inc:ad4e8b4a2a69",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:zact-inc:ad4e8b4a2a69",
   "ats": "breezy",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:01.185Z"
   }
  ],
  "tailor": {
@@ -314,5 +318,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797237000.243229"
  }
 }

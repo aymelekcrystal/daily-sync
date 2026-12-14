@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:skyepointdecisionsinc:4504922009",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:skyepointdecisionsinc:4504922009",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "16 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:03.001Z"
   }
  ],
  "tailor": {
@@ -590,5 +594,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797237002.173339"
  }
 }

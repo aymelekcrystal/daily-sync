@@ -1,6 +1,6 @@
 {
  "id": "catsone:16872960",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "catsone:16872960",
   "ats": "catsone",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:02.100Z"
   }
  ],
  "tailor": {
@@ -182,5 +186,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797237001.416789"
  }
 }

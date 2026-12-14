@@ -1,6 +1,6 @@
 {
  "id": "breezy:bitdeer:aa5d90212578",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:bitdeer:aa5d90212578",
   "ats": "breezy",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:29:59.468Z"
   }
  ],
  "tailor": {
@@ -150,5 +154,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797236998.813279"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "breezy:thronelabs:c6e024456ded",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:thronelabs:c6e024456ded",
   "ats": "breezy",
@@ -35,6 +35,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "7 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:30:00.197Z"
   }
  ],
  "tailor": {
@@ -167,5 +171,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797236999.514299"
  }
 }

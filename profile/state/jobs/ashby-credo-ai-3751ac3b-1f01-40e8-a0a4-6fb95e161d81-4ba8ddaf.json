@@ -1,6 +1,6 @@
 {
  "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
   "ats": "ashby",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-14T08:28:30.922Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-14T08:29:57.557Z"
   }
  ],
  "tailor": {
@@ -210,5 +214,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797236996.291509"
  }
 }
