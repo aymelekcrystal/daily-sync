@@ -61,6 +61,12 @@ describe("fit check: does the posting fit her background", () => {
     expect([...v.verdicts.keys()]).toEqual([`j${BATCH}`]); // "yes" is not a boolean: no verdict
     expect(v.verdicts.get(`j${BATCH}`)?.v).toBe(FIT_VERSION);
   });
+  it("keeps the posting's own words behind a NO", async () => {
+    const llm = fakeLlm(['{"verdicts":[{"id":"a","quote":"5+ years of vehicle testing","fit":false,"why":"vehicle testing required"},{"id":"b","quote":"","fit":true,"why":"web QA"}]}']);
+    const v = await judgeFit(llm, "bg", t, [c("a", "Test Engineer"), c("b", "QA")]);
+    expect(v.verdicts.get("a")?.why).toBe('vehicle testing required ("5+ years of vehicle testing")');
+    expect(v.verdicts.get("b")?.why).toBe("web QA");
+  });
   it("asks nothing without a model or candidates", async () => {
     expect((await judgeFit(undefined, "bg", t, [c("a", "QA")])).verdicts.size).toBe(0);
     const llm = fakeLlm(["{}"]);

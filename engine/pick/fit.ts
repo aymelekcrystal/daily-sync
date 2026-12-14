@@ -102,27 +102,30 @@ export function fitPrompt(background: string, t: Taste, cs: FitCandidate[]): str
     "",
     "Say FIT only when a hiring manager would see her as a realistic candidate AND the work is the kind she wants:",
     "software QA / test automation / SDET / manual or functional testing of software, web, mobile, API or data, and AI evaluation or AI testing work.",
-    "She lives in North Carolina, USA, and works in English: a remote job open to the US, or an office anywhere in the US, is fine.",
+    "She lives in North Carolina, USA (Eastern time) and works in English: a remote job open to the US, an office anywhere in the US, and any US working hours are fine.",
     "Say NO when any of these holds:",
     "- the core work is testing physical things: vehicles, autonomous vehicles, aircraft, robots, embedded/firmware, electronics, hardware, chips, medical devices, manufacturing, construction/MEP, labs;",
-    "- the posting REQUIRES hands-on experience in a domain or tool she does not have (e.g. '5+ years of vehicle testing', 'HIL/SIL', 'GxP/CSV validation', 'SAP/Salesforce/Guidewire testing expert', 'PLC', 'LoadRunner', games QA, healthcare claims), not just 'nice to have';",
+    "- the posting REQUIRES hands-on experience in a domain or tool she does not have (e.g. '5+ years of vehicle testing', 'HIL/SIL', 'GxP/CSV validation', 'PLC', '7 years of LoadRunner', games QA, healthcare claims processing), not just 'nice to have';",
+    "- the job is testing or configuring one enterprise platform and asks for experience with it: SAP, Salesforce, ServiceNow, Workday, Epic, Guidewire, Pega, Appian, Microsoft Dynamics, Medidata and the like;",
     "- the job is mainly something else: people manager / head / director, business or data analyst, product or project manager, developer or platform/infrastructure engineer with a little testing, sysadmin, IT support, sales, quality auditor (ISO, manufacturing QA), call-center QA, penetration testing / red team, content review, data labeling, broadcast or operations monitoring;",
     "- it REQUIRES years of people-management experience (e.g. '5+ years of management experience'). Mentoring, or leading a small QA team hands-on, is fine;",
     "- it requires an ACTIVE security clearance now (Secret, Top Secret, TS/SCI). She is a US citizen without a clearance: citizenship, Public Trust or 'able to obtain a clearance' are fine;",
     "- the required minimum is 10 or more years (she has 7+; 8 or 9 years is fine);",
     "- the job is outside the United States: an office in another country, or remote but tied to another country or to European/Asian working hours. 'Remote worldwide' and US + Canada are fine;",
+    "- it is remote only for residents of named US states and North Carolina is not among them (e.g. 'work from home from Florida');",
     "- it requires a language other than English (e.g. 'Languages: Russian and English', bilingual French);",
     "- it clearly matches the kind of postings she skipped.",
     "Decide only from what the posting says, and read all of it: a requirement counts wherever it stands, also under '(other lines of the posting)'.",
-    "Something listed under preferred / nice to have / bonus / a plus never makes a NO. Never guess ('likely', 'probably'): when the posting does not say, it is FIT.",
+    "Something listed under preferred / nice to have / bonus / a plus never makes a NO, and neither does 'familiarity with', 'knowledge of' or 'interest in' an industry (Web3, healthcare, insurance, fintech): only required hands-on experience does.",
+    "Never guess ('likely', 'probably'): when the posting does not say, it is FIT. Every NO must rest on words of the posting, given in \"quote\".",
     "A plain software QA/test posting is FIT even if it shares a word with a skipped one. Senior, lead and staff titles are fine when the work is hands-on software testing.",
-    "Mobile, web, desktop, API, data/ETL, accessibility, performance and manual testing of software are all her kind of work. A general-purpose test tool or language she can pick up (C#, Cypress, UFT, k6, JMeter) is not a missing domain.",
+    "Mobile, web, desktop, API, data/ETL, accessibility, performance and manual testing of software are all her kind of work. A general-purpose test tool or language she can pick up (C#, Cypress, UFT, k6, JMeter, Quality Center/ALM, TestRail) is not a missing domain.",
     "Her resume shows web, mobile (iOS/Android), API and database testing. Judge the job itself, not the company's product: software QA at a hardware or medical company is FIT unless the job tests the physical product.",
     "",
     "POSTINGS:",
     ...cs.map((c) => `=== [${c.id}] ${c.title} · ${c.company} · ${c.location}\n${c.text}`),
     "",
-    'Answer with JSON only: {"verdicts":[{"id":"<posting id>","fit":true|false,"why":"<at most 14 words>"}]} with one entry per posting.',
+    'Answer with JSON only: {"verdicts":[{"id":"<posting id>","quote":"<for a NO: the words of the posting that rule it out, at most 15 words; for a FIT: empty>","fit":true|false,"why":"<at most 14 words>"}]} with one entry per posting.',
   ].join("\n");
 }
 
@@ -148,10 +151,12 @@ export async function judgeFit(llm: Llm | undefined, background: string, t: Tast
       const batch = todo.slice(i, i + BATCH);
       const ids = new Set(batch.map((c) => c.id));
       try {
-        const a = await json<{ verdicts?: { id?: unknown; fit?: unknown; why?: unknown }[] }>(llm, fitPrompt(background, t, batch), tier);
+        const a = await json<{ verdicts?: { id?: unknown; fit?: unknown; why?: unknown; quote?: unknown }[] }>(llm, fitPrompt(background, t, batch), tier);
         for (const v of a.verdicts ?? []) {
           if (typeof v.id !== "string" || !ids.has(v.id) || typeof v.fit !== "boolean") continue;
-          verdicts.set(v.id, { ok: v.fit, why: String(v.why ?? "").slice(0, 120), at, v: FIT_VERSION });
+          // the posting's own words behind a NO are kept with the reason, so every rejection can be checked later
+          const quote = !v.fit && typeof v.quote === "string" && v.quote.trim() ? ` ("${v.quote.trim().slice(0, 110)}")` : "";
+          verdicts.set(v.id, { ok: v.fit, why: `${String(v.why ?? "").slice(0, 120)}${quote}`, at, v: FIT_VERSION });
         }
       } catch (e) {
         errors.push((e as Error).message.slice(0, 120));
