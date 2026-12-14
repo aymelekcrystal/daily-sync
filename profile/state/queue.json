@@ -1,8 +1,49 @@
 {
- "updated": "2026-12-14T12:26:39.910Z",
+ "updated": "2026-12-14T14:29:55.461Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "applicantpro:niksoft:4268592",
+   "state": "posted",
+   "company": "NikSoft Systems Corp.",
+   "title": "Senior Salesforce Quality Assurance Tester",
+   "url": "https://niksoft.applicantpro.com/jobs/4268592",
+   "salary": "",
+   "resume": "profile/state/pdf/applicantpro_niksoft_4268592/Crystal_Aymelek_Resume.pdf",
+   "auto": true,
+   "go": "https://niksoft.applicantpro.com/jobs/4268592#ds=applicantpro%3Aniksoft%3A4268592",
+   "items": [
+    {
+     "n": 1,
+     "label": "Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 2,
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "Location (city, state or zip code)",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 4,
+     "label": "Resume File",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
   {
    "id": "ashby:aerovect:dc4bdceb-b48d-4cd4-bd59-525da7a39c24",
    "state": "posted",
@@ -840,6 +881,54 @@
      "label": "Do you have any non-compete, garden leave, or restrictive covenant that could affect your start date or scope of work?",
      "type": "textarea",
      "required": false
+    }
+   ]
+  },
+  {
+   "id": "ashby:true-talent-solutions-partners:2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
+   "state": "posted",
+   "company": "True Talent Solutions Partners",
+   "title": "Full-Stack Engineer, Agent Evaluation & Reliability",
+   "url": "https://jobs.ashbyhq.com/true-talent-solutions-partners/2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/application",
+   "salary": "$120K - $180K",
+   "resume": "profile/state/pdf/ashby_true-talent-solutions-partners_2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/Crystal_Aymelek_Resume.pdf",
+   "auto": true,
+   "go": "https://jobs.ashbyhq.com/true-talent-solutions-partners/2a75b116-1f0d-47cc-ba2b-52e87a3cfc69/application#ds=ashby%3Atrue-talent-solutions-partners%3A2a75b116-1f0d-47cc-ba2b-52e87a3cfc69",
+   "items": [
+    {
+     "n": 1,
+     "label": "Do you have work authorization for the country this role is based in?",
+     "type": "radio",
+     "required": false,
+     "answer": "Yes"
+    },
+    {
+     "n": 2,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
     }
    ]
   },
@@ -1735,6 +1824,116 @@
    ]
   },
   {
+   "id": "catsone:16870456",
+   "state": "posted",
+   "company": "Central Business Solutions, Inc",
+   "title": "SDET (UIPath) - Remote - Only W2 - (JK)",
+   "url": "https://cbsinfosys.catsone.com/careers/4147/jobs/16870456-SDET-UIPath-Remote-Only-W2-JK/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/catsone_16870456/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://cbsinfosys.catsone.com/careers/4147/jobs/16870456-SDET-UIPath-Remote-Only-W2-JK/apply#ds=catsone%3A16870456",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Current Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Hourly Rate or Yearly Salary Expectations",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 7,
+     "label": "Ready to Relocate, if not local",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 8,
+     "label": "In your opinion (w.r.t. the position), what makes you a suitable candidate for this position ?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Availability to start",
+     "type": "date",
+     "required": false,
+     "answer": "2026-12-28"
+    },
+    {
+     "n": 10,
+     "label": "Visa Status (H-1/GC/Citizen)",
+     "type": "text",
+     "required": false,
+     "answer": "Yes"
+    },
+    {
+     "n": 11,
+     "label": "Mobile Phone",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 12,
+     "label": "Work Phone",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 13,
+     "label": "State",
+     "type": "text",
+     "required": false,
+     "answer": "NC"
+    },
+    {
+     "n": 14,
+     "label": "Country",
+     "type": "select",
+     "required": false,
+     "answer": "United States"
+    }
+   ]
+  },
+  {
    "id": "catsone:16872960",
    "state": "posted",
    "company": "CoSourcing Partners",
@@ -2370,6 +2569,115 @@
    "items": []
   },
   {
+   "id": "greenhouse:covar:5290341007",
+   "state": "posted",
+   "company": "CoVar",
+   "title": "General Manager, AI Test & Evaluation Products",
+   "url": "https://job-boards.greenhouse.io/covar/jobs/5290341007",
+   "salary": "",
+   "resume": "profile/state/pdf/greenhouse_covar_5290341007/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/covar/jobs/5290341007#ds=greenhouse%3Acovar%3A5290341007",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Are you a US citizen? Eligibility for a US security clearance is required for this role, and that requires US citizenship.",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 10,
+     "label": "What is the highest level of education you have completed?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 12,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 13,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    },
+    {
+     "n": 14,
+     "label": "Which work arrangement would you prefer?",
+     "type": "multiselect",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "greenhouse:datasystemsanalystsinc:5501713008",
    "state": "posted",
    "company": "Data Systems Analysts, Inc.",
@@ -3003,6 +3311,136 @@
      "label": "Eligibility to obtain and maintain a U.S. personnel security clearance.",
      "type": "select",
      "required": true
+    },
+    {
+     "n": 15,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 16,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 17,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "greenhouse:lightmatter:5506046008",
+   "state": "posted",
+   "company": "Lightmatter",
+   "title": "Staff Photonics Test Engineer",
+   "url": "https://job-boards.greenhouse.io/lightmatter/jobs/5506046008?gh_jid=5506046008",
+   "salary": "$187,000 – $220,000",
+   "resume": "profile/state/pdf/greenhouse_lightmatter_5506046008/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/lightmatter/jobs/5506046008?gh_jid=5506046008#ds=greenhouse%3Alightmatter%3A5506046008",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 5,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 6,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 8,
+     "label": "Degree",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Are you available to work in our Mountain View office at least three times per week?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Do you currently require, or will you require in the future, any immigration-related support, visa transfer or visa sponsorship (e.g., J-1, F-1 CPT, STEM OPT, H-1B, E-3, O-1, TN, visa transfer) to work at Lightmatter?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 11,
+     "label": "If offered employment at Lightmatter, would you be legally eligible to begin work immediately?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 12,
+     "label": "How would you describe your gender identity?",
+     "type": "select",
+     "required": false,
+     "answer": "Woman"
+    },
+    {
+     "n": 13,
+     "label": "Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 14,
+     "label": "Are you a veteran or active member of the United States Armed Forces?",
+     "type": "select",
+     "required": false,
+     "answer": "No, I am not a veteran or active member"
     },
     {
      "n": 15,
@@ -3874,6 +4312,123 @@
    ]
   },
   {
+   "id": "greenhouse:unanet:8165813003",
+   "state": "posted",
+   "company": "Unanet",
+   "title": "Lead Mobile QA Automation Engineer",
+   "url": "https://job-boards.greenhouse.io/unanet/jobs/8165813003",
+   "salary": "$130,300 – $140,036",
+   "resume": "profile/state/pdf/greenhouse_unanet_8165813003/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/unanet/jobs/8165813003#ds=greenhouse%3Aunanet%3A8165813003",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "LinkedIn URL: Please note, this can be helpful additional context for us in fully understanding your professional background.",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 10,
+     "label": "Do you now, or will you in the future, require visa sponsorship to work legally in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 11,
+     "label": "The salary range for this opportunity is $130,300 - $140,036 per year. On top of this, we offer a 15% bonus and employee equity. Understanding this, are you interested in proceeding further?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "This role requires Mobile QA expertise. Please highlight which mobile automation frameworks you have recent experience with.",
+     "type": "textarea",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 13,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 14,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 15,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
    "id": "greenhouse:unqork:8950127002",
    "state": "posted",
    "company": "Unqork",
@@ -3884,6 +4439,140 @@
    "auto": false,
    "go": "https://unqork.com/career-details/?gh_jid=8950127002#ds=greenhouse%3Aunqork%3A8950127002",
    "items": []
+  },
+  {
+   "id": "greenhouse:upstart:8353713",
+   "state": "posted",
+   "company": "Upstart",
+   "title": "Product Quality Manager, Unsecured Lending",
+   "url": "https://careers.upstart.com/jobs/product-quality-manager-unsecured-lending-united-states?gh_jid=8353713",
+   "salary": "$145,100 – $201,100",
+   "resume": "profile/state/pdf/greenhouse_upstart_8353713/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.upstart.com/jobs/product-quality-manager-unsecured-lending-united-states?gh_jid=8353713#ds=greenhouse%3Aupstart%3A8353713",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name 6b9efbea",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 2,
+     "label": "Last Name 233c4ee4",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 3,
+     "label": "Email ef0ed446",
+     "type": "email",
+     "required": true
+    },
+    {
+     "n": 4,
+     "label": "First Name 9ce6d486",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 5,
+     "label": "Last Name 632537a8",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 6,
+     "label": "Phone Number 92e52a6a",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Email a3961217",
+     "type": "email",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Resume d3b69512",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "What is your current location? Please note we are unable to hire candidates based in Quebec at this time. 780df334",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Do you need, or will you need in the future, any immigration-related support or sponsorship from the Company in order to begin or continue employment with the Company? This includes support (such as J-1, F-1 CPT letter or STEM OPT Training Plan), visa sponsorship for employment (H-1B, H-1B1, E-3, O-1, or TN), and any EAD holders that will need longer term employment authorization (temporary work visa or permanent residency). 0572a972",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 11,
+     "label": "Before applying, how familiar were you with Upstart? e088a419",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Before applying, how did you hear about Upstart? 2ae6f1dc",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Have you been employed by Upstart before? 6faf413d",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "LinkedIn Profile 5f8e4b7e",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 15,
+     "label": "Location 21cee44b",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Veteran Status c4ab67e2",
+     "type": "select",
+     "required": true,
+     "answer": "I am not a protected veteran"
+    },
+    {
+     "n": 17,
+     "label": "Race efb2739e",
+     "type": "select",
+     "required": true,
+     "answer": "White"
+    },
+    {
+     "n": 18,
+     "label": "Gender 7e848576",
+     "type": "select",
+     "required": true,
+     "answer": "Female"
+    },
+    {
+     "n": 19,
+     "label": "",
+     "type": "multiselect",
+     "required": true
+    }
+   ]
   },
   {
    "id": "greenhouse:veracode:8944197002",
@@ -4521,6 +5210,82 @@
    "items": []
   },
   {
+   "id": "jazzhr:inabia:hiMO45f9xc",
+   "state": "posted",
+   "company": "Inabia Software & Consulting Inc.",
+   "title": "Sr. Test Engineer (Demo)",
+   "url": "https://inabia.applytojob.com/apply/hiMO45f9xc/Sr-Test-Engineer-Demo",
+   "salary": "$85,000 – $100,000",
+   "resume": "profile/state/pdf/jazzhr_inabia_hiMO45f9xc/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://inabia.applytojob.com/apply/hiMO45f9xc/Sr-Test-Engineer-Demo#ds=jazzhr%3Ainabia%3AhiMO45f9xc",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address - Street",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Address - City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "Address - State",
+     "type": "text",
+     "required": false,
+     "answer": "North Carolina"
+    },
+    {
+     "n": 8,
+     "label": "Address - ZIP",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
    "id": "jazzhr:kitu:81M9YwlyqG",
    "state": "posted",
    "company": "Kitu Systems, Inc.",
@@ -4882,6 +5647,187 @@
    ]
   },
   {
+   "id": "jazzhr:testpros:AM7w5shSwm",
+   "state": "posted",
+   "company": "TestPros",
+   "title": "Senior Accessibility QA Specialist - DHS Trusted Tester Certified Part Time & Remote)",
+   "url": "https://testpros.applytojob.com/apply/AM7w5shSwm/Senior-Accessibility-QA-Specialist-DHS-Trusted-Tester-Certified-Part-Time-Remote",
+   "salary": "$40 – $75 / hour",
+   "resume": "profile/state/pdf/jazzhr_testpros_AM7w5shSwm/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://testpros.applytojob.com/apply/AM7w5shSwm/Senior-Accessibility-QA-Specialist-DHS-Trusted-Tester-Certified-Part-Time-Remote#ds=jazzhr%3Atestpros%3AAM7w5shSwm",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address - Street",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Address - City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "Address - State",
+     "type": "text",
+     "required": false,
+     "answer": "North Carolina"
+    },
+    {
+     "n": 8,
+     "label": "Address - ZIP",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "What's your citizenship / employment eligibility?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "What's your highest level of education completed?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "College or University",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Desired salary",
+     "type": "text",
+     "required": true,
+     "answer": "$58 per hour"
+    },
+    {
+     "n": 14,
+     "label": "Earliest start date?",
+     "type": "text",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 15,
+     "label": "Do you have experience with remediation of digital documents? Please describe",
+     "type": "textarea",
+     "required": true,
+     "answer": "I have not remediated digital documents as a dedicated role, and I want to be upfront about that. My background is in QA: seven years of writing detailed defect reports with reproduction steps, evidence, severity, and environment details, and verifying fixes through retesting until closure. That is the same loop a remediation validation role depends on, and I am comfortable reviewing someone else's corrected work against a written specification. I would be building document-specific accessibility skills on top of that foundation.",
+     "drafted": true
+    },
+    {
+     "n": 16,
+     "label": "Do you have experience with WCAG 2.1 AA, Section 508, and PDF/UA accessibility standards?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I do not have hands-on professional experience with WCAG 2.1 AA, Section 508, or PDF/UA, and I would rather say so plainly than overstate it. What I do bring is a habit of testing against documented requirements, building traceability matrices, and checking behavior across browsers and workflows, which I did at Pendo and Teladoc. I also write clear test documentation that other people can act on. Your program's focus on standards-based validation is an area I would need to grow into.",
+     "drafted": true
+    },
+    {
+     "n": 17,
+     "label": "are you looking for a 1099 or corp-to-corp opportunity? This role is not available as a W2 position. What rate are you looking for?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Can you please confirm if you are a U.S. citizen or Green Card holder? Unfortunately, we’re unable to consider candidates on other visa types for this role.",
+     "type": "textarea",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 19,
+     "label": "Do you have an ADS certification? what is the certification number? Do you have an active DHS Trusted Tester certification? What is the certification number?",
+     "type": "textarea",
+     "required": true,
+     "answer": "No, I do not currently hold an IAAP ADS certification or an active DHS Trusted Tester certification, so I have no certification numbers to provide. I understand the Trusted Tester certification is a required qualification for this role, and I did not want to imply otherwise. If the program is open to candidates who would pursue it before the 2027 start, I would be glad to talk about that. I am drawn to TestPros because the work supports a university-wide accessibility remediation program, which is a concrete way to make materials usable for students.",
+     "drafted": true
+    },
+    {
+     "n": 20,
+     "label": "Do you have experience with university, higher education, government, or large-scale document remediation projects? Describe the types and approximate volumes of documents previously remediated.",
+     "type": "textarea",
+     "required": true,
+     "answer": "No, I have not worked on university, higher education, government, or large-scale document remediation projects, and I cannot give document volumes. My experience is in software QA for companies including Teladoc, Allstate, Pendo, and Affirm, where I worked on large shared automation frameworks used by multiple product teams and ran regression suites as release checkpoints. That has taught me to keep quality work organized and documented across high volumes of test cases. I know this is a gap for the role, and I wanted to answer it honestly.",
+     "drafted": true
+    },
+    {
+     "n": 21,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 22,
+     "label": "Race/Ethnicity",
+     "type": "select",
+     "required": false,
+     "answer": "White, not Hispanic or Latino"
+    },
+    {
+     "n": 23,
+     "label": "Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 24,
+     "label": "Veteran status",
+     "type": "radio",
+     "required": false,
+     "answer": "I AM NOT A PROTECTED VETERAN"
+    }
+   ]
+  },
+  {
    "id": "jibe:careers.kentro.us:4687",
    "state": "posted",
    "company": "Kentro",
@@ -5110,6 +6056,103 @@
    "auto": false,
    "go": "https://join.com/companies/vexcash/16993057/apply/authentication#ds=join%3Ahttps%3A%2F%2Fjoin.com%2Fcompanies%2Fvexcash%2F16993057",
    "items": []
+  },
+  {
+   "id": "lever:cin7:325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
+   "state": "posted",
+   "company": "Cin7",
+   "title": "Business Intelligence & AI Analyst",
+   "url": "https://jobs.lever.co/cin7/325282f6-b60f-4d14-a6cc-12ce6d0f6b83/apply",
+   "salary": "$85,000 – $100,000",
+   "resume": "profile/state/pdf/lever_cin7_325282f6-b60f-4d14-a6cc-12ce6d0f6b83/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/cin7/325282f6-b60f-4d14-a6cc-12ce6d0f6b83/apply#ds=lever%3Acin7%3A325282f6-b60f-4d14-a6cc-12ce6d0f6b83",
+   "items": [
+    {
+     "n": 1,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Current location",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Do you currently require sponsorship for employment in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 7,
+     "label": "In the future, will you require sponsorship for employment in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 8,
+     "label": "What is your desired salary?",
+     "type": "textarea",
+     "required": true,
+     "answer": "$93,000"
+    },
+    {
+     "n": 9,
+     "label": "Where are you currently located?",
+     "type": "textarea",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 10,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 11,
+     "label": "Race",
+     "type": "select",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 12,
+     "label": "Veteran status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a veteran"
+    }
+   ]
   },
   {
    "id": "lever:integrabeauty:22a42263-be50-4624-b481-11dd1dc1c457",
@@ -5611,7 +6654,7 @@
    "url": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L3R5375W/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://www.careers-page.com/nanosoft-consulting/job/L3R5375W/apply#ds=manatal%3AL3R5375W",
    "items": [
     {
@@ -5652,7 +6695,7 @@
    "url": "https://www.careers-page.com/rapinno-tech-inc/job/L3W47438/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L3W47438/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://www.careers-page.com/rapinno-tech-inc/job/L3W47438/apply#ds=manatal%3AL3W47438",
    "items": [
     {
@@ -7126,6 +8169,254 @@
    ]
   },
   {
+   "id": "rippling:conceptplus:7d091707-1b69-461e-b548-5c54733b3891",
+   "state": "posted",
+   "company": "Concept Plus",
+   "title": "Sr. QA Manager",
+   "url": "https://ats.rippling.com/conceptplus/jobs/7d091707-1b69-461e-b548-5c54733b3891/apply?jobBoardSlug=conceptplus&jobId=7d091707-1b69-461e-b548-5c54733b3891&step=application",
+   "salary": "",
+   "resume": "profile/state/pdf/rippling_conceptplus_7d091707-1b69-461e-b548-5c54733b3891/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ats.rippling.com/conceptplus/jobs/7d091707-1b69-461e-b548-5c54733b3891/apply?jobBoardSlug=conceptplus&jobId=7d091707-1b69-461e-b548-5c54733b3891&step=application#ds=rippling%3Aconceptplus%3A7d091707-1b69-461e-b548-5c54733b3891",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 3,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Phone country code",
+     "type": "select",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 6,
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 7,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Current US Residency Status: please select your current residency status in the United States",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "If yes, please provide the dates of employment and the position(s) held.",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Minimum Salary:Please enter your minimum salary expectation (in USD per year)",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 11,
+     "label": "What is your current Security Clearance level?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Are you currently subject to any restrictive covenant, non-compete agreement, non-solicitation, confidentiality, or other contractual restriction with a current or previous employer that could limit, restrict, or prohibit your ability to perform the duties of the position for which you are applying?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Are you a current or former federal employee?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 15,
+     "label": "Please identify your race",
+     "type": "select",
+     "required": false,
+     "answer": "White"
+    },
+    {
+     "n": 16,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 17,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "rippling:forbes-advisor:eb2f6f3f-30d1-4f0e-9569-44ad45bc901b",
+   "state": "posted",
+   "company": "Forbes Advisor",
+   "title": "Product Testing Lead (Remote)",
+   "url": "https://ats.rippling.com/forbes-advisor/jobs/eb2f6f3f-30d1-4f0e-9569-44ad45bc901b/apply?jobBoardSlug=forbes-advisor&jobId=eb2f6f3f-30d1-4f0e-9569-44ad45bc901b&step=application",
+   "salary": "",
+   "resume": "profile/state/pdf/rippling_forbes-advisor_eb2f6f3f-30d1-4f0e-9569-44ad45bc901b/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ats.rippling.com/forbes-advisor/jobs/eb2f6f3f-30d1-4f0e-9569-44ad45bc901b/apply?jobBoardSlug=forbes-advisor&jobId=eb2f6f3f-30d1-4f0e-9569-44ad45bc901b&step=application#ds=rippling%3Aforbes-advisor%3Aeb2f6f3f-30d1-4f0e-9569-44ad45bc901b",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 3,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Phone country code",
+     "type": "select",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 6,
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 7,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Are you 18 years or older?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 9,
+     "label": "Have you worked for Forbes Advisor before?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Are you authorized to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 11,
+     "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 12,
+     "label": "Where do you currently reside?",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 13,
+     "label": "month",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "day",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "year",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Preferred PronounsWhat gender pronouns do you prefer?",
+     "type": "text",
+     "required": false,
+     "answer": "Female"
+    }
+   ]
+  },
+  {
    "id": "rippling:hunterstrategy:1f931463-9efb-4924-85d5-6f64f62081ae",
    "state": "posted",
    "company": "Hunter Strategy",
@@ -7298,6 +8589,135 @@
     },
     {
      "n": 11,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "rippling:shift:3cb5209a-19e2-497d-b527-5223fec5e3cb",
+   "state": "posted",
+   "company": "SH/FT",
+   "title": "QA Specialist - Dynamic Email",
+   "url": "https://ats.rippling.com/shift/jobs/3cb5209a-19e2-497d-b527-5223fec5e3cb/apply?jobBoardSlug=shift&jobId=3cb5209a-19e2-497d-b527-5223fec5e3cb&step=application",
+   "salary": "$60,000 – $72,000",
+   "resume": "profile/state/pdf/rippling_shift_3cb5209a-19e2-497d-b527-5223fec5e3cb/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ats.rippling.com/shift/jobs/3cb5209a-19e2-497d-b527-5223fec5e3cb/apply?jobBoardSlug=shift&jobId=3cb5209a-19e2-497d-b527-5223fec5e3cb&step=application#ds=rippling%3Ashift%3A3cb5209a-19e2-497d-b527-5223fec5e3cb",
+   "items": [
+    {
+     "n": 1,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 3,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Phone country code",
+     "type": "select",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 6,
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 7,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "LinkedIn Link",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 9,
+     "label": "Will you now or in the future require visa sponsorship or C2C?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 10,
+     "label": "What are your compensation expectations for this position? Please provide a range.",
+     "type": "text",
+     "required": true,
+     "answer": "$66,000"
+    },
+    {
+     "n": 11,
+     "label": "month",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "day",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "year",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 15,
+     "label": "Please identify your race",
+     "type": "select",
+     "required": false,
+     "answer": "White"
+    },
+    {
+     "n": 16,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 17,
      "label": "Veteran Status",
      "type": "select",
      "required": false,
@@ -7565,6 +8985,18 @@
    "items": []
   },
   {
+   "id": "talentbrew:careers.unitedhealthgroup.com:100488854368",
+   "state": "posted",
+   "company": "UnitedHealth Group",
+   "title": "EPIC Tapestry Systems Quality Analyst - Remote",
+   "url": "https://careers.unitedhealthgroup.com/job/eden-prairie/epic-tapestry-systems-quality-analyst-remote/34088/100488854368",
+   "salary": "$72,800 – $130,000",
+   "resume": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_100488854368/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.unitedhealthgroup.com/job/eden-prairie/epic-tapestry-systems-quality-analyst-remote/34088/100488854368#ds=talentbrew%3Acareers.unitedhealthgroup.com%3A100488854368",
+   "items": []
+  },
+  {
    "id": "taleo:5541",
    "state": "posted",
    "company": "GATEWAYVENT",
@@ -7716,6 +9148,106 @@
      "label": "Required.I hereby authorize [Company Name] to process my personal data included in my job application for recruitment purposes, in accordance with the General Data Protection Regulation (EU) 2016/679.",
      "type": "checkbox",
      "required": true
+    }
+   ]
+  },
+  {
+   "id": "workable:bask-health-1:18C0A53BDE",
+   "state": "posted",
+   "company": "Bask Health",
+   "title": "AI Evaluation Engineer",
+   "url": "https://apply.workable.com/bask-health-1/j/18C0A53BDE/apply/",
+   "salary": "",
+   "resume": "profile/state/pdf/workable_bask-health-1_18C0A53BDE/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://apply.workable.com/bask-health-1/j/18C0A53BDE/apply/#ds=workable%3Abask-health-1%3A18C0A53BDE",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": false,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "What are your salary expectations? Please include the amount and currency",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 8,
+     "label": "Please provide a link to your LinkedIn profile, if available",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 9,
+     "label": "Please leave your GitHub or portfolio link if you have one",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Cover letter",
+     "type": "file",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Do you have at least 3 years of professional experience in software engineering, AI engineering, test automation, quality engineering, or a related technical field?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Have you built automated evaluation frameworks, test suites, or validation tools for AI-powered applications, large language models, or production software systems?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Will you now or in the future require visa sponsorship?",
+     "type": "radio",
+     "required": true,
+     "answer": "NO"
     }
    ]
   },
