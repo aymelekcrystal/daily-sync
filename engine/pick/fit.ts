@@ -112,7 +112,7 @@ export function fitPrompt(background: string, t: Taste, cs: FitCandidate[]): str
     "- it requires an ACTIVE security clearance now (Secret, Top Secret, TS/SCI). She is a US citizen without a clearance: citizenship, Public Trust or 'able to obtain a clearance' are fine;",
     "- the required minimum is 10 or more years (she has 7+; 8 or 9 years is fine);",
     "- the job is outside the United States: an office in another country, or remote but tied to another country or to European/Asian working hours. 'Remote worldwide' and US + Canada are fine;",
-    "- it is remote only for residents of named US states and North Carolina is not among them (e.g. 'work from home from Florida');",
+    "- the posting's text says applicants must live in named US states and North Carolina is not among them (e.g. 'work from home from Florida'). A location label alone ('Remote, Wisconsin', 'GA - Remote') is not such a rule, and a hybrid or on-site office in another US state is fine: she can relocate;",
     "- it requires a language other than English (e.g. 'Languages: Russian and English', bilingual French);",
     "- it clearly matches the kind of postings she skipped.",
     "Decide only from what the posting says, and read all of it: a requirement counts wherever it stands, also under '(other lines of the posting)'.",
