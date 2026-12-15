@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
   "ats": "ukg",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:22:53.433Z",
+   "note": "3 model calls"
   }
  ],
  "fit": {
@@ -34,133 +39,13 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "ARUP Laboratories",
-  "title": "IT Software QA Analyst II",
-  "domain": "clinical and anatomic pathology laboratory software",
-  "tools": [],
-  "must": [
-   "system integration testing",
-   "test plans and procedures",
-   "non-functional test cases",
-   "test methodologies",
-   "test cases and scripts",
-   "defect reports",
-   "test documentation"
-  ],
-  "nice": [],
-  "requirements": [
-   "Test ARUP developed and off the shelf applications using existing operating systems and hardware configurations",
-   "Test software using appropriate test methodologies",
-   "Create test cases and scripts",
-   "Identify and report defects",
-   "Determine testing priorities and identify quality risks",
-   "Provides Production support, resolving questions and issues",
-   "Develop and maintain appropriate test documentation for regulatory compliance",
-   "Other duties as assigned",
-   "Requires moderate IT skills with a moderate level of proficiency.",
-   "Stooping: Bending body downward and forward by bending spine at the waist.",
-   "Reaching: Extending hand(s) and arm(s) in any direction.",
-   "Mobility: The person in this position needs to occasionally move between work sites and inside the office to access file cabinets, office machinery, etc.",
-   "PPE: Biohazard laboratory environment that requires use of personal protective equipment in accordance with CDC and OSHA regulations and company policies.",
-   "ARUP Policies and Procedures: To conduct self in compliance with all ARUP Policies and Procedures.",
-   "Sedentary Work: Exerting up to 10 pounds of force occasionally and/or negligible amount of force frequently or constantly to lift, carry, push, pull or otherwise move objects, including the human body.",
-   "Fine Motor Control: Picking, pinching, typing or otherwise working, primarily with fingers rather than with the whole hand as in handling.",
-   "Vision: Having close, far, and peripheral visual acuity to perform a variety of tasks such as make general observations of depth and distance.",
-   "Continuing Education: Continual assessment of current literature and best practices."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Software testing methods",
-    "terms": [
-     "test methodologies",
-     "system integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test cases and scripts",
-    "terms": [
-     "test cases and scripts",
-     "non-functional test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and procedures",
-    "terms": [
-     "test plans and procedures"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect identification and reporting",
-    "terms": [
-     "Identify and report defects",
-     "defect reports"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regulatory test documentation",
-    "terms": [
-     "test documentation",
-     "regulatory compliance"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing of ARUP and off the shelf applications",
-    "terms": [
-     "Test ARUP developed",
-     "off the shelf applications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testing priorities and quality risks",
-    "terms": [
-     "Determine testing priorities",
-     "quality risks"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Production support",
-    "terms": [
-     "Production support"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Specification and quality analysis",
-    "terms": [
-     "design specifications",
-     "quality standards",
-     "best practices"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test progress reporting",
-    "terms": [
-     "test progress and test results"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Test ARUP developed and off the shelf applications",
-   "Develop, implement, and maintain test plans and procedures for system integration testing",
-   "Test software using appropriate test methodologies",
-   "Create test cases and scripts",
-   "Develop and maintain appropriate test documentation for regulatory compliance",
-   "Identify and report defects",
-   "Create defect reports and maintain records of test progress and test results",
-   "Determine testing priorities and identify quality risks",
-   "Provides Production support, resolving questions and issues"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ukg_recruiting2_ultipro_com_ARU1000ARUP_62cc791d-612e-42e6-909f-0de27efe2038_c38d3105-d53a-4076-8106-bdbb1a6c3f1b/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Testing of ARUP and off the shelf applications (key words, natural wording allowed: Test ARUP developed, off the shelf applications), described as real QA work in your own words",
+   "posting items not shown: Testing of ARUP and off the shelf applications"
   ]
- },
- "needsFull": true
+ }
 }

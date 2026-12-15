@@ -1,6 +1,6 @@
 {
  "id": "workday:cambiahealth|wd504|external:Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:cambiahealth|wd504|external:Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:24:54.289Z",
+   "note": "3 model calls"
   }
  ],
  "fit": {
@@ -34,155 +39,13 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "Cambiahealth",
-  "title": "Software Quality Engineer I - II (Facets Application Services)",
-  "domain": "health care software quality assurance",
-  "tools": [
-   "Facets",
-   "Java",
-   "Ruby",
-   "Python",
-   "C#"
-  ],
-  "must": [
-   "automated testing",
-   "TDD/ATDD",
-   "Continuous Integration",
-   "Design for Testability",
-   "Software Stability",
-   "code coverage",
-   "static analysis",
-   "software reliability",
-   "automated test maintenance",
-   "Java",
-   "Ruby",
-   "Python",
-   "C#"
-  ],
-  "nice": [],
-  "requirements": [
-   "The Software Quality Engineer I would have a BA/BS degree in computer science or related field and relevant experience in one programming language, such as Java, Ruby, Python or C# or equivalent combination of education and experience.",
-   "The Software Quality Engineer II would have a BA/BS degree in computer science or related field and 3 years of experience performing software quality and testing throughout product development, deployment and maintenance and 1 year of experience writing, running and automating tests; or equivalent combination of education and experience.",
-   "Demonstrated proficiency in at least one programming language, such as Java, Ruby, Python or C#.",
-   "Demonstrated experience with web, mobile and database application technologies, automated testing and tools.",
-   "Extensive experience with web, mobile and database application technologies, automated testing, frameworks and tools.",
-   "Demonstrated experience with TDD/ATDD, Continuous Integration, Design for Testability, and Software Stability.",
-   "Demonstrated experience with one or more: software reliability, automated test maintenance, static analysis, or code coverage.",
-   "Demonstrated ability to apply appropriate industry-standard processes and practices to prevent and detect defects throughout the software development lifecycle.",
-   "Demonstrated ability to select appropriate industry-standard processes and practices to prevent and detect defects throughout the software development lifecycle.",
-   "Demonstrated ability to utilize metrics and understand processes related to effective quality assurance and testing progress.",
-   "Demonstrated ability to work across project teams to leverage existing knowledge, technologies and solutions.",
-   "Ability to work independently, raise issues and take corrective action.",
-   "Ability to communicate effectively with technical and non-technical project team members.",
-   "Ability to react quickly and remain productive in a fast-paced work environment.",
-   "Ability to learn, apply and follow company best practices."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Automated test development",
-    "terms": [
-     "automate",
-     "system-level tests"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case writing",
-    "terms": [
-     "test cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect reporting and verification",
-    "terms": [
-     "submit defects",
-     "verify fixes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression testing",
-    "terms": [
-     "regression testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Testability and coverage",
-    "terms": [
-     "testability",
-     "test coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Continuous Integration and TDD/ATDD",
-    "terms": [
-     "Continuous Integration",
-     "TDD/ATDD"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect prevention and detection",
-    "terms": [
-     "prevent and detect defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans",
-    "terms": [
-     "test plans"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements and code review",
-    "terms": [
-     "Review user stories",
-     "code and tests"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Metrics-driven quality",
-    "terms": [
-     "Use metrics",
-     "testing progress"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Agile delivery",
-    "terms": [
-     "agile practices",
-     "scrum team"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test stability mentoring",
-    "terms": [
-     "mentor team members",
-     "automated test stability"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Develop, automate and execute unit, component and system-level tests",
-   "write automated and manual test cases",
-   "Report test results, submit defects, verify fixes",
-   "Ensure software testability, test coverage and maintainability",
-   "Review user stories, acceptance criteria, specifications, software designs, code and tests",
-   "Participate on project scrum team and defect triage team",
-   "Use metrics to drive process effectiveness",
-   "mentor team members on achieving required coverage"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_cambiahealth_wd504_external_Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary does not reflect what the posting asks for, bring in: TDD",
+   "summary reads like a cover letter (\"I\")"
   ]
- },
- "needsFull": true
+ }
 }

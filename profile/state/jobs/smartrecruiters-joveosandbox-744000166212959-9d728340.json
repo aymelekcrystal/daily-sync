@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:joveosandbox:744000166212959",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:joveosandbox:744000166212959",
   "ats": "smartrecruiters",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:23:00.333Z",
+   "note": "3 model calls"
   }
  ],
  "fit": {
@@ -34,83 +39,12 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "Joveo Sandbox",
-  "title": "CDC Test QA Engineer Sandbox 1209",
-  "domain": "ATS integrations",
-  "tools": [
-   "TypeScript",
-   "SQL",
-   "Kafka"
-  ],
-  "must": [
-   "TypeScript",
-   "SQL",
-   "API testing",
-   "QA automation"
-  ],
-  "nice": [],
-  "requirements": [
-   "Strong TypeScript, SQL and API testing.",
-   "3+ years in QA automation."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test automation ownership",
-    "terms": [
-     "test automation",
-     "ATS integrations"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "API contract tests",
-    "terms": [
-     "API contract tests",
-     "API testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Kafka event checks",
-    "terms": [
-     "Kafka event checks",
-     "Kafka"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "End to end sandbox runs",
-    "terms": [
-     "end to end sandbox runs"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Core stack proficiency",
-    "terms": [
-     "TypeScript",
-     "SQL"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "QA automation experience",
-    "terms": [
-     "QA automation"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Own test automation",
-   "ATS integrations",
-   "API contract tests",
-   "Kafka event checks",
-   "end to end sandbox runs",
-   "Strong TypeScript, SQL and API testing"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/smartrecruiters_joveosandbox_744000166212959/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Created repeatable data sets for insurance policy records, s...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

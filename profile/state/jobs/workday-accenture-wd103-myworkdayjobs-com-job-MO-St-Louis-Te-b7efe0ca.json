@@ -1,6 +1,6 @@
 {
  "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:25:19.473Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -34,137 +39,14 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "Accenture",
-  "title": "Test Automation Engineer 6609947",
-  "domain": "quality engineering and test automation",
-  "tools": [
-   "Selenium",
-   "Playwright",
-   "Cypress"
-  ],
-  "must": [
-   "UI and API automation",
-   "Selenium",
-   "Playwright",
-   "Cypress",
-   "Functional and E2E testing",
-   "regression automation",
-   "Agile delivery",
-   "defect management",
-   "Document PDF testing",
-   "CI/CD pipelines",
-   "defect analysis",
-   "physical print validation"
-  ],
-  "nice": [
-   "Technical Test Execution",
-   "System Defect Management"
-  ],
-  "requirements": [
-   "Minimum of 3 years of Functional and E2E testing experience",
-   "Minimum of 3 years of UI API automation using Selenium Playwright Cypress REST API tools or equivalent experience",
-   "Minimum of 3 years of Agile delivery and defect management experience",
-   "Minimum of 3 years of Document PDF testing experience",
-   "High School Diploma or GED",
-   "Strong communication and cross team coordination experience",
-   "Expert proficiency in Technical Test Execution",
-   "Expert proficiency in System Defect Management",
-   "THIS IS AN ONSITE, 5 DAYS A WEEK, ROLE AT THE CLIENT SITE IN ST. LOUIS, MO. ANY OUT OF AREA CANDIDATES SELECTED FOR THIS ROLE WILL BE EXPECTED TO RELOCATE TO ST. LOUIS PRIOR TO JOINING ACCENTURE.",
-   "Applicants for employment in the US must have work authorization that does not now or in the future require sponsorship of a visa for employment authorization in the United States."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "UI and API automation",
-    "terms": [
-     "UI and API automation",
-     "Selenium",
-     "Playwright"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, integration, regression and E2E testing",
-    "terms": [
-     "Functional and E2E testing",
-     "regression automation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression automation coverage",
-    "terms": [
-     "regression automation coverage"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Document PDF and print validation",
-    "terms": [
-     "Document PDF testing",
-     "physical print validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD pipeline test execution",
-    "terms": [
-     "CI/CD pipelines",
-     "automated test execution"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect analysis and retesting",
-    "terms": [
-     "defect analysis",
-     "retesting"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile delivery and defect management",
-    "terms": [
-     "Agile delivery",
-     "defect management"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test data and environment readiness",
-    "terms": [
-     "test data",
-     "environment readiness"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Coordination with development QE teams",
-    "terms": [
-     "development QE teams"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Technical test execution and system defect management",
-    "terms": [
-     "Technical Test Execution",
-     "System Defect Management"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Functional integration regression and E2E testing",
-   "Develop and maintain UI and API automation using Selenium Playwright, Cypress, REST API tools or equivalent",
-   "Document PDF and physical print validation",
-   "Defect analysis retesting and coordination with development QE teams",
-   "Support automated test execution through CI/CD pipelines",
-   "Agile delivery and defect management",
-   "Identify opportunities to increase, regression automation coverage",
-   "Support test data and environment readiness"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_accenture_wd103_myworkdayjobs_com_job_MO---St-Louis_Test-Automation-Engineer-6609947_14934586/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test generated PDF documents such as visit summaries, prescr...\" opens with \"test\" like another bullet in the same job",
+   "Teladoc: \"Evaluate responses from an AI symptom checker feature agains...\" does not relate to the posting",
+   "Allstate: \"Drafted page object and step definition code with GitHub Cop...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.publicisgroupe.com:184077",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:careers.publicisgroupe.com:184077",
   "ats": "jibe",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:23:54.706Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -35,157 +40,14 @@
   "v": 2,
   "unsure": true
  },
- "analysis": {
-  "company": "Publicis Groupe Holdings B.V",
-  "title": "Data QA Analyst",
-  "domain": "TotalSource Plus (TSP) demographic and lifestyle data products",
-  "tools": [
-   "Jira",
-   "SQL",
-   "Excel",
-   "Databricks",
-   "Hadoop",
-   "ETL tools",
-   "HIVE",
-   "Impala",
-   "AWS",
-   "MWAA",
-   "Airflow",
-   "Kanban",
-   "Scrum"
-  ],
-  "must": [
-   "Databricks",
-   "Hadoop",
-   "ETL tools",
-   "SQL",
-   "Excel",
-   "Jira",
-   "data comparisons"
-  ],
-  "nice": [
-   "HIVE",
-   "Impala",
-   "AWS",
-   "MWAA",
-   "Airflow",
-   "Agile experience"
-  ],
-  "requirements": [
-   "Prior experience leveraging Hadoop/Databricks and ETL tools for project tasks in an enterprise environment.",
-   "1–3 years of experience in a technical data or marketing environment.",
-   "BS in Computer Science or related technical discipline or equivalent practical experience.",
-   "Detail oriented and highly observant, with excellent organization and time management skills.",
-   "Highly effective communicator for both technical and non-technical audiences.",
-   "Analytical and curious mind with interest in interpreting data Enthusiastic about helping to deliver high-quality applications, and love to break things and track down bugs.",
-   "Ability to produce results amid multiple shifting/competing priorities.",
-   "Self-starter who will be able to work independently.",
-   "Passion for self-improvement and continual learning Agile experience a plus (Kanban, Scrum, etc.) Performs effectively both collaboratively and independently.",
-   "Exposure to modern data tools and frameworks such as Hadoop/HIVE/Impala, Databricks, and AWS/MWAA Airflow (a plus).",
-   "Familiarity with the internet/digital advertising ecosystem is a plus.",
-   "Demonstrates strong interpersonal and relationship-building skills.",
-   "Takes ownership of problems from identification through resolution.",
-   "Invested in team success and shared outcomes.",
-   "Motivated to build a long-term career with a growing organization."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Jira user stories and testing",
-    "terms": [
-     "Jira User Stories",
-     "testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Data comparisons across TSP releases",
-    "terms": [
-     "data comparisons",
-     "ETL tools"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Anomaly research and reporting",
-    "terms": [
-     "anomalies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Hadoop/Databricks ETL experience",
-    "terms": [
-     "Hadoop/Databricks",
-     "ETL tools"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Monitoring and trending of data attributes",
-    "terms": [
-     "Monitoring and trending",
-     "data attributes"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Data business rules",
-    "terms": [
-     "data business rules"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Collaboration with Development Team",
-    "terms": [
-     "Development Team"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Collaboration with Product Management Team",
-    "terms": [
-     "Product Management Team"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Source data processing",
-    "terms": [
-     "Source Prep Team",
-     "billions of records"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Stakeholder communication",
-    "terms": [
-     "Communicate issues to stakeholders"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Agile experience",
-    "terms": [
-     "Agile experience",
-     "Kanban",
-     "Scrum"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Writing and testing Jira User Stories related to TSP data enhancements for each release cycle",
-   "Performing data comparisons between different TSP releases",
-   "Researching and reporting anomalies within the TSP data",
-   "Monitoring and trending of data attributes",
-   "Defining and updating data business rules",
-   "Collaborating with the Development Team that is responsible for code improvements for data changes",
-   "Collaborating with the Product Management Team that is responsible for overall data and product strategy",
-   "Working with the Source Prep Team that is responsible for processing data/transactions",
-   "Communicate issues to stakeholders effectively and in a timely fashion"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_careers_publicisgroupe_com_184077/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Apply AI powered self healing to Playwright and TypeScript t...\" does not relate to the posting",
+   "Pendo: \"Wrote SQL queries for Snowflake and Oracle data sets to comp...\" \"sql\" already appears in two other bullets",
+   "summary does not reflect what the posting asks for, bring in: SQL"
   ]
- },
- "needsFull": true
+ }
 }

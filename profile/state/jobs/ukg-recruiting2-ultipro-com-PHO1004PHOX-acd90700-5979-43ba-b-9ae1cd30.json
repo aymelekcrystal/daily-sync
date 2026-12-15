@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting2.ultipro.com|PHO1004PHOX|acd90700-5979-43ba-b9f1-2d34847188e0:f89a7409-e19e-441a-97c6-458294a2a35e",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ukg:recruiting2.ultipro.com|PHO1004PHOX|acd90700-5979-43ba-b9f1-2d34847188e0:f89a7409-e19e-441a-97c6-458294a2a35e",
   "ats": "ukg",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:23:29.839Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -34,217 +39,10 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "Pho1004Phox",
-  "title": "Software Test- Automation Engineer- Modeling & Simulation",
-  "domain": "military modeling, simulation, and virtual training systems",
-  "tools": [
-   "Python",
-   "C++",
-   "C#",
-   "GDScript",
-   "Unreal Blueprints",
-   "VBS scripting",
-   "Unreal Engine",
-   "Unity",
-   "Godot",
-   "Virtual Battlespace (VBS)",
-   "Army Reconfigurable Virtual Collective Trainer (RVCT)",
-   "Synthetic Training Environment (STE)",
-   "pytest",
-   "Robot Framework",
-   "Google Test",
-   "UFT",
-   "QF-Test",
-   "Playwright",
-   "Xray",
-   "Jira",
-   "Jenkins",
-   "GitLab CI/CD",
-   "Git",
-   "DIS",
-   "HLA",
-   "OpenXR"
-  ],
-  "must": [
-   "Python",
-   "C++",
-   "C#",
-   "software integration testing",
-   "regression testing",
-   "automated software test frameworks",
-   "system-level verification",
-   "defect management",
-   "APIs",
-   "network communications",
-   "Git",
-   "CI/CD pipelines"
-  ],
-  "nice": [
-   "Unreal Engine",
-   "Unity",
-   "Godot",
-   "Virtual Battlespace (VBS)",
-   "GDScript",
-   "Unreal Blueprints",
-   "VBS scripting",
-   "Conformance Test Suites (CTS)",
-   "Hardware-in-the-Loop (HIL) testing",
-   "performance and scalability testing",
-   "DIS",
-   "HLA",
-   "OpenXR",
-   "pytest",
-   "Robot Framework",
-   "Google Test",
-   "UFT",
-   "QF-Test",
-   "Playwright",
-   "Xray",
-   "Jira",
-   "Jenkins",
-   "GitLab CI/CD",
-   "requirements traceability",
-   "test management platforms"
-  ],
-  "requirements": [
-   "Bachelor's degree in Computer Science, Software Engineering, Computer Engineering, or a related technical field, or equivalent combination of education and relevant experience.",
-   "Minimum of 5 years of relevant software testing, automated test development, or systems integration experience.",
-   "Demonstrated experience designing, developing, and maintaining automated software test frameworks and scripts using Python, C++, C#, or equivalent programming languages.",
-   "Experience with software integration testing, regression testing, system-level verification, and defect management.",
-   "Familiarity with software interfaces, APIs, network communications, and distributed software architectures.",
-   "Strong analytical, troubleshooting, and communication skills, with the ability to collaborate across multidisciplinary engineering teams.",
-   "Experience with the Army Reconfigurable Virtual Collective Trainer (RVCT), Synthetic Training Environment (STE), or comparable military virtual training and simulation systems.",
-   "Experience testing or integrating simulation applications developed using Unreal Engine, Unity, Godot, Virtual Battlespace (VBS), image generators, or comparable real-time simulation and visualization technologies.",
-   "Experience developing or executing automated Conformance Test Suites (CTS), interface validation tools, or simulation interoperability test frameworks.",
-   "Experience testing immersive Virtual Reality (VR) and Augmented Reality (AR) training systems, including head-mounted displays, motion tracking, user interactions, visual fidelity, and real-time rendering performance.",
-   "Experience with Hardware-in-the-Loop (HIL) testing, including integration and validation of physical simulator controls, displays, tracking systems, and hardware interfaces within virtual training environments.",
-   "Experience with distributed simulation architectures, message-based interfaces, simulation interoperability standards such as DIS or HLA, and immersive technology standards such as OpenXR.",
-   "Experience developing and executing automated tests using frameworks and tools such as pytest, Robot Framework, Google Test, UFT, QF-Test, Playwright, or equivalent technologies, and familiarity with test management platforms such as Xray, Jira, or similar solutions.",
-   "Experience with performance and scalability testing, including frame rates, latency, rendering performance, and large-scale simulation environments.",
-   "Experience integrating automated test execution, results reporting, requirements traceability, and defect management into CI/CD pipelines using Jenkins, GitLab CI/CD, or equivalent DevSecOps platforms.",
-   "Strong understanding of software test engineering, automated test development, and verification and validation methodologies.",
-   "Knowledge of Python, C++, C#, and familiarity with simulation-specific scripting languages such as GDScript, Unreal Blueprints, or VBS scripting.",
-   "Understanding of real-time simulation engines, image generators, VR/AR technologies, rendering pipelines, distributed simulation architectures, APIs, and software interface validation.",
-   "Experience with automated functional, regression, integration, conformance, and performance testing.",
-   "Familiarity with Git, CI/CD pipelines, defect tracking tools, and Agile software development practices.",
-   "Strong analytical, technical troubleshooting, documentation, and communication skills."
-  ],
-  "alternatives": [
-   [
-    "Python",
-    "C++",
-    "C#"
-   ],
-   [
-    "Jenkins",
-    "GitLab CI/CD"
-   ],
-   [
-    "Unreal Engine",
-    "Unity",
-    "Godot",
-    "Virtual Battlespace (VBS)"
-   ],
-   [
-    "Army Reconfigurable Virtual Collective Trainer (RVCT)",
-    "Synthetic Training Environment (STE)"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Automated test scripts and frameworks",
-    "terms": [
-     "automated test frameworks",
-     "automated test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated conformance testing",
-    "terms": [
-     "automated conformance testing",
-     "software interfaces"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression and integration testing",
-    "terms": [
-     "regression testing",
-     "software integration testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance and scalability testing",
-    "terms": [
-     "performance and scalability tests",
-     "frame rates",
-     "latency"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD pipeline integration",
-    "terms": [
-     "CI/CD pipelines",
-     "continuous integration"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect documentation and analysis",
-    "terms": [
-     "document defects",
-     "defect management"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Distributed simulation and VR/AR testing",
-    "terms": [
-     "distributed simulation environments",
-     "immersive VR/AR technologies"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Simulation engine test experience",
-    "terms": [
-     "Unreal Engine",
-     "Unity",
-     "Godot"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Hardware-in-the-Loop testing",
-    "terms": [
-     "Hardware-in-the-Loop (HIL) testing",
-     "hardware interfaces"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test management and traceability",
-    "terms": [
-     "test management platforms",
-     "requirements traceability"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, maintain, and execute automated test scripts, frameworks, and procedures",
-   "Develop and execute automated conformance testing",
-   "Develop and execute automated integration, interoperability, and performance tests",
-   "Develop and execute performance and scalability tests",
-   "Integrate automated testing into CI/CD pipelines",
-   "Analyze test results, document defects, troubleshoot system issues",
-   "Develop repeatable automated test scenarios",
-   "Collaborate with software engineering and DevSecOps teams"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ukg_recruiting2_ultipro_com_PHO1004PHOX_acd90700-5979-43ba-b9f1-2d34847188e0_f89a7409-e19e-441a-97c6-458294a2a35e/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workable:tomorrow-hire:F2BAE4D573",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "workable:tomorrow-hire:F2BAE4D573",
   "ats": "workable",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T14:22:25.001Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -209,5 +214,13 @@
    "Manage multiple testing projects within design specifications and budget constraints"
   ]
  },
- "needsFull": true
+ "needsFull": true,
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/j/F2BAE4D573",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
 }

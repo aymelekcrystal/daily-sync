@@ -1,6 +1,6 @@
 {
  "id": "oracle:edyo.fa.us2.oraclecloud.com|CX:26004240",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:edyo.fa.us2.oraclecloud.com|CX:26004240",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:23:53.755Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -34,198 +39,12 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "Edyo",
-  "title": "IT Test Automation Engineer-ITTAENG",
-  "domain": "utility construction and engineering services",
-  "tools": [
-   "Playwright",
-   "Selenium",
-   "Cypress",
-   "C#",
-   "Python",
-   "JavaScript",
-   "TypeScript",
-   "Java",
-   "GitHub",
-   "GitHub Copilot",
-   "Microsoft Copilot",
-   "Claude",
-   "GitHub Actions",
-   "Azure DevOps",
-   "Jenkins"
-  ],
-  "must": [
-   "test automation",
-   "automated test frameworks",
-   "API testing",
-   "Playwright",
-   "Selenium",
-   "Cypress",
-   "GitHub",
-   "CI/CD concepts",
-   "automated testing practices",
-   "AI-assisted testing",
-   "test coverage analysis",
-   "test cases",
-   "manual testing",
-   "C#",
-   "Python",
-   "JavaScript",
-   "TypeScript",
-   "Java"
-  ],
-  "nice": [
-   "GitHub Actions",
-   "Azure DevOps",
-   "Jenkins",
-   "automation frameworks",
-   "enterprise applications",
-   "cloud-based solutions",
-   "modern application architectures",
-   "test process improvement",
-   "quality engineering best practices"
-  ],
-  "requirements": [
-   "Experience with modern test automation tools such as Playwright, Selenium, Cypress, or similar platforms",
-   "Working knowledge of API testing and automation",
-   "Proficiency in one or more programming languages such as C#, Python, JavaScript, TypeScript, or Java",
-   "Experience with source control tools such as GitHub",
-   "Understanding of CI/CD concepts and automated testing practices",
-   "Experience using AI-assisted development or testing tools such as GitHub Copilot, Microsoft Copilot, Claude, or similar technologies",
-   "4+ years of software quality assurance and testing experience",
-   "3+ years of hands-on test automation experience",
-   "Experience developing and maintaining automated test frameworks",
-   "Experience collaborating with offshore or distributed testing teams",
-   "Bachelor's degree in Computer Science, Information Technology, Engineering, or a related field, or equivalent combination of education and experience",
-   "Experience implementing automation frameworks from the ground up",
-   "Experience testing enterprise applications, APIs, and system integrations",
-   "Familiarity with GitHub Actions, Azure DevOps, Jenkins, or similar CI/CD platforms",
-   "Experience supporting cloud-based solutions and modern application architectures",
-   "Knowledge of quality engineering best practices and test process improvement methodologies",
-   "Strong problem-solving and analytical skills",
-   "A passion for automation and process improvement",
-   "The ability to balance technical implementation with practical business needs",
-   "Effective communication and collaboration skills",
-   "A proactive approach to learning and applying emerging technologies, including AI-assisted testing capabilities",
-   "The ability to influence quality outcomes across both development and testing teams"
-  ],
-  "alternatives": [
-   [
-    "GitHub Actions",
-    "Azure DevOps",
-    "Jenkins"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Automated testing frameworks",
-    "terms": [
-     "automated testing frameworks",
-     "reusable automation components"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated tests for web, APIs and integrations",
-    "terms": [
-     "web applications",
-     "APIs",
-     "system integrations"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI/CD pipeline integration",
-    "terms": [
-     "CI/CD pipelines",
-     "deployment processes"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI-assisted test generation and validation",
-    "terms": [
-     "test case generation",
-     "AI-generated test assets"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI-assisted testing standards",
-    "terms": [
-     "AI-assisted testing",
-     "standards and best practices"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test strategy and planning",
-    "terms": [
-     "test strategies",
-     "test planning"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Review of test assets",
-    "terms": [
-     "test cases",
-     "automation assets"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Risk and coverage analysis",
-    "terms": [
-     "risk assessment",
-     "test coverage analysis"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Tool evaluation",
-    "terms": [
-     "automation tools",
-     "supporting technologies"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Coding standards and framework governance",
-    "terms": [
-     "coding standards",
-     "framework governance"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Offshore team guidance",
-    "terms": [
-     "offshore testing resources"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Manual testing support",
-    "terms": [
-     "manual testing"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, and maintain scalable automated testing frameworks",
-   "Create and execute automated tests",
-   "Integrate automated testing into CI/CD pipelines and deployment processes",
-   "Validate and refine AI-generated test assets",
-   "Evaluate, recommend, and implement automation tools, frameworks, and supporting technologies",
-   "Collaborate with QA leadership to develop test strategies",
-   "Review test cases, test scenarios, and automation assets developed by offshore and onshore team members",
-   "Provide technical guidance and support to offshore testing resources",
-   "Support risk assessment and test coverage analysis activities",
-   "Develop coding standards, automation practices, and framework governance guidelines"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_edyo_fa_us2_oraclecloud_com_CX_26004240/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "must have tools not in a Pendo bullet: GitHub"
   ]
- },
- "needsFull": true
+ }
 }

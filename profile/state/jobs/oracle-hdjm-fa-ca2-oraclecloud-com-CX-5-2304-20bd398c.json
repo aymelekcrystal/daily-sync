@@ -1,6 +1,6 @@
 {
  "id": "oracle:hdjm.fa.ca2.oraclecloud.com|CX_5:2304",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:hdjm.fa.ca2.oraclecloud.com|CX_5:2304",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:23:59.809Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -34,157 +39,12 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
  },
- "analysis": {
-  "company": "URUS Group",
-  "title": "QA Engineer",
-  "domain": "dairy industry software",
-  "tools": [
-   "Flex",
-   "SQL",
-   "TestRail",
-   "Jira",
-   "Confluence"
-  ],
-  "must": [
-   "functional testing",
-   "regression testing",
-   "exploratory testing",
-   "test plans",
-   "test cases",
-   "test scripts",
-   "SQL",
-   "TestRail",
-   "manual testing",
-   "smoke testing",
-   "user acceptance testing",
-   "web and/or mobile applications"
-  ],
-  "nice": [
-   "test automation",
-   "Jira",
-   "Confluence",
-   "performance or security testing",
-   "AI-enabled testing tools"
-  ],
-  "requirements": [
-   "Strong professional experience in software quality assurance, ideally including several years of hands-on manual testing.",
-   "Experience developing and executing test plans, test cases, and test scripts.",
-   "Hands-on experience with functional, regression, and exploratory testing.",
-   "Working knowledge of SQL for investigating issues and validating application data.",
-   "Experience testing web and/or mobile applications.",
-   "Familiarity with TestRail or comparable test management tools.",
-   "Experience working in an Agile/Scrum development environment.",
-   "Strong communication, problem-solving, and organizational skills, with the ability to manage priorities and take ownership of deliverables."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Quality ownership across lifecycle",
-    "terms": [
-     "quality throughout the development lifecycle"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans, cases and scripts",
-    "terms": [
-     "test plans",
-     "test cases",
-     "test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, regression and exploratory testing",
-    "terms": [
-     "functional",
-     "regression",
-     "exploratory testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect investigation",
-    "terms": [
-     "troubleshoot defects",
-     "documenting findings"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "User acceptance testing and release validation",
-    "terms": [
-     "user acceptance testing",
-     "validate application releases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "SQL data validation",
-    "terms": [
-     "SQL",
-     "validating application data"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Web and mobile application testing",
-    "terms": [
-     "web and/or mobile applications"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile/Scrum experience",
-    "terms": [
-     "Agile/Scrum development environment"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test management tools",
-    "terms": [
-     "TestRail",
-     "test management tools"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automation and testing improvement",
-    "terms": [
-     "automation",
-     "better tools",
-     "AI-enabled testing"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Quality metrics and outcomes",
-    "terms": [
-     "quality metrics",
-     "testing outcomes"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Developer and stakeholder collaboration",
-    "terms": [
-     "collaborating with developers",
-     "product stakeholders"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Own quality throughout the development lifecycle",
-   "Design and execute test plans, cases, and scripts",
-   "Investigate and troubleshoot defects",
-   "Coordinate user acceptance testing",
-   "Use SQL to investigate issues and validate data",
-   "Build expertise across our applications",
-   "Improve testing practices",
-   "Track quality metrics and testing outcomes"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_hdjm_fa_ca2_oraclecloud_com_CX_5_2304/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"test plans test cases and\"), say it in her own words"
   ]
- },
- "needsFull": true
+ }
 }
