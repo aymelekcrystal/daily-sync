@@ -3,7 +3,7 @@
  * account before the form. We use the application Gmail and ONE shared password (secret ACCOUNT_PASSWORD, which
  * she knows), verify the email through IMAP (mail/verify.ts, phishing guarded), and remember which sites already
  * have an account (profile/state/accounts.json, no passwords in it). Never: social sign-in, bot traps, guessing.
- * Paths learned from read-only recon (scripts/account-recon.ts, 2026-12-09).
+ * Paths learned from read-only recon (a one-time script, 2026-12-09; in git history).
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

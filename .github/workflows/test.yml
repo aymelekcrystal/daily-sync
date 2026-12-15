@@ -3,13 +3,17 @@ on:
   # pull requests only: a push to the work branch and the merge to main used to run the same checks twice,
   # and state commits (runs, her Chrome saving answers) must never spend Actions minutes
   pull_request:
-    paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json"]
+    paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json", "**/*.md", "docs/**"]
 permissions:
   contents: read
+# a newer push to the same pull request makes the older check pointless: stop it
+concurrency:
+  group: test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 6 # about two minutes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
