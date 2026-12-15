@@ -1,0 +1,42 @@
+{
+ "id": "ashby:rivianvw.tech:05be8faa-9d0d-428f-aa10-cd914e33b9b1",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:rivianvw.tech:05be8faa-9d0d-428f-aa10-cd914e33b9b1",
+  "ats": "ashby",
+  "board": "ashby/rivianvw.tech",
+  "title": "Senior Software Quality Engineer",
+  "company": "Rivianvw.Tech",
+  "location": "Irvine, California",
+  "url": "https://jobs.ashbyhq.com/rivianvw.tech/05be8faa-9d0d-428f-aa10-cd914e33b9b1",
+  "posted": "2026-12-01T00:24:39+00:00",
+  "first_seen": "2026-12-12T18:00:00+00:00",
+  "salary": "$135.1K - $185.5K",
+  "kind": "move",
+  "why": "Relocation: office in Irvine, California",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Us\nRivian and Volkswagen Group Technologies is a joint venture between two industry leaders with a clear vision for automotive’s next chapter. From operating systems to zonal controllers to cloud and connectivity solutions, we’re addressing the challenges of electric vehicles through technology that will set the standards for software-defined vehicles around the world.\nThe road to the future is uncharted. By combining our expertise across connectivity, AI, security and more, we’ll map a new way forward. Working together, we’ll create a future that’s more connected, more intelligent, more sustainable for everyone.\n## Role Summary\nAs a Senior Software Quality Engineer on the Software Quality team, you'll shape our code quality approach across our vehicle software, from Android- and Linux-based infotainment and connected platforms to RTOS-based embedded controllers. You'll work with domain teams to set the code quality bar, build it into CI/CD, and make sure our quality measures reflect how well the software is actually built and tested.\n## Responsibilities\n• Own code coverage product-wide as part of our code quality approach. Work with cross-functional domain teams to set coverage targets by software type and criticality, and own whether builds meet them.\n• Define the coverage standard, including statement, line, branch, thresholds for new and changed code.\n• Define and instrument coverage in CI/CD for Kotlin, Java, C++, Go, Rust, and C, from Android framework and app code and Linux services to embedded code, combining host-based, on-device, and on-target results across unit and integration test levels.\n• Decide which coverage gates block a merge and which only warn, and keep the pipeline fast enough that developers keep using it.\n• Use coverage data to find untested logic and gaps in test effectiveness, and work with development teams on fixes that fit how they build.\n• Partner with the static analysis and coding guidelines owner so coverage and static analysis form one code quality bar, aligned with the industry coding standards our teams follow.\n• Set the direction for AI-assisted coverage gap analysis and test suggestions, with human review of the output.\n• Own coverage metrics end to end: definition, data sources, and a plain-language story for domain teams, leadership, and VW reporting.\n• Drive a multi-program direction for code coverage and test effectiveness, aligned with Rivian and Volkswagen Group program roadmaps.\n• Serve as the escalation point for coverage gates, deviations, and disputes across teams.\n## Qualifications\nMinimum Qualifications:\n• 5+ years of software engineering, including at least 3 years of hands-on software development and architecture work.\n• Deep hands-on development on Android or Linux platforms, such as the AOSP or Android Automotive OS framework, system services, or HALs, or Linux system services, middleware, or drivers.\n• Production experience in C++ and in at least one of Kotlin, Java, Go, or Rust.\n• Experience setting and enforcing a code quality or test bar for teams whose code you didn't write, as a technical lead, CI or build owner, or quality engineer.\n• Strong CI/CD experience with Android or Linux builds (for example Gradle, Soong, Yocto/BitBake, or Bazel), including instrumenting coverage and quality gates.\n• Expert-level code coverage experience, including statement, line, branch, and MC/DC coverage, using tools such as JaCoCo or Kover, gcov or llvm-cov, VectorCAST, or LDRA.\nAdditional Qualifications\n• Experience with Android and Linux test frameworks, such as JUnit, Robolectric, Espresso, or GoogleTest, on host and on device.\n• Experience with infotainment or connected vehicle software, such as HMI, media, navigation, telematics, cellular, Wi-Fi, Bluetooth, or OTA updates.\n• Working knowledge of at least one industry coding standard for embedded, Linux, or Android development, such as MISRA C or C++, SEI CERT C or C++, the Linux kernel coding style, or the Android Kotlin style guide.\n• Working knowledge of RTOS-based embedded software in C, including coverage on target hardware.\n• Experience using coverage results to find untested logic and improve test quality, not just to report a percentage.\n• Coverage targets and gates you set that development teams adopted across programs, with measurable results.\n• Experience using automation or AI to scale engineering or quality workflows.\n• Comfort influencing cross-functional domain teams without direct authority and presenting clearly to leadership.\nPreferred Qualifications\n• Runtime analysis, such as sanitizers (AddressSanitizer, ThreadSanitizer, UndefinedBehaviorSanitizer), memory or timing profiling, or fuzzing\n• Static analysis and linting tools (Android Lint, detekt, golangci-lint, or Clippy), for partnering with the static analysis owners\n• Android Automotive OS\n• Virtualized or hypervisor-based platforms\n• QNX platform experience\n• Automotive process familiarity (ASPICE) and program experience (FM gates, SOP)\n• Dashboards (Databricks, Grafana, Datadog)\n## Total Rewards\nWe build the exceptional — and we believe the people doing that work should be rewarded accordingly. In addition to a competitive base salary, full-time positions may be is eligible to participate in our annual company performance bonus program.\nPayments are discretionary and not guaranteed; actual amounts depend on company results and the terms of the plan in effect, and require active employment at the time of payout. This role is also eligible for equity in the form of Restricted Stock Units (RSUs), subject to board approval and the terms of our equity incentive plans, including applicable vesting requirements.\nIn addition to our compensation programs, we invest in our people with a comprehensive benefits package designed to support the health, wellbeing, and financial future for full-time employees — including health coverage, retirement savings, time off, and family planning programs. Offerings vary by country. Learn more about our global benefit programs .\nExternal candidates can apply for this role through the Rivian and Volkswagen Group Technologies careers site ( https://rivianvw.tech/#careers ). If you are a current employee, please apply through our internal job board .\n## Equal Opportunity\nRivian and Volkswagen Group Technologies is committed to creating a diverse environment and is proud to be an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, national origin, ancestry, sex, sexual orientation, gender, gender expression, gender identity, genetic information or characteristics, physical or mental disability, marital/domestic partner status, age, military/veteran status, medical condition, or any other characteristic protected by law. We are also committed to ensuring compliance with all applicable fair employment practice laws regarding citizenship and immigration status.\nRivian and Volkswagen Group T",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Embedded vehicle software development with C++ and Android/Linux platform expertise requir"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Embedded vehicle software development with C++ and Android/Linux platform expertise required. (\"Deep hands-on development on Android or Linux platforms, such as the AOSP or Android Automotive OS framework\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

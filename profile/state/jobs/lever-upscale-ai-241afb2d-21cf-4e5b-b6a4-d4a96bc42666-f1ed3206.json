@@ -1,0 +1,42 @@
+{
+ "id": "lever:upscale-ai:241afb2d-21cf-4e5b-b6a4-d4a96bc42666",
+ "state": "skipped",
+ "job": {
+  "id": "lever:upscale-ai:241afb2d-21cf-4e5b-b6a4-d4a96bc42666",
+  "ats": "lever",
+  "board": "lever/upscale-ai",
+  "title": "Principal QA Engineer",
+  "company": "Upscale Ai",
+  "location": "US - Santa Clara, CA",
+  "url": "https://jobs.lever.co/upscale-ai/241afb2d-21cf-4e5b-b6a4-d4a96bc42666",
+  "posted": "2026-12-01T04:51:02+00:00",
+  "first_seen": "2026-12-12T18:00:00+00:00",
+  "salary": "$235,000 – $256,000",
+  "kind": "move",
+  "why": "Relocation: office in US - Santa Clara, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Why join Upscale, Inc.\nUpscale, Inc., is building the high-performance infrastructure powering the next generation of artificial intelligence. Backed by over $500M in funding and rapid global adoption, we are scaling systems designed for the world’s most demanding AI workloads.\nWe focus on first-principles engineering across silicon, systems, and networking—where performance, scale, and execution are critical. Our team is talent-dense and high-performing. We value ownership, technical rigor, and speed, and we offer the opportunity to work on foundational problems with immediate, real-world impact.\nIf you’re looking to do high-impact work, move fast, and help define the infrastructure behind the future of AI—Upscale is where you can produce meaningful work at the frontier—and operate at a high standard.\n## About the role\nYou will own the test strategy for our switch network operating system (NOS) and for the network controller that provisions and manages it. The work covers switch feature testing, controller testing, and the end-to-end workflows that connect the two.\nThis is a hands-on senior role for someone with 8+ years in network QA. You will design the tests, automate them in Python, and define what release-ready means for both products.\n## What you'll do\n## Switch NOS\n• Plan and run feature, regression, and system tests for the switch NOS across L2 and L3.\n• Test BGP and EVPN, LAG, QoS, and RoCE features on physical and virtual switches.\n• Validate image upgrade and rollback, including configuration persistence and traffic impact.\n• Build Ixia or Spirent traffic tests for functional, performance, and convergence measurements.\n• Use containerlab or KNE topologies to test earlier and at larger scale than the hardware lab allows.\n## Network controller (orchestrator)\n• Test intent and blueprint-driven configuration, and verify that rendered device config matches the intent.\n• Validate ZTP and Day-0/Day-1 provisioning, from a factory-default switch to one carrying traffic.\n• Test config drift detection and how the controller reports and reconciles it.\n• Verify multi-tenant RBAC: tenant isolation, role permissions, and access boundaries.\n• Test the REST and gRPC APIs for correctness, error handling, and backward compatibility.\n## End to end\n• Validate controller-to-switch workflows, from intent on the controller to operational state on the switch.\n• Design scale scenarios and failure scenarios, such as link, switch, and controller failures during provisioning and steady state.\n## Automation\n• Write and maintain test automation in Python with pytest.\n• Build and extend the API and UI test frameworks.\n• Run regression in CI, triage failures, and keep the suite reliable enough to gate builds.\n## Test strategy and ownership\n• Own the switch and controller test strategy: coverage, test plans, and release criteria.\n• Review feature designs early and push for testability before code is written.\n• Report defects with clear reproduction steps and follow them through to root cause.\n• Report quality status and release risk to engineering and product leads.\n## What you bring\n• 8+ years in network QA, testing switching, routing, or network management products.\n• Hands-on testing of a switch NOS: SONiC or a similar NOS.\n• Strong working knowledge of L2/L3 switching and routing, BGP, EVPN, LAG, QoS, and RoCE.\n• Experience testing NOS image upgrade and rollback.\n• Proficiency with Ixia or Spirent traffic generators.\n• Experience with virtual network labs such as containerlab or KNE.\n• Experience testing a network controller or orchestrator: intent-based configuration, ZTP, Day-0/Day-1 provisioning, config drift, and multi-tenant RBAC.\n• REST and gRPC API testing experience.\n• Strong Python skills with pytest, and experience building API and UI test frameworks.\n• Experience running automated regression in CI.\n• A record of owning test strategy for a product area, from planning through release sign-off.\n## Nice to have\n• gNMI and OpenConfig experience.\n• Data center fabric experience, including leaf-spine designs and lossless Ethernet for RoCE.\nExperience testing controller high availability and upgrades.\nWhere you fall within that range depends on your experience, skills, and impact—we benchmark against internal levels to keep things fair and consistent.\nEqual Opportunity\nUpscale, Inc., is building a team that reflects a wide range of perspectives, backgrounds, and experiences. We’re proud to be an Equal Opportunity Employer and consider all qualified applicants regardless of race, color, religion, national origin, sex, sexual orientation, gender identity, disability, or veteran status.\nAccessibility & Accommodations\nWe’re committed to making our hiring process accessible to everyone. If you need accommodations at any stage, just reach out to us at hiring@upscaleai.com —we’re happy to help. Note: This inbox is only for accommodation requests.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Requires network switch/NOS testing domain experience she lacks. (\"8+ years in network QA,"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires network switch/NOS testing domain experience she lacks. (\"8+ years in network QA, testing switching, routing, or network management products.\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ashby:ouster:8546e401-2865-4441-8682-d774b88ebb53",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:ouster:8546e401-2865-4441-8682-d774b88ebb53",
+  "ats": "ashby",
+  "board": "ashby/ouster",
+  "title": "Senior Data Infrastructure and Quality Engineer",
+  "company": "Ouster",
+  "location": "San Francisco",
+  "url": "https://jobs.ashbyhq.com/Ouster/8546e401-2865-4441-8682-d774b88ebb53",
+  "posted": "2026-12-01T23:54:10+00:00",
+  "first_seen": "2026-12-14T16:30:00+00:00",
+  "salary": "$140K - $200K",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Build the Senses of Physical AI\nAt Ouster (NASDAQ: OUST), we are powering the era of Physical AI. While generative AI lives on screens, the future belongs to intelligent machines that sense, think, act, and learn in the physical world. From autonomous agricultural vehicles and mapping drones to humanoid robots and smart city corridors, Ouster is the unified sensing and perception platform for physical AI.\nWe are accelerating physical AI out of research labs and straight into production at massive scale. Backed by a strong balance sheet, healthy year-over-year quarterly revenue growth, and record sensor shipments across our portfolio—including our Rev8 native color digital lidar, Stereolabs stereo vision cameras, and edge AI computers—we are building an integrated hardware and perception stack designed for real-world robotics.\nTo meet this historic inflection point, we are expanding our team across every discipline. We look for high-ownership builders, low-ego collaborators, and curious minds who want to solve hard, real-world problems. If you are energized by the opportunity to shape how machines sense and navigate the real world and do the most career-defining work of your life, you belong at Ouster.\n## The Role & Your Impact\nAs a Senior Data Infrastructure and Quality Engineer on the Autonomy team, your work directly influences how next-generation autonomous systems operate in the field. This role will play a crucial part in architecting, building, and validating the cloud infrastructure and data loops that power our products for autonomy and physical AI customers from the ground up. You will build the foundation for scalable pipelines capable of handling the massive and chaotic nature of LiDAR data, along with multimodal field data ranging from raw multi-camera streams to GNSS/RTK, IMU, and vehicle odometry.\nRather than working on abstract features, this role will drive complex data systems from conception to completion with a high degree of autonomy, transforming raw, multi-sensor streams into robust, reproducible training datasets for our AI pipelines.\nCore Responsibilities:\n• Design and develop robust cloud infrastructure, storage systems, and automated testing frameworks for AI training datasets and machine learning pipelines\n• Own data infrastructure from concept through prototype architecture, data quality validation, and production-scale release\n• Partner with SW and ML engineers to build and optimize sensor data ingestion, model/data/label versioning systems, cloud orchestration, and high-throughput pipeline architectures\n• Develop automated data validation scripts, core ETL pipelines, infrastructure-as-code (IaC), and comprehensive regression testing suites\n• Support pipeline deployments, continuous architectural iteration, and root cause analysis for data corruption, pipeline bottlenecks, or infrastructure failures\n• Support data-tooling integration, automated data labeling workflows, and third-party vendor integration testing\n• Contribute to pilot data deployments and field telemetry loops, incorporating learnings into future architectural designs\nWhat You Bring (Minimum Requirements)\n• 8 years of experience designing, building, and validating scalable cloud infrastructure and data pipelines\n• Experience building and testing data systems to enterprise-grade standards capable of processing massive, unstructured datasets at a production scale\n• Extensive knowledge of modern data infrastructure, cloud platforms, and data quality validation frameworks\n• Experience ramping at least one core data platform from initial prototype to production release + supporting its long-term stability\n• Experience architecting and validating data lakehouse/warehouse systems, feature stores, and automated data governance frameworks to ensure data lineage, security, and reproducible training datasets\nWhat Makes You Stand Out (Preferred Qualifications)\n• Direct experience with autonomy, robotics, industrial equipment, or automotive data loops, specifically handling massive streams of multimodal vehicle telemetry and sensor data\n• Experience building and validating active learning pipelines, continuous training infrastructure, and automated data curation systems\n• Experience with data governance, safety-critical data validation frameworks, or compliance standards for autonomous systems\n• Experience deploying and optimizing high-performance GPU cloud inference services, with specific expertise utilizing the NVIDIA architecture (e.g., Triton)\n• Experience collaborating with data labeling services, including internal labeling, third-party labeling vendors, and integrating external annotation services\n## Life at Ouster\nWe work hard and design with purpose, offering an environment where individual autonomy drives global scale. Ouster provides competitive base compensation, equity packages, and comprehensive benefits designed to support employee well-being.\nOuster is an Equal Employment Opportunity employer that pursues and hires a diverse workforce. Ouster does not make employment decisions on the basis of race, color, religion, ethnic or national origin, nationality, sex, gender, gender-identity, sexual orientation, disability, age, military status, or any other basis protected by local, state, or federal laws. Ouster also strives for a healthy and safe workplace, and prohibits harassment of any kind. Pursuant to the San Francisco Fair Chance Ordinance, Ouster considers qualified applicants with arrest and conviction records for employment. If you have a disability or special need that requires accommodation, please let us know.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Data infrastructure engineering role for autonomy hardware company, not QA. (\"8 years of e"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Data infrastructure engineering role for autonomy hardware company, not QA. (\"8 years of experience designing, building, and validating scalable cloud infrastructure and data pipelines\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

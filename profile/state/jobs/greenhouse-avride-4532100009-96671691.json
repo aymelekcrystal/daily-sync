@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:avride:4532100009",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:avride:4532100009",
+  "ats": "greenhouse",
+  "board": "greenhouse/avride",
+  "title": "Senior QA Engineer – AV Behavior Simulation Testing",
+  "company": "Avride",
+  "location": "Austin, Texas",
+  "url": "https://job-boards.greenhouse.io/avride/jobs/4532100009",
+  "posted": "2026-12-03T15:25:45+00:00",
+  "first_seen": "2026-12-12T17:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Austin, Texas",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About the team\nOur Simulation Testing team ensures reliability and safety of autonomous driving systems through comprehensive virtual scenario testing. We collaborate closely with the Motion Planning, Prediction, Perception, and Control teams to build effective offline testing environments, reliable testing processes, and datasets. Our main goal is to detect and resolve issues as early and thoroughly as possible, prior to testing in real-world conditions.\n## About the role\nAs a QA Engineer in Simulation Testing, you'll design, execute, and analyze virtual test scenarios, focusing on validation of autonomous driving software. You’ll work closely with development, analytics, and data labeling teams, prepare checklists and test scenarios, gather testing datasets, and deliver clear and actionable testing reports. Your analytical mindset and proactive approach to continuous improvement will be key to your success in this role.\n## What you'll do\n• Design and implement structured testing plans for new features and bug fixes\n• Develop detailed checklists and testing scenarios\n• Collect and organize datasets for thorough testing\n• Analyze test outcomes and document defects clearly\n• Create reports on test findings and safety metrics\n• Design metrics for evaluating AV performance and safety\n• Collaborate closely with cross-functional teams to improve test coverage and effectiveness\n• Test what developers hand over as grey and white box, not only black box: read the change itself, and where it helps, deliberately break something in it to confirm our tests would catch it.\n• Build small scripts and tools that speed up your own work and the team's.\n## What you'll need\n• 6+ years of experience in software testing\n• Strong analytical abilities and structured thinking\n• A Proactive, inquisitive mindset and the ability to plan and prioritize under varying workloads.\n• Good understanding of traffic rules and driving regulations\n• Basic knowledge of at least one programming language, preferably Python- enough to read code you did not write and write small scripts for your own work\n• Working knowledge of SQL - able to read queries and write basic ones (a join, a group-by) without assistance\n• Fluent use of LLM's and coding agents as everyday working tools.\n## Nice to have\n• Experience with autonomous vehicle testing\n• Basic understanding of vehicle dynamics or sensor technology (LiDAR, Radar, Cameras)\nCandidates are required to be authorized to work in the U.S. The employer is not offering relocation, sponsorship, and remote work options are not available.\nAvride is an equal opportunity employer and committed to providing reasonable accommodations to qualified applicants and employees with disabilities to ensure they have equal access to employment opportunities. Avride complies with the Americans with Disabilities Act (ADA), if you need a reasonable accommodation to assist with the application or hiring process, or to perform the essential functions of a job, please email jobs@avride.ai .",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Autonomous vehicle simulation testing, requires driving domain knowledge. (\"Good understan"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Autonomous vehicle simulation testing, requires driving domain knowledge. (\"Good understanding of traffic rules and driving regulations\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "greenhouse:m3:8221771003",
+ "state": "picked",
+ "job": {
+  "id": "greenhouse:m3:8221771003",
+  "ats": "greenhouse",
+  "board": "greenhouse/m3",
+  "title": "Senior Quality Engineer, Data and AI Platform",
+  "company": "M3",
+  "location": "Lawrenceville, Georgia, United States (+1 more)",
+  "url": "https://job-boards.greenhouse.io/m3/jobs/8221771003",
+  "posted": "2026-12-04T13:26:53+00:00",
+  "first_seen": "2026-12-12T17:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Lawrenceville, Georgia, United States (+1 more)",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "M3 ( www.m3as.com ) is a leading provider of hospitality-specific software solutions, delivering cloud-based tools for hotel accounting, financial reporting, labor management, payroll, and business intelligence. Built by hoteliers for hoteliers, M3 empowers hotel owners, operators, and management companies to streamline back-office operations, reduce costs, gain real-time insights, and drive portfolio performance across thousands of properties in North America and beyond.\nDescription Summary:\nThe Senior Quality Engineer - Data & AI sits at the intersection of data engineering, machine learning product delivery, and quality assurance. This role is responsible for validating AI-powered and data-driven features across M3’s hospitality accounting platform, with primary ownership of quality for the Data & AI team’s active products.\nUnlike traditional QE roles focused on deterministic software, this position requires quality thinking applied to systems that produce probabilistic outputs - where “passing” is defined by accuracy thresholds, not binary correctness. The right candidate understands how AI products fail differently and is motivated to build the testing practice that prevents those failures from reaching customers.\nThis is an individual contributor role with significant cross-functional responsibility, including collaboration with Engineering, Product, Data, and external contractor teams.\nEssential Duties:\nThe duties listed below are the essential functions of this position, and they may change as the needs of the company demand. All associates are expected to do what is necessary to get the work done and to cooperate fully with their supervisor’s requests for additional or altered duties.\n• Design and execute test strategies for AI/ML-enabled features; define acceptance thresholds (precision, recall, F1) in partnership with Engineering and Product.\n• Validate AI-generated outputs - mappings, anomaly flags, LLM summaries - against domain-grounded acceptance criteria; build regression suites to detect concept drift, label drift, and feature degradation.\n• Evaluate LLM outputs for accuracy, hallucination, and format compliance; build prompt regression test suites to catch behavior changes when model versions or system prompts are updated.\n• Write data validation logic in Python or SQL against tables across Bronze, Silver, and Gold layers; design and automate data contract tests covering schema, null rates, referential integrity, and row counts.\n• Implement automated validation checkpoints in Databricks pipelines; apply statistical testing methods to pipeline output validation.\n• Define and instrument production monitoring checks for model performance: alert thresholds, confidence degradation, and data drift.\n• Perform functional, regression, integration, and exploratory testing across releases, enhancements, and defect fixes using manual and automated approaches.\n• Design, develop, maintain, and execute automated test scripts using frameworks such as Katalon and Playwright; support CI/CD quality gates.\n• Develop and execute test cases for ETL processes, data warehouse workflows, and API validation.\n• Review application logs and monitoring tools to identify and track defects; coordinate builds, deployments, and software migrations for planned releases and hotfixes.\n• Maintain and utilize testing tools including Azure DevOps, SQL Server, Postman/Swagger/SoapUI, and automation frameworks.\n• Participate in Agile ceremonies; collaborate with Product, Engineering, Data, and external contractor teams to ensure comprehensive coverage and aligned acceptance criteria.\n• Communicate quality risks early and in writing; develop and maintain a QE runbook for AI/ML products.\n• Adhere to secure testing practices and compliance requirements associated with the assigned Technical Security Level.\n• Other duties as assigned\nEducation/Training/Experience:\n• Minimum of 5 years of experience in software testing or quality engineering, with at least 2 years focused on data-intensive or AI/ML-enabled products.\n• Bachelor’s Degree in Computer Science, IT, MIS, or equivalent combination of education and experience.\n• 3+ years of hands-on experience with Microsoft SQL Server for data validation and testing; experience using Azure DevOps for test management and release coordination.\n• 2+ years of API testing experience (Postman, Swagger, or SoapUI); experience writing and executing test cases for ETL processes and data warehouse environments.\n• Hands-on experience with Databricks, Delta Lake, or equivalent Lakehouse platforms and Python for data validation strongly preferred.\n• Experience validating ML model outputs and familiarity with LLM evaluation, prompt regression testing, or generative AI quality workflows preferred.\n• Familiarity with dbt, Great Expectations, MLflow, or equivalent pipeline-level assertion and experiment tracking tools preferred.\n• Working experience with automation frameworks such as Katalon or Playwright; familiarity with USALI and hospitality GL structure a plus.\n• Understanding of Agile/Scrum methodologies; strong written and verbal communication skills.\n• CSQA or ISTQB certification strongly preferred; certifications in AI/ML quality or data engineering are welcomed.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QE for data and AI, API, SQL, Playwright; matches skills.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ashby:standardbots:54731bf2-1d12-4faa-a57f-97c6c8c7fff0",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:standardbots:54731bf2-1d12-4faa-a57f-97c6c8c7fff0",
+  "ats": "ashby",
+  "board": "ashby/standardbots",
+  "title": "Staff Software Development Engineer in Test (SDET)",
+  "company": "Standardbots",
+  "location": "Glen Cove, NY",
+  "url": "https://jobs.ashbyhq.com/StandardBots/54731bf2-1d12-4faa-a57f-97c6c8c7fff0",
+  "posted": "2026-12-07T16:47:07+00:00",
+  "first_seen": "2026-12-12T17:30:01+00:00",
+  "salary": "$140K - $190K",
+  "kind": "move",
+  "why": "Relocation: office in Glen Cove, NY",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## What You'll Do\nYou define how we prove our robot software is reliable, and you build the systems that make that proof repeatable. SDETs are developers first. As a Staff SDET, you are a hands-on technical leader responsible for test architecture and reliability validation across services, simulation, and physical robots.\nYou turn difficult field failures into reproducible tests, lead quality initiatives that span teams, and help engineers catch entire classes of defects before they reach customers. This is an individual contributor role with broad technical ownership: your impact comes from the code you write, the engineering decisions you influence, and the capabilities you enable others to build.\n## Who You Are\nA quality-first developer who enjoys turning ambiguous, difficult failures into engineering problems the team can understand and prevent. You stay close to the code while thinking beyond a single feature or team. You measure success by fewer failures in the field, faster diagnosis, and test systems engineers trust and use. No robotics background required.\n## Responsibilities\n• Define and drive a test strategy across software and hardware boundaries. Decide what to validate in component tests, service integration, simulation, and hardware-in-the-loop environments, balancing risk, fidelity, feedback time, and infrastructure cost.\n• Architect and implement shared test frameworks, automated suites, and infrastructure that developers and SDETs can extend. Establish clear interfaces, ownership, and maintainability standards.\n• Lead investigations into intermittent and systemic failures. Trace root causes across services and turn findings into regression coverage and architectural improvements.\n• Build fault injection, workload generation, and observability tools that make failures reproducible and diagnosable. Validate both normal operation under load and correct behavior when components fail.\n• Define CI and release criteria with engineering partners. Build trustworthy gates, reduce flaky tests, and ensure failures produce actionable evidence. Measure progress through escaped defects, detection and diagnosis time, and confidence in release decisions.\n• Partner with developers early in design and implementation to improve testability, establish behavioral contracts, and prevent defects during development. Review designs and code for failure handling, recovery, and coverage of critical boundaries.\n## Skills You'll Bring\n• Quality-First Mindset: You treat quality as an engineering responsibility throughout development. You investigate why a defect was possible and improve the design, tooling, or validation that will prevent the next one. You balance reliability, simplicity, and delivery speed using evidence.\n• Strong Software Engineering: A track record of designing, shipping, and maintaining production-quality software and test infrastructure in Python, TypeScript/JavaScript, C++, Go, or similar languages. You can move from an ambiguous systems problem to a practical architecture and implement its critical pieces.\n• Test Architecture & Automation: Deep experience building automated test infrastructure and CI/CD pipelines used by multiple teams. You understand how to choose the right test layer, create reliable assertions, control test data and environments, and keep suites fast and maintainable.\n• Systems Thinking & Experimental Rigor: Experience debugging failures across processes, services, and networks. You can reason about concurrency, timing, resource constraints, and recovery; design controlled experiments; and distinguish product failures from test infrastructure problems. You know when metrics or a passing test provide insufficient evidence.\n• Technical Leadership: Demonstrated ownership of initiatives spanning teams, from identifying the problem and setting priorities to delivering a solution and securing adoption. You communicate tradeoffs clearly, influence designs without relying on reporting authority, and help other engineers become more effective.\n• Collaboration: You work closely with software developers and Systems Test Engineers, establish shared ownership of quality, and make difficult release and coverage decisions understandable to technical and nontechnical partners.\n## Nice To Have\n• Hardware-in-the-loop or system-level testing\n• Embedded systems or real-time applications\n• ROS2, Docker, or robotics software stacks\n## Compensation and Benefits:\nThe salary range for this role is $140,000 to $190,000 depending on experience. We are open to a variety of seniority levels for this role and will build compensation packages that are commensurate with seniority and skill level. Base salary is just one part of the overall compensation at Standard Bots. All Full-Time Employees are eligible for Employee Stock Options. We also offer a package of benefits including paid time off, medical/dental/vision insurance, life insurance, disability insurance, and 401(k) to regular full-time employees.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Robot testing including hardware-in-the-loop environments. (\"test architecture and reliabi"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Robot testing including hardware-in-the-loop environments. (\"test architecture and reliability validation across services, simulation, and physical robots\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

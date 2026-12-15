@@ -1,0 +1,42 @@
+{
+ "id": "ashby:criticalloop:351efc27-49af-4876-9cc7-6364d79081ca",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:criticalloop:351efc27-49af-4876-9cc7-6364d79081ca",
+  "ats": "ashby",
+  "board": "ashby/criticalloop",
+  "title": "Test Engineer",
+  "company": "Criticalloop",
+  "location": "Torrance (On-Site)",
+  "url": "https://jobs.ashbyhq.com/criticalloop/351efc27-49af-4876-9cc7-6364d79081ca",
+  "posted": "2026-12-02T12:42:25+00:00",
+  "first_seen": "2026-12-12T18:00:00+00:00",
+  "salary": "$125K - $170K",
+  "kind": "move",
+  "why": "Relocation: office in Torrance (On-Site)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About Critical Loop\nCritical Loop is shaping the next generation of energy systems by building the integrated edge grid of the future. Specializing in advanced energy management and battery control systems, Critical Loop empowers businesses and communities to seamlessly unite distributed energy resources for faster, more reliable, and affordable grid access. With deep expertise in grid modernization and a passion for creating resilient, responsive energy solutions, Critical Loop drives innovation at the intersection of technology and energy.\n## Test Engineer - On-site in Long Beach, CA\nThe Role\nWe are hiring Test Engineers to build our hardware test capability from the ground up. You will be the owner of our hardware-in-the-loop (HITL) infrastructure, production unit test process, and canary fleet procedures, building and maintaining each as the hardware test pipeline our reliability story is built on.\nYou will design and build the HITL testbeds, stand up the production unit test process, and own the canary fleet procedures that our hardware reliability story is built on. The test outcomes you produce will feed directly back into the hardware we ship to customers. This is a hands-on, on-site role working alongside the Operations and Product Development teams.\nWhat You'll Do\n• Design, build, and maintain hardware-in-the-loop (HITL) testbeds for Critical Loop's product line, starting with the CLB5100 and expanding to the CLB5020 and beyond\n• Develop and operate production unit test processes and procedures, ensuring issues are caught before units reach customer sites\n• Stand up and own canary fleet usage processes, tooling, and operational standards\n• Author and maintain test procedures, documentation, and standards as the source of truth for how Critical Loop validates hardware\n• Analyze test data and translate findings into actionable feedback that improves the hardware we ship\n• Lead root cause analysis on hardware failures and edge cases surfaced through testing, and stay with the problem until it is solved\n• Partner with engineering and field ops to align test infrastructure with deployment realities\n• Build the test engineering function from nothing and do not wait for process or tooling to exist before creating it\nMust-Haves\n• Hands-on experience designing, building, and operating hardware test setups — not only running existing ones\n• Background in power electronics or high-voltage systems\n• Demonstrated experience authoring test procedures and the operational standards around them with substantive contributions to the build and methodology\n• Strong root cause analysis skills, with the ability to drive complex hardware issues to ground in systems you own end to end\n• Willingness to engage with the software side of testing, including reading code, writing scripts, and committing to git repositories\n• Bachelor's degree in electrical engineering, mechanical engineering, or a related field, or equivalent practical experience\n• Comfortable operating as the test engineering function for a product line, setting your own priorities and managing your own work without an existing test organization to lean on\nNice-to-Haves\n• Direct experience with hardware-in-the-loop (HITL) testbeds and the trade-offs around fidelity, cost, and maintainability\n• Experience with data acquisition systems, sensors, DAQs, and logging or telemetry forwarding software\n• Familiarity with Python, git, and Linux\n• Background spanning both R&D and production environments\nWork Authorization We are not able to offer visa sponsorship for this role. Candidates must be authorized to work in the United States without sponsorship now or in the future.\nAt Critical Loop, we're committed to rewarding and supporting our team. Our benefits package includes equity ownership through stock options, giving you a stake in our success, along with comprehensive health coverage (medical, dental, and vision) through an HRA with a generous allowance. We also provide a retirement savings plan and unlimited paid time off so you can recharge and maintain work-life balance.\nCritical Loop is an equal opportunity employer. We're committed to building a diverse team and creating an inclusive workplace where everyone can thrive. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, veteran status, or any other protected characteristic under applicable law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Hardware-in-the-loop test of power electronics. (\"Hands-on experience designing, building,"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware-in-the-loop test of power electronics. (\"Hands-on experience designing, building, and operating hardware test setups\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "workable:realtime-robotics:55659A7468",
+ "state": "picked",
+ "job": {
+  "id": "workable:realtime-robotics:55659A7468",
+  "ats": "workable",
+  "board": "workable/realtime-robotics",
+  "title": "Software Development Engineer In Test (SDET)",
+  "company": "Realtime Robotics",
+  "location": "Boston, Massachusetts",
+  "url": "https://apply.workable.com/j/55659A7468",
+  "posted": "2026-12-04T00:00:00+00:00",
+  "first_seen": "2026-12-13T14:23:54+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Boston, Massachusetts",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Realtime Robotics\nRealtime Robotics is redefining how robots are deployed. The platform enables users to simulate, test, and optimize entire robotic systems in parallel. By removing the barriers that have kept advanced robotics out of reach for all but the largest players, the company is ushering in a new era of manufacturing—one where mass reshoring is not only viable, but inevitable.\n## The Role\nWe are searching for a motivated Software Development Engineer In Test (SDET) to ensure the quality, reliability, and performance of our cross-platform application. Reporting to the Manager of SQA and Validation, the SDET will be functionally embedded within the dev team, working on our next generation product in Electron, TypeScript, React and C++.\nOur desktop application is steadily becoming a thin client, with more of its functionality moving to web and cloud services, and this role will help shape a test strategy that keeps pace with that shift. This role blends desktop and cloud testing expertise, robotics domain knowledge, and test automation, with a strong emphasis on AI-driven validation and scalable testing systems.\n## In this position, you will\n• Work with desktop, robotics, and cloud engineers to validate real-world automation workflows end to end, from the desktop client through our cloud simulation and optimization services\n• Design and develop automated validation frameworks for our desktop application, covering main and renderer processes and React UI, with a focus on scalability and maintainability\n• Validate the application, identifying where platform behavior diverges and building a test matrix that keeps every target covered\n• Use AI to build test methodologies for AI-generated code, and establish quality gates for the AI-assisted development workflows our engineers use\n• Verify interactive 3D visualization of multi-robot workcells for correctness and responsiveness, and develop performance benchmarks for rendering and large workcell files\n• Validate the release pipeline: installers, code signing and notarization, and auto-update delivery across platforms and enterprise deployment environments\n• Build and maintain end-to-end, regression, integration, and performance suites that reflect real customer use cases and keep the platform reliable across releases\n• Contribute to multi-platform CI/CD pipelines so every build is validated continuously\n• Identify, reproduce, and clearly communicate defects working closely with engineering to drive resolution\n• Support field and customer-facing teams in diagnosing and reproducing issues on customer machines and networks\n• Help define validation standards, tools, metrics, and best practices in a growing organization\nRequirements\n## Required qualifications\n• BS in Computer Science, Robotics, Engineering, or a related field, or equivalent practical experience; MS preferred\n• 5+ years of experience in software testing, validation, or software development\n• Experience in testing applications hosted on Cloud providers like AWS etc\n• Active engagement with building quality gates for AI-generated code and working with AI-driven development teams to establish a quality process around their work\n• Experience developing automated tests or validation frameworks with Playwright or Selenium, with proficiency in TypeScript or JavaScript\n• Familiarity with multi-platform CI/CD systems (GitLab CI, GitHub Actions) and integrating validation into pipelines\n• Familiarity with React and modern frontend tooling, enough to read the code under test and write maintainable UI automation\n• Ability to debug and isolate defects across process and language boundaries: renderer, main, native modules, and the network\n• Strong understanding of software engineering practices, including version control, code review, and testing methodologies\n• Ability to work from our Boston, MA office approximately 50% of the time (US work authorization is required)\n• Strong analytical and problem-solving skills, with attention to detail in complex systems\n• Strong English communication skills, both verbal and written\n• Self-driven and able to solve challenging technical problems\n• Desire to work in a fast-paced startup environment\n## Preferred qualifications\n• Experience with robotic simulation tools (e.g., Process Simulate, Visual Components, Roboguide, RobotStudio, or similar), or familiarity with CAD, mesh, or robot program file formats\n• Familiarity with robotics concepts such as kinematics, motion planning, or path planning. Experience validating motion planning or optimization systems with preference to industrial robotics or manufacturing environments\n• Experience testing desktop clients that communicate with a cloud backend: REST or gRPC, WebSockets or other streaming transports, OAuth/OIDC and token refresh, and large file transfers\n• Experience testing 3D graphics on the web stack (Three.js, WebGL, or WebGPU), including visual regression and rendering performance\n• Experience with data visualization tools like Grafana\nBenefits\nTelecommunications stipend, unlimited PTO, 401(k) & HSA.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software SDET with Playwright/TypeScript on a desktop/web app; 5+ years.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}
