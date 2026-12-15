@@ -1,6 +1,6 @@
 {
  "id": "amazon:amazon:10622630",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "amazon:amazon:10622630",
   "ats": "amazon",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T11:32:43.928Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -51,5 +56,13 @@
    "summary does not reflect what the posting asks for, bring in: manual and automated tests",
    "posting items not shown: Test automation and framework development, Deploying manual and automated tests"
   ]
+ },
+ "form": {
+  "ats": "amazon",
+  "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3D2957c1b7-cc18-4aef-9af2-c32f7827eb10%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D29873521019219626486296069361003079468%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1797334614",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

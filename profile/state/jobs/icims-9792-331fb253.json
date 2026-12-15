@@ -1,6 +1,6 @@
 {
  "id": "icims:9792",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:9792",
   "ats": "icims",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T11:34:51.849Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

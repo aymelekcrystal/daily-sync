@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:cerus:5316647007",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:cerus:5316647007",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T11:32:31.050Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.cerus.com/careers/job-board/?gh_jid=5316647007",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

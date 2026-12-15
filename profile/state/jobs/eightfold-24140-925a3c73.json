@@ -1,6 +1,6 @@
 {
  "id": "eightfold:24140",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "eightfold:24140",
   "ats": "eightfold",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T11:31:56.776Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "eightfold",
+  "url": "https://slb.eightfold.ai/careers/apply?pid=563499734885268",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

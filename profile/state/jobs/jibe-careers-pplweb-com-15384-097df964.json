@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.pplweb.com:15384",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.pplweb.com:15384",
   "ats": "jibe",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T11:36:23.661Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -50,5 +55,13 @@
    "Teladoc: \"Develop QA procedures for release testing, including environ...\" replace this bullet with one that shows a key posting requirement not covered yet: Test strategies and plans (key words, natural wording allowed: test strategies and plans), described as real QA work in your own words",
    "posting items not shown: Test strategies and plans"
   ]
+ },
+ "form": {
+  "ats": "jibe",
+  "url": "https://careers-pplweb.icims.com/jobs/15384/login?mobile=false&width=768&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
