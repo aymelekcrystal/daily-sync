@@ -3,6 +3,7 @@ on:
   # pull requests only: a push to the work branch and the merge to main used to run the same checks twice,
   # and state commits (runs, her Chrome saving answers) must never spend Actions minutes
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json", "README.md", "docs/**"]
 permissions:
   contents: read
@@ -12,6 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
+    if: ${{ !github.event.pull_request.draft }} # a draft is checked once it is marked ready
     runs-on: ubuntu-latest
     timeout-minutes: 6 # about two minutes
     steps:
