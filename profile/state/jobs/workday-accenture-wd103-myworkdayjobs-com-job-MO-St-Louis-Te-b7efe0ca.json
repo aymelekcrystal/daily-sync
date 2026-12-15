@@ -1,6 +1,6 @@
 {
  "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:25:19.473Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Teladoc: \"Evaluate responses from an AI symptom checker feature agains...\" does not relate to the posting",
    "Allstate: \"Drafted page object and step definition code with GitHub Cop...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://accenture.wd103.myworkdayjobs.com/accenturecareers/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

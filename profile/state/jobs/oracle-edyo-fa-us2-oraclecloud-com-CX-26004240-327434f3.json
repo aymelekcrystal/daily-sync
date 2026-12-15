@@ -1,6 +1,6 @@
 {
  "id": "oracle:edyo.fa.us2.oraclecloud.com|CX:26004240",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:edyo.fa.us2.oraclecloud.com|CX:26004240",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:53.755Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -46,5 +51,13 @@
   "problems": [
    "must have tools not in a Pendo bullet: GitHub"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26004240/apply/email",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

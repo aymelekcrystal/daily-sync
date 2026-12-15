@@ -1,6 +1,6 @@
 {
  "id": "workable:realtime-robotics:55659A7468",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:realtime-robotics:55659A7468",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:33.249Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "11 questions"
   }
  ],
  "fit": {
@@ -48,6 +53,204 @@
    "summary does not reflect what the posting asks for, bring in: automated tests, GitLab CI, CI/CD pipelines",
    "summary copies words from the posting (\"software development engineer in test\"), say it in her own words",
    "posting items not shown: Cloud-hosted application testing"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/realtime-robotics/j/55659A7468/apply/",
+  "fieldsHash": "00af01f1a32510c3",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Briefly describe a test automation framework you built and the tools you used.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Are you authorized to work in the US without needing visa sponsorship now or in the future?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Are you able to work from our Boston, MA office about 50% of the time?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Do you have 5+ years of experience in software testing, validation, or development?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Have you built automated tests using Playwright or Selenium with TypeScript or JavaScript?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Briefly describe a test automation framework you built and the tools you used.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Are you authorized to work in the US without needing visa sponsorship now or in the future?",
+    "required": true,
+    "answer": "NO",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Are you able to work from our Boston, MA office about 50% of the time?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Do you have 5+ years of experience in software testing, validation, or development?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Have you built automated tests using Playwright or Selenium with TypeScript or JavaScript?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

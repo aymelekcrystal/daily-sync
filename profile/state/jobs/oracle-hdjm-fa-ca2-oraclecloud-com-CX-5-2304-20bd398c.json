@@ -1,6 +1,6 @@
 {
  "id": "oracle:hdjm.fa.ca2.oraclecloud.com|CX_5:2304",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:hdjm.fa.ca2.oraclecloud.com|CX_5:2304",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:59.809Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -46,5 +51,13 @@
   "problems": [
    "summary copies words from the posting (\"test plans test cases and\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://hdjm.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5/job/2304",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

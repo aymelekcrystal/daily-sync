@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:3651",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:3651",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:10.963Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/3651",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

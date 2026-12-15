@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.publicisgroupe.com:184077",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.publicisgroupe.com:184077",
   "ats": "jibe",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:54.706Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -49,5 +54,13 @@
    "Pendo: \"Wrote SQL queries for Snowflake and Oracle data sets to comp...\" \"sql\" already appears in two other bullets",
    "summary does not reflect what the posting asks for, bring in: SQL"
   ]
+ },
+ "form": {
+  "ats": "jibe",
+  "url": "https://epsilon-publicisgroupe.icims.com/jobs/184077/login?mobile=false&width=1280&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

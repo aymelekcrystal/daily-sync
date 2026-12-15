@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
   "ats": "ukg",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:22:53.433Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Testing of ARUP and off the shelf applications (key words, natural wording allowed: Test ARUP developed, off the shelf applications), described as real QA work in your own words",
    "posting items not shown: Testing of ARUP and off the shelf applications"
   ]
+ },
+ "form": {
+  "ats": "ukg",
+  "url": "https://recruiting2.ultipro.com/ARU1000ARUP/JobBoard/62cc791d-612e-42e6-909f-0de27efe2038/OpportunityDetail?opportunityId=c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

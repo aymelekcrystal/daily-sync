@@ -1,6 +1,6 @@
 {
  "id": "workday:huntington|wd12|hnbcareers:Automation-Developer-Analyst-Sr_R0078114",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:huntington|wd12|hnbcareers:Automation-Developer-Analyst-Sr_R0078114",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:25:54.141Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "summary does not reflect what the posting asks for, bring in: test automation, functional testing, performance testing, test setup",
    "posting items not shown: Test report automation"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://huntington.wd12.myworkdayjobs.com/HNBcareers/job/Columbus-OH/Automation-Developer-Analyst-Sr_R0078114",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

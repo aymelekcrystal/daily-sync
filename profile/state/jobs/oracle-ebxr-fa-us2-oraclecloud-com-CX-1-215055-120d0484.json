@@ -1,6 +1,6 @@
 {
  "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:215055",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:215055",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:47.059Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "summary does not reflect what the posting asks for, bring in: SQL, backend and database testing, SQL-based data validation, test automation",
    "summary copies words from the posting (\"software development engineer in test\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

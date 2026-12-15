@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:joveosandbox:744000166212959",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:joveosandbox:744000166212959",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:23:00.333Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -46,5 +51,13 @@
   "problems": [
    "Allstate: \"Created repeatable data sets for insurance policy records, s...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/JoveoSandbox/publication/3e3903e4-7820-49d4-af5e-7787ef82db5b?dcr_ci=JoveoSandbox",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

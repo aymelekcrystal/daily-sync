@@ -1,6 +1,6 @@
 {
  "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Software-Test-Engineer-I--Systems-Test-_JR101675-1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Software-Test-Engineer-I--Systems-Test-_JR101675-1",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:25:18.557Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -46,5 +51,13 @@
   "problems": [
    "summary reads like a cover letter (\"I\")"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/California---High-Bluff/Software-Test-Engineer-I--Systems-Test-_JR101675-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

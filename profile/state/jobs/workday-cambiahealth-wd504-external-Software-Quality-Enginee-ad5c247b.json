@@ -1,6 +1,6 @@
 {
  "id": "workday:cambiahealth|wd504|external:Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:cambiahealth|wd504|external:Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-15T14:24:54.289Z",
    "note": "3 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
    "summary does not reflect what the posting asks for, bring in: TDD",
    "summary reads like a cover letter (\"I\")"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://cambiahealth.wd504.myworkdayjobs.com/External/job/Salt-Lake-City-UT/Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
