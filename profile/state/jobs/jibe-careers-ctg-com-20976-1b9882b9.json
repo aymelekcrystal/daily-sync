@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.ctg.com:20976",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jibe:careers.ctg.com:20976",
   "ats": "jibe",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T11:36:25.353Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:53.400Z"
   }
  ],
  "fit": {
@@ -59,5 +63,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334672.930589"
  }
 }

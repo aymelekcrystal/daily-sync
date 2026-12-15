@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:sonyinteractiveentertainmentglobal:6266935004",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:sonyinteractiveentertainmentglobal:6266935004",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T11:36:25.353Z",
    "note": "25 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:52.219Z"
   }
  ],
  "fit": {
@@ -760,5 +764,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334671.008399"
  }
 }

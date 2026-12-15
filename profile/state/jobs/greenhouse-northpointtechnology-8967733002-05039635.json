@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:northpointtechnology:8967733002",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:northpointtechnology:8967733002",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T11:36:25.353Z",
    "note": "10 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:47.187Z"
   }
  ],
  "fit": {
@@ -491,5 +495,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334666.063879"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "amazon:amazon:10622630",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "amazon:amazon:10622630",
   "ats": "amazon",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T11:36:25.353Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:37.852Z"
   }
  ],
  "fit": {
@@ -64,5 +68,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334657.320209"
  }
 }

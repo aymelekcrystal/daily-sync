@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:racapitalmanagementllc:5496886008",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:racapitalmanagementllc:5496886008",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T11:36:25.353Z",
    "note": "23 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:48.975Z"
   }
  ],
  "fit": {
@@ -797,5 +801,9 @@
     "need": "required, not filled"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334667.318939"
  }
 }
