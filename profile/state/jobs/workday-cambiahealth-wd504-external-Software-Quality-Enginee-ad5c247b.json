@@ -1,6 +1,6 @@
 {
  "id": "workday:cambiahealth|wd504|external:Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:cambiahealth|wd504|external:Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T14:25:55.637Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T14:27:13.774Z"
   }
  ],
  "fit": {
@@ -60,5 +64,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797344833.300209"
  }
 }

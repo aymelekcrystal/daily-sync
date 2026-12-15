@@ -1,6 +1,6 @@
 {
  "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T14:25:55.637Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T14:27:13.242Z"
   }
  ],
  "fit": {
@@ -61,5 +65,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797344832.773179"
  }
 }

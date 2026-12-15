@@ -1,6 +1,6 @@
 {
  "id": "workday:huntington|wd12|hnbcareers:Automation-Developer-Analyst-Sr_R0078114",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:huntington|wd12|hnbcareers:Automation-Developer-Analyst-Sr_R0078114",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T14:25:55.637Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T14:27:14.839Z"
   }
  ],
  "fit": {
@@ -61,5 +65,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797344833.838159"
  }
 }

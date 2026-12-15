@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.publicisgroupe.com:184077",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jibe:careers.publicisgroupe.com:184077",
   "ats": "jibe",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T14:25:55.637Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T14:27:06.864Z"
   }
  ],
  "fit": {
@@ -62,5 +66,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797344826.379609"
  }
 }

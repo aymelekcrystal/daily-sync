@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:joveosandbox:744000166212959",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "smartrecruiters:joveosandbox:744000166212959",
   "ats": "smartrecruiters",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-15T14:25:55.637Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T14:27:10.512Z"
   }
  ],
  "fit": {
@@ -59,5 +63,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797344830.010529"
  }
 }
