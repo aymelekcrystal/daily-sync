@@ -1,0 +1,42 @@
+{
+ "id": "eightfold:3093066",
+ "state": "skipped",
+ "job": {
+  "id": "eightfold:3093066",
+  "ats": "eightfold",
+  "board": "eightfold/Qualcomm",
+  "title": "Sr. Staff CPU Software Test Engineer",
+  "company": "Qualcomm",
+  "location": "Santa Clara, CA, US",
+  "url": "https://qualcomm.eightfold.ai/careers/job/446719193315",
+  "posted": "2026-12-11T00:00:00+00:00",
+  "first_seen": "2026-12-12T17:00:00+00:00",
+  "salary": "$190,200 – $285,400",
+  "kind": "move",
+  "why": "Relocation: office in Santa Clara, CA, US",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Company:\nQualcomm Technologies, Inc.\n## Job Area:\nEngineering Group, Engineering Group > Software Engineering\nGeneral Summary:\nLocations: San Diego, CA Santa Clara, CA Markham CAN\nGeneral Summary:\nAs a leading technology innovator, Qualcomm pushes the boundaries of what's possible to enable next-generation experiences and drives digital transformation to help create a smarter, connected future for all. As a Qualcomm Software Engineer, you will design, develop, create, modify, and validate embedded and cloud edge software, applications, and/or specialized utility programs that launch cutting-edge, world class products that meet and exceed customer needs. Qualcomm Software Engineers collaborate with systems, hardware, architecture, test engineers, and other teams to design system-level software solutions and obtain information on performance requirements and interfaces.\nJob Overview\n• Develop comprehensive software/firmware validation strategies and test plans, including requirements traceability, test coverage, and acceptance criteria.\n• Design, develop, execute, and maintain automated validation suites for embedded CPU/SoC software and firmware at functional, integration, and system levels.\n• Perform hands-on embedded platform bring-up, firmware validation, and debugging across pre-silicon and post-silicon environments.\n• Develop scalable test automation using Python and/or C/C++ and integrate validation into continuous integration and release processes.\n• Work closely with firmware, hardware, architecture, operating systems, and platform teams to debug complex HW/SW interactions and drive issues to resolution.\n• Validate system behavior, reliability, and power/performance across representative customer use cases and workloads.\n• Drive validation readiness for new features and platforms, including test strategy, automation, regression coverage, and release qualification.\n• Provide technical leadership and mentoring, helping improve validation methodologies, automation architecture, and overall engineering quality.\nMinimum Qualifications:\n• Bachelor's degree in Engineering, Information Systems, Computer Science, or related field and 6+ years of Software Engineering or related work experience.\nOR\nMaster's degree in Engineering, Information Systems, Computer Science, or related field and 5+ years of Software Engineering or related work experience.\nOR\nPhD in Engineering, Information Systems, Computer Science, or related field and 4+ years of Software Engineering or related work experience.\n• 3+ years of work experience with Programming Language such as C, C++, Java, Python, etc.\nPreferred Qualifications:\n• 8+ years of experience in embedded software/firmware development, verification, or validation.\n• Demonstrated software test engineering in SW/FW engineering with focus on Data Center Servers (minimum 5 years).\n• Strong understanding of embedded systems, CPU/SoC architecture, and HW/SW interfaces.\n• Strong programming and automation experience using Python and/or C/C++.\n• Hands-on experience with low-level firmware debugging and embedded debug tools such as JTAG/Trace32 or equivalent.\n• Experience with pre-silicon/emulation and/or post-silicon platform bring-up and validation.\n• Strong Linux or embedded OS fundamentals and experience debugging interactions across firmware, drivers, operating systems, and hardware.\n• Experience developing scalable automated validation and CI/CD/regression solutions.\n• Demonstrated ability to work across architecture, hardware, firmware, OS, and validation teams to resolve complex system-level issues\nNice to have:\n• Prior experience with software/firmware integration across BIOS/UEFI and operating system environments on x86, ARM64, and/or RISC-V 64-bit server platforms.\n• Strong understanding of server firmware standards, specifications, and open-source implementations, particularly for ARM64-based server platforms.\n• Experience validating embedded firmware on ARM Cortex-family or comparable embedded processor architectures, using Zephyr, FreeRTOS, embedded Linux/Yocto-based distributions, or similar environments.\n• Experience validating low-level firmware functionality and HW/SW interfaces, including boot and initialization, interrupt handling, memory management, peripheral interfaces, inter-processor communication, bootloaders, device drivers, board support packages (BSPs), error handling, and recovery mechanisms.\n• Experience validating real-time and reliability characteristics of embedded systems, including task scheduling, synchronization, timing and latency, resource utilization, and system stability under normal, boundary, stress, and fault conditions.\n• Experience with CPU power and performance validation, including system behavior across representative workloads and operating conditions.\n• Experience with white-box and gray-box testing methodologies for embedded software and firmware validation.\n• Experience developing or integrating AI-assisted validation workflows for test generation, execution, failure triage, root-cause analysis, or automation, including effectively evaluating and validating AI-generated technical output.\nQualcomm is an equal opportunity employer. If you are an individual with a disability and need an accommodation during the application/hiring process, rest assured that Qualcomm is committed to providing an accessible process. You may e-mail disability-accomodations@qualcomm.com or call Qualcomm's toll-free number found here. Upon request, Qualcomm will provide reasonable accommodations to support individuals with disabilities to be able participate in the hiring process. Qualcomm is also committed to making our workplace accessible for individuals with disabilities. (Keep in mind that this email address is used to provide reasonable accommodations for individuals with disabilities. We will not respond here to requests for updates on applications or resume inquiries).\nTo all Staffing and Recruiting Agencies: Our Careers Site is only for individuals seeking a job at Qualcomm. Staffing and recruiting agencies and individuals being represented by an agency are not authorized to use this site or to submit profiles, applications or resumes, and any such submissions will be considered unsolicited. Qualcomm does not accept unsolicited resumes or applications from agencies. Please do not forward resumes to our jobs alias, Qualcomm employees or any other company location. Qualcomm is not responsible for any fees related to unsolicited resumes/applications.\nEEO Employer: Qualcomm is an equal opportunity employer; all qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, Veteran status, or any other protected classification.\nQualcomm expects its employees to abide by all applicable policies and procedures, including but not limited to security and other requirements regarding protection of Company con",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Embedded/firmware CPU validation on server hardware, not her software QA (\"design, develop"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Embedded/firmware CPU validation on server hardware, not her software QA (\"design, develop, create, modify, and validate embedded and cloud edge software\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

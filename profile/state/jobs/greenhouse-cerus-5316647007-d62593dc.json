@@ -1,0 +1,69 @@
+{
+ "id": "greenhouse:cerus:5316647007",
+ "state": "posted",
+ "job": {
+  "id": "greenhouse:cerus:5316647007",
+  "ats": "greenhouse",
+  "board": "greenhouse/cerus",
+  "title": "Senior IT QA Engineer, Enterprise Applications",
+  "company": "Cerus",
+  "location": "Concord, California (+1 more)",
+  "url": "https://www.cerus.com/careers/job-board?gh_jid=5316647007",
+  "posted": "2026-12-11T19:34:45+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$155,000 – $175,000",
+  "kind": "move",
+  "why": "Relocation: office in Concord, California (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About Cerus:\nCerus aims to be the global leader and trusted partner of blood centers and hospitals whose technology, services, and commitment are the lifeblood of safe and accessible blood for patients around the world.\nThis is a hybrid opportunity where you'll work out of our Concord office 2 times weekly.\nPosition Summary:\nWe are seeking an experienced Senior IT QA Engineer to ensure the quality of Oracle E-Business suite, Cloud applications, Integration, and Analytic platforms. This role will develop test strategies, translate business requirements into test cases, execute end-to-end testing, and provide quality metrics through dashboards. The ideal candidate is analytical, business-focused, and experienced in testing complex, integrated enterprise systems.\nKey Responsibilities:\n• Own the test strategy, scope, and schedule for releases that affect multiple applications, integrations, or business teams.\n• Translate business requirements into test scenarios that cover expected outcomes, exceptions, and downstream impacts.\n• Design and execute functional, integration, system, smoke, and regression tests. Build and maintain automated tests for repeatable, high-value scenarios.\n• Trace transactions and data through application interfaces, APIs, integration jobs, databases, and reports. Use SQL to verify business rules and reconcile results between systems.\n• Coordinate user acceptance testing with business process owners, including scenario preparation, test data, and defect triage. Support business owners in making acceptance decisions.\n• Document defects with reproducible steps, help teams identify where failures occur, and verify fixes across affected systems.\n• Track test coverage, defect trends, and unresolved risks. Communicate release readiness and recommend improvements to QA practices.\nRequired Qualifications:\n• Bachelor's degree in Computer Science, Information Systems, Engineering, or related field (or equivalent experience).\n• Five or more years of hands-on QA experience testing enterprise applications, including ownership of testing for releases or initiatives that span multiple systems.\n• Experience designing and executing end-to-end tests that cover application behavior, integrations, and downstream data.\n• Strong SQL skills for investigating discrepancies, validating business rules, and reconciling data between systems.\n• Experience building and maintaining automated regression tests using a test automation tool or framework.\n• Experience coordinating UAT, managing defects through resolution, and communicating release risks to business and technical stakeholders.\n• Experience with test and defect management.\nPreferred Qualifications:\n• Experience testing Oracle E-Business Suite, including Oracle Forms, Oracle HCM Cloud, or comparable enterprise ERP or HCM platforms.\n• Experience validating integrations between on-premises and cloud applications.\n• Experience testing CRM platforms, data warehouses, ETL pipelines, or Power BI and other reporting platforms.\n• Experience building QA dashboards or using test metrics to inform release decisions.\n• Experience using AI-assisted tools to draft test scenarios, test data, or automation scripts and validating their output.\nWe understand that our people are essential to our success. This philosophy is revealed in our competitive benefits package, designed to improve employees’ lives both on and off the job.\nBenefits plans : medical, dental, vision, domestic partner benefits, paid maternity and paternity leaves, healthcare and dependent care flexible spending, life and accidental death insurance, long-term and short-term disability insurance, matching 401(k), RSUs\nWork and family : EAP, legal and financial services, health club membership discounts, tuition reimbursement\nCompensation : The base salary range for this position in the selected city is $155,000-$175,000 annually . Base pay is one part of the total package to compensate and recognize employees for their work.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:31.050Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:41.530Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QA with automation and SQL; Oracle EBS only preferred; hybrid relocation allowed.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_cerus_5316647007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.cerus.com/careers/job-board/?gh_jid=5316647007",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334661.060769"
+ }
+}

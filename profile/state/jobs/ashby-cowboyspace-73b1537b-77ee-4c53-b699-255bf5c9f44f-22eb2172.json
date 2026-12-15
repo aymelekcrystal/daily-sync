@@ -1,0 +1,42 @@
+{
+ "id": "ashby:cowboyspace:73b1537b-77ee-4c53-b699-255bf5c9f44f",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:cowboyspace:73b1537b-77ee-4c53-b699-255bf5c9f44f",
+  "ats": "ashby",
+  "board": "ashby/cowboyspace",
+  "title": "Software Engineer, Test & Automation",
+  "company": "Cowboyspace",
+  "location": "Kent, Washington",
+  "url": "https://jobs.ashbyhq.com/cowboyspace/73b1537b-77ee-4c53-b699-255bf5c9f44f",
+  "posted": "2026-12-09T17:19:52+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$100,000 – $200,000",
+  "kind": "move",
+  "why": "Relocation: office in Kent, Washington",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Cowboy Space Corp.\nMission\nOur mission is to power humanity from the high frontier. AI’s demand for electricity is growing faster than Earth’s power grids can meet it, so we’re building data centers in space and the rocket to put them there.\nBackground\nWe started with power beaming, and it remains a core part of our work. Reason-1, our first satellite, launched in October 2026 on a mission to demonstrate sending power from orbit to Earth by laser. We’re now building Big Iron: a rocket and a megawatt-class orbital data center designed together. The data center will run AI computing on near-continuous sunlight and connect to the ground over high-bandwidth laser links. Through Big Iron Express, we plan to offer launches on Big Iron to other companies and to government missions.\nOur team\nFounded in 2024 by Robinhood co-founder Baiju Bhatt, Cowboy Space has raised $365 million from investors including Index Ventures, Breakthrough Energy Ventures, Andreessen Horowitz, and NEA. Our team of more than 100 brings experience from leading launch and satellite companies and NASA, and works from San Carlos, California, and our factory in Kent, Washington. If you want to solve hard engineering problems and help build computing in space, we want to hear from you.\nThe Role\nWe are looking for a Software Engineer, Test & Automation to build and own the software, tooling, and infrastructure used to verify our spacecraft systems throughout the development lifecycle. This includes software-in-the-loop (SIL), hardware-in-the-loop (HITL), environmental and radiation testing, hardware qualification, integration campaigns, and field tests.\nToday, much of this work is distributed among engineers who carry test infrastructure alongside their primary responsibilities. This role will establish testing and automation as a dedicated, reusable capability that every flight program can rely on. You will develop common frameworks that support multiple concurrent programs, automate complex test operations, and make it easy for flight software, avionics, hardware, and systems engineers to create trustworthy tests.\nThis is a software-focused role with significant hands-on interaction with spacecraft hardware, lab equipment, test facilities, and field operations.\nResponsibilities\n• Design, develop, and maintain reusable software frameworks for automated spacecraft testing across SIL, HITL, environmental, radiation, integration, and field-test environments\n• Own the software and automation for HITL infrastructure that exercises real flight software against flight, engineering, or emulated spacecraft hardware\n• Build SIL environments that support rapid development, regression testing, fault injection, and validation without requiring physical hardware\n• Automate environmental and qualification testing, including thermal-vacuum, vibration, shock, electromagnetic compatibility, and other test campaigns\n• Build scheduling, resource management, and reporting systems that make shared test infrastructure repeatable, self-service, and usable across multiple concurrent programs\n• Integrate automated tests into continuous integration workflows and provide clear, actionable results to engineering teams\n• Stand up, configure, and maintain test racks and supporting lab equipment, including power, data, instrumentation, and safety interfaces\n• Develop software interfaces for controlling and collecting data from power supplies, oscilloscopes, logic analyzers, data-acquisition systems, environmental chambers, and other test equipment\n• Partner with engineering teams to define test coverage, prioritize gaps, and validate hardware and software releases before integration and flight\n• Investigate failures and anomalies, distinguish test-infrastructure issues from genuine hardware or software defects, and drive root-cause analysis to closure\n• Manage configuration, calibration, versioning, data provenance, and traceability so test environments and results are reproducible and trustworthy\n• Document the test platform, develop operating procedures, and champion its adoption across the company\nBasic Qualifications\n• 3+ years of experience, or equivalent practical experience, in test automation, embedded software, hardware/software integration, validation infrastructure, or a related discipline\n• Strong software development skills in Python, C/C++, or Rust\n• Experience designing maintainable software tools, libraries, services, or frameworks used by other engineers\n• Hands-on experience testing software against physical hardware and integrating software with lab or test equipment\n• Experience with common embedded communication interfaces such as SPI, I2C, UART, CAN, and Ethernet\n• Ability to debug complex issues that cross software, hardware, instrumentation, and test-environment boundaries\n• Demonstrated focus on reusability, reliability, observability, and maintainability rather than one-off test solutions\n• Ability and willingness to support hands-on testing in laboratory, test-facility, and field environments\nPreferred Qualifications\n• Bachelor’s degree in Electrical Engineering, Computer Engineering, Computer Science, Aerospace Engineering, or a related field\n• Experience testing spacecraft, aircraft, automotive systems, robotics, or other high-reliability embedded systems\n• Experience developing SIL or HITL test environments, hardware emulators, simulators, or fault-injection systems\n• Experience automating environmental tests such as thermal-vacuum, vibration, shock, or electromagnetic compatibility testing\n• Experience supporting radiation effects testing, including total ionizing dose, single-event effects, or related test campaigns\n• Experience building software for experiment control, time-series telemetry collection, data analysis, visualization, and automated reporting\n• Experience designing or maintaining test racks, harnessing, data-acquisition systems, and lab infrastructure at scale\n• Experience supporting field-test operations where reliability, portability, remote operation, and rapid troubleshooting are important\n• Understanding of flight software concepts such as real-time systems, fault detection and recovery, command and telemetry handling, and hardware abstraction\n• Familiarity with test configuration management, requirements traceability, calibration records, and reproducible test environments\n• Experience working in fast-paced, high-ownership environments with rapid iteration cycles\nCompensation and Benefits\nThe salary range for this position is $100,000 - $200,000 annually. The actual base salary offered will depend on factors such as job-related skills, experience, qualifications, and internal equity.\n• Equity in Cowboy Space Corp.\n• Employees and their eligible dependents may enroll in medical, dental, and vision insurance\n• 401(k) retirement savings plan\n• Paid time off\n• 10 paid holidays per calendar year\n• Paid parental leave\n• Relocation assistance if applicable\n• Daily lunch in the office ",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Requires hardware and lab test experience. (\"Hands-on experience testing software against "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires hardware and lab test experience. (\"Hands-on experience testing software against physical hardware and integrating software with lab or test equip\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

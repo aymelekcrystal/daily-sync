@@ -1,0 +1,42 @@
+{
+ "id": "oracle:exzj.fa.us8.oraclecloud.com|CX_1:502",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:exzj.fa.us8.oraclecloud.com|CX_1:502",
+  "ats": "oracle",
+  "board": "oracle/exzj.fa.us8.oraclecloud.com|CX_1",
+  "title": "Test Engineer II",
+  "company": "Frontgrade",
+  "location": "Hauppauge, NY, United States",
+  "url": "https://exzj.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/502",
+  "posted": "2026-12-02T00:00:00+00:00",
+  "first_seen": "2026-12-12T18:00:00+00:00",
+  "salary": "$91,093 – $113,866",
+  "kind": "move",
+  "why": "Relocation: office in Hauppauge, NY, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nThe Test Engineer II creates and maintains application-specific software, hardware, and documentation as required to ensure the quality and integrity of product under limited supervision. This role ensures all elements of the applicable product specifications/requirements are tested and verified.\nCompensation: $ 91,092.74 - $113,865.93\n## Responsibilities\n• Develop test plans, hardware, software, and documentation\n• Design and maintain specialized test equipment and development of operating procedures\n• Interpret test results, identify and resolve test failures\n• Improve the coverage, execution, and reliability of existing test solutions\n• Collect data and generate test reports\n• Provide guidance to entry level test engineers and technicians\n• Lead test execution and validate test data to understand test facility and test article performance\n• Design detailed test cases based on requirements and test plan\n## Qualifications\nExperience:\n• Minimum two (2) years of experience in a specialized functional discipline. OR (6) years of experience may be considered in lieu of a Bachelors Degree. OR No experience required in lieu of Masters Degree.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Hardware/test equipment and test article testing, not software QA. (\"Design and maintain s"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware/test equipment and test article testing, not software QA. (\"Design and maintain specialized test equipment and development of operating procedures\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

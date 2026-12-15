@@ -1,0 +1,76 @@
+{
+ "id": "amazon:amazon:10622630",
+ "state": "posted",
+ "job": {
+  "id": "amazon:amazon:10622630",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Quality Assurance Engineer III - AMZ10618396",
+  "company": "Amazon.com Services LLC",
+  "location": "Irvine, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10622630/quality-assurance-engineer-iii-amz10618396",
+  "posted": "2026-12-07T00:00:00+00:00",
+  "first_seen": "2026-12-12T19:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Irvine, California, USA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "MULTIPLE POSITIONS AVAILABLE\nEmployer: AMAZON.COM SERVICES LLC\nOffered Position: Quality Assurance Engineer III\nJob Location: Irvine, California\nJob Number: AMZ10618396\nPosition Responsibilities:\nLead complex quality initiatives and drive testing strategies across major products and platforms, work with global teams, understand software internals deeply, and drive quality methodologies throughout the development process. Review requirements and user interaction designs. Work with development teams to understand technical architecture. Drive quality-focused methodologies in software development. Develop comprehensive test strategies and plans; leading automation initiatives and framework development. Mentor junior QA engineers. Establish testing best practices. Drive continuous quality improvements.\n40 hours / week, 8:00am-5:00pm, Salary Range: $143,832/year to $180,300/year.\nAmazon is a total compensation company. Dependent on the position offered, equity, sign-on payments, and other forms of compensation may be provided as part of a total compensation package, in addition to a full range of medical, financial, and/or other benefits. For more information, visit:\nhttps://www.aboutamazon.com/workplace/employee-benefits.\nAmazon.com is an Equal Opportunity-Affirmative Action Employer – Minority / Female / Disability / Veteran / Gender Identity / Sexual Orientation.#0000\n## Basic Qualifications\nPosition Requirements:\nMaster's degree or foreign equivalent degree in Computer Science, Engineering, Mathematics, or a related field and one year of experience in the job offered, or as a Programmer/Analyst, Software Test Developer, or a related occupation. Employer will accept a Bachelor's degree or foreign equivalent degree in Computer Science, Engineering, Mathematics, or a related field and five years of progressive post-baccalaureate experience in the job offered or a related occupation as equivalent to the Master's degree and one year of experience. Must have one year of experience in the following skill(s): (1) developing tests for large-scale software systems using Java or Shell Scripts in a Windows, UNIX, or Linux environment; (2) documenting and coordinating the deployment of manual and automated tests for complex systems; and (3) proficiency with Python, Linux, functional, and nonfunctional testing.#0000\n## Preferred Qualifications\nPlease see job description and the position requirements above.\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nLos Angeles County applicants: Job duties for this position include: work safely and cooperatively with other employees, supervisors, and staff; adhere to standards of excellence despite stressful conditions; communicate effectively and respectfully with employees, supervisors, and staff to ensure exceptional customer service; and follow all federal, state, and local laws and Company policies. Criminal history may have a direct, adverse, and negative relationship with some of the material job duties of this position. These include the duties and responsibilities listed above, as well as the abilities to adhere to company policies, exercise sound judgment, effectively manage stress and work safely and respectfully with others, exhibit trustworthiness and professionalism, and safeguard business operations and the Company’s reputation. Pursuant to the Los Angeles County Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:43.928Z",
+   "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:37.852Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QA automation and test strategy role, requirements within her experience.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/amazon_amazon_10622630/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Coordinate manual and automate test runs for patient schedul...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Deploying manual and automated tests (key words, natural wording allowed: documenting and coordinating), described as real QA work in your own words",
+   "Teladoc: \"Test functional and nonfunctional behavior of telehealth API...\" does not relate to the posting",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Teladoc: \"Build and maintain a TypeScript and Playwright framework wit...\" replace this bullet with one that shows a key posting requirement not covered yet: Test automation and framework development (key words, natural wording allowed: framework development), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: manual and automated tests",
+   "posting items not shown: Test automation and framework development, Deploying manual and automated tests"
+  ]
+ },
+ "form": {
+  "ats": "amazon",
+  "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3D2957c1b7-cc18-4aef-9af2-c32f7827eb10%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D29873521019219626486296069361003079468%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1797334614",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334657.320209"
+ }
+}

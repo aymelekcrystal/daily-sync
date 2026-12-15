@@ -1,0 +1,226 @@
+{
+ "id": "workable:tomorrow-hire:F2BAE4D573",
+ "state": "skipped",
+ "job": {
+  "id": "workable:tomorrow-hire:F2BAE4D573",
+  "ats": "workable",
+  "board": "workable/tomorrow-hire",
+  "title": "Software Tester / QA Analyst IV (Short Term)",
+  "company": "TOMORROW HIRE",
+  "location": "Richmond, Virginia",
+  "url": "https://apply.workable.com/j/F2BAE4D573",
+  "posted": "2026-12-10T00:00:00+00:00",
+  "first_seen": "2026-12-13T07:00:00+00:00",
+  "salary": "$38 – $58 / hour",
+  "kind": "move",
+  "why": "Relocation: office in Richmond, Virginia",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Title: Software Tester / QA Analyst IV (Short Term)\nWork Type: Hybrid\nLocation: Richmond, VA\nSalary: $38–$58 per hour\nStart Date: December 28, 2026\nEnd Date: May 31, 2027\nIndustry Category: Information Technology / Software Testing / Quality Assurance / Test Automation / Government\nEmployment Type: Contract\nRequisition ID: 815462\n## Job Description:\nThe Virginia Department of Taxation (TAX) is seeking an experienced Software Tester / QA Analyst to support the Virginia Tax Online (VTOL) project through automated testing, quality assurance, testing framework development, and IT quality management.\nThe successful candidate will develop and execute automated and manual testing strategies using industry best practices, Agile methodologies, and technologies including Selenium, Cucumber, Gherkin, SoapUI, JUnit, Oracle SQL, and PL/SQL.\n## Responsibilities:\n• Develop, implement, and execute data-driven and keyword-driven automation testing frameworks.\n• Design and execute testing strategies, test plans, test scenarios, and methodologies supporting Agile development.\n• Analyze business and technical requirements to establish comprehensive test coverage.\n• Develop and maintain custom automated and manual testing frameworks.\n• Perform database testing and validation using Oracle SQL and PL/SQL.\n• Create and maintain test data to support automated testing and business users.\n• Identify, document, and report software defects and collaborate with development teams to troubleshoot and reproduce issues.\n• Support testing across JBoss, Apache, Drupal, Java, C++, and PowerBuilder environments.\n• Manage multiple testing projects within design specifications and budget constraints.\nRequirements\n## Minimum Qualifications:\n• 7 years of experience implementing and executing testing strategies, plans, methodologies, and frameworks supporting Agile development.\n• 7 years of experience analyzing business and technical requirements to develop and execute test plans and strategies.\n• 7 years of experience with database testing using Oracle SQL and PL/SQL.\n• 7 years of experience with Cucumber and Gherkin frameworks.\n• 7 years of experience with version control tools such as GitHub or Azure DevOps.\n• 7 years of experience managing multiple projects within design specifications and budget restrictions.\n• 7 years of experience reporting software defects and assisting development teams with troubleshooting and defect reproduction.\n• 3 years of experience creating and maintaining test data for automation testing and business users.\n• Must be available to work on-site in Richmond, VA, on Tuesdays, Wednesdays, and Thursdays unless an alternative arrangement is approved.\n• Must be legally authorized to work in the United States without employer sponsorship, now or in the future.\n• Must physically reside within the United States throughout the assignment.\n## Preferred Qualifications:\n• 3 years of experience working with Ruby or Java.\n• 3 years of experience executing custom automated and manual testing frameworks, reviewing system requirements, and developing detailed test scenarios.\nBenefits\nCompensation:\n• Pay Rate: $38–$58 per hour\nSchedule:\n• Work Arrangement: Hybrid\nWork Location:\n• Richmond, VA",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T14:22:25.001Z",
+   "note": "the posting is closed"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Selenium, Cucumber, Oracle SQL testing; 7 years matches her experience.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ },
+ "analysis": {
+  "company": "TOMORROW HIRE",
+  "title": "Software Tester / QA Analyst IV (Short Term)",
+  "domain": "Virginia Tax Online (VTOL) government tax software testing",
+  "tools": [
+   "Selenium",
+   "Cucumber",
+   "Gherkin",
+   "SoapUI",
+   "JUnit",
+   "Oracle SQL",
+   "PL/SQL",
+   "JBoss",
+   "Apache",
+   "Drupal",
+   "Java",
+   "C++",
+   "PowerBuilder",
+   "Ruby",
+   "GitHub",
+   "Azure DevOps"
+  ],
+  "must": [
+   "Cucumber",
+   "Gherkin",
+   "Oracle SQL",
+   "PL/SQL",
+   "database testing",
+   "test plans",
+   "testing strategies",
+   "Agile development",
+   "test data",
+   "reporting software defects",
+   "version control tools",
+   "Selenium",
+   "SoapUI",
+   "JUnit"
+  ],
+  "nice": [
+   "Ruby",
+   "Java",
+   "test scenarios"
+  ],
+  "requirements": [
+   "7 years of experience implementing and executing testing strategies, plans, methodologies, and frameworks supporting Agile development.",
+   "7 years of experience analyzing business and technical requirements to develop and execute test plans and strategies.",
+   "7 years of experience with database testing using Oracle SQL and PL/SQL.",
+   "7 years of experience with Cucumber and Gherkin frameworks.",
+   "7 years of experience with version control tools such as GitHub or Azure DevOps.",
+   "7 years of experience managing multiple projects within design specifications and budget restrictions.",
+   "7 years of experience reporting software defects and assisting development teams with troubleshooting and defect reproduction.",
+   "3 years of experience creating and maintaining test data for automation testing and business users.",
+   "Must be available to work on-site in Richmond, VA, on Tuesdays, Wednesdays, and Thursdays unless an alternative arrangement is approved.",
+   "Must be legally authorized to work in the United States without employer sponsorship, now or in the future.",
+   "Must physically reside within the United States throughout the assignment.",
+   "3 years of experience working with Ruby or Java.",
+   "3 years of experience executing custom automated and manual testing frameworks, reviewing system requirements, and developing detailed test scenarios."
+  ],
+  "alternatives": [
+   [
+    "GitHub",
+    "Azure DevOps"
+   ],
+   [
+    "Ruby",
+    "Java"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Automation testing frameworks",
+    "terms": [
+     "data-driven",
+     "keyword-driven",
+     "automation testing frameworks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing strategies and plans",
+    "terms": [
+     "testing strategies",
+     "test plans",
+     "Agile methodologies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Requirements analysis and coverage",
+    "terms": [
+     "business and technical requirements",
+     "test coverage"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Database testing",
+    "terms": [
+     "database testing",
+     "Oracle SQL",
+     "PL/SQL"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test data creation",
+    "terms": [
+     "test data",
+     "business users"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect reporting",
+    "terms": [
+     "report software defects",
+     "reproduce issues"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Custom testing frameworks",
+    "terms": [
+     "testing frameworks",
+     "maintain"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cucumber and Gherkin",
+    "terms": [
+     "Cucumber",
+     "Gherkin frameworks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Version control",
+    "terms": [
+     "version control tools",
+     "GitHub",
+     "Azure DevOps"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Multi-project management",
+    "terms": [
+     "Manage multiple testing projects",
+     "budget constraints"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-environment testing",
+    "terms": [
+     "JBoss",
+     "Apache",
+     "Drupal"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Develop, implement, and execute data-driven and keyword-driven automation testing frameworks",
+   "Design and execute testing strategies, test plans, test scenarios",
+   "Analyze business and technical requirements to establish comprehensive test coverage",
+   "Perform database testing and validation using Oracle SQL and PL/SQL",
+   "Create and maintain test data",
+   "Identify, document, and report software defects",
+   "Collaborate with development teams to troubleshoot and reproduce issues",
+   "Support testing across JBoss, Apache, Drupal, Java, C++, and PowerBuilder environments",
+   "Manage multiple testing projects within design specifications and budget constraints"
+  ]
+ },
+ "needsFull": true,
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/j/F2BAE4D573",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "icims:9792",
+ "state": "posted",
+ "job": {
+  "id": "icims:9792",
+  "ats": "icims",
+  "board": "icims/Susquehanna International Group, LLP",
+  "title": "QA Engineer | Regulatory Reporting | Experienced Hire",
+  "company": "Susquehanna International Group, LLP",
+  "location": "Bala Cynwyd (Greater Philadelphia), PA, US",
+  "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job?in_iframe=1",
+  "posted": "2026-12-11T05:00:00+00:00",
+  "first_seen": "2026-12-12T17:00:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Bala Cynwyd (Greater Philadelphia), PA, US",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Overview\nSusquehanna is looking for a QA Engineer to join our Compliance Technology team. This team develops Surveillance, Monitoring and Reporting Tools for the compliance business community.\nAs a QA Engineer, you will test the data pipelines and applications that move and transform high volume trading data in a high frequency, enterprise technology environment. Much of the work is data correctness: validating that rules-based transformed output (Parquet, JSON, CSV) matches source data and conforms to written technical and regulatory specifications, across development, staging, and production. You will combine SQL, scripting, and automation to prove pipelines are correct, catch regressions before they reach production, and run down discrepancies when they do.\nThis is a development-adjacent QA role. You will read code, understand code, query large datasets directly, and own the test approach for the systems you cover.\nIn this role, you will:\n• Design test cases and build test data from technical and regulatory specifications, then verify actual output against expected output at the row and field level\n• Validate source-to-target data transformations: schema, data types, derived and computed fields, sort order, deduplication, and record counts\n• Write and run SQL to reconcile data, isolate discrepancies, and confirm fixes\n• Build and extend the automated test suite using scripting and an automated test framework\n• Use manual, semi-automated, and automated testing depending on what gives the fastest, most reliable signal\n• Investigate production issues, reproduce them, and turn the root cause into a regression test\n• Monitor data and pipeline behavior across development, staging, and production\n• Work directly with developers, business users, and technical support staff\n• Independently validate a new or changed pipeline end to end against its spec and explain exactly what you checked and what you could not\n• Investigate discrepancies and report with a clear root cause, a reproduction, and a test that would have caught it\n## What we’re looking for\nRequired:\n• Bachelor's degree in computer science or a related field, or equivalent practical experience, plus 3 to 5 years in a software development organization\n• Demonstrated proficiency designing test cases and building test data\n• Scripting in Python for test automation and data manipulation\n• Advanced SQL against relational databases: joins, aggregation, window functions, and writing queries to reconcile and diff datasets\n• Proficiency with Linux as a working environment (shell, file handling, log inspection)\n• Working knowledge of Git and standard code review practice\n• Clear written and verbal communication, strong teamwork, fast learning, and the judgment to break down business and technical problems\nStrongly preferred:\n• Experience testing data pipelines or ETL: source-to-target validation, schema and type checks, reconciliation, and data quality testing\n• Spark and big data concepts, including querying large datasets with Hive, Databricks, or equivalent\n• Comfort reasoning from a detailed technical specification and translating it into concrete checks\nNice to have:\n• Java exposure\n• Docker/Kubernetes exposure\n• Exposure to GenAI LLM models\n• Understanding of distributed systems\n• Capital markets or regulatory reporting domain knowledge (trade reporting, audit trail reporting, equities and options, CAT reporting)\nAbout Susquehanna\nSusquehanna is a global quantitative trading firm powered by scientific rigor, curiosity, and innovation. Our culture is intellectually driven and highly collaborative, bringing together researchers, engineers, and traders to design and deploy impactful strategies in our systematic trading environment. To meet the unique challenges of global markets, Susquehanna applies machine learning and advanced quantitative research to vast datasets in order to uncover actionable insights and build effective strategies. By uniting deep market expertise with cutting-edge technology, we excel in solving complex problems and pushing boundaries together.\nWhat we do\nWe are experts in trading essentially all listed financial products and asset classes, with a focus on derivatives trading. Through market making and market taking, we handle millions of trading transactions around the world every day, providing liquidity and ensuring competitive prices for buyers and sellers. While our presence in the market is broad, our trading desks are highly specialized, allowing for a deep understanding of unique drivers of each asset class.\n#LI-RH1\n#LI-Onsite\nIf you're a recruiting agency and want to partner with us, please reach out to recruiting@sig.com. Any resume or referral submitted in the absence of a signed agreement will not be eligible for an agency fee.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:34:51.849Z",
+   "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T11:36:25.353Z",
+   "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T11:37:52.873Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Data pipeline QA with SQL and Python automation; fits her skills.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/icims_9792/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ },
+ "form": {
+  "ats": "icims",
+  "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797334672.286109"
+ }
+}

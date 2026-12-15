@@ -1,0 +1,73 @@
+{
+ "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:215055",
+ "state": "posted",
+ "job": {
+  "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:215055",
+  "ats": "oracle",
+  "board": "oracle/ebxr.fa.us2.oraclecloud.com|CX_1",
+  "title": "Senior Software Development Engineer in Test (SDET)",
+  "company": "DTCC",
+  "location": "Tampa, FL, United States (+1 more)",
+  "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055",
+  "posted": "2026-12-02T00:00:00+00:00",
+  "first_seen": "2026-12-12T20:45:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Tampa, FL, United States (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nAre you ready to make an impact at DTCC?\nDo you want to work on innovative projects, collaborate with a dynamic and supportive team, and receive investment in your professional development? At DTCC, we are at the forefront of innovation in the financial markets. We are committed to helping our employees grow and succeed. We believe that you have the skills and drive to make a real impact. We foster a thriving internal community and are committed to creating a workplace that looks like the world that we serve.\nThe Information Technology group delivers secure, reliable technology solutions that enable DTCC to be the trusted infrastructure of the global capital markets. The team delivers high-quality information through activities that include development of essential, building infrastructure capabilities to meet client needs and implementing data standards and governance.\nPay and Benefits:\n• Competitive compensation, including base pay and annual incentive\n• Comprehensive health and life insurance and well-being benefits, based on location\n• Pension / Retirement benefits\n• Paid Time Off and Personal/Family Care, and other leaves of absence when needed to support your physical, financial, and emotional well-being.\n• DTCC offers a flexible/hybrid model of 3 days onsite and 2 days remote (onsite Tuesdays, Wednesdays and a third day unique to each team or employee).\nThe impact you will have in this role:\nThe SDET family is responsible for creating, designing, deploying, and supporting applications, programs, and software solutions. This may include new development, maintenance, automation, enhancement, and modernization of software products used internally and externally across DTCC platforms.\nAs a Software Development Engineer in Test (SDET) , you will help drive quality engineering practices across strategic initiatives and enterprise delivery streams. In this role, you will contribute to functional and automated testing, support shift-left quality practices, maintain end-to-end traceability, and validate complex workflows spanning user interfaces, APIs, databases, regulatory reporting, file-based ingestion, and cross-system integrations.\nYou will partner closely with Software Engineers, Product Owners, Scrum teams, and partner platforms to understand complex business and regulatory requirements, identify quality issues earlier in the software development lifecycle, and ensure comprehensive test coverage. The role includes backend and database validation, structured file and XML testing, automation, regulatory and reporting validation, and end-to-end data verification across integrated systems.\nYour Primary Responsibilities:\n• Apply software development and testing methodologies, tools, and technologies to validate business, functional, technical, and regulatory requirements across enterprise applications and platforms.\n• Design, execute, and maintain manual and automated tests across the delivery lifecycle, including functional, regression, integration, system, exploratory, and automation-assisted testing.\n• Partner with Software Engineers and Product Owners during refinement, story grooming, and scenario walkthroughs to clarify requirements, identify ambiguities and dependencies early, and improve testability before code completion.\n• Perform backend and database testing, including SQL-based data validation, to verify data accuracy, completeness, business rules, transformations, and application outputs and troubleshoot data discrepancies.\n• Validate API, UI, database, and cross-system behavior and perform end-to-end testing across integrated enterprise applications and platforms.\n• Perform file-based and structured data validation, including XML and CSV processing, schema/XSD validation, field mapping, transformations, report verification, ACK/NACK handling, error validation, and simulator-driven testing.\n• Perform end-to-end data validation and reconciliation across source data, database records, file outputs, transformations, regulatory reports, and downstream systems to identify inconsistencies and ensure data accuracy.\n• Develop, maintain, troubleshoot, and enhance automated tests using Java and existing automation frameworks while identifying opportunities to expand automated coverage and reduce manual testing.\n• Support regulatory and control-focused testing, including validation of transaction and reporting accuracy, reporting timeliness, privacy and data masking, entitlements, auditability, portal access, and downstream impacts.\n• Maintain end-to-end traceability from user stories and acceptance criteria through test scenarios, test cases, automation assets, execution evidence, and defect tracking using tools such as JIRA and ALM/AQM.\n• Contribute to continuous testing and release readiness by integrating automated checks with CI/CD pipelines and supporting smoke, sanity, regression, defect investigation, troubleshooting, and issue triage.\n• Align risk and control processes into day-to-day responsibilities to monitor and mitigate risk, escalate issues appropriately, and support secure and compliant software delivery.\n**NOTE: The Primary Responsibilities of this role are not limited to the details above. **\nQualifications:\n• Minimum of 7 years of overall related technology experience, including 4+ years of hands-on software testing, quality engineering, and test automation experience.\n• Bachelor’s degree preferred or equivalent experience.\nTalent Needed for Success\n• Strong experience with functional testing and test design, including the ability to understand complex business, technical, and regulatory requirements and translate them into comprehensive test scenarios and coverage.\n• Strong hands-on test automation experience, including experience developing, maintaining, troubleshooting, and enhancing automated tests using Java and established automation frameworks.\n• Strong experience with backend and database testing, including SQL-based data validation, data reconciliation, and troubleshooting of data discrepancies.\n• Hands-on experience testing XML and file-based workflows, including XML/CSV validation, schema/XSD validation, field mappings, transformations, and structured data outputs.\n• Experience with API, integration, UI, and cross-system testing across complex enterprise applications.\n• Experience validating data-intensive workflows across source data, database records, application outputs, reports, and downstream systems.\n• Experience with test design techniques such as equivalence partitioning, boundary value analysis, decision table testing, pairwise testing, and exploratory testing.\n• Experience with requirements traceability, test management, execution evidence, and defect lifecycle management using JIRA, ALM/AQM, or similar tools.\n• Experience working with source control and CI/CD technologies such as Git/Bitbucket and Jenkins.\n• Strong analytical and problem-solving skills with the ability to investigate issues across application, ",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T14:23:47.059Z",
+   "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-15T14:25:55.637Z",
+   "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-15T14:27:07.513Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "SDET covering UI, API and database testing; 7 years minimum is fine.",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_ebxr_fa_us2_oraclecloud_com_CX_1_215055/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate REST API responses, UI workflows and cross system b...\" opens with \"validate\" like another bullet in the same job; repeats the phrase \"intake and billing\"; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: SQL, backend and database testing, SQL-based data validation, test automation",
+   "summary copies words from the posting (\"software development engineer in test\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797344826.926279"
+ }
+}

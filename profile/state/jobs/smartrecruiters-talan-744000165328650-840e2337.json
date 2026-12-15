@@ -1,0 +1,42 @@
+{
+ "id": "smartrecruiters:talan:744000165328650",
+ "state": "skipped",
+ "job": {
+  "id": "smartrecruiters:talan:744000165328650",
+  "ats": "smartrecruiters",
+  "board": "smartrecruiters/talan",
+  "title": "Senior Software Development Engineer in Test (SDET) - Market Data Feed Ingestion",
+  "company": "Talan",
+  "location": "New York, , United States",
+  "url": "https://jobs.smartrecruiters.com/Talan/744000165328650-senior-software-development-engineer-in-test-sdet-market-data-feed-ingestion",
+  "posted": "2026-12-04T21:00:28+00:00",
+  "first_seen": "2026-12-12T19:45:01+00:00",
+  "salary": "$120,000 – $150,000",
+  "kind": "move",
+  "why": "Relocation: office in New York, , United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Job Description\nLocation: NYC (Hybrid – at least 4 days onsite/week, Monday - Thursday)\nThis is a 6 month consulting opportunity that can be extended up to 12 months\nVisa Sponsorship: Talan does not sponsor U.S. work permits or employment visas.\nWe are looking for a Senior SDET with strong experience in testing high-performance, low-latency C++ applications in the Capital Markets domain.\nThe role involves quality engineering and test automation for a real-time market data feed ingestion platform that consumes exchange market data from Cboe, NYSE, and London Stock Exchange.\nThe application is developed in C++ and processes high-volume market data streams using network protocols such as UDP multicast and TCP.\nThe candidate will be responsible for validating application functionality, binary message decoding, feed connectivity, message sequencing, order book reconstruction, data integrity, performance, and system resiliency.\nC++ Application Testing\n• Test C++ market data feed handlers and ingestion applications.\n• Validate multithreading, concurrency, and application stability.\n• Identify memory leaks, race conditions, deadlocks, and performance issues.\n• Analyze logs, core dumps, and application failures.\nMarket Data Feed Testing\n• Validate real-time market data feeds from Cboe, NYSE, and LSE.\n• Test exchange-specific binary protocols and Level 1/Level 2 data.\n• Validate trades, quotes, order book updates, and market events.\n• Verify message sequencing, timestamps, and data integrity.\nNetwork and Protocol Testing\n• Test UDP multicast, TCP connectivity, and redundant A/B feeds.\n• Validate packet loss, duplicates, out-of-order messages, and sequence gaps.\n• Test feed recovery, retransmission, and snapshot processing.\n• Use Wireshark and Linux tools for network troubleshooting.\nTest Automation\n• Develop Python-based automation frameworks for C++ applications.\n• Build market data simulators, message generators, and binary parsers.\n• Automate functional, integration, and regression testing.\n• Integrate automation with Jenkins and CI/CD pipelines.\nData Integrity and Performance Testing\n• Validate order book reconstruction and trade lifecycle events.\n• Verify data normalization and reconciliation across exchanges.\n• Perform high-throughput, stress, and endurance testing.\n• Measure processing latency and identify performance bottlenecks.\n• Validate application recovery and data integrity during failures.\n## Qualifications\nRequired Technical Skills\n• C++: Application architecture, multithreading, memory management, debugging (GDB, Valgrind), and core dump analysis.\n• Python: Automation using Pytest, binary message parsing, and C++ application integration.\n• Networking: UDP multicast, TCP/IP, Linux networking, Wireshark, and tcpdump.\n• Testing & DevOps: Functional, integration, regression, and performance testing; Git, Jenkins, CI/CD, SQL, and Kafka.\n• Exchange Protocols:\n• Cboe: PITCH, TOP feeds, market depth.\n• NYSE: Pillar, Integrated Feed, market depth.\n• LSE: Group Ticker Plant (GTP), multicast, Level 1/2 feeds.\nPreferred Qualifications\n• Experience with low-latency market data or HFT systems.\n• Knowledge of FIX protocol and financial market microstructure.\n• C++ performance profiling and optimization.\n• Linux production troubleshooting\n## Additional Information\nCompany’s Benefits\nAt Talan, we invest in our employees' well-being and empower them with benefits, including:\n• 💵 Salary between USD $120,000 - 150,000\n• 💸401(k) retirement plan with company matching\n• 🌴15 days of paid vacation per year at hire and up to 27 according to seniority (annual untaken vacation days are cashed out)\n• 📴8 paid holidays + 5 sick days + 2 personal days per year\n• ❤️‍🩹Company health, dental, and vision insurance plans + FSA\n• 🦺Voluntary STD and LTD\n• 🚍 Commuter/transit benefits\nAll your information will be kept confidential according to EEO guidelines.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Requires C++ and capital markets feed protocol expertise she lacks. (\"C++: Application arc"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires C++ and capital markets feed protocol expertise she lacks. (\"C++: Application architecture, multithreading, memory management, debugging (GDB, Valgrind), and core dump ana\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:sambanovasystems:6268174004",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:sambanovasystems:6268174004",
+  "ats": "greenhouse",
+  "board": "greenhouse/sambanovasystems",
+  "title": "Senior Quality Engineer",
+  "company": "SambaNova",
+  "location": "Austin, Texas, United States; San Jose, California, United States (+1 more)",
+  "url": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6268174004",
+  "posted": "2026-12-07T21:43:44+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$150,000 – $220,000",
+  "kind": "move",
+  "why": "Relocation: office in Austin, Texas, United States; San Jose, California, United S",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "SambaNova is a leader in next-generation AI infrastructure, delivering a full-stack inference platform for customers worldwide. At the core of SambaNova's technology is the RDU (Reconfigurable Dataflow Unit) — a chip built on a dataflow architecture rather than the traditional GPU model. Its decode performance is especially strong for agentic workloads like multi-turn agents, code generation, and long-running applications. RDUs are packaged into SambaRack, rack-scale hardware that lets customers deploy state-of-the-art models with better performance, greater energy efficiency, and faster time to value.\n## About the role\nWe are hiring a mid-level Quality Engineer for the QA team to own quality for our LLM inference stack. You will validate vLLM-based serving and disaggregated inference (HDI), help fix bugs for SambaStack and other products, and use AI as a core part of how you test, debug and analyze. The role is based at our headquarters in San Jose, California.\nThis is a quality engineering role, not manual QA: you build the automation, tracking and analysis that show whether a release is safe.\n## What you'll do\n• Test and validate vLLM-based serving and HDI: functional, performance, accuracy and regression testing, including the prefill/decode split and KV cache handoff.\n• Find, reproduce and fix bugs for SambaStack and other products, to a reasonable extent, with the engineers who own them.\n• Build automation and quality gates that give fast, reliable signals.\n• Analyze and track quality across projects: failure trends, regression health and release readiness.\n• Debug at the system level, tracing failures across model, serving, runtime and hardware layers.\n• Review AI-generated tests and code for coverage and false confidence before they ship.\n## AI-native quality engineering\nAI-native means AI does substantive technical work in your day and you stay accountable for the result: agents speed things up, and you own the judgment about what ships.\n• Use AI coding agents daily to explore unfamiliar code, build tests, diagnose failures and propose fixes.\n• Review everything AI produces for coverage gaps, weak assertions and tests that pass without proving anything.\n• Use AI to triage failures and spot patterns across runs, then verify the conclusions yourself.\n• Build reusable AI-assisted testing workflows (prompts, agents, scripts) the team can use.\n## Required Qualifications\n• About 3–5 years of software testing or quality engineering experience (mid-level).\n• Experience running, working with and debugging modern model serving and inference platforms (vLLM is one example).\n• Knowledge of model performance benchmarks, and of agentic AI features and capabilities, including how to test them.\n• Solid working knowledge of PyTorch, plus Python and Bash for automation and tooling.\n• Comfortable working in Linux, Docker and Kubernetes (K8s), and reading logs, metrics and system-level behavior.\n• Hands-on debugging and root-cause analysis on complex, multi-component systems.\n• Daily, practical use of AI tools for testing, debugging or analysis, with examples of how you verified their output.\n• Clear written and verbal communication.\n## Preferred Qualifications\n• HW/SW co-design experience, ideally with AI accelerators.\n• Agent and skill building, evaluation and evolution: building AI agents and skills for testing and debugging, measuring them, and improving them.\n• Experience with CI/CD pipelines and automated quality gates.\n• Contributions to vLLM or related open-source projects.\n• Familiarity with disaggregated serving: prefill and decode, KV cache transfer, request scheduling.\n• Experience with performance and load testing of inference systems.\n## How we work\n• Analyzer and tracker. You keep a clear picture of project health and analyze before you guess.\n• System-level thinking. You step back and see how the whole system fits, which matters more as subtasks get automated.\n• Diligent and agile. You follow things through and pick up new projects and unfamiliar systems fast.\n• Articulate. You explain the same issue differently to engineers, product and leadership.\n• Teamwork. You share what you learn and make the team's quality better, not just your own tests.\n• Positive. You bring a constructive attitude to hard bugs and tight releases.\nBase Salary Range:\nBase Pay Range\n$150,000 — $220,000 USD\nSubmission Guidelines\nPlease note that in order to be considered an applicant for any position at SambaNova Systems, you must submit an application form for each position for which you believe you are qualified.\nEEO Policy\nSambaNova Systems is an Equal Opportunity/Affirmative Action Employer. All qualified applicants will receive consideration for employment without regard basis of age (40 and over), color, disability, gender identity, genetic information, marital status, military or veteran status, national origin/ancestry, race, religion, creed, sex (including pregnancy, childbirth, breastfeeding), sexual orientation, and any other applicable status protected by federal, state, or local laws.\nBenefits Summary for US-Based, Full-Time Employment Positions\nSambaNova offers a competitive total rewards package, including the base salary, plus equity and benefits. We cover 95% premium coverage for employee medical insurance, and 77% premium coverage for dependents and offer a Health Savings Account (HSA) with employer contribution. We also offer Dental, Vision, Short/Long term Disability, Basic Life, Voluntary Life, and AD&D insurance plans in addition to Flexible Spending Account (FSA) options like Health Care, Limited Purpose, and Dependent Care. Our library of well-being benefits available to you and your dependents includes a full subscription to Headspace, Gympass+ membership with access to physical gyms, One Medical membership, counseling services with an Employee Assistance Program, and much more.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Requires model serving, PyTorch, Linux, Kubernetes hands-on, which she lacks. (\"Solid work"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires model serving, PyTorch, Linux, Kubernetes hands-on, which she lacks. (\"Solid working knowledge of PyTorch, plus Python and Bash for automation and tooling.\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

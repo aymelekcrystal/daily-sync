@@ -1,0 +1,42 @@
+{
+ "id": "breezy:seasats:52d836b9cd3d",
+ "state": "skipped",
+ "job": {
+  "id": "breezy:seasats:52d836b9cd3d",
+  "ats": "breezy",
+  "board": "breezy/seasats",
+  "title": "Senior Software QA & Release Engineer",
+  "company": "Seasats",
+  "location": "San Diego, CA",
+  "url": "https://seasats.breezy.hr/p/52d836b9cd3d-senior-software-qa-release-engineer",
+  "posted": "2026-12-09T15:36:17+00:00",
+  "first_seen": "2026-12-12T18:45:01+00:00",
+  "salary": "$150,000 – $200,000 / year",
+  "kind": "move",
+  "why": "Relocation: office in San Diego, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Role: Senior Software QA & Release Engineer\nLocation: San Diego, CA (in-office)\nSalary Range: $150,000 - $200,000 + stock options, 401k matching, and other benefits\nRole Overview:\nAt Seasats, our software doesn't just run on servers, it runs on autonomous vehicles at sea, sometimes for months at a time and thousands of miles from anyone who could physically intervene. That makes quality and disciplined release practices mission-critical and not simply nice-to-have.\nWe're looking for a Senior Software QA & Release Engineer to build the testing infrastructure and release processes that give us confidence in every update we ship from our web platforms and to the vehicles themselves. You'll help define what \"ready to ship\" means at Seasats, and build the automation that makes that bar easy to hit consistently.\nRole Details:\nAs a senior member of the team, you'll help set the standard for quality and release discipline across the company. On a day-to-day / week-to-week basis, you will:\n• Own release readiness for our web platforms and vehicle software, deciding what needs to be tested for each release and how deeply\n• Validate new features and catch regressions across our vehicle configurations, compute hardware, and software versions before anything ships\n• Put release candidates through hands-on testing, including running realistic missions on vehicles the way our customers and operators do\n• Document defects clearly enough that an engineer can reproduce them right away, with logs, build numbers, vehicle details, and steps included\n• Give the team an honest picture of release health, including test results, open and deferred issues, and the risks we're accepting, to support the go/no-go call\n• Re-test late-breaking fixes and hotfixes on the final candidate before release\n• Hand off each release to the teams deploying it with a summary of what was covered, what wasn't, and what to watch for\n• Build and maintain our library of release test cases, and work with engineering to turn repeatable manual checks into automated simulation and vehicle tests\n• Continuously refine how we release, through templates, checklists, and post-release reviews\nAbout You:\n• 6+ years in QA, system test, integration testing, or release engineering on products that combine hardware and software (robotics, autonomous vehicles, drones, or similar), with comfort testing web applications and APIs alongside vehicle software\n• A track record of running organized test efforts: writing test plans, defining what “passing” means, measuring coverage, and keeping stakeholders informed\n• Comfort working hands-on with real vehicles and equipment, including long days on your feet and good safety habits\n• Clear writing: your bug reports and status updates give readers what they need to act without a follow-up conversation\n• Experience with Jira or a comparable tracker and a disciplined approach to the defect lifecycle, from triage and severity through reproduction, verification, and closure\n• Day-to-day fluency with Linux, terminals, and SSH, such as installing builds, collecting logs, and inspecting running processes\n• Working knowledge of git, including comparing builds and tracing what changed between versions\n• Experience running release processes, including versioning, staging, rollout, and rollback\n• Good judgment about what blocks a release, and willingness to say a build isn't ready\n• Dependability: you take ownership, hit schedules, and are someone the team can count on\nBonus points if you have:\n• Prior experience as a release manager, release coordinator, or QA lead making go/no-go calls\n• Familiarity with robotics or autonomy concepts such as navigation, mission planning, or sensor systems\n• Experience testing across a fleet with varied hardware, firmware versions, configurations, or over-the-air update paths\n• Scripting or automation skills (Python, Bash, Pytest, Playwright, or similar) for automating tests, parsing logs, or gathering data\n• Exposure to simulation or hardware-in-the-loop testing\n• Familiarity with test management tools such as Xray, TestRail, or Zephyr\n• Experience collaborating with field engineers, deployment teams, or customers\n• Background in safety-critical or regulated industries such as aerospace, defense, medical devices, or automotive\nAbout Seasats:\nAt Seasats, we're passionate about delivering maritime robotics solutions to redefine the maritime industry. Our primary products are unmanned surface vehicles (USVs), designed to carry sensors at sea for months at a time. Our USVs provide persistent monitoring and data acquisition to defense, scientific, and commercial customers, and have autonomously crossed both the Pacific and Atlantic oceans. After thousands of years in which the only way to gather information from the ocean was to put people on a boat, these uncrewed vessels are transforming how humanity monitors and interacts with the ocean. Here, you'll find the space and opportunity to do your life's best work.\nAlong with your salary, you'll receive perks including:\n• Stock options\n• Competitive insurance (including a 99% employer-covered Gold HMO plan or other options)\n• 401k matching up to 4% of salary\n• Four free lunches per week\n• An employee activity fund\n• A pet-friendly office\n• Unlimited/Flex PTO\nHiring Notes:\nWhen applying, you'll be asked to provide a resume and answer a few screening questions.\nPlease note that we are currently unable to sponsor employment visas, so candidates must be independently authorized to work in the United States.\nWe appreciate diverse perspectives and life experiences, and we're committed to building a team that reflects a wide range of backgrounds. Seasats provides equal employment opportunities to all employees and applicants for employment and prohibits discrimination of any type based on race, color, religion, sex (including pregnancy, sexual orientation, or gender identity), national origin, age, disability, genetic information, marital status, protected veteran status, or any other characteristic protected under federal, state, or local law.\nWe look forward to reviewing your application!",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Requires testing hardware/software on autonomous vehicles. (\"Comfort working hands-on with"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires testing hardware/software on autonomous vehicles. (\"Comfort working hands-on with real vehicles and equipment\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ashby:havocai:e4d2d65a-d7ce-4d6c-8c95-a019e5ac00b7",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:havocai:e4d2d65a-d7ce-4d6c-8c95-a019e5ac00b7",
+  "ats": "ashby",
+  "board": "ashby/havocai",
+  "title": "Test Engineer",
+  "company": "Havocai",
+  "location": "North Kingstown, RI",
+  "url": "https://jobs.ashbyhq.com/havocai/e4d2d65a-d7ce-4d6c-8c95-a019e5ac00b7",
+  "posted": "2026-12-08T00:18:43+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$115K - $140K",
+  "kind": "move",
+  "why": "Relocation: office in North Kingstown, RI",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Us:\nHavoc is a leader in all-domain collaborative autonomy. Its software-defined hardware approach powers military and commercial-grade autonomous systems across sea, air, and land to sense, decide, and act together in complex and contested environments. Havoc connects assets, enabling them to share information, adapt in real time, and continue operating even when communications are disrupted or denied. Havoc optimizes mission performance and minimizes human risk.\nHavoc was founded in 2024 and headquartered in Providence, Rhode Island. Learn more at Havoc: All-Domain Collaborative Autonomy .\n## About the Role\nHavocAI is seeking a Test Engineer to support the development, integration, and validation of our Autonomous Surface Vessel (ASV) platforms and autonomy systems.\nThis is a highly hands-on role for an engineer who thrives in a fast-paced, dynamic environment and enjoys working at the intersection of hardware, software, autonomy, and field operations. You will work directly with engineering and mission operations teams to plan, execute, and analyze testing across mechanical systems, electrical systems, autonomy capabilities, sensors, communications, and embedded software.\nTesting at HavocAI extends well beyond the lab. You’ll help take systems from initial integration through dockside testing, sea trials, and real-world deployments—identifying issues, troubleshooting failures, validating performance, and providing actionable feedback to engineering teams.\nSuccess in this role requires strong technical judgment, a hands-on mindset, attention to detail, and the ability to move quickly as systems, priorities, and test requirements evolve.\n## Key Responsibilities\n## Test Planning & Execution\n• Develop, document, and execute test plans and procedures for mechanical, electrical, software, and integrated systems across multiple ASV platforms.\n• Define test objectives, success criteria, configurations, and data requirements in partnership with engineering teams.\n• Support testing throughout the development lifecycle, from component and subsystem validation through full-system and operational testing.\n• Identify test gaps and develop new approaches to improve system validation and overall test coverage.\n## Autonomy & Systems Validation\n• Test and evaluate autonomy algorithms, control systems, sensors, and integrated vehicle behaviors in real-world maritime environments.\n• Validate system performance across navigation, communications, propulsion, perception, and other onboard systems.\n• Partner with autonomy, hardware, software, and networking teams to integrate and validate new capabilities, payloads, and system updates.\n• Verify that integrated systems perform safely, reliably, and consistently under expected operating conditions.\n## Troubleshooting & Root Cause Analysis\n• Diagnose issues across hardware, software, networking, communications, and mechanical system interfaces.\n• Work directly with engineering teams to reproduce failures, isolate root causes, and validate corrective actions.\n• Troubleshoot issues in real time during test events and field operations where timelines and conditions can change quickly.\n• Document failures, findings, corrective actions, and recommendations to improve future system performance.\n## Data Collection & Analysis\n• Capture and analyze telemetry, sensor, system, and mission data to evaluate vehicle performance.\n• Translate test data into clear conclusions and actionable feedback for engineering teams.\n• Develop test reports that clearly communicate results, failures, risks, and recommended next steps.\n• Support continuous improvement by identifying trends and recurring issues across test events.\n## Field Testing & Operations\n• Deploy to coastal, offshore, and other maritime environments to support ASV testing, demonstrations, and field operations.\n• Operate and support ASVs during dockside testing, sea trials, and open-water test events.\n• Prepare vehicles, test equipment, sensors, tools, and supporting systems for field operations.\n• Maintain high standards for safety, configuration control, test discipline, and operational readiness during field activities.\n## Qualifications\n• 3+ years of experience in test engineering, systems integration, field testing, or a related engineering discipline involving complex systems.\n• Strong understanding of mechanical, electrical, software, and embedded systems and how they interact within robotic or autonomous platforms.\n• Hands-on experience troubleshooting complex integrated systems.\n• Experience with embedded systems, networking, and communication protocols such as CAN, UDP, and TCP/IP.\n• Experience testing or operating autonomous, robotic, or remotely operated systems.\n• Strong analytical skills with the ability to use test data to identify problems, evaluate performance, and drive technical decisions.\n• Ability to read and interpret technical documentation, system diagrams, test procedures, and engineering requirements.\n• Excellent written and verbal communication skills, including clear technical documentation and test reporting.\n• Comfortable working independently and making sound technical decisions in fast-moving field environments.\n• Willingness to work in marine, coastal, and offshore environments.\n• Ability to travel up to 50%, including multi-day field and test deployments.\n• Ability to lift up to 50 lbs.\n• U.S. Citizenship and ability to obtain and maintain a DoD Secret Security Clearance.\n## Preferred Qualifications\n• Bachelor’s degree in Mechanical Engineering, Electrical Engineering, Systems Engineering, Ocean Engineering, or a related technical discipline.\n• Experience testing Autonomous Surface Vessels (ASVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs), or other autonomous robotic platforms.\n• Familiarity with autonomy frameworks such as ROS2, MOOS-IvP, PX4, or similar technologies.\n• Experience integrating and testing navigation, perception, communications, or other sensor and payload systems.\n• Proficiency working in Linux environments.\n• Experience developing test automation, scripts, or other tools that improve test efficiency and repeatability.\n• Experience with small boat operations, maritime safety procedures, sea trials, or operational field deployments.\n• Previous experience supporting defense, aerospace, maritime, or other mission-critical systems.\n## Location & Travel\n• This is a hands-on role requiring regular participation in vehicle integration and field testing.\n• Up to 50% travel based on testing, program, and deployment requirements.\n• Travel may include customer locations, test ranges, coastal facilities, and other maritime environments.\n• Field testing may require non-standard hours based on weather, vessel availability, test schedules, and operational requirements.\n## Benefits:\n• 100% Employer paid Health Insurance\n• Dental and Vision Insurance for you and your families\n• Life Insurance (Employer Paid)\n• Ability to participate",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T11:26:36.214Z",
+   "note": "does not fit your background: Tests physical autonomous vessels in the field; hardware testing. (\"Citizenship and abilit"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Tests physical autonomous vessels in the field; hardware testing. (\"Citizenship and ability to obtain and maintain a DoD Secret Security Clearance.\")",
+  "at": "2026-12-15T11:26:36.214Z",
+  "v": 2
+ }
+}
