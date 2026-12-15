@@ -4,7 +4,7 @@ name: quick
 # No Claude, no new jobs, so it stays short (about a minute). No "schedule" (2026-12-15): GitHub started the mail
 # crons hours late, and each late start was a wasted minute; job-radar starts them on time (jr/slack_watch.py).
 # The run name says what started it, so job-radar can see that a mail check already ran.
-run-name: "${{ inputs.act == 'mail' && 'mail check' || inputs.job && 'buttons' || 'inbox' }}"
+run-name: "${{ inputs.act == 'mail' && 'mail check' || inputs.job && 'buttons' || github.event_name == 'push' && github.event.head_commit.message || 'slack' }}"
 on:
   # the Chrome extension commits what she sent herself into the inbox: handle it right away
   push:
@@ -19,9 +19,10 @@ permissions:
   contents: write
   actions: read
 # Button runs never wait in a shared group (a waiting run is replaced by a newer one, and its presses would be
-# lost); the inbox group keeps sends one at a time (a later queued run still handles every inbox file).
+# lost); mail checks have their own group (a mail check only reads mail, so it must never replace a waiting inbox
+# run, nor be replaced by one); the inbox group keeps sends one at a time (a later queued run handles every file).
 concurrency:
-  group: quick-${{ inputs.job && github.run_id || 'inbox' }}
+  group: quick-${{ inputs.job && github.run_id || inputs.act == 'mail' && 'mail' || 'inbox' }}
   cancel-in-progress: false
 jobs:
   quick:

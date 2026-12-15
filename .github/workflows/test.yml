@@ -3,7 +3,7 @@ on:
   # pull requests only: a push to the work branch and the merge to main used to run the same checks twice,
   # and state commits (runs, her Chrome saving answers) must never spend Actions minutes
   pull_request:
-    paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json", "**/*.md", "docs/**"]
+    paths-ignore: ["profile/state/**", "profile/answers.yaml", "profile/ledger.json", "README.md", "docs/**"]
 permissions:
   contents: read
 # a newer push to the same pull request makes the older check pointless: stop it

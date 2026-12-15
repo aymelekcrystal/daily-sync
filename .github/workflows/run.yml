@@ -27,8 +27,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    # a full run takes 8-15 minutes and a hung one must not burn two hours; a manual recheck reads every review again
-    timeout-minutes: ${{ inputs.step == 'recheck' && 90 || 40 }}
+    # a full run takes 8-15 minutes (up to ~55 when Claude's burst limit slows tailoring) and a hung one must not
+    # burn two hours; a manual recheck reads every review again
+    timeout-minutes: ${{ inputs.step == 'recheck' && 90 || 60 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: main }

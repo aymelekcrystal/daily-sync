@@ -28,7 +28,8 @@ const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
       }, 5);
     } } };`;
 
-run("chrome extension (page side)", () => {
+// the tests share one browser but each has its own page and fake extension state: run side by side (CI minutes)
+run("chrome extension (page side)", { concurrent: true }, () => {
   let browser: Browser;
   beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] }); }, 30000);
   afterAll(async () => { await browser?.close(); });
