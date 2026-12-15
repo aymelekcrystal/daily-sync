@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:accordion:8431347",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:accordion:8431347",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:33:24.902Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Senior QA automation with Playwright, API, LLM app testing; hybrid office in Charlotte.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_accordion_8431347/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Developed Playwright tests in TypeScript for UI tests and AP...\" \"github\" already appears in two other bullets",
+   "Allstate: \"Wrote regression tests that replay prompt and modeled change...\" replace this bullet with one that shows a key posting requirement not covered yet: Testing for trust (key words, natural wording allowed: testing for trust, plausible-but-wrong answer), described as real QA work in your own words",
+   "posting items not shown: Testing for trust"
+  ]
  }
 }

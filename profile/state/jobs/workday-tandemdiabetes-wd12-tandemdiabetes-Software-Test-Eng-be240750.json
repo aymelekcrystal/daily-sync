@@ -33,5 +33,163 @@
   "why": "Software test automation with TypeScript, Cucumber, Selenium; matches her skills.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "Tandem Diabetes Care",
+  "title": "Software Test Engineer I (Systems Test)",
+  "domain": "diabetes technology and insulin delivery systems",
+  "tools": [
+   "Tandem Mobi system",
+   "t:slim X2 insulin pump",
+   "Control-IQ+ technology",
+   "TypeScript",
+   "C++",
+   "C#",
+   "JavaScript",
+   "Python",
+   "Cucumber",
+   "Jasmine",
+   "Appium",
+   "WebdriverIO",
+   "Selenium",
+   "MS Office suite",
+   "Word",
+   "Excel",
+   "Outlook"
+  ],
+  "must": [
+   "TypeScript",
+   "automated testing",
+   "CI/CD pipelines",
+   "automated test cases",
+   "source control",
+   "Cucumber",
+   "Jasmine",
+   "Appium",
+   "WebdriverIO",
+   "Selenium"
+  ],
+  "nice": [
+   "C++",
+   "C#",
+   "JavaScript",
+   "Python",
+   "test automation tools",
+   "source control systems",
+   "CI/CD workflows",
+   "software test cases"
+  ],
+  "requirements": [
+   "Foundational knowledge of TypeScript required; experience with additional programming or scripting languages such as C++, C#, JavaScript, or Python is preferred.",
+   "Familiarity with test frameworks used for automated testing, such as Cucumber, Jasmine, or similar technologies.",
+   "Exposure to test automation tools used for web and mobile such as Appium, WebdriverIO, Selenium, or similar technologies.",
+   "Familiarity with source control concepts and CI/CD pipelines used to support automated testing workflows.",
+   "Ability to read and follow procedures and flow diagrams.",
+   "Able to effectively share information and ideas within and outside of department in written or verbal form; able to put forth own ideas and gain understanding from others.",
+   "Ability to support effective interactions between team members and cross-functional teams.",
+   "Demonstrated ability to organize assigned tasks, manage competing priorities, meet established deadlines, and produce high-quality work with appropriate guidance.",
+   "Experience with MS Office suite (Word, Excel, Outlook).",
+   "Bachelor’s degree in engineering or computer science or related field or equivalent combination of education and applicable job experience.",
+   "Relevant internship, academic, project, or hands-on experience in software testing, software development, or test automation is preferred.",
+   "Exposure to developing and executing software test cases and documenting test results and defects, preferred.",
+   "Exposure to automated software testing and software verification activities.",
+   "Exposure to using test automation tools, source control systems, or CI/CD workflows is preferred.",
+   "Experience following detailed procedures, troubleshooting technical issues, and applying critical thinking to resolve problems within established guidelines.",
+   "Experience in mobile, cloud, or integrated software systems is preferred."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Automated test case development",
+    "terms": [
+     "automated test cases",
+     "automated test scripts"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automated test suite execution",
+    "terms": [
+     "CI/CD pipelines",
+     "automated test suites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect investigation and test results",
+    "terms": [
+     "defect investigation",
+     "test results"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "System verification and requirements review",
+    "terms": [
+     "requirements review",
+     "system verification"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test protocol and test plan work",
+    "terms": [
+     "test protocol development",
+     "approved test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation code review and source control",
+    "terms": [
+     "automation code reviews",
+     "source control"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test documentation and reporting",
+    "terms": [
+     "documentation",
+     "prepares reports"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test effort estimation",
+    "terms": [
+     "estimating test effort"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-functional collaboration",
+    "terms": [
+     "cross-functional teams",
+     "Systems Engineering"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Product failure diagnosis",
+    "terms": [
+     "product failures",
+     "development engineers"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "develop, execute, and document automated test cases",
+   "Develops and maintains automated test suites using established test automation frameworks",
+   "Executes and monitors automated test suites through CI/CD pipelines",
+   "supports system verification through requirements review and test protocol development",
+   "Reviews test results, metrics, logs, and artifacts",
+   "Collaborates with Systems Test and Systems Engineering to review product requirements, feature designs, system robustness and reliability metrics, and system configurations",
+   "Participates in automation code reviews",
+   "Assists development engineers in the diagnosis and replication of product failures",
+   "Records and compiles data for documentation of test procedures and prepares reports"
+  ]
+ },
+ "needsFull": true
 }

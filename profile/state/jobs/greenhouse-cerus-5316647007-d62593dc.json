@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:cerus:5316647007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:cerus:5316647007",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:31.050Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Software QA with automation and SQL; Oracle EBS only preferred; hybrid relocation allowed.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_cerus_5316647007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

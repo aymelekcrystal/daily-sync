@@ -1,6 +1,6 @@
 {
  "id": "amazon:amazon:10622630",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "amazon:amazon:10622630",
   "ats": "amazon",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:43.928Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,18 @@
   "why": "Software QA automation and test strategy role, requirements within her experience.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/amazon_amazon_10622630/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Coordinate manual and automate test runs for patient schedul...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Deploying manual and automated tests (key words, natural wording allowed: documenting and coordinating), described as real QA work in your own words",
+   "Teladoc: \"Test functional and nonfunctional behavior of telehealth API...\" does not relate to the posting",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Teladoc: \"Build and maintain a TypeScript and Playwright framework wit...\" replace this bullet with one that shows a key posting requirement not covered yet: Test automation and framework development (key words, natural wording allowed: framework development), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: manual and automated tests",
+   "posting items not shown: Test automation and framework development, Deploying manual and automated tests"
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "eightfold:24140",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "eightfold:24140",
   "ats": "eightfold",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:31:56.776Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Software QA engineer role validating software products; nothing disqualifying stated.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/eightfold_24140/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

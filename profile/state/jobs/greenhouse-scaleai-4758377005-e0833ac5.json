@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:scaleai:4758377005",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:scaleai:4758377005",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:35:43.769Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Software QA/SDET with AI agent testing and API automation; strong match.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_scaleai_4758377005/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested claims assistant responses for unsafe output, checkin...\" does not relate to the posting",
+   "Allstate: \"Performed targeted manual testing of complex claims scenario...\" does not relate to the posting"
+  ]
  }
 }

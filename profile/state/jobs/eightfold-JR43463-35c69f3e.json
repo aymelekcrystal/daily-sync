@@ -1,6 +1,6 @@
 {
  "id": "eightfold:JR43463",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "eightfold:JR43463",
   "ats": "eightfold",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:54.938Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Senior SDET, 8+ years, remote US, AI testing interest.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/eightfold_JR43463/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "posting items not shown: AI tools for test authoring and triage, Bug-to-test feedback loop"
+  ]
  }
 }

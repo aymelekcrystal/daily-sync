@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:sonyinteractiveentertainmentglobal:6266935004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:sonyinteractiveentertainmentglobal:6266935004",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:35:46.792Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Software SDET with Selenium, Python, API testing; matches her skills; hybrid San Mateo is fine.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_sonyinteractiveentertainmentglobal_6266935004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Ran JMeter scripts against policy lookup and claim submissio...\" does not relate to the posting",
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
  }
 }

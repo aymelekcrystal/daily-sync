@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:clinicalarchitecture:5321504007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:clinicalarchitecture:5321504007",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:21.367Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Hands-on software testing lead with SQL; healthcare messaging is not a stated requirement.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_clinicalarchitecture_5321504007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Run exploratory and regression passes on new video visit fea...\" glues a test type onto a tool name (\"JMeter load tests\"), say what was tested instead"
+  ]
  }
 }

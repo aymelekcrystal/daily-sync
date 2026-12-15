@@ -33,5 +33,220 @@
   "why": "Software test automation on APIs and web, 4 years minimum, office in the US.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "Huntington",
+  "title": "Automation Developer Analyst Sr",
+  "domain": "Marketing Technology enterprise applications (customer engagement, personalized marketing, promotional offer management)",
+  "tools": [
+   "Github Agents",
+   "Playwright",
+   "Cucumber",
+   "Selenium",
+   "Cypress",
+   "Gherkin",
+   "TypeScript",
+   "JavaScript",
+   "Java",
+   "Python",
+   "Jenkins",
+   "GitHub Actions",
+   "Azure DevOps",
+   "Git",
+   "SQL",
+   "Oracle",
+   "DB2",
+   "SQL Server",
+   "Kubernetes",
+   "OpenShift"
+  ],
+  "must": [
+   "test automation",
+   "functional testing",
+   "performance testing",
+   "CI/CD",
+   "test report automation",
+   "test setup",
+   "Github Agents"
+  ],
+  "nice": [
+   "Playwright",
+   "Cucumber",
+   "Selenium",
+   "Cypress",
+   "BDD frameworks",
+   "Gherkin",
+   "REST API testing",
+   "TypeScript",
+   "JavaScript",
+   "Java",
+   "Python",
+   "Jenkins",
+   "GitHub Actions",
+   "Azure DevOps",
+   "Git",
+   "SQL",
+   "Oracle",
+   "DB2",
+   "SQL Server",
+   "Kubernetes",
+   "OpenShift",
+   "automated regression testing",
+   "API load testing",
+   "application observability tools"
+  ],
+  "requirements": [
+   "Applicants must be currently authorized to work in the United States on a full-time basis.",
+   "Minimum 4 years of experience in software quality engineering, test automation, or software development, including experience designing and implementing automation solutions.",
+   "Performance testing and development experience and background, experience with test setup, experience doing functional testing across batch and real time.",
+   "Test report automation, integrating testing into CI/CD,",
+   "Excellent understanding of SDLC, great at using Github Agents across AI DLC.",
+   "Strong debugging, troubleshooting, and analytical problem-solving skills.",
+   "Can do attitude, learning mindset and critical thinking with good communication skills",
+   "Bachelor's degree in Computer Science, Information Technology, Engineering, or a related field, or equivalent practical experience.",
+   "Strong hands-on programming experience with TypeScript, JavaScript, Java, or Python, with an emphasis on writing clean, maintainable, and reusable code.",
+   "Experience developing automation frameworks using Playwright, Cucumber, Selenium, Cypress, or similar technologies.",
+   "Strong experience with REST API testing and automation, including request/response validation, authentication, error handling, and integration scenarios.",
+   "Experience with BDD frameworks, including Cucumber and Gherkin.",
+   "Experience integrating automated tests into CI/CD pipelines using Jenkins, GitHub Actions, Azure DevOps, or similar tools.",
+   "Proficiency with Git-based source control, branching strategies, pull requests, and code reviews.",
+   "Strong SQL skills and experience validating data across relational databases such as Oracle, DB2, or SQL Server.",
+   "Experience testing complex integrations involving APIs, databases, batch jobs, and event-driven systems.",
+   "Familiarity with containerized applications, Kubernetes, or OpenShift environments.",
+   "Experience implementing automated regression testing strategies for enterprise applications with complex business workflows.",
+   "Exposure to performance testing, API load testing, and application observability tools."
+  ],
+  "alternatives": [
+   [
+    "Playwright",
+    "Cucumber",
+    "Selenium",
+    "Cypress"
+   ],
+   [
+    "TypeScript",
+    "JavaScript",
+    "Java",
+    "Python"
+   ],
+   [
+    "Jenkins",
+    "GitHub Actions",
+    "Azure DevOps"
+   ],
+   [
+    "Kubernetes",
+    "OpenShift"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test automation frameworks",
+    "terms": [
+     "test automation frameworks",
+     "reusable"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API and web application tests",
+    "terms": [
+     "REST APIs",
+     "web-based applications"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Regression and smoke test suites",
+    "terms": [
+     "automated regression",
+     "smoke test suites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD integration",
+    "terms": [
+     "CI/CD pipelines",
+     "continuous testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Database and backend validation",
+    "terms": [
+     "database validations",
+     "backend integration testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Performance testing and test setup",
+    "terms": [
+     "performance testing",
+     "test setup"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test report automation",
+    "terms": [
+     "Test report automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Troubleshooting automation failures",
+    "terms": [
+     "Troubleshoot automation failures",
+     "root causes"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Coding standards and code review",
+    "terms": [
+     "automation coding standards",
+     "code review processes"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test data and utilities",
+    "terms": [
+     "test-data management",
+     "reusable test utilities"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agile and design review collaboration",
+    "terms": [
+     "Agile ceremonies",
+     "solution design reviews"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "AI-assisted testing tools",
+    "terms": [
+     "AI-assisted development and testing tools"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design, develop, enhance, and maintain robust, reusable, and scalable test automation frameworks",
+   "Develop automated tests for REST APIs, web-based applications, backend services",
+   "Build comprehensive automated regression, functional, integration, and smoke test suites",
+   "Integrate automated testing into CI/CD pipelines",
+   "Perform database validations, API response verification, and backend integration testing",
+   "Troubleshoot automation failures, identify root causes",
+   "Establish and promote automation coding standards",
+   "Mentor and support team members in adopting automation frameworks",
+   "Explore and leverage AI-assisted development and testing tools",
+   "Collaborate with developers, QA engineers, business analysts, and product teams"
+  ]
+ },
+ "needsFull": true
 }

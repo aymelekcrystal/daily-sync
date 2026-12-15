@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:racapitalmanagementllc:5496886008",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:racapitalmanagementllc:5496886008",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:25.956Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software test automation with Playwright, Rest Assured, Java; hybrid Boston acceptable.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_racapitalmanagementllc_5496886008/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom intake assistant by writing prompt scenar...\" does not relate to the posting"
+  ]
  }
 }

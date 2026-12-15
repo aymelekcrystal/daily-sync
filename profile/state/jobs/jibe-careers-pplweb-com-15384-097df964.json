@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.pplweb.com:15384",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:careers.pplweb.com:15384",
   "ats": "jibe",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:36:23.661Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,16 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_careers_pplweb_com_15384/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Maintain scripted cases and plans in TestRail and GitHub, tr...\" does not relate to the posting",
+   "Allstate: \"Scheduled Playwright regression runs for frequently executed...\" does not relate to the posting",
+   "Teladoc: \"Develop QA procedures for release testing, including environ...\" replace this bullet with one that shows a key posting requirement not covered yet: Test strategies and plans (key words, natural wording allowed: test strategies and plans), described as real QA work in your own words",
+   "posting items not shown: Test strategies and plans"
+  ]
  }
 }

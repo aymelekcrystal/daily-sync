@@ -33,5 +33,218 @@
   "why": "Software SDET with Playwright/TypeScript on a desktop/web app; 5+ years.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "Realtime Robotics",
+  "title": "Software Development Engineer In Test (SDET)",
+  "domain": "robotics simulation and optimization platform",
+  "tools": [
+   "Electron",
+   "TypeScript",
+   "React",
+   "C++",
+   "Playwright",
+   "Selenium",
+   "JavaScript",
+   "GitLab CI",
+   "GitHub Actions",
+   "AWS",
+   "Process Simulate",
+   "Visual Components",
+   "Roboguide",
+   "RobotStudio",
+   "Three.js",
+   "WebGL",
+   "WebGPU",
+   "Grafana",
+   "REST",
+   "gRPC",
+   "WebSockets",
+   "OAuth/OIDC"
+  ],
+  "must": [
+   "Playwright",
+   "Selenium",
+   "TypeScript",
+   "JavaScript",
+   "quality gates",
+   "automated tests",
+   "validation frameworks",
+   "GitHub Actions",
+   "GitLab CI",
+   "CI/CD pipelines",
+   "React",
+   "debug and isolate defects",
+   "version control",
+   "code review",
+   "testing methodologies"
+  ],
+  "nice": [
+   "Process Simulate",
+   "Visual Components",
+   "Roboguide",
+   "RobotStudio",
+   "CAD",
+   "mesh",
+   "robot program file formats",
+   "kinematics",
+   "motion planning",
+   "path planning",
+   "Three.js",
+   "WebGL",
+   "WebGPU",
+   "visual regression",
+   "rendering performance",
+   "WebSockets",
+   "REST",
+   "gRPC",
+   "OAuth/OIDC",
+   "token refresh",
+   "large file transfers",
+   "Grafana"
+  ],
+  "requirements": [
+   "BS in Computer Science, Robotics, Engineering, or a related field, or equivalent practical experience; MS preferred",
+   "5+ years of experience in software testing, validation, or software development",
+   "Experience in testing applications hosted on Cloud providers like AWS etc",
+   "Active engagement with building quality gates for AI-generated code and working with AI-driven development teams to establish a quality process around their work",
+   "Experience developing automated tests or validation frameworks with Playwright or Selenium, with proficiency in TypeScript or JavaScript",
+   "Familiarity with multi-platform CI/CD systems (GitLab CI, GitHub Actions) and integrating validation into pipelines",
+   "Familiarity with React and modern frontend tooling, enough to read the code under test and write maintainable UI automation",
+   "Ability to debug and isolate defects across process and language boundaries: renderer, main, native modules, and the network",
+   "Strong understanding of software engineering practices, including version control, code review, and testing methodologies",
+   "Ability to work from our Boston, MA office approximately 50% of the time (US work authorization is required)",
+   "Strong analytical and problem-solving skills, with attention to detail in complex systems",
+   "Strong English communication skills, both verbal and written",
+   "Self-driven and able to solve challenging technical problems",
+   "Desire to work in a fast-paced startup environment",
+   "Experience with robotic simulation tools (e.g., Process Simulate, Visual Components, Roboguide, RobotStudio, or similar), or familiarity with CAD, mesh, or robot program file formats",
+   "Familiarity with robotics concepts such as kinematics, motion planning, or path planning. Experience validating motion planning or optimization systems with preference to industrial robotics or manufacturing environments",
+   "Experience testing desktop clients that communicate with a cloud backend: REST or gRPC, WebSockets or other streaming transports, OAuth/OIDC and token refresh, and large file transfers",
+   "Experience testing 3D graphics on the web stack (Three.js, WebGL, or WebGPU), including visual regression and rendering performance",
+   "Experience with data visualization tools like Grafana"
+  ],
+  "alternatives": [
+   [
+    "Playwright",
+    "Selenium"
+   ],
+   [
+    "REST",
+    "gRPC"
+   ],
+   [
+    "Three.js",
+    "WebGL",
+    "WebGPU"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Automated validation frameworks",
+    "terms": [
+     "automated validation frameworks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "End-to-end, regression, integration, and performance suites",
+    "terms": [
+     "end-to-end",
+     "regression",
+     "performance suites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Quality gates for AI-generated code",
+    "terms": [
+     "quality gates",
+     "AI-generated code"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release pipeline validation",
+    "terms": [
+     "code signing and notarization",
+     "auto-update delivery"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "CI/CD pipeline integration",
+    "terms": [
+     "CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "3D visualization and rendering performance",
+    "terms": [
+     "interactive 3D visualization",
+     "performance benchmarks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test matrix across platforms",
+    "terms": [
+     "test matrix"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect identification and resolution",
+    "terms": [
+     "defects",
+     "drive resolution"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Desktop UI testing across processes",
+    "terms": [
+     "main and renderer processes",
+     "React UI"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cloud-hosted application testing",
+    "terms": [
+     "cloud simulation",
+     "optimization services"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Customer issue diagnosis",
+    "terms": [
+     "customer machines",
+     "reproducing issues"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Software engineering practices",
+    "terms": [
+     "version control",
+     "code review"
+    ],
+    "importance": "high"
+   }
+  ],
+  "responsibilities": [
+   "validate real-world automation workflows end to end",
+   "Design and develop automated validation frameworks",
+   "Use AI to build test methodologies for AI-generated code",
+   "establish quality gates for the AI-assisted development workflows",
+   "Validate the release pipeline",
+   "Build and maintain end-to-end, regression, integration, and performance suites",
+   "Contribute to multi-platform CI/CD pipelines",
+   "Identify, reproduce, and clearly communicate defects"
+  ]
+ },
+ "needsFull": true
 }

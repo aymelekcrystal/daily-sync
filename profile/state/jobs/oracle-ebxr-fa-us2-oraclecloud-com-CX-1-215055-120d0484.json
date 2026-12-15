@@ -33,5 +33,182 @@
   "why": "SDET covering UI, API and database testing; 7 years minimum is fine.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "DTCC",
+  "title": "Senior Software Development Engineer in Test (SDET)",
+  "domain": "capital markets infrastructure",
+  "tools": [
+   "Java",
+   "SQL",
+   "XML",
+   "XSD",
+   "CSV",
+   "JIRA",
+   "ALM/AQM",
+   "Git",
+   "Bitbucket",
+   "Jenkins",
+   "Scrum"
+  ],
+  "must": [
+   "Java",
+   "SQL",
+   "Jenkins",
+   "Git",
+   "Bitbucket",
+   "JIRA",
+   "ALM/AQM",
+   "XML",
+   "XSD",
+   "backend and database testing",
+   "SQL-based data validation",
+   "test automation",
+   "functional testing",
+   "test design techniques",
+   "API testing",
+   "cross-system testing",
+   "requirements traceability",
+   "test management",
+   "defect lifecycle management",
+   "CI/CD pipelines",
+   "regression",
+   "exploratory testing",
+   "end-to-end testing",
+   "data reconciliation"
+  ],
+  "nice": [],
+  "requirements": [
+   "Strong experience with functional testing and test design, including the ability to understand complex business, technical, and regulatory requirements and translate them into comprehensive test scenarios and coverage.",
+   "Strong hands-on test automation experience, including experience developing, maintaining, troubleshooting, and enhancing automated tests using Java and established automation frameworks.",
+   "Strong experience with backend and database testing, including SQL-based data validation, data reconciliation, and troubleshooting of data discrepancies.",
+   "Hands-on experience testing XML and file-based workflows, including XML/CSV validation, schema/XSD validation, field mappings, transformations, and structured data outputs.",
+   "Experience with API, integration, UI, and cross-system testing across complex enterprise applications.",
+   "Experience validating data-intensive workflows across source data, database records, application outputs, reports, and downstream systems.",
+   "Experience with test design techniques such as equivalence partitioning, boundary value analysis, decision table testing, pairwise testing, and exploratory testing.",
+   "Experience with requirements traceability, test management, execution evidence, and defect lifecycle management using JIRA, ALM/AQM, or similar tools.",
+   "Experience working with source control and CI/CD technologies such as Git/Bitbucket and Jenkins.",
+   "Strong analytical and problem-solving skills with the ability to investigate issues across application,",
+   "Minimum of 7 years of overall related technology experience, including 4+ years of hands-on software testing, quality engineering, and test automation experience.",
+   "Bachelor’s degree preferred or equivalent experience."
+  ],
+  "alternatives": [
+   [
+    "JIRA",
+    "ALM/AQM"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Functional and automated testing",
+    "terms": [
+     "functional testing",
+     "automated testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Backend and database validation",
+    "terms": [
+     "backend and database testing",
+     "SQL-based data validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "API, UI, and cross-system validation",
+    "terms": [
+     "cross-system behavior",
+     "end-to-end testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "XML and file-based validation",
+    "terms": [
+     "XML",
+     "schema/XSD validation",
+     "file-based"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Java test automation",
+    "terms": [
+     "Java",
+     "automation frameworks"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test design",
+    "terms": [
+     "test design techniques",
+     "test scenarios"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Traceability and defect tracking",
+    "terms": [
+     "requirements traceability",
+     "defect tracking"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD and continuous testing",
+    "terms": [
+     "CI/CD pipelines",
+     "continuous testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Data reconciliation",
+    "terms": [
+     "data reconciliation",
+     "end-to-end data verification"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Regulatory and control testing",
+    "terms": [
+     "regulatory reporting",
+     "control-focused testing"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Requirements refinement",
+    "terms": [
+     "refinement",
+     "story grooming"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Risk and control processes",
+    "terms": [
+     "risk and control processes",
+     "escalate issues"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Design, execute, and maintain manual and automated tests",
+   "Perform backend and database testing",
+   "Validate API, UI, database, and cross-system behavior",
+   "Perform file-based and structured data validation",
+   "Perform end-to-end data validation and reconciliation",
+   "Develop, maintain, troubleshoot, and enhance automated tests",
+   "Support regulatory and control-focused testing",
+   "Maintain end-to-end traceability",
+   "Contribute to continuous testing and release readiness",
+   "Partner with Software Engineers and Product Owners"
+  ]
+ },
+ "needsFull": true
 }

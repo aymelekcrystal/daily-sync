@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.ctg.com:20976",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jibe:careers.ctg.com:20976",
   "ats": "jibe",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:35:26.538Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Hands-on Selenium/Playwright automation lead, matches her skills",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jibe_careers_ctg_com_20976/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"qa lead test automation quality engineering\"), say it in her own words"
+  ]
  }
 }

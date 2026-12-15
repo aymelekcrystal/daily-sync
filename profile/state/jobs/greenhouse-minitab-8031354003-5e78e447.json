@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:minitab:8031354003",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:minitab:8031354003",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:54.021Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,13 @@
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_minitab_8031354003/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Applied risk based regression prioritization to run business...\" has a tacked on purpose clause or inflated wording (\"business critical\"), end the sentence at the task"
+  ]
  }
 }

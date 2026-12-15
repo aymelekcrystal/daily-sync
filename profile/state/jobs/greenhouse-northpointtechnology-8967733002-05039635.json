@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:northpointtechnology:8967733002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:northpointtechnology:8967733002",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:32:44.385Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Software test engineer, manual and regression testing, SQL, Jira; no clearance required stated.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_northpointtechnology_8967733002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

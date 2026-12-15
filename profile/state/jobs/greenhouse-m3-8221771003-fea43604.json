@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:m3:8221771003",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:m3:8221771003",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:33:33.619Z",
+   "note": "11 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,16 @@
   "why": "Software QE for data and AI, API, SQL, Playwright; matches skills.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_m3_8221771003/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Validated analytics event data in Databricks with Python scr...\" \"databricks\" already appears in two other bullets",
+   "Pendo: \"Tested REST endpoints with Postman, checking status codes, p...\" \"sql\" already appears in two other bullets",
+   "Allstate: \"Performed exploratory and regression testing across releases...\" Allstate needs at least 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: API testing, SQL, data contract tests, test cases"
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "icims:9792",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "icims:9792",
   "ats": "icims",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-15T11:26:36.214Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-15T11:34:51.849Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Data pipeline QA with SQL and Python automation; fits her skills.",
   "at": "2026-12-15T11:26:36.214Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/icims_9792/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }
