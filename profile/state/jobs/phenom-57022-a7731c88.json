@@ -1,6 +1,6 @@
 {
  "id": "phenom:57022",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "phenom:57022",
   "ats": "phenom",
@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-12T02:53:31.706Z",
    "note": "review updated"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-15T02:21:28.476Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "tailor": {
@@ -71,13 +76,15 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site needs an account first"
+  "manual": "this site needs an account first",
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796937237.137239"
+  "ts": "1796937237.137239",
+  "removed": true
  },
- "checkedAt": "2026-12-14T02:27:51.682Z",
+ "checkedAt": "2026-12-15T02:21:28.476Z",
  "fit": {
   "ok": true,
   "why": "Hands-on SDET with Playwright/TypeScript, 8+ years, remote Eastern preferred",
