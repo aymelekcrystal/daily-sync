@@ -137,3 +137,11 @@ describe("fit check: does the posting fit her background", () => {
     expect(judged({} as JobRecord)).toBe(false);
   });
 });
+
+describe("model answers with extra text", () => {
+  it("takes the first complete JSON object when text or a second object follows", async () => {
+    const llm = fakeLlm(['{"verdicts":[{"id":"a1","fit":true,"why":"web QA {mobile}"}]}\n\n{"note":"second"}']);
+    const { json } = await import("../engine/llm/llm.js");
+    expect(await json(llm, "p", "write")).toEqual({ verdicts: [{ id: "a1", fit: true, why: "web QA {mobile}" }] });
+  });
+});

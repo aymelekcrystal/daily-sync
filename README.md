@@ -5,7 +5,7 @@ so the engine can later run for someone else with their own profile.
 
 ## How it works
 
-1. **Find**: twice a day (`run.yml`, 9:17 AM and 9:17 PM New York; twelve hours apart so each run has its own 5-hour window of the Claude plan and the free Actions minutes last the month) new postings come from job-radar's feed. Already
+1. **Find**: twice a day (`run.yml`, 9:17 AM and 9:17 PM New York, started by job-radar's loop; twelve hours apart so each run has its own 5-hour window of the Claude plan and the free Actions minutes last the month) new postings come from job-radar's feed. Already
    applied companies (ledger), the daily cap, `limits.perCompany` (postings of one company in 30 days) and
    `feed.titleExclude` (other professions that slipped into the feed) are respected. The same posting reached
    through two addresses is taken once.
@@ -35,8 +35,7 @@ so the engine can later run for someone else with their own profile.
    her a mail: an invitation, a test, a chaser or an offer is posted to #interviews even inside a "we received
    your application" mail; later mail in the same conversation follows; personal-looking mail the rules cannot
    place gets a second look by the quick model. Rejections, confirmations, newsletters and staffing pitches are
-   only counted. Checked in every scheduled run, and within minutes when job-radar's optional mail watch sees
-   new mail that looks like an invitation (`quick.yml` with `act=mail`).
+   only counted. Checked in every full run and three times a day on its own (`quick.yml` with `act=mail`).
 
 ## Layout
 
@@ -48,24 +47,35 @@ so the engine can later run for someone else with their own profile.
 | `engine/tailor/` | resume tailoring, PDF, cover letter |
 | `extension/` | Chrome extension. `read.js` is generated from `dom.ts`, `answers.ts` and `draftable.ts`: run `npx tsx scripts/build-extension.ts` after changing them. `read.js` and `content.js` reach her Chrome by themselves (pushed to main); `background.js` / `manifest.json` changes need a manual update. |
 | `profile/` | her data: profile, answers, resume, bullet bank, rules, ledger; `state/` holds one JSON per job |
-| `scripts/` | dev tools: `page-probe` (read live pages), `form-survey` (rehearse the prepare step on the waiting jobs: nothing saved, sent or posted), `form-dry-run`, `account-recon` |
+| `scripts/` | dev tools: `page-probe` (read live pages), `form-survey` (rehearse the prepare step on the waiting jobs: nothing saved, sent or posted) |
 
 ## Workflows
 
-- `run.yml`: scheduled run; manual steps `check`, `recheck` (read every unfinished review's form again with
+- `run.yml`: the twice-daily run; manual steps `check`, `recheck` (read every unfinished review's form again with
   today's code, update its Slack message in place, close closed/duplicate ones), `repost`, `poll`, `redraft`,
-  `mailcheck`, `mailback`.
-- `page-probe.yml`: read-only look at live pages (job sites cannot be reached from a dev sandbox); url `survey`
-  runs `form-survey`.
-- `quick.yml`: a send from her Chrome or a Slack button (no Claude, about a minute).
+  `mailcheck`, `mailback`, `mailclean`.
+- `quick.yml`: a send from her Chrome, Atla presses (batched), her reactions/replies, and the three daily mail
+  checks (no Claude, about a minute).
 - `draft.yml`: written questions her Chrome found on a page.
-- `test.yml`: typecheck, lint and tests on code changes (state commits do not run it, to save minutes).
+- `test.yml`: typecheck, lint and tests on pull requests with code changes (state commits and docs do not run it).
+- `page-probe.yml`: dev tool, read-only look at live pages (job sites cannot be reached from a dev sandbox); url
+  `survey` runs `form-survey`, url `fit` rehearses the fit check. Each use costs minutes.
 
-Free Actions minutes are limited (2,000 a month): the run checks this month's real usage and starts no new work
-past `limits.minutesStop`. GitHub's own schedule has been unreliable: job-radar's Slack watcher starts `run.yml`
-when a slot passes without a run, and `profile/state/slot.json` keeps a late scheduled run from doing the same
-slot twice. Claude usage per run (calls, tokens, API-equivalent cost, refusals) is kept in
-`profile/state/usage.json`, since her plan's meter is shared with other projects.
+**Actions minutes** (private repository: 2,000 free a month). The rules that keep them low (2026-12-15):
+- No workflow here has a `schedule`: GitHub started crons minutes to hours late, and every late start was billed
+  (one redid a whole run). job-radar's always-on loop runs in a public repository (free minutes) and starts
+  `run.yml` at 02:17/14:17 UTC and the mail checks at 15:00/19:30/21:45 UTC (`jr/slack_watch.py`); it checks the
+  run list first, so a slot is never started twice. `profile/state/slot.json` still keeps any late or repeated
+  run from taking a second batch of jobs for one slot.
+- job-radar starts `quick.yml` only for something she did in Slack (a reaction or reply of hers), never for the
+  bot's own posts, and batches Atla presses that come close together into one run.
+- Each job is billed in whole minutes, so a one-minute run that finds nothing to do still costs a minute: do not
+  add triggers that start runs "just in case".
+- Timeouts are set just above the longest real run, so a hung run cannot burn hours.
+- The run checks this month's real usage and starts no new work past `limits.minutesStop`.
+
+Claude usage per run (calls, tokens, API-equivalent cost, refusals) is kept in `profile/state/usage.json`, since
+her plan's meter is shared with other projects.
 
 ## Develop
 

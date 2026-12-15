@@ -106,7 +106,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
         await slack.post(cfg.profile.slack!.applications, `:hourglass: This month's free run minutes are almost used up (${minutes.used}). I will only send what you approve until next month.`);
       return;
     }
-    if (slotTaken(join(cfg.profileDir, "state"), process.env.GITHUB_EVENT_NAME)) {
+    if (slotTaken(join(cfg.profileDir, "state"), process.env.RUN_EVENT || process.env.GITHUB_EVENT_NAME)) {
       log.info("this slot already had a run: no new jobs now");
       return;
     }
@@ -296,10 +296,13 @@ async function main(): Promise<void> {
         break;
       }
       if (act.job) {
-        // a button she pressed (Atla), relayed by the watcher: only that job (runs of its own, never in parallel
-        // with the inbox: two runs must never handle the same send)
-        if (act.action === "refresh") await refreshMessage(store, sl, act.job);
-        else await actionStep(cfg, store, sl, act);
+        // buttons she pressed (Atla), relayed by the watcher: only those jobs (runs of its own, never in parallel
+        // with the inbox: two runs must never handle the same send). Presses that come close together arrive
+        // together, one job id per line, so a row of Atla presses costs one run instead of one each.
+        for (const job of act.job.split("\n").map((j) => j.trim()).filter(Boolean)) {
+          if (act.action === "refresh") await refreshMessage(store, sl, job);
+          else await actionStep(cfg, store, sl, { ...act, job });
+        }
         writeQueue(cfg, store);
         await persist("action");
         break;

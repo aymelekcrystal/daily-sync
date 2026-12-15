@@ -1,14 +1,17 @@
 name: run
-# Twice a day (her choice 2026-12-14, so the free minutes last the month), at :17 past the hour because
-# full hours are delayed most often. Twelve hours apart: each run falls into its own 5-hour window of the Claude plan.
+# Twice a day (her choice 2026-12-14): 02:17 and 14:17 UTC = 9:17 PM and 9:17 AM New York in winter. Twelve hours
+# apart, so each run falls into its own 5-hour window of the Claude plan.
+# No "schedule" here (2026-12-15): GitHub started these crons minutes to nine hours late, and every late start cost
+# minutes (one redid a whole run). job-radar's always-on loop (a public repository, free minutes) starts this
+# workflow at the slot times instead: jr/slack_watch.py run_slot.
+run-name: "${{ inputs.slot == 'yes' && 'slot run' || inputs.step || 'run' }}"
 on:
-  schedule:
-    # UTC 02:17, 14:17 = 9:17 PM, 9:17 AM New York in winter.
-    # (A timezone key did not fire on 2026-12-09.)
-    - cron: "17 2 * * *"
-    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
+      slot:
+        description: "yes = started by job-radar at a slot time (takes no second batch for a slot that was done)"
+        required: false
+        default: ""
       step:
         description: "run = full run · check = setup check · recheck = re-read unfinished reviews, close closed postings · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail · mailclean = delete wrong #interviews posts"
         required: false
@@ -24,7 +27,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # a full run takes 8-15 minutes (up to ~55 when Claude's burst limit slows tailoring) and a hung one must not
+    # burn two hours; a manual recheck reads every review again
+    timeout-minutes: ${{ inputs.step == 'recheck' && 90 || 60 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: main }
@@ -45,4 +50,5 @@ jobs:
           ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ inputs.step || 'run' }}
+          RUN_EVENT: ${{ inputs.slot == 'yes' && 'schedule' || github.event_name }}
         run: npx tsx engine/run.ts "$STEP"

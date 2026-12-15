@@ -1,35 +1,33 @@
 name: quick
-# Started by a send from her Chrome (push to the inbox), by job-radar's Slack watcher (Atla, thread replies,
-# reactions), or by the clock for her three daily mail checks. No Claude, no new jobs, so it stays short (about a minute).
+# Started by a send from her Chrome (push to the inbox) or by job-radar's always-on loop: Atla presses (batched),
+# her reactions and thread replies, and her three daily mail checks (10:00 AM, 2:30 PM and 4:45 PM New York).
+# No Claude, no new jobs, so it stays short (about a minute). No "schedule" (2026-12-15): GitHub started the mail
+# crons hours late, and each late start was a wasted minute; job-radar starts them on time (jr/slack_watch.py).
+# The run name says what started it, so job-radar can see that a mail check already ran.
+run-name: "${{ inputs.act == 'mail' && 'mail check' || inputs.job && 'buttons' || github.event_name == 'push' && github.event.head_commit.message || 'slack' }}"
 on:
   # the Chrome extension commits what she sent herself into the inbox: handle it right away
   push:
     branches: [main]
     paths: ["profile/state/inbox/*.json"] # sends only; inbox/answers/ waits for the next run
-  # her mail check times (2026-12-12): 10:00 AM, 2:30 PM and 4:45 PM New York; interview mail goes to Slack.
-  # UTC, winter time (EST = UTC-5); in summer these fire one hour later by the clock.
-  schedule:
-    - cron: "0 15 * * *"
-    - cron: "30 19 * * *"
-    - cron: "45 21 * * *"
   workflow_dispatch:
     inputs:
-      job: { description: "job id (button)", required: false, default: "" }
+      job: { description: "job id(s) of Atla presses, one per line", required: false, default: "" }
       act: { description: "ds_skip or refresh (with job), or mail (read the inbox now)", required: false, default: "" }
       user: { description: "Slack user who pressed it", required: false, default: "" }
 permissions:
   contents: write
   actions: read
-# Own groups: a queued quick run must never replace a queued scheduled run (one group = only one waits).
-# A button press gets a group per job, so pressing Atla on two jobs never cancels one of them; the inbox group
-# keeps sends one at a time (a later queued run still handles every inbox file).
+# Button runs never wait in a shared group (a waiting run is replaced by a newer one, and its presses would be
+# lost); mail checks have their own group (a mail check only reads mail, so it must never replace a waiting inbox
+# run, nor be replaced by one); the inbox group keeps sends one at a time (a later queued run handles every file).
 concurrency:
-  group: quick-${{ inputs.job || 'inbox' }}
+  group: quick-${{ inputs.job && github.run_id || inputs.act == 'mail' && 'mail' || 'inbox' }}
   cancel-in-progress: false
 jobs:
   quick:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10 # usually one minute; the longest so far took six
     steps:
       - name: Skip while a full run is going (it reads Slack itself)
         id: busy
@@ -56,6 +54,6 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DS_JOB: ${{ inputs.job }}
-          DS_ACT: ${{ inputs.act || (github.event_name == 'schedule' && 'mail') || '' }}
+          DS_ACT: ${{ inputs.act }}
           DS_USER: ${{ inputs.user }}
         run: npx tsx engine/run.ts quick
