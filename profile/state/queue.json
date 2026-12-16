@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:05:25.590Z",
+ "updated": "2026-12-16T02:24:08.574Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -4855,18 +4855,6 @@
    "items": []
   },
   {
-   "id": "phenom:R2619402",
-   "state": "posted",
-   "company": "Cencora",
-   "title": "Lead Engineer, Quality Engineering",
-   "url": "https://careers.cencora.com/us/en/job/R2619402/Lead-Engineer-Quality-Engineering",
-   "salary": "",
-   "resume": "profile/state/pdf/phenom_R2619402/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://careers.cencora.com/us/en/job/R2619402/Lead-Engineer-Quality-Engineering#ds=phenom%3AR2619402",
-   "items": []
-  },
-  {
    "id": "pinpoint:akoya-careers:594228",
    "state": "posted",
    "company": "Akoya Careers",
@@ -7098,107 +7086,6 @@
      "n": 19,
      "label": "CAPTCHA",
      "type": "text",
-     "required": true
-    }
-   ]
-  },
-  {
-   "id": "zoho_recruit:8050000035710097",
-   "state": "posted",
-   "company": "Itmagination",
-   "title": "QA Engineer - AI with GCP",
-   "url": "https://itmagination.zohorecruit.eu/jobs/Careers/8050000035710097",
-   "salary": "",
-   "resume": "profile/state/pdf/zoho_recruit_8050000035710097/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://itmagination.zohorecruit.eu/jobs/Careers/8050000035710097#ds=zoho_recruit%3A8050000035710097",
-   "items": [
-    {
-     "n": 1,
-     "label": "Upload resumes/CVs in seconds with the autofill option.",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "First Name",
-     "type": "select",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 3,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 4,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 5,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 6,
-     "label": "Mobile (Optional)",
-     "type": "select",
-     "required": false,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 7,
-     "label": "Mobile (Optional)",
-     "type": "text",
-     "required": false,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 8,
-     "label": "Country",
-     "type": "text",
-     "required": false,
-     "answer": "United States"
-    },
-    {
-     "n": 9,
-     "label": "Country of current residence",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 10,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 11,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 12,
-     "label": "CAPTCHA",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 13,
-     "label": "Are you currently a resident of a EU member state?",
-     "type": "checkbox",
      "required": true
     }
    ]
