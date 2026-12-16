@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:trexsolutions:8937069002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:trexsolutions:8937069002",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:30:19.494Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,15 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_trexsolutions_8937069002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Allstate: \"Documented test planning, automation coverage and known gaps...\" has a number or metric",
+   "summary copies words from the posting (\"manual and automated test execution\"), say it in her own words"
+  ]
  }
 }

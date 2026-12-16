@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:heartflowinc:6264304004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:heartflowinc:6264304004",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:26:58.667Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software test automation with Selenium, Playwright and API tools; 3-5 years; SaMD only preferred.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_heartflowinc_6264304004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Apply AI assisted test automation to draft traceable test ca...\" copies words from the posting (\"apply ai assisted test automation\"), describe the same work in your own words"
+  ]
  }
 }

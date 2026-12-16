@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:okta:8396710",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:okta:8396710",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:30:26.410Z",
+   "note": "9 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Software test automation in Java, SQL, CI/CD; 5+ years fits.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_okta_8396710/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test AI generated visit summaries in a Python pytest harness...\" does not relate to the posting",
+   "summary does not reflect what the posting asks for, bring in: SQL",
+   "summary copies words from the posting (\"staff software engineer in test\"), say it in her own words"
+  ]
  }
 }

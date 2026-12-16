@@ -1,6 +1,6 @@
 {
  "id": "ashby:centerfield:4b10b054-b8ab-463f-8250-81393dfeb128",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:centerfield:4b10b054-b8ab-463f-8250-81393dfeb128",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:27:09.210Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Software QA contract; 2+ years; hybrid in a US office.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_centerfield_4b10b054-b8ab-463f-8250-81393dfeb128/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build Playwright and TypeScript tests with page objects and ...\" copies words from the posting (\"stories against acceptance criteria covering core user journeys\"), describe the same work in your own words",
+   "Teladoc: \"Investigate flaky and failed tests through traces, timing an...\" copies words from the posting (\"and file actionable bug reports with reproducible steps\"), describe the same work in your own words"
+  ]
  }
 }

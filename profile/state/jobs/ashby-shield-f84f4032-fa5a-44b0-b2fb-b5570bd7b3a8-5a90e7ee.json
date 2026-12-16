@@ -1,6 +1,6 @@
 {
  "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:27:25.384Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,16 @@
   "why": "Software SDET for simulation software; minimum requirements are modest and she is a US citizen.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_shield_f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom intake assistant by writing prompts and e...\" does not relate to the posting",
+   "Allstate: \"Drafted Cucumber step definitions and Gherkin scenarios with...\" does not relate to the posting",
+   "Allstate: \"Evaluated AI generated claim summaries by comparing model ou...\" does not relate to the posting",
+   "Allstate: \"Designed API regression checks in Karate and REST Assured th...\" does not relate to the posting"
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:quince:5463919008",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:quince:5463919008",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:31:03.899Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,16 @@
   "why": "SDET with Playwright/Selenium, API, CI/CD; 3-5 years; US.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_quince_5463919008/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Created test reporting dashboards in Allure with failure ana...\" copies words from the posting (\"failure analytics and trend tracking\"), describe the same work in your own words; Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "Allstate: \"Designed a Page Object Model layer for the regression framew...\" replace this bullet with one that shows a key posting requirement not covered yet: Automation frameworks (key words, natural wording allowed: POM-based architecture), described as real QA work in your own words",
+   "summary copies words from the posting (\"for web api and mobile\"), say it in her own words",
+   "posting items not shown: Automation frameworks"
+  ]
  }
 }

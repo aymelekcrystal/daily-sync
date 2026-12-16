@@ -33,5 +33,163 @@
   "why": "Software QA with manual, automated and API testing; 2+ years; hybrid in the US.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "Shift4Payments",
+  "title": "QA Engineer I",
+  "domain": "payments ecosystems and commerce technology",
+  "tools": [
+   "JIRA",
+   "TestRail",
+   "GIT",
+   "Node.js",
+   "Postman",
+   "JavaScript",
+   "React.js",
+   "SQL",
+   "Claude",
+   "Copilot",
+   "Webdriver.io"
+  ],
+  "must": [
+   "test plans",
+   "regression testing",
+   "functional testing",
+   "manual testing",
+   "automated testing",
+   "usability testing",
+   "test cases",
+   "testing APIs",
+   "JIRA",
+   "TestRail",
+   "Postman",
+   "GIT",
+   "Node.js",
+   "JavaScript",
+   "React.js",
+   "Agile methodologies"
+  ],
+  "nice": [
+   "SQL",
+   "scripting",
+   "automated testing tools",
+   "agentic AI",
+   "Claude",
+   "Copilot",
+   "Webdriver.io"
+  ],
+  "requirements": [
+   "2+ years of experience performing functional, usability, and regression testing of business applications.",
+   "Bachelor of Science degree in Engineering, Computer Science, or a related discipline, or equivalent relevant work experience.",
+   "Understanding of various testing techniques such as testing CRM systems, GUIs, APIs, stored procedures, and business reports.",
+   "Familiarity with the Software Development Life Cycle (SDLC) and Agile methodologies, including KANBAN and Scrum frameworks.",
+   "Strong curiosity and drive to identify and resolve issues efficiently.",
+   "Excellent interpersonal, verbal, and written communication skills.",
+   "Experience with automated testing tools is a plus.",
+   "Knowledge of SQL and scripting is a plus.",
+   "Knowledge of agentic AI (i.e. Claude or Copilot etc.) and Webdriver.io is a plus.",
+   "This is hybrid work arrangement and therefore you will need to be local to one of these Shift4 offices:",
+   "Atlanta, GA; Center Valley, PA ; or Tampa, FL.",
+   "Work visa sponsorship is not available for this position either immediately or in the future."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test planning from requirements",
+    "terms": [
+     "test plans",
+     "product requirements",
+     "acceptance criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Manual and automated testing",
+    "terms": [
+     "manual and automated testing",
+     "regression testing",
+     "functional testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect tracking and follow-up",
+    "terms": [
+     "track defects",
+     "timely resolution"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test documentation and results",
+    "terms": [
+     "document test cases",
+     "documentation of test results"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "QA tool use",
+    "terms": [
+     "JIRA",
+     "TestRail"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Setup scripts and API testing",
+    "terms": [
+     "Node.js",
+     "Postman",
+     "headless API"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Diagnosing deployed system issues",
+    "terms": [
+     "deployed systems",
+     "support personnel"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Risk identification and mitigation",
+    "terms": [
+     "testing risks",
+     "mitigation strategies"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cross-platform testing",
+    "terms": [
+     "multiple platforms",
+     "technology stacks"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Modular, automation-ready test plans",
+    "terms": [
+     "modular test plans",
+     "automation readiness"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Review product requirements and create detailed test plans",
+   "Conduct thorough manual and automated testing",
+   "Diagnose and resolve issues with deployed systems",
+   "Utilize JIRA and TestRail",
+   "Identify potential testing risks and propose effective mitigation strategies",
+   "Perform testing across multiple platforms",
+   "Design modular test plans that streamline processes",
+   "Maintain clear and organized documentation of test results",
+   "Set up and utilize Postman",
+   "Deliver assigned testing tasks on schedule"
+  ]
+ },
+ "needsFull": true
 }

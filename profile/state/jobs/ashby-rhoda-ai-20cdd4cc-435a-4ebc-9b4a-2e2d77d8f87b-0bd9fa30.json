@@ -1,6 +1,6 @@
 {
  "id": "ashby:rhoda-ai:20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:rhoda-ai:20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:27:16.438Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,16 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_rhoda-ai_20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Drafted Java step definitions and API checks, then reviewed ...\" does not relate to the posting",
+   "Teladoc: \"Evaluate an AI symptom intake assistant by comparing model o...\" replace this bullet with one that shows a key posting requirement not covered yet: Debugging on Linux (key words, natural wording allowed: Solid debugging), described as real QA work in your own words",
+   "summary does not reflect what the posting asks for, bring in: test cases, exploratory testing, root cause analysis",
+   "posting items not shown: Debugging on Linux"
+  ]
  }
 }

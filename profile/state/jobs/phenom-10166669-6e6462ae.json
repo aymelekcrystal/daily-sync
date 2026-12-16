@@ -33,5 +33,191 @@
   "why": "Hands-on lead QE with mobile and automation; the leadership requirement can be project-based.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "The Walt Disney Company",
+  "title": "Lead QA Engineer",
+  "domain": "Disney Cruise Line Seaware application suite",
+  "tools": [
+   "Jira",
+   "Node.js",
+   "Charles Proxy",
+   "Postman",
+   "ALM",
+   "QTest",
+   "Java",
+   "Selenium",
+   "Appium",
+   "Flutter",
+   "Cucumber",
+   "Amazon Web Services (AWS)",
+   "Azure",
+   "NodeJS",
+   "AngularJS",
+   "Sauces Labs",
+   "iOS",
+   "Android",
+   "macOS",
+   "Windows"
+  ],
+  "must": [
+   "test automation",
+   "automation frameworks",
+   "Selenium",
+   "Appium",
+   "Cucumber",
+   "Java",
+   "Node.js",
+   "Flutter",
+   "automated tests",
+   "mobile testing",
+   "software testing methodologies",
+   "QA processes",
+   "test plans",
+   "test cases",
+   "AI-assisted tools"
+  ],
+  "nice": [
+   "Amazon Web Services (AWS)",
+   "Azure",
+   "CI/CD solutions",
+   "AngularJS",
+   "NodeJS",
+   "Web frameworks/tools",
+   "Selenium grids",
+   "cloud services device farms",
+   "Sauces Labs"
+  ],
+  "requirements": [
+   "7+ years of experience in software quality engineering, with a strong focus on mobile testing, test automation, and consumer-facing applications.",
+   "7+ years of project or team leadership experience; driving quality engineering initiatives, managing deliverables, and leading teams in Agile environments.",
+   "Extensive experience designing, developing, and executing manual and automated tests, including building and maintaining scalable test automation frameworks using tools such as Java, Selenium, Appium, Node.js, Flutter, and Cucumber.",
+   "Proven experience leading testing efforts across web and mobile platforms, including iOS, Android, macOS, Windows, and major browsers.",
+   "Deep knowledge of software testing methodologies, QA processes, automation frameworks, databases, and upstream/downstream system integrations.",
+   "Demonstrated ability to establish quality engineering standards, provide technical guidance, and promote testing best practices across teams.",
+   "Experience leveraging AI-assisted tools throughout the Software Testing Life Cycle (STLC), including test design, automation development, execution, maintenance, and code review, while ensuring quality and maintainability.",
+   "Ability to establish guidelines for responsible AI adoption in quality engineering, assess risks, and mentor teams on emerging AI-assisted testing practices.",
+   "Strong technical leadership, problem-solving, and written and verbal communication skills, with the ability to foster collaboration and deliver high-quality results.",
+   "Passion for advancing software quality engineering through continuous improvement, emerging technologies, and innovative testing practices.",
+   "Bachelor's or foreign equivalent Degree in Computer Science, Information Systems, Software or comparable field of study, and/or equivalent work experience",
+   "Lead automation efforts utilizing Amazon Web Services (AWS), Azure or other cloud services providers in support of CI/CD solutions Knowledge of test technology trends and Web frameworks/tools (AngularJS, NodeJS, cloud etc.) Experience implementing automation frameworks within cloud services Selenium grids and cloud services device farms (Sauces Labs is preferred) A passion for technology!"
+  ],
+  "alternatives": [
+   [
+    "Amazon Web Services (AWS)",
+    "Azure"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test automation frameworks",
+    "terms": [
+     "automation frameworks",
+     "framework build & maintenance"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test strategies and plans",
+    "terms": [
+     "test strategies",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test cases and execution",
+    "terms": [
+     "test cases",
+     "test execution"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Team leadership and mentoring",
+    "terms": [
+     "Lead and mentor",
+     "hands-on technical leadership"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Mobile and cross-platform testing",
+    "terms": [
+     "mobile testing",
+     "web and mobile platforms"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted testing adoption",
+    "terms": [
+     "AI-assisted testing tools",
+     "AI usage standards"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Coding standards and best practices",
+    "terms": [
+     "coding standards",
+     "best practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "CI/CD and SDLC integration",
+    "terms": [
+     "CI/CD pipelines",
+     "software development lifecycle (SDLC)"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test environments and test data",
+    "terms": [
+     "test environments",
+     "test data strategies"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agile resource planning",
+    "terms": [
+     "effort estimation",
+     "Agile environment"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Cloud and device farm automation",
+    "terms": [
+     "Selenium grids",
+     "cloud services device farms"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Automation failure resolution",
+    "terms": [
+     "automation failures",
+     "complex technical challenges"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "designing and developing automated test solutions",
+   "Lead and mentor local and geographically distributed Quality Engineering (QE) and SDET teams",
+   "Define, implement, and optimize scalable automation engineering processes",
+   "Develop and execute comprehensive test strategies, plans, and automation solutions",
+   "Promote responsible adoption of AI-assisted testing tools across the software testing lifecycle (STLC)",
+   "Partner with Software Engineering and cross-functional teams to integrate quality engineering practices throughout the software development lifecycle (SDLC) and CI/CD pipelines",
+   "Drive improvements in test architecture, automation frameworks, test environments, and execution strategies",
+   "Oversee automation resource planning, effort estimation, capacity management, and delivery timelines within an Agile environment",
+   "Establish proactive automation maintenance processes",
+   "Identify, troubleshoot, and resolve complex technical challenges, automation failures, and delivery risks"
+  ]
+ },
+ "needsFull": true
 }

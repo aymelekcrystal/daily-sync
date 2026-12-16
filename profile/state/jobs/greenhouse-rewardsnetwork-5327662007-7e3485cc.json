@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:rewardsnetwork:5327662007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:rewardsnetwork:5327662007",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:29:51.923Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Web and API test automation plus manual testing; 4-6 years is within her experience.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_rewardsnetwork_5327662007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  ]
  }
 }

@@ -33,5 +33,145 @@
   "why": "Plain software QA with manual and automated testing; 5 years required.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "Toshiba America Business Solutions, Inc. (TABS)",
+  "title": "Sr. Software QA Analyst",
+  "domain": "digital print, document management and workflow solutions",
+  "tools": [
+   "e‑BRIDGE® Global Print",
+   "Toshiba Office Collection",
+   "YouTube"
+  ],
+  "must": [
+   "test plans",
+   "test cases",
+   "regression testing",
+   "Test Automation",
+   "Defect Analysis",
+   "Technical Troubleshooting",
+   "SDLC/Agile Practices",
+   "user acceptance tests",
+   "logging defects"
+  ],
+  "nice": [],
+  "requirements": [
+   "Bachelor’s Degree or equivalent.",
+   "A minimum of 5 years of experience testing complex systems and logging defects.",
+   "Software Quality Assurance & Testing: Demonstrated creating test plans and updating detailed documentation for pre-and post-software releases (e.g., user acceptance tests scripts, release notes, and help guides).",
+   "Ability to understand Defect Analysis & Technical Troubleshooting and strong analytical experience.",
+   "Understanding Test Automation & SDLC/Agile Practices, and software development life cycle.",
+   "Demonstrated ability to offer and receive feedback tactfully and gracefully."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test strategy and test planning",
+    "terms": [
+     "test strategies",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional and regression testing",
+    "terms": [
+     "regression testing",
+     "functional testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect reporting",
+    "terms": [
+     "defects",
+     "reproduction steps"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test automation and CI/CD",
+    "terms": [
+     "Test Automation",
+     "CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Release readiness",
+    "terms": [
+     "release-candidate testing",
+     "release readiness"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Requirements traceability",
+    "terms": [
+     "traceability to requirements",
+     "acceptance criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect analysis and troubleshooting",
+    "terms": [
+     "Defect Analysis",
+     "Technical Troubleshooting"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "QA documentation and release notes",
+    "terms": [
+     "release notes",
+     "user acceptance tests"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Cross-platform testing",
+    "terms": [
+     "cloud services",
+     "browsers",
+     "operating systems"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test coverage improvement",
+    "terms": [
+     "test coverage"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Agile and SDLC practices",
+    "terms": [
+     "SDLC/Agile Practices",
+     "software development life cycle"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Stakeholder collaboration",
+    "terms": [
+     "customer issues",
+     "QA/test documentation"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Execute functional, integration, system, regression, compatibility, and exploratory testing",
+   "Develop test strategies, test plans, test cases, test scenarios, acceptance criteria, and traceability to requirements",
+   "Identify, reproduce, prioritize, and document software defects",
+   "Develop and maintain automated regression/API/UI tests where practical",
+   "Conduct release-candidate testing, smoke/sanity testing, and final regression",
+   "Assess outstanding defects and testing results",
+   "Provide data-driven QA recommendations regarding release readiness and known risks",
+   "Work closely with development, product management, support, IT, and business stakeholders"
+  ]
+ },
+ "needsFull": true
 }

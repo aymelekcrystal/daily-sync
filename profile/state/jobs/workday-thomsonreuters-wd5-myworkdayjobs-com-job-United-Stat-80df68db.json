@@ -33,5 +33,162 @@
   "why": "Playwright, Python and TypeScript automation, 7 years; clearance only needs to be obtainable.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "Thomson Reuters",
+  "title": "Sr. Automation QA Engineer",
+  "domain": "automation QA for client solutions",
+  "tools": [
+   "Playwright",
+   "Python",
+   "JavaScript/TypeScript",
+   "MCP (Model Context Protocol)",
+   "Claude"
+  ],
+  "must": [
+   "Playwright",
+   "Python",
+   "JavaScript/TypeScript",
+   "Test Automation Frameworks",
+   "test methodologies and techniques",
+   "test plans",
+   "functional testing",
+   "non-functional testing",
+   "Backend and Frontend testing and automation",
+   "agile development environment"
+  ],
+  "nice": [
+   "AI-assisted test generation",
+   "self-healing scripts",
+   "code-completion tools"
+  ],
+  "requirements": [
+   "Advanced proficiency in Python and JavaScript/TypeScript, with deep experience designing clean, modular, reusable, and maintainable code for scalable test automation",
+   "Hands-on experience with Playwright for web application test automation",
+   "Familiar in building Test Automation Frameworks from the ground up",
+   "Comprehensive understanding of test methodologies and techniques",
+   "Experience with Backend and Frontend testing and automation",
+   "Experience working in agile development environment",
+   "Minimum 7 years' experience in Quality Assurance",
+   "Have a systematic, disciplined, and analytical approach",
+   "Ability to achieve results with broad performance guidelines",
+   "Ability to handle a variety of activities simultaneously and to adapt to often changing priorities in accordance with organizational needs",
+   "Ability to devote high levels of effort and to work under tight deadlines",
+   "Ability to obtain and maintain a U.S. National Security Clearance.",
+   "U.S. Citizenship essential to comply with government contract/agency or department of Federal Government requirements.",
+   "Advanced experience evaluating and applying AI tools/technologies (e.g., AI-assisted test generation, self-healing scripts, code-completion tools) to reduce test maintenance overhead and accelerate script creation at scale",
+   "Experience leading or mentoring QA engineers"
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test automation framework design",
+    "terms": [
+     "automation framework",
+     "test structures"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Playwright functional tests",
+    "terms": [
+     "Playwright-based functional tests",
+     "critical user scenarios"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test plans and requirements",
+    "terms": [
+     "test plans",
+     "requirements"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted test script creation",
+    "terms": [
+     "AI-assisted tooling",
+     "test script creation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-driven failure analysis",
+    "terms": [
+     "analyze test failures",
+     "root causes"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Functional and non-functional testing",
+    "terms": [
+     "non-functional testing",
+     "acceptance testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Backend and frontend testing",
+    "terms": [
+     "Backend and Frontend testing and automation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Automation architecture decisions",
+    "terms": [
+     "test automation architecture",
+     "framework direction"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "MCP integration",
+    "terms": [
+     "MCP (Model Context Protocol)",
+     "defect trackers"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Mentoring QA team members",
+    "terms": [
+     "mentorship",
+     "QA team members"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Process improvement",
+    "terms": [
+     "opportunities for improvement",
+     "new processes/tools"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Status reporting and audits",
+    "terms": [
+     "project status report",
+     "quality review and audit"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Developing and reviewing automated solutions",
+   "Creating and executing test plans",
+   "Writing and executing Playwright-based functional tests",
+   "Leveraging AI-assisted tooling to accelerate test script creation, maintenance, and refactoring",
+   "Using AI to analyze test failures, suggest root causes, and recommend fixes",
+   "Leading technical decisions on test automation architecture and framework direction",
+   "Applying MCP (Model Context Protocol) to connect Claude with requirements systems, defect trackers, and test execution logs",
+   "Providing leadership and mentorship to QA team members",
+   "Preparing project status report and management review reports",
+   "Identifying opportunities for improvement in current processes and implement new processes/tools"
+  ]
+ },
+ "needsFull": true
 }

@@ -33,5 +33,143 @@
   "why": "Software test automation with Playwright/TypeScript, API, CI/CD; 4+ years.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
- }
+ },
+ "analysis": {
+  "company": "PowerSchool Group LLC",
+  "title": "Senior Quality Assurance Engineer",
+  "domain": "cloud-based K-12 education software",
+  "tools": [
+   "Playwright",
+   "TypeScript/JavaScript",
+   "Selenium",
+   "Git"
+  ],
+  "must": [
+   "test automation",
+   "TypeScript/JavaScript",
+   "Playwright",
+   "Selenium",
+   "risk-based test strategies",
+   "test plans",
+   "regression",
+   "functional",
+   "integration",
+   "API/service-level",
+   "end-to-end testing",
+   "CI/CD pipelines",
+   "Git-based source control",
+   "AI-assisted testing tools"
+  ],
+  "nice": [],
+  "requirements": [
+   "4+ years of software quality assurance/quality engineering experience, including test automation experience.",
+   "Strong ability to understand customer and product requirements, identify quality risks, and develop comprehensive, risk-based test strategies.",
+   "Hands-on experience developing and maintaining test automation using TypeScript/JavaScript; experience with Selenium or other modern automation frameworks like Playwright.",
+   "Experience using AI-assisted testing tools to accelerate test design, automation development, debugging, and defect analysis, with the ability to critically review and validate AI-generated code and test artifacts.",
+   "Experience with functional, integration, regression, API/service-level, and end-to-end testing, including integration of automated tests into CI/CD pipelines.",
+   "Strong problem-solving, troubleshooting, and analytical skills, with working knowledge of databases and web technologies/APIs.",
+   "Experience with Git-based source control and modern Agile software development practices.",
+   "Strong written and verbal communication skills with the ability to work effectively both independently and across Product and Engineering teams.",
+   "Bachelor’s degree in Computer Science, Information Technology, Engineering, or a related field, or equivalent relevant professional experience."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test automation",
+    "terms": [
+     "automated tests",
+     "Playwright"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test strategy and planning",
+    "terms": [
+     "risk-based test strategies",
+     "test plans"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Test types coverage",
+    "terms": [
+     "regression",
+     "end-to-end testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-assisted testing",
+    "terms": [
+     "AI-assisted testing tools"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CI/CD integration",
+    "terms": [
+     "CI/CD pipelines"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect investigation",
+    "terms": [
+     "root-cause analysis",
+     "defects"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Requirements and risk review",
+    "terms": [
+     "quality risks",
+     "acceptance criteria"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Coverage gap remediation",
+    "terms": [
+     "coverage gaps"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Git source control",
+    "terms": [
+     "Git-based source control"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Peer reviews and best practices",
+    "terms": [
+     "peer reviews",
+     "best practices"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Stakeholder communication",
+    "terms": [
+     "test results",
+     "cross-functional stakeholders"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Collaborate with Product and Engineering within an Agile environment",
+   "Develop and execute risk-based test strategies, test plans, and test cases",
+   "Design, develop, execute, and maintain automated tests using Playwright and TypeScript/JavaScript",
+   "Leverage AI-assisted testing and development tools",
+   "Identify and remediate automation and test coverage gaps",
+   "Review requirements, designs, and acceptance criteria to identify quality risks, gaps, and testability concerns early in the SDLC",
+   "Investigate, document, and verify software defects using effective problem-solving and root-cause analysis techniques",
+   "Communicate test results, quality risks, and release-readiness insights to cross-functional stakeholders",
+   "Champion quality engineering, automation, and continuous improvement practices"
+  ]
+ },
+ "needsFull": true
 }

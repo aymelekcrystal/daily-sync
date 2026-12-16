@@ -34,5 +34,167 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2,
   "unsure": true
- }
+ },
+ "analysis": {
+  "company": "CourtAvenue",
+  "title": "QA Lead, MarTech",
+  "domain": "MarTech: enterprise DXP, platform migrations, design systems, integrations",
+  "tools": [
+   "Playwright",
+   "TypeScript",
+   "JavaScript",
+   "Claude Code",
+   "GitHub Copilot",
+   "Playwright MCP",
+   "Adobe Experience Cloud",
+   "Optimizely",
+   "Contentful",
+   "Percy",
+   "Chromatic"
+  ],
+  "must": [
+   "Playwright",
+   "TypeScript",
+   "JavaScript",
+   "Claude Code",
+   "GitHub Copilot",
+   "Playwright MCP",
+   "accessibility testing",
+   "WCAG",
+   "regression suites",
+   "suites running in CI",
+   "test strategy",
+   "test plans"
+  ],
+  "nice": [
+   "Adobe Experience Cloud",
+   "Optimizely",
+   "Contentful",
+   "API testing",
+   "visual regression testing",
+   "Percy",
+   "Chromatic"
+  ],
+  "requirements": [
+   "Strong hands-on Playwright experience in TypeScript or JavaScript, with suites running in CI",
+   "6+ years of QA experience on web applications, including 2+ years leading testers, contractors or QA vendors",
+   "Hands-on use of AI to write, maintain and expand automated tests (Claude Code, GitHub Copilot, Playwright MCP or similar)",
+   "Experience testing CMS-driven sites, including content author workflows, personalization and multi-site setups",
+   "Accessibility testing to WCAG with automated and manual methods",
+   "Experience leading teams across time zones in the US, Latin America and Europe",
+   "Agency or consultancy delivery experience strongly preferred",
+   "Strong written communication, from defect reports to client status updates"
+  ],
+  "alternatives": [
+   [
+    "Adobe Experience Cloud",
+    "Optimizely",
+    "Contentful"
+   ]
+  ],
+  "coverage": [
+   {
+    "item": "Test strategy and release sign-off",
+    "terms": [
+     "test strategy",
+     "release sign-off"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Playwright regression suites in CI",
+    "terms": [
+     "Playwright",
+     "regression suites"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI-generated test review",
+    "terms": [
+     "AI agents",
+     "AI-generated tests"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Testing AI-powered features",
+    "terms": [
+     "AI-powered features",
+     "non-deterministic"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Accessibility, performance and analytics testing",
+    "terms": [
+     "accessibility",
+     "WCAG 2.2 AA",
+     "Core Web Vitals"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "CMS-driven site testing",
+    "terms": [
+     "CMS-driven sites",
+     "content author workflows"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Leading QA resources",
+    "terms": [
+     "Lead QA resources",
+     "coach testers"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Team AI practices",
+    "terms": [
+     "AI practices",
+     "guardrails"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Test plan and defect report review",
+    "terms": [
+     "test plans",
+     "defect reports"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Scoping and estimating QA",
+    "terms": [
+     "Scope and estimate QA",
+     "proposals"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "Release readiness reporting",
+    "terms": [
+     "release readiness",
+     "quality risk"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Own QA across MarTech programs",
+   "Build and maintain end-to-end and regression suites in Playwright, running in CI",
+   "Lead QA resources across partners and contractors",
+   "Set QA standards across the portfolio",
+   "Use AI agents to generate, maintain and expand Playwright coverage",
+   "Design and run tests for AI-powered features in client builds",
+   "Cover the full range of testing",
+   "Scope and estimate QA for new work and proposals",
+   "Report release readiness and quality risk to delivery leads and clients",
+   "Define the team's AI practices"
+  ]
+ },
+ "needsFull": true
 }

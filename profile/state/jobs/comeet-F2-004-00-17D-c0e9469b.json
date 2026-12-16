@@ -1,6 +1,6 @@
 {
  "id": "comeet:F2.004/00.17D",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "comeet:F2.004/00.17D",
   "ats": "comeet",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:27:04.006Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,16 @@
   "why": "Remote US software QA automation; no physical testing required in text.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/comeet_F2_004_00_17D/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build Postman and REST Assured checks for patient record and...\" does not relate to the posting",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Allstate: \"Automated user permission checks in Selenium and Java on cla...\" does not relate to the posting",
+   "Allstate: \"Documented automation coverage and known gaps for claims pla...\" does not relate to the posting"
+  ]
  }
 }

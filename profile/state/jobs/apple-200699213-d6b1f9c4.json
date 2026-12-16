@@ -1,6 +1,6 @@
 {
  "id": "apple:200699213",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "apple:200699213",
   "ats": "apple",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:26:54.868Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Web/API automation with Java, Karate, RestAssured, Playwright; 8 years fits.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/apple_200699213/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Integrate Cucumber and Selenium WebDriver regression suites ...\" replace this bullet with one that shows a key posting requirement not covered yet: CI/CD and deployment (key words, natural wording allowed: CI/CD integrations, deployment process), described as real QA work in your own words",
+   "posting items not shown: CI/CD and deployment"
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:axon:8201515003",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:axon:8201515003",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:26:22.296Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software QA automation with Playwright, TypeScript, mobile; hybrid CA is allowed.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_axon_8201515003/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Generate test data variations and Gherkin scenario drafts wi...\" does not relate to the posting"
+  ]
  }
 }

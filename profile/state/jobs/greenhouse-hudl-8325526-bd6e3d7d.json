@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:hudl:8325526",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:hudl:8325526",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:30:14.723Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,17 @@
   "why": "Senior software QA automation; video and Playwright only nice-to-have",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_hudl_8325526/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Define the risk based testing approach for each sprint by sc...\" repeats the phrase \"risk based testing\"",
+   "Teladoc: \"Generate test case drafts and edge case test data for intake...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Measuring quality and results (key words, natural wording allowed: measure quality, data-backed results), described as real QA work in your own words",
+   "Allstate: \"Coached QA engineers on code drafted with GitHub Copilot by ...\" does not relate to the posting",
+   "Allstate: \"Analyzed failed regression runs with AI assisted log summari...\" repeats the phrase \"with ai assisted\"; does not relate to the posting",
+   "posting items not shown: Measuring quality and results"
+  ]
  }
 }

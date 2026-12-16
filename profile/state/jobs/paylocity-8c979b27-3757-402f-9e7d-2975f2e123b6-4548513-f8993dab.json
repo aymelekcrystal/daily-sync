@@ -34,5 +34,167 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2,
   "unsure": true
- }
+ },
+ "analysis": {
+  "company": "RFgen",
+  "title": "QA Engineer",
+  "domain": "supply chain software for ERP-integrated operations",
+  "tools": [
+   "Claude",
+   "ChatGPT",
+   "SQL",
+   "Postman",
+   "Jira",
+   "Zephyr"
+  ],
+  "must": [
+   "manual testing",
+   "test planning",
+   "structured test case design",
+   "black-box",
+   "functional techniques",
+   "SQL",
+   "database validation",
+   "backend testing"
+  ],
+  "nice": [
+   "API testing",
+   "Postman",
+   "Jira",
+   "Zephyr",
+   "test management tools",
+   "automation frameworks",
+   "AI-driven testing tools",
+   "data analysis techniques"
+  ],
+  "requirements": [
+   "5+ years in software testing and quality assurance, with a track record of operating independently.",
+   "Strong hands-on manual testing experience, including black-box and functional techniques.",
+   "Demonstrated use of AI tools (e.g., Claude, ChatGPT) to improve real QA work — and an instinct for finding the next opportunity.",
+   "Proven experience in test planning and structured test case design.",
+   "Sound judgment on risk, prioritization, and juggling multiple parallel assignments.",
+   "Strong written and verbal communication, including structured reporting to stakeholders.",
+   "Comfort working as part of a globally distributed team, including some early-morning overlap with colleagues in India.",
+   "Basic SQL for database validation and backend testing.",
+   "Working understanding of programming concepts and the SDLC.",
+   "Experience testing customer implementations, configured/customized software, or system integration projects.",
+   "Exposure to ERP, Warehouse, or Inventory Management systems.",
+   "API testing experience (REST, Postman, or similar).",
+   "Familiarity with AI-driven testing tools, automation frameworks, or data analysis techniques.",
+   "Experience with Jira for defect tracking and workflow management.",
+   "Experience with test management tools (e.g., Zephyr or equivalent).",
+   "An innovative mindset toward adopting AI in everyday QA."
+  ],
+  "alternatives": [],
+  "coverage": [
+   {
+    "item": "Test planning and execution",
+    "terms": [
+     "test plans",
+     "test strategy"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Customer deployment validation",
+    "terms": [
+     "ERP/system integrations",
+     "customer deployment"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "AI in QA practices",
+    "terms": [
+     "AI-driven practices",
+     "automation strategies"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Broad and deep testing",
+    "terms": [
+     "regression",
+     "exploratory",
+     "backend/system-level testing"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Defect resolution",
+    "terms": [
+     "defects",
+     "retest"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Go-live readiness and status reporting",
+    "terms": [
+     "go-live readiness",
+     "structured status"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Manual and black-box testing",
+    "terms": [
+     "black-box",
+     "functional techniques"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "SQL database validation",
+    "terms": [
+     "SQL",
+     "database validation"
+    ],
+    "importance": "high"
+   },
+   {
+    "item": "Root cause analysis with cross-functional partners",
+    "terms": [
+     "root cause analysis",
+     "requirements"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "QA documentation and standards",
+    "terms": [
+     "QA documentation",
+     "test artifacts"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "API testing",
+    "terms": [
+     "API testing",
+     "REST"
+    ],
+    "importance": "medium"
+   },
+   {
+    "item": "ERP and inventory system exposure",
+    "terms": [
+     "ERP",
+     "Inventory Management systems"
+    ],
+    "importance": "medium"
+   }
+  ],
+  "responsibilities": [
+   "Own test planning and execution",
+   "Validate customized solutions",
+   "Participate in the AI charge in QA",
+   "Test broadly and deeply",
+   "Drive defects to resolution",
+   "Own go-live readiness",
+   "Partner across the org",
+   "Set the standard"
+  ]
+ },
+ "needsFull": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:28:22.758Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Software QA across web, API, desktop and mobile; relocation is fine",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_inductive-automation-llc_a10752ed-a476-462a-ad5f-aca4622678f9/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate failed test runs by parsing logs and stack trace...\" copies words from the posting (\"logs and stack traces and\"), describe the same work in your own words",
+   "Allstate: \"Integrated smoke and regression suites into existing Jenkins...\" replace this bullet with one that shows a key posting requirement not covered yet: Programming fundamentals (key words, natural wording allowed: Intermediate programming knowledge), described as real QA work in your own words",
+   "posting items not shown: Programming fundamentals"
+  ]
  }
 }

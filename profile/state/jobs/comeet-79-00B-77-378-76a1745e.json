@@ -1,6 +1,6 @@
 {
  "id": "comeet:79.00B/77.378",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "comeet:79.00B/77.378",
   "ats": "comeet",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-16T14:26:42.656Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software testing role; clearance only needs to be obtainable, 5 years fine.",
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/comeet_79_00B_77_378/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting"
+  ]
  }
 }
