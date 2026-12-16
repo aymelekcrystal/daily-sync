@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:axon:8201515003",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:axon:8201515003",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-16T14:31:05.915Z",
    "note": "32 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-16T14:32:56.788Z"
   }
  ],
  "fit": {
@@ -836,5 +840,9 @@
     "need": "required, not filled"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797431575.329359"
  }
 }

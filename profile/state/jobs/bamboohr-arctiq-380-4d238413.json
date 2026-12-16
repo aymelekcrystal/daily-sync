@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:arctiq:380",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "bamboohr:arctiq:380",
   "ats": "bamboohr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-16T14:31:05.915Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-16T14:32:53.977Z"
   }
  ],
  "fit": {
@@ -61,5 +65,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797431573.094729"
  }
 }

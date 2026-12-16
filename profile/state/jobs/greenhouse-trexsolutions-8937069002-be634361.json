@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:trexsolutions:8937069002",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:trexsolutions:8937069002",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-16T14:31:05.915Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-16T14:33:03.525Z"
   }
  ],
  "fit": {
@@ -62,5 +66,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797431582.928359"
  }
 }

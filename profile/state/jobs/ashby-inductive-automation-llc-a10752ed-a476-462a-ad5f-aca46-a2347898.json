@@ -1,6 +1,6 @@
 {
  "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
   "ats": "ashby",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-16T14:31:05.915Z",
    "note": "15 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-16T14:32:50.015Z"
   }
  ],
  "fit": {
@@ -396,5 +400,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797431568.623059"
  }
 }

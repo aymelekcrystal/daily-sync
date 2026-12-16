@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:hudl:8325526",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:hudl:8325526",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-16T14:31:05.915Z",
    "note": "18 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-16T14:32:58.934Z"
   }
  ],
  "fit": {
@@ -672,5 +676,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797431577.507029"
  }
 }
