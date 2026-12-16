@@ -1,6 +1,6 @@
 {
  "id": "comeet:F2.004/00.17D",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "comeet:F2.004/00.17D",
   "ats": "comeet",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:27:04.006Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -49,5 +54,13 @@
    "Allstate: \"Automated user permission checks in Selenium and Java on cla...\" does not relate to the posting",
    "Allstate: \"Documented automation coverage and known gaps for claims pla...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "comeet",
+  "url": "https://claroty.com/open-positions/00.17D",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "apple:200699213",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "apple:200699213",
   "ats": "apple",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:26:54.868Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
    "Teladoc: \"Integrate Cucumber and Selenium WebDriver regression suites ...\" replace this bullet with one that shows a key posting requirement not covered yet: CI/CD and deployment (key words, natural wording allowed: CI/CD integrations, deployment process), described as real QA work in your own words",
    "posting items not shown: CI/CD and deployment"
   ]
+ },
+ "form": {
+  "ats": "apple",
+  "url": "https://jobs.apple.com/en-us/details/200699213/software-development-engineer-in-test-retail-marcom-engineering",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

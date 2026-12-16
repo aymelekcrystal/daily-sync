@@ -1,6 +1,6 @@
 {
  "id": "ashby:centerfield:4b10b054-b8ab-463f-8250-81393dfeb128",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:centerfield:4b10b054-b8ab-463f-8250-81393dfeb128",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:27:09.210Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "15 questions"
   }
  ],
  "fit": {
@@ -46,6 +51,297 @@
   "problems": [
    "Teladoc: \"Build Playwright and TypeScript tests with page objects and ...\" copies words from the posting (\"stories against acceptance criteria covering core user journeys\"), describe the same work in your own words",
    "Teladoc: \"Investigate flaky and failed tests through traces, timing an...\" copies words from the posting (\"and file actionable bug reports with reproducible steps\"), describe the same work in your own words"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/centerfield/4b10b054-b8ab-463f-8250-81393dfeb128/application",
+  "fieldsHash": "27c80dc879e97242",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Preferred Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Current Company",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Other Website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "In your own words, tell us why Centerfield or this role aligns with your career goals or skillsets.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Cover Letter (Optional)",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "Have you worked with AI in any automation or software development capacity? If so, we’d love to hear more. Please share specific examples and your role in the process.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Are you local to Los Angeles and willing to work in our Playa Vista HQ office 3 days a week? (Tuesday, Wednesday, & Thursday)",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "I am not currently based in Los Angeles, but I am open to relocating for the right opportunity."
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "At the moment, do you require sponsorship to work in the United States?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Will you in the future require sponsorship to work in the United States?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f34",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Preferred Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Current Company",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Have you worked with AI in any automation or software development capacity? If so, we’d love to hear more. Please share specific examples and your role in the process.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "At the moment, do you require sponsorship to work in the United States?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Will you in the future require sponsorship to work in the United States?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }

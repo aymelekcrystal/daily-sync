@@ -1,6 +1,6 @@
 {
  "id": "comeet:79.00B/77.378",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "comeet:79.00B/77.378",
   "ats": "comeet",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:26:42.656Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -46,5 +51,13 @@
   "problems": [
    "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "comeet",
+  "url": "https://www.comeet.com/jobs/bdrsolutionsllc/79.00B/testing-specialist-journeyman/77.378",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

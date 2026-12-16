@@ -1,6 +1,6 @@
 {
  "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:28:22.758Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "15 questions"
   }
  ],
  "fit": {
@@ -47,6 +52,349 @@
    "Teladoc: \"Investigate failed test runs by parsing logs and stack trace...\" copies words from the posting (\"logs and stack traces and\"), describe the same work in your own words",
    "Allstate: \"Integrated smoke and regression suites into existing Jenkins...\" replace this bullet with one that shows a key posting requirement not covered yet: Programming fundamentals (key words, natural wording allowed: Intermediate programming knowledge), described as real QA work in your own words",
    "posting items not shown: Programming fundamentals"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/inductive-automation-llc/a10752ed-a476-462a-ad5f-aca4622678f9/application",
+  "fieldsHash": "8abd0695e6ab63c4",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Full Legal Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Preferred Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Please share your pronouns.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Provide your current address (including street, city, state, ZIP, and country).",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Please select your current state of residence.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "AL",
+     "AK",
+     "AZ",
+     "AR",
+     "CA",
+     "CO",
+     "CT",
+     "DE",
+     "FL",
+     "GA",
+     "HI",
+     "ID",
+     "IL",
+     "IN",
+     "IA",
+     "KS",
+     "KY",
+     "LA",
+     "ME",
+     "MD",
+     "MA",
+     "MI",
+     "MN",
+     "MS",
+     "MO",
+     "MT",
+     "NE",
+     "NV",
+     "NH",
+     "NJ",
+     "NM",
+     "NY",
+     "NC",
+     "ND",
+     "OH",
+     "OK",
+     "OR",
+     "PA",
+     "RI",
+     "SC",
+     "SD",
+     "TN",
+     "TX",
+     "UT",
+     "VT",
+     "VA",
+     "WA",
+     "WV",
+     "WI",
+     "WY"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "Current Company Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "School Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "School Location (City, State/Province, Country)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Degree Obtained / In Progress",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Field of Study",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Start Date & End Date (or Expected Graduation)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "Additional Educational Background",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "LinkedIn",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "GitHub",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f18",
+    "label": "Portfolio",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f19",
+    "label": "If hired, what is your desired start date?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "How did you hear about this job opportunity? Please specify the job site or source.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f21",
+    "label": "Have you previously been employed by Inductive Automation?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Current Enrollment Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Completed studies / Degree conferred",
+     "Currently enrolled / Actively pursuing degree",
+     "Attended, did not complete degree",
+     "N/A"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "Do you live within the United States and are legally authorized to work?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f29",
+    "label": "Will you now or in the future require sponsorship or employer support for an employment visa status (e.g., H-1B, TN, etc.) to work legally for Inductive Automation in the United States?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Full Legal Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Preferred Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Provide your current address (including street, city, state, ZIP, and country).",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Please select your current state of residence.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "School Name",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "School Location (City, State/Province, Country)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Degree Obtained / In Progress",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Start Date & End Date (or Expected Graduation)",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "If hired, what is your desired start date?",
+    "required": true,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Do you live within the United States and are legally authorized to work?",
+    "required": false,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship or employer support for an employment visa status (e.g., H-1B, TN, etc.) to work legally for Inductive Automation in the United States?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   }
   ]
  }
 }

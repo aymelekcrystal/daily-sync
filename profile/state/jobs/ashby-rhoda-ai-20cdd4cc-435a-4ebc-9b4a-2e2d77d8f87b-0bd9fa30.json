@@ -1,6 +1,6 @@
 {
  "id": "ashby:rhoda-ai:20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:rhoda-ai:20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:27:16.438Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "4 questions"
   }
  ],
  "fit": {
@@ -49,6 +54,75 @@
    "Teladoc: \"Evaluate an AI symptom intake assistant by comparing model o...\" replace this bullet with one that shows a key posting requirement not covered yet: Debugging on Linux (key words, natural wording allowed: Solid debugging), described as real QA work in your own words",
    "summary does not reflect what the posting asks for, bring in: test cases, exploratory testing, root cause analysis",
    "posting items not shown: Debugging on Linux"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/rhoda-ai/20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b/application",
+  "fieldsHash": "54116aaaf7503c95",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "On a scale of 1-10, how would you rate your profiency in writing Python / C++ code",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

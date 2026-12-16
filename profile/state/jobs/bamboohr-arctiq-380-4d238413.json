@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:arctiq:380",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:arctiq:380",
   "ats": "bamboohr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:27:46.324Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Allstate: \"Drafted step definitions and tested data builders for claims...\" repeats \"github\" from another bullet in the same job; repeats the phrase \"and tested data\"; does not relate to the posting",
    "summary copies words from the posting (\"ui api and integration testing\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://arctiq.bamboohr.com/careers/380",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

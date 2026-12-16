@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:okta:8396710",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:okta:8396710",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:30:26.410Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "summary does not reflect what the posting asks for, bring in: SQL",
    "summary copies words from the posting (\"staff software engineer in test\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8396710",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

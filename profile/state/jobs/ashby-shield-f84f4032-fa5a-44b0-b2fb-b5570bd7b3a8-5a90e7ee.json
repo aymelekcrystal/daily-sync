@@ -1,6 +1,6 @@
 {
  "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-16T14:27:25.384Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-16T14:31:05.915Z",
+   "note": "14 questions"
   }
  ],
  "fit": {
@@ -48,6 +53,340 @@
    "Allstate: \"Drafted Cucumber step definitions and Gherkin scenarios with...\" does not relate to the posting",
    "Allstate: \"Evaluated AI generated claim summaries by comparing model ou...\" does not relate to the posting",
    "Allstate: \"Designed API regression checks in Karate and REST Assured th...\" does not relate to the posting"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/shield/f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8/application",
+  "fieldsHash": "c3ebc6a40bbb25cf",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you require sponsorship for employment now or in the future?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Are you a transitioning service member?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "First Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Last Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Preferred Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "(Optional) If you selected other or would like to expand on the above, feel free to do so below",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "If you selected \"A protected Individual\" OR \"Other\" to the above question, please explain further.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "If yes, what type of sponsorship?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "If other, please provide further details",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "When are you available for full time work?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f18",
+    "label": "Shield AI provides technology, services, and support to the United States military and allied forces with their various missions. If selected for employment with Shield AI, your contributions will directly relate to and/or support these missions. Are there any reasons why you would not be able to fully contribute in support of the U.S. military and allied forces?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No",
+     "Other"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "This position may require access to information and technology that is subject to export controls, such as EAR. Are you any of the following?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "A United States Citizen",
+     "A lawful permanent resident of the United States (i.e. Greencard holder)",
+     "A protected individual",
+     "Other"
+    ]
+   },
+   {
+    "key": "f25",
+    "label": "If yes, what partnership program are you working with?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hiring our Heroes",
+     "NextOp",
+     "Skillbridge general (no program)"
+    ]
+   },
+   {
+    "key": "f28",
+    "label": "Boston, Massachusetts",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f29",
+    "label": "Dallas, Texas",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f30",
+    "label": "International",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f31",
+    "label": "San Diego, California",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f32",
+    "label": "San Francisco, California",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f33",
+    "label": "Seattle, Washington",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f34",
+    "label": "Washington, DC",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f35",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f38",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f46",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you require sponsorship for employment now or in the future?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Are you a transitioning service member?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "First Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Last Name",
+    "required": false,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Preferred Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "If yes, what type of sponsorship?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }
