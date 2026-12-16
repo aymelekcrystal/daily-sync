@@ -1,0 +1,42 @@
+{
+ "id": "lever:picklerobot:eed4ba70-2055-43f9-a57d-3fb5f6a2a897",
+ "state": "skipped",
+ "job": {
+  "id": "lever:picklerobot:eed4ba70-2055-43f9-a57d-3fb5f6a2a897",
+  "ats": "lever",
+  "board": "lever/picklerobot",
+  "title": "Senior Software Quality Assurance Engineer",
+  "company": "Picklerobot",
+  "location": "Charlestown, MA",
+  "url": "https://jobs.lever.co/picklerobot/eed4ba70-2055-43f9-a57d-3fb5f6a2a897",
+  "posted": "2026-11-23T17:18:29+00:00",
+  "first_seen": "2026-12-12T18:30:01+00:00",
+  "salary": "$128,000 – $166,000",
+  "kind": "move",
+  "why": "Relocation: office in Charlestown, MA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Us\nAt Pickle Robot, we're on a mission to automate global supply chains with Physical AI. Our robots work alongside warehouse teams to unload trucks and containers — one of the toughest, most understaffed jobs in logistics — making the work safer, faster, and more efficient for the people doing it. Loading trucks comes next, followed by the Dill Autonomy Engine: generalized autonomy that will eventually orchestrate robots across entire logistics processes.\nWe're looking for a Senior or Staff Software Quality Assurance Engineer to set the quality bar for the software that runs our robots. You'll decide what evidence is enough to ship, design the test strategy for new features, and help build the automation and infrastructure that lets us test at fleet scale.\nThis is a hands-on, high-ownership role. You'll join our System Validation & Test team as an SQA Engineer, working closely with the software team to build test automation across our software stack, while mentoring junior SQA team members on best practices.\n## What You'll Do\n• Own the software test strategy for critical software domains such as perception, planning, and controls, from design through release.\n• Design, build, and maintain automated test suites across integration, system, and regression layers. This includes simulation, replay testing against recorded robot data, integration testing, and more.\n• Build and improve the test infrastructure: CI pipelines, self-hosted runners, test data management, and dashboards for coverage, flakiness, and defect trends.\n• Join design reviews early and advise on testability.\n• Triage and root-cause defects from internal testing and customer deployments using logs, telemetry, and robot data. Turn field failures into tests that would have caught them.\n• Test ML-driven components, including defining how model behavior is validated and how regressions are detected.\n• Mentor and coach junior SQA engineers: review their test plans, code, and reports; raise the bar on evidence quality and test design; and help new hires get productive quickly.\n• Work day to day with software engineers to agree on test coverage, validate new features, and fix issues found in testing.\n## What You'll Bring\n• 5+ years in software quality assurance or test engineering, with substantial experience on complex systems involving hardware, embedded, or real-time software. Robotics experience is strongly preferred.\n• Strong programming ability in Python, C++, or similar, with a track record of building test automation.\n• Hands-on experience testing in simulation\n• Experience with Git, Docker, and CI/CD (such as GitHub Actions), including diagnosing slow or flaky pipelines.\n• Experience designing test cases from requirements or design documents, and defending what was left out of coverage.\n• Experience with API testing and test-management and defect-tracking tools (for example, Jira, TestRail).\n• Excellent analytical and debugging skills. You can tell a real failure from an intermittent one or a test artifact, and you can pinpoint where in the design or code a bug likely lies.\n• Experience mentoring or coaching other engineers, and reviewing code and test plans constructively.\n• Experience using AI coding assistants or agents (for example, Claude Code, Cursor, or GitHub Copilot) to write, maintain, and debug test automation, with the judgment to review AI-generated tests and code critically.\n• Comfortable working independently and in team settings in a fast-moving environment, with a strong sense of ownership.\nNice to have\n• Experience testing ML models or perception systems.\n• Experience with UI or end-to-end automation frameworks (Playwright, Selenium, Appium) and patterns such as Page Object Model or data-driven testing.\n• Experience with BigQuery, Grafana, or similar tools for test analytics.\n• Experience with Agile/Scrum teams.\n## Pay at Pickle\nAt Pickle Robot Company, we believe transparency builds trust. The salary range listed here is provided in accordance with Massachusetts law and reflects what we reasonably and in good faith expect to offer for this role. We often consider candidates at different levels of seniority, and final compensation will reflect the level at which a candidate is hired, along with factors like experience and location.\n## Pickle Perks\nPickle provides best-in-class benefits, including health, dental, and vision insurance; unlimited vacation; paid federal and state holidays; 401(k) contributions of 5% of your salary; company-covered travel expenses; and other perks to make your working life more fun, comfortable, and productive.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Robot software QA requiring hardware/embedded systems and simulation experience. (\"substan"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Robot software QA requiring hardware/embedded systems and simulation experience. (\"substantial experience on complex systems involving hardware, embedded, or real-time software\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "lever:espace:536cbcc1-a9de-4f00-86d9-0148de7ef43b",
+ "state": "skipped",
+ "job": {
+  "id": "lever:espace:536cbcc1-a9de-4f00-86d9-0148de7ef43b",
+  "ats": "lever",
+  "board": "lever/espace",
+  "title": "Communications Systems Test Engineer",
+  "company": "Espace",
+  "location": "Santa Clara, CA",
+  "url": "https://jobs.lever.co/espace/536cbcc1-a9de-4f00-86d9-0148de7ef43b",
+  "posted": "2026-11-20T23:46:40+00:00",
+  "first_seen": "2026-12-12T18:30:01+00:00",
+  "salary": "$140,000 – $180,000",
+  "kind": "move",
+  "why": "Relocation: office in Santa Clara, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Ready to make connectivity from space universally accessible, secure and actionable? Then you’ve come to the right place!\nE-Space is bridging Earth and space to enable hyper-scaled deployments of Internet of Things (IoT) solutions and services. We are building a highly-advanced low Earth orbit (LEO) space system that will fundamentally change the design, economics, manufacturing and service delivery associated with traditional satellite and terrestrial IoT systems.\nWe’re intentional, we’re unapologetically curious and we’re 100% committed to innovate space-based communications and deliver actionable intelligence that will expand global economies, protect space and our planet and enhance our overall quality of life.\nWe are hiring a Communications Systems Test Engineer to turn system requirements and software release goals into repeatable tests, measurable results, and clear evidence of readiness.\nYou will validate integrated satellite communications across user equipment, satellite payload hardware and software, 5G radio access, core networks, flight software interfaces, command and telemetry, and operational scenarios.\nThis is a hands-on engineering role for someone who takes responsibility for test outcomes, investigates failures across system boundaries, and stays engaged until results are understood and fixes are verified. You should be comfortable in the laboratory, fluent in test data, and willing to address the problems that prevent reliable system operation.\n## Your mission\nBuild reliable, automated validation that demonstrates how integrated satellite systems perform under representative operating conditions. Translate requirements and release objectives into clear test coverage, acceptance criteria, and verified results.\nUse FlatSat hardware, RF channel emulators, and automated frameworks to validate functionality, characterize performance, isolate failures, and support software release decisions. Progressively expand coverage as additional satellite components and subsystems become available.\n## What you will own\nIntegrated system validation. Develop and execute test plans, procedures, and acceptance criteria across communications systems and supporting satellite subsystems. Establish prerequisites, identify coverage gaps, and deliver evidence against agreed requirements.\nExecution through completion. Turn test objectives into specific activities with clear dependencies, expected results, and completion criteria. Follow through until tests are complete, failures are documented, and results are verified. Raise blockers early and work with the appropriate owners to resolve them.\nEnd-to-end communication flows. Validate device acquisition, registration, authentication, session establishment, and uplink and downlink data transfer across user equipment, payload hardware and software, gNBs, and core network services.\nTest automation. Develop and maintain Python automation for system configuration, equipment control, test execution, data collection, analysis, and reporting. Make tests repeatable and results traceable to software versions and configurations.\nTestbed readiness. Configure, operate, and troubleshoot laboratory environments containing FlatSat hardware, user equipment, radio access and core network components, and RF test equipment. Identify equipment, configuration, connectivity, and synchronization issues that affect testing.\nPerformance under satellite channel conditions. Validate behavior under propagation delay, Doppler, attenuation, noise, and simulated satellite passes. Measure connection success rates, throughput, latency, packet loss, and radio performance indicators against defined targets.\nSatellite system interactions. Validate interactions between communications payloads, flight software, configuration services, and command and telemetry interfaces. Exercise startup, shutdown, configuration changes, fault recovery, and repeated operational cycles.\nFailure investigation and corrective action. Correlate protocol traces, packet captures, software logs, RF measurements, and satellite telemetry to isolate failures. Reproduce defects, support root-cause analysis, verify fixes, and add appropriate regression coverage.\nCoverage and release assessments. Perform regression, stability, endurance, and multi-device testing. Provide clear reports that identify verified behavior, failures, untested areas, and remaining risks to support release readiness decisions.\n## How you work\nBias for action. Move quickly from an observed problem to a testable hypothesis and a useful next step. Make practical decisions while maintaining equipment safety, configuration control, and confidence in the results.\nOwnership. Take responsibility for assigned validation outcomes across hardware, software, configuration, and network interfaces. When a dependency blocks progress, engage the relevant teams, communicate the impact, and drive the investigation forward.\nRelentless follow-through. Define what “done” means before testing begins. Track unresolved issues, verify corrective actions, and close the loop with evidence.\nHigh standards and direct communication. Make test conditions and acceptance criteria explicit. Use facts to assess behavior, distinguish observations from assumptions, and communicate failures and coverage gaps clearly.\nHands-on laboratory engagement. Spend time where the system operates. Understand the equipment, inspect configurations, and use direct observations alongside automated measurements to improve troubleshooting and test quality.\n## What you bring\nA bachelor’s degree in Electrical Engineering, Telecommunications, Computer Engineering, Computer Science, or a related field—or equivalent practical experience.\nExperience in communications testing, satellite testing, system integration, or automated system validation.\nExperience developing Python test automation and working in Linux environments.\nPractical understanding of wireless communication systems and protocols, preferably LTE or 5G.\nUnderstanding of RF fundamentals, including frequency, bandwidth, gain, path loss, noise, and SINR.\nHands-on experience with spectrum analyzers, signal generators, power meters, channel emulators, or comparable RF test equipment.\nExperience analyzing system logs, network traffic, and protocol traces.\nAbility to troubleshoot across hardware, software, configuration, and network interfaces.\nClear technical documentation and effective collaboration with communications, RF, flight software, payload integration, and operations teams.\nCuriosity and willingness to develop expertise across additional satellite subsystems.\n## Preferred, but not required\nSatellite payloads, FlatSat environments, or hardware-in-the-loop testing.\nSatellite command and telemetry, flight software interfaces, and subsystem health monitoring.\n5G UE, gNB, or core network testing and protocol analysis.\nRF channel emulation, Doppler, propagation delay, and timing synchronization.\nREST or gRPC APIs, Git",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Satellite/RF communications hardware testing in a lab; required RF experience. (\"Hands-on "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Satellite/RF communications hardware testing in a lab; required RF experience. (\"Hands-on experience with spectrum analyzers, signal generators, power meters, channel emulators, or comparable\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

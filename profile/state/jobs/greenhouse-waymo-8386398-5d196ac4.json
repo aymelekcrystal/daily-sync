@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:waymo:8386398",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:waymo:8386398",
+  "ats": "greenhouse",
+  "board": "greenhouse/waymo",
+  "title": "Senior Software Engineer, Agentic Test Systems",
+  "company": "Waymo",
+  "location": "Mountain View, CA, USA (+1 more)",
+  "url": "https://careers.withwaymo.com/jobs?gh_jid=8386398",
+  "posted": "2026-11-13T19:58:08+00:00",
+  "first_seen": "2026-12-12T20:30:00+00:00",
+  "salary": "$213,000 – $263,000",
+  "kind": "move",
+  "why": "Relocation: office in Mountain View, CA, USA (+1 more)",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Waymo is an autonomous driving technology company with the mission to be the world's most trusted driver. Since its start as the Google Self-Driving Car Project in 2009, Waymo has focused on building the Waymo Driver—The World's Most Experienced Driver™—to improve access to mobility while saving thousands of lives now lost to traffic crashes. The Waymo Driver powers Waymo’s fully autonomous ride-hail service and can also be applied to a range of vehicle platforms and product use cases. The Waymo Driver has provided over ten million rider-only trips, enabled by its experience autonomously driving over 100 million miles on public roads and tens of billions in simulation across 15+ U.S. states.\nWaymo's Systems Engineering team works together to blend software and hardware systems in groundbreaking new ways. We set the high performance standards that ensure our vehicles run smoothly and keep passengers safe, then design and perform the tests that validate that performance. We're looking for talented teammates who’ll help us maintain strong teamwork and are passionate about driving results.\nThis role follows a hybrid work schedule and reports to a Technical Lead Manager.\nYou will:\n• Develop agentic systems that accelerate release qualification and improve developer velocity\n• Work across frontend and backend technologies, various languages, and large systems of software\n• Deeply understand test development and test execution workflows, creating novel automation solutions\n• Think big, and take on ambitious projects that require systems thinking and experimentation\nYou have:\n• Bachelor’s degree or equivalent practical experience\n• Experience building and productionizing agents, agent harnessing, and AI-backed systems\n• 5+ years of working experience in C++ or Python\n• Ability and ambition to learn new skills as they are needed\nWe prefer:\n• Experience as a Dev AI leader and policy maker\n• Experience with robotics, firmware, hardware-in-the-loop, and other hardware-based software products\n• Experience with test development, test automation, and test engineering\n• Experience with UX design\n• Experience with release management practices and tools\nThe expected base salary range for this full-time position across US locations is listed below. Actual starting pay will be based on job-related factors, including exact work location, experience, relevant training and education, and skill level. Your recruiter can share more about the specific salary range for the role location or, if the role can be performed remote, the specific salary range for your preferred location, during the hiring process.\nWaymo employees are also eligible to participate in Waymo’s discretionary annual bonus program, equity incentive plan, and generous Company benefits program, subject to eligibility requirements.\nSalary Range\n$213,000 — $263,000 USD",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Developer building agent systems at an autonomous-vehicle company, not hands-on QA. (\"Deve"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Developer building agent systems at an autonomous-vehicle company, not hands-on QA. (\"Develop agentic systems that accelerate release qualification and improve developer velocity\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

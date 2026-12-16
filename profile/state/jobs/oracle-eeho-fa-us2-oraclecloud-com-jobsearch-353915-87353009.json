@@ -1,0 +1,42 @@
+{
+ "id": "oracle:eeho.fa.us2.oraclecloud.com|jobsearch:353915",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:eeho.fa.us2.oraclecloud.com|jobsearch:353915",
+  "ats": "oracle",
+  "board": "oracle/eeho.fa.us2.oraclecloud.com|jobsearch",
+  "title": "Senior Manager, Quality Engineering",
+  "company": "Oracle",
+  "location": "Nashville, TN, United States",
+  "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353915",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "first_seen": "2026-12-15T12:00:00+00:00",
+  "salary": "$114,600 – $234,600",
+  "kind": "move",
+  "why": "Relocation: office in Nashville, TN, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nOversees multiple teams in executing testing strategies, ensuring alignment with organizational quality goals and delivery timelines. Directs the maintenance and optimization of test tools, environments, and infrastructure across teams. Guides defect management, regression strategies, and automation adoption to improve efficiency and scalability. Collaborates with cross-functional leaders to identify quality risks, align on priorities, and ensure readiness at release gates. Tracks metrics and drives process improvements that enhance consistency across product areas.\n## Responsibilities\nKey Responsibilities\nWe're looking for a hands-on leader with thorough knowledge of Java to ramp up and manage a distributed team of engineers. We hire senior manager with software development and management background. Our goal is to have the senior manager capable of managing highly talented engineers distributed around the world, in a high paced environment, to develop world class software. Senior manager needs to be hands-on and able to build and understand code. Growth in this role means being able to deliver results in a timely manner, assessing risks and defining a mitigation plan, and making sure the deliverables are of the highest quality. The primary focus for this position will be on Core Java technologies.\n• We hire Java developers to write code to test/exercise Java platform. Our goal is to have engineers writing robust, reliable, repeatable and maintainable tests that find issues early and cover the area of the component under testing. Demonstrated ability to recruit and hire talented Java developers and ramp up a team\n• Strong knowledge of Java Core Library in Network and Security\n• A strong technical background as well as good verbal and written communication skills\n• You will be expected to work with a wide range of features and component teams in order to drive quality product for the Java Platform\n• Create the next generation of features, testing tools, techniques, and infrastructure to improve the speed of release cycles\n• Work closely with engineering teams to understand new technologies, design and develop test suite to ensure the quality of the product\n• Managing test, resource and hardware plans to ensure product quality, increase code coverage and minimize bug escapes to customers\n• Ensuring timely software releases by improving efficiency, productivity and consistency through automation\nTest Design and Strategy:\n• Aligns quality strategies across multiple teams by driving consistency in approach, priorities, and execution, ensuring cohesive delivery toward organizational goals.\n• Defines and enforces consistent quality practices across multiple delivery teams to drive standardization, alignment, and effective implementation of quality techniques.\n• Reviews and approves organization-level coverage plans to ensure they address variations and dependencies across teams, supporting coordinated risk management.\nTest Execution:\n• Manages environment and data management processes spanning multiple teams to ensure cross-team scalability, operational efficiency, and alignment with organizational standards.\n• Sets unified execution expectations across multiple teams to ensure delivery consistency, accountability, and adherence to service ownership alignment.\n• Establishes team-level documentation standards and promotes adoption across multiple teams to ensure consistency and completeness.\n• Ensures regression testing processes are effective and coordinated across teams to minimize gaps, rework, and release risks.\nDefect Tracking and Management:\n• Manages the analysis and resolution of customer issues across multiple teams, coordinating responses and remediation efforts with engineering to ensure consistent quality outcomes.\n• Ensures effective and consistent defect management practices across teams, promoting transparency, accountability, and timely resolution.\n• Reviews and approves post-incident findings across multiple teams, ensuring consistency, completeness, and alignment with cross-functional improvement initiatives.\n• Distills, evaluates, and reviews post-mortems across teams to identify systemic issues and develop cross-team recommendations for process improvements.\nCollaboration and Communication:\n• Aligns agile processes across multiple teams to promote synchronized planning, sprint execution, and delivery rhythms, driving consistent outcomes.\n• Leads cross-team collaboration initiatives that address shared dependencies, risks, and opportunities for improvement, ensuring alignment across functions.\n• Oversees the maintenance and scalability of test tools and infrastructure used by multiple teams to ensure stability, efficiency, and reuse.\nContinuous Improvement:\n• Enforces documentation consistency across multiple teams to support traceability, onboarding, and audit-readiness, fostering cross-team adherence to best practices.\nAutomation:\n• Champions continuous improvement across multiple teams by identifying systemic blockers, scaling effective practices, and aligning improvement initiatives with organizational priorities.\n• Drives adoption of automation practices across multiple teams, ensuring alignment with technical standards, organizational goals, and value delivery.\n• Ensures multiple teams debug, maintain, and evolve automation suites to meet evolving product and platform needs, fostering consistent quality practices.\n• Oversees cross-team risk management processes for Continuous Integration/Continuous Delivery (CI/CD) adoption, ensuring risks are surfaced, prioritized, and resolved in alignment with business priorities.\nRisk Assessment:\n• Oversees risk management processes across multiple teams to ensure alignment with product goals and consistent mitigation practices.\n• Oversees quality gate practices across multiple teams to ensure consistent application, alignment with product goals, and adoption of improvements based on quality metrics.\n• Coordinates cross-team test planning processes by setting expectations for identifying impact areas and ensuring follow-through on resolution and documentation.\nTest Tooling:\n• Oversees the maintenance, scalability, and effective use of test tools and infrastructure across multiple teams, ensuring alignment with technical and business objectives.\nAdditional Responsibilities (as needed)\nPerformance Testing:\n• Manages performance testing practices across multiple teams, aligning non-functional testing strategies with product and release goals.\n• Facilitates the integration of performance tooling and cross-team collaboration to address systemic scalability issues.\n• Embeds user experience performance considerations into test planning and reporting standards.\nCore Responsibilities\nPlanning & Execution:\n• Manages multiple medium- to large-scale projects or initiatives across teams, ensuring timelines, deliverables, and budgets when applicable are monitored and met.\n• Provides direction to teams on project",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Senior manager role managing multiple teams, not hands-on QA. (\"ramp up and manage a distr"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Senior manager role managing multiple teams, not hands-on QA. (\"ramp up and manage a distributed team of engineers\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

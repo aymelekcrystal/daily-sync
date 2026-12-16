@@ -1,0 +1,38 @@
+{
+ "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
+ "state": "picked",
+ "job": {
+  "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
+  "ats": "lever",
+  "board": "lever/court-avenue",
+  "title": "QA Lead, MarTech",
+  "company": "Court Avenue",
+  "location": "Office - Minneapolis, MN (+5 more)",
+  "url": "https://jobs.lever.co/court-avenue/6af6f55f-2d92-4bb8-9de8-85c6468822aa",
+  "posted": "2026-11-10T19:02:05+00:00",
+  "first_seen": "2026-12-13T02:30:00+00:00",
+  "salary": "$115,000 – $140,000",
+  "kind": "move",
+  "why": "Relocation: office in Office - Minneapolis, MN (+5 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "CourtAvenue is a company of industry experts accelerating digital transformation for the world’s most ambitious companies.\nAt CourtAvenue, you will be a part of a culture powered by entrepreneurs, technologists, data scientists and the habitually restless dedicated and energized to design products and services that transform businesses while optimizing them for growth. You will have the opportunity to learn and grow within a culture that values innovation while focusing on redesigning the experience between consumer and service (or product) by leveraging a fluid, seamless, and thoroughly transparent engagement.\nAt CourtAvenue, an Associate Director, QA owns quality across our MarTech portfolio: enterprise DXP builds, platform migrations, design systems and the integrations that connect them. This is a player-coach role. You test hands-on, writing Playwright suites and signing off releases, while you lead QA resources across nearshore and offshore partners and contractors, and help build out the team.\nAI is central to how you work: you use it to expand automated coverage, shape how the team uses it, and test the AI features we build for clients.\n## Responsibilities\nOwn QA across MarTech programs, from test strategy through release sign-off\nBuild and maintain end-to-end and regression suites in Playwright, running in CI\nLead QA resources across partners and contractors: assign work, review test plans and defect reports, and coach testers\nSet QA standards across the portfolio: test strategy templates, definition of done, defect severity scale and release-readiness reporting\nUse AI agents to generate, maintain and expand Playwright coverage, and review AI-generated tests for false passes, weak assertions and brittle selectors\nDefine the team's AI practices: shared rules, prompts and guardrails for AI-generated and self-healing tests\nDesign and run tests for AI-powered features in client builds, where output is non-deterministic\nCover the full range of testing, including accessibility (WCAG 2.2 AA), Core Web Vitals, integrations and analytics tags, and content migration and redirects\nScope and estimate QA for new work and proposals, and help interview and select QA hires and contractors\nReport release readiness and quality risk to delivery leads and clients\n## Requirements\n6+ years of QA experience on web applications, including 2+ years leading testers, contractors or QA vendors\nStrong hands-on Playwright experience in TypeScript or JavaScript, with suites running in CI\nHands-on use of AI to write, maintain and expand automated tests (Claude Code, GitHub Copilot, Playwright MCP or similar)\nExperience testing CMS-driven sites, including content author workflows, personalization and multi-site setups\nAccessibility testing to WCAG with automated and manual methods\nAgency or consultancy delivery experience strongly preferred\nExperience leading teams across time zones in the US, Latin America and Europe\nStrong written communication, from defect reports to client status updates\n## Preferred Qualifications\nHands-on QA on Adobe Experience Cloud, Optimizely or Contentful\nAdobe, Optimizely or Contentful platform certification\nAPI testing (REST or GraphQL) and visual regression testing (Percy, Chromatic or similar)\nQA experience in regulated industries such as healthcare\nExperience building a QA function from the ground up\n## Work Environment\nOur organization follows a structured-hybrid work model, where employees work in an office environment in the middle of the week and remotely on Mondays and Fridays.\nCandidates for this position will ideally be located near our office located in:\nMinneapolis, MN\n• San Diego or Los Angeles, CA\nCandidates located in Chicago, IL, Cincinnati, OH as well as Dallas, TX, Austin, TX or Bentonville, AR will also be considered.\nCourtAvenue, INC. is an Equal Opportunity Employer . CourtAvenue recruits qualified applicants without regard to race, color, religion, sex (including pregnancy), sexual orientation, gender identity, national origin, age, disability, status as a protected veteran, or genetic information.\nCourtAvenue, INC. participates in the E-Verify program . In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification form (I-9) upon hire.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Associate Director leadership role; hybrid only in other-state offices, managing vendors. (\"2+ years leading testers, contractors or QA vendors\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2,
+  "unsure": true
+ }
+}

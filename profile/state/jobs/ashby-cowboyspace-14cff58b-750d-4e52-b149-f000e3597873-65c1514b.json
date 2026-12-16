@@ -1,0 +1,42 @@
+{
+ "id": "ashby:cowboyspace:14cff58b-750d-4e52-b149-f000e3597873",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:cowboyspace:14cff58b-750d-4e52-b149-f000e3597873",
+  "ats": "ashby",
+  "board": "ashby/cowboyspace",
+  "title": "Radiation Metrology and Test Engineer",
+  "company": "Cowboyspace",
+  "location": "San Carlos, California",
+  "url": "https://jobs.ashbyhq.com/cowboyspace/14cff58b-750d-4e52-b149-f000e3597873",
+  "posted": "2026-12-09T17:04:06+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$165,000 – $190,000",
+  "kind": "move",
+  "why": "Relocation: office in San Carlos, California",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Cowboy Space Corp.\nMission\nOur mission is to power humanity from the high frontier. AI’s demand for electricity is growing faster than Earth’s power grids can meet it, so we’re building data centers in space and the rocket to put them there.\nBackground\nWe started with power beaming, and it remains a core part of our work. Reason-1, our first satellite, launched in October 2026 on a mission to demonstrate sending power from orbit to Earth by laser. We’re now building Big Iron: a rocket and a megawatt-class orbital data center designed together. The data center will run AI computing on near-continuous sunlight and connect to the ground over high-bandwidth laser links. Through Big Iron Express, we plan to offer launches on Big Iron to other companies and to government missions.\nOur team\nFounded in 2024 by Robinhood co-founder Baiju Bhatt, Cowboy Space has raised $365 million from investors including Index Ventures, Breakthrough Energy Ventures, Andreessen Horowitz, and NEA. Our team of more than 100 brings experience from leading launch and satellite companies and NASA, and works from San Carlos, California, and our factory in Kent, Washington. If you want to solve hard engineering problems and help build computing in space, we want to hear from you.\n## The Role\nBuild the hardware, automation, and measurement systems that let us understand how electronics behave under radiation. You will own reusable radiation test infrastructure, from circuit design and bench checkout through test execution and reproducible results.\nYour initial focus will be a modular motherboard/daughterboard platform for heavy-ion testing of individual electronic components. You will develop the supporting instrument control, electrical characterization, event capture, and data processing needed to use that platform across different devices and campaigns.\nThis is a hands-on individual contributor role. You will work with radiation effects engineers to translate test objectives into validated setups, with avionics designers to reproduce relevant operating conditions, and with test facilities to execute campaigns. Your continuing responsibility will be to extend and maintain the test capability as new components and engineering questions emerge. This role is located onsite in San Carlos, CA or Kent, WA .\nResponsibilities\n• Develop reusable test electronics. Design and bring up motherboards, device-specific daughterboards, bias and protection circuits, fixtures, and interfaces for component radiation testing. Document the interfaces so new devices can be tested without rebuilding the entire setup.\n• Build reliable test automation. Develop software for instrument control, stimulus generation, electrical characterization, event logging, and data reduction. Make runs recoverable and preserve hardware, software, and instrument configurations alongside the measurements.\n• Own measurement quality. Establish calibration and verification procedures for the electrical measurement chain. Characterize uncertainty, repeatability, noise, timing, and event-detection limits so the team can distinguish device behavior from test-system artifacts.\n• Prepare and execute radiation campaigns. Develop procedures, perform readiness checks, and operate test setups for heavy-ion and other component radiation tests. Coordinate sample preparation, beam access, and facility interfaces with the relevant specialists.\n• Make exposure and response data traceable. Confirm required beam and dosimetry information with facility staff, record exposure conditions and device operating states, and correlate those records with electrical measurements and observed events.\n• Turn test runs into engineering evidence. Characterize devices before, during, and after exposure as required; investigate unexpected results; and deliver reproducible analysis, clear reports, and documented limitations for review with radiation effects and component engineers.\n• Sustain the broader test capability. Improve related characterization benches, data-acquisition tools, fixtures, documentation, and checkout procedures. Use lessons from each campaign to reduce setup errors and make future testing easier to repeat.\nBasic Qualifications\n• A degree in electrical engineering, computer engineering, physics, or a related discipline, or equivalent practical experience.\n• Hands-on experience testing electronic hardware under radiation, with an understanding of single-event effects and total ionizing dose.\n• Experience designing, bringing up, and debugging PCB-based test hardware, including bias circuits, component interfaces, and electrical measurements.\n• Ability to develop maintainable test automation and data-analysis software in Python or a comparable language.\n• Practical experience with instruments such as source measure units, oscilloscopes, power supplies, and data-acquisition systems.\n• Careful measurement and documentation habits: checking calibration and setup behavior, preserving raw data, investigating anomalies, and explaining the limits of a result.\nPreferred Qualifications\n• Heavy-ion or proton testing at external facilities, including device preparation and beamline setup.\n• High-voltage or power-semiconductor characterization, including protection and recovery during testing.\n• Embedded C/C++, microcontroller or FPGA interfaces, and instrument-control libraries.\n• Radiation test methods and standards, uncertainty analysis, or development of reusable test platforms.\nWhy This Role Is Different\n• A reusable component-test platform that has been checked out with representative devices, demonstrated its measurement and event-capture behavior, and produced a traceable radiation-test dataset. Other engineers should be able to reproduce its setup, understand its limits, and extend it to the next device.\nCompensation and Benefits\nThe salary range for this position is $165,000 - $190,000 annually. The actual base salary offered will depend on factors such as job-related skills, experience, qualifications, and internal equity.\n• Equity in Cowboy Space Corp.\n• Employees and their eligible dependents may enroll in medical, dental, and vision insurance\n• 401(k) retirement savings plan\n• Paid time off\n• 10 paid holidays per calendar year\n• Paid parental leave\n• Relocation assistance if applicable\n• Daily lunch in the office and a fully stocked kitchen with beverages and snacks\nITAR Requirements\n• Export Control Requirement: To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR), applicants must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State. Learn more about ITAR here .\nDisclaimer\nThis job description is a summary of the primary duties and responsibilities of the job and position. It is not intended to be a comprehensive or all-inclusive ",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Electronic hardware radiation testing. (\"Hands-on experience testing electronic hardware u"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Electronic hardware radiation testing. (\"Hands-on experience testing electronic hardware under radiation\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ashby:reliable-robotics:1162819c-596f-4bb8-a2f1-130313b9f70e",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:reliable-robotics:1162819c-596f-4bb8-a2f1-130313b9f70e",
+  "ats": "ashby",
+  "board": "ashby/reliable-robotics",
+  "title": "Software Test Automation Engineer",
+  "company": "Reliable Robotics",
+  "location": "Mountain View, CA",
+  "url": "https://jobs.ashbyhq.com/reliable-robotics/1162819c-596f-4bb8-a2f1-130313b9f70e",
+  "posted": "2026-12-04T19:55:10+00:00",
+  "first_seen": "2026-12-12T17:30:01+00:00",
+  "salary": "$155K - $215K",
+  "kind": "move",
+  "why": "Relocation: office in Mountain View, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "We're building safety-enhancing technology for aviation that will save lives. Automated aviation systems will enable a future where air transportation is safer, more convenient and fundamentally transformative to the way goods — and eventually people — move around the planet. We are a team of mission-driven engineers with experience across aerospace, robotics and self-driving cars working to make this future a reality.\nOur Simulation and Test Systems team is at the core of Reliable’s autonomy mission, building the high-fidelity simulation frameworks, hardware-in-the-loop (HITL) test environments, and cloud-scale testing infrastructure required to certify our autonomous aircraft. As a Test Automation Engineer, you will design, build, and scale the automated verification systems and CI/CD pipelines that validate our safety-critical flight software across millions of flight-equivalent hours.\n## Responsibilities\nAs a Test Automation Engineer at Reliable Robotics, you will develop and maintain robust, deterministic, and scalable test automation frameworks spanning Software-in-the-Loop (SIL), Hardware-in-the-Loop (HITL), and cloud-based Monte Carlo environments. You will build verification harnesses, scenario and fault-injection tooling, and continuous regression pipelines that provide fast, reliable feedback on system behavior across a wide variety of flight plans, environmental conditions, and failure modes.\nYou will also play a key role in maturing our verification infrastructure to balance rapid engineering execution with formal DO-178C certification requirements, including requirements-based testing workflows and automated code coverage collection. Working closely with engineers across Flight Software, Guidance, Navigation, and Control (GNC), Avionics, and Systems, you will triage complex system issues, improve test reliability and reproducibility, and empower teams to deliver safe, certifiable autonomous aviation systems.\n## Basic Success Criteria\n• Bachelor’s Degree in Computer Science, Aerospace Engineering, Computer/Electrical Engineering, or equivalent experience\n• 3+ years of professional experience developing automated test frameworks, verification harnesses, or test infrastructure for complex software and hardware systems\n• 3+ years of professional experience in Python (including test frameworks such as pytest) and proficiency reading/debugging C or C++ in a Linux environment\n• Experience with Software-in-the-Loop (SIL) or Hardware-in-the-Loop (HITL) testing where embedded software and hardware intersect\n• Experience building, maintaining, and troubleshooting CI/CD test pipelines\n## Preferred Criteria\n• Experience working through a DO-178C (or equivalent safety-critical) certification program, including requirements-based testing and structural code coverage infrastructure (e.g., LLVM coverage, MC/DC)\n• Experience scaling containerized, cloud-based regression and Monte Carlo test execution pipelines (e.g., Docker, AWS, distributed batch systems)\n• Experience developing dynamic fault-injection frameworks, hardware emulation adapters, or real-time test tooling for embedded systems\n• Familiarity with aircraft flight dynamics, GNC algorithms, or avionics communication protocols\n• Strong analytical, debugging, documentation, and cross-functional collaboration skills\nThis position requires access to information that is subject to U.S. export controls. An offer of employment will be contingent upon the applicant’s capacity to perform in compliance with U.S. export control laws.\nAll applicants are asked to provide documentation that legally establishes status as a U.S. person or non-U.S. person (and nationalities in the case of a non-U.S. person). Where the applicant is not a U.S. person, meaning not a (i) U.S. citizen or national, (ii) U.S. lawful permanent resident, (iii) refugee under 8 U.S.C. § 1157, or (iv) asylee under 8 U.S.C. § 1158, or not otherwise permitted to access the export-controlled technology without U.S. government authorization, the Company reserves the right not to apply for an export license for such applicants whose access to export-controlled technology or software source code requires authorization and may decline to proceed with the application process and any offer of employment on that basis.\nAt Reliable Robotics, our goal is to be a diverse and inclusive workforce. As an Equal Opportunity Employer, we do not discriminate on the basis of race, religion, color, creed, ancestry, sex, gender (including pregnancy, childbirth, breastfeeding, or related medical conditions), gender identity, gender expression, sexual orientation, age, non-disqualifying physical or mental disability or medical conditions, national origin, military or veteran status, genetic information, marital status, or any other basis covered by applicable law. All employment and promotion is decided on the basis of qualifications, merit, and business need.\nIf you require reasonable accommodation in completing an application, interviewing, completing any pre-employment testing, or otherwise participating in the employee selection process, please direct your inquiries to work@reliable.co",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Requires SIL/HITL experience for aircraft systems. (\"Experience with Software-in-the-Loop "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires SIL/HITL experience for aircraft systems. (\"Experience with Software-in-the-Loop (SIL) or Hardware-in-the-Loop (HITL) testing\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

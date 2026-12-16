@@ -1,0 +1,42 @@
+{
+ "id": "ashby:saronic:1ef2c166-09df-4eaf-9070-b41fe271e5b5",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:saronic:1ef2c166-09df-4eaf-9070-b41fe271e5b5",
+  "ats": "ashby",
+  "board": "ashby/saronic",
+  "title": "Quality Assurance Engineer",
+  "company": "Saronic",
+  "location": "Austin, TX",
+  "url": "https://jobs.ashbyhq.com/saronic/1ef2c166-09df-4eaf-9070-b41fe271e5b5",
+  "posted": "2026-11-24T15:26:19+00:00",
+  "first_seen": "2026-12-12T18:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Austin, TX",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Saronic Technologies is a leader in revolutionizing autonomy at sea, dedicated to developing state-of-the-art solutions that enhance maritime operations through autonomous and intelligent platforms.\n## Job Overview\nWe are seeking a detail-oriented and experienced Quality Assurance Engineer to join our Enterprise Technology team. In this role, you will be primarily responsible for ensuring the quality of the integrations that connect Saronic's core business systems: Salesforce, NetSuite and MuleSoft. You will work closely with developers, system administrators and business teams to test data flows end to end, from an opportunity in Salesforce, through MuleSoft APIs, to customers, orders, pricing and inventory in NetSuite, ensuring our systems meet business requirements before they reach production. You will join a growing QA function and partner closely with Product Owners, Business Systems, Engineering, Integration and Security teams. Our environment requires disciplined change management, documentation and traceability.\n## Responsibilities\n• Integration Testing: Plan and execute end-to-end tests of MuleSoft integrations between Salesforce, NetSuite and other business systems. Verify data at every hop: source records in Salesforce, message processing and errors in Anypoint Runtime Manager logs, resulting records in NetSuite, and related Slack notifications and approvals. Validate request and response payloads, data mapping, error handling, idempotency and transactional integrity.\n• Salesforce Testing: Test Salesforce configuration, flows, approvals and custom objects across sandboxes. Build your own test data, such as accounts, opportunities, products and orders, to drive downstream syncs.\n• NetSuite Testing: Validate customers, sales orders, purchase orders, bills, items, BOMs, pricing and inventory created by integrations. Use SuiteQL and saved searches to confirm data, and test approval workflows and routing.\n• Test Planning: Partner with product and delivery teams to translate requirements and user stories into testable acceptance criteria, test plans and test cases before development is complete. Execute functional, integration, regression and UAT support cycles, and help maintain regression coverage as systems scale and change velocity increases.\n• Test Automation: Write and maintain automated tests using Playwright and TypeScript. Use AI-assisted tooling, including Playwright's test agents and Claude, to draft tests, and review every generated test for intent before it merges.\n• Defect Management: Log defects in Linear with exact steps, expected and actual results, and evidence. Retest fixes and track issues to closure across sandbox environments.\n• Cross-Functional Collaboration: Work with developers, Salesforce and NetSuite administrators, integration partners and business users during live end-to-end and UAT sessions. Post clear, concise status updates in Linear and Slack.\n• Documentation and Reporting: Maintain test scenarios, evidence and runbooks so any team member can rerun a test. Report quality status and open risks ahead of each release. Support release readiness and post-release validation, and keep traceability from requirements through testing and release, aligned with change management and internal control expectations.\n## Qualifications\n• Education: Bachelor's degree in Computer Science, Information Systems, Engineering or a related field, or equivalent practical experience.\n• Experience: Minimum of 3-5 years of experience in software quality engineering, including at least 2 years testing enterprise system integrations.\n• MuleSoft: Experience testing MuleSoft integrations, including reading Anypoint Runtime Manager logs and tracing a single record across flows and systems.\n• Salesforce: Hands-on testing in Salesforce: objects, fields, flows, approvals and sandbox test data setup.\n• NetSuite: Hands-on testing in NetSuite: transactions, item and customer records, approval workflows, saved searches and SuiteQL.\n• Technical Skills: Comfort with REST APIs, JSON payloads, Postman and SQL. Working automation experience with Playwright, Cypress or Selenium; TypeScript or JavaScript preferred. Experience with test management and defect tracking tools (e.g., Linear, Jira or similar).\n• Problem-Solving: Excellent analytical skills, with the ability to isolate where in a multi-system flow a failure occurs.\n• Communication: Strong written communication. You can write a defect that a developer can act on without a follow-up call, and you report observed facts, not guesses.\n• Attention to Detail: Meticulous attention to detail and a commitment to maintaining high standards of quality and accuracy.\n• Adaptability: Ability to thrive in a fast-paced, dynamic startup environment with changing priorities and deadlines.\n## Preferred Qualifications\n• MuleSoft, Salesforce or NetSuite certifications.\n• Experience with business processes in manufacturing or hardware companies: quote to cash, procure to pay, BOMs and inventory.\n• Salesforce Apex or Developer Console basics; NetSuite SuiteScript.\n• Experience testing Slack apps and workflow integrations.\n• Experience with Claude Code, Playwright test agents or similar AI coding tools, plus Linear, GitHub and CI pipelines.\n• Experience in aerospace, defense or maritime applications is a plus.\n• Experience with SSO/identity ecosystems (Okta/Azure AD) and role-based access control validation.\n• Exposure to other enterprise platforms such as Workday, Serval, DocuSign, Ashby, Confluence or MES.\n• Comfort working in compliance-focused, audit-sensitive or regulated environments.\n## Physical Demands\n• Prolonged periods of sitting at a desk and working on a computer\n• Occasional standing and walking within the office\n• Manual dexterity to operate a computer keyboard, mouse, and other office equipment\n• Visual acuity to read screens, documents, and reports\n• Occasional reaching, bending, or stooping to access file drawers, cabinets, or office supplies\n• Lifting and carrying items up to 20 pounds occasionally (e.g., office supplies, packages)\n## Keys to Success\n• Strong systems thinking and ability to test workflows that span Salesforce, MuleSoft, NetSuite and other platforms.\n• High ownership: you take a ticket from test plan to sign-off without needing to be chased.\n• Clear, proactive communication with technical and non-technical stakeholders, including crisp risk and readiness reporting.\n• Ability to challenge requirements constructively and drive better testability and quality outcomes.\n• Disciplined approach to documentation, change management and audit readiness.\n• Pragmatic mindset that prioritizes the highest-risk areas first.\n• Curiosity and adaptability to learn new platforms and domains as Saronic's enterprise landscape evolves.\n## Benefits\nMedical Insurance: Comprehensive health insurance plans covering a range of services\nSaronic pays 100% of the premium for employees and 80% for dependents\nDental and Vision Insurance:",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Testing Salesforce, NetSuite and MuleSoft enterprise platforms. (\"at least 2 years testing"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Testing Salesforce, NetSuite and MuleSoft enterprise platforms. (\"at least 2 years testing enterprise system integrations\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

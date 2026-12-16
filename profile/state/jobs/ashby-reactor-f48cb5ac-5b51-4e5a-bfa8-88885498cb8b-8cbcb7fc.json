@@ -1,0 +1,42 @@
+{
+ "id": "ashby:reactor:f48cb5ac-5b51-4e5a-bfa8-88885498cb8b",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:reactor:f48cb5ac-5b51-4e5a-bfa8-88885498cb8b",
+  "ats": "ashby",
+  "board": "ashby/reactor",
+  "title": "Robot Test Engineer",
+  "company": "Reactor",
+  "location": "San Francisco",
+  "url": "https://jobs.ashbyhq.com/reactor/f48cb5ac-5b51-4e5a-bfa8-88885498cb8b",
+  "posted": "2026-11-24T02:03:28+00:00",
+  "first_seen": "2026-12-12T18:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Reactor is building the inference platform for real-time world models. Our goal is to democratize access to real-time intelligence to unlock next-generation use cases in media, physical AI and omni-directional models. We already run the largest and fastest catalog of world models on the market, and work closely with all major model labs to run and optimize their world models, including Alibaba, Amazon, and NVIDIA. Our team is made of alumni from leading firms such as Apple, Meta, Amazon, Microsoft, Luma AI, Adobe, Stability AI, and more. We've raised $74M led by Lightspeed, with Amplify Partners, WNDR, NVIDIA, Sapphire, and other Tier 1 investors participating. Jeffrey Katzenberg, co-founder of DreamWorks Animation, sits on our board of directors.\nRobot learning moves fast, and you’ll be the one who proves a new model actually works on a real robot.\nYou'll help build out our robot testing fleet, get the newest policies (vision-language-action models, imitation learning checkpoints) running on real arms, and ship the live demos that show what our software stack can do. When a trial fails, you'll work out why: a loose camera mount, a flipped coordinate frame, a timing bug in the control loop, or a model that isn't as good as its benchmark says.\nYou'll work directly with our researchers and engineers, and you'll help decide what we test and how. As the lab grows, you'll build the tools and procedures that make testing faster, safer, and repeatable.\nWe're in person in San Francisco.\n## What You'll Do\n• Help build out our robot testing fleet as it grows: new arms, new setups, new test cells.\n• Build and run live demos of our software stack on robots, for partners and launches.\n• Deploy learned policies on robot arms and other hardware. Wire up cameras, configure inference, and confirm the model gets the right observations and sends the right commands.\n• Design manipulation tasks and run repeated trials. Compare policies and checkpoints on task success, interventions, and failure modes, so we know whether a new checkpoint actually grasps better or just got lucky.\n• Stress-test behavior across objects, lighting, placements, and starting conditions.\n• Debug failures end to end, across hardware, calibration, policy inputs and outputs, latency, and control software.\n• Build and maintain robot setups: grippers, camera mounts, and custom fixtures when an experiment calls for them.\n• Capture videos, logs, and configs so anyone on the team can reproduce a run, then help test the fix.\n• Write Python tooling to launch experiments, replay and inspect trajectories, and compare results.\n• Keep the robots ready to go, and set the safety procedures for trying new policies on hardware.\n## What We're Looking For\nYou've built, run, or repaired robots and liked it enough to want to do it every day. That could be from a job, a research lab, a robotics competition, or your own garage.\nYou're comfortable with:\n• Python, Linux, and Git, and getting unfamiliar software running without a guide.\n• Physical hardware, and tracking down mechanical, electrical, and software problems.\n• Isolating variables and testing hypotheses when a robot does something unexpected.\n• Running careful, repeated experiments and knowing exactly what changed between runs.\n• Explaining what you found, what you ruled out, and what you still don't understand.\nMost of all, you're curious about robot learning, patient with hardware, and you push through problems on your own. You enjoy both the first time a new model moves an arm and the follow-up work of finding out how reliably it does it.\nBonus Points\n• Running VLAs or learned policies on real robots (π0, OpenVLA, GR00T, ACT, Diffusion Policy, or similar).\n• LeRobot, teleoperation, demonstration collection, or policy evaluation.\n• Camera calibration, coordinate frames and transforms, inverse kinematics, and robot control.\n• ROS / ROS 2, PyTorch, or model inference tooling.\n• CAD, 3D printing, basic electronics, or building custom test fixtures.\nHow to Apply\nShow us something you've built or debugged. Project videos, GitHub repos, and photos of your setup all count. Tell us what went wrong and how you figured it out.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Core work is testing physical robots. (\"Help build out our robot testing fleet as it grows"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Core work is testing physical robots. (\"Help build out our robot testing fleet as it grows: new arms\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

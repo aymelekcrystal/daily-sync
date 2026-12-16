@@ -1,0 +1,42 @@
+{
+ "id": "ashby:cerebras:a3f0196e-3ca9-40ca-a3d6-b0c4611b15b6",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:cerebras:a3f0196e-3ca9-40ca-a3d6-b0c4611b15b6",
+  "ats": "ashby",
+  "board": "ashby/cerebras",
+  "title": "Senior Product Quality Engineer",
+  "company": "Cerebras",
+  "location": "Sunnyvale, CA",
+  "url": "https://jobs.ashbyhq.com/cerebras/a3f0196e-3ca9-40ca-a3d6-b0c4611b15b6",
+  "posted": "2026-11-20T21:50:46+00:00",
+  "first_seen": "2026-12-12T18:30:01+00:00",
+  "salary": "$175,000 – $250,000",
+  "kind": "move",
+  "why": "Relocation: office in Sunnyvale, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Cerebras\nCerebras Systems builds the world's largest AI chip, 56 times larger than GPUs. This architecture allows Cerebras to deliver industry-leading training and inference speeds.\nThis order of magnitude increase in speed is transforming the user experience of AI applications, unlocking real-time iteration and increasing intelligence via additional agentic computation.\nAbout the Role:\nWe are looking for a hands-on Senior Quality Engineer to drive PCBA manufacturing quality across our contract manufacturers (CMs) and suppliers. Printed circuit board assembly quality is central to this role: you will own assembly process control and board-level defect resolution from NPI through aggressive volume ramps. You will set the bar for structured root cause analysis and corrective action, working with Reliability Engineering, Manufacturing Operations, and our CMs to build a quality-first culture.\nResponsibilities:\nPCBA Quality:\n• Own PCBA quality at our CMs across SMT, through-hole, press-fit, and rework, enforcing IPC Class 3 workmanship where required.\n• Use SPI, AOI, X-ray, ICT, and functional test data to drive defect Pareto and DPMO reduction and catch process drift early.\n• Lead board-level failure analysis of solder and assembly defects (voiding, head-in-pillow, opens, BGA/LGA joint failures) with FA labs.\n• Partner with Design and Supplier Quality on incoming material and PCB fabrication issues that affect assembly yield.\nManufacturing Quality:\n• Serve as the primary quality interface with CMs: audits, line walks, quality gates, and outgoing checks.\n• Drive containment, corrective action, and verification to closure; own the quality alert and non-conformance disposition process.\n• Track and report key metrics (first-pass yield, DPMO, escape rate) to stakeholders.\nNPI Quality:\n• Establish control plans, quality gates, and test and inspection coverage for new products, using PFMEA and PCBA DFM/DFA reviews.\n• Lead first-article inspection and ensure a stable handoff from prototype to volume production.\nContinuous Improvement:\n• Drive consistent use of 8D, 5 Whys, and PFMEA across functions, and mentor others in structured problem solving.\n• Combine manufacturing and field data with Reliability Engineering to detect systemic issues early.\n• Review manufacturing and supplier changes for risk before implementation, and feed audit learnings back into the process.\nSkills and Qualifications:\n• 5–8 years in manufacturing or product quality engineering, including 3+ years of hands-on PCBA quality on complex, high-density boards (large-format, high layer count, fine-pitch BGA). Datacenter, semiconductor, networking, or automotive electronics background preferred.\n• Working knowledge of IPC-A-600, IPC-A-610, J-STD-001, IPC-7711/7721, J-STD-033, and ANSI/ESD S20.20; IPC CIS or CIT certification strongly preferred.\n• Proven record managing CM quality, including containment, corrective action, yield improvement, and NPI launches.\n• Strong in SPC, DOE, and control plans; able to read assembly drawings, BOMs, and Gerber/ODB++ data.\n• Hands-on 8D, 5 Whys, and PFMEA/DFMEA experience; a go-to problem solver and mentor.\n• Data fluency in Excel, Python, or SQL, with the ability to present findings in clear dashboards.\n• B.S. in Mechanical, Electrical, Industrial, or Manufacturing Engineering, or a related field.\n• Strong interpersonal skills and a sense of humor; thrives in a fast-paced, inclusive environment.\nThe base salary range for this position is $175,000 to $250,000 annually. Actual compensation may include bonus and equity, and will be determined based on factors such as experience, skills, and qualifications.\nWhy Join Cerebras\nPeople who are serious about software make their own hardware. At Cerebras, we have built a breakthrough architecture that is unlocking new opportunities for the AI industry. With dozens of model releases and rapid growth, we’ve reached an inflection point in our business. Members of our team tell us there are five main reasons they joined Cerebras:\n• Build a breakthrough AI platform beyond the constraints of the GPU.\n• Publish and open source their cutting-edge AI research.\n• Work on one of the fastest AI supercomputers in the world.\n• Enjoy job stability with startup vitality.\n• Our simple, non-corporate work culture that respects individual beliefs.\nFind out more about what it's like to work at Cerebras here !\nApply today and become part of the forefront of groundbreaking advancements in AI!\nCerebras Systems is committed to creating an equal and diverse environment and is proud to be an equal opportunity employer. We celebrate different backgrounds, perspectives, and skills. We believe inclusive teams build better products and companies. We try every day to build a work environment that empowers people to do their best work through continuous learning, growth and support of those around them.\nThis website or its third-party tools process personal data. For more details, click here to review our CCPA disclosure notice.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Manufacturing hardware quality engineering, not software QA. (\"drive PCBA manufacturing qu"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Manufacturing hardware quality engineering, not software QA. (\"drive PCBA manufacturing quality across our contract manufacturers (CMs) and suppliers\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ukg:recruiting2.ultipro.com|MID1025MIDF|de6dc764-d7e7-4ebc-99c5-bb453e31e24b:7c9e832f-2da6-439a-8216-871aa611bbed",
+ "state": "skipped",
+ "job": {
+  "id": "ukg:recruiting2.ultipro.com|MID1025MIDF|de6dc764-d7e7-4ebc-99c5-bb453e31e24b:7c9e832f-2da6-439a-8216-871aa611bbed",
+  "ats": "ukg",
+  "board": "ukg/recruiting2.ultipro.com|MID1025MIDF|de6dc764-d7e7-4ebc-99c5-bb453e31e24b",
+  "title": "Digital QA Tester Supv",
+  "company": "Mid1025Midf",
+  "location": "Oklahoma City, OK",
+  "url": "https://recruiting2.ultipro.com/MID1025MIDF/JobBoard/de6dc764-d7e7-4ebc-99c5-bb453e31e24b/OpportunityDetail?opportunityId=7c9e832f-2da6-439a-8216-871aa611bbed",
+  "posted": "2026-11-20T14:23:29+00:00",
+  "first_seen": "2026-12-12T21:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Oklahoma City, OK",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Leads a team of QA Automation Engineers responsible for functional, integration, UAT, regression, smoke, and automated testing across consumer retail banking websites, iOS and Android applications, retail banking systems, and commercial banking operations. Sets test strategy and automation direction, builds team capability, and establishes a maintainable QA automation practice. Partners with product owners, business stakeholders, delivery teams, and risk and security partners to provide reliable results and release-readiness recommendations in a regulated environment.\n• Lead, coach, and develop QA Automation Engineers: set expectations, balance workload, manage performance, and foster accountability and growth. Partner with development, architecture, DevOps, and Product teams to improve application testability, including stable interfaces, test hooks, environment readiness, test data, observability, and automation-friendly design.\n• Establish and evolve a practical QA automation practice, including standards, framework approach, test ownership, documentation, maintenance, and onboarding. Lead the design, implementation, adoption, and ongoing evolution of a scalable test automation framework, promoting reusable, reliable, and maintainable tests.\n• Develop risk-based test strategies and plans across products and test levels, including regression, integration/API, end-to-end, UAT, and smoke testing. Guide the team in selecting the appropriate automation layer, including API/service, integration, UI, mobile, and end-to-end testing, favoring lower-layer automation where practical. Ensure plans address security, access-control, privacy, compliance, and control requirements with business, security, risk, and technology partners, and coordinate browser, device, and environment coverage for the products and their users, managing test-lab resources as needed.\n• Manage and improve GitHub Actions workflows and CI/CD pipelines that build, schedule, run, and report automated tests. Monitor pipeline health, failures, and runtime; coordinate fixes with development, DevOps, and platform teams. Define quality gates and pipeline practices, including clear pass/fail criteria, actionable artifacts, and reliable feedback on pull requests and releases, and ensure pipeline access, secrets, and test data meet security requirements.\n• Establish a QA KPI and reporting cadence covering priority-workflow coverage, automation pass/fail trends, flaky-test rates, suite runtime, pipeline health, defect trends and aging, escaped defects, and release risks. Interpret trends, assign actions and owners, and report to QA leadership and stakeholders.\n• Provide technical oversight of automation code-review practices, ensuring consistent standards for test design, assertions, reuse, maintainability, test data, and security; coach engineers and ensure significant feedback is addressed before merge. Monitor automation reliability, address flaky or obsolete tests, and use maintenance trends to drive improvement.\n• Coordinate testing and communicate progress, defects, blockers, and risks across Product Owners, business teams, developers, and vendors to support release-readiness decisions. Oversee issue triage and validation across test and production environments, ensuring prioritization, ownership, retest, and communication. Manage competing priorities while supporting Agile delivery, release milestones, and quality improvement.\nEducation and Experience\n• Bachelor’s degree in a related field (computer science, information systems, engineering, business) and five or more years of progressive software QA experience, or equivalent.\n• Prior formal supervisory experience, including performance management.\n• Experience designing and building an automated test framework from the ground up and leading its adoption.\n• Experience leading a team in establishing or materially improving a QA automation practice.\n• Experience in functional testing of multiple applications, ideally including web, mobile, and enterprise systems.\nKnowledge, Skills, and Abilities\n• Strong knowledge of test planning and design, risk-based coverage, regression testing, defect management, and release readiness.\n• Practical knowledge of test automation design, frameworks, maintainability, test data and environments, and automation trade-offs.\n• Ability to guide teams in integrating automated tests into CI/CD workflows, including GitHub Actions or comparable tools.\n• Ability to review test code and pull requests for correctness, maintainability, security, and standards.\n• Ability to define, interpret, and communicate QA KPIs and trends, turning results into improvement actions.\n• Ability to communicate testing progress, defects, automation health, and risk clearly to technical and nontechnical audiences.\n• Strong coaching, organization, prioritization, judgment, communication, and cross-functional relationship skills.\n• Ability to collaborate with internal teams, vendors, contractors, and business partners in a fast-paced, controlled environment.\nPreferred Qualifications\n• Experience supporting banking, financial services, or other regulated products, including operational risk and production stability.\n• Experience with QA/SDLC or automation tools such as GitHub Actions, Jira, TestRail, Azure DevOps, Playwright, Selenium, Cypress, Appium, or Postman; equivalents acceptable.\n• Experience with browser/device testing, CI/CD, test-environment coordination, or automation improvement across product teams.\n• Experience collaborating on security, compliance, audit, or control-related testing.\n*Must reside in the market area",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Supervisor role requiring formal people-management experience; on-site in Oklahoma. (\"Prio"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Supervisor role requiring formal people-management experience; on-site in Oklahoma. (\"Prior formal supervisory experience, including performance management.\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

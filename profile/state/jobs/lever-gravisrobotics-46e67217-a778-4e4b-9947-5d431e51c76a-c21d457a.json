@@ -1,0 +1,42 @@
+{
+ "id": "lever:gravisrobotics:46e67217-a778-4e4b-9947-5d431e51c76a",
+ "state": "skipped",
+ "job": {
+  "id": "lever:gravisrobotics:46e67217-a778-4e4b-9947-5d431e51c76a",
+  "ats": "lever",
+  "board": "lever/gravisrobotics",
+  "title": "Test Engineer",
+  "company": "Gravisrobotics",
+  "location": "Taylor (TX)",
+  "url": "https://jobs.lever.co/gravisrobotics/46e67217-a778-4e4b-9947-5d431e51c76a",
+  "posted": "2026-11-13T18:15:19+00:00",
+  "first_seen": "2026-12-12T21:00:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Taylor (TX)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Gravis Robotics is a high-growth Series A start-up backed by SoftBank, bringing Physical AI to the construction industry, turning heavy construction machines into autonomous robots.\nGravis began as an ETH Zurich spin-out, and our unique combination of learning-based automation and augmented remote control lets one operator safely conduct a fleet of earthmoving machines in a gamified environment.\nBacked by deep robotics research and now deployed across multiple countries with leading construction and equipment partners, our team is rapidly growing to bring this technology to a trillion-dollar industry.\nThe Gravis RACK is a machine-agnostic retrofit kit that adds autonomy to excavators and wheel loaders from 10 to 100+ tonnes: LiDAR and camera sensing, GNSS RTK, networking hardware and rugged edge compute that works offline. Paired with the Slate tablet and our Copilot software, it lets an operator run a machine manually, with AI assistance, or fully autonomously.\n## About the Role\nWe're looking for a hands-on Test Engineer to prove our technology on real machines before it reaches customers. Our R&D team in Switzerland builds new autonomy features; you'll test them in the field, find what breaks, and help get it fixed fast.\nYou'll own testing on dedicated test machines, run release validation, and work closely with engineers across time zones. If you want to see your work move dirt, this is the role.\n## What you will do\nRun field tests on autonomous excavators\nValidate software releases before they reach customer machines\nRun safety-function and regression tests\nMeasure machine behavior\nCompare field data with simulation results\nWrite clear bug reports with logs, video and steps to reproduce\nAutomate test execution and reporting\n## What we're looking for\nHands-on experience testing hardware, vehicles or machinery\nBasic command line usage\nExperience with Docker\nClear written communication\nWillingness to work outdoors around heavy equipment\nValid US driver's license\n## Additional Beneficial Skills\nHydraulics or heavy equipment experience\nPython or other scripting\nROS / ROS 2 or CAN bus\n## Location & Travel\nBased in the Taylor, TX area and working on site at customer projects and test sites in Texas, with occasional travel.\nDon't meet every requirement? If you're enthusiastic about this role but your experience doesn't match every qualification, we still encourage you to apply. You might be the perfect candidate for this or other positions.\nThis is an opportunity to join a dynamic and versatile team and to be part of a young startup that is revolutionizing heavy construction. Gravis Robotics offers a competitive salary and the opportunity to work on problems with real global impact.\nGravis is an equal opportunity employer. We are committed to building an inclusive and diverse team, and do not discriminate based upon race, color, ancestry, national origin, religion, sex, sexual orientation, age, gender identity, gender expression, disability, veteran status, or other legally protected characteristics. We comply with all applicable federal, state, and local employment laws.\nWe are an international team working to solve problems with global impact. Proficiency in English is a requirement for all roles.\nWe may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or assessing responses and identifying potential inconsistencies or verification signals in application materials based on available information. These tools assist our recruitment team but do not replace human judgment. Final hiring decisions are ultimately made by humans. If you would like more information about how your data is processed, please contact us.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Field testing autonomous excavators, physical machinery (\"Hands-on experience testing hard"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Field testing autonomous excavators, physical machinery (\"Hands-on experience testing hardware, vehicles or machinery\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "ashby:rhoda-ai:20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
+ "state": "picked",
+ "job": {
+  "id": "ashby:rhoda-ai:20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
+  "ats": "ashby",
+  "board": "ashby/rhoda-ai",
+  "title": "Software Engineer in Test (SDET)",
+  "company": "Rhoda Ai",
+  "location": "Sunnyvale, CA",
+  "url": "https://jobs.ashbyhq.com/rhoda-ai/20cdd4cc-435a-4ebc-9b4a-2e2d77d8f87b",
+  "posted": "2026-11-11T01:04:02+00:00",
+  "first_seen": "2026-12-13T00:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Sunnyvale, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "At Rhoda AI, we’re building the next generation of generalist intelligent robots. We own the full robotics stack from high-performance hardware and robot systems to the infrastructure and state-of-the-art foundation world models that control our robots. Our robots are designed to be generalists capable of operating in complex, real-world environments and handling long-tail edge cases, made possible by our cutting edge research and end-to-end system design. We've raised over $450M and are investing aggressively in model research, infrastructure, hardware development, and manufacturing scale-up to make generalist robotics a reality.\n## About the role\nRhoda AI builds general-purpose robots end to end: the AI models, the robot software, and the hardware. As a Software QA Engineer, you decide whether our software is ready to be used by our clients. You will work closely with our programs, including how they ship robot software, cloud services, or AI models, and ensure that all program requirements are verifiable. You will create test plans, test cases, acceptance criteria, test execution, and report all the way back to requirements to ensure a fully verified product\n## What you'll do\n• Own the test plan for our program's software: what to test, how, and what \"ready to ship\" means.\n• Run release qualification and give the sign-off that a software release can go to production.\n• Test new features and regressions in the environments the software runs in (robots, simulation, cloud, or model serving), including exploratory testing.\n• Find, reproduce, and isolate software defects, and drive their root cause to a fix with the owning team.\n• Write the automated tests for your program's software on the frameworks Engineering Productivity builds, and keep them meaningful as the product changes.\n• Build the test tools you need: scripts to drive the system under test, collect and analyze logs, and report results.\n• Track quality for your program: escaped defects, regression trends, and release readiness.\n## What we're looking for\n• 5+ years of industry experience in software QA or test engineering on complex products: cloud services, AI or ML systems, robotics, automotive, medical devices, or similar.\n• Experience owning test plans and release sign-off, including both writing and executing test cases .\n• Solid debugging: you can read logs, use Linux and the command line, and narrow a failure down to code, configuration, data, or hardware.\n• Strong programming skills in Python; C++. You write test code and tools to the same review standard as product code.\n• Clear written communication: bug reports and release reports, and root cause analysis.\nStrong plus\n• Experience testing robotics software, AI or ML systems, or autonomy and perception systems.\n• Experience with Hardware-in-the-loop (HIL) or simulation-based testing, as well as testing non-deterministic systems\n• Experience in a regulated environment (medical, automotive, aerospace) with requirements traceability.\n## Levels\n• Mid (3–5 years): owns the test plan and release sign-off for a program or a feature area.\n• Senior (5+ years): owns quality for a whole program, defines its test strategy, and mentors other QA engineers.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires C++ and robotics-oriented test environments; weak fit, but software QA (\"Strong programming skills in Python; C++.\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2,
+  "unsure": true
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ashby:standardbots:f2863bb6-6938-4906-be71-31de9cf3fe2d",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:standardbots:f2863bb6-6938-4906-be71-31de9cf3fe2d",
+  "ats": "ashby",
+  "board": "ashby/standardbots",
+  "title": "Manual QA Tester (Contract 3+ months)",
+  "company": "Standardbots",
+  "location": "Glen Cove, NY",
+  "url": "https://jobs.ashbyhq.com/StandardBots/f2863bb6-6938-4906-be71-31de9cf3fe2d",
+  "posted": "2026-12-15T16:43:08+00:00",
+  "first_seen": "2026-12-15T16:45:01+00:00",
+  "salary": "$25 – $30 per hour",
+  "kind": "move",
+  "why": "Relocation: office in Glen Cove, NY",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## What You'll Do\nWe're looking for a sharp, methodical manual tester to add dedicated manual-testing capacity to the QA org during a busy stretch of releases. You'll run structured manual and exploratory test passes across Standard Bots' software — the robot control apps, teach pendant, and core workflows — execute regression every release, and file clean, well-documented bugs. Because our software drives physical 6-axis robots, a bug isn't just a UI glitch; it can move real hardware. Careful, observant testing is the whole job.\nThis is a contract role (roughly 3 months, with the option to extend). It's a strong fit for an experienced manual tester who is disciplined, hardware-curious, and writes crisp reproduction steps.\n## Responsibilities\n• Execute manual regression and smoke passes across software releases — on the product UI and on real robots — to catch regressions before they reach customers.\n• Run broad exploratory testing across complex robotic workflows: probe edge cases, unusual sequences, and the failure modes scripted tests miss.\n• Write and maintain clear, repeatable manual test cases in our test-management tool (Qase), and keep them current as features ship.\n• File high-quality bug reports with precise reproduction steps, system state, logs, and firmware/build versions, so engineers can act without back-and-forth.\n• Partner with SDETs and Systems Test Engineers to reproduce and isolate defects, and surface the coverage gaps you find along the way.\n• Support release QA, including gated test runs and release-candidate validation, and report results clearly.\n• Perform basic recovery on test hardware (re-home, reset) to keep test cells available.\n## Skills You'll Bring\n• Manual Testing Foundation: 2+ years of hands-on manual QA experience, with strong test-case design and disciplined, repeatable execution.\n• Exploratory Instincts: A knack for breaking things — you find the failure modes no one thought to script.\n• Clear Bug Reporting: Excellent written communication. You capture the state, logs, and steps needed to reproduce, not just a screenshot.\n• Hardware Curiosity: Comfortable testing a product where software controls physical hardware, and aware that software bugs have physical consequences.\n• Tooling Comfort: At home in Linux/CLI environments and with test-management tools (Qase or similar); basic scripting is a plus.\n• Methodical & Reliable: You follow procedures precisely, notice when something is off, and chase it down.\n## Who You Are\nA detail-oriented, self-driven tester who takes pride in catching what everyone else misses. You're comfortable around hardware, communicate clearly, and thrive in a fast-moving release cycle. No robotics background required.\n## Nice To Have\n• Experience testing products where software controls physical hardware (robots, EVs, drones, medical devices, appliances)\n• Familiarity with test-management tools (Qase, TestRail) and bug trackers (Asana, Jira)\n• Basic scripting (Python, Bash) or CLI comfort for log parsing and data extraction\n• Exposure to robotic systems (6-axis arms, collaborative robots) or hardware-in-the-loop testing\n• Familiarity with network protocols (SSH, HTTP)",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Testing includes physical robots and hardware, onsite and on a contract basis. (\"on the pr"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Testing includes physical robots and hardware, onsite and on a contract basis. (\"on the product UI and on real robots\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:formlabs:8458140",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:formlabs:8458140",
+  "ats": "greenhouse",
+  "board": "greenhouse/formlabs",
+  "title": "Senior R&D Reliability/Test Engineer",
+  "company": "Formlabs",
+  "location": "Boston, MA (+1 more)",
+  "url": "https://careers.formlabs.com/job/8458140/apply/?gh_jid=8458140",
+  "posted": "2026-12-09T17:19:49+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$140,000 – $250,000",
+  "kind": "move",
+  "why": "Relocation: office in Boston, MA (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "The best way to understand how something came together is to take it apart. That’s exactly what former Formlabs engineer Shane Wighton did to our newest printer, the Form Studio 1. Check out his video here to see just how much thought and care our engineers put into every one of our products:\nAbout Formlabs:\nA 3D printer is one of the most demanding machines you can build.\nLasers, optics, precision motion, thermals, airflow, materials handling, chemistry, sensing, controls, and software all have to work at micron-scale precision, for thousands of layers, with almost no tolerance for error. Making that work reliably is an extraordinary engineering problem.\nThat’s what we do.\nAt Formlabs, we’re building 3D printers that are changing the way things get made. We have the smartest minds across every engineering discipline, and the technology they’re building is deployed at more than 50,000 industry leaders worldwide, including Apple, Google, Tesla, New Balance, and NASA.\nYour Impact:\nThe Reliability Engineering Team is the company's independent voice on product robustness, ensuring our hardware products are reliable so that Customers spend more time printing and less time troubleshooting. We architect effective testing strategies, engineer advanced electro-mechanical test rigs, and extract valuable, actionable insights from the data.\nAre you a versatile and curious engineer who can see the whole system—from the smallest part to the user's workflow? Can you take complex data and turn it into a clear, compelling story? If so, join our small and agile R&D Reliability Engineering Team.\nWhat You’ll Do:\n• Develop, execute, and manage system, subsystem, and component level validation test plans to ensure products meet design and reliability requirements.\n• Perform hands-on and data-driven root cause analysis (RCA) of electromechanical subsystems and field failures, utilizing common problem-solving methodologies and a \"physics of failure\" approach.\n• Design, build, and implement automated testing equipment for subsystem characterization and reliability/environmental testing.\n• Collaborate with R&D design teams throughout product development to perform risk assessments, manage continuous testing, and contribute to design reviews, influencing product design for reliability from day one.\n• Analyze field failure data to identify trends, prioritize investigations based on business value, and develop clear, actionable corrective action plans (CAPAs).\nOur team did the testing to ensure Form 4 would be the most reliable printer Formlabs has ever built:\n• LCD & Light Engine: Developed custom rigs to simulate UV light and heat, continuously monitoring performance over thousands of hours.\n• Mixer Scraper: Tested our proprietary debris detection hardware to protect the LPU from damage.\n• Z-Axis: Conducted millions of cycles of accelerated lifetime testing to ensure consistent motion.\n• Tank Film: Developed custom pneumatic fixtures to ensure that tank tension remained high after tens of thousands of layers.\n• Cartridge & Dispense System: Optimized cartridge geometry to ensure reliable dispensing of all kinds of Formlabs materials.\nWatch here to see a breakdown of these systems in action!\nAbout You:\n• Well-versed with complex electromechanical systems and passionate about understanding what it takes to make them work reliably.\n• Have 2+ years of experience with testing a wide range of sensors, actuators, and mechanical components.\n• Have experience developing system test plans and know how to execute them efficiently within fast-paced product development timelines.\n• Can prototype and run your own tests, from experimental setup to hardware and software implementation in Python.\n• Possess strong data analysis skills, capable of distilling complex test results and field data into clear, concise, and compelling insights that drive action.\nBonus Skills:\n• Familiarity with Linux systems and scripting in various languages.\n• Experience with SQL for data analysis.\n• Prior experience with field failure analysis or quality engineering roles is a plus.\nOur Perks & Benefits:\n• Unlimited 3D printing with any Formlabs material on any Formlabs printer\n• An equity program that will let you build wealth through RSUs\n• Healthcare coverage (medical, dental, vision) that includes a totally free employee-only plan, effective starting on your first day on the job\n• 401K matching with no vesting or tenure requirement\n• Generous parental leave (fully paid up to 16 weeks)\n• Flexible time off so you can take time when you need it\n• Six-week fully paid sabbatical after hitting tenure milestones (with the option to take an additional six weeks after that)\n• Free on-site parking & pre-tax commuter benefits\n• Free on-site lunch, snacks, beverages, treats, beer kegs, and employee-favorite local coffee and espresso\n• Self-driven professional development opportunities like conferences, trade shows, and hackathons\n• One-of-a-kind activities and events like monthly socials, the annual weekend summer camp, a can’t-miss company hackathon, and lots of other social opportunities\nYou don’t need to check every box to apply for a role. If you love working with hardware, spending time with smart people, solving hard problems, and winning, we want to hear from you.\nWe are an equal opportunity employer and value diversity at our company. We do not discriminate on the basis of race, religion, color, national origin, gender, sexual orientation, age, marital status, veteran status, or disability status.\nCompensation:\nEquity is a big part of the compensation package at Formlabs - every employee receives equity because everyone contributes to building the company. We have a lot of confidence in the products we’re building and the impact we’re making, and you should too.\nBase pay is the other part of our compensation package, and it is carefully determined based on your skills, experience, and expected impact. Equity and base pay combine to make up your total compensation package at Formlabs.\nThe annual base pay range for this role is:\n$140,000 — $250,000 USD",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-16T14:21:05.599Z",
+   "note": "does not fit your background: Hardware reliability testing of 3D printers. (\"testing a wide range of sensors, actuators,"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware reliability testing of 3D printers. (\"testing a wide range of sensors, actuators, and mechanical components\")",
+  "at": "2026-12-16T14:21:05.599Z",
+  "v": 2
+ }
+}
