@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T14:33:06.011Z",
+ "updated": "2026-12-17T02:30:11.635Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -199,75 +199,6 @@
    ]
   },
   {
-   "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
-   "state": "posted",
-   "company": "Credo.Ai",
-   "title": "Senior Quality Engineer",
-   "url": "https://jobs.ashbyhq.com/credo.ai/3751ac3b-1f01-40e8-a0a4-6fb95e161d81/application",
-   "salary": "$140,000 – $160,000",
-   "resume": "profile/state/pdf/ashby_credo_ai_3751ac3b-1f01-40e8-a0a4-6fb95e161d81/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://jobs.ashbyhq.com/credo.ai/3751ac3b-1f01-40e8-a0a4-6fb95e161d81/application#ds=ashby%3Acredo.ai%3A3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
-   "items": [
-    {
-     "n": 1,
-     "label": "Do you hold permanent US work authorization?",
-     "type": "radio",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 2,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 3,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 4,
-     "label": "Location",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 5,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 6,
-     "label": "Phone Number",
-     "type": "phone",
-     "required": false,
-     "answer": "9196355077"
-    },
-    {
-     "n": 7,
-     "label": "Linkedin Profile",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 8,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
    "id": "ashby:inductive-automation-llc:a10752ed-a476-462a-ad5f-aca4622678f9",
    "state": "posted",
    "company": "Inductive Automation Llc",
@@ -447,119 +378,6 @@
      "type": "radio",
      "required": false,
      "answer": "(919) 635-5077"
-    }
-   ]
-  },
-  {
-   "id": "ashby:quo:5fae1d50-08ca-45fa-8155-3c2b389db517",
-   "state": "posted",
-   "company": "Quo",
-   "title": "QA Automation Engineer (SDET), Web",
-   "url": "https://jobs.ashbyhq.com/quo/5fae1d50-08ca-45fa-8155-3c2b389db517/application",
-   "salary": "$136,000 – $159,000",
-   "resume": "profile/state/pdf/ashby_quo_5fae1d50-08ca-45fa-8155-3c2b389db517/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://jobs.ashbyhq.com/quo/5fae1d50-08ca-45fa-8155-3c2b389db517/application#ds=ashby%3Aquo%3A5fae1d50-08ca-45fa-8155-3c2b389db517",
-   "items": [
-    {
-     "n": 1,
-     "label": "If you are based in the United States, would you require support to transfer an active H-1B Visa to work at Quo?",
-     "type": "radio",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 2,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 3,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "LinkedIn URL",
-     "type": "url",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 6,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 7,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 8,
-     "label": "Location",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 9,
-     "label": "Why are you interested in working at Quo?",
-     "type": "textarea",
-     "required": true,
-     "answer": "Small businesses get stuck choosing between clunky enterprise phone systems and their personal phones, and I like that Quo is built for the businesses that have been underserved. Bringing calls, texts, and customer information into one platform is a product that people rely on every day, so quality matters a great deal. Being trusted by more than 120,000 companies tells me the testing behind it has to hold up as the team keeps moving fast. I have spent seven years making automation dependable across web, API, and CI, and I would like to do that for a product with real customers like these.",
-     "drafted": true
-    },
-    {
-     "n": 10,
-     "label": "What interests you about this particular role?",
-     "type": "textarea",
-     "required": true,
-     "answer": "What stands out to me is that this role owns the shared platform underneath the feature teams, including the Playwright framework and the API contract harness, instead of writing one-off tests. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model that other people build tests on, and I validate service contracts with Postman and REST Assured. I also enjoy the flaky test work you describe, and I already diagnose timing, locators, test data, and application behavior to tell a bad test from a real problem. At Allstate I improved a Selenium framework shared by several product teams, so I know the value of clear documentation and patterns that others can use. Partnering with backend, web, and mobile engineers on a small Quality Engineering team is the way I like to work.",
-     "drafted": true
-    },
-    {
-     "n": 11,
-     "label": "Are you legally authorized to work in the United States or Canada without requiring sponsorship now or in the future?",
-     "type": "radio",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 12,
-     "label": "Gender",
-     "type": "radio",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 13,
-     "label": "Race",
-     "type": "radio",
-     "required": false,
-     "answer": "White (Not Hispanic or Latino)"
-    },
-    {
-     "n": 14,
-     "label": "Veteran Status",
-     "type": "radio",
-     "required": false,
-     "answer": "I am not a protected veteran"
     }
    ]
   },
@@ -4895,6 +4713,18 @@
    ]
   },
   {
+   "id": "icims:53486",
+   "state": "posted",
+   "company": "PowerSchool Group LLC",
+   "title": "Senior Quality Assurance Engineer",
+   "url": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?mobile=false&width=1170&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "salary": "",
+   "resume": "profile/state/pdf/icims_53486/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?mobile=false&width=1170&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=icims%3A53486",
+   "items": []
+  },
+  {
    "id": "icims:9792",
    "state": "posted",
    "company": "Susquehanna International Group, LLP",
@@ -4940,6 +4770,18 @@
    "resume": "profile/state/pdf/indeed_indeed_in-04c7536ad41a86a8/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://apply.clearcompany.com/known?jobId=807d7362-29d1-78e6-2374-13082ec091b1&source=JB-1014#ds=indeed%3Aindeed%3Ain-04c7536ad41a86a8",
+   "items": []
+  },
+  {
+   "id": "indeed:indeed:in-28d766d4fa6b4a65",
+   "state": "posted",
+   "company": "Applied Information Sciences",
+   "title": "QA Engineer",
+   "url": "https://appliedis.wd5.myworkdayjobs.com/en-US/AIS_Careers/job/USA-Remote/QA-Engineer_JR2026001509-1",
+   "salary": "$77,000 – $117,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-28d766d4fa6b4a65/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://appliedis.wd5.myworkdayjobs.com/en-US/AIS_Careers/job/USA-Remote/QA-Engineer_JR2026001509-1#ds=indeed%3Aindeed%3Ain-28d766d4fa6b4a65",
    "items": []
   },
   {
@@ -5028,6 +4870,168 @@
      "type": "select",
      "required": true,
      "answer": "Yes"
+    }
+   ]
+  },
+  {
+   "id": "indeed:indeed:in-bcf251c4502c6e1b",
+   "state": "posted",
+   "company": "Ruxlo",
+   "title": "Senior Software Engineer, QA",
+   "url": "https://ruxlo.bamboohr.com/careers/62?source=indeed&src=indeed&postedDate=2026-12-15",
+   "salary": "$125,000 – $140,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-bcf251c4502c6e1b/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ruxlo.bamboohr.com/careers/62?source=indeed&src=indeed&postedDate=2026-12-15#ds=indeed%3Aindeed%3Ain-bcf251c4502c6e1b",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Date Available",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Desired Pay",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Website, Blog or Portfolio",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 13,
+     "label": "How many years of professional engineering experience do you have?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "How many years of experience building and maintaining test automation in production?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Have you owned test automation for a product shipped to real users in production?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Which have you used in production? (check all that apply)",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Have you built or operated automated test suites that run in a CI/CD pipeline (for example GitHub Actions, CircleCI, Jenkins or GitLab CI)?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Have you defined a quality strategy for a product or team, such as test coverage standards, release gates or flaky-test management?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Have you owned end-to-end test automation that runs without manual execution (triggered by commits, schedules, or deployments)?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Have you built automated regression tests or AI-assisted evaluations that run without a person grading every result?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "What is your proficiency level in English (spoken/written)?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 23,
+     "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B)?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
     }
    ]
   },
@@ -5175,82 +5179,6 @@
    "auto": false,
    "go": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/EPWZieoeCJ#ds=jazzhr%3AEPWZieoeCJ",
    "items": []
-  },
-  {
-   "id": "jazzhr:inabia:hiMO45f9xc",
-   "state": "posted",
-   "company": "Inabia Software & Consulting Inc.",
-   "title": "Sr. Test Engineer (Demo)",
-   "url": "https://inabia.applytojob.com/apply/hiMO45f9xc/Sr-Test-Engineer-Demo",
-   "salary": "$85,000 – $100,000",
-   "resume": "profile/state/pdf/jazzhr_inabia_hiMO45f9xc/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://inabia.applytojob.com/apply/hiMO45f9xc/Sr-Test-Engineer-Demo#ds=jazzhr%3Ainabia%3AhiMO45f9xc",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email Address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address - Street",
-     "type": "text",
-     "required": false,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "Address - City",
-     "type": "text",
-     "required": false,
-     "answer": "Raleigh"
-    },
-    {
-     "n": 7,
-     "label": "Address - State",
-     "type": "text",
-     "required": false,
-     "answer": "North Carolina"
-    },
-    {
-     "n": 8,
-     "label": "Address - ZIP",
-     "type": "text",
-     "required": false,
-     "answer": "27616"
-    },
-    {
-     "n": 9,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
   },
   {
    "id": "jazzhr:kitu:81M9YwlyqG",
@@ -5662,6 +5590,98 @@
    "items": []
   },
   {
+   "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
+   "state": "posted",
+   "company": "Court Avenue",
+   "title": "QA Lead, MarTech",
+   "url": "https://jobs.lever.co/court-avenue/6af6f55f-2d92-4bb8-9de8-85c6468822aa/apply",
+   "salary": "$115,000 – $140,000",
+   "resume": "profile/state/pdf/lever_court-avenue_6af6f55f-2d92-4bb8-9de8-85c6468822aa/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/court-avenue/6af6f55f-2d92-4bb8-9de8-85c6468822aa/apply#ds=lever%3Acourt-avenue%3A6af6f55f-2d92-4bb8-9de8-85c6468822aa",
+   "items": [
+    {
+     "n": 1,
+     "label": "Which location are you applying for?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 2,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 6,
+     "label": "Current location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "Current company",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 9,
+     "label": "In what City, State do you currently reside?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Will you now or in the future require sponsorship for employment authorization to work in the USA?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 11,
+     "label": "Are you applying via an automated script or spoofing?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "To confirm you are a human applicant, please select the THIRD option from the list below.",
+     "type": "radio",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
    "state": "posted",
    "company": "Veeva",
@@ -5894,7 +5914,7 @@
    "url": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L95599RY/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY/apply#ds=manatal%3AL95599RY",
    "items": [
     {
@@ -6029,6 +6049,18 @@
    "items": []
   },
   {
+   "id": "oracle:eoja.fa.ap1.oraclecloud.com|CX:5402",
+   "state": "posted",
+   "company": "Hansen Technologies",
+   "title": "Associate Test Engineer",
+   "url": "https://eoja.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/5402/apply/email",
+   "salary": "",
+   "resume": "profile/state/pdf/oracle_eoja_fa_ap1_oraclecloud_com_CX_5402/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://eoja.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/5402/apply/email#ds=oracle%3Aeoja.fa.ap1.oraclecloud.com%7CCX%3A5402",
+   "items": []
+  },
+  {
    "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:3651",
    "state": "posted",
    "company": "Verisk",
@@ -6062,6 +6094,193 @@
    "resume": "profile/state/pdf/paycom_d3bcd6715ff204ebccc0fa9029dd8f03_110384/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://www.paycomonline.net/v4/ats/web.php/portal/d3bcd6715ff204ebccc0fa9029dd8f03/jobs/110384#ds=paycom%3Ad3bcd6715ff204ebccc0fa9029dd8f03%3A110384",
+   "items": []
+  },
+  {
+   "id": "paylocity:8c979b27-3757-402f-9e7d-2975f2e123b6:4548513",
+   "state": "posted",
+   "company": "Paylocity employer",
+   "title": "QA Engineer",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4548513",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_8c979b27-3757-402f-9e7d-2975f2e123b6_4548513/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4548513#ds=paylocity%3A8c979b27-3757-402f-9e7d-2975f2e123b6%3A4548513",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload your resume and we'll automatically fill out your application",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 6,
+     "label": "Email Address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 7,
+     "label": "Mobile Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 8,
+     "label": "Home Phone Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 9,
+     "label": "Have you applied for a job with us before?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Available to Start",
+     "type": "text",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 12,
+     "label": "LinkedIn Profile URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 13,
+     "label": "Desired Salary Type",
+     "type": "select",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 14,
+     "label": "Salary Range",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 15,
+     "label": "Fill out application with my resume",
+     "type": "checkbox",
+     "required": false
+    },
+    {
+     "n": 16,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Country - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "County - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "State - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Zip Code - Address line 2",
+     "type": "text",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "phenom:10166669",
+   "state": "posted",
+   "company": "The Walt Disney Company",
+   "title": "Lead QA Engineer",
+   "url": "https://join.disneycareers.com/global/en/job/10166669/Lead-QA-Engineer",
+   "salary": "$137,200 – $184,000",
+   "resume": "profile/state/pdf/phenom_10166669/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://join.disneycareers.com/global/en/job/10166669/Lead-QA-Engineer#ds=phenom%3A10166669",
+   "items": []
+  },
+  {
+   "id": "phenom:278028",
+   "state": "posted",
+   "company": "Duke Health",
+   "title": "Application Analyst - QA Analyst II",
+   "url": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II",
+   "salary": "",
+   "resume": "profile/state/pdf/phenom_278028/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II#ds=phenom%3A278028",
    "items": []
   },
   {
@@ -6887,6 +7106,18 @@
    "items": []
   },
   {
+   "id": "ukg:recruiting.ultipro.com|TOS1002TABS|4e00f0f0-e066-43c0-9b38-8d30cafa7582:8422e319-40f3-47bb-bf8e-875b6c741123",
+   "state": "posted",
+   "company": "Tos1002Tabs",
+   "title": "Sr. Software QA Analyst",
+   "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SA4Y2FGQV9zby1FUHVMSXNmNmpJVzF5dU5lb1JRdkhUX6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHZqTlphRjNBaVl1OXM2MGQtY3RzazZhWVRtNmZDb0kto2NpZNkkNmI3OTAxNmUtNzI2OS00OGFlLWI4NTktZDZlMDVjYzZlNjllpW9yZ2lktG9yZ19sUE9jb0VzcmNPU2RxRkVwp29yZ25hbWWrdG9zMTAwMnRhYnM&ui_locales=en",
+   "salary": "",
+   "resume": "profile/state/pdf/ukg_recruiting_ultipro_com_TOS1002TABS_4e00f0f0-e066-43c0-9b38-8d30cafa7582_8422e319-40f3-47bb-bf8e-875b6c741123/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://signin-us.ultipro.com/u/login?state=hqFo2SA4Y2FGQV9zby1FUHVMSXNmNmpJVzF5dU5lb1JRdkhUX6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHZqTlphRjNBaVl1OXM2MGQtY3RzazZhWVRtNmZDb0kto2NpZNkkNmI3OTAxNmUtNzI2OS00OGFlLWI4NTktZDZlMDVjYzZlNjllpW9yZ2lktG9yZ19sUE9jb0VzcmNPU2RxRkVwp29yZ25hbWWrdG9zMTAwMnRhYnM&ui_locales=en#ds=ukg%3Arecruiting.ultipro.com%7CTOS1002TABS%7C4e00f0f0-e066-43c0-9b38-8d30cafa7582%3A8422e319-40f3-47bb-bf8e-875b6c741123",
+   "items": []
+  },
+  {
    "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
    "state": "posted",
    "company": "Aru1000Arup",
@@ -7066,15 +7297,15 @@
    ]
   },
   {
-   "id": "workable:realtime-robotics:55659A7468",
+   "id": "workable:fastbreak-ai:FF36636286",
    "state": "posted",
-   "company": "Realtime Robotics",
-   "title": "Software Development Engineer In Test (SDET)",
-   "url": "https://apply.workable.com/realtime-robotics/j/55659A7468/apply/",
+   "company": "Fastbreak AI",
+   "title": "QA Engineer",
+   "url": "https://apply.workable.com/fastbreak-ai/j/FF36636286/apply/",
    "salary": "",
-   "resume": "profile/state/pdf/workable_realtime-robotics_55659A7468/Crystal_Aymelek_Resume.pdf",
+   "resume": "profile/state/pdf/workable_fastbreak-ai_FF36636286/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://apply.workable.com/realtime-robotics/j/55659A7468/apply/#ds=workable%3Arealtime-robotics%3A55659A7468",
+   "go": "https://apply.workable.com/fastbreak-ai/j/FF36636286/apply/#ds=workable%3Afastbreak-ai%3AFF36636286",
    "items": [
     {
      "n": 1,
@@ -7101,7 +7332,7 @@
      "n": 4,
      "label": "Phone",
      "type": "phone",
-     "required": false,
+     "required": true,
      "answer": "9196355077"
     },
     {
@@ -7120,32 +7351,28 @@
     },
     {
      "n": 7,
-     "label": "Briefly describe a test automation framework you built and the tools you used.",
-     "type": "text",
-     "required": true
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "radio",
+     "required": true,
+     "answer": "YES"
     },
     {
      "n": 8,
-     "label": "Are you authorized to work in the US without needing visa sponsorship now or in the future?",
+     "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, TN, O-1)?",
      "type": "radio",
      "required": true,
      "answer": "NO"
     },
     {
      "n": 9,
-     "label": "Are you able to work from our Boston, MA office about 50% of the time?",
+     "label": "Do you currently live in Charlotte/are you willing to relocate?",
      "type": "radio",
-     "required": true
+     "required": true,
+     "answer": "YES"
     },
     {
      "n": 10,
-     "label": "Do you have 5+ years of experience in software testing, validation, or development?",
-     "type": "radio",
-     "required": true
-    },
-    {
-     "n": 11,
-     "label": "Have you built automated tests using Playwright or Selenium with TypeScript or JavaScript?",
+     "label": "This is an onsite position which will require you to report to our Charlotte office 4 days per week. Are you open to that schedule?",
      "type": "radio",
      "required": true
     }
@@ -7405,6 +7632,18 @@
    "items": []
   },
   {
+   "id": "workday:cni|wd503|cni:Test-Engineer-II_R9848",
+   "state": "posted",
+   "company": "Cni",
+   "title": "Software Test Engineer",
+   "url": "https://cni.wd503.myworkdayjobs.com/CNI/job/Silver-Spring-MD/Test-Engineer-II_R9848",
+   "salary": "$100,000 – $125,000",
+   "resume": "profile/state/pdf/workday_cni_wd503_cni_Test-Engineer-II_R9848/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://cni.wd503.myworkdayjobs.com/CNI/job/Silver-Spring-MD/Test-Engineer-II_R9848#ds=workday%3Acni%7Cwd503%7Ccni%3ATest-Engineer-II_R9848",
+   "items": []
+  },
+  {
    "id": "workday:corrohealth.wd1.myworkdayjobs.com/job/US---Remote/Lead-QA-Automation-Engineer--FT-REMOTE---Perm-work-status-req-d-_JR106569",
    "state": "posted",
    "company": "Corrohealth",
@@ -7549,6 +7788,18 @@
    "items": []
   },
   {
+   "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
+   "state": "posted",
+   "company": "Shift4Payments",
+   "title": "QA Engineer I",
+   "url": "https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite/job/Atlanta-GA-Office/QA-Engineer---SkyTab_JR0000555",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_shift4payments_wd108_shift4_external_careersite_QA-Engineer---SkyTab_JR0000555/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite/job/Atlanta-GA-Office/QA-Engineer---SkyTab_JR0000555#ds=workday%3Ashift4payments%7Cwd108%7Cshift4_external_careersite%3AQA-Engineer---SkyTab_JR0000555",
+   "items": []
+  },
+  {
    "id": "workday:solvenergy|wd1|solv_external_career:Software-QA-and-Support-Engineer_J14036",
    "state": "posted",
    "company": "Solvenergy",
@@ -7582,6 +7833,18 @@
    "resume": "profile/state/pdf/workday_tandemdiabetes_wd12_tandemdiabetes_Software-Test-Engineer-I--Systems-Test-_JR101675-1/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/California---High-Bluff/Software-Test-Engineer-I--Systems-Test-_JR101675-1#ds=workday%3Atandemdiabetes%7Cwd12%7Ctandemdiabetes%3ASoftware-Test-Engineer-I--Systems-Test-_JR101675-1",
+   "items": []
+  },
+  {
+   "id": "workday:thomsonreuters.wd5.myworkdayjobs.com/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
+   "state": "posted",
+   "company": "Thomson Reuters",
+   "title": "Sr. Automation QA Engineer",
+   "url": "https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
+   "salary": "$110,000 – $204,200",
+   "resume": "profile/state/pdf/workday_thomsonreuters_wd5_myworkdayjobs_com_job_United-States-of-America-McLean-Virginia_Sr-Automation-QA-Engineer_JREQ/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632#ds=workday%3Athomsonreuters.wd5.myworkdayjobs.com%2Fjob%2FUnited-States-of-America-McLean-Virginia%2FSr-Automation-QA-Engineer_JREQ204632",
    "items": []
   },
   {
