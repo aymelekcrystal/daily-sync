@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-1510ccae2dee6599",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "indeed:indeed:in-1510ccae2dee6599",
   "ats": "indeed",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T02:20:28.350Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -174,5 +179,13 @@
    "Create and maintain testing artifacts, status reports, implementation trackers, and validation documentation"
   ]
  },
- "needsFull": true
+ "needsFull": true,
+ "form": {
+  "ats": "indeed",
+  "url": "https://uhg.taleo.net/careersection/10000/jobdetail.ftl?job=2398078&lang=en",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
 }

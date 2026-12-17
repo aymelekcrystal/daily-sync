@@ -1,6 +1,6 @@
 {
  "id": "oracle:eoja.fa.ap1.oraclecloud.com|CX:5402",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:eoja.fa.ap1.oraclecloud.com|CX:5402",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T02:23:27.463Z",
+   "note": "3 model calls"
   }
  ],
  "fit": {
@@ -34,179 +39,13 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
  },
- "analysis": {
-  "company": "Hansen Technologies",
-  "title": "Associate Test Engineer",
-  "domain": "utility billing and customer information systems",
-  "tools": [
-   "Java",
-   "Jira",
-   "Xray Test Management",
-   "Oracle SQL",
-   "Hansen CIS",
-   "Zephyr",
-   "Postman",
-   "Swagger/ OpenAPI",
-   "Selenium",
-   "Playwright",
-   "Cypress"
-  ],
-  "must": [
-   "Java",
-   "Jira",
-   "Oracle SQL",
-   "Agile development methodologies",
-   "software development lifecycle",
-   "functional testing",
-   "integration testing",
-   "regression testing",
-   "test cases"
-  ],
-  "nice": [
-   "Xray Test Management",
-   "Zephyr",
-   "Postman",
-   "Swagger/ OpenAPI",
-   "Selenium",
-   "Playwright",
-   "Cypress",
-   "REST APIs",
-   "CI/CD pipelines",
-   "DevOps practices",
-   "release management processes",
-   "Scrum"
-  ],
-  "requirements": [
-   "Experience testing Java-based applications and browser-based web applications.",
-   "Working knowledge of Oracle databases, including the ability to create and execute SQL queries for test validation and troubleshooting.",
-   "Understanding of software development lifecycle (SDLC) and Agile development methodologies.",
-   "Experience using defect tracking and project management tools such as Jira.",
-   "Strong analytical, troubleshooting, and problem-solving skills.",
-   "Excellent written and verbal communication abilities.",
-   "Bachelor's degree in Computer Science , Information Systems, Engineering, or a related technical field, or equivalent work experience.",
-   "1-3 years of software quality assurance or software testing experience.",
-   "Experience using Xray Test Management, Zephyr, or similar test management platforms.",
-   "Experience testing REST APIs using tools such as Postman, Swagger/ OpenAPI , or similar API testing frameworks.",
-   "Familiarity with test automation tools such as Selenium, Playwright, Cypress, or equivalent technologies.",
-   "Knowledge of CI/CD pipelines, DevOps practices, and release management processes.",
-   "Exposure to utility billing, customer information systems (CIS), ERP, or enterprise software solutions.",
-   "Understanding of performance, load, and integration testing methodologies.",
-   "Experience working within Scrum or Agile software development environments.",
-   "The successful candidate will demonstrate a passion for software quality, attention to detail, curiosity in understanding complex business processes, and the ability to collaborate effectively across cross-functional teams. They will contribute to improving product quality, reducing defects, and ensuring reliable delivery of Hansen CIS software solutions to utility customers."
-  ],
-  "alternatives": [
-   [
-    "Xray Test Management",
-    "Zephyr"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Test case design and execution",
-    "terms": [
-     "test cases",
-     "execute"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Requirements validation",
-    "terms": [
-     "business requirements",
-     "acceptance criteria"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Functional, integration and regression testing",
-    "terms": [
-     "regression",
-     "exploratory testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect tracking in Jira",
-    "terms": [
-     "Jira",
-     "software defects"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and Xray execution",
-    "terms": [
-     "test plans",
-     "Xray Test Management"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Oracle SQL database validation",
-    "terms": [
-     "Oracle SQL",
-     "data integrity checks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Agile ceremonies participation",
-    "terms": [
-     "Agile ceremonies",
-     "sprint planning"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "RESTful API and web service testing",
-    "terms": [
-     "RESTful APIs",
-     "system integrations"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Developer collaboration on defects",
-    "terms": [
-     "reproduce issues",
-     "verify fixes"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Test documentation",
-    "terms": [
-     "test documentation",
-     "release validation procedures"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Continuous improvement in QA",
-    "terms": [
-     "continuous improvement initiatives"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "CI/CD and release management",
-    "terms": [
-     "CI/CD pipelines",
-     "release management processes"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, execute, and maintain manual and automated test cases",
-   "Perform functional, integration, system, regression, and exploratory testing",
-   "Validate application functionality against business requirements",
-   "Execute database validation testing and data integrity checks using Oracle SQL queries",
-   "Identify, document, and track software defects through resolution using Jira",
-   "Develop and manage test plans, test suites, and test execution cycles using Xray Test Management for Jira",
-   "Support testing of RESTful APIs, web services, and system integrations between enterprise applications",
-   "Participate in Agile ceremonies including sprint planning, backlog refinement, daily standups, retrospectives, and release planning activities"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_eoja_fa_ap1_oraclecloud_com_CX_5402/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Built reusable Playwright scripts for quoting and policy ser...\" does not relate to the posting",
+   "Teladoc: \"Participate in backlog refinement and release planning with ...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
   ]
- },
- "needsFull": true
+ }
 }

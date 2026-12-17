@@ -1,6 +1,6 @@
 {
  "id": "workable:fastbreak-ai:FF36636286",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:fastbreak-ai:FF36636286",
   "ats": "workable",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T02:23:12.081Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -34,166 +39,12 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
  },
- "analysis": {
-  "company": "Fastbreak AI",
-  "title": "QA Engineer",
-  "domain": "sports operations management platforms",
-  "tools": [
-   "Next.js",
-   "Node.js",
-   "JIRA",
-   "Git",
-   "Selenium",
-   "Appium",
-   "Cypress",
-   "Playwright"
-  ],
-  "must": [
-   "automated test suites",
-   "exploratory testing",
-   "regression testing",
-   "boundary testing",
-   "test plans",
-   "test cases",
-   "manual testing",
-   "automation experience",
-   "JIRA",
-   "Next.js",
-   "Node.js",
-   "Git"
-  ],
-  "nice": [
-   "AI-assisted testing"
-  ],
-  "requirements": [
-   "3+ years of QA engineering experience, preferably in a SaaS or technology company",
-   "Strong testing fundamentals – deep understanding of test methodologies, test case design, boundary testing, regression testing, and quality assurance principles",
-   "Creative bug-finding skills – demonstrated ability to think outside the box, anticipate user behavior, and discover non-obvious issues",
-   "Hands-on automation experience with web and mobile applications (experience with tools like Selenium, Appium, Cypress, Playwright, or similar)",
-   "Manual testing expertise – comfort with exploratory testing and knowing when manual testing is the right approach",
-   "Technical aptitude – ability to read code, understand technical architecture, and work effectively with development teams",
-   "Self-starter mindset – proactive, autonomous, and able to manage multiple projects simultaneously",
-   "Curiosity about AI tools – eagerness to explore and adopt AI-assisted testing frameworks as they emerge",
-   "Proficiency with JIRA for bug tracking and test case management",
-   "Apply exploratory testing techniques and user-centric thinking to find bugs that automated tests might miss; challenge assumptions and discover edge cases",
-   "Learn and implement emerging AI-assisted testing tools and frameworks to optimize testing efficiency and effectiveness",
-   "Design, develop, and maintain automated test suites for web (Next.js, Node.js) and mobile applications using modern frameworks",
-   "Create comprehensive test plans, write clear test cases, execute thorough manual testing when needed, and ensure proper test coverage across features",
-   "Take ownership of the testing process, identify gaps, and proactively propose improvements to testing strategies and methodologies",
-   "Partner with developers, product managers, and stakeholders to define testing strategies, reproduce issues, and advocate for quality",
-   "Track defects in JIRA, maintain test documentation, use Git for version control, and contribute to continuous improvement of QA processes",
-   "We're based in Charlotte, NC and looking for a team member to work in our offices 4 days a week."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Exploratory testing",
-    "terms": [
-     "exploratory testing",
-     "edge cases"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated test suites",
-    "terms": [
-     "automated test suites",
-     "modern frameworks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plans and test cases",
-    "terms": [
-     "test plans",
-     "test cases",
-     "test coverage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Regression and boundary testing",
-    "terms": [
-     "regression testing",
-     "boundary testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect tracking",
-    "terms": [
-     "Track defects",
-     "JIRA"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Manual testing",
-    "terms": [
-     "manual testing",
-     "exploratory testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Developer and product collaboration",
-    "terms": [
-     "Partner with developers",
-     "product managers"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Defect reproduction and advocacy",
-    "terms": [
-     "reproduce issues",
-     "advocate for quality"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "AI-assisted testing",
-    "terms": [
-     "AI-assisted testing tools",
-     "frameworks"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Version control and documentation",
-    "terms": [
-     "Git",
-     "test documentation"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "QA process improvement",
-    "terms": [
-     "continuous improvement",
-     "QA processes"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Code and architecture understanding",
-    "terms": [
-     "read code",
-     "technical architecture"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Design, develop, and maintain automated test suites",
-   "Apply exploratory testing techniques",
-   "Create comprehensive test plans",
-   "Take ownership of the testing process",
-   "Partner with developers, product managers, and stakeholders",
-   "Track defects in JIRA",
-   "Learn and implement emerging AI-assisted testing tools and frameworks",
-   "contribute to continuous improvement of QA processes"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_fastbreak-ai_FF36636286/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build and maintain automated test suites for Next.js web app...\" copies words from the posting (\"and maintain automated test suites for\"), describe the same work in your own words"
   ]
- },
- "needsFull": true
+ }
 }

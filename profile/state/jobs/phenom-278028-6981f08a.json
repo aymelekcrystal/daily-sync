@@ -1,6 +1,6 @@
 {
  "id": "phenom:278028",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:278028",
   "ats": "phenom",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T02:23:08.797Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -35,152 +40,10 @@
   "v": 2,
   "unsure": true
  },
- "analysis": {
-  "company": "Duke Health",
-  "title": "Application Analyst - QA Analyst II",
-  "domain": "healthcare IT and enterprise IT solutions",
-  "tools": [
-   "Maestro Care",
-   "Service Now",
-   "Nova",
-   "Data Courier",
-   "Epic EHR"
-  ],
-  "must": [
-   "manual and automated test cases",
-   "test plans",
-   "Maestro Care",
-   "Service Now",
-   "change control processes",
-   "Data Courier",
-   "parallel testing",
-   "integrated testing",
-   "Nova"
-  ],
-  "nice": [
-   "testing coordination",
-   "testing software configuration",
-   "automation testing tools",
-   "Epic EHR"
-  ],
-  "requirements": [
-   "Bachelor's degree in a related clinical or technical field, or four years of equivalent technical experience required.",
-   "Two years of related experience",
-   "High degree competency with learning & interpreting IT systems",
-   "Excellent communication, interpersonal & team skills; proven ability to lead meetings, prioritize & resolve conflicts; demonstrated written, verbal, & follow-up skills",
-   "Critical thinking",
-   "Ability to apply organizational policies and procedures in support efforts",
-   "Organization and attention to deadlines",
-   "Performs and coordinates simple to complex projects with and without direction",
-   "Optimizes internal resources to maximize team capabilities."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "QA testing coordination",
-    "terms": [
-     "QA Testing",
-     "test plans"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test case and script development",
-    "terms": [
-     "manual and automated test cases",
-     "scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Maestro Care testing",
-    "terms": [
-     "Maestro Care testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Change control policies",
-    "terms": [
-     "change control policies and procedures"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Service Now change management",
-    "terms": [
-     "Service Now",
-     "change management"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Parallel and integrated testing",
-    "terms": [
-     "parallel testing",
-     "integrated testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Data Courier backup operations",
-    "terms": [
-     "Data Courier migrations",
-     "run-book steps"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Change board auditing",
-    "terms": [
-     "auditing of Maestro Care changes",
-     "change board meetings"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Vendor and troubleshooting support",
-    "terms": [
-     "Works with vendors",
-     "troubleshooting"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Nova administration",
-    "terms": [
-     "Nova Administrator role",
-     "Nova system"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Requirements and design review",
-    "terms": [
-     "requirements and design documents",
-     "testing timelines"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing tools education",
-    "terms": [
-     "Provide education",
-     "testing tools and methods"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Develop, execute, and maintain both manual and automated test cases and scripts",
-   "coordinating the Maestro Care testing work efforts of the Application Analysts",
-   "responsible for the integrity of test plans and data",
-   "act as the application owner for any testing software or practices",
-   "acts as the knowledge expert and process owner for Service Now",
-   "Data Courier migrations between environments",
-   "Perform auditing of Maestro Care changes",
-   "Provide education in the use of testing tools and methods"
-  ]
- },
- "needsFull": true
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_278028/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
+ }
 }

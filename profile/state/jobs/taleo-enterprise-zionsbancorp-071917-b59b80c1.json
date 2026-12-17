@@ -1,6 +1,6 @@
 {
  "id": "taleo_enterprise:zionsbancorp:071917",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "taleo_enterprise:zionsbancorp:071917",
   "ats": "taleo_enterprise",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T02:20:28.602Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
   "coverage": [],
   "responsibilities": []
  },
- "needsFull": true
+ "needsFull": true,
+ "form": {
+  "ats": "taleo_enterprise",
+  "url": "https://zionsbancorp.taleo.net/careersection/indeedexternal/jobdetail.ftl?job=071917&lang=en",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
+ }
 }

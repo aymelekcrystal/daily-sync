@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-28d766d4fa6b4a65",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-28d766d4fa6b4a65",
   "ats": "indeed",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T02:22:58.720Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -34,147 +39,14 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
  },
- "analysis": {
-  "company": "Applied Information Sciences",
-  "title": "QA Engineer",
-  "domain": "B2B quality assurance",
-  "tools": [
-   "Selenium",
-   "JMeter",
-   "Entra",
-   "Microsoft 365",
-   "AVD"
-  ],
-  "must": [
-   "integration testing",
-   "defect management",
-   "test evidence",
-   "UAT",
-   "Entra",
-   "Microsoft 365",
-   "AVD",
-   "regression tests",
-   "test plans",
-   "Selenium",
-   "JMeter",
-   "performance testing",
-   "test automation"
-  ],
-  "nice": [],
-  "requirements": [
-   "A minimum of two (2) years of experience in independent integration testing, defect management, test evidence and UAT.",
-   "Understanding of Entra guest access, Microsoft 365 and AVD testing.",
-   "Ability to communicate technical findings clearly, work across disciplines and follow customer change and security processes.",
-   "Experience producing accurate documentation and resolving issues through to an agreed outcome.",
-   "Must be a U.S. Citizen"
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Traceable test plans",
-    "terms": [
-     "test plans",
-     "traceable"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test execution",
-    "terms": [
-     "regression tests",
-     "Independently execute"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Defect documentation",
-    "terms": [
-     "document defects",
-     "retest evidence"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "UAT and production validation",
-    "terms": [
-     "Coordinate UAT",
-     "production validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Release readiness",
-    "terms": [
-     "release readiness",
-     "acceptance criteria"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automation scripts",
-    "terms": [
-     "automation scripts",
-     "test automation basics"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Performance testing with JMeter",
-    "terms": [
-     "performance testing",
-     "JMeter"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Entra and Microsoft 365 testing",
-    "terms": [
-     "Entra guest access",
-     "Microsoft 365"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Stakeholder coordination",
-    "terms": [
-     "Coordinate dependencies",
-     "customer stakeholders"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Metrics reporting",
-    "terms": [
-     "collects/report metrics"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Process improvements and mentoring",
-    "terms": [
-     "process improvements",
-     "mentors juniors"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Delivery records and knowledge transfer",
-    "terms": [
-     "knowledge transfer materials",
-     "delivery records"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Build traceable test plans covering Tier 1 guest lifecycle and the three Tier 4 AVD personas",
-   "Independently execute positive, negative, security, recovery and regression tests",
-   "Coordinate UAT and production validation",
-   "Report release readiness against agreed acceptance criteria",
-   "Coordinate dependencies, risks, changes and technical decisions with project and customer stakeholders",
-   "Maintain clear implementation or delivery records, test evidence, knowledge transfer materials and assigned actions",
-   "Document defects and retest evidence"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-28d766d4fa6b4a65/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Develop and maintain Playwright and TypeScript test automati...\" replace this bullet with one that shows a key posting requirement not covered yet: Automation scripts (key words, natural wording allowed: test automation basics), described as real QA work in your own words",
+   "summary copies words from the posting (\"years of experience in independent integration testing\"), say it in her own words",
+   "posting items not shown: Automation scripts"
   ]
- },
- "needsFull": true
+ }
 }

@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-bcf251c4502c6e1b",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-bcf251c4502c6e1b",
   "ats": "indeed",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T02:24:45.663Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -34,199 +39,14 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
  },
- "analysis": {
-  "company": "Ruxlo",
-  "title": "Senior Software Engineer, QA",
-  "domain": "real estate home records and AI search platform",
-  "tools": [
-   "Bazel",
-   "Python",
-   "Django",
-   "FastAPI",
-   "PostGIS",
-   "MCP",
-   "Next.js",
-   "React",
-   "TypeScript",
-   "Flutter",
-   "Dart",
-   "Airflow",
-   "dbt",
-   "Terraform",
-   "SQL"
-  ],
-  "must": [
-   "automated testing",
-   "end-to-end tests",
-   "CI/CD",
-   "Python",
-   "TypeScript",
-   "evals",
-   "golden datasets",
-   "regression baselines",
-   "merge-queue gates",
-   "unit tests",
-   "integration tests",
-   "Django",
-   "FastAPI",
-   "PostGIS",
-   "MCP",
-   "Next.js",
-   "React",
-   "Flutter",
-   "Dart",
-   "Airflow",
-   "dbt",
-   "Bazel",
-   "Terraform"
-  ],
-  "nice": [
-   "end-to-end testing tools",
-   "mobile test automation",
-   "Data-quality testing",
-   "ETL pipelines",
-   "dbt tests",
-   "SQL",
-   "Testing LLM tools",
-   "security testing"
-  ],
-  "requirements": [
-   "Quality expertise: Hands-on automated testing at every level: unit, integration, API and end-to-end. You build tests, not just run them.",
-   "Formal QA experience and a tester's instinct for what needs verifying at each layer of the stack.",
-   "A \"QA as code\" habit: tests live in version control, get reviewed, and are built to last.",
-   "Engineering craft: 5+ years as a software engineer with a fullstack mindset.",
-   "Strong coding in Python or TypeScript, and productive in the other. Your test code would pass review from a product engineer.",
-   "Experience wiring tests into CI/CD as gates the team trusts.",
-   "AI-native: You use AI tools every day to write and maintain tests, and you check what they produce.",
-   "You know how to test a system whose answers are not deterministic: evals, golden datasets, regression baselines.",
-   "API and services: Python: Django API, FastAPI + PostGIS parcel service, an MCP search service",
-   "Web: Next.js / React (TypeScript)",
-   "Mobile: Flutter (Dart)",
-   "Data: Airflow, Python ETL, dbt, a lakehouse, a web scraper",
-   "Testing and CI: Bazel monorepo, merge-queue gates, AI-driven end-to-end tests, evals in the search service",
-   "Infrastructure: cloud infrastructure as code (Terraform), automated deploy pipelines for services, web and mobile",
-   "How we work: written-first planning and docs; every function has an AI counterpart",
-   "You decide what to test on risk, not on coverage numbers.",
-   "You write clearly. Our leadership runs on written memos, and our agents run on written context.",
-   "You change how engineers work through evidence and good tools, not through process for its own sake.",
-   "Startup experience as the first quality owner, through a 10-to-25 engineer stage.",
-   "AI-native or self-healing end-to-end testing tools.",
-   "Mobile test automation, ideally Flutter (Dart).",
-   "Data-quality testing for ETL pipelines, dbt tests, or SQL-heavy products.",
-   "Testing LLM tools, agents or MCP servers.",
-   "Performance, load or security testing.",
-   "Proptech, fintech, geospatial or data-product experience.",
-   "This is a dedicated, in-house role, we are not considering fractional, part-time or consulting arrangements.",
-   "Candidates must be authorized to work in the United States, we do not offer visa sponsorship."
-  ],
-  "alternatives": [
-   [
-    "Python",
-    "TypeScript"
-   ]
-  ],
-  "coverage": [
-   {
-    "item": "Quality strategy",
-    "terms": [
-     "quality strategy",
-     "risk to users"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "End-to-end layer",
-    "terms": [
-     "end-to-end suite",
-     "end-to-end layer"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Pipeline data checks",
-    "terms": [
-     "pipelines",
-     "ETL"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "AI testability",
-    "terms": [
-     "evals",
-     "golden datasets",
-     "regression checks"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "CI gates and flake triage",
-    "terms": [
-     "CI",
-     "flake triage"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Automated testing at every level",
-    "terms": [
-     "automated testing",
-     "end-to-end"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Stack coding",
-    "terms": [
-     "Python",
-     "TypeScript"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Sprint QA cycle",
-    "terms": [
-     "AI agents",
-     "sprint QA cycle"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Quality reporting",
-    "terms": [
-     "escaped defects",
-     "flake rate",
-     "time to detect"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Standards and tooling",
-    "terms": [
-     "build-vs-buy",
-     "harnesses"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "QA as code habit",
-    "terms": [
-     "QA as code",
-     "version control"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Own the quality strategy",
-   "Grow the end-to-end layer",
-   "Test the data, not just the screens",
-   "Make AI testable",
-   "Make the gates trusted",
-   "Run the sprint QA cycle",
-   "Report on quality",
-   "Set the standard"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-bcf251c4502c6e1b/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Mentor QA engineers on automation design and debugging throu...\" does not relate to the posting",
+   "Pendo: \"Created end to end tests for Next.js and React analytics das...\" \"python\" already appears in two other bullets",
+   "summary does not reflect what the posting asks for, bring in: end-to-end tests, integration tests"
   ]
- },
- "needsFull": true
+ }
 }

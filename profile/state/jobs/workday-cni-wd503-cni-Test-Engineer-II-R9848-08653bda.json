@@ -1,6 +1,6 @@
 {
  "id": "workday:cni|wd503|cni:Test-Engineer-II_R9848",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:cni|wd503|cni:Test-Engineer-II_R9848",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-16T14:21:05.599Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T02:25:46.260Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -34,159 +39,12 @@
   "at": "2026-12-16T14:21:05.599Z",
   "v": 2
  },
- "analysis": {
-  "company": "Cni",
-  "title": "Software Test Engineer",
-  "domain": "HHS/FDA database-centric project QA",
-  "tools": [
-   "PL/SQL",
-   "Oracle 10g/11g databases",
-   "SQL*Plus",
-   "TOAD",
-   "Oracle Forms and Reports"
-  ],
-  "must": [
-   "PL/SQL",
-   "Oracle 10g/11g databases",
-   "SQL*Plus",
-   "TOAD",
-   "Oracle Forms and Reports",
-   "test cases",
-   "test scripts",
-   "database testing",
-   "data validation",
-   "regression testing",
-   "functional testing",
-   "integration testing",
-   "performance testing",
-   "user acceptance testing",
-   "test plan documentation"
-  ],
-  "nice": [
-   "database knowledge",
-   "scripting"
-  ],
-  "requirements": [
-   "Oracle 10g/11g databases, PL/SQL, and SQL*Plus, TOAD, Oracle Forms and Reports.",
-   "Bachelor Degree (B.S.) in Information Systems, Computer Science or equivalent and four (4) years of experience.",
-   "PL/SQL and database knowledge and scripting is highly desirable.",
-   "Must be able to obtain and maintain the required customer clearance for access to systems, facilities, equipment and property.",
-   "Experience in HHS/FDA technical environments is highly preferred.",
-   "Candidates with non-HHS/FDA federal agencies with experience with necessary skillsets will also be considered highly.",
-   "Project Management Professional (PMP) – Preferred."
-  ],
-  "alternatives": [],
-  "coverage": [
-   {
-    "item": "Test case and script creation",
-    "terms": [
-     "test cases",
-     "test scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Database and data validation testing",
-    "terms": [
-     "database testing",
-     "data validation"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "PL/SQL scripting and test automation",
-    "terms": [
-     "PL/SQL",
-     "automation of testing scripts"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Test plan and strategy review",
-    "terms": [
-     "test plans",
-     "test strategies"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Comprehensive testing strategies",
-    "terms": [
-     "regression testing",
-     "performance testing",
-     "user acceptance testing"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Oracle database and SQL*Plus work",
-    "terms": [
-     "Oracle 10g/11g databases",
-     "SQL*Plus"
-    ],
-    "importance": "high"
-   },
-   {
-    "item": "Security requirements testing",
-    "terms": [
-     "Security requirements testing",
-     "certification goals"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Defect walkthrough and review",
-    "terms": [
-     "defect walkthrough",
-     "defects"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Federal EPLC compliance documentation",
-    "terms": [
-     "Federal EPLC compliance",
-     "documentation"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Requirements elaboration support",
-    "terms": [
-     "requirements elaboration meetings",
-     "requirements elaboration support"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "Testing metrics and reporting",
-    "terms": [
-     "testing metrics",
-     "reporting"
-    ],
-    "importance": "medium"
-   },
-   {
-    "item": "User manuals and training documentation",
-    "terms": [
-     "User manuals",
-     "training plans"
-    ],
-    "importance": "medium"
-   }
-  ],
-  "responsibilities": [
-   "Create and implement test cases and test scripts for QA activities",
-   "PL/SQL and Data migration validation and scripting for automated testing of data validation",
-   "Database testing to review and identify missing, inconsistent or erroneous data",
-   "Execute comprehensive testing strategies including, but not limited to, functional, integration, regression, performance, user acceptance and release testing",
-   "Develop and implement performance testing activities and scripts",
-   "Develop test case and test plan documentation and templates for software projects",
-   "Security requirements testing to accomplish certification goals for the project",
-   "Conduct defect walkthrough, handoff and review sessions with development, COTS, technical teams",
-   "Federal EPLC compliance and documentation for QA related support",
-   "Provide testing metrics and reporting as requested"
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_cni_wd503_cni_Test-Engineer-II_R9848/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Diagnose flaky Playwright tests by analyzing timing, locator...\" does not relate to the posting"
   ]
- },
- "needsFull": true
+ }
 }
