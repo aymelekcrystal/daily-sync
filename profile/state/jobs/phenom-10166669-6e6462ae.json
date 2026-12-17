@@ -1,6 +1,6 @@
 {
  "id": "phenom:10166669",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:10166669",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:23:14.300Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -50,5 +55,13 @@
    "summary copies words from the posting (\"7 years of experience in software quality engineering\"), say it in her own words",
    "posting items not shown: Test automation frameworks"
   ]
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://join.disneycareers.com/global/en/job/10166669/Lead-QA-Engineer",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

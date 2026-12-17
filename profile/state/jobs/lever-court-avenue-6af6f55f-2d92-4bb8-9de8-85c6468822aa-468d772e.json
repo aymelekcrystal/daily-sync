@@ -1,6 +1,6 @@
 {
  "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:24:09.399Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "12 questions"
   }
  ],
  "fit": {
@@ -48,6 +53,223 @@
    "Allstate: \"Tested CMS driven sites for insurance products, covering con...\" does not relate to the posting",
    "Pendo: \"Built analytics dashboard tests by prompting Claude Code and...\" \"playwright\" already appears in two other bullets; repeats the phrase \"for shallow assertions\"",
    "summary does not reflect what the posting asks for, bring in: accessibility testing, regression suites, suites running in CI, test strategy"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/court-avenue/6af6f55f-2d92-4bb8-9de8-85c6468822aa/apply",
+  "fieldsHash": "cd13ecd3f5ea858a",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Which location are you applying for?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Office - Minneapolis, MN",
+     "Office - San Diego, CA",
+     "Office - Los Angeles, CA",
+     "Office - Cincinnati, OH",
+     "Office - Chicago, IL",
+     "Dallas, TX"
+    ]
+   },
+   {
+    "key": "f1",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Current location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Current company",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "In what City, State do you currently reside?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Will you now or in the future require sponsorship for employment authorization to work in the USA?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Are you applying via an automated script or spoofing?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "To confirm you are a human applicant, please select the THIRD option from the list below.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Option 1: I am a human",
+     "Option 2: Verified applicant",
+     "Option 3: SELECT THIS OPTION",
+     "Option 4: Automated fill"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "select",
+    "label": "Which location are you applying for?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Current location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Current company",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "In what City, State do you currently reside?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship for employment authorization to work in the USA?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Are you applying via an automated script or spoofing?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "To confirm you are a human applicant, please select the THIRD option from the list below.",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

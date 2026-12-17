@@ -1,6 +1,6 @@
 {
  "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:25:52.978Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "summary reads like a cover letter (\"I\")",
    "posting items not shown: Test documentation and results"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://shift4payments.wd108.myworkdayjobs.com/Shift4_External_CareerSite/job/Atlanta-GA-Office/QA-Engineer---SkyTab_JR0000555",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

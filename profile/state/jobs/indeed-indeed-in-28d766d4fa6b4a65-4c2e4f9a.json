@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-28d766d4fa6b4a65",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-28d766d4fa6b4a65",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:22:58.720Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "summary copies words from the posting (\"years of experience in independent integration testing\"), say it in her own words",
    "posting items not shown: Automation scripts"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://appliedis.wd5.myworkdayjobs.com/en-US/AIS_Careers/job/USA-Remote/QA-Engineer_JR2026001509-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workable:fastbreak-ai:FF36636286",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:fastbreak-ai:FF36636286",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:23:12.081Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "10 questions"
   }
  ],
  "fit": {
@@ -45,6 +50,187 @@
   "checksPassed": false,
   "problems": [
    "Teladoc: \"Build and maintain automated test suites for Next.js web app...\" copies words from the posting (\"and maintain automated test suites for\"), describe the same work in your own words"
+  ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/fastbreak-ai/j/FF36636286/apply/",
+  "fieldsHash": "987d758184578634",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, TN, O-1)?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Do you currently live in Charlotte/are you willing to relocate?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "This is an onsite position which will require you to report to our Charlotte office 4 days per week. Are you open to that schedule?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, TN, O-1)?",
+    "required": true,
+    "answer": "NO",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Do you currently live in Charlotte/are you willing to relocate?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "This is an onsite position which will require you to report to our Charlotte office 4 days per week. Are you open to that schedule?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:thomsonreuters.wd5.myworkdayjobs.com/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:thomsonreuters.wd5.myworkdayjobs.com/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:26:06.384Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -49,5 +54,13 @@
    "summary has 4 sentences, needs exactly 3",
    "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

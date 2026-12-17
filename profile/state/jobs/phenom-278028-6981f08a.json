@@ -1,6 +1,6 @@
 {
  "id": "phenom:278028",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:278028",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T02:23:08.797Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T02:26:07.967Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -45,5 +50,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
