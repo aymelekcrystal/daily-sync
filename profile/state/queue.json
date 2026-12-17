@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:15:47.033Z",
+ "updated": "2026-12-17T14:29:51.790Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -195,6 +195,114 @@
      "type": "radio",
      "required": false,
      "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "ashby:hudu:f1eaad34-69a8-48f0-86c6-d28bcbc4102a",
+   "state": "posted",
+   "company": "Hudu",
+   "title": "QA Analyst",
+   "url": "https://jobs.ashbyhq.com/hudu/f1eaad34-69a8-48f0-86c6-d28bcbc4102a/application",
+   "salary": "$70K - $100K",
+   "resume": "profile/state/pdf/ashby_hudu_f1eaad34-69a8-48f0-86c6-d28bcbc4102a/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.ashbyhq.com/hudu/f1eaad34-69a8-48f0-86c6-d28bcbc4102a/application#ds=ashby%3Ahudu%3Af1eaad34-69a8-48f0-86c6-d28bcbc4102a",
+   "items": [
+    {
+     "n": 1,
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 2,
+     "label": "Will you now or in the future require sponsorship for employment visa status?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 3,
+     "label": "Do you have prior experience working for a startup or SaaS (Software as a Service) company in the last five years?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 4,
+     "label": "Our interview process includes recording (audio/video) for consistent evaluation by the hiring team. Are you comfortable with your interview being recorded for internal use",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 5,
+     "label": "All applicants who are offered employment will be submitted to a check of their background either by the Company or by a third-party vendor. Do you acknowledge this statement?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 6,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 8,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 10,
+     "label": "Phone Number",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 11,
+     "label": "Linkedin",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 12,
+     "label": "Location",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 13,
+     "label": "What is your desired salary?",
+     "type": "number",
+     "required": true,
+     "answer": "85000"
+    },
+    {
+     "n": 14,
+     "label": "If yes, what type of sponsorship (i.e. H1B, TN, etc)?",
+     "type": "text",
+     "required": false,
+     "answer": "No"
     }
    ]
   },
@@ -1493,6 +1601,92 @@
    ]
   },
   {
+   "id": "careerplug:3736978",
+   "state": "posted",
+   "company": "S R INTERNATIONAL INC",
+   "title": "Senior Quality Assurance Analysts - Remote",
+   "url": "https://s-r-international-inc.careerplug.com/jobs/3736978/apps/new",
+   "salary": "",
+   "resume": "profile/state/pdf/careerplug_3736978/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://s-r-international-inc.careerplug.com/jobs/3736978/apps/new#ds=careerplug%3A3736978",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP Code",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Do you have experience with UI automation, accessibility testing, Agile/Scrum, and Azure DevOps? Are you comfortable working remotely on CST hours.",
+     "type": "textarea",
+     "required": true,
+     "answer": "Yes, for most of it. I have built UI automation for years, using Playwright with TypeScript and Selenium with Java, and I have worked in Agile teams throughout my career, including refinement with developers and product. I have not done dedicated accessibility testing or used Azure DevOps, though I have managed traceability and defects in Jira and would be glad to learn both. Working remotely on CST hours is fine with me, and the PRISM OMS data migration work sounds like a project where careful testing matters.",
+     "drafted": true
+    },
+    {
+     "n": 9,
+     "label": "Do you have 3+ years of experience writing complex SQL queries using Oracle SQL Developer and SQL Server Management Studio (SSMS) for large-scale data validation and reconciliation.",
+     "type": "textarea",
+     "required": true,
+     "answer": "I have worked with Oracle SQL since my time at Affirm, where I queried backend data to reconcile records with what the application and reports showed. I also use JDBC in Java test frameworks to validate data, including at Allstate. I have not used SSMS or SQL Server specifically, so I cannot claim that experience, and I would not want to overstate it. Data reconciliation is something I already do, and I can pick up the SQL Server side of this work quickly.",
+     "drafted": true
+    },
+    {
+     "n": 10,
+     "label": "Do you have 5+ years of senior QA experience in system, integration, regression, UAT, and enterprise data migration testing.",
+     "type": "textarea",
+     "required": true,
+     "answer": "I have 7+ years in QA, with the last several in senior automation roles at Teladoc, Allstate, and Pendo. In that time I have done system, integration, and regression testing, and I have owned QA from requirements analysis and test planning through execution, defect tracking, and reporting. I also wrote traceability matrices at Pendo and mentored other QA engineers. I have not worked on enterprise data migration or formal UAT as a main focus, so that would be new for me, but the validation and reconciliation habits I have built apply directly to the PRISM OMS migration.",
+     "drafted": true
+    }
+   ]
+  },
+  {
    "id": "catsone:16870456",
    "state": "posted",
    "company": "Central Business Solutions, Inc",
@@ -1648,6 +1842,18 @@
    "resume": "profile/state/pdf/comeet_F2_004_00_17D/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://claroty.com/open-positions/00.17D#ds=comeet%3AF2.004%2F00.17D",
+   "items": []
+  },
+  {
+   "id": "darwinbox:a6afdc908b2a2a",
+   "state": "posted",
+   "company": "3Pillar Group",
+   "title": "Senior QA Automation Engineer (Playwright, Typescript, Selenium) REQ_189",
+   "url": "https://3pillar.darwinbox.com/ms/candidate/careers/a6afdc908b2a2a",
+   "salary": "$90,000 – $110,000",
+   "resume": "profile/state/pdf/darwinbox_a6afdc908b2a2a/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://3pillar.darwinbox.com/ms/candidate/careers/a6afdc908b2a2a#ds=darwinbox%3Aa6afdc908b2a2a",
    "items": []
   },
   {
@@ -2256,6 +2462,18 @@
    "resume": "profile/state/pdf/greenhouse_codeandtheory_8985473002/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://www.codeandtheory.com/careers/8985473002?gh_jid=8985473002#ds=greenhouse%3Acodeandtheory%3A8985473002",
+   "items": []
+  },
+  {
+   "id": "greenhouse:exiger:6253285004",
+   "state": "posted",
+   "company": "Exiger",
+   "title": "Software Engineer in Test",
+   "url": "https://www.exiger.com/careers?gh_jid=6253285004",
+   "salary": "",
+   "resume": "profile/state/pdf/greenhouse_exiger_6253285004/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://www.exiger.com/careers?gh_jid=6253285004#ds=greenhouse%3Aexiger%3A6253285004",
    "items": []
   },
   {
@@ -3293,6 +3511,190 @@
    "auto": false,
    "go": "https://www.okta.com/company/careers/job-listing/?gh_jid=8396710#ds=greenhouse%3Aokta%3A8396710",
    "items": []
+  },
+  {
+   "id": "greenhouse:onestream:4458147009",
+   "state": "posted",
+   "company": "OneStream",
+   "title": "AI Product Specialist",
+   "url": "https://job-boards.greenhouse.io/onestream/jobs/4458147009",
+   "salary": "$65,000 – $84,500",
+   "resume": "profile/state/pdf/greenhouse_onestream_4458147009/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/onestream/jobs/4458147009#ds=greenhouse%3Aonestream%3A4458147009",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Address Line 1",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 10,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 11,
+     "label": "State",
+     "type": "select",
+     "required": true,
+     "answer": "North Carolina"
+    },
+    {
+     "n": 12,
+     "label": "Postal Code",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 13,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States"
+    },
+    {
+     "n": 14,
+     "label": "Are you over the age of 18 years old?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 15,
+     "label": "Will you now or in the future require OneStream to sponsor your employment visa status/work authorization in the country/province you are applying for?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 16,
+     "label": "Are you legally authorized to work in the country/province where this position is located?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 17,
+     "label": "Are you subject to a non-compete or other agreement, or aware of other circumstances, that would preclude or restrict your employment with OneStream?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Are you related to anyone currently employed at OneStream?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Are you currently or have you within the last five years served in the U.S. armed forces or been employed by any U.S. federal, state, and local government?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "What are your yearly salary expectations?",
+     "type": "text",
+     "required": true,
+     "answer": "$75,000"
+    },
+    {
+     "n": 21,
+     "label": "I certify that my answers are true and complete to the best of my knowledge. If this application leads to employment, I understand that false or misleading information in my application or interview may result in my release.",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 23,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 24,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    },
+    {
+     "n": 25,
+     "label": "Disability Status",
+     "type": "select",
+     "required": false,
+     "answer": "No, I do not have a disability and have not had one in the past"
+    }
+   ]
   },
   {
    "id": "greenhouse:quince:5463919008",
@@ -4773,6 +5175,18 @@
    "items": []
   },
   {
+   "id": "indeed:indeed:in-08d36816c05542a4",
+   "state": "posted",
+   "company": "Concentrix",
+   "title": "Lead SDET",
+   "url": "https://cnx.wd1.myworkdayjobs.com/external_global/job/USA-TX-Work-at-Home/Lead-SDET_R1791128?source=Indeed",
+   "salary": "$109,749 – $135,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-08d36816c05542a4/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://cnx.wd1.myworkdayjobs.com/external_global/job/USA-TX-Work-at-Home/Lead-SDET_R1791128?source=Indeed#ds=indeed%3Aindeed%3Ain-08d36816c05542a4",
+   "items": []
+  },
+  {
    "id": "indeed:indeed:in-28d766d4fa6b4a65",
    "state": "posted",
    "company": "Applied Information Sciences",
@@ -4870,6 +5284,87 @@
      "type": "select",
      "required": true,
      "answer": "Yes"
+    }
+   ]
+  },
+  {
+   "id": "indeed:indeed:in-9de7539b82f42bff",
+   "state": "posted",
+   "company": "Offchain Labs",
+   "title": "Quality Engineer, Platform",
+   "url": "https://jobs.lever.co/offchainlabs/ecb0944a-fd48-43c6-95d1-1d4b228c86b9/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/indeed_indeed_in-9de7539b82f42bff/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/offchainlabs/ecb0944a-fd48-43c6-95d1-1d4b228c86b9/apply#ds=indeed%3Aindeed%3Ain-9de7539b82f42bff",
+   "items": [
+    {
+     "n": 1,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Current location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 7,
+     "label": "Where did you hear about us?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "In your current or most recent role, approximately what percentage of your weekly time is spent writing or interacting with code (e.g. writing new tests/automation code, reviewing code, debugging, scripting tooling)?",
+     "type": "textarea",
+     "required": true,
+     "answer": "Most of my week is spent in code, and the rest goes to refinement sessions, mentoring and triage conversations. At Teladoc I build and maintain a TypeScript and Playwright framework with Page Object Model, review automation changes in GitHub, and debug flaky tests by looking at timing, locators and test data. I also write Java and REST Assured checks for service contracts and keep the suites running in Jenkins. I would rather not put an exact percentage on it, since it shifts from sprint to sprint. This hands-on work is what draws me to the Quality Engineer role at Offchain Labs, where testing the Arbitrum stack means writing code and pipelines rather than clicking through screens.",
+     "drafted": true
+    },
+    {
+     "n": 9,
+     "label": "Have you used Go and/or Rust in test automation or tooling?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "I confirm that the information provided in this application is complete and accurate to the best of my knowledge. I understand that any misrepresentation or omission may be grounds for disqualification or, if employed, termination.",
+     "type": "checkbox",
+     "required": true
     }
    ]
   },
@@ -5578,6 +6073,66 @@
    "items": []
   },
   {
+   "id": "jobvite:isoftstone:oFu8AfwB",
+   "state": "posted",
+   "company": "Isoftstone",
+   "title": "Sr. AI-First Test Engineer / QA Lead",
+   "url": "https://jobs.jobvite.com/isoftstone/job/oFu8AfwB/apply",
+   "salary": "$120,000 – $150,000",
+   "resume": "profile/state/pdf/jobvite_isoftstone_oFu8AfwB/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.jobvite.com/isoftstone/job/oFu8AfwB/apply#ds=jobvite%3Aisoftstone%3AoFu8AfwB",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": false,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
+   "id": "jobvite:oqOaBfwJ",
+   "state": "posted",
+   "company": "NeoGenomics Laboratories",
+   "title": "Senior QA Engineer",
+   "url": "https://jobs.jobvite.com/neogenomics/job/oqOaBfwJ/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/jobvite_oqOaBfwJ/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.jobvite.com/neogenomics/job/oqOaBfwJ/apply#ds=jobvite%3AoqOaBfwJ",
+   "items": []
+  },
+  {
    "id": "join:https://join.com/companies/vexcash/16993057",
    "state": "posted",
    "company": "Vexcash Ag",
@@ -6070,6 +6625,18 @@
    "resume": "profile/state/pdf/oracle_fa-ewmy-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_3651/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/3651#ds=oracle%3Afa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com%7CCX_1%3A3651",
+   "items": []
+  },
+  {
+   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4585",
+   "state": "posted",
+   "company": "Akamai",
+   "title": "Senior Software Development Engineer in Test - Linux Performance",
+   "url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4585",
+   "salary": "$121,400 – $218,600",
+   "resume": "profile/state/pdf/oracle_fa-extu-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_4585/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4585#ds=oracle%3Afa-extu-saasfaprod1.fa.ocs.oraclecloud.com%7CCX_1%3A4585",
    "items": []
   },
   {
@@ -7379,6 +7946,68 @@
    ]
   },
   {
+   "id": "workable:g-mass:E05757A85A",
+   "state": "posted",
+   "company": "G MASS",
+   "title": "Senior QA Automation Engineer",
+   "url": "https://apply.workable.com/g-mass/j/E05757A85A/apply/",
+   "salary": "",
+   "resume": "profile/state/pdf/workable_g-mass_E05757A85A/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://apply.workable.com/g-mass/j/E05757A85A/apply/#ds=workable%3Ag-mass%3AE05757A85A",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "Expected Salary / Day Rate",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    }
+   ]
+  },
+  {
    "id": "workable:scalepex:5D5BB16506",
    "state": "posted",
    "company": "Scalepex",
@@ -7845,6 +8474,18 @@
    "resume": "profile/state/pdf/workday_thomsonreuters_wd5_myworkdayjobs_com_job_United-States-of-America-McLean-Virginia_Sr-Automation-QA-Engineer_JREQ/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://thomsonreuters.wd5.myworkdayjobs.com/external_career_site/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632#ds=workday%3Athomsonreuters.wd5.myworkdayjobs.com%2Fjob%2FUnited-States-of-America-McLean-Virginia%2FSr-Automation-QA-Engineer_JREQ204632",
+   "items": []
+  },
+  {
+   "id": "workday:toyota|wd503|tmna:Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
+   "state": "posted",
+   "company": "Toyota",
+   "title": "Lead Software Development Engineer in Test (SDET)",
+   "url": "https://toyota.wd503.myworkdayjobs.com/TMNA/job/Plano-North/Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_toyota_wd503_tmna_Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://toyota.wd503.myworkdayjobs.com/TMNA/job/Plano-North/Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1#ds=workday%3Atoyota%7Cwd503%7Ctmna%3ALead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
    "items": []
   },
   {
