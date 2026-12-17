@@ -1,6 +1,6 @@
 {
  "id": "workable:realtime-robotics:55659A7468",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workable:realtime-robotics:55659A7468",
   "ats": "workable",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T14:27:12.718Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T02:27:09.818Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -255,10 +260,13 @@
     "required": true,
     "need": "new question"
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797344831.726609"
- }
+  "ts": "1797344831.726609",
+  "removed": true
+ },
+ "checkedAt": "2026-12-17T02:27:09.818Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:credo.ai:3751ac3b-1f01-40e8-a0a4-6fb95e161d81",
   "ats": "ashby",
@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:29:57.557Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T02:27:09.818Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "tailor": {
@@ -213,11 +218,13 @@
     "required": true,
     "answer": "tailored resume (PDF below)"
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797236996.291509"
+  "ts": "1797236996.291509",
+  "removed": true
  },
  "fit": {
   "ok": true,
@@ -225,5 +232,5 @@
   "at": "2026-12-14T22:15:16.834Z",
   "v": 2
  },
- "checkedAt": "2026-12-16T02:20:59.993Z"
+ "checkedAt": "2026-12-17T02:27:09.818Z"
 }
