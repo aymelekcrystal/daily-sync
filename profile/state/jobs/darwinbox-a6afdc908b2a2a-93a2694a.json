@@ -1,6 +1,6 @@
 {
  "id": "darwinbox:a6afdc908b2a2a",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "darwinbox:a6afdc908b2a2a",
   "ats": "darwinbox",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-17T14:28:03.614Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-17T14:29:44.488Z"
   }
  ],
  "fit": {
@@ -61,5 +65,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797517784.151549"
  }
 }
