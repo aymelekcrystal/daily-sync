@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-bcf251c4502c6e1b",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "indeed:indeed:in-bcf251c4502c6e1b",
   "ats": "indeed",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-17T02:26:07.967Z",
    "note": "manual: required GitHub/portfolio link"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-17T02:27:03.468Z"
   }
  ],
  "fit": {
@@ -436,5 +440,9 @@
    }
   ],
   "manual": "required GitHub/portfolio link"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797474423.168439"
  }
 }

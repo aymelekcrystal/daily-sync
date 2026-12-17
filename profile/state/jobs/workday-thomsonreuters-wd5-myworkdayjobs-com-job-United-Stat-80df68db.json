@@ -1,6 +1,6 @@
 {
  "id": "workday:thomsonreuters.wd5.myworkdayjobs.com/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:thomsonreuters.wd5.myworkdayjobs.com/job/United-States-of-America-McLean-Virginia/Sr-Automation-QA-Engineer_JREQ204632",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-17T02:26:07.967Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-17T02:27:07.827Z"
   }
  ],
  "fit": {
@@ -62,5 +66,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797474427.510259"
  }
 }

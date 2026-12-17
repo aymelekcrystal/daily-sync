@@ -1,6 +1,6 @@
 {
  "id": "oracle:eoja.fa.ap1.oraclecloud.com|CX:5402",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:eoja.fa.ap1.oraclecloud.com|CX:5402",
   "ats": "oracle",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-17T02:26:07.967Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-17T02:27:04.426Z"
   }
  ],
  "fit": {
@@ -60,5 +64,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797474424.145369"
  }
 }

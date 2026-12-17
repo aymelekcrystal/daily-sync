@@ -1,6 +1,6 @@
 {
  "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
   "ats": "lever",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-17T02:26:07.967Z",
    "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-17T02:27:04.107Z"
   }
  ],
  "fit": {
@@ -271,5 +275,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797474423.509449"
  }
 }

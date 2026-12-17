@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting.ultipro.com|TOS1002TABS|4e00f0f0-e066-43c0-9b38-8d30cafa7582:8422e319-40f3-47bb-bf8e-875b6c741123",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ukg:recruiting.ultipro.com|TOS1002TABS|4e00f0f0-e066-43c0-9b38-8d30cafa7582:8422e319-40f3-47bb-bf8e-875b6c741123",
   "ats": "ukg",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-17T02:26:07.967Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-17T02:27:06.062Z"
   }
  ],
  "fit": {
@@ -59,5 +63,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797474425.778459"
  }
 }
