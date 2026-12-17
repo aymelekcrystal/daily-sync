@@ -1,6 +1,6 @@
 {
  "id": "workable:g-mass:E05757A85A",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:g-mass:E05757A85A",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:26:42.417Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "7 questions"
   }
  ],
  "fit": {
@@ -44,5 +49,111 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/g-mass/j/E05757A85A/apply/",
+  "fieldsHash": "54f78edaaa0d5baf",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Expected Salary / Day Rate",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Expected Salary / Day Rate",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   }
+  ]
  }
 }

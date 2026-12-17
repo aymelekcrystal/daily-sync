@@ -1,6 +1,6 @@
 {
  "id": "jobvite:isoftstone:oFu8AfwB",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jobvite:isoftstone:oFu8AfwB",
   "ats": "jobvite",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:24:22.428Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "5 questions"
   }
  ],
  "fit": {
@@ -49,6 +54,96 @@
    "Allstate: \"Tested a policy document assistant built on retrieval augmen...\" repeats the phrase \"prompt injection and\"; does not relate to the posting",
    "summary has 4 sentences, needs exactly 3",
    "summary copies words from the posting (\"sr ai first test engineer qa lead with\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "jobvite",
+  "url": "https://jobs.jobvite.com/isoftstone/job/oFu8AfwB/apply",
+  "fieldsHash": "d5e82f26924ebbf1",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "I agree to allow my application statuses to be visible inside LinkedIn Recruiter (optional).",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": false,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

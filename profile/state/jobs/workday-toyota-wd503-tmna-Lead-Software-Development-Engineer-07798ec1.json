@@ -1,6 +1,6 @@
 {
  "id": "workday:toyota|wd503|tmna:Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:toyota|wd503|tmna:Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:28:01.681Z",
    "note": "11 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
    "summary copies words from the posting (\"lead software development engineer in test\"), say it in her own words",
    "must have tools not in a Pendo bullet: GitHub Copilot, Claude Code"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://toyota.wd503.myworkdayjobs.com/TMNA/job/Plano-North/Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

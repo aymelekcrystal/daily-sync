@@ -1,6 +1,6 @@
 {
  "id": "ashby:hudu:f1eaad34-69a8-48f0-86c6-d28bcbc4102a",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:hudu:f1eaad34-69a8-48f0-86c6-d28bcbc4102a",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:24:51.161Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "14 questions"
   }
  ],
  "fit": {
@@ -48,6 +53,227 @@
    "summary has 35 words, needs 45 to 65",
    "summary copies words from the posting (\"exploratory regression and cross browser testing\"), say it in her own words",
    "posting items not shown: CI/CD pipeline knowledge, Rails, AWS, and Kubernetes understanding, Version control experience"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/hudu/f1eaad34-69a8-48f0-86c6-d28bcbc4102a/application",
+  "fieldsHash": "87f977b9039a2fcf",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Will you now or in the future require sponsorship for employment visa status?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Do you have prior experience working for a startup or SaaS (Software as a Service) company in the last five years?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Our interview process includes recording (audio/video) for consistent evaluation by the hiring team. Are you comfortable with your interview being recorded for internal use",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "All applicants who are offered employment will be submitted to a check of their background either by the Company or by a third-party vendor. Do you acknowledge this statement?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Linkedin",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f17",
+    "label": "What is your desired salary?",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "If yes, what type of sponsorship (i.e. H1B, TN, etc)?",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Will you now or in the future require sponsorship for employment visa status?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Do you have prior experience working for a startup or SaaS (Software as a Service) company in the last five years?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 4,
+    "type": "radio",
+    "label": "Our interview process includes recording (audio/video) for consistent evaluation by the hiring team. Are you comfortable with your interview being recorded for internal use",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "All applicants who are offered employment will be submitted to a check of their background either by the Company or by a third-party vendor. Do you acknowledge this statement?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Linkedin",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "number",
+    "label": "What is your desired salary?",
+    "required": true,
+    "answer": "85000",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "If yes, what type of sponsorship (i.e. H1B, TN, etc)?",
+    "required": false,
+    "answer": "No",
+    "standard": false
+   }
   ]
  }
 }

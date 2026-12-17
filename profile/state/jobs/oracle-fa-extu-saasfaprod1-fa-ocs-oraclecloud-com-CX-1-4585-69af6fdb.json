@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4585",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4585",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:24:38.958Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -50,5 +55,13 @@
    "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words",
    "posting items not shown: System performance analysis"
   ]
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4585",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

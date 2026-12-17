@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:exiger:6253285004",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:exiger:6253285004",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:24:38.707Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
    "Teladoc: \"Test REST APIs at the service layer with Postman and REST As...\" does not relate to the posting",
    "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, regression testing, SQL, code reviews"
   ]
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://www.exiger.com/careers?gh_jid=6253285004",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

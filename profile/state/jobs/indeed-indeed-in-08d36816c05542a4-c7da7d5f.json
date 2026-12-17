@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-08d36816c05542a4",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-08d36816c05542a4",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:23:55.861Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Teladoc: \"Test offline mobile applications for clinician field use, va...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary copies words from the posting (\"for web and mobile applications\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://cnx.wd1.myworkdayjobs.com/external_global/job/USA-TX-Work-at-Home/Lead-SDET_R1791128?source=Indeed",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

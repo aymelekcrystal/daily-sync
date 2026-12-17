@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3736978",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "careerplug:3736978",
   "ats": "careerplug",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:24:14.968Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "10 questions"
   }
  ],
  "fit": {
@@ -45,6 +50,263 @@
   "checksPassed": false,
   "problems": [
    "must have tools not in a Pendo bullet: Microsoft SQL Server"
+  ]
+ },
+ "form": {
+  "ats": "careerplug",
+  "url": "https://s-r-international-inc.careerplug.com/jobs/3736978/apps/new",
+  "fieldsHash": "c65ff303edc54b2e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "States",
+    "type": "select",
+    "required": false,
+    "options": [
+     "State",
+     "Alabama",
+     "Alaska",
+     "American Samoa",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "Dist. of Columbia",
+     "Florida",
+     "Georgia",
+     "Guam",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Marshall Islands",
+     "Massachusetts",
+     "Michigan",
+     "Micronesia",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Northern Marianas",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Palau",
+     "Pennsylvania",
+     "Puerto Rico",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Virgin Islands",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "ZIP Code",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Recent Job Title",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Recent Employer",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Do you have experience with UI automation, accessibility testing, Agile/Scrum, and Azure DevOps? Are you comfortable working remotely on CST hours.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Do you have 3+ years of experience writing complex SQL queries using Oracle SQL Developer and SQL Server Management Studio (SSMS) for large-scale data validation and reconciliation.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Do you have 5+ years of senior QA experience in system, integration, regression, UAT, and enterprise data migration testing.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Referral code from a current employee",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "Text me updates about my application",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP Code",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "Do you have experience with UI automation, accessibility testing, Agile/Scrum, and Azure DevOps? Are you comfortable working remotely on CST hours.",
+    "required": true,
+    "answer": "Yes, for most of it. I have built UI automation for years, using Playwright with TypeScript and Selenium with Java, and I have worked in Agile teams throughout my career, including refinement with developers and product. I have not done dedicated accessibility testing or used Azure DevOps, though I have managed traceability and defects in Jira and would be glad to learn both. Working remotely on CST hours is fine with me, and the PRISM OMS data migration work sounds like a project where careful testing matters.",
+    "drafted": true
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Do you have 3+ years of experience writing complex SQL queries using Oracle SQL Developer and SQL Server Management Studio (SSMS) for large-scale data validation and reconciliation.",
+    "required": true,
+    "answer": "I have worked with Oracle SQL since my time at Affirm, where I queried backend data to reconcile records with what the application and reports showed. I also use JDBC in Java test frameworks to validate data, including at Allstate. I have not used SSMS or SQL Server specifically, so I cannot claim that experience, and I would not want to overstate it. Data reconciliation is something I already do, and I can pick up the SQL Server side of this work quickly.",
+    "drafted": true
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Do you have 5+ years of senior QA experience in system, integration, regression, UAT, and enterprise data migration testing.",
+    "required": true,
+    "answer": "I have 7+ years in QA, with the last several in senior automation roles at Teladoc, Allstate, and Pendo. In that time I have done system, integration, and regression testing, and I have owned QA from requirements analysis and test planning through execution, defect tracking, and reporting. I also wrote traceability matrices at Pendo and mentored other QA engineers. I have not worked on enterprise data migration or formal UAT as a main focus, so that would be new for me, but the validation and reconciliation habits I have built apply directly to the PRISM OMS migration.",
+    "drafted": true
+   }
   ]
  }
 }

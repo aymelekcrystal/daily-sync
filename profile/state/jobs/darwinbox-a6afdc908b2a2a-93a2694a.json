@@ -1,6 +1,6 @@
 {
  "id": "darwinbox:a6afdc908b2a2a",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "darwinbox:a6afdc908b2a2a",
   "ats": "darwinbox",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:24:26.909Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Teladoc: \"Lead automation initiatives for patient and clinician workfl...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
    "summary does not reflect what the posting asks for, bring in: SQL, CI/CD pipelines"
   ]
+ },
+ "form": {
+  "ats": "darwinbox",
+  "url": "https://3pillar.darwinbox.com/ms/candidate/careers/a6afdc908b2a2a",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

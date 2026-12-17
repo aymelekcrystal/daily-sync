@@ -1,6 +1,6 @@
 {
  "id": "jobvite:oqOaBfwJ",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jobvite:oqOaBfwJ",
   "ats": "jobvite",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-17T14:23:31.998Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-17T14:28:03.614Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "jobvite",
+  "url": "https://jobs.jobvite.com/neogenomics/job/oqOaBfwJ/apply",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }
