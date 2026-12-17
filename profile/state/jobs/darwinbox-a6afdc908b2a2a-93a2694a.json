@@ -1,6 +1,6 @@
 {
  "id": "darwinbox:a6afdc908b2a2a",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "darwinbox:a6afdc908b2a2a",
   "ats": "darwinbox",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:24:26.909Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Remote US Playwright/Selenium QA automation, 5 years required, matches skills.",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/darwinbox_a6afdc908b2a2a/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Pendo: \"Implemented Playwright tests in TypeScript for in app guidan...\" \"playwright\" already appears in two other bullets",
+   "Teladoc: \"Lead automation initiatives for patient and clinician workfl...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
+   "summary does not reflect what the posting asks for, bring in: SQL, CI/CD pipelines"
+  ]
  }
 }

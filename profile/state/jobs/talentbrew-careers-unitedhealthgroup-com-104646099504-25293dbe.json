@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:104646099504",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:104646099504",
   "ats": "talentbrew",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T14:23:35.035Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Remote software QE with data validation and AI-assisted testing she has.",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "form": {
+  "ats": "talentbrew",
+  "url": "https://careers.unitedhealthgroup.com/job/eden-prairie/software-development-test-engineer/34088/104646099504",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
  }
 }

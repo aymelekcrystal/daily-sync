@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:exiger:6253285004",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:exiger:6253285004",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:24:38.707Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "SDET role with Playwright, API, SQL, CI/CD matching her skills",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_exiger_6253285004/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test REST APIs at the service layer with Postman and REST As...\" does not relate to the posting",
+   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, regression testing, SQL, code reviews"
+  ]
  }
 }

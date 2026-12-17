@@ -1,6 +1,6 @@
 {
  "id": "workday:toyota|wd503|tmna:Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:toyota|wd503|tmna:Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:28:01.681Z",
+   "note": "11 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Hands-on SDET automation, 7+ years, AI tools; matches her profile.",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_toyota_wd503_tmna_Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"lead software development engineer in test\"), say it in her own words",
+   "must have tools not in a Pendo bullet: GitHub Copilot, Claude Code"
+  ]
  }
 }

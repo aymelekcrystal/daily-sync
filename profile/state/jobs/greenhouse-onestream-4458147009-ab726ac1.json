@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:onestream:4458147009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:onestream:4458147009",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:24:11.738Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Posting text is cut off; nothing visible rules it out, so FIT. US remote.",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_onestream_4458147009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Met with claims operations staff to review how adjusters use...\" past job, use past tense",
+   "summary does not reflect what the posting asks for, bring in: machine learning algorithms"
+  ]
  }
 }

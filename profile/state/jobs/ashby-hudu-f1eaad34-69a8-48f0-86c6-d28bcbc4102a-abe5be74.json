@@ -1,6 +1,6 @@
 {
  "id": "ashby:hudu:f1eaad34-69a8-48f0-86c6-d28bcbc4102a",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:hudu:f1eaad34-69a8-48f0-86c6-d28bcbc4102a",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:24:51.161Z",
+   "note": "9 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,16 @@
   "why": "SaaS QA analyst, US, 4 years required, CI/CD.",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_hudu_f1eaad34-69a8-48f0-86c6-d28bcbc4102a/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Tested locator repairs suggested by an AI tool after insuran...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: CI/CD pipeline knowledge (key words, natural wording allowed: GitHub Actions/Gitlab Pipelines), described as real QA work in your own words",
+   "summary has 35 words, needs 45 to 65",
+   "summary copies words from the posting (\"exploratory regression and cross browser testing\"), say it in her own words",
+   "posting items not shown: CI/CD pipeline knowledge, Rails, AWS, and Kubernetes understanding, Version control experience"
+  ]
  }
 }

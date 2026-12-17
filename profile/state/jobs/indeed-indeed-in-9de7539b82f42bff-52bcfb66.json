@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-9de7539b82f42bff",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "indeed:indeed:in-9de7539b82f42bff",
   "ats": "indeed",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:25:06.667Z",
+   "note": "11 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,14 @@
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/indeed_indeed_in-9de7539b82f42bff/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design the QA strategy for patient and clinician workflows a...\" copies words from the posting (\"build qa processes from the ground up\"), describe the same work in your own words",
+   "summary repeats the verb \"tests\""
+  ]
  }
 }

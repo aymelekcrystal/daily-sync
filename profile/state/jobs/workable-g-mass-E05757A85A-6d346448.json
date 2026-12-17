@@ -1,6 +1,6 @@
 {
  "id": "workable:g-mass:E05757A85A",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:g-mass:E05757A85A",
   "ats": "workable",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:26:42.417Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Hands-on software test automation with AI testing; on-site NY acceptable",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_g-mass_E05757A85A/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

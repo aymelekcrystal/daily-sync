@@ -1,6 +1,6 @@
 {
  "id": "jobvite:oqOaBfwJ",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jobvite:oqOaBfwJ",
   "ats": "jobvite",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:23:31.998Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Remote software QA automation with Selenium; 8 years is acceptable.",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jobvite_oqOaBfwJ/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

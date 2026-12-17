@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4585",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4585",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-17T14:24:38.958Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,16 @@
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_fa-extu-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_4585/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Maintain Playwright and TypeScript UI tests for patient port...\" does not relate to the posting; glues a test type onto a tool name (\"TypeScript UI tests\"), say what was tested instead; replace this bullet with one that shows a key posting requirement not covered yet: System performance analysis (key words, natural wording allowed: Analyzing system performance, performance analysis tooling), described as real QA work in your own words",
+   "Allstate: \"Reviewed GitHub Copilot drafts of Playwright test scripts fo...\" does not relate to the posting",
+   "summary copies words from the posting (\"senior software development engineer in test\"), say it in her own words",
+   "posting items not shown: System performance analysis"
+  ]
  }
 }

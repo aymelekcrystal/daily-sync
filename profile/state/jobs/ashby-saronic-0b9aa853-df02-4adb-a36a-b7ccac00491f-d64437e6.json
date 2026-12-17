@@ -1,6 +1,6 @@
 {
  "id": "ashby:saronic:0b9aa853-df02-4adb-a36a-b7ccac00491f",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "ashby:saronic:0b9aa853-df02-4adb-a36a-b7ccac00491f",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T14:20:55.962Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software test automation for internal business tools; skills match",
   "at": "2026-12-17T14:20:01.375Z",
   "v": 2
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/saronic/0b9aa853-df02-4adb-a36a-b7ccac00491f",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
  }
 }
