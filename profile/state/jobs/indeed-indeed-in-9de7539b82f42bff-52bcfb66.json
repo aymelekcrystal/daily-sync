@@ -1,0 +1,38 @@
+{
+ "id": "indeed:indeed:in-9de7539b82f42bff",
+ "state": "picked",
+ "job": {
+  "id": "indeed:indeed:in-9de7539b82f42bff",
+  "ats": "indeed",
+  "board": "indeed/indeed",
+  "title": "Quality Engineer, Platform",
+  "company": "Offchain Labs",
+  "location": "Remote, USA",
+  "url": "https://jobs.lever.co/offchainlabs/ecb0944a-fd48-43c6-95d1-1d4b228c86b9",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "first_seen": "2026-12-17T14:00:01+00:00",
+  "salary": "",
+  "kind": "platform",
+  "why": "",
+  "ai": false,
+  "via": "platform",
+  "direct_link": true,
+  "link_ats": "lever",
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "At Offchain, we aren’t just building products: we’re leading a movement.\nAs pioneers in blockchain scalability and security, we're at the forefront of transforming how the world interacts with decentralized applications. We're laying the foundation that will define the next generation of digital commerce, governance, and human interaction. This involves tackling real-world challenges that come with scaling blockchain technology, without compromising on its core principles: decentralization, security and transparency.\nAt the center of this vision is our people. Our team is made up of thinkers and doers that embrace new challenges and seek solutions that push existing boundaries. If you’re energized by solving unprecedented problems, and believe in the role that decentralized systems will play in creating a more equitable digital future, then we want to hear from you.\n**Why Offchain?**\nOffchain is setting the pace for the entire Ethereum ecosystem. We built the Arbitrum stack that powers Arbitrum One, the most widely adopted Ethereum scaling solution that exists today.\nArbitrum’s ecosystem is undergoing tremendous growth with hundreds of projects and dApps on Arbitrum One today. Over 100 different teams have used Offchain's technology to build their own Arbitrum chains. Major players in the space, Robinhood, BlackRock, Ethena Labs, Securitize, Aave, and Apechain are all using the Arbitrum stack.\nArbitrum’s thriving ecosystem wouldn’t exist without our advanced technology stack. Arbitrum, Prysm, ZeroDev. These aren’t just product names. These are tools that are actively reshaping what's possible on Ethereum and advancing its core infrastructure.\nTo top it all off? We’re backed by $124 million in funding. We’ve demonstrated consistent execution with billions in secured value, thousands of supported projects, and infrastructure processing millions of transactions seamlessly.\n### **The Role:**\n• As we continue to scale our ecosystem, we are looking for a Quality Engineer to build and scale automated testing frameworks for our Platform Engineering team. This is a hands-on, high-impact role where you’ll implement our QA strategy, develop automation and testing infrastructure, and help us expand our QA team.\n• Ensuring the reliability, security, and performance of a blockchain scaling solution is no trivial task. Bugs and vulnerabilities in smart contract execution, rollups, or state proofs can have massive implications. As part of our growing QA team, you will establish rigorous, automated testing pipelines that validate the integrity of Arbitrum’s protocol, its developer tooling, and its ecosystem. Your work will directly contribute to the security and trustworthiness of one of the most widely adopted Layer 2 solutions in the Ethereum ecosystem.\n### **What you'll do:**\n• Refine and implement the QA strategy for our Platform Engineering team\n• Build and maintain sophisticated test automation frameworks that validate security, performance, and correctness across the entire stack\n• Seamlessly integrate automated testing into our CI/CD pipelines, ensuring that every protocol update and software release is battle-tested\n• Go beyond \"click-and-verify\" by implementing fuzzing and property-based testing to detect edge cases in smart contract interactions\n• Own load and stress testing to ensure the Arbitrum stack thrives under transaction spikes\n• Partner with Software Engineers, Smart Contract Devs, and DevOps to build a \"Quality First\" culture, turning manual processes into automated, reproducible workflows\n• Collaborate with researchers and external auditors to automate vulnerability detection and regression testing\n• Work closely with DevRel to ensure SDKs, APIs, and documentation are well-tested and reliable for the growing Arbitrum developer ecosystem\n### **What you'll need:**\n• Strong programming language skills in at least one of Go or Rust\n• Strong automation skills with proficiency in at least one testing framework (e.g., Playwright, Cypress, Pytest, Jest, Mocha, Selenium, etc.)\n• Experience managing cloud environments (AWS/GCP) and a \"DevOps mindset\" when it comes to CI/CD\n• Proven ability to build QA processes from the ground up in a fast-paced, high-stakes environment\n• Self-starter with the ability to drive process change and influence Engineering teams to adopt best practices\n• Passionate about open-source, decentralization, and blockchain technology\n### **Perks:**\n• Remote-first global workforce + NY office\n• Annual company offsite + team onsites\n• Professional reimbursement program (facilitates industry conference attendance, certifications, and more)\n• Medical, dental & vision coverage (US + some other countries)\n• 401k retirement plan + company match (US only)\n• Wellness stipend\n• Home office set up / ergonomic equipment program\n**Attention Offchain Labs Job Seekers:**\nThis role cannot be performed in California, or Colorado.\nPlease be advised that there has been a rise in fraudulent recruiter activities, particularly within the Web3 space. If you would like to confirm whether someone is an OCL employee or the legitimacy of an offer you received, please email jobs@offchainlabs.com\nAt Offchain Labs, we are committed to building a welcoming and supportive workplace for all employees, regardless of their background or identity. We strive to create an environment where everyone feels valued and has an equal opportunity to succeed and thrive. We encourage candidates from all walks of life to apply and join our team.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-17T14:20:01.375Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires Go or Rust, which she lacks, plus cloud and DevOps. (\"Strong programming language skills in at least one of Go or Rust\")",
+  "at": "2026-12-17T14:20:01.375Z",
+  "v": 2,
+  "unsure": true
+ }
+}

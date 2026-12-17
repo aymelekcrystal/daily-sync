@@ -1,0 +1,37 @@
+{
+ "id": "greenhouse:exiger:6253285004",
+ "state": "picked",
+ "job": {
+  "id": "greenhouse:exiger:6253285004",
+  "ats": "greenhouse",
+  "board": "greenhouse/exiger",
+  "title": "Software Engineer in Test",
+  "company": "Exiger",
+  "location": "McLean, Virginia, United States; Richmond, Virginia, United States (+3 more)",
+  "url": "https://www.exiger.com/careers/?gh_jid=6253285004",
+  "posted": "2026-11-09T19:58:05+00:00",
+  "first_seen": "2026-12-13T16:15:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in McLean, Virginia, United States; Richmond, Virginia, United ",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Who We Are:\nExiger is the AI partner for supply chain and procurement automation. Its centralized 1EXIGER.AI platform allows organizations to manage their entire operating network, from parts to suppliers, regulators, and customers, through an autonomous agentic workforce that learns, adapts, and augments with every decision. The AI-native platform, combined with the largest supply chain knowledge asset, empowers 550+ global customers, including 150 Fortune 500 and 80+ government and defense industrial organizations, to act first. Exiger is FedRAMP® authorized and a 2x Leader in Gartner® Magic Quadrant™ for Supplier Risk Management.\nWe are seeking a Software Engineer in Test (SET) with 4–6 years of experience to help deliver reliable, high-quality software through test automation and strong engineering practices. This means choosing and building the right frameworks for the company while maintaining reliability for all of our software in the age of AI.\nIn this role, you will build and maintain automated testing frameworks, develop test strategies, and integrate quality checks into our CI/CD pipelines. You will work closely with software engineers, product managers, and infrastructure teams to identify risks early, improve testability, and increase release confidence.\n## Key Responsibilities\n• Design, develop, and maintain automated tests for APIs, services, web applications, and end-to-end workflows.\n• Build and improve reusable test frameworks, utilities, and test data management tools.\n• Translate requirements and technical designs into test plans covering functional behavior, integrations, edge cases, and failure scenarios.\n• Test Agents, LLMs and Prompts.\n• Integrate automated tests into CI/CD pipelines to provide timely, actionable feedback.\n• Investigate test failures, reproduce defects, and collaborate with engineers on root cause analysis and resolution.\n• Improve test reliability and execution speed by reducing flaky tests and maintaining dependable test environments.\n• Perform exploratory and targeted manual testing where automation does not provide sufficient coverage.\n• Validate data integrity and application behavior using SQL, API tools, logs, and monitoring systems.\n• Participate in design and code reviews to improve testability and identify quality risks before implementation.\n• Track and communicate quality indicators, including critical workflow coverage, escaped defects, test reliability, and execution time.\n• Contribute to performance and resilience testing and help strengthen testing practices across the team.\n• Develop with AI.\n## Required Qualifications\n• 4–6 years of professional experience in software testing, quality engineering, or software development, with substantial hands-on test automation experience.\n• Proficiency in at least one of these programming languages (Python, Java, TypeScript, JavaScript). Multiple is preferred.\n• Experience developing and maintaining automated tests using frameworks such as Playwright, Cypress, Selenium, pytest, JUnit, or TestNG.\n• Strong experience testing REST APIs, including authentication, authorization, error handling, and response validation.\n• Working knowledge of SQL and relational databases.\n• Experience with Git, code reviews, and CI/CD tools such as GitHub Actions, Jenkins, GitLab CI, or Azure DevOps.\n• Understanding of test design, regression testing, integration testing, and the appropriate use of unit, service, and end-to-end tests.\n• Strong debugging skills and the ability to distinguish application defects from test, data, and environment issues.\n• Ability to independently own testing for a feature or service, prioritize work based on risk, and communicate findings clearly.\n• Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent practical experience.\n## Preferred Qualifications\n• Experience testing cloud-hosted applications and distributed or microservices-based systems.\n• Familiarity with Docker, Kubernetes, and cloud platforms such as AWS, Azure, and/or Google Cloud.\n• Experience with performance testing tools such as k6, JMeter, and/or Locust.\n• Familiarity with contract testing, event-driven systems, and asynchronous workflows.\n• Understanding of accessibility testing and secure software development practices.\n• Experience mentoring engineers or contributing to shared testing standards.\n## What Success Looks Like\n• Critical user journeys and service integrations have reliable automated coverage.\n• CI/CD quality checks provide fast, meaningful feedback that supports release decisions.\n• Test failures are investigated promptly, and flaky tests are consistently reduced.\n• Quality risks are identified early and communicated with clear recommendations.\n• Engineering teams can release changes with greater confidence and fewer production defects.\n#LI-Hybrid\nExiger is named a Leader in the Gartner ® Magic Quadrant™ for Supplier Risk Management, twice selected as one of Fast Company's 'Brands That Matter,' and recipient of the Third Party Risk Association's Innovator Award, Exiger's technology has been recognized by leading analyst evaluations and 50+ awards. Learn more at Exiger.com and follow Exiger on LinkedIn .\nAt Exiger, our values define how we work and why we lead. We are mission-inspired, imagination-driven, trust-anchored, and compassion-focused—committed to building technology that makes the world safer, more transparent, and more resilient.\nAll qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability or protected veteran status, or any other legally protected basis, in accordance with applicable law.\nExiger’s hybrid work policy is periodically reviewed and adjusted to align with evolving business needs.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-17T14:20:01.375Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "SDET role with Playwright, API, SQL, CI/CD matching her skills",
+  "at": "2026-12-17T14:20:01.375Z",
+  "v": 2
+ }
+}

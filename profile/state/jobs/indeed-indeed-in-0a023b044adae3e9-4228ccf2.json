@@ -1,0 +1,42 @@
+{
+ "id": "indeed:indeed:in-0a023b044adae3e9",
+ "state": "skipped",
+ "job": {
+  "id": "indeed:indeed:in-0a023b044adae3e9",
+  "ats": "indeed",
+  "board": "indeed/indeed",
+  "title": "Senior AI Quality & Validation Engineer – Frontline Operations",
+  "company": "Cerence AI",
+  "location": "Remote, USA",
+  "url": "https://cerence.wd5.myworkdayjobs.com/en-US/Cerence/job/Remote---USA/Senior-AI-Quality---Validation-Engineer---Frontline-Operations_R0006070",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-17T00:00:00+00:00",
+  "salary": "$91,600 – $137,400",
+  "kind": "platform",
+  "why": "",
+  "ai": true,
+  "via": "platform",
+  "direct_link": true,
+  "link_ats": "workday",
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "**AI That Moves the World. Careers That Move You Forward**.\nAt Cerence AI, you’ll help transform advanced AI into trusted, real-world solutions that make complex technology – think vehicles, robots, smart manufacturing, and emerging intelligent devices – more natural, reliable, and useful. Building on decades of innovation and global deployment in automotive, we are extending our expertise into new products, markets, and intelligent systems.\nAs part of our global team, you’ll work alongside leading innovators, researchers, engineers, and business leaders to solve meaningful challenges and turn breakthrough ideas into technology people use every day. You’ll have the opportunity to make a visible impact, help shape Cerence AI’s next chapter, and move your own career forward.\n-\n**Your Impact**\n===============\n• Make frontline voice AI releases measurable, reproducible, and dependable outside the lab.\n• Expose failures caused by machinery noise, hearing protection, accents, code-switching, device variation, and lost connectivity.\n• Produce the published test conditions and evidence behind every accuracy, noise, and latency claim.\n• Improve pilot readiness through traceable requirements, automated regression, and field-issue reproduction\n.\n**Key Responsibilities**\n========================\n• Define end-to-end test plans and acceptance criteria for speech enhancement, wake-word and acoustic event detection, speech recognition, intent, grounded answers, guided procedures, voice-to-record, and SDKs.\n• Create automated functional, performance, reliability, latency, soak, fault-injection, and regression suites.\n• Build audio replay, calibrated noise playback at 85 to 100+ dBA, headset and hearing-protection fixtures, device farms, and hardware-in-the-loop rigs.\n• Curate multilingual acoustic test sets covering machinery, alarms, crowds, accents, code-switching, plant jargon, and alphanumerics.\n• Validate data contracts and store-and-forward across OPC UA, MQTT Sparkplug, and REST interfaces to manufacturing execution (MES), maintenance (CMMS), and ERP systems, including offline and reconnect cases.\n• Run release dashboards and gates for word error rate (WER) by language and noise, false accepts, false alarms per shift, intent accuracy, alert delivery, latency, and stability.\n• Verify readback and confirmation, out-of-scope requests, false wake-ups, and recovery after interrupted procedures, and that no generated text or acoustic event can trigger an action.\n• Verify audit-trail completeness, deterministic replay, and model-version traceability for regulated customers.\n• Reproduce field failures from logs and recordings, find root causes across AI, software, hardware, and integration, and support security testing.\n**Required Skills & Experience**\n================================\n**Mandatory**\n-------------\n• 5+ years in QA, SDET, systems validation, embedded systems, or production AI quality.\n• Strong Python test automation and Linux debugging skills; experience testing on Android or embedded devices.\n• Experience testing distributed or embedded systems with hardware, sensors, networks, and real-time constraints.\n• Ability to analyze logs, audio traces, model metrics, timing, resource use, and intermittent failures.\n• Experience with CI/CD, test management, defect lifecycle, and requirements traceability.\n• Clear communication across AI research, software, hardware, product, and customer teams.\n• Experience setting statistically meaningful acceptance thresholds, dataset coverage criteria, and release gates for AI-enabled systems.\n• Hands-on evaluation of at least one speech or audio AI capability, such as speech enhancement, ASR, voice activity, wake-word, or acoustic event detection.\n**Good to Have (Highly Valued Plus)**\n-------------------------------------\n• Industrial protocols such as OPC UA, MQTT, PLC I/O, or fieldbus, and MES or CMMS test environments.\n• Acoustic measurement, calibrated noise playback, or head-and-torso simulator testing.\n• Validation in regulated environments, such as GAMP 5, 21 CFR Part 11, ISO 9001, or IATF 16949.\n• Edge platforms, containers, ONNX or NPU runtimes, and profiling.\n• Security testing (OWASP, fuzzing, penetration-test support) or safety-aware testing for industrial systems.\n**Why Join the Team**\n=====================\n• Help extend Cerence AI’s conversational and audio expertise into manufacturing, industrial automation, and frontline operations.\n• Work across Audio AI, conversational systems, edge AI, industrial systems, and real-world plant hardware.\n• Create the evidence and release gates that make frontline voice AI dependable on real plant floors.\n• Work across models, software, devices, datasets, and plant systems to reproduce and prevent field failures.\n**Education & Qualifications**\n==============================\nBachelor’s or Master’s degree in Computer Engineering, Electrical Engineering, Software Engineering, Computer Science, or a related discipline. Equivalent substantial industry experience will also be considered.\n**What We offer**\n• The expected salary range for this position is **$91,600.00 USD - $137,400.00 USD or $77,000.00 CDN - $127,100.00 CDN** The actual salary will be determined based on location, experience and other job-related factors.\n• Annual bonus opportunity of 10%\n• Medical, dental, and vision coverage\n• Paid time off and sick leave\n• Employee Stock Purchase Plan\n• Retirement savings programs\n• Time off to volunteer in your community\n• Learning and development opportunities, including tuition reimbursement\n• Employee assistance, Wellness resources and a global Rewards and Recognition program\nSpecific benefits and eligibility vary by country, province/state, and employment status and will be discussed during the recruiting process\nCerence AI (NASDAQ: CRNC) helps people and intelligent systems work together naturally and reliably. Proven at global scale in automotive, Cerence provides the trusted interaction and action layer connecting people, machines, and intelligent systems. Its AI platform enables natural interaction and dependable action across complex real-world environments where reliability, safety, security, and performance are critical. Working with customers and partners worldwide, Cerence transforms advanced AI into trusted solutions that bridge the gap between AI potential and real-world performance.\nFor more information, visit www.cerence.ai.\n### **EQUAL OPPORTUNITY EMPLOYER**\nCerence is firmly committed to Equal Employment Opportunity (EEO) and to compliance with all federal, state and local laws that prohibit employment discrimination on the basis of age, race, color, gender, gender identity, gender expression, sex, sex stereotyping, pregnancy, national origin, ancestry, religion, physical or mental disability, medical condition, marital status, citizenship status, sexual orientation, protected military or veteran status, genetic information and other protected classifications. Cerence Equal Emp",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T14:20:01.375Z",
+   "note": "does not fit your background: Requires embedded/hardware and speech AI testing experience she lacks. (\"experience testin"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires embedded/hardware and speech AI testing experience she lacks. (\"experience testing on Android or embedded devices\")",
+  "at": "2026-12-17T14:20:01.375Z",
+  "v": 2
+ }
+}

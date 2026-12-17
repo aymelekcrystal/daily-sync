@@ -1,0 +1,42 @@
+{
+ "id": "ashby:hinge-health:58572fd8-427a-4330-a57a-9578986e1b3b",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:hinge-health:58572fd8-427a-4330-a57a-9578986e1b3b",
+  "ats": "ashby",
+  "board": "ashby/hinge-health",
+  "title": "Senior Quality Engineer",
+  "company": "Hinge Health",
+  "location": "San Francisco-HQ",
+  "url": "https://jobs.ashbyhq.com/hinge-health/58572fd8-427a-4330-a57a-9578986e1b3b",
+  "posted": "2026-12-16T20:29:52+00:00",
+  "first_seen": "2026-12-16T20:45:00+00:00",
+  "salary": "$140K - $190K",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco-HQ",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## The Opportunity\nHelp Hinge Health members use connected treatment devices at home. As a Senior Quality Engineer on Enso App UX, you’ll set the team’s quality strategy and help engineers put it into practice. You’ll build tools engineers can reuse to test the Hinge Health app and devices such as Enso , our FDA-cleared wearable for pain relief. You’ll lead release verification on physical devices so mobile, device, and regulatory teams can use the results to make release decisions.\n## What You’ll Accomplish\n• In your first 3 months , learn how the app connects to devices on iOS and Android. Lead verification for a mobile release and document which checks run on hardware and how to record the results.\n• In your first 6 months , help engineers use shared tools to test the app and devices. Add automated checks for the flows where a failure poses the most risk, and make app and device failures easier to diagnose.\n• In your first year , set up a repeatable way to verify major releases for connected devices. Link test evidence to the requirements it covers and work with Quality and Regulatory to qualify new test methods where appropriate.\n## Who You Are\nYou test how members use the app with their devices, from the first Bluetooth connection through a treatment session. When something goes wrong, you can track down the cause across the app and the device, explain the risk of shipping, and help engineers decide what to test next.\n## Basic Qualifications\n• 3+ years in software quality engineering, including hands-on testing of mobile apps that interact with connected devices.\n• Experience designing and running test plans based on risk, and investigating failures across the mobile app and the devices it connects to.\n• Experience writing or maintaining automated tests and building or extending reusable test tooling for mobile apps or connected devices.\n## Preferred Qualifications\n• Experience testing software for regulated medical devices, including design controls, verification and validation, or requirements traceability.\n• Experience troubleshooting Bluetooth Low Energy on iOS or Android.\n• Experience building mobile regression automation with Maestro, Appium, Detox, or a comparable framework.\n• Experience with hardware-in-the-loop testing, a device lab, or test method validation.\n• Experience integrating automated mobile tests into CI pipelines and using command-line tools.\n## Hinge Health Hybrid Model\nThis role is based in San Francisco, CA. We believe that remote work and in-person work have their own advantages and disadvantages, and we want to be able to leverage the best of both worlds. Employees in hybrid roles are required to be in the office 3 days per week, for the full 8 hours of a typical business day. The San Francisco office has a dog-friendly workplace program.\n## About Hinge Health\nAt Hinge Health, we’re using technology to scale and automate the delivery of healthcare, starting with musculoskeletal (MSK) conditions, which affect over 1.7 billion people worldwide. Our AI-powered, human-centered care model spans MSK, pelvic health, gastrointestinal (GI) and migraine care. With over 60 partnerships with health plans, PBMs and other ecosystem partners, Hinge Health is available to over 25 million people across more than 2,900 employers. The company is headquartered in San Francisco with additional offices in Montreal and Bangalore. Learn more at hingehealth.com .\n## What You’ll Love About Us\n• Inclusive healthcare and benefits: On top of comprehensive medical, dental, and vision coverage, we offer employees and their family members help with gender-affirming care, tools for family and fertility planning, and travel reimbursements if healthcare isn’t available where you live.\n• Planning for the future: Start saving for the future with our traditional or Roth 401k retirement plan options which include a 2% company match.\n• Modern life stipends: Manage your own learning and development.\n• Grow with us: Grow with us through discounted company stock through our ESPP with easy payroll deductions.\n## Culture & Engagement\nHinge Health is an equal opportunity employer and prohibits discrimination and harassment of any kind. We make employment decisions without regards to race, color, religion, sex, sexual orientation, gender identity, national origin, age, veteran status, disability status, pregnancy, or any other basis protected by federal, state or local law. We also consider qualified applicants regardless of criminal histories, consistent with legal requirements. We provide reasonable accommodations for candidates with disabilities. If you feel you need assistance or an accommodation due to a disability, let us know by reaching out to your recruiter.\nBy submitting your application you are acknowledging we are using your personal data as outlined in the personnel and candidate privacy policy.\nBeware of Phishing Attempts: We’ve noticed an increase in phishing where fraudsters impersonate employees and send fake job offers to steal sensitive information. We’ll never ask for financial details during the hiring process and only use “@ hingehealth.com ” emails. If you receive a suspicious offer, stop communication and report it to the US FBI Internet Crime Complaint Center. To verify an email from our recruiting team, forward it to security@hingehealth.com.\nBeware of Phishing Attempts: We've noticed an increase in phishing where fraudsters impersonate employees and send fake job offers to steal sensitive information. We'll never ask for financial details during the hiring process and only use \"@ hingehealth.com \" emails. If you receive a suspicious offer, stop communication and report it to the US FBI Internet Crime Complaint Center. To verify an email from our recruiting team, forward it to security@hingehealth.com .",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-17T14:20:01.375Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-17T14:20:01.375Z",
+   "note": "does not fit your background: Core work tests physical medical devices with the app. (\"lead release verification on phys"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Core work tests physical medical devices with the app. (\"lead release verification on physical devices\")",
+  "at": "2026-12-17T14:20:01.375Z",
+  "v": 2
+ }
+}
