@@ -1,0 +1,42 @@
+{
+ "id": "eightfold:JR2031477",
+ "state": "skipped",
+ "job": {
+  "id": "eightfold:JR2031477",
+  "ats": "eightfold",
+  "board": "eightfold/NVIDIA Corporation",
+  "title": "Senior Software Engineer, Multimodal AI Evaluation – Physical AI",
+  "company": "NVIDIA Corporation",
+  "location": "Santa Clara, CA, US",
+  "url": "https://nvidia.eightfold.ai/careers/job/893399357276",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Santa Clara, CA, US",
+  "ai": true,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "NVIDIA is building the physical AI platform that helps machines understand and act in the real world, including Cosmos world foundation models and the toolkits developers use to build video understanding agents. We're looking for a Senior Software Engineer to build the benchmarks and evaluation systems that measure how well these models and agents understand the physical world, and to turn those results into better models. You'll work with model, data and product teams, and with partners across smart spaces, manufacturing and robotics.\nWhat you'll be doing:\n• Design and build benchmarks and datasets for video reasoning, counting, search and physical measurement, working with data teams and partners.\n• Build evaluation harnesses that run reasoning models and agents at scale, with reproducible results, confidence intervals and held-out test sets.\n• Diagnose model and agent failures, and drive improvements across prompts, input processing, agent tools and training data.\n• Evaluate leading open and proprietary models, and turn results into clear recommendations for model and product teams.\n• Support public dataset and benchmark releases, including documentation and community challenges.\nWhat we need to see:\n• Master's or PhD in Computer Science, Electrical Engineering or a related field, or equivalent experience.\n• 8+ years of relevant industry or research experience.\n• Excellent Python skills and experience building machine learning evaluation or data pipelines.\n• Hands-on experience with vision-language models, video understanding or multimodal large language models.\n• A solid grounding in experimental design and statistics for model evaluation.\n• Clear written and verbal communication, and comfort working across teams.\nWays to stand out from the crowd:\n• Published benchmarks, datasets or research at venues such as CVPR, ICCV, ECCV or NeurIPS.\n• Experience building or evaluating LLM agents and tool use.\n• Experience with large-scale data processing and GPU inference serving, such as Ray, Slurm or vLLM.\n• Background in 3D vision, multi-camera systems or video analytics.\nWidely considered to be one of the technology world’s most desirable employers, NVIDIA offers highly competitive salaries and a comprehensive benefits package. As you plan your future, see what we can offer to you and your family www.nvidiabenefits.com/\nYour base salary will be determined based on your location, experience, and other objective job-related factors. The expected base salary range for this position is 187,500 USD – 364,000 USD.\nYou will also be eligible for equity and benefits.\nApplications for this job will be accepted at least until December 20, 2026.\nThis posting is for an existing vacancy.\nNVIDIA uses AI tools in its recruiting processes.\nNVIDIA is committed to fostering an inclusive work environment and proud to be an equal opportunity employer. As we highly value diversity in our current and future employees, we do not discriminate (including in our hiring and promotion practices) on the basis of race, religion, color, national origin, gender, gender expression, sexual orientation, age, marital status, veteran status, disability status or any other characteristic protected by law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-18T14:20:19.405Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-18T14:20:19.405Z",
+   "note": "does not fit your background: Requires ML research experience she lacks; research engineer role. (\"Hands-on experience w"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires ML research experience she lacks; research engineer role. (\"Hands-on experience with vision-language models, video understanding or multimodal large language models.\")",
+  "at": "2026-12-18T14:20:19.405Z",
+  "v": 2
+ }
+}

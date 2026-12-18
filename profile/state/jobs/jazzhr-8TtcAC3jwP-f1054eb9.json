@@ -1,0 +1,42 @@
+{
+ "id": "jazzhr:8TtcAC3jwP",
+ "state": "skipped",
+ "job": {
+  "id": "jazzhr:8TtcAC3jwP",
+  "ats": "jazzhr",
+  "board": "jazzhr/Inabia Software & Consulting Inc.",
+  "title": "Retail QA Automation Engineer",
+  "company": "Inabia Software & Consulting Inc.",
+  "location": "Manhattan Beach, CA",
+  "url": "https://inabia.applytojob.com/apply/jobs/details/8TtcAC3jwP",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Manhattan Beach, CA",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Hello,\nJob Title: Senior SDET, Retail POS\nEmployer: Inabia, Partner: V-Dart\nClient: Skecher\nFull Time\nLocation: Manhattan Beach, CA 90266, onsite from day one\nPay Rate: $$45-$55 hour on W2\nONLY USC, GC, H1B Transfer, OPT\nThis position required an In-Person interview.\nJOB DESCRIPTION:\nJob details:\nIts Backfill Role who can join ASAP. This position required an In-Person interview.\nJob description:\n• Provide hands-on, in-person validation of retail Aptos POS and associated store technology in the QE lab situated at Skechers US office\n• Design and maintain POS test scenarios and scripts covering store configurations, tender types and peripheral combinations, with traceability in Jira/Zephyr.\n• Develop and maintain automation where feasible while retaining hands-on validation for hardware-dependent journeys.\n• Automation frameworks like Playwright, Selenium, BDD, TDD.\n• Test register transactions, tenders, returns, voids, promotions, loyalty, receipts, and store-operational workflows.\n• Validate physical peripherals including PIN pads, scanners, printers, cash drawers, and other lane devices\n• Execute payment-terminal and device scenarios that cannot be reliably reproduced through browser-only automation.\n• Support release certification, peak-readiness checks, defect triage, and go/no-go decisions for store deployments.\n• Log POS defects with device logs, receipts and recordings, and coordinate retests with development and store technology teams.\n• Provide daily test execution status and capture test and defect metrics for weekly and monthly reporting.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-18T14:20:19.405Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-18T14:20:19.405Z",
+   "note": "does not fit your background: Hands-on hardware POS validation, onsite in California. (\"Validate physical peripherals in"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hands-on hardware POS validation, onsite in California. (\"Validate physical peripherals including PIN pads, scanners, printers, cash drawers, and other lane devices\")",
+  "at": "2026-12-18T14:20:19.405Z",
+  "v": 2
+ }
+}
