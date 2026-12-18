@@ -1,0 +1,37 @@
+{
+ "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
+ "state": "picked",
+ "job": {
+  "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
+  "ats": "lever",
+  "board": "lever/steerbridge",
+  "title": "Quality Assurance Lead",
+  "company": "Steerbridge",
+  "location": "Vienna, VA",
+  "url": "https://jobs.lever.co/steerbridge/8bda27af-15b7-4cf4-8478-b2e64412b3e4",
+  "posted": "2026-12-17T19:36:35+00:00",
+  "first_seen": "2026-12-17T19:45:00+00:00",
+  "salary": "$140,000 – $160,000",
+  "kind": "move",
+  "why": "Relocation: office in Vienna, VA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "SteerBridge is a modern technology company delivering innovative, mission‑focused solutions to the U.S. Government and private sector. Leveraging deep expertise in federal acquisition, digital transformation, and emerging technologies, we deliver agile, commercial‑grade capabilities that accelerate operational effectiveness and drive measurable mission success.\nAt the core of SteerBridge is our people—especially the veterans whose leadership, problem‑solving mindset, and commitment to excellence elevate every project we support. We don’t simply hire exceptional talent; we cultivate it , creating meaningful career pathways for veterans, military spouses, and professionals who share our passion for advancing technology and strengthening the missions we serve.\nPosition Overview\nSteerBridge is seeking a Quality Assurance Lead for our Aviation software product suite (AIRES). This role is embedded with the Aviation product and reports to the Aviation Engineering Lead. The Quality Assurance Lead also participates in SteerBridge's QA community of practice, supporting company quality standards, independent review, and mentorship across products. Dedicated day-to-day work stays with Aviation.\nThis is not a traditional QA execution role and not a downstream testing gate. Developers prove their own work, including unit tests and ticket-level automation. User research establishes whether we are specifying the right user outcome. The Quality Assurance Lead owns the quality bar: what has to be true before release, whether a larger delivery still matches that intended outcome, and whether repeated failures become durable checks. They give an independent read on significant releases so the team does not ship on assumption. Quality remains an engineering responsibility. This role raises how the organization builds confidence. It does not take tests away from engineers, and it does not sign off on every ticket.\nKey Responsibilities\n• Own the quality bar for the Aviation product suite, defining what must be true before release and improving it over time, including data-parity checks, a thin automated suite for critical user paths, and a Windows release pass covering Edge, Chrome, display scaling, CAC authentication, and Excel downloads.\n• Turn repeated failures into durable checks, and remove low-value end-to-end tests that don't protect a real user outcome.\n• Partner with engineering, product, and data on systemic gaps, such as wrong user-facing numbers, data drift from source systems, and repeat escaped defects, filing trends and root causes and assisting with triage as needed.\n• Join product conversations early to define \"done\" for user-facing outcomes and flag untestable designs, missing states, and quality risks while intent is still clear.\n• Verify that larger efforts ship as intended, owning the seams ticket-level testing misses, including cross-team flows, integrations, permissions, data, and work that drifts across sprints.\n• Verify delivered work against System Design Documentation, the System Security Plan, and AI playbook, harness, and governance standards, without taking ownership of those functions.\n• Analyze test coverage and strengthen developer-owned testing, keeping quality an engineering responsibility.\n• Provide an independent quality read on significant deliveries, call \"not ready\" when evidence falls short of the quality bar, and participate in the company QA community of practice.\nRequired Qualifications\n• Eligibility requirements: U.S. citizenship is required for this position under applicable federal contract requirements. Candidates must also be able to obtain and maintain the security clearance required for the role.\n• Bachelor's degree in Computer Science, Information Systems, or a related field, or equivalent practical experience.\n• 7+ years of experience in software engineering, quality engineering, test engineering, or a related discipline, with demonstrated ownership of quality outcomes for production software, such as establishing and raising a release quality bar, introducing meaningful automation, or reducing escaped defects. Demonstrated ownership matters more than years spent executing tests.\n• Experience partnering with product, engineering, and data teams on systemic quality problems, shaping testability before work is built, and deciding what must be proven before release, what developers should prove themselves, and what isn't worth automating.\nPreferred Qualifications\n• Background as a QA Lead, SDET, Software Engineer in Test, senior software engineer with quality ownership, or engineering lead who has owned release confidence for a production system.\n• Experience with data-correctness or data-parity checks on user-facing metrics and keeping end-to-end automation thin, using tooling such as Playwright, Cypress, Pytest, or Jira (illustrative, not required).\n• Experience testing in the environments users actually use, such as Windows, multiple browsers, display scaling, smart-card authentication, or spreadsheet export workflows.\n• Experience verifying implementations against system design documentation, system security plans, and specifications, and familiarity with Section 508 accessibility standards and NIST 800-53 or other federal security frameworks.\n• Familiarity with AI development playbooks, agent harnesses, or governance for AI-assisted systems.\n## Benefits\n• Health insurance\n• Dental insurance\n• Vision insurance\n• Life Insurance\n• 401(k) Retirement Plan with matching\n• Paid Time Off\n• Paid Federal Holidays\nSteerBridge is proud to be an Equal Opportunity Employer. We are committed to creating a diverse and inclusive workplace where all qualified applicants and employees are treated with respect and dignity—regardless of race, color, gender, age, religion, national origin, ancestry, disability, veteran status, genetic information, sexual orientation, or any other characteristic protected by law.\nWe also provide reasonable accommodations for individuals with disabilities in accordance with applicable laws. If you require assistance during the application process, we encourage you to reach out so we can support your needs.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-18T02:20:31.982Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QA lead for a product, 7+ years; clearance only needs to be obtainable.",
+  "at": "2026-12-18T02:20:31.982Z",
+  "v": 2
+ }
+}

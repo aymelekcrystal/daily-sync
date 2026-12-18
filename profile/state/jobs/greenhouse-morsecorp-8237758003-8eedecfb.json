@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:morsecorp:8237758003",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:morsecorp:8237758003",
+  "ats": "greenhouse",
+  "board": "greenhouse/morsecorp",
+  "title": "Systems Test Engineer",
+  "company": "MORSE Corp",
+  "location": "Cambridge, MA, Arlington, VA (+2 more)",
+  "url": "https://boards.greenhouse.io/morsecorp/jobs/8237758003?gh_jid=8237758003",
+  "posted": "2026-12-17T15:34:19+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "$90,000 – $180,000",
+  "kind": "move",
+  "why": "Relocation: office in Cambridge, MA, Arlington, VA (+2 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "MORSE Corp is an employee owned, small business based in Cambridge, MA, Arlington, VA, and Seattle, WA with a history of fielding cutting-edge technology. MORSE boasts a specially selected team of scientists, engineers, and software developers to deliver best-in-class technical solutions that solve difficult multidisciplinary problems faced by the US National Security Ecosystem.\nMORSE is seeking a System Test Engineer to work with our team enabling AI/ML capabilities for some of our highest-profile programs. As a System Test Engineer, you will be drive and execute Systems Test & Evaluation (T&E) efforts to ensure AI/ML and SaaS systems performance. You will also be working closely with our customers to shape testing strategies. The ideal candidate will have the ability to interface with Department of Defense customers and have a proven record of success deploying and testing large complex software systems.\nRESPONSIBILITIES\n• Collaborate with development teams and vendors to discuss software and hardware specifications and ensure seamless integration\n• Develop and implement Test & Evaluation (T&E) best practices for large complex SaaS systems, ensuring maximum performance and reliability\n• Design, maintain, and document system Validation & Verification (V&V) procedures\n• Work closely with Agile Software Development teams to execute hardware in the loop test cases and identify areas for improvement\n• Conduct vulnerability assessments, analyze gaps, and implement fixes to ensure maximum performance and security\n• Organize and support integration, test, and deployment of software at customer sites, ensuring smooth transitions\n• Create comprehensive test reports and present recommendations to various stakeholders and customers\nSKILLS AND REQUIREMENTS\n• US Citizenship required and the ability to obtain a U.S. Security Clearance. (Active Top Secret or TS/SCI is preferred.)\n• Experience defining test plans and setting up test procedures for SaaS systems or other cloud deployment software\n• Experience working with military acquisition programs and personnel, including on-site support or direct experience\n• Strong proficiency in Python is preferred or solid experience in C or C++ with a willingness to work in Python\n• GPU Hardware Monitoring Experience\n• Proven record interfacing with customers, vendors, and cross-functional teams\n• Superb professionalism and communication\n• Travel requirements: 10-25%\n• Bachelor’s Degree in Computer Engineering, Electrical Engineering, or related field preferred\n• At least 5+ years of experience; aerospace and defense or related domain is a plus\n• Understanding of artificial intelligence and machine learning disciplines (statistics, data science, big data, deep learning, computer vision) is a plus\nMORSE Corp’s salary range for this role carefully considers a wide range of compensation factors, including but not limited to, prior experience, education, skills and expertise, location, internal equity, and other factors that are job related and consistent with business need. Therefore, final offer amounts may vary from the amount stated. Depending on role eligibility, total compensation may also include bonus, stock, 401(k) match, paid time off, medical, dental, vision and life insurance.\nEmployees also receive 10 paid holidays per year. MORSE maintains an “open” leave policy that does not restrict exempt, regular full-time employees to a specific number of paid sick or vacation days. However, this policy is not an “unlimited” paid leave policy.\nCompensation\n$90,000 — $180,000 USD\nThe team at MORSE takes pride in being the smart team that is easy to work with. We focus on steady, long-term success with an emphasis on exceptionalism and delivering mission-critical impact to our customers. For more information, please visit www.morsecorp.com .",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-18T02:20:31.982Z",
+   "note": "does not fit your background: Defense systems T&E requiring military program experience and GPU hardware monitoring. (\"W"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Defense systems T&E requiring military program experience and GPU hardware monitoring. (\"Work closely with Agile Software Development teams to execute hardware in the loop test cases\")",
+  "at": "2026-12-18T02:20:31.982Z",
+  "v": 2
+ }
+}

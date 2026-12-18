@@ -1,0 +1,42 @@
+{
+ "id": "zoho_recruit:36073000009270078",
+ "state": "skipped",
+ "job": {
+  "id": "zoho_recruit:36073000009270078",
+  "ats": "zoho_recruit",
+  "board": "zoho_recruit/Alternative Path Private Limited",
+  "title": "Lead Engineer - Quality Assurance",
+  "company": "Alternative Path Private Limited",
+  "location": "",
+  "url": "https://alternative-path.zohorecruit.in/jobs/Careers/36073000009270078",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Remote US (confirmed from the description)",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "This is a remote position.\nAbout Alternative\nAlternative Path is a strategic operations consulting firm, founded in 2020, that helps growth-stage and enterprise organizations build high-performing, India-based teams across Technology Ops, Data Ops, Business Intelligence, and Finance. Every engagement is senior-led, and the firm has delivered 50+ engagements for clients across the US, Europe, and Australia.\nWe are looking for an experienced and proactive Lead QA Engineer to join our team and help build a modern, AI-driven Quality Engineering practice. The ideal candidate should have strong hands-on experience in functional and exploratory testing, solid expertise in test automation using Playwright, and practical experience leveraging AI across the software testing lifecycle.\nThis role requires someone who can take ownership of quality engineering activities, independently drive testing initiatives, guide other QA engineers, and collaborate closely with engineering and product teams to deliver high-quality software.\nThis is not a traditional QA role. We expect the candidate to actively use AI to transform how testing is planned, designed, automated, executed, analyzed, and continuously improved. The candidate should be comfortable experimenting with AI tools, building reusable AI workflows, creating Skills and AI Agents, and evaluating the quality and reliability of AI-generated outputs. We are looking for someone who combines strong testing fundamentals and engineering skills with an AI-first mindset and the ability to influence overall product quality.\nRequirements\nKey Responsibilities –\nQuality Engineering\n• Own and drive QA activities across assigned products, features, and releases, ensuring quality throughout the development lifecycle.\n• Understand business requirements, user stories, acceptance criteria, and product workflows to identify functional and non-functional testing requirements.\n• Lead test planning, estimation, test strategy, and execution for complex features and business critical workflows.\n• Design, review, execute, and maintain comprehensive functional, regression, integration, API, and end-to-end test scenarios.\n• Identify critical business flows, risks, edge cases, negative scenarios, boundary conditions, and potential failure paths.\n• Develop, maintain, and improve robust UI automation frameworks and test suites using Playwright.\n• Take ownership of automation architecture, code quality, framework maintainability, test reliability, and execution efficiency.\n• Execute automated regression suites, analyze failures, and identify root causes rather than simply reporting failed tests.\n• Independently investigate complex defects by correlating application behavior, API responses, logs, test data, and technical information.\n• Identify, log, track, prioritize, and verify defects throughout the development lifecycle.\n• Collaborate closely with Developers, Product Managers/Product Owners, Business Analysts, and other QA engineers.\n• Actively participate in requirement analysis, backlog refinement, sprint planning, story grooming, test planning, and release validation.\n• Drive Shift-Left Quality Engineering by identifying defects, requirement gaps, and test-ability issues early in the development lifecycle.\n• Review implementation-level changes where appropriate and perform deeper validation beyond black-box testing.\n• Mentor and guide junior QA engineers, review test scenarios and automation code, and promote testing best practices.\n• Continuously improve test coverage, automation reliability, test execution efficiency, and overall product quality.\n• Identify opportunities to improve QA processes and introduce reusable testing approaches across the team.\nAI-Driven Quality Engineering\nAI should be an integral part of the candidate's daily QA workflow rather than an occasional productivity tool. The candidate is expected to leverage AI across multiple phases of the Quality Engineering lifecycle, independently identify suitable use cases, and contribute to reusable AI-powered QA solutions.\n• Requirements & Test Planning\n• Use AI to analyze requirements, user stories, acceptance criteria, and product documentation.\n• Identify ambiguities, missing requirements, risks, dependencies, and potential gaps using AI.\n• Generate, review, and refine test scenarios using AI while applying strong QA judgment.\n• Use AI to identify edge cases, negative scenarios, boundary conditions, and potential failure paths.\n• Leverage AI to improve test coverage and risk-based test planning.\n• Evaluate the usefulness and accuracy of AI-generated scenarios before incorporating them into the test strategy.\n• Test Case Design\n• Generate, review, optimize, and maintain test cases using AI.\n• Transform requirements and acceptance criteria into structured test scenarios.\n• Identify redundant test cases and opportunities for regression-suite optimization.\n• Generate test data and realistic test conditions using AI where appropriate.\n• Establish reusable AI-assisted approaches for test design and test documentation.\n• Test Automation\n• Use AI assistants to accelerate Playwright automation development, debugging, refactoring, and maintenance.\n• Design and maintain scalable automation structures using AI-assisted development where appropriate.\n• Generate initial automation structures using AI and independently validate, debug, and improve the generated code.\n• Use AI to analyze automation failures and suggest fixes.\n• Explore and contribute to self-healing or AI-assisted automation capabilities.\n• Build reusable AI-assisted workflows to improve automation productivity and reduce maintenance effort.\n• AI Skills & Agents\n• Create and use AI Skills to automate recurring QA activities and standardize testing workflows.\n• Develop or contribute to AI Agents that can perform QA-related tasks such as test analysis, test generation, defect analysis, regression analysis, or test execution support.\n• Understand how to provide appropriate context, instructions, tools, and guardrails to AI agents.\n• Explore integrations with tools such as MCP or other tool-based AI workflows to enable agents to interact with QA and engineering systems.\n• Identify repetitive QA processes that can be converted into reusable AI-powered workflows.\n• Share effective AI workflows and promote their adoption within the QA team.\n• AI Evals & Quality of AI Outputs\n• Understand the importance of Evals (evaluations) when building or using AI-powered QA workflows.\n• Design evaluation criteria to measure the accuracy, consistency, usefulness, and reliability of AI-generated test cases, automation code, defect analysis, and other QA outputs.\n• Create and maintain evaluation datasets and test cases for AI workflows where applicable.\n• Identify incorrect, incomplete, inconsistent, or misleading AI-generated outputs.\n• Analyze AI output quality and continuously improve prompts, Skills, Agents, workflows, and evaluation criteria.\n• Ensure AI",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-18T02:20:31.982Z",
+   "note": "does not fit your background: India-based consulting firm; role tied to India, not US (\"help organizations build high-pe"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "India-based consulting firm; role tied to India, not US (\"help organizations build high-performing, India-based teams\")",
+  "at": "2026-12-18T02:20:31.982Z",
+  "v": 2
+ }
+}
