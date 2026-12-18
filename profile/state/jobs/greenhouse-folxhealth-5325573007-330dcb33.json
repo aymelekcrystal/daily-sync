@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:folxhealth:5325573007",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:folxhealth:5325573007",
   "ats": "greenhouse",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-14T20:28:26.524Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-18T02:26:02.747Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "tailor": {
@@ -537,11 +542,13 @@
     "answer": "No, I am not a veteran or active member",
     "standard": true
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797280105.504979"
+  "ts": "1797280105.504979",
+  "removed": true
  },
  "fit": {
   "ok": true,
@@ -549,5 +556,5 @@
   "at": "2026-12-14T22:15:16.834Z",
   "v": 2
  },
- "checkedAt": "2026-12-17T02:27:09.818Z"
+ "checkedAt": "2026-12-18T02:26:02.747Z"
 }
