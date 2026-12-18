@@ -1,6 +1,6 @@
 {
  "id": "recruitee:hudsonmanpower:2840427",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "recruitee:hudsonmanpower:2840427",
   "ats": "recruitee",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-18T14:24:02.497Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-18T14:25:03.865Z",
+   "note": "10 questions"
   }
  ],
  "fit": {
@@ -46,6 +51,245 @@
   "problems": [
    "Allstate: \"Prioritized regression suites by business risk and planned t...\" repeats the phrase \"for each release\"; replace this bullet with one that shows a key posting requirement not covered yet: Test planning and estimation (key words, natural wording allowed: QA test plan development), described as real QA work in your own words",
    "posting items not shown: Test planning and estimation"
+  ]
+ },
+ "form": {
+  "ats": "recruitee",
+  "url": "https://hudsonmanpower.recruitee.com/o/qa-automation-engineer-uscgcgc-eadh4ead/c/new",
+  "fieldsHash": "b523dd3e3e237218",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Select country calling code: United States",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Uganda",
+     "Ukraine",
+     "United Arab Emirates",
+     "United Kingdom",
+     "United States",
+     "Uruguay",
+     "Uzbekistan"
+    ]
+   },
+   {
+    "key": "f3",
+    "label": "Phone number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "CV or resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Cover letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Are you a U.S. Citizen or Green Card holder? Please respond Yes or No!",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "Are you comfortable working on W2?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Are you willing to work onsite?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Do you hold a Bachelor's degree in relevant field?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Do you have more than 4 years of exp?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "What is your preferred work location?",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "San Jose, CA (San Jose, California, United States)",
+     "Atlanta (Atlanta, Georgia, United States)",
+     "Atlanta, GA (Atlanta, Georgia, United States)",
+     "Bay Area, CA (Bay Area, California, United States)",
+     "Bethel, WA (Bothell, Washington, United States)",
+     "Boston, MA (Boston, Massachusetts, United States)",
+     "Buffalo Grove, IL (Buffalo Grove, Illinois, United States)",
+     "California (San jose, California, United States)",
+     "Carrollton (Carrollton, Texas, United States)",
+     "Charlotte, NC (Charlotte, North Carolina, United States)",
+     "Cincinnati, OH (Cincinnati, Ohio, United States)",
+     "Cleaveland, OH (Cleaveland, Ohio, United States)",
+     "Costa Mesa, CA (Costa Mesa, California, United States)",
+     "Dallas, TX (Dallas, Texas, United States)",
+     "Dearborn, MI (Dearborn, Michigan, United States)",
+     "Essex County (Essex County, New Jersey, United States)",
+     "Franklin, TN (Franklin, Tennessee, United States)",
+     "Greenville (Greenville, South Carolina, United States)",
+     "Harrisburg (Harrisburg, Pennsylvania, United States)",
+     "Henrico, VA (Henrico, Virginia, United States)",
+     "Hoboken, NJ (Hoboken, New Jersey, United States)",
+     "Houston, TX (Houston, Texas, United States)",
+     "Irvine, CA (Irvine, California, United States)",
+     "Issaquah, WA (Issaquah, Washington, United States)",
+     "Lake Mary, FL (Laker Mary, Florida, United States)",
+     "Lyndhurst, New Jersey (New Jersey, New Jersey, United States)",
+     "Malvern, PA (Malvern, Pennsylvania, United States)",
+     "Maryland (Maryland, Maryland, United States)",
+     "McLean, VA (McLean, Virginia, United States)",
+     "Menlo Park, CA (Menlo Park, California, United States)",
+     "Miami, FL (Maimi, Florida, United States)",
+     "Minneapolis, MN (Minneapolis, Minnesota, United States)",
+     "Morton Grove (Morton Grove, Illinois, United States)",
+     "New York (New York, New York, United States)",
+     "Newton, MA (Newton, Massachusetts, United States)",
+     "Newyork (Newyork, New York, United States)",
+     "NYC/NY (New York, New York, United States)",
+     "Ohio (Cincinnati, Ohio, United States)",
+     "Phoenix, AZ (Phoenix, Arizona, United States)",
+     "Pittsburgh, PA (Pittsburgh, Pennsylvania, United States)",
+     "Redmond, WA (Redmond, Washington, United States)",
+     "Richmond, VA (Richmond, Virginia, United States)",
+     "Riverwood (Riverwood, Illinois, United States)",
+     "Sacramento, CA (Sacramento, California, United States)",
+     "Scottsdale, AZ (Scottsdale, Arizona, United States)",
+     "Seattle, WA (Seattle, Washington, United States)",
+     "Skokie, Illinois (Skokie, Illinois, United States)",
+     "Sunnyvale, CA (Sunnyvale, California, United States)",
+     "Temple, TX 76508 (Temple, Texas, United States)",
+     "Waukesha (Waukesha, Wisconsin, United States)",
+     "Weehawken, NJ (Weehawken, New Jersey, United States)",
+     "Wilmington (Wilmington, North Carolina, United States)",
+     "Wisconsin (Madison, Wisconsin, United States)"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "email",
+    "label": "Email address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "phone",
+    "label": "Phone number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "CV or resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "Are you a U.S. Citizen or Green Card holder? Please respond Yes or No!",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "radio",
+    "label": "Are you comfortable working on W2?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Are you willing to work onsite?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Do you hold a Bachelor's degree in relevant field?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Do you have more than 4 years of exp?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "multiselect",
+    "label": "What is your preferred work location?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "lever:protolabs:bbe38382-a369-46de-a7cb-88d5b51d0ad0",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:protolabs:bbe38382-a369-46de-a7cb-88d5b51d0ad0",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-18T14:25:02.248Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-18T14:25:03.865Z",
+   "note": "11 questions"
   }
  ],
  "fit": {
@@ -46,6 +51,312 @@
   "problems": [
    "summary copies words from the posting (\"and service level integration testing\"), say it in her own words",
    "must have tools not in a Pendo bullet: GitHub Actions"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/protolabs/bbe38382-a369-46de-a7cb-88d5b51d0ad0/apply",
+  "fieldsHash": "3541b9f795b5b023",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "If you were referred by a current employee, who referred you?",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "What is your expected annual base salary for this role (in USD)?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "He/him",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "He/him",
+     "She/her",
+     "They/them",
+     "Xe/xem",
+     "Ze/hir",
+     "Ey/em",
+     "Hir/hir",
+     "Fae/faer",
+     "Hu/hu",
+     "Use name only"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Custom",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f23",
+    "label": "U.S. Citizen",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "U.S. Citizen",
+     "Lawfully Admitted Permanent Resident (Green Card Holder)",
+     "Granted refugee or asylee status in the United States",
+     "None of the above"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "Were you referred by a current employee?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f29",
+    "label": "Are you currently located in Minnesota (MN) and available to work onsite at our HQ 3 days per week?",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f31",
+    "label": "How many years of experience do you have in Software Quality Assurance, Test Automation, or SDET roles within a SaaS or production environment?",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "No experience",
+     "Less than 5 years",
+     "5-10 years",
+     "more than 10 years"
+    ]
+   },
+   {
+    "key": "f35",
+    "label": "How many years of hands-on experience do you have developing and maintaining automated test frameworks using Python?",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "No experience",
+     "Less than 2 years",
+     "2-5 years",
+     "More than 5 years"
+    ]
+   },
+   {
+    "key": "f39",
+    "label": "Do you have experience designing, maintaining, and troubleshooting CI/CD pipelines using GitHub Actions or similar tools?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f41",
+    "label": "Do you have hands-on experience with API testing, integration testing, and SQL databases (PostgreSQL and/or MySQL)?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f43",
+    "label": "Have you led or owned test automation strategy, quality initiatives, or testing frameworks across multiple teams or products?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f45",
+    "label": "Do you have experience working in cloud environments such as AWS, Azure, or GCP, including Docker and Kubernetes?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "What is your expected annual base salary for this role (in USD)?",
+    "required": false,
+    "answer": "$143,000",
+    "standard": true
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "U.S. Citizen",
+    "required": true,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Were you referred by a current employee?",
+    "required": true,
+    "need": "new question"
+   }
   ]
  }
 }
