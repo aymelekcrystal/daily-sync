@@ -1,6 +1,6 @@
 {
  "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-18T02:25:06.120Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-18T02:25:18.102Z",
+   "note": "13 questions"
   }
  ],
  "fit": {
@@ -47,6 +52,241 @@
    "Allstate: \"Validated cross team flows between quote, billing and claims...\" does not relate to the posting",
    "Allstate: \"Drafted reusable browser test scripts for frequently run quo...\" does not relate to the posting",
    "summary copies words from the posting (\"7 years of experience in\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/steerbridge/8bda27af-15b7-4cf4-8478-b2e64412b3e4/apply",
+  "fieldsHash": "dbb0a7d529b2500c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Are you a US Citizen (Citizenship required for clearance purposes)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Disability status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes, I have a disability, or have had one in the past",
+     "No, I do not have a disability and have not had one in the past",
+     "I do not want to answer"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Are you a US Citizen (Citizenship required for clearance purposes)?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Disability status",
+    "required": false,
+    "answer": "No, I do not have a disability and have not had one in the past",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Date",
+    "required": true,
+    "need": "required, not filled"
+   }
   ]
  }
 }

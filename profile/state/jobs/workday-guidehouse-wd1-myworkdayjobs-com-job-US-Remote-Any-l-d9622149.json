@@ -1,6 +1,6 @@
 {
  "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-18T02:24:24.293Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-18T02:25:18.102Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
   "problems": [
    "Allstate: \"Wrote REST Assured and Karate tests for policy and claims se...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://guidehouse.wd1.myworkdayjobs.com/external/job/US---Remote-Any-location/Manual-Tester_47083",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

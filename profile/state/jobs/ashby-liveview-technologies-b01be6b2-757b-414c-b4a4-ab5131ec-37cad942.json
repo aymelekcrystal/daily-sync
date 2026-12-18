@@ -1,6 +1,6 @@
 {
  "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-18T02:25:16.440Z",
    "note": "9 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-18T02:25:18.102Z",
+   "note": "15 questions"
   }
  ],
  "fit": {
@@ -47,6 +52,269 @@
    "Teladoc: \"Test an AI symptom intake assistant by writing prompt cases ...\" does not relate to the posting",
    "Allstate: \"Added AI driven self healing locator fallbacks to the shared...\" does not relate to the posting",
    "summary reads like a cover letter (\"I\")"
+  ]
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/liveview-technologies/b01be6b2-757b-414c-b4a4-ab5131ec7f5f/application",
+  "fieldsHash": "a49cbfe976f0740e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "LVT is not able to provide sponsorship for this role at this time. Will you now or in the future require visa sponsorship (H-1B, TN, etc.) to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "A comprehensive background check may consist of prior employment verification, professional reference checks, education confirmation and/or criminal record and credit checks. If extended a job offer, are you willing to submit to a comprehensive background check?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Are you a previous LVT employee?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "What is your preferred name?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Where are you located?",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f13",
+    "label": "LinkedIn Profile",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Are you related to or do you have a close personal relationship with any current employees of LVT? If yes, please specify name and relationship",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "How did you hear about this opportunity?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Employee Referral",
+     "Recruiter contacted me",
+     "Job Board",
+     "LVT Careers Page",
+     "Social Media",
+     "Event or Campus Recruiting",
+     "Recruiting Agency",
+     "Other"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f34",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "LVT is not able to provide sponsorship for this role at this time. Will you now or in the future require visa sponsorship (H-1B, TN, etc.) to work in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "A comprehensive background check may consist of prior employment verification, professional reference checks, education confirmation and/or criminal record and credit checks. If extended a job offer, are you willing to submit to a comprehensive background check?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Are you a previous LVT employee?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "What is your preferred name?",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Where are you located?",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "url",
+    "label": "LinkedIn Profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Are you related to or do you have a close personal relationship with any current employees of LVT? If yes, please specify name and relationship",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
   ]
  }
 }
