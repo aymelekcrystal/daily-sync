@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:27:07.826Z",
+ "updated": "2026-12-18T14:25:48.456Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -1802,6 +1802,68 @@
    ]
   },
   {
+   "id": "careerplug:3738253",
+   "state": "posted",
+   "company": "Ensisinfo Inc",
+   "title": "Test Automation",
+   "url": "https://ensisinfo-inc.careerplug.com/jobs/3738253/apps/new",
+   "salary": "",
+   "resume": "profile/state/pdf/careerplug_3738253/Crystal_Aymelek_Resume.pdf",
+   "auto": true,
+   "go": "https://ensisinfo-inc.careerplug.com/jobs/3738253/apps/new#ds=careerplug%3A3738253",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP Code",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    }
+   ]
+  },
+  {
    "id": "catsone:16870456",
    "state": "posted",
    "company": "Central Business Solutions, Inc",
@@ -2578,6 +2640,197 @@
    "auto": false,
    "go": "https://www.codeandtheory.com/careers/8985473002?gh_jid=8985473002#ds=greenhouse%3Acodeandtheory%3A8985473002",
    "items": []
+  },
+  {
+   "id": "greenhouse:edelmanfinancialenginesllc:4454223009",
+   "state": "posted",
+   "company": "Edelman Financial Engines, LLC",
+   "title": "Senior QA Engineer",
+   "url": "https://job-boards.greenhouse.io/edelmanfinancialenginesllc/jobs/4454223009",
+   "salary": "",
+   "resume": "profile/state/pdf/greenhouse_edelmanfinancialenginesllc_4454223009/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/edelmanfinancialenginesllc/jobs/4454223009#ds=greenhouse%3Aedelmanfinancialenginesllc%3A4454223009",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Start date month",
+     "type": "select",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 10,
+     "label": "Start date year",
+     "type": "number",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 11,
+     "label": "How did you hear about EFE and/or this role?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "What is your home state?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "What is your preferred work location (city/state)?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Do you have the unrestricted right to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 15,
+     "label": "Will you now or in the future require sponsorship for employment visa status (i.e. H-1B, EAD, OPT, TN, etc.)?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 16,
+     "label": "Are you related to anyone presently employed by Edelman Financial Engines?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Have you ever been employed by Edelman Financial Engines, Edelman Financial Services, Financial Engines, or The Mutual Fund Store?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Have you previously applied for employment with Edelman Financial Engines?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Are you subject to any non-compete or non-solicitation agreements?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Do you need any accommodations to perform the job for which you are applying?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Are you involved in any Outside Business Activities (i.e. selling nonregistered insurance products or real estate, acting as a consultant, CPA, tax preparer, second jobs, or online social networking websites used with/for such activities)?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Have you ever been involuntarily terminated or asked to resign from an employer?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "What are your compensation expectations?",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 24,
+     "label": "Please select the link below and review our Arbitration Agreement and Non-Disclosure Agreement. After reviewing the document, please select \"I Agree\" if you have read and accept the terms of the document and understand their importance and effect upon your employment and accept the same as conditions of your employment with the Company, and agree to be bound by the terms and conditions of the agreements.",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 26,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 27,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
   },
   {
    "id": "greenhouse:exiger:6253285004",
@@ -6435,6 +6688,94 @@
    ]
   },
   {
+   "id": "lever:protolabs:bbe38382-a369-46de-a7cb-88d5b51d0ad0",
+   "state": "posted",
+   "company": "Protolabs",
+   "title": "Senior Software Quality Engineer",
+   "url": "https://jobs.lever.co/protolabs/bbe38382-a369-46de-a7cb-88d5b51d0ad0/apply",
+   "salary": "$114,300 – $171,500",
+   "resume": "profile/state/pdf/lever_protolabs_bbe38382-a369-46de-a7cb-88d5b51d0ad0/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/protolabs/bbe38382-a369-46de-a7cb-88d5b51d0ad0/apply#ds=lever%3Aprotolabs%3Abbe38382-a369-46de-a7cb-88d5b51d0ad0",
+   "items": [
+    {
+     "n": 1,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Current location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "What is your expected annual base salary for this role (in USD)?",
+     "type": "text",
+     "required": false,
+     "answer": "$143,000"
+    },
+    {
+     "n": 7,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 8,
+     "label": "Race",
+     "type": "select",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 9,
+     "label": "Veteran status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    },
+    {
+     "n": 10,
+     "label": "U.S. Citizen",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Were you referred by a current employee?",
+     "type": "radio",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
    "state": "posted",
    "company": "Steerbridge",
@@ -6810,7 +7151,7 @@
    "url": "https://www.careers-page.com/thehivecareers/job/LRVV4RRR/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_LRVV4RRR/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://www.careers-page.com/thehivecareers/job/LRVV4RRR/apply#ds=manatal%3ALRVV4RRR",
    "items": [
     {
@@ -7789,6 +8130,84 @@
      "n": 15,
      "label": "Allow us to process your personal information.",
      "type": "checkbox",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "recruitee:hudsonmanpower:2840427",
+   "state": "posted",
+   "company": "Hudson Manpower",
+   "title": "QA Automation Engineer - USC/GC/GC-EAD/H4EAD",
+   "url": "https://hudsonmanpower.recruitee.com/o/qa-automation-engineer-uscgcgc-eadh4ead/c/new",
+   "salary": "",
+   "resume": "profile/state/pdf/recruitee_hudsonmanpower_2840427/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://hudsonmanpower.recruitee.com/o/qa-automation-engineer-uscgcgc-eadh4ead/c/new#ds=recruitee%3Ahudsonmanpower%3A2840427",
+   "items": [
+    {
+     "n": 1,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 2,
+     "label": "Email address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "Phone number",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 4,
+     "label": "CV or resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 5,
+     "label": "Are you a U.S. Citizen or Green Card holder? Please respond Yes or No!",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 6,
+     "label": "Are you comfortable working on W2?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 7,
+     "label": "Are you willing to work onsite?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Do you hold a Bachelor's degree in relevant field?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Do you have more than 4 years of exp?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "What is your preferred work location?",
+     "type": "multiselect",
      "required": true
     }
    ]
