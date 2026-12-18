@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T21:41:58.532Z",
+ "updated": "2026-12-18T02:29:13.448Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -486,6 +486,121 @@
      "type": "radio",
      "required": false,
      "answer": "(919) 635-5077"
+    }
+   ]
+  },
+  {
+   "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
+   "state": "posted",
+   "company": "Liveview Technologies",
+   "title": "Senior SDET I",
+   "url": "https://jobs.ashbyhq.com/liveview-technologies/b01be6b2-757b-414c-b4a4-ab5131ec7f5f/application",
+   "salary": "",
+   "resume": "profile/state/pdf/ashby_liveview-technologies_b01be6b2-757b-414c-b4a4-ab5131ec7f5f/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.ashbyhq.com/liveview-technologies/b01be6b2-757b-414c-b4a4-ab5131ec7f5f/application#ds=ashby%3Aliveview-technologies%3Ab01be6b2-757b-414c-b4a4-ab5131ec7f5f",
+   "items": [
+    {
+     "n": 1,
+     "label": "LVT is not able to provide sponsorship for this role at this time. Will you now or in the future require visa sponsorship (H-1B, TN, etc.) to work in the United States?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 2,
+     "label": "A comprehensive background check may consist of prior employment verification, professional reference checks, education confirmation and/or criminal record and credit checks. If extended a job offer, are you willing to submit to a comprehensive background check?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 3,
+     "label": "Are you a previous LVT employee?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 4,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 5,
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 6,
+     "label": "What is your preferred name?",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 7,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 8,
+     "label": "Phone Number",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "Where are you located?",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 11,
+     "label": "LinkedIn Profile",
+     "type": "url",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 12,
+     "label": "Are you related to or do you have a close personal relationship with any current employees of LVT? If yes, please specify name and relationship",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Gender",
+     "type": "radio",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 14,
+     "label": "Race",
+     "type": "radio",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 15,
+     "label": "Veteran Status",
+     "type": "radio",
+     "required": false,
+     "answer": "I am not a protected veteran"
     }
    ]
   },
@@ -2477,82 +2592,6 @@
    "items": []
   },
   {
-   "id": "greenhouse:folxhealth:5325573007",
-   "state": "posted",
-   "company": "Join the FOLX Team!",
-   "title": "Quality Assurance Engineer",
-   "url": "https://job-boards.greenhouse.io/folxhealth/jobs/5325573007",
-   "salary": "$120,000 – $135,000",
-   "resume": "profile/state/pdf/greenhouse_folxhealth_5325573007/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://job-boards.greenhouse.io/folxhealth/jobs/5325573007#ds=greenhouse%3Afolxhealth%3A5325573007",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Country",
-     "type": "select",
-     "required": true,
-     "answer": "United States +1"
-    },
-    {
-     "n": 5,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 6,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 7,
-     "label": "How would you describe your gender identity? (mark all that apply)",
-     "type": "select",
-     "required": false,
-     "answer": "Woman"
-    },
-    {
-     "n": 8,
-     "label": "Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
-     "type": "select",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 9,
-     "label": "Are you a veteran or active member of the United States Armed Forces?",
-     "type": "select",
-     "required": false,
-     "answer": "No, I am not a veteran or active member"
-    }
-   ]
-  },
-  {
    "id": "greenhouse:heartflowinc:6264304004",
    "state": "posted",
    "company": "Heartflow",
@@ -3414,6 +3453,165 @@
     },
     {
      "n": 18,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "greenhouse:navapbc:4557997009",
+   "state": "posted",
+   "company": "Nava PBC",
+   "title": "Senior Software Engineer (Test Automation)",
+   "url": "https://job-boards.greenhouse.io/navapbc/jobs/4557997009",
+   "salary": "$135,900 – $153,000",
+   "resume": "profile/state/pdf/greenhouse_navapbc_4557997009/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/navapbc/jobs/4557997009#ds=greenhouse%3Anavapbc%3A4557997009",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": false,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": false,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 8,
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 9,
+     "label": "Current Company Name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Current or Most Recent Title",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 12,
+     "label": "Will you now, or in the future, require any type of sponsorship for employment Visa Status (e.g., H-1B)?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 13,
+     "label": "What is your targeted salary compensation based on this posting?",
+     "type": "text",
+     "required": true,
+     "answer": "$144,000"
+    },
+    {
+     "n": 14,
+     "label": "What is your highest level of education completed?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Do you live in one of our approved remote work states? Alabama, Arizona, California, Colorado, Connecticut,Delaware, DC, Florida, Georgia, Illinois, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, North Carolina, New Jersey, New York, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, Texas, Tennessee, Utah, Virginia, Washington, Wisconsin",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "What state will you be working in?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Please note: This role requires you to work from the contiguous United States.",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "In the last 5 years, how many have you lived in the Continental United States? (Must be at least 3 out of the last 5 years)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Do you have any active non-competes or restrictive covenants that may hinder us from hiring you?",
+     "type": "select",
+     "required": false
+    },
+    {
+     "n": 20,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 21,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 22,
      "label": "Veteran Status",
      "type": "select",
      "required": false,
@@ -6237,6 +6435,108 @@
    ]
   },
   {
+   "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
+   "state": "posted",
+   "company": "Steerbridge",
+   "title": "Quality Assurance Lead",
+   "url": "https://jobs.lever.co/steerbridge/8bda27af-15b7-4cf4-8478-b2e64412b3e4/apply",
+   "salary": "$140,000 – $160,000",
+   "resume": "profile/state/pdf/lever_steerbridge_8bda27af-15b7-4cf4-8478-b2e64412b3e4/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/steerbridge/8bda27af-15b7-4cf4-8478-b2e64412b3e4/apply#ds=lever%3Asteerbridge%3A8bda27af-15b7-4cf4-8478-b2e64412b3e4",
+   "items": [
+    {
+     "n": 1,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Current location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 7,
+     "label": "Are you a US Citizen (Citizenship required for clearance purposes)?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 8,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 9,
+     "label": "Race",
+     "type": "select",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 10,
+     "label": "Veteran status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    },
+    {
+     "n": 11,
+     "label": "Disability status",
+     "type": "select",
+     "required": false,
+     "answer": "No, I do not have a disability and have not had one in the past"
+    },
+    {
+     "n": 12,
+     "label": "Name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Date",
+     "type": "text",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
    "state": "posted",
    "company": "Veeva",
@@ -6510,7 +6810,7 @@
    "url": "https://www.careers-page.com/thehivecareers/job/LRVV4RRR/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_LRVV4RRR/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.careers-page.com/thehivecareers/job/LRVV4RRR/apply#ds=manatal%3ALRVV4RRR",
    "items": [
     {
@@ -6662,6 +6962,179 @@
    "auto": false,
    "go": "https://www.paycomonline.net/v4/ats/web.php/portal/d3bcd6715ff204ebccc0fa9029dd8f03/jobs/110384#ds=paycom%3Ad3bcd6715ff204ebccc0fa9029dd8f03%3A110384",
    "items": []
+  },
+  {
+   "id": "paylocity:561da00c-10c7-4510-9e48-e8a9e45ccd81:4739137",
+   "state": "posted",
+   "company": "The AME Group",
+   "title": "Software Tester",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4739137",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_561da00c-10c7-4510-9e48-e8a9e45ccd81_4739137/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4739137#ds=paylocity%3A561da00c-10c7-4510-9e48-e8a9e45ccd81%3A4739137",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload your resume and we'll automatically fill out your application",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 6,
+     "label": "Email Address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 7,
+     "label": "Mobile Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 8,
+     "label": "Home Phone Number",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 9,
+     "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Country",
+     "type": "text",
+     "required": true,
+     "answer": "United States"
+    },
+    {
+     "n": 11,
+     "label": "Address Line 1",
+     "type": "select",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 12,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 13,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "State",
+     "type": "text",
+     "required": true,
+     "answer": "NC"
+    },
+    {
+     "n": 15,
+     "label": "Zip Code",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 16,
+     "label": "Available to Start",
+     "type": "text",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 17,
+     "label": "Desired Salary Type",
+     "type": "select",
+     "required": false,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 18,
+     "label": "Salary Range",
+     "type": "text",
+     "required": false,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 19,
+     "label": "Fill out application with my resume",
+     "type": "checkbox",
+     "required": false
+    },
+    {
+     "n": 20,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Country - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "County - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "State - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "Zip Code - Address line 2",
+     "type": "text",
+     "required": true
+    }
+   ]
   },
   {
    "id": "paylocity:8c979b27-3757-402f-9e7d-2975f2e123b6:4548513",
@@ -8165,54 +8638,6 @@
    ]
   },
   {
-   "id": "workable:vouched:9E23E1830B",
-   "state": "posted",
-   "company": "Vouched",
-   "title": "Senior QA/SDET",
-   "url": "https://apply.workable.com/vouched/j/9E23E1830B/apply/",
-   "salary": "$180,000 – $210,000",
-   "resume": "profile/state/pdf/workable_vouched_9E23E1830B/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/vouched/j/9E23E1830B/apply/#ds=workable%3Avouched%3A9E23E1830B",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
    "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
    "state": "posted",
    "company": "Accenture",
@@ -8330,6 +8755,18 @@
    "resume": "profile/state/pdf/workday_gohealthuc_wd12_myworkdayjobs_com_job_Remote_Quality-Engineer_JR112650/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://gohealthuc.wd12.myworkdayjobs.com/external/job/Remote/Quality-Engineer_JR112650-1#ds=workday%3Agohealthuc.wd12.myworkdayjobs.com%2Fjob%2FRemote%2FQuality-Engineer_JR112650",
+   "items": []
+  },
+  {
+   "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
+   "state": "posted",
+   "company": "US132 Guidehouse Digital, LLC",
+   "title": "Manual Tester",
+   "url": "https://guidehouse.wd1.myworkdayjobs.com/external/job/US---Remote-Any-location/Manual-Tester_47083",
+   "salary": "$70,000 – $116,000",
+   "resume": "profile/state/pdf/workday_guidehouse_wd1_myworkdayjobs_com_job_US---Remote-Any-location_Manual-Tester_47083/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://guidehouse.wd1.myworkdayjobs.com/external/job/US---Remote-Any-location/Manual-Tester_47083#ds=workday%3Aguidehouse.wd1.myworkdayjobs.com%2Fjob%2FUS---Remote-Any-location%2FManual-Tester_47083",
    "items": []
   },
   {
