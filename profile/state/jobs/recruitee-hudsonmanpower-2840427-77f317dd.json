@@ -1,6 +1,6 @@
 {
  "id": "recruitee:hudsonmanpower:2840427",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "recruitee:hudsonmanpower:2840427",
   "ats": "recruitee",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T14:20:19.405Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T14:24:02.497Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Software QA automation with Selenium Java, ETL, API; matches her skills.",
   "at": "2026-12-18T14:20:19.405Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/recruitee_hudsonmanpower_2840427/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Prioritized regression suites by business risk and planned t...\" repeats the phrase \"for each release\"; replace this bullet with one that shows a key posting requirement not covered yet: Test planning and estimation (key words, natural wording allowed: QA test plan development), described as real QA work in your own words",
+   "posting items not shown: Test planning and estimation"
+  ]
  }
 }

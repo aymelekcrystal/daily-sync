@@ -1,6 +1,6 @@
 {
  "id": "lever:protolabs:bbe38382-a369-46de-a7cb-88d5b51d0ad0",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:protolabs:bbe38382-a369-46de-a7cb-88d5b51d0ad0",
   "ats": "lever",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T14:20:19.405Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T14:25:02.248Z",
+   "note": "9 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Senior software QA automation, 7+ years, API/UI, CI; she matches.",
   "at": "2026-12-18T14:20:19.405Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_protolabs_bbe38382-a369-46de-a7cb-88d5b51d0ad0/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"and service level integration testing\"), say it in her own words",
+   "must have tools not in a Pendo bullet: GitHub Actions"
+  ]
  }
 }

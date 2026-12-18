@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:edelmanfinancialenginesllc:4454223009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:edelmanfinancialenginesllc:4454223009",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T14:20:19.405Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T14:23:38.324Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Software QA/SDET with API, Java, SQL, CI/CD; matches her skills.",
   "at": "2026-12-18T14:20:19.405Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_edelmanfinancialenginesllc_4454223009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }
