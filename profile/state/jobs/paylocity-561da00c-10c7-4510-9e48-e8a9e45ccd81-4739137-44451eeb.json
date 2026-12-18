@@ -1,6 +1,6 @@
 {
  "id": "paylocity:561da00c-10c7-4510-9e48-e8a9e45ccd81:4739137",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:561da00c-10c7-4510-9e48-e8a9e45ccd81:4739137",
   "ats": "paylocity",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T02:24:17.266Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Software tester role, hybrid in Indiana; she can relocate; no blocking requirement.",
   "at": "2026-12-18T02:20:31.982Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_561da00c-10c7-4510-9e48-e8a9e45ccd81_4739137/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

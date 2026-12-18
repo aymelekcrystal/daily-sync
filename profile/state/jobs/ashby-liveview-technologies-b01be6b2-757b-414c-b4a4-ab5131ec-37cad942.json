@@ -1,6 +1,6 @@
 {
  "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T02:25:16.440Z",
+   "note": "9 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Hands-on software SDET with Playwright, API, CI/CD; 5+ years matches her skills.",
   "at": "2026-12-18T02:20:31.982Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_liveview-technologies_b01be6b2-757b-414c-b4a4-ab5131ec7f5f/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Test an AI symptom intake assistant by writing prompt cases ...\" does not relate to the posting",
+   "Allstate: \"Added AI driven self healing locator fallbacks to the shared...\" does not relate to the posting",
+   "summary reads like a cover letter (\"I\")"
+  ]
  }
 }

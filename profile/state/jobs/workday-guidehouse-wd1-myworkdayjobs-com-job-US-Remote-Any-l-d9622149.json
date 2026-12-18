@@ -1,6 +1,6 @@
 {
  "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T02:24:24.293Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,13 @@
   "at": "2026-12-18T02:20:31.982Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_guidehouse_wd1_myworkdayjobs_com_job_US---Remote-Any-location_Manual-Tester_47083/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote REST Assured and Karate tests for policy and claims se...\" does not relate to the posting"
+  ]
  }
 }

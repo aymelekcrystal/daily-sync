@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:navapbc:4557997009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:navapbc:4557997009",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T02:24:02.819Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Hands-on senior test automation, 8 years, JavaScript, Playwright; matches her skills",
   "at": "2026-12-18T02:20:31.982Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_navapbc_4557997009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

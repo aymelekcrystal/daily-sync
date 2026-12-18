@@ -1,6 +1,6 @@
 {
  "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
   "ats": "lever",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-18T02:20:31.982Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-18T02:25:06.120Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Software QA lead for a product, 7+ years; clearance only needs to be obtainable.",
   "at": "2026-12-18T02:20:31.982Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_steerbridge_8bda27af-15b7-4cf4-8478-b2e64412b3e4/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Validated cross team flows between quote, billing and claims...\" does not relate to the posting",
+   "Allstate: \"Drafted reusable browser test scripts for frequently run quo...\" does not relate to the posting",
+   "summary copies words from the posting (\"7 years of experience in\"), say it in her own words"
+  ]
  }
 }
