@@ -1,6 +1,6 @@
 {
  "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:liveview-technologies:b01be6b2-757b-414c-b4a4-ab5131ec7f5f",
   "ats": "ashby",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-18T02:25:18.102Z",
    "note": "15 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-18T02:25:58.241Z"
   }
  ],
  "fit": {
@@ -316,5 +320,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797560757.463109"
  }
 }

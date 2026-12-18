@@ -1,6 +1,6 @@
 {
  "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:guidehouse.wd1.myworkdayjobs.com/job/US---Remote-Any-location/Manual-Tester_47083",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-18T02:25:18.102Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-18T02:26:00.734Z"
   }
  ],
  "fit": {
@@ -60,5 +64,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797560760.363379"
  }
 }
