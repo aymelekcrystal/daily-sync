@@ -1,6 +1,6 @@
 {
  "id": "recruitee:hudsonmanpower:2840427",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "recruitee:hudsonmanpower:2840427",
   "ats": "recruitee",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-18T14:25:03.865Z",
    "note": "10 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-18T14:25:46.430Z"
   }
  ],
  "fit": {
@@ -291,5 +295,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797603945.812739"
  }
 }
