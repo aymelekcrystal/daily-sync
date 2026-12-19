@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:jobsforhumanity:744000167904294",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "smartrecruiters:jobsforhumanity:744000167904294",
   "ats": "smartrecruiters",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-19T02:24:54.168Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-19T02:25:44.308Z"
   }
  ],
  "fit": {
@@ -60,5 +64,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797647144.146299"
  }
 }
