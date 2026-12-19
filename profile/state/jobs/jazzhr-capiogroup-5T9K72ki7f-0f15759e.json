@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:capiogroup:5T9K72ki7f",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:capiogroup:5T9K72ki7f",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-19T02:24:17.102Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-19T02:24:54.168Z",
+   "note": "21 questions"
   }
  ],
  "fit": {
@@ -46,6 +51,318 @@
   "problems": [
    "Teladoc: \"Design controlled test sets for identity resolution and reco...\" copies words from the posting (\"identity resolution and record linkage\"), describe the same work in your own words",
    "summary does not reflect what the posting asks for, bring in: SQL, SQL-based unit tests, end-to-end testing, test cases"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://capiogroup.applytojob.com/apply/5T9K72ki7f/TesterQA-Lead",
+  "fieldsHash": "d469bdc6206f6bf8",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Who referred you to this position? Enter their first and last name here.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Desired salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Earliest start date?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "How many years of experience do you have in maintaining proactive and responsive stakeholder communication, promptly answer Microsoft Teams messages, provide clear status updates, and collaborate in real time during validation cycles rather than working in isolation?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "How many years of demonstrated hands-on experience do you have in validating Role-Based Access Controls (RBAC) across distinct user groups using service accounts to verify permissions, least-privilege researcher views, denied cross-provider access, enterprise Single Sign-On (SSO)/deprovisioning, and expired authorizations?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "How many years of demonstrated hands-on experience do you have in writing SQL to develop and execute unit tests for newly created Snowflake tables and views, ensuring uninterrupted data pipeline execution, data integrity, and completeness across millions of records without undetected data loss or duplication?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "How many years of proven ability to do you have in building and maintaining comprehensive testing runbooks that log pass/fail results and document all test scenarios, specifically covering schema changes, new data additions, automated resolutions, and CI/CD pipeline validations?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "How many years of demonstrated hands-on experience do you have in executing controlled test sets, including three-record transitive chains, misleading bridge records, identifier conflicts, false merges/splits, dirty/unnormalized inputs, and blind holdouts, to verify precision, recall, and explainability evidence?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "How many years of proven ability to do you have in performing fault-injection, restart, and recovery validation, including executing interruption/retry tests mid-run and witnessing backup/restore drills from approved recovery points?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "How many years of demonstrated experience do you have in verifying that researcher workflows function with Generative AI (GenAI) disabled, confirming policy-compliant AI/ML data handling, and testing batch/file/HTTP API schemas and error handling independently of vendor tooling?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "How many years of demonstrated experience do you have in performing accessibility testing (WCAG/Section 508) of user-facing stewardship and administrative interfaces using keyboard-only navigation and assistive technologies, including screen readers, logging defects, and verifying remediation before cutover?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "Are you comfortable providing client/user end reference contact information for each applicable project meeting the requirements upon request in the qualification form? In addition, you must be able to submit completed reference forms when requested. Each reference form must be signed by the referenced individual. The reference contact must be a representative of the company for which the project was developed and must have served in a management or supervisory role.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Desired salary",
+    "required": true,
+    "answer": "$125,000",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Earliest start date?",
+    "required": true,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "How many years of experience do you have in maintaining proactive and responsive stakeholder communication, promptly answer Microsoft Teams messages, provide clear status updates, and collaborate in real time during validation cycles rather than working in isolation?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "How many years of demonstrated hands-on experience do you have in validating Role-Based Access Controls (RBAC) across distinct user groups using service accounts to verify permissions, least-privilege researcher views, denied cross-provider access, enterprise Single Sign-On (SSO)/deprovisioning, and expired authorizations?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "How many years of proven ability to do you have in building and maintaining comprehensive testing runbooks that log pass/fail results and document all test scenarios, specifically covering schema changes, new data additions, automated resolutions, and CI/CD pipeline validations?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "How many years of demonstrated hands-on experience do you have in executing controlled test sets, including three-record transitive chains, misleading bridge records, identifier conflicts, false merges/splits, dirty/unnormalized inputs, and blind holdouts, to verify precision, recall, and explainability evidence?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "text",
+    "label": "How many years of proven ability to do you have in performing fault-injection, restart, and recovery validation, including executing interruption/retry tests mid-run and witnessing backup/restore drills from approved recovery points?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "text",
+    "label": "How many years of demonstrated experience do you have in verifying that researcher workflows function with Generative AI (GenAI) disabled, confirming policy-compliant AI/ML data handling, and testing batch/file/HTTP API schemas and error handling independently of vendor tooling?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "text",
+    "label": "How many years of demonstrated experience do you have in performing accessibility testing (WCAG/Section 508) of user-facing stewardship and administrative interfaces using keyboard-only navigation and assistive technologies, including screen readers, logging defects, and verifying remediation before cutover?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "select",
+    "label": "Are you comfortable providing client/user end reference contact information for each applicable project meeting the requirements upon request in the qualification form? In addition, you must be able to submit completed reference forms when requested. Each reference form must be signed by the referenced individual. The reference contact must be a representative of the company for which the project was developed and must have served in a management or supervisory role.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "text",
+    "label": "How many years of demonstrated hands-on experience do you have in writing SQL to develop and execute unit tests for newly created Snowflake tables and views, ensuring uninterrupted data pipeline execution, data integrity, and completeness across millions of records without undetected data loss or duplication?",
+    "required": true,
+    "need": "required, not filled"
+   }
   ]
  }
 }

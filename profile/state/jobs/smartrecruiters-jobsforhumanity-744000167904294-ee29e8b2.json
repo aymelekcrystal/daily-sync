@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:jobsforhumanity:744000167904294",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:jobsforhumanity:744000167904294",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-19T02:24:23.758Z",
    "note": "7 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-19T02:24:54.168Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -47,5 +52,13 @@
    "Teladoc: \"Conduct manual and automate testing of telehealth scheduling...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated testing (key words, natural wording allowed: manual and automated testing), described as real QA work in your own words",
    "posting items not shown: Manual and automated testing"
   ]
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/JobsForHumanity/publication/e56987a7-dc19-4e6b-858f-04de37e564f8?dcr_ci=JobsForHumanity",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

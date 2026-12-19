@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:99356734992",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:99356734992",
   "ats": "talentbrew",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-19T02:24:26.911Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-19T02:24:54.168Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Pendo: \"Validated analytics event data with SQL queries against the ...\" \"sql\" already appears in two other bullets",
    "summary copies words from the posting (\"queries for test data validation\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "talentbrew",
+  "url": "https://careers.unitedhealthgroup.com/job/hartford/associate-quality-analyst-remote-nationwide-or-hybrid-in-mn/34088/99356734992",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

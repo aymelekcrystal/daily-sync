@@ -1,6 +1,6 @@
 {
  "id": "workday:mckesson.wd3.myworkdayjobs.com/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:mckesson.wd3.myworkdayjobs.com/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-19T02:24:52.621Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-19T02:24:54.168Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -44,5 +49,13 @@
   "fastPath": false,
   "checksPassed": true,
   "problems": []
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://mckesson.wd3.myworkdayjobs.com/external_careers/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
