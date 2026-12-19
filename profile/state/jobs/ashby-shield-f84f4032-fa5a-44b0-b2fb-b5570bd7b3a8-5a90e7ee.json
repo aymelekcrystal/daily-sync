@@ -1,6 +1,6 @@
 {
  "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
   "ats": "ashby",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-16T14:32:53.019Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-19T02:25:46.163Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -391,11 +396,13 @@
     "answer": "I am not a protected veteran",
     "standard": true
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797431571.542529"
+  "ts": "1797431571.542529",
+  "removed": true
  },
- "checkedAt": "2026-12-18T02:26:02.747Z"
+ "checkedAt": "2026-12-19T02:25:46.163Z"
 }

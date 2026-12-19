@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:navapbc:4557997009",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:navapbc:4557997009",
   "ats": "greenhouse",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-18T02:25:58.976Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-19T02:25:46.163Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -775,10 +780,13 @@
     "answer": "I am not a protected veteran",
     "standard": true
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797560758.284919"
- }
+  "ts": "1797560758.284919",
+  "removed": true
+ },
+ "checkedAt": "2026-12-19T02:25:46.163Z"
 }
