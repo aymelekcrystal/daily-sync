@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:careers.unitedhealthgroup.com:99356734992",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "talentbrew:careers.unitedhealthgroup.com:99356734992",
   "ats": "talentbrew",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-19T02:24:26.911Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Software QA automation with AI, SQL, Selenium; remote nationwide; matches her skills.",
   "at": "2026-12-19T02:20:19.037Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_99356734992/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Designed AI assisted test drafts from policy and claims requ...\" does not relate to the posting",
+   "Pendo: \"Validated analytics event data with SQL queries against the ...\" \"sql\" already appears in two other bullets",
+   "summary copies words from the posting (\"queries for test data validation\"), say it in her own words"
+  ]
  }
 }

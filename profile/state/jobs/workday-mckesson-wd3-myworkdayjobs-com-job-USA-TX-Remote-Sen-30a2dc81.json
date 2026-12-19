@@ -1,6 +1,6 @@
 {
  "id": "workday:mckesson.wd3.myworkdayjobs.com/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:mckesson.wd3.myworkdayjobs.com/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-19T02:24:52.621Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,11 @@
   "why": "Senior test automation with Karate, Cucumber, Selenium, Playwright; matches skills",
   "at": "2026-12-19T02:20:19.037Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_mckesson_wd3_myworkdayjobs_com_job_USA-TX-Remote_Senior-Quality-Automation-Engineer_JR0159111/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

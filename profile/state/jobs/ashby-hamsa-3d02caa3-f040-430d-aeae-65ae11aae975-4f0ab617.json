@@ -1,6 +1,6 @@
 {
  "id": "ashby:hamsa:3d02caa3-f040-430d-aeae-65ae11aae975",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:hamsa:3d02caa3-f040-430d-aeae-65ae11aae975",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-19T02:24:00.194Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,11 @@
   "at": "2026-12-19T02:20:19.037Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_hamsa_3d02caa3-f040-430d-aeae-65ae11aae975/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

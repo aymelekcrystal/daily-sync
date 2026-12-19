@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:capiogroup:5T9K72ki7f",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:capiogroup:5T9K72ki7f",
   "ats": "jazzhr",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-19T02:24:17.102Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Remote data/software QA lead with SQL, API, automation",
   "at": "2026-12-19T02:20:19.037Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_capiogroup_5T9K72ki7f/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Design controlled test sets for identity resolution and reco...\" copies words from the posting (\"identity resolution and record linkage\"), describe the same work in your own words",
+   "summary does not reflect what the posting asks for, bring in: SQL, SQL-based unit tests, end-to-end testing, test cases"
+  ]
  }
 }

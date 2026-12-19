@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:jobsforhumanity:744000167904294",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:jobsforhumanity:744000167904294",
   "ats": "smartrecruiters",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-19T02:24:23.758Z",
+   "note": "7 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Remote software test engineer, general software testing",
   "at": "2026-12-19T02:20:19.037Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/smartrecruiters_jobsforhumanity_744000167904294/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Conduct manual and automate testing of telehealth scheduling...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated testing (key words, natural wording allowed: manual and automated testing), described as real QA work in your own words",
+   "posting items not shown: Manual and automated testing"
+  ]
  }
 }
