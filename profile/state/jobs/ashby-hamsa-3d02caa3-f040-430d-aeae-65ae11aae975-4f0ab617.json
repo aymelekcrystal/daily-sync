@@ -1,0 +1,38 @@
+{
+ "id": "ashby:hamsa:3d02caa3-f040-430d-aeae-65ae11aae975",
+ "state": "picked",
+ "job": {
+  "id": "ashby:hamsa:3d02caa3-f040-430d-aeae-65ae11aae975",
+  "ats": "ashby",
+  "board": "ashby/hamsa",
+  "title": "Senior QA Engineer  - AI and Automation",
+  "company": "Hamsa",
+  "location": "United States",
+  "url": "https://jobs.ashbyhq.com/hamsa/3d02caa3-f040-430d-aeae-65ae11aae975",
+  "posted": "2026-12-18T13:20:11+00:00",
+  "first_seen": "2026-12-18T15:15:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Hamsa is building the operating system for global finance. Through our AI-enabled Unified Ledger, we connect the world's largest financial institutions while solving critical challenges in interoperability, privacy, and speed. We're scaling rapidly and reshaping how the world's financial system operates. Backed by top-tier investors, our global team operates across the US, APAC, EU, and LATAM.\n## About the role\nQA team at Hamsa helps build and validate the testing agents that work alongside us: they analyze a requirement against the code and real data, plan the tests, build and run the suites, and triage what fails. We measure whether each agent's work is correct before we trust it, and keep improving them release after release. People own the judgement: what to test, whether a finding is real, and what ships.\nYou'll join this team as a hands-on Senior QA Engineer . You'll test our trading and reconciliation platform, and you'll build and improve the AI agents, skills and tooling that do the testing with you. Releases come every few days, the stakes are high, and you'll have a lot of ownership from day one.\n## What you'll do\n• Analyze requirements for trading, pricing, settlement and reconciliation features. Find the gaps, edge cases and open questions before code is written.\n• Use AI agents to turn requirements into test plans and automated test suites, then review, correct and extend what they produce.\n• Build and improve the agent toolkit: skills, commands, prompts and rules for requirement analysis, test generation, failure triage and bug reporting.\n• Build and maintain AI-assisted automated tests in Python, Java and JavaScript across APIs, databases, file-based integrations, event streams and the web portal. Agents draft and run them; you make sure they test the right thing.\n• Bring performance and load testing into the AI-driven test process. Use agents to generate load scenarios and analyze the results, so each release is measured, not guessed.\n• Verify end to end with AI-built scenarios: trade files in, positions and balances updated, breaks raised and resolved, reports out. Prove each result with data, not with the agent's word.\n• Own the release from scope to sign-off. Use AI to work smarter and faster, and deliver quality on a short cycle.\n## What you'll bring\n• Senior-level experience in software testing or test automation. You've owned the test strategy for a complex system, not just run test cases, and you have a strong QA mindset: you look for what can break, not just what works.\n• Background in financial services, ideally trading, brokerage, funds, pricing, clearing or settlement. You know what a trade, a position, a NAV and a settlement date mean, and why they have to reconcile.\n• Hands-on use of AI in your daily engineering work: AI coding assistants such as Claude Code or Cursor, agents, and prompt and skill writing. You've used AI to analyze requirements, write tests or speed up a build, not just to answer questions.\n• Experience with an AI-driven software development life cycle, where agents take part in planning, building, testing and reviewing, and people own the judgement.\n• Strong code-reading skills in Java, Python and JavaScript. You can read product code to understand a behavior, review test code written by people or AI, and judge whether it is correct, maintainable and actually tests what it claims.\n• Solid SQL and comfort with relational databases (PostgreSQL preferred), REST APIs, and messaging such as Kafka.\n• A fast learner. You can pick up a new domain, codebase or tool in days.\n• High ownership and independence. You work with minimal supervision, set your own priorities, deliver results and communicate them clearly.\n• Comfort with pressure. You stay accurate when release cycles are very short and the stakes are high.\n• Curiosity. You try new tools and technologies, and keep the ones that prove their worth.\n• Expert in test planning and design, with a high standard for clean, meaningful test cases.\n• A solid understanding of Git workflows (branching, merging, pull requests, hotfixes) and the standard software release life cycle, from development through QA, staging and production.\n## Nice to have\n• Experience with mutual fund or securities industry processing\n• Experience building with the Claude Agent SDK, MCP servers or similar agent frameworks.\n• Experience setting up evaluations for AI output, measuring whether an agent's work is correct before you trust it.\n## What We Offer\n• Collaborative and inclusive work culture where your contributions make an impact.\n• Fully remote work, with occasional travel for team meetings or events.\n• Unlimited Vacation Policy.\n• Equity.\n• Access to shared cost medical benefits, including 99-100% employer sponsored dental and vision plans for employees.\n• 401(k).\nThe salary range for this role is $130 000 - 160 000 per year, depending on experience and skills.\nHamsa is an equal opportunity employer committed to building a fair, inclusive workplace where diverse perspectives strengthen our mission. Hamsa welcomes applications from all qualified candidates and does not discriminate based on race, color, religion, sex, national origin, age, disability, or any other protected characteristic.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-19T02:20:19.037Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires financial services background; 'ideally' is soft, but she lacks it (\"Background in financial services, ideally trading, brokerage, funds, pricing, clearing or settlement.\")",
+  "at": "2026-12-19T02:20:19.037Z",
+  "v": 2,
+  "unsure": true
+ }
+}

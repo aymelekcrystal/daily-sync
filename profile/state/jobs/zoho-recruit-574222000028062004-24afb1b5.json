@@ -1,0 +1,42 @@
+{
+ "id": "zoho_recruit:574222000028062004",
+ "state": "skipped",
+ "job": {
+  "id": "zoho_recruit:574222000028062004",
+  "ats": "zoho_recruit",
+  "board": "zoho_recruit/Workiy",
+  "title": "QA Analyst",
+  "company": "Workiy",
+  "location": "",
+  "url": "https://workiy.zohorecruit.com/jobs/Careers/574222000028062004",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "first_seen": "2026-12-18T15:45:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Remote US (confirmed from the description)",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "This is a remote position.\nProject Description\nSeeking an experienced Senior Quality Assurance (QA) Analyst with Salesforce Health Cloud experience to support the Department of Social Development's Digital Transformation initiative.\nThe department uses Salesforce technology to manage applications for social services, assess client needs, create and monitor client care plans, and track progress against outcomes.\nThe QA Analyst will play a leadership role in ensuring the quality, stability, and reliability of Salesforce applications. Responsibilities include developing and executing manual and automated test cases, managing defects, validating integrations, testing data integrity, and reviewing business and technical requirements to identify potential defects early in the development lifecycle.\nThe successful candidate will collaborate with development, business, and support teams to establish QA best practices and deliver reliable Salesforce Health Cloud solutions.\nResponsibilities\n• Develop, maintain, and execute manual and automated test plans and test cases.\n• Perform functional, regression, integration, performance, cross-browser, and cross-platform testing.\n• Test Salesforce Health Cloud features, functionalities, workflows, and case management processes.\n• Validate Salesforce CRM data integrity, data quality, and complex data objects.\n• Perform end-to-end integration testing between Salesforce CRM and external systems.\n• Test Salesforce access controls, permissions, roles, and security models.\n• Participate in data migration testing and validate data accuracy.\n• Test Salesforce OmniStudio components, including FlexCards, OmniScripts, DataRaptors, and Integration Procedures.\n• Identify, document, track, and manage defects through resolution.\n• Review business requirements, technical specifications, and system documentation.\n• Develop QA strategies, test plans, QA procedures, and status reports.\n• Maintain test case repositories and defect tracking documentation.\n• Support User Acceptance Testing (UAT).\n• Collaborate with developers, business analysts, and project stakeholders.\n• Provide QA guidance and knowledge transfer to other testing team members.\nRequirements\nMandatory Requirements\n• University degree in Computer Science, Business Administration, or related discipline, or recognized IT college certification. Equivalent education and experience may be considered.\n• 10 years of testing experience writing and executing test cases across functional, non-functional, cross-browser/platform, performance, connectivity, integration, regression, and behaviour-driven automation testing.\n• Minimum 2 years of experience executing test plans and test cases for Salesforce Health Cloud features.\n• Recognized Salesforce Administrator Certification.\n• Demonstrated testing experience in healthcare or human services businesses.\n• 5 years of experience creating and owning QA reports, QA strategy documents, and extensive test plans.\n• Excellent written and verbal English communication skills.\nPreferred / Scored Requirements\n• Developing and executing QA Test Plans for SaaS/PaaS solutions 1 project reference\n• Testing tools such as Azure DevOps, Zephyr, and Selenium - 4 years\n• Manual and regression testing in Agile/Scrum environments - 4 years\n• Data integrity and data quality testing for complex CRM data objects - 5+ years\n• Salesforce OmniStudio – FlexCards, OmniScripts, DataRaptors, Integration Procedures, Expression Sets, Decision Metrics - 3+ years\n• Complex Case Management and workflow automation within Salesforce Service Cloud and Health Cloud - 5+ years\n• Data migration testing, test planning, execution, and data validation - 5+ years\n• Salesforce access and security model testing - 3+ years\n• Salesforce features, functionalities, and best practices - 5+ years\n• End-to-end integration testing between CRM and external systems - 5+ years",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-19T02:20:19.037Z",
+   "note": "does not fit your background: Salesforce platform testing required, plus Salesforce certification (\"Minimum 2 years of e"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Salesforce platform testing required, plus Salesforce certification (\"Minimum 2 years of experience executing test plans and test cases for Salesforce Health Cloud features.\")",
+  "at": "2026-12-19T02:20:19.037Z",
+  "v": 2
+ }
+}

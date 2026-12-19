@@ -1,0 +1,42 @@
+{
+ "id": "eightfold:29322",
+ "state": "skipped",
+ "job": {
+  "id": "eightfold:29322",
+  "ats": "eightfold",
+  "board": "eightfold/Lockheed Martin",
+  "title": "Systems Integration/Test Engineer Sr - E3",
+  "company": "Lockheed Martin",
+  "location": "Grand Prairie, TX, US",
+  "url": "https://lockheedmartin.eightfold.ai/careers/job/996478310778",
+  "posted": "2026-12-17T19:40:42+00:00",
+  "first_seen": "2026-12-18T15:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Grand Prairie, TX, US",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Standard Job Description\nStandard Job Description\nLockheed Martin is a global security and aerospace company that employs approximately 114,000 people worldwide and is principally engaged in the research, design, development, manufacture, integration, and sustainment of advanced technology systems, products, and services. Lockheed Martin Missiles and Fire Control (MFC) is one of four Lockheed Martin business areas.\nWe are seeking an experienced Automatic Test Equipment Engineer located in Grand Prairie, TX to design, develop, and support Automated Test Equipment (ATE) and Test Program Sets (TPS) for our Strigo product center. This role focuses on creating robust test solutions that ensure product performance, reliability, and producibility from development through production and sustainment.\nKey Responsibilities:\n• Design, develop, integrate, and validate Automated Test Equipment (ATE) hardware and software for Strigo sensor products.\n• Develop, debug, and maintain Test Program Sets (TPS), including test executives, instrument drivers, and measurement algorithms.\n• Translate system, subsystem, and component requirements into comprehensive test strategies, acceptance test procedures, and production test solutions.\n• Select, configure, and integrate commercial and custom instrumentation (e.g., oscilloscopes, spectrum analyzers, power supplies, RF sources, switching matrices, data acquisition systems).\n• Create and maintain test software using industry-standard environments (LabVIEW, TestStand, C/C++, Python, Matlab, or equivalent).\n• Support production test operations, including troubleshooting test failures, root-cause analysis, yield improvement, and process optimization.\n• Interface with design engineering, manufacturing, quality, and systems engineering teams to ensure testability is designed into products.\n• Generate and maintain technical documentation (test plans, procedures, TPS documentation, hardware/software configuration baselines).\n• Participate in design reviews, test readiness reviews, and failure review boards.\n• Ensure compliance with applicable military standards, quality systems, and configuration management processes.\n## Basic Qualifications\n• Bachelor’s degree in Electrical Engineering, Computer Engineering, RF/Microwave Engineering, Physics, or a related STEM field or a closely related field (or equivalent practical experience)\n• At least three (3) years of experience with developing and supporting Automated Test Equipment (ATE)\n• Experience developing and debugging test software (LabVIEW, TestStand, C#, C++, Python, or MATLAB)\n• Experience developing test system requirements\n• Experience designing electrical hardware interconnects and schematics for test fixtures and harness\n• Active SECRET clearance or the ability to obtain SECRET clearance\n## Desired Skills\n• Certified LabVIEW Developer or Architect\n• Experience with RF testing and test system design\n• Experience designing ATE and Interface Test Adapters (ITAs) utilizing mass interconnects (e.g., Virginia Panel, MAC Panel)\n• Experience developing and debugging Matlab software\n• Familiarity with NI PXI Products\n• Experience with version control (Git) or structured software development practice\n• Experience with Agentic Coding for ATE\n• Experience with Zuken and other electrical and electronics design tools\n• Ability to travel up to 25% for this role\nPay Information\nFull-Time Salary Range: $85300.00 - $158300.00\nAt Lockheed Martin, we know mission success starts with taking care of our people. Our Total Rewards program is designed to attract top talent, support your well-being, and help you grow—both professionally and personally.\nThe salary range for this position is as listed on the requisition. Please note that the salary information listed is a general guideline only. Lockheed Martin considers factors such as (but not limited to) scope and responsibilities of the position, candidate's work experience, education/ training, key skills as well as market(work location) and business considerations when extending an offer.\nBenefits offered: Medical, Dental, Vision, Flexible work arrangements and schedules (e.g., 4x10), 401(k) match, Paid time off, Holidays, Parental Leave, EAP, Flexible Spending Accounts, Education Assistance, Life Insurance, Short-Term Disability, and Long-Term Disability.\n• Annual short-term and/or long-term incentive compensation programs may be offered depending on the position. Payments under these annual programs are not guaranteed and can vary from year to year and are tied to a range of performance metrics.\n• For (Washington state applicants only) Non-represented full-time employees: accrue at least 10 hours per month of Paid Time Off (PTO) to be used for incidental absences and other reasons; receive at least 90 hours for holidays. Represented full time employees accrue 6.67 hours of Vacation per month; accrue up to 52 hours of sick leave annually; receive at least 96 hours for holidays. PTO, Vacation, sick leave, and holiday hours are prorated based on start date during the calendar year.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-19T02:20:19.037Z",
+   "note": "does not fit your background: Automated Test Equipment hardware engineering, electrical hardware design. (\"Active SECRET"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Automated Test Equipment hardware engineering, electrical hardware design. (\"Active SECRET clearance or the ability to obtain SECRET clearance\")",
+  "at": "2026-12-19T02:20:19.037Z",
+  "v": 2
+ }
+}

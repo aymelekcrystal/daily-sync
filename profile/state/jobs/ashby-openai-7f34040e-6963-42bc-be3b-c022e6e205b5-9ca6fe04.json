@@ -1,0 +1,42 @@
+{
+ "id": "ashby:openai:7f34040e-6963-42bc-be3b-c022e6e205b5",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:openai:7f34040e-6963-42bc-be3b-c022e6e205b5",
+  "ats": "ashby",
+  "board": "ashby/openai",
+  "title": "Sustaining Test Engineer",
+  "company": "Openai",
+  "location": "San Francisco",
+  "url": "https://jobs.ashbyhq.com/openai/7f34040e-6963-42bc-be3b-c022e6e205b5",
+  "posted": "2026-12-18T23:04:24+00:00",
+  "first_seen": "2026-12-18T23:15:01+00:00",
+  "salary": "$261K - $290K",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About the Team\nOpenAI’s hardware teams develop and deploy systems that support frontier AI. Sustaining test engineering works across NPI, manufacturing, quality, suppliers, and repair teams to make production diagnostics reliable, repeatable, and useful at scale.\nAbout the Role\nAs a Sustaining Test Engineer, you will make board- and tray-level diagnostics repeatable across production sites. You will translate approved diagnostic strategy into factory procedures that identify real product defects while avoiding unnecessary retests. You will own deployment and ongoing improvement of production tests, helping reduce failures, increase throughput, and prevent data center quality escapes.\nKey Resposibilities\n• Translate product and diagnostic requirements into documented L6 and L10 test sequences, dependencies, and release criteria for each product revision.\n• Integrate diagnostic wrappers, station configuration, and version controls with supplier test teams.\n• Correlate test stations using known-good units and confirmed failures; distinguish tester, fixture, software, and product faults.\n• Capture first-pass results, retries, and repair history against each unit serial number.\n• Investigate station and product failures, establish containment, and verify corrective changes on the production line.\n• Qualify test updates and publish rollback, escalation, and support instructions before scaling changes.\n• Partner with the sustaining test lead, 1P NPI, manufacturing quality, supplier teams, and repair technicians to improve test coverage and production outcomes.\nQualifications\n• Experience in hardware test, sustaining engineering, manufacturing test, or production diagnostics for boards, trays, servers, or similar complex systems.\n• Ability to distinguish tester, fixture, software, and product failures using reproducible tests and evidence.\n• Experience deploying or improving diagnostics in a production or supplier environment.\n• Ability to analyze serialized manufacturing results, retries, repairs, and failure trends.\n• Strong cross-functional communication and disciplined issue tracking through containment and verified corrective action.\nPreferred Skills\n• Linux and Python or equivalent scripting experience.\n• Familiarity with BMC logs, board- and tray-level diagnostics, fixture correlation, and production test releases.\n• Experience working with hyperscalers, server manufacturers, ODMs, or supplier test organizations.\nAbout OpenAI\nOpenAI is an AI research and deployment company dedicated to ensuring that general-purpose artificial intelligence benefits all of humanity. We push the boundaries of the capabilities of AI systems and seek to safely deploy them to the world through our products. AI is an extremely powerful tool that must be created with safety and human needs at its core, and to achieve our mission, we must encompass and value the many different perspectives, voices, and experiences that form the full spectrum of humanity.\nWe are an equal opportunity employer, and we do not discriminate on the basis of race, religion, color, national origin, sex, sexual orientation, age, veteran status, disability, genetic information, or other applicable legally protected characteristic.\nFor additional information, please see OpenAI’s Affirmative Action and Equal Employment Opportunity Policy Statement .\nBackground checks for applicants will be administered in accordance with applicable law, and qualified applicants with arrest or conviction records will be considered for employment consistent with those laws, including the San Francisco Fair Chance Ordinance, the Los Angeles County Fair Chance Ordinance for Employers, and the California Fair Chance Act, for US-based candidates. For unincorporated Los Angeles County workers: we reasonably believe that criminal history may have a direct, adverse and negative relationship with the following job duties, potentially resulting in the withdrawal of a conditional offer of employment: protect computer hardware entrusted to you from theft, loss or damage; return all computer hardware in your possession (including the data contained therein) upon termination of employment or end of assignment; and maintain the confidentiality of proprietary, confidential, and non-public information. In addition, job duties require access to secure and protected information technology systems and related data security obligations.\nTo notify OpenAI that you believe this job posting is non-compliant, please submit a report through this form . No response will be provided to inquiries unrelated to job posting compliance.\nWe are committed to providing reasonable accommodations to applicants with disabilities, and requests can be made via this link .\nOpenAI Global Applicant Privacy Policy\nAt OpenAI, we believe artificial intelligence has the potential to help people solve immense global challenges, and we want the upside of AI to be widely shared. Join us in shaping the future of technology.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-19T02:20:19.037Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-19T02:20:19.037Z",
+   "note": "does not fit your background: Hardware manufacturing test work. (\"Experience in hardware test, sustaining engineering, m"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware manufacturing test work. (\"Experience in hardware test, sustaining engineering, manufacturing test, or production diagnostics for boards,\")",
+  "at": "2026-12-19T02:20:19.037Z",
+  "v": 2
+ }
+}
