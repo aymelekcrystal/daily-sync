@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:09:28.568Z",
+ "updated": "2026-12-19T02:29:49.335Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -191,6 +191,106 @@
     },
     {
      "n": 15,
+     "label": "Veteran Status",
+     "type": "radio",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "ashby:hamsa:3d02caa3-f040-430d-aeae-65ae11aae975",
+   "state": "posted",
+   "company": "Hamsa",
+   "title": "Senior QA Engineer  - AI and Automation",
+   "url": "https://jobs.ashbyhq.com/hamsa/3d02caa3-f040-430d-aeae-65ae11aae975/application",
+   "salary": "",
+   "resume": "profile/state/pdf/ashby_hamsa_3d02caa3-f040-430d-aeae-65ae11aae975/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.ashbyhq.com/hamsa/3d02caa3-f040-430d-aeae-65ae11aae975/application#ds=ashby%3Ahamsa%3A3d02caa3-f040-430d-aeae-65ae11aae975",
+   "items": [
+    {
+     "n": 1,
+     "label": "Do you require a visa sponsorship at the time of applying or at any time in the future?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 2,
+     "label": "Do you have an experience working for a fintech/finance/banking indsutry?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 3,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 4,
+     "label": "Name and Surname",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 5,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "Current Location",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Linkedin Profile",
+     "type": "url",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 9,
+     "label": "How many years of experience do you have in software testing strategy and test automation?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "What AI tools do you use in your work?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Gender",
+     "type": "radio",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 12,
+     "label": "Race",
+     "type": "radio",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 13,
      "label": "Veteran Status",
      "type": "radio",
      "required": false,
@@ -791,116 +891,6 @@
      "type": "file",
      "required": true,
      "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
-   "id": "ashby:shield:f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
-   "state": "posted",
-   "company": "Shield",
-   "title": "Senior QA SDET (SF)",
-   "url": "https://jobs.ashbyhq.com/shield/f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8/application",
-   "salary": "$120K - $156K",
-   "resume": "profile/state/pdf/ashby_shield_f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://jobs.ashbyhq.com/shield/f84f4032-fa5a-44b0-b2fb-b5570bd7b3a8/application#ds=ashby%3Ashield%3Af84f4032-fa5a-44b0-b2fb-b5570bd7b3a8",
-   "items": [
-    {
-     "n": 1,
-     "label": "Are you authorized to work in the United States?",
-     "type": "radio",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 2,
-     "label": "Will you require sponsorship for employment now or in the future?",
-     "type": "radio",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 3,
-     "label": "Are you a transitioning service member?",
-     "type": "radio",
-     "required": true
-    },
-    {
-     "n": 4,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 5,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 6,
-     "label": "First Name",
-     "type": "text",
-     "required": false,
-     "answer": "Crystal"
-    },
-    {
-     "n": 7,
-     "label": "Last Name",
-     "type": "text",
-     "required": false,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 8,
-     "label": "Preferred Name",
-     "type": "text",
-     "required": false,
-     "answer": "Crystal"
-    },
-    {
-     "n": 9,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 10,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 11,
-     "label": "If yes, what type of sponsorship?",
-     "type": "textarea",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 12,
-     "label": "Gender",
-     "type": "radio",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 13,
-     "label": "Race",
-     "type": "radio",
-     "required": false,
-     "answer": "White (Not Hispanic or Latino)"
-    },
-    {
-     "n": 14,
-     "label": "Veteran Status",
-     "type": "radio",
-     "required": false,
-     "answer": "I am not a protected veteran"
     }
    ]
   },
@@ -3714,165 +3704,6 @@
    ]
   },
   {
-   "id": "greenhouse:navapbc:4557997009",
-   "state": "posted",
-   "company": "Nava PBC",
-   "title": "Senior Software Engineer (Test Automation)",
-   "url": "https://job-boards.greenhouse.io/navapbc/jobs/4557997009",
-   "salary": "$135,900 – $153,000",
-   "resume": "profile/state/pdf/greenhouse_navapbc_4557997009/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://job-boards.greenhouse.io/navapbc/jobs/4557997009#ds=greenhouse%3Anavapbc%3A4557997009",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Preferred First Name",
-     "type": "text",
-     "required": false,
-     "answer": "Crystal"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "Country",
-     "type": "select",
-     "required": false,
-     "answer": "United States +1"
-    },
-    {
-     "n": 6,
-     "label": "Phone",
-     "type": "phone",
-     "required": false,
-     "answer": "9196355077"
-    },
-    {
-     "n": 7,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 8,
-     "label": "LinkedIn Profile",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 9,
-     "label": "Current Company Name",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 10,
-     "label": "Current or Most Recent Title",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 11,
-     "label": "Are you legally authorized to work in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 12,
-     "label": "Will you now, or in the future, require any type of sponsorship for employment Visa Status (e.g., H-1B)?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 13,
-     "label": "What is your targeted salary compensation based on this posting?",
-     "type": "text",
-     "required": true,
-     "answer": "$144,000"
-    },
-    {
-     "n": 14,
-     "label": "What is your highest level of education completed?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 15,
-     "label": "Do you live in one of our approved remote work states? Alabama, Arizona, California, Colorado, Connecticut,Delaware, DC, Florida, Georgia, Illinois, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, North Carolina, New Jersey, New York, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, Texas, Tennessee, Utah, Virginia, Washington, Wisconsin",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 16,
-     "label": "What state will you be working in?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 17,
-     "label": "Please note: This role requires you to work from the contiguous United States.",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 18,
-     "label": "In the last 5 years, how many have you lived in the Continental United States? (Must be at least 3 out of the last 5 years)",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 19,
-     "label": "Do you have any active non-competes or restrictive covenants that may hinder us from hiring you?",
-     "type": "select",
-     "required": false
-    },
-    {
-     "n": 20,
-     "label": "Gender",
-     "type": "select",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 21,
-     "label": "Are you Hispanic/Latino?",
-     "type": "select",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 22,
-     "label": "Veteran Status",
-     "type": "select",
-     "required": false,
-     "answer": "I am not a protected veteran"
-    }
-   ]
-  },
-  {
    "id": "greenhouse:northpointtechnology:8967733002",
    "state": "posted",
    "company": "North Point Technology",
@@ -6127,15 +5958,15 @@
    "items": []
   },
   {
-   "id": "jazzhr:kitu:81M9YwlyqG",
+   "id": "jazzhr:capiogroup:5T9K72ki7f",
    "state": "posted",
-   "company": "Kitu Systems, Inc.",
-   "title": "QA Engineer",
-   "url": "https://kitu.applytojob.com/apply/81M9YwlyqG/QA-Engineer",
-   "salary": "",
-   "resume": "profile/state/pdf/jazzhr_kitu_81M9YwlyqG/Crystal_Aymelek_Resume.pdf",
+   "company": "Capio Group",
+   "title": "Tester/QA Lead",
+   "url": "https://capiogroup.applytojob.com/apply/5T9K72ki7f/TesterQA-Lead",
+   "salary": "$120,000 – $130,000",
+   "resume": "profile/state/pdf/jazzhr_capiogroup_5T9K72ki7f/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://kitu.applytojob.com/apply/81M9YwlyqG/QA-Engineer#ds=jazzhr%3Akitu%3A81M9YwlyqG",
+   "go": "https://capiogroup.applytojob.com/apply/5T9K72ki7f/TesterQA-Lead#ds=jazzhr%3Acapiogroup%3A5T9K72ki7f",
    "items": [
     {
      "n": 1,
@@ -6202,23 +6033,77 @@
     },
     {
      "n": 10,
-     "label": "What's your citizenship / employment eligibility?",
-     "type": "select",
-     "required": false
+     "label": "Desired salary",
+     "type": "text",
+     "required": true,
+     "answer": "$125,000"
     },
     {
      "n": 11,
-     "label": "Desired salary",
+     "label": "Earliest start date?",
      "type": "text",
-     "required": false,
-     "answer": "$95,000 - $115,000"
+     "required": true,
+     "answer": "Within 2 weeks"
     },
     {
      "n": 12,
-     "label": "Earliest start date?",
+     "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "How many years of experience do you have in maintaining proactive and responsive stakeholder communication, promptly answer Microsoft Teams messages, provide clear status updates, and collaborate in real time during validation cycles rather than working in isolation?",
      "type": "text",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "How many years of demonstrated hands-on experience do you have in validating Role-Based Access Controls (RBAC) across distinct user groups using service accounts to verify permissions, least-privilege researcher views, denied cross-provider access, enterprise Single Sign-On (SSO)/deprovisioning, and expired authorizations?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "How many years of proven ability to do you have in building and maintaining comprehensive testing runbooks that log pass/fail results and document all test scenarios, specifically covering schema changes, new data additions, automated resolutions, and CI/CD pipeline validations?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "How many years of demonstrated hands-on experience do you have in executing controlled test sets, including three-record transitive chains, misleading bridge records, identifier conflicts, false merges/splits, dirty/unnormalized inputs, and blind holdouts, to verify precision, recall, and explainability evidence?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "How many years of proven ability to do you have in performing fault-injection, restart, and recovery validation, including executing interruption/retry tests mid-run and witnessing backup/restore drills from approved recovery points?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "How many years of demonstrated experience do you have in verifying that researcher workflows function with Generative AI (GenAI) disabled, confirming policy-compliant AI/ML data handling, and testing batch/file/HTTP API schemas and error handling independently of vendor tooling?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "How many years of demonstrated experience do you have in performing accessibility testing (WCAG/Section 508) of user-facing stewardship and administrative interfaces using keyboard-only navigation and assistive technologies, including screen readers, logging defects, and verifying remediation before cutover?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Are you comfortable providing client/user end reference contact information for each applicable project meeting the requirements upon request in the qualification form? In addition, you must be able to submit completed reference forms when requested. Each reference form must be signed by the referenced individual. The reference contact must be a representative of the company for which the project was developed and must have served in a management or supervisory role.",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "How many years of demonstrated hands-on experience do you have in writing SQL to develop and execute unit tests for newly created Snowflake tables and views, ensuring uninterrupted data pipeline execution, data integrity, and completeness across millions of records without undetected data loss or duplication?",
+     "type": "text",
+     "required": true
     }
    ]
   },
@@ -6570,18 +6455,6 @@
      "answer": "tailored resume (PDF below)"
     }
    ]
-  },
-  {
-   "id": "jobvite:oqOaBfwJ",
-   "state": "posted",
-   "company": "NeoGenomics Laboratories",
-   "title": "Senior QA Engineer",
-   "url": "https://jobs.jobvite.com/neogenomics/job/oqOaBfwJ/apply",
-   "salary": "",
-   "resume": "profile/state/pdf/jobvite_oqOaBfwJ/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://jobs.jobvite.com/neogenomics/job/oqOaBfwJ/apply#ds=jobvite%3AoqOaBfwJ",
-   "items": []
   },
   {
    "id": "join:https://join.com/companies/vexcash/16993057",
@@ -8529,6 +8402,18 @@
    "items": []
   },
   {
+   "id": "smartrecruiters:jobsforhumanity:744000167904294",
+   "state": "posted",
+   "company": "Jobs for Humanity",
+   "title": "Remote Software Test Engineer",
+   "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/JobsForHumanity/publication/e56987a7-dc19-4e6b-858f-04de37e564f8?dcr_ci=JobsForHumanity",
+   "salary": "",
+   "resume": "profile/state/pdf/smartrecruiters_jobsforhumanity_744000167904294/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.smartrecruiters.com/oneclick-ui/company/JobsForHumanity/publication/e56987a7-dc19-4e6b-858f-04de37e564f8?dcr_ci=JobsForHumanity#ds=smartrecruiters%3Ajobsforhumanity%3A744000167904294",
+   "items": []
+  },
+  {
    "id": "smartrecruiters:joveosandbox:744000166212959",
    "state": "posted",
    "company": "Joveo Sandbox",
@@ -8562,6 +8447,18 @@
    "resume": "profile/state/pdf/smartrecruiters_sutherland_744000166058059/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://jobs.smartrecruiters.com/Sutherland/744000166058059-quality-assurance-engineer-forward-deployed-agentic-ai-us-can-remote#ds=smartrecruiters%3Asutherland%3A744000166058059",
+   "items": []
+  },
+  {
+   "id": "talentbrew:careers.unitedhealthgroup.com:99356734992",
+   "state": "posted",
+   "company": "UnitedHealth Group",
+   "title": "Associate Quality Analyst- Remote Nationwide or Hybrid in MN",
+   "url": "https://careers.unitedhealthgroup.com/job/hartford/associate-quality-analyst-remote-nationwide-or-hybrid-in-mn/34088/99356734992",
+   "salary": "$60,200 – $107,400",
+   "resume": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_99356734992/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.unitedhealthgroup.com/job/hartford/associate-quality-analyst-remote-nationwide-or-hybrid-in-mn/34088/99356734992#ds=talentbrew%3Acareers.unitedhealthgroup.com%3A99356734992",
    "items": []
   },
   {
@@ -9246,6 +9143,18 @@
    "resume": "profile/state/pdf/workday_leidos_wd5_external_Lead-Test-Engineer_R-00196878/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://leidos.wd5.myworkdayjobs.com/External/job/Gaithersburg-MD/Lead-Test-Engineer_R-00196878#ds=workday%3Aleidos%7Cwd5%7Cexternal%3ALead-Test-Engineer_R-00196878",
+   "items": []
+  },
+  {
+   "id": "workday:mckesson.wd3.myworkdayjobs.com/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
+   "state": "posted",
+   "company": "McKesson",
+   "title": "Senior Quality Automation Engineer",
+   "url": "https://mckesson.wd3.myworkdayjobs.com/external_careers/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111",
+   "salary": "$111,100 – $185,100",
+   "resume": "profile/state/pdf/workday_mckesson_wd3_myworkdayjobs_com_job_USA-TX-Remote_Senior-Quality-Automation-Engineer_JR0159111/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://mckesson.wd3.myworkdayjobs.com/external_careers/job/USA-TX-Remote/Senior-Quality-Automation-Engineer_JR0159111#ds=workday%3Amckesson.wd3.myworkdayjobs.com%2Fjob%2FUSA-TX-Remote%2FSenior-Quality-Automation-Engineer_JR0159111",
    "items": []
   },
   {
