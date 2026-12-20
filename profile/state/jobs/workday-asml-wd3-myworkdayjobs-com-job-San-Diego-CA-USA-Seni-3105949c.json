@@ -1,6 +1,6 @@
 {
  "id": "workday:asml.wd3.myworkdayjobs.com/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:asml.wd3.myworkdayjobs.com/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-20T02:24:19.503Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-20T02:25:00.426Z"
   }
  ],
  "fit": {
@@ -58,5 +62,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797733500.219369"
  }
 }

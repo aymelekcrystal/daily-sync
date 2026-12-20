@@ -1,6 +1,6 @@
 {
  "id": "phenom:R-10409185",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "phenom:R-10409185",
   "ats": "phenom",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-20T02:24:19.503Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-20T02:25:00.190Z"
   }
  ],
  "fit": {
@@ -59,5 +63,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797733499.983139"
  }
 }
