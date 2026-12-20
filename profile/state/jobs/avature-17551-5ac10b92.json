@@ -1,6 +1,6 @@
 {
  "id": "avature:17551",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "avature:17551",
   "ats": "avature",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-20T02:24:18.068Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-20T02:24:19.503Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -46,5 +51,13 @@
   "problems": [
    "Teladoc: \"Validate service responses and contracts with Postman and RE...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://jackhenry.avature.net/careers/ApplicationMethods?jobId=17551",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }
