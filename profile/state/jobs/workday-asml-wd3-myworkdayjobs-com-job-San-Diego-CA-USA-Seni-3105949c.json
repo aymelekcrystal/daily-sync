@@ -1,6 +1,6 @@
 {
  "id": "workday:asml.wd3.myworkdayjobs.com/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:asml.wd3.myworkdayjobs.com/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-20T02:20:36.987Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-20T02:23:33.477Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -34,5 +39,11 @@
   "at": "2026-12-20T02:20:36.987Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_asml_wd3_myworkdayjobs_com_job_San-Diego-CA-USA_Senior-Software-Test-Engineer_J-00360188/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": []
  }
 }

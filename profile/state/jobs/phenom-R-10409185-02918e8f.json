@@ -1,6 +1,6 @@
 {
  "id": "phenom:R-10409185",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:R-10409185",
   "ats": "phenom",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-20T02:20:36.987Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-20T02:24:03.465Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software QA automation role, 4+ years required; on-site Georgia is acceptable.",
   "at": "2026-12-20T02:20:36.987Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_R-10409185/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary copies words from the posting (\"years of experience in software quality assurance\"), say it in her own words"
+  ]
  }
 }

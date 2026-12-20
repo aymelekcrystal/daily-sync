@@ -1,6 +1,6 @@
 {
  "id": "avature:17551",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "avature:17551",
   "ats": "avature",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-20T02:20:36.987Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-20T02:24:18.068Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Software QA analyst, 4 years required, mostly manual with automation; matches her skills.",
   "at": "2026-12-20T02:20:36.987Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/avature_17551/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Validate service responses and contracts with Postman and RE...\" does not relate to the posting"
+  ]
  }
 }

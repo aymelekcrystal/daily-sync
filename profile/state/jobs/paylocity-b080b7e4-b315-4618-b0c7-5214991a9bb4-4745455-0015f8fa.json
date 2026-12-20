@@ -1,6 +1,6 @@
 {
  "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
   "ats": "paylocity",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-20T02:20:36.987Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-20T02:23:49.702Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "Entry-level software QA testing; she is well qualified; hybrid office is relocatable.",
   "at": "2026-12-20T02:20:36.987Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_b080b7e4-b315-4618-b0c7-5214991a9bb4_4745455/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "summary reads like a cover letter (\"I\")"
+  ]
  }
 }
