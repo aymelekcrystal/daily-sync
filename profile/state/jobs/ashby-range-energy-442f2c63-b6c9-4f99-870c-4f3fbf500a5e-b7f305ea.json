@@ -1,0 +1,42 @@
+{
+ "id": "ashby:range.energy:442f2c63-b6c9-4f99-870c-4f3fbf500a5e",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:range.energy:442f2c63-b6c9-4f99-870c-4f3fbf500a5e",
+  "ats": "ashby",
+  "board": "ashby/range.energy",
+  "title": "Test Engineer",
+  "company": "Range.Energy",
+  "location": "Mountain View, CA",
+  "url": "https://jobs.ashbyhq.com/range.energy/442f2c63-b6c9-4f99-870c-4f3fbf500a5e",
+  "posted": "2026-11-24T19:16:14+00:00",
+  "first_seen": "2026-12-19T16:00:01+00:00",
+  "salary": "$98,000 – $235,000",
+  "kind": "move",
+  "why": "Relocation: office in Mountain View, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Range Energy\nRange Energy builds powered trailers that help electrify heavy-duty trucking without requiring fleets to replace their tractors. We solve real-world problems with real hardware.\nFounded in 2021, Range is led by experienced EV operators from Tesla, Zoox, Honda, and other leading OEMs. We are backed by strong investors and focused on building hardware that fleets will actually use.\nThe work is hands-on. Sometimes messy. Often fast. Always meaningful.\nWhat we look for in every hire: Mission first. Team second. Self third.\nWinning attitude & ownership. We move fast and hold a high bar for execution. You own the outcome, not just your piece of it. When the path isn’t clear, you find a way. And when you’re stuck, you ask for help early.\nCuriosity & humility. You ask good questions, learn fast, and stay low ego. You put the mission and the people around you ahead of your own credit, stay open to feedback, and are quick to admit when you’re wrong.\nIntegrity & trust. You tell the truth, especially when it’s bad news. You keep your commitments, own your mistakes, and do what’s right. And you treat others the way you’d want to be treated.\nIf you like building real things, solving hard problems, and working with low-drama, high-output teammates, you’ll fit here.\n## Role Summary\nWe're looking for a Test Engineer to plan, instrument, run, and analyze the physical tests that prove out our eTrailer platform. This is a hands-on individual contributor role. You'll take a test from the question engineering needs answered to the report that answers it — writing the plan, installing and wiring the instrumentation, configuring the Dewesoft DAQ, running the test, and turning raw data into conclusions the team can act on.\nYou'll run several tests at once, both in-house and at outside labs. One week that means bonding strain gauges and routing harnesses on a trailer at HQ; the next it means running a vibration table campaign at a test house, holding the lab to schedule, and making sure the data that comes back is the data we need. Your results feed directly into design decisions across mechanical, electrical, and systems engineering.\n## Key Responsibilities\n• Own tests end to end. Align with design and reliability engineers on objectives and pass/fail criteria, write test plans and procedures, execute, and deliver concise reports with clear conclusions and recommendations\n• Specify, install, and calibrate instrumentation on components, subsystems, and full trailers: strain gauges, accelerometers, thermocouples, pressure transducers, displacement sensors, and load cells\n• Execute strain gauge installations start to finish: gauge selection, surface prep and bonding, quarter/half/full-bridge wiring, shunt calibration, and temperature compensation\n• Configure and operate Dewesoft DAQ systems: channel setup, excitation, sample rates, filtering, triggering, and synchronized capture of analog and vehicle CAN data\n• Process and analyze test data into stress, load, temperature, and vibration results; catch bad channels and anomalies early; and support correlation against CAE models\n• Manage outside test labs for work we don't run in-house, such as vibration table testing. Write test specifications, compare quotes, coordinate fixturing and logistics, witness testing, and hold labs to schedule and data-quality expectations\n• Run multiple tests in parallel: own the test schedule, equipment and sensor readiness, and status updates so engineering always knows what's running, what's blocked, and what we've learned\n• Build repeatable test infrastructure: standard DAQ configurations, instrumentation procedures, calibration records, and report templates that make every test faster than the last\n## Required Qualifications\n• 3–6 years of hands-on test engineering experience in automotive, EV, heavy-duty vehicle, or complex electromechanical systems\n• Hands-on experience configuring and running DAQ systems for physical testing; Dewesoft strongly preferred\n• Strong working knowledge of strain gauge theory and practice: Wheatstone bridge configurations, excitation, gauge factor, shunt calibration, and installation\n• Experience selecting and installing standard transducers: accelerometers, thermocouples, pressure transducers, displacement sensors, and load cells\n• Proficiency processing and analyzing test data in Python, Dewesoft, or similar: filtering, spectral analysis, and data reduction\n• Proven project management skills: running multiple tests simultaneously, managing third-party test labs, and delivering on schedule\n• Strong written communication; able to produce clear, defensible test plans and reports\n• Self-directed and hands-on: comfortable with hand tools, wiring, and connectors, and able to run a test with minimal supervision\n## Preferred / Nice-to-Haves\n• Experience with commercial vehicles, trailers, or heavy-duty trucking\n• Vehicle-level testing at a track or proving ground: especially durability\n• Experience logging and decoding CAN/J1939 vehicle data alongside analog channels\n• Background in electrification systems: batteries, power electronics, or e-axles\n• Experience assisting with correlation from physical tests to CAE\n• Familiarity with CAD & CAE tools\n• Holds a CDL or willingness to obtain CLP\n• Language: Chinese (Mandarin)\n## Additional Role Requirements\n• Travel to external test labs, test tracks, and field sites to set up, witness, and support testing - estimated 30% travel\n• Comfortable with physical work in shop, outdoor, and test-track environments: kneeling, climbing, working under trailers, and lifting test equipment up to 50 lbs\n• This role requires regular onsite presence at Range HQ in Mountain View\n## Compensation & Benefits\nRange Energy’s compensation package includes a competitive salary, equity for all full-time roles, and a generous benefits package. The salary range for Mountain View, CA based applicants is between $98,000 - $235,000 annually. The total compensation will be determined based on multiple factors including domain knowledge, experience and location.\n---\nRange Energy participates in E-Verify in the United States. Range Energy will provide the U.S. Social Security Administration (SSA) and, if necessary, the U.S. Department of Homeland Security (DHS), with information from each new employee's Form I-9 to confirm work authorization.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-20T02:20:36.987Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-20T02:20:36.987Z",
+   "note": "does not fit your background: Physical vehicle/trailer testing with DAQ and strain gauges. (\"3–6 years of hands-on test "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Physical vehicle/trailer testing with DAQ and strain gauges. (\"3–6 years of hands-on test engineering experience in automotive, EV, heavy-duty vehicle\")",
+  "at": "2026-12-20T02:20:36.987Z",
+  "v": 2
+ }
+}
