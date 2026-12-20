@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:42:01.642Z",
+ "updated": "2026-12-20T02:28:10.786Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -1115,6 +1115,18 @@
      "answer": "$88,000"
     }
    ]
+  },
+  {
+   "id": "avature:17551",
+   "state": "posted",
+   "company": "Jack Henry",
+   "title": "Quality Assurance Analyst",
+   "url": "https://jackhenry.avature.net/careers/ApplicationMethods?jobId=17551",
+   "salary": "",
+   "resume": "profile/state/pdf/avature_17551/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jackhenry.avature.net/careers/ApplicationMethods?jobId=17551#ds=avature%3A17551",
+   "items": []
   },
   {
    "id": "bamboohr:arctiq:380",
@@ -7514,6 +7526,191 @@
    ]
   },
   {
+   "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
+   "state": "posted",
+   "company": "GEOGRAPHIC SOLUTIONS INC",
+   "title": "QA Analyst I",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4745455",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_b080b7e4-b315-4618-b0c7-5214991a9bb4_4745455/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4745455#ds=paylocity%3Ab080b7e4-b315-4618-b0c7-5214991a9bb4%3A4745455",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload your resume and we'll automatically fill out your application",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 6,
+     "label": "Email Address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 7,
+     "label": "Mobile Number",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 8,
+     "label": "Home Phone Number",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 9,
+     "label": "Have you applied for a job with us before?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Country",
+     "type": "text",
+     "required": true,
+     "answer": "United States"
+    },
+    {
+     "n": 12,
+     "label": "Address Line 1",
+     "type": "select",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 13,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 14,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "State",
+     "type": "text",
+     "required": true,
+     "answer": "NC"
+    },
+    {
+     "n": 16,
+     "label": "Zip Code",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 17,
+     "label": "Available to Start",
+     "type": "text",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 18,
+     "label": "Desired Salary Type",
+     "type": "select",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 19,
+     "label": "Salary Range",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 20,
+     "label": "Fill out application with my resume",
+     "type": "checkbox",
+     "required": false
+    },
+    {
+     "n": 21,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Country - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "City - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "County - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "State - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 26,
+     "label": "Zip Code - Address line 2",
+     "type": "text",
+     "required": true
+    }
+   ]
+  },
+  {
    "id": "phenom:10166669",
    "state": "posted",
    "company": "The Walt Disney Company",
@@ -7535,6 +7732,18 @@
    "resume": "profile/state/pdf/phenom_278028/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II#ds=phenom%3A278028",
+   "items": []
+  },
+  {
+   "id": "phenom:R-10409185",
+   "state": "posted",
+   "company": "Fiserv",
+   "title": "Quality Assurance Engineering - Sr Professional II",
+   "url": "https://careers.fiserv.com/us/en/job/R-10409185/Quality-Assurance-Engineering-Sr-Professional-II",
+   "salary": "",
+   "resume": "profile/state/pdf/phenom_R-10409185/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.fiserv.com/us/en/job/R-10409185/Quality-Assurance-Engineering-Sr-Professional-II#ds=phenom%3AR-10409185",
    "items": []
   },
   {
@@ -8963,6 +9172,18 @@
    "resume": "profile/state/pdf/workday_accenture_wd103_myworkdayjobs_com_job_MO---St-Louis_Test-Automation-Engineer-6609947_14934586/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://accenture.wd103.myworkdayjobs.com/accenturecareers/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586#ds=workday%3Aaccenture.wd103.myworkdayjobs.com%2Fjob%2FMO---St-Louis%2FTest-Automation-Engineer-6609947_14934586",
+   "items": []
+  },
+  {
+   "id": "workday:asml.wd3.myworkdayjobs.com/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188",
+   "state": "posted",
+   "company": "ASML",
+   "title": "Senior Software Test Engineer",
+   "url": "https://asml.wd3.myworkdayjobs.com/asmlext1/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188-1",
+   "salary": "$129,188 – $189,475",
+   "resume": "profile/state/pdf/workday_asml_wd3_myworkdayjobs_com_job_San-Diego-CA-USA_Senior-Software-Test-Engineer_J-00360188/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://asml.wd3.myworkdayjobs.com/asmlext1/job/San-Diego-CA-USA/Senior-Software-Test-Engineer_J-00360188-1#ds=workday%3Aasml.wd3.myworkdayjobs.com%2Fjob%2FSan-Diego-CA-USA%2FSenior-Software-Test-Engineer_J-00360188",
    "items": []
   },
   {
