@@ -1,6 +1,6 @@
 {
  "id": "workable:tomorrow-hire:E2B386DEAA",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:tomorrow-hire:E2B386DEAA",
   "ats": "workable",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-21T14:21:59.292Z",
    "note": "manual: form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-21T14:22:05.673Z"
   }
  ],
  "fit": {
@@ -516,5 +520,9 @@
    }
   ],
   "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797862925.364809"
  }
 }
