@@ -1,6 +1,6 @@
 {
  "id": "workable:tomorrow-hire:E2B386DEAA",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:tomorrow-hire:E2B386DEAA",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-21T14:21:57.690Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-21T14:21:59.292Z",
+   "note": "manual: form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
   }
  ],
  "fit": {
@@ -46,5 +51,470 @@
   "problems": [
    "summary copies words from the posting (\"software tester qa analyst 3\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/tomorrow-hire/j/E2B386DEAA/apply/",
+  "fieldsHash": "5a4ea03cf808c9dc",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Are you a robot or an AI Agent?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "4+ years of experience using Jira for software defect tracking, issue management, and quality assurance activities.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "4+ years of experience using Xray for test case management, test execution, and QA documentation.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "4+ years of hands-on experience developing, executing, and maintaining automated software tests.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Experience designing and executing software test cases based on functional and technical requirements.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Experience performing manual and automated software testing.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Experience identifying, documenting, tracking, and verifying software defects.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Familiarity with software testing methodologies, defect management, and test case management processes.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "Experience maintaining test documentation and test coverage reports.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Experience supporting regression testing activities.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f28",
+    "label": "Ability to analyze software requirements and identify appropriate testing scenarios.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f30",
+    "label": "Strong analytical, troubleshooting, and problem-solving skills.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f32",
+    "label": "Excellent attention to detail and commitment to software quality.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f34",
+    "label": "Strong written and verbal communication skills.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f36",
+    "label": "Ability to explain testing findings and software defects clearly.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f38",
+    "label": "Ability to collaborate effectively with developers, QA leads, and stakeholders.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f40",
+    "label": "Strong organizational skills and ability to maintain accurate testing records.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f42",
+    "label": "Ability to work independently and collaboratively within a QA team.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f44",
+    "label": "Must be able to comply with DSS's hybrid work arrangement, including required on-site attendance once confirmed.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f46",
+    "label": "Must physically reside within the United States throughout the assignment in accordance with Commonwealth of Virginia security policies.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f48",
+    "label": "Must be legally authorized to work in the United States without employer sponsorship, now or in the future.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Are you a robot or an AI Agent?",
+    "required": true,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "4+ years of experience using Jira for software defect tracking, issue management, and quality assurance activities.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "4+ years of experience using Xray for test case management, test execution, and QA documentation.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "4+ years of hands-on experience developing, executing, and maintaining automated software tests.",
+    "required": true,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Experience designing and executing software test cases based on functional and technical requirements.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Experience performing manual and automated software testing.",
+    "required": true,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "Experience identifying, documenting, tracking, and verifying software defects.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Familiarity with software testing methodologies, defect management, and test case management processes.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "radio",
+    "label": "Experience maintaining test documentation and test coverage reports.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "radio",
+    "label": "Experience supporting regression testing activities.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "radio",
+    "label": "Ability to analyze software requirements and identify appropriate testing scenarios.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "radio",
+    "label": "Strong analytical, troubleshooting, and problem-solving skills.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Excellent attention to detail and commitment to software quality.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "Strong written and verbal communication skills.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "radio",
+    "label": "Ability to explain testing findings and software defects clearly.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "radio",
+    "label": "Ability to collaborate effectively with developers, QA leads, and stakeholders.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 23,
+    "type": "radio",
+    "label": "Strong organizational skills and ability to maintain accurate testing records.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 24,
+    "type": "radio",
+    "label": "Ability to work independently and collaboratively within a QA team.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 25,
+    "type": "radio",
+    "label": "Must be able to comply with DSS's hybrid work arrangement, including required on-site attendance once confirmed.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 26,
+    "type": "radio",
+    "label": "Must physically reside within the United States throughout the assignment in accordance with Commonwealth of Virginia security policies.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 27,
+    "type": "radio",
+    "label": "Must be legally authorized to work in the United States without employer sponsorship, now or in the future.",
+    "required": true,
+    "answer": "NO",
+    "standard": false
+   }
+  ],
+  "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
  }
 }
