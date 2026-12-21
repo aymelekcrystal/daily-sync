@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:32:57.583Z",
+ "updated": "2026-12-21T14:22:07.628Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -9156,6 +9156,188 @@
     {
      "n": 8,
      "label": "Are you legally authorized to work in the United States without sponsorship?",
+     "type": "radio",
+     "required": true,
+     "answer": "NO"
+    }
+   ]
+  },
+  {
+   "id": "workable:tomorrow-hire:E2B386DEAA",
+   "state": "posted",
+   "company": "TOMORROW HIRE",
+   "title": "Software Tester/QA Analyst 3",
+   "url": "https://apply.workable.com/tomorrow-hire/j/E2B386DEAA/apply/",
+   "salary": "$36 – $56 / hour",
+   "resume": "profile/state/pdf/workable_tomorrow-hire_E2B386DEAA/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://apply.workable.com/tomorrow-hire/j/E2B386DEAA/apply/#ds=workable%3Atomorrow-hire%3AE2B386DEAA",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "Are you a robot or an AI Agent?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "4+ years of experience using Jira for software defect tracking, issue management, and quality assurance activities.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "4+ years of experience using Xray for test case management, test execution, and QA documentation.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "4+ years of hands-on experience developing, executing, and maintaining automated software tests.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Experience designing and executing software test cases based on functional and technical requirements.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Experience performing manual and automated software testing.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Experience identifying, documenting, tracking, and verifying software defects.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Familiarity with software testing methodologies, defect management, and test case management processes.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Experience maintaining test documentation and test coverage reports.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Experience supporting regression testing activities.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Ability to analyze software requirements and identify appropriate testing scenarios.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Strong analytical, troubleshooting, and problem-solving skills.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Excellent attention to detail and commitment to software quality.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Strong written and verbal communication skills.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Ability to explain testing findings and software defects clearly.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Ability to collaborate effectively with developers, QA leads, and stakeholders.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Strong organizational skills and ability to maintain accurate testing records.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "Ability to work independently and collaboratively within a QA team.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "Must be able to comply with DSS's hybrid work arrangement, including required on-site attendance once confirmed.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 26,
+     "label": "Must physically reside within the United States throughout the assignment in accordance with Commonwealth of Virginia security policies.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 27,
+     "label": "Must be legally authorized to work in the United States without employer sponsorship, now or in the future.",
      "type": "radio",
      "required": true,
      "answer": "NO"
