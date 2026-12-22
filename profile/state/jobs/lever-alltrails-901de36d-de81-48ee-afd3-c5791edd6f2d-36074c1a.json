@@ -1,6 +1,6 @@
 {
  "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
   "ats": "lever",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-22T02:25:18.854Z",
    "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-22T02:25:38.782Z"
   }
  ],
  "fit": {
@@ -316,5 +320,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1797906338.216589"
  }
 }
