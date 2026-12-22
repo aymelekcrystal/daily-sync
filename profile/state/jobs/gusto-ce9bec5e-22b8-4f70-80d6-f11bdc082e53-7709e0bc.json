@@ -1,6 +1,6 @@
 {
  "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
   "ats": "gusto",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-22T02:24:30.735Z",
    "note": "5 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-22T02:25:18.854Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Allstate: \"Validated policy administration web services with Karate, ch...\" does not relate to the posting",
    "summary copies words from the posting (\"test plans test cases and\"), say it in her own words"
   ]
+ },
+ "form": {
+  "ats": "gusto",
+  "url": "https://jobs.gusto.com/postings/open-roles-qa-engineer-ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

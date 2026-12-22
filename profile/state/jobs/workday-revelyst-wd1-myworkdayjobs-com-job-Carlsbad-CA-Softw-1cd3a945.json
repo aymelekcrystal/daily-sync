@@ -1,6 +1,6 @@
 {
  "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-22T02:25:17.297Z",
    "note": "8 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-22T02:25:18.854Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "Allstate: \"Manually tested new claims features and released candidates ...\" past job, use past tense",
    "Allstate: \"Tested claims web services with REST Assured, checking paylo...\" does not relate to the posting"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://revelyst.wd1.myworkdayjobs.com/EXTERNAL_REVELYST/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-22T02:24:48.241Z",
    "note": "6 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-22T02:25:18.854Z",
+   "note": "12 questions"
   }
  ],
  "fit": {
@@ -46,6 +51,270 @@
   "problems": [
    "Allstate: \"Wrote prompt checks for an AI assistant used in claims intak...\" does not relate to the posting",
    "summary copies words from the posting (\"and exploratory testing based on risk\"), say it in her own words"
+  ]
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/alltrails/901de36d-de81-48ee-afd3-c5791edd6f2d/apply",
+  "fieldsHash": "590a61efb7648764",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I am a veteran",
+     "I am not a veteran",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "He/him",
+    "type": "multiselect",
+    "required": false,
+    "options": [
+     "He/him",
+     "She/her",
+     "They/them",
+     "Xe/xem",
+     "Ze/hir",
+     "Ey/em",
+     "Hir/hir",
+     "Fae/faer",
+     "Hu/hu",
+     "Use name only"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "Custom",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f25",
+    "label": "Are you located in the US?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "While this role is remote-first, we occasionally meet in person for team gatherings and trail days at co-working spaces in our hub cities. Are you within reasonable driving distance of San Francisco, Denver, Portland OR, Seattle, or New York?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Denver, CO",
+     "New York, NY",
+     "Portand, OR",
+     "San Francisco, CA",
+     "Seattle, WA",
+     "I do not live in driving distance to any of the hub cities."
+    ]
+   },
+   {
+    "key": "f33",
+    "label": "Will you require a work visa or sponsorship to work in the US now or in the future?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "LinkedIn URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a veteran",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Are you located in the US?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "While this role is remote-first, we occasionally meet in person for team gatherings and trail days at co-working spaces in our hub cities. Are you within reasonable driving distance of San Francisco, Denver, Portland OR, Seattle, or New York?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Will you require a work visa or sponsorship to work in the US now or in the future?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   }
   ]
  }
 }

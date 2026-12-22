@@ -1,6 +1,6 @@
 {
  "id": "workday:firstnational.wd12.myworkdayjobs.com/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:firstnational.wd12.myworkdayjobs.com/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-22T02:24:37.817Z",
    "note": "4 model calls"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-22T02:25:18.854Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -48,5 +53,13 @@
    "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, regression testing strategy, load and performance testing, database automation",
    "summary mentions AI although the posting does not ask for it"
   ]
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://firstnational.wd12.myworkdayjobs.com/fnbocareers/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
