@@ -1,6 +1,6 @@
 {
  "id": "isolved_hire:fathomanagement:1925316",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "isolved_hire:fathomanagement:1925316",
   "ats": "isolved_hire",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-22T02:24:43.882Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,17 @@
   "why": "Remote US software testing; Public Trust allowed, citizen.",
   "at": "2026-12-22T02:21:04.474Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/isolved_hire_fathomanagement_1925316/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Build and maintain a Playwright and TypeScript framework wit...\" replace this bullet with one that shows a key posting requirement not covered yet: Test execution and defect validation (key words, natural wording allowed: Performs and leads tests, freedom from defects), described as real QA work in your own words",
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated testing (key words, natural wording allowed: manual and automated testing), described as real QA work in your own words",
+   "summary copies words from the posting (\"testing including functional regression integration system\"), say it in her own words",
+   "must have tools not in a Pendo bullet: Jenkins",
+   "posting items not shown: Test execution and defect validation, Manual and automated testing"
+  ]
  }
 }

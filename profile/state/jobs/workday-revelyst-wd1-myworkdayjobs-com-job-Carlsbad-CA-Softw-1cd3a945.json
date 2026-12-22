@@ -1,6 +1,6 @@
 {
  "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-22T02:25:17.297Z",
+   "note": "8 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Software QA with manual and automation testing; requirements match her skills.",
   "at": "2026-12-22T02:21:04.474Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_revelyst_wd1_myworkdayjobs_com_job_Carlsbad-CA_Software-QA-Engineer_R0013702/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Write and maintain automated tests in Playwright and TypeScr...\" copies words from the posting (\"write and maintain automated tests\"), describe the same work in your own words",
+   "Allstate: \"Manually tested new claims features and released candidates ...\" past job, use past tense",
+   "Allstate: \"Tested claims web services with REST Assured, checking paylo...\" does not relate to the posting"
+  ]
  }
 }

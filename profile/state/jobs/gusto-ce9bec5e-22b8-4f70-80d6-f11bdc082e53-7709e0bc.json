@@ -1,6 +1,6 @@
 {
  "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
   "ats": "gusto",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-22T02:24:30.735Z",
+   "note": "5 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Plain software QA automation engineer, remote flexibility, matches skills.",
   "at": "2026-12-22T02:21:04.474Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/gusto_ce9bec5e-22b8-4f70-80d6-f11bdc082e53/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
+   "Allstate: \"Validated policy administration web services with Karate, ch...\" does not relate to the posting",
+   "summary copies words from the posting (\"test plans test cases and\"), say it in her own words"
+  ]
  }
 }

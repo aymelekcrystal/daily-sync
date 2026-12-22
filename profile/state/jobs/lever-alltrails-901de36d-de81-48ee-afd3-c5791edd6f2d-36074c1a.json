@@ -1,6 +1,6 @@
 {
  "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
   "ats": "lever",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-22T02:24:48.241Z",
+   "note": "6 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,14 @@
   "why": "US remote software QA automation, mobile/web/API; matches her skills.",
   "at": "2026-12-22T02:21:04.474Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_alltrails_901de36d-de81-48ee-afd3-c5791edd6f2d/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "Allstate: \"Wrote prompt checks for an AI assistant used in claims intak...\" does not relate to the posting",
+   "summary copies words from the posting (\"and exploratory testing based on risk\"), say it in her own words"
+  ]
  }
 }

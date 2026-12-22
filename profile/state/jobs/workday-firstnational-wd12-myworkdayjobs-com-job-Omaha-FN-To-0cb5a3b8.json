@@ -1,6 +1,6 @@
 {
  "id": "workday:firstnational.wd12.myworkdayjobs.com/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:firstnational.wd12.myworkdayjobs.com/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-22T02:24:37.817Z",
+   "note": "4 model calls"
   }
  ],
  "fit": {
@@ -33,5 +38,15 @@
   "why": "Senior QA automation, 5+ years, on-site US fine; matches skills.",
   "at": "2026-12-22T02:21:04.474Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_firstnational_wd12_myworkdayjobs_com_job_Omaha---FN-Tower_Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": false,
+  "problems": [
+   "summary has 4 sentences, needs exactly 3",
+   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, regression testing strategy, load and performance testing, database automation",
+   "summary mentions AI although the posting does not ask for it"
+  ]
  }
 }
