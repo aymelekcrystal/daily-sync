@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T17:43:33.385Z",
+ "updated": "2026-12-22T02:28:52.056Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -5341,6 +5341,18 @@
    ]
   },
   {
+   "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
+   "state": "posted",
+   "company": "Open Roles",
+   "title": "QA Engineer",
+   "url": "https://jobs.gusto.com/postings/open-roles-qa-engineer-ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
+   "salary": "$70,000 - $130,000 per year",
+   "resume": "profile/state/pdf/gusto_ce9bec5e-22b8-4f70-80d6-f11bdc082e53/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.gusto.com/postings/open-roles-qa-engineer-ce9bec5e-22b8-4f70-80d6-f11bdc082e53#ds=gusto%3Ace9bec5e-22b8-4f70-80d6-f11bdc082e53",
+   "items": []
+  },
+  {
    "id": "hiringthing:1036767",
    "state": "posted",
    "company": "KinderSystems",
@@ -5958,6 +5970,47 @@
    "items": []
   },
   {
+   "id": "isolved_hire:fathomanagement:1925316",
+   "state": "posted",
+   "company": "Fathom Management LLC",
+   "title": "Software Testing Senior (CPAC)",
+   "url": "https://fathomanagement.isolvedhire.com/jobs/1925316",
+   "salary": "$110,000 – $120,000",
+   "resume": "profile/state/pdf/isolved_hire_fathomanagement_1925316/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://fathomanagement.isolvedhire.com/jobs/1925316#ds=isolved_hire%3Afathomanagement%3A1925316",
+   "items": [
+    {
+     "n": 1,
+     "label": "Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 2,
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "Location (city, state or zip code)",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 4,
+     "label": "Resume File",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
    "id": "jazzhr:EPWZieoeCJ",
    "state": "posted",
    "company": "Bright Vision Technologies",
@@ -6479,6 +6532,101 @@
    "auto": false,
    "go": "https://join.com/companies/vexcash/16993057/apply/authentication#ds=join%3Ahttps%3A%2F%2Fjoin.com%2Fcompanies%2Fvexcash%2F16993057",
    "items": []
+  },
+  {
+   "id": "lever:alltrails:901de36d-de81-48ee-afd3-c5791edd6f2d",
+   "state": "posted",
+   "company": "Alltrails",
+   "title": "Quality Engineer II",
+   "url": "https://jobs.lever.co/alltrails/901de36d-de81-48ee-afd3-c5791edd6f2d/apply",
+   "salary": "$110,000 – $135,000",
+   "resume": "profile/state/pdf/lever_alltrails_901de36d-de81-48ee-afd3-c5791edd6f2d/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.lever.co/alltrails/901de36d-de81-48ee-afd3-c5791edd6f2d/apply#ds=lever%3Aalltrails%3A901de36d-de81-48ee-afd3-c5791edd6f2d",
+   "items": [
+    {
+     "n": 1,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Current location",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 7,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 8,
+     "label": "Race",
+     "type": "select",
+     "required": false,
+     "answer": "White (Not Hispanic or Latino)"
+    },
+    {
+     "n": 9,
+     "label": "Veteran status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a veteran"
+    },
+    {
+     "n": 10,
+     "label": "Are you located in the US?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "While this role is remote-first, we occasionally meet in person for team gatherings and trail days at co-working spaces in our hub cities. Are you within reasonable driving distance of San Francisco, Denver, Portland OR, Seattle, or New York?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Will you require a work visa or sponsorship to work in the US now or in the future?",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    }
+   ]
   },
   {
    "id": "lever:court-avenue:6af6f55f-2d92-4bb8-9de8-85c6468822aa",
@@ -8659,18 +8807,6 @@
    "items": []
   },
   {
-   "id": "talentbrew:careers.unitedhealthgroup.com:99356734992",
-   "state": "posted",
-   "company": "UnitedHealth Group",
-   "title": "Associate Quality Analyst- Remote Nationwide or Hybrid in MN",
-   "url": "https://careers.unitedhealthgroup.com/job/hartford/associate-quality-analyst-remote-nationwide-or-hybrid-in-mn/34088/99356734992",
-   "salary": "$60,200 – $107,400",
-   "resume": "profile/state/pdf/talentbrew_careers_unitedhealthgroup_com_99356734992/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://careers.unitedhealthgroup.com/job/hartford/associate-quality-analyst-remote-nationwide-or-hybrid-in-mn/34088/99356734992#ds=talentbrew%3Acareers.unitedhealthgroup.com%3A99356734992",
-   "items": []
-  },
-  {
    "id": "ukg:recruiting.ultipro.com|TOS1002TABS|4e00f0f0-e066-43c0-9b38-8d30cafa7582:8422e319-40f3-47bb-bf8e-875b6c741123",
    "state": "posted",
    "company": "Tos1002Tabs",
@@ -9429,6 +9565,18 @@
    "items": []
   },
   {
+   "id": "workday:firstnational.wd12.myworkdayjobs.com/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
+   "state": "posted",
+   "company": "First National",
+   "title": "Sr. Automation Engineer (Onsite Omaha, NE)",
+   "url": "https://firstnational.wd12.myworkdayjobs.com/fnbocareers/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_firstnational_wd12_myworkdayjobs_com_job_Omaha---FN-Tower_Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://firstnational.wd12.myworkdayjobs.com/fnbocareers/job/Omaha---FN-Tower/Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113#ds=workday%3Afirstnational.wd12.myworkdayjobs.com%2Fjob%2FOmaha---FN-Tower%2FSr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113",
+   "items": []
+  },
+  {
    "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer-Senior_RQ233148",
    "state": "posted",
    "company": "GD Information Technology, Inc.",
@@ -9582,6 +9730,18 @@
    "resume": "profile/state/pdf/workday_ochsner_wd1_OchsnerACQ_Quality-Assurance-Engineer_REQ_00272563-2/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://ochsner.wd1.myworkdayjobs.com/OchsnerACQ/job/New-Orleans---New-Orleans-Region---Louisiana/Quality-Assurance-Engineer_REQ_00272563-2#ds=workday%3Aochsner%7Cwd1%7COchsnerACQ%3AQuality-Assurance-Engineer_REQ_00272563-2",
+   "items": []
+  },
+  {
+   "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
+   "state": "posted",
+   "company": "Revelyst",
+   "title": "Software QA Engineer",
+   "url": "https://revelyst.wd1.myworkdayjobs.com/EXTERNAL_REVELYST/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
+   "salary": "$100,000 – $105,000",
+   "resume": "profile/state/pdf/workday_revelyst_wd1_myworkdayjobs_com_job_Carlsbad-CA_Software-QA-Engineer_R0013702/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://revelyst.wd1.myworkdayjobs.com/EXTERNAL_REVELYST/job/Carlsbad-CA/Software-QA-Engineer_R0013702#ds=workday%3Arevelyst.wd1.myworkdayjobs.com%2Fjob%2FCarlsbad-CA%2FSoftware-QA-Engineer_R0013702",
    "items": []
   },
   {
