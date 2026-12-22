@@ -1,0 +1,37 @@
+{
+ "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
+ "state": "picked",
+ "job": {
+  "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
+  "ats": "workday",
+  "board": "workday/Revelyst",
+  "title": "Software QA Engineer",
+  "company": "Revelyst",
+  "location": "Carlsbad, CA",
+  "url": "https://revelyst.wd1.myworkdayjobs.com/EXTERNAL_REVELYST/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
+  "posted": "2026-12-20T00:00:00+00:00",
+  "first_seen": "2026-12-21T15:45:01+00:00",
+  "salary": "$100,000 – $105,000",
+  "kind": "move",
+  "why": "Relocation: office in Carlsbad, CA",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Description\nSoftware QA Engineer, Golf Technology\nCarlsbad, CA · Full time · Reports to Director of Software Engineering, Digital Studio\nRevelyst Golf Technology brings together some of the most trusted names in golf innovation(Foresight Sports, Bushnell Golf, GolfLogix, and PinSeeker) under one platform dedicated tohelping golfers play smarter and improve faster. Our teams design and build the launchmonitors, rangefinders, sensors, and connected software that golfers and coaches rely on atevery level of the game, from the driving range to the PGA Tour.\nWe are looking for a Software QA Engineer to own the quality of Foresight Sports' software:Foresight Premier, our golf simulation software, and the Foresight Sports app. You'll manuallytest new features and course releases, and you'll build the automated suites and scripts thattake over the repeat work. Most of that automation will be written with AI coding tools andagents, the same way our engineers already build.\nYou'll sit with the development team. That means sprint planning and standups, working fromtickets and pull requests, and deciding with engineers and product managers whether a buildis ready to ship. Premier releases new courses every month and the app ships on its ownschedule, so you'll usually have more than one release in test at a time.\nThis position reports to the Director of Software Engineering for the Digital Studio. It is a full-time role based at our Carlsbad, CA headquarters, where the launch monitors you'll testagainst are. We aren't considering remote candidates for this role.\nAs the Software QA Engineer, you will\nManually test Foresight Premier and the Foresight Sports app: new features, regressionpasses, and builds headed to customers.\nTest with real hardware in the loop. Premier and the app run against Foresight launchmonitors, so a lot of our defects only show up with a ball in the air.\nUse AI coding tools and agents to write and maintain automated tests for the app, Premierand our backend services, along with the test plans behind them, and get those testsrunning in CI.\nReproduce defects and log them in Jira with steps, logs and captures, then stay with eachone until the developer who owns it ships a fix.\nBuild AI workflows that sort incoming crash reports and customer bug reports, catchduplicates, and route each issue to the right team.\nRun release sign-offfor Premier course drops and app releases, including smoke tests onproduction builds.\nDecide which AI tools the team uses for testing, how we review their output, and where aperson still has to look.\nTrack escaped defects, crash rates and flaky tests, and report on release readiness toengineering and product leadership.\nYou have\nBachelor's degree in Computer Science, Software Engineering, or a related technical field(or equivalent practical experience).\n3+ years of software QA, covering both manual testing and test automation.\nComfort using AI tools such as Claude Code, Cursor or GitHub Copilot in your daily testingwork.\nWorking knowledge of a language used for test automation, such as Python, C#,TypeScript or JavaScript.\nA test automation framework you've used in production, for example Appium, Playwright,Selenium, Cypress, or the Unity Test Framework.\nDesktop and mobile (iOS and Android) testing experience, including on physical devices.\nComfort on an agile team working in Jira and Git with pull requests.\nClear writing. Your bug reports should let a developer reproduce the issue without askingyou a follow-up question.\nYou might have\nGolf experience. You play, and you can tell when a ball flight or a green speed looks wrong.\nTime around golf simulators, launch monitors, or other sports technology, especiallysoftware that talks to hardware over Bluetooth or Wi-Fi.\nProjects built on LLM APIs or agent frameworks, including tools connected through MCP.\nAI-driven visual or exploratory testing, such as agents that drive a UI and comparescreenshots.\nTesting games or 3D apps, ideally ones built in Unity.\nAPI and backend testing, with tests wired into CI pipelines such as GitHub Actions.\n#LI-BC1\n#ForesightSports\nPay Range:\nAnnual Salary: $100,000.00 - $105,000.00\nThe actual annual salary offered to a candidate will be based on variables including experience, geographic location, education, and skills/achievements, and will be mutually agreed upon at the time of offer.\nWe offer a highly competitive salary, comprehensive benefits including: medical and dental, vision, disability and life insurance, 401K, PTO, paid holidays, gear discounts and the ability to add value to an exciting mission!\nOur Postings are not intended for distribution to or use in any jurisdiction, country or territory where such distribution or use would violate local law or would subject us to any regulations in another jurisdiction, country or territory. We reserve the right to limit our Postings in any jurisdiction, country or territory.\nEqual Opportunity Employer Protected Veteran/Disabled",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-22T02:21:04.474Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QA with manual and automation testing; requirements match her skills.",
+  "at": "2026-12-22T02:21:04.474Z",
+  "v": 2
+ }
+}

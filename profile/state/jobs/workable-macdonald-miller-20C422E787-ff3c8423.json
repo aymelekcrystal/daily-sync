@@ -1,0 +1,42 @@
+{
+ "id": "workable:macdonald-miller:20C422E787",
+ "state": "skipped",
+ "job": {
+  "id": "workable:macdonald-miller:20C422E787",
+  "ats": "workable",
+  "board": "workable/macdonald-miller",
+  "title": "ERP QA & Test Automation Lead",
+  "company": "MacDonald-Miller Facility Solutions",
+  "location": "Seattle, Washington",
+  "url": "https://apply.workable.com/j/20C422E787",
+  "posted": "2026-11-18T00:00:00+00:00",
+  "first_seen": "2026-12-22T01:30:01+00:00",
+  "salary": "$125,000 – $150,000",
+  "kind": "move",
+  "why": "Relocation: office in Seattle, Washington",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "At MacDonald-Miller Facility Solutions (“MacMiller”) , the Northwest’s leading mechanical contracting firm, we design, deliver, and service HVAC, plumbing, and automation system solutions for commercial buildings. With more than 1,600 employees across 15 offices, there’s a breadth and variety of work to keep you engaged and inspired.\nWe have a well-respected history of exceeding our customers’ expectations and executing with distinction. Our clients trust their toughest projects to our integrated teams, including:\n• New Construction – Engineering, fabrication, and installation of mechanical systems for new projects, following lean construction practices.\n• Special Projects – Retrofits and mechanical repairs for existing buildings to create new efficiencies.\n• Service – Scheduled preventive maintenance ensuring tenant comfort and 24/7 emergency response.\n• Building Performance – Control systems, fault detection, energy services, and remote monitoring.\n• Energy & Sustainable Solutions : Acting as the Prime Contractor, we deliver design-build, energy-efficient solutions in the built environment for both private and public sector clients.\nPeople love to work at MacDonald-Miller because we all share the same Core Culture Values:\nCollaboration – Diverse players, one team, a common vision. Collaboration is our foundation and critical to the success of the company. Every team member is valued and brings unique strengths that help us achieve our shared vision.\nDedication – We are dedicated to personal and professional excellence. We execute with distinction by doing the right thing and following through on our commitments.\nSafety – Everyone deserves a safe workplace. Safety is more than hard hats and boots; it’s an attitude and an environment we create. Every day, everyone goes home to their families.\nCommunity – We are proud to be part of MacDonald-Miller. We actively seek to build relationships and know each other as individuals. Together, we create an environment that is welcoming, caring, and trusting.\nInnovation – We are committed to continuous, creative problem-solving. Innovation is how we stay an industry leader. We always strive to challenge and better ourselves.\nFun! – Taking the work seriously but never taking ourselves too seriously. It’s possible to be both serious professionals and good-natured people you enjoy working with — we strive to be both.\nRequirements\n## ERP QA & Test Automation Lead\nWe’re looking for an experienced ERP QA & Test Automation Lead to lead quality assurance and testing for MacDonald-Miller’s Digital Transformation Program. We’re replacing our legacy ERP with Microsoft Dynamics 365 Finance & Operations (D365 F&O) , with go-live planned for December 2027 . The program connects D365 F&O with BuildOps, Miter payroll, and other systems that support our commercial HVAC service and projects business.\nOur implementation partner leads the testing methodology and is responsible for the quality of what it builds. You’ll own MacDonald-Miller’s program-wide testing strategy, end-to-end quality across connected systems, and business acceptance. You’ll also build the automated regression suite that MacDonald-Miller will use to validate critical workflows after go-live.\n## What you’ll own\nYou’ll be MacDonald-Miller’s single point of accountability for program testing. You’ll define what needs to be tested, what evidence is required at each milestone, and how issues are resolved across systems and vendors. You’ll lead three Conference Room Pilots (CRPs), user acceptance testing (UAT), integration testing, and data migration validation. You’ll also coordinate unit testing by business process owners (BPOs) and subject matter experts (SMEs).\nYou’ll work day to day with the implementation partner’s QA lead, the BuildOps and HRIS implementation teams, integration developers, vendors, BPOs, and SMEs. This is a hands-on role that combines test design and automation with the coordination needed to keep business testers and technical teams on a shared schedule.\n## Top deliverables in the first year to be a hero\n• Establish the program test strategy and quality gates. Define coverage across D365 F&O, BuildOps, Miter payroll, other integrations, and data migration. Shape the implementation partner’s master test plan and requirements traceability matrix. Work with BPOs and SMEs to fill gaps in the standard test library with scenarios that reflect actual workflows, edge cases, and compliance requirements. Set the test data strategy so testers have realistic data and clear expected results.\n• Lead CRP, UAT, and defect management. Recruit and schedule business testers, secure their time and backfill, and coordinate test environments, data, and release timing. Establish the Azure DevOps defect process before the first CRP, with severity definitions, a triage schedule, and named owners. Make sure testers capture evidence, document how to reproduce issues, and retest fixes before closing defects.\n• Validate end-to-end integrations. Own test coverage for every agreed data flow and direction, including BuildOps and D365 F&O, Miter payroll, CRM, Procore, internal applications, and third-party solutions. Coordinate vendors and environments. Test field mappings, transformations, sequencing, error handling, retries, duplicate prevention, and reconciliation across systems.\n• Lead data migration and security validation. Keep migration validation on schedule across mock loads and migration cycles, and secure sign-off from data owners. Partner with business owners to test security roles and segregation of duties.\n• Build and prove the automated regression suite. Select critical business processes and cross-system flows with the business and implementation partner. Build, document, and validate the suite before go-live using tools such as the D365 Regression Suite Automation Tool (RSAT) and Azure DevOps Test Plans. Maintain test cases as processes change, run regression before Microsoft updates, BuildOps releases, deployments, and enhancements, and coordinate follow-up on failures.\n• Drive business acceptance and go-live readiness. Lead the UAT sign-off process, secure formal business acceptance, and give leadership an evidence-based go/no-go recommendation. Report test execution, pass rates, defect trends, and quality risks by system to the project team and Steering Committee. Connect the results to training and change readiness.\n• Transfer regression ownership to MacDonald-Miller. Prepare a designated internal owner to maintain and run the suite after go-live through documentation, walkthroughs, and hands-on practice.\n## Required qualifications\n• 5+ years of software quality assurance experience, including at least 2 years as a QA lead or test manager.\n• At least one full-lifecycle Microsoft Dynamics 365 Finance & Operations or Dynamics AX implementation as a QA or test lead, through UAT and go-live.\n• Strong working knowledge of D365 F&O testing across finance, project accounting, p",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-22T02:21:04.474Z",
+   "note": "does not fit your background: Requires Dynamics 365 enterprise platform testing experience. (\"At least one full-lifecycl"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires Dynamics 365 enterprise platform testing experience. (\"At least one full-lifecycle Microsoft Dynamics 365 Finance & Operations or Dynamics AX implementation as a QA \")",
+  "at": "2026-12-22T02:21:04.474Z",
+  "v": 2
+ }
+}

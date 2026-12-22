@@ -1,0 +1,42 @@
+{
+ "id": "oracle:egup.fa.us2.oraclecloud.com|CX_1:20293451",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:egup.fa.us2.oraclecloud.com|CX_1:20293451",
+  "ats": "oracle",
+  "board": "oracle/egup.fa.us2.oraclecloud.com|CX_1",
+  "title": "Test Engineer",
+  "company": "Vertiv",
+  "location": "Delaware, OH, United States",
+  "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/20293451",
+  "posted": "2026-12-21T00:00:00+00:00",
+  "first_seen": "2026-12-21T21:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Delaware, OH, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nJob Summary\nThe Test Engineer develops and implements cost effective methods for testing and troubleshooting uninterruptible power supply (UPS) systems and associated low voltage and medium voltage equipment throughout product development and manufacturing.\nThe engineer plans test activities, develops procedures and diagnostic programs, builds test fixtures and participates in customer witness tests. The engineer works with technicians and development teams to resolve failures and verify that equipment meets product specifications.\nResponsibilities:\n• Plan and track daily, weekly and monthly testing. Coordinate technician support and equipment with the Engineering Test Manager and address schedule risks with the project manager.\n• Design and build test fixtures and control equipment.\n• Plan and conduct low and medium voltage tests with qualified personnel. Review single line diagrams, equipment ratings, protective devices and interlocks before testing.\n• Verify the operation of low and medium voltage equipment and its interfaces with UPS controls against approved test procedures and acceptance criteria.\n• Set up instrumentation (oscilloscopes, power meters, current transformers, voltage probes, regenerative sources/loads, load banks, and other equipment). Operate the unit under test, capture measurements and document pass or fail decisions for each test case.\n• Participate in customer witness tests, prepare technical reports and communicate results, deviations and corrective actions to the development team and project manager.\n• Follow 5S and site safety procedures. Recommend improvements to test methods and lab practices.\nRequirements:\n• Bachelor’s degree in engineering, electronics or a related field. Candidates with at least two years of UPS experience may substitute a military technical certification or a related associate degree for the bachelor’s degree.\n• 5 to 7 years of relevant experience, including work with 120 V single phase and 480 V three phase equipment, low voltage wiring and electrical test instrumentation.\n• Ability to read schematics, assemble power equipment, troubleshoot AC and DC circuits and use oscilloscopes and power meters for three phase measurements.\n• Familiarity with NFPA 70E and lockout/tagout (LOTO) practices. Proficiency in Microsoft Word and Excel.\nPreferred Qualifications\n• Experience testing medium voltage switchgear, transformers or protective relays and interpreting medium voltage single line diagrams and control schematics.\n• Advanced use of power analyzers, current probes, differential voltage probes and data acquisition systems.\n• Experience with batteries, rectifiers, high voltage DC systems and analog or digital controls.\n• Experience using Python or LabVIEW for test automation, data analysis or reporting.\nPhysical Requirements and Travel\n• Lift and connect power cables weighing up to 50 pounds. Stand or walk about 50% of the workday.\n• Frequently kneel, crawl, stoop, bend, twist and climb stairs or ladders.\n• Travel up to 5% of the time.\nEnvironmental Demands\n• Medium to high noise levels that may require shouting to be heard.\n• Work around moving machinery, including forklifts and tractors.\n• Required protective equipment includes earplugs, gloves, eyewear, respirators or masks as applicable.\n• Follow site electrical safety and lockout/tagout procedures. Perform medium voltage tasks only within the scope of your training and site authorization.\n#LI-RB1",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-22T02:21:04.474Z",
+   "note": "does not fit your background: Core work is testing physical electrical hardware. (\"testing and troubleshooting uninterru"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Core work is testing physical electrical hardware. (\"testing and troubleshooting uninterruptible power supply (UPS) systems and associated low voltage and medium v\")",
+  "at": "2026-12-22T02:21:04.474Z",
+  "v": 2
+ }
+}

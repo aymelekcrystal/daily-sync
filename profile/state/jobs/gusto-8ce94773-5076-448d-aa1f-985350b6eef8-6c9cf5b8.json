@@ -1,0 +1,42 @@
+{
+ "id": "gusto:8ce94773-5076-448d-aa1f-985350b6eef8",
+ "state": "skipped",
+ "job": {
+  "id": "gusto:8ce94773-5076-448d-aa1f-985350b6eef8",
+  "ats": "gusto",
+  "board": "gusto/ProScore Technologies, LLC",
+  "title": "QA Team Lead/Manager",
+  "company": "ProScore Technologies, LLC",
+  "location": "Houston, TX, US",
+  "url": "https://jobs.gusto.com/postings/proscore-technologies-llc-qa-team-lead-manager-8ce94773-5076-448d-aa1f-985350b6eef8",
+  "posted": "2026-11-24T15:26:35+00:00",
+  "first_seen": "2026-12-21T15:45:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "QA Team Lead/Manager |\nAbout\nis building the compliance infrastructure that regulated industries actually want to use. Our product manages real risk for some of the largest construction organizations in the world. Compliance is the core of what we do, and quality isn't negotiable when the stakes involve audits, regulatory exposure, and customer trust. Our engineering team is collaborative, pragmatic, and takes pride in shipping software that holds up under scrutiny. We're looking for a QA Engineer who feels the same way.\nThe Role\nYou'll own quality for all ProScore features and releases — your team will perform work across the QA process, from writing test plans and designing cases through execution, defect tracking, and final sign-off. You'll manage team capacity and priorities, design test cycles, and plan and implement automation.\nThe ideal candidate will bring sound judgment about how problems need to be prioritized, empower and elevate their team, and constantly improve ProScore’s operations. You're joining an experienced team with existing processes — you'll both teach and learn.\nCompliance software lives or dies on precision. Edge cases aren't hypotheticals here — they're exactly what regulators and auditors go looking for. That mindset should feel natural to you.\nWhat You'll Do\nOwn test strategy and lead execution: Set the team's testing strategy and direct 3-5 engineers in architecting comprehensive test plans and designing thorough test cases (functional, regression, integration, edge-case). Hold the team accountable for aggressive defect tracking through to resolution.\nDrive release sign-off: Own the final go/no-go call on deployment readiness. Critically review your team's assessment of release candidates against acceptance criteria and make a clear, confident, data-driven decision — and stand behind it.\nSet the bar for bug reporting: Establish and enforce team standards for high-detail, actionable bug reports — reliable repro steps, network payloads, logs, environmental context — so engineering can fix issues without unnecessary back-and-forth. Coach the team when reports fall short.\nBring QA insights to product and engineering leadership: Embed yourself and your team deeply in sprint planning. Personally review requirements for testability alongside your team, and proactively flag quality risks to product and engineering leadership before code is written.\nOwn regression suite health: Direct the team's approach to regression coverage as the product evolves — ensuring tests are systematically retired when they no longer reflect reality, keeping execution lean and trustworthy.\nLead automation strategy and scale our infrastructure: Set direction for our Playwright (TypeScript/JavaScript) framework, review the team's contributions to it, and ensure engineers write automation that adds durable, long-term value rather than chasing vanity coverage metrics.\nCommunicate quality status to leadership: Be the primary voice translating your team's complex test results and open risks into plain, jargon-free language that non technical stakeholders and leadership can immediately act on.\nInstill an auditor's mindset across the team: Build and maintain a testing culture — process, logging, and traceability — that reflects the strict auditability required of a compliance product, and hold the team to that standard consistently.\nWhat You Bring - Core Expertise\n○ 5-10 years of hands-on QA experience: A proven track record of driving test planning, strategy, and execution independently in high-stakes environments with a least 2 years leading engineering teams.\n○ Experience in quality ownership: A record of successfully taking accountability for the final quality of released software products\n○ Experience building QA teams: You have built and scaled teams, not just stepped into existing frameworks\n○ Exceptional communication skills: Fluent, unambiguous written and verbal English. Your bug reports leave zero room for interpretation, your standup updates are crisp, and you can explain a technical risk to a non-engineer with total clarity.\n• Technical depth\n○ Hands-on experience with Playwright or strong transferable experience with another modern framework like Cypress, and fast ramp-up ability ○ Comfortable reading network payloads, logs, and API traces themselves ○ TypeScript/JavaScript proficiency\n• Domain fit\n○ Experience in a regulated or compliance-sensitive industry (fintech, healthtech, insurtech, legal tech)\n○ Familiarity with audit requirements, SOC 2, traceability matrices, or similar frameworks\n• Leadership/soft skills\n○ Experience embedding a QA function into sprint planning as a true peer to product/eng, not a downstream gate\n○ Track record of making regression suites leaner over time\nTech Stack: Playwright (Preferred), Cypress, Selenium, TypeScript/JavaScript, Java, Postman, Jira, TestRail, Jenkins, GitHub Actions, New Relic\nNice to Have\n• Experience testing compliance, fintech, legal tech, or other regulated-industry software — you understand why auditability and data integrity matter beyond the user story.\n• Test automation experience — scripting in Python, JavaScript, or similar; familiarity with CI/CD pipeline integration.\n• Exposure to security or data privacy considerations in a QA context. ● Experience writing or reviewing test documentation for auditable products (e.g., traceability matrices, test evidence packages).\n• Familiarity with risk-based testing approaches — knowing how to prioritize coverage when time is tight.\nWhy This Role, Why Now\nThe work is meaningful. Compliance failures have real consequences — for the companies that use our product and for the people those companies serve. What you ship matters.\nOwnership is real. You're not a bottleneck at the end of a pipeline. You're leading the team that decides what \"done\" means. QA has a seat at the table here.\nThe timing is right. We're at the stage where processes are established enough that you're not building in chaos, but early enough that your contributions shape how the team works for years. That's a rare window.\nThe team is strong. Engineering here takes quality seriously — not as a checkbox, but because we're in a domain where cutting corners eventually catches up with you. You'll work with people who get it.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-22T02:21:04.474Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-22T02:21:04.474Z",
+   "note": "does not fit your background: Team lead/manager role requiring team-building and leadership experience. (\"Experience bui"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Team lead/manager role requiring team-building and leadership experience. (\"Experience building QA teams: You have built and scaled teams\")",
+  "at": "2026-12-22T02:21:04.474Z",
+  "v": 2
+ }
+}
