@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:system:6262754004",
- "state": "submitting",
+ "state": "unsure",
  "job": {
   "id": "greenhouse:system:6262754004",
   "ats": "greenhouse",
@@ -57,6 +57,11 @@
   {
    "state": "submitting",
    "at": "2026-12-23T20:25:47.511Z"
+  },
+  {
+   "state": "unsure",
+   "at": "2026-12-23T20:26:04.338Z",
+   "note": "no confirmation page"
   }
  ],
  "tailor": {
