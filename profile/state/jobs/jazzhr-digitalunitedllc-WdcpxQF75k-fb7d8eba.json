@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:digitalunitedllc:WdcpxQF75k",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:digitalunitedllc:WdcpxQF75k",
   "ats": "jazzhr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:50.422Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
   }
  ],
  "fit": {
@@ -72,5 +77,257 @@
     "verify analytics, tag management, and consent behavior"
    ]
   }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://digitalunitedllc.applytojob.com/apply/WdcpxQF75k/QA-Analyst",
+  "fieldsHash": "ba7eb5e5e4e1c1aa",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "What's your citizenship / employment eligibility?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "No answer",
+     "I am a U.S. Citizen/Permanent Resident",
+     "Non-citizen allowed to work for any employer",
+     "Non-citizen allowed to work for current employer",
+     "Non-citizen seeking work authorization",
+     "I am a Canadian Citizen/Permanent Resident",
+     "Other"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Desired salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Earliest start date?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Do you have knowledge of WCAG 2.2 and hands on experience finding and remediating accessibility issues?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Are you located in one of the following states: CT, FL, GA, IL, IN, IA, MD, MA, MI, NH, NY, NC, OH, RI, SC, TN, TX, VA?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "I agree to proceed with AI Screening for this application. I understand that this employer uses AI-enabled screening tools to assist with evaluating job-related qualifications, which may include chat-based screening and/or transcribed spoken responses evaluated based on the substance of my responses. The tool may generate a score, ranking, summary, recommendation, or similar output for recruiter review and is intended to support, not replace, human review. My application information and screening responses may be processed by the employer's third-party service providers for this purpose. I understand that my application will still be submitted if I do not complete AI Screening.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": true,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What's your citizenship / employment eligibility?",
+    "required": true,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "LinkedIn Profile URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Desired salary",
+    "required": true,
+    "answer": "$68,000",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Earliest start date?",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Do you have knowledge of WCAG 2.2 and hands on experience finding and remediating accessibility issues?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Are you located in one of the following states: CT, FL, GA, IL, IN, IA, MD, MA, MI, NH, NY, NC, OH, RI, SC, TN, TX, VA?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "checkbox",
+    "label": "I agree to proceed with AI Screening for this application. I understand that this employer uses AI-enabled screening tools to assist with evaluating job-related qualifications, which may include chat-based screening and/or transcribed spoken responses evaluated based on the substance of my responses. The tool may generate a score, ranking, summary, recommendation, or similar output for recruiter review and is intended to support, not replace, human review. My application information and screening responses may be processed by the employer's third-party service providers for this purpose. I understand that my application will still be submitted if I do not complete AI Screening.",
+    "required": false,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   }
+  ],
+  "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
  }
 }

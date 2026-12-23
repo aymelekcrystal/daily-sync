@@ -1,6 +1,6 @@
 {
  "id": "paylocity:d61d82e6-024a-455e-9890-c3a0d2002475:4661455",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:d61d82e6-024a-455e-9890-c3a0d2002475:4661455",
   "ats": "paylocity",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:16.054Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "46 questions"
   }
  ],
  "fit": {
@@ -71,5 +76,1018 @@
     "Verify camera hardware, device behavior and connectivity"
    ]
   }
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4661455",
+  "fieldsHash": "c81c021b3a3ef52b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload your resume and we'll automatically fill out your application",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Middle Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Preferred First Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Email Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Mobile Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Home Phone Number",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "--",
+     "Yes*",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Country",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Address Line 1",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f12",
+    "label": "Address Line 2(optional) - Address line 2",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "County",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Zip Code - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Available to Start",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Desired Salary Type",
+    "type": "select",
+    "required": true,
+    "options": [
+     "--",
+     "Hourly",
+     "Yearly"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Salary Range",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "to",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f21",
+    "label": "Skills",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "Company Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f23",
+    "label": "Position",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f24",
+    "label": "Company Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f25",
+    "label": "Country",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f26",
+    "label": "Address Line 1",
+    "type": "select",
+    "required": true,
+    "options": [
+     "--",
+     "Hourly",
+     "Yearly"
+    ]
+   },
+   {
+    "key": "f27",
+    "label": "Address Line 2(optional) - Address line 2",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f28",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f29",
+    "label": "County",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f30",
+    "label": "State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f31",
+    "label": "Zip Code - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f32",
+    "label": "Start Date",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f33",
+    "label": "End Date",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f34",
+    "label": "Reason for Leaving",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f35",
+    "label": "Starting Salary",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f36",
+    "label": "Ending Salary",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f37",
+    "label": "May We Contact for Reference?",
+    "type": "select",
+    "required": false,
+    "options": [
+     "--",
+     "Hourly",
+     "Yearly",
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f38",
+    "label": "Certifications & Awards Earned",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f39",
+    "label": "School Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f40",
+    "label": "Area of Study",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f41",
+    "label": "School Type",
+    "type": "select",
+    "required": true,
+    "options": [
+     "--",
+     "Hourly",
+     "Yearly",
+     "Yes",
+     "No",
+     "Unspecified",
+     "High School",
+     "Community College",
+     "Vocational College",
+     "College / University",
+     "Graduate School",
+     "Specialized",
+     "Other"
+    ]
+   },
+   {
+    "key": "f42",
+    "label": "Did you Graduate?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "--",
+     "Hourly",
+     "Yearly",
+     "Yes",
+     "No",
+     "Unspecified",
+     "High School",
+     "Community College",
+     "Vocational College",
+     "College / University",
+     "Graduate School",
+     "Specialized",
+     "Other"
+    ]
+   },
+   {
+    "key": "f43",
+    "label": "Country",
+    "type": "select",
+    "required": false,
+    "options": [
+     "UNITED STATES",
+     "CANADA",
+     "AFGHANISTAN",
+     "ALBANIA",
+     "ALGERIA",
+     "AMERICAN SAMOA",
+     "ANDORRA",
+     "ANGOLA",
+     "ANGUILLA",
+     "ANTARCTICA",
+     "ANTIGUA AND BARBUDA",
+     "ARGENTINA",
+     "ARMENIA",
+     "ARUBA",
+     "AUSTRALIA",
+     "AUSTRIA",
+     "AZERBAIJAN",
+     "BAHAMAS",
+     "BAHRAIN",
+     "BANGLADESH",
+     "BARBADOS",
+     "BELARUS",
+     "BELGIUM",
+     "BELIZE",
+     "BENIN",
+     "BERMUDA",
+     "BHUTAN",
+     "BOLIVIA",
+     "BOSNIA AND HERZEGOWINA",
+     "BOTSWANA",
+     "BOUVET ISLAND",
+     "BRAZIL",
+     "BRITISH INDIAN OCEAN TERRITORY",
+     "BRUNEI DARUSSALAM",
+     "BULGARIA",
+     "BURKINA FASO",
+     "BURUNDI",
+     "CAMBODIA",
+     "CAMEROON",
+     "CAPE VERDE",
+     "CAYMAN ISLANDS",
+     "CENTRAL AFRICAN REPUBLIC",
+     "CHAD",
+     "CHILE",
+     "CHINA",
+     "CHRISTMAS ISLAND",
+     "COCOS (KEELING) ISLANDS",
+     "COLOMBIA",
+     "COMOROS",
+     "CONGO",
+     "CONGO, DEMOCRATIC REPUBLIC OF",
+     "COOK ISLANDS",
+     "COSTA RICA",
+     "COTE D'IVOIRE",
+     "CROATIA",
+     "CUBA",
+     "CYPRUS",
+     "CZECH REPUBLIC",
+     "DENMARK",
+     "DJIBOUTI",
+     "DOMINICA",
+     "DOMINICAN REPUBLIC",
+     "EAST TIMOR",
+     "ECUADOR",
+     "EGYPT",
+     "EL SALVADOR",
+     "EQUATORIAL GUINEA",
+     "ESTONIA",
+     "ETHIOPIA",
+     "FALKLAND ISLANDS (MALVINAS)",
+     "FAROE ISLANDS",
+     "FIJI",
+     "FINLAND",
+     "FRANCE",
+     "FRENCH GUIANA",
+     "FRENCH POLYNESIA",
+     "FRENCH SOUTHERN TERRITORIES",
+     "GABON",
+     "GAMBIA",
+     "GEORGIA",
+     "GERMANY",
+     "GHANA",
+     "GIBRALTAR",
+     "GREECE",
+     "GREENLAND",
+     "GRENADA",
+     "GUADELOUPE",
+     "GUAM",
+     "GUATEMALA",
+     "GUINEA",
+     "GUINEA-BISSAU",
+     "GUYANA",
+     "HAITI",
+     "HEARD ISLAND AND MCDONALD ISL.",
+     "HOLY SEE (VATICAN CITY STATE)",
+     "HONDURAS",
+     "HONG KONG",
+     "HUNGARY",
+     "ICELAND",
+     "INDIA",
+     "INDONESIA",
+     "IRAN, ISLAMIC REPUBLIC OF",
+     "IRAQ",
+     "IRELAND",
+     "ISRAEL",
+     "ITALY",
+     "JAMAICA",
+     "JAPAN",
+     "JORDAN",
+     "KAZAKSTAN",
+     "KENYA",
+     "KIRIBATI",
+     "KOREA, DEM. PEOPLE'S REPUBLIC",
+     "KOREA, REPUBLIC OF",
+     "KUWAIT",
+     "KYRGYZSTAN",
+     "LAO PEOPLE'S DEM. REPUBLIC",
+     "LATVIA",
+     "LEBANON",
+     "LESOTHO",
+     "LIBERIA",
+     "LIBYAN ARAB JAMAHIRIYA",
+     "LIECHTENSTEIN",
+     "LITHUANIA",
+     "LUXEMBOURG",
+     "MACAU",
+     "MACEDONIA, FORMERLY YUGOSLAVIA",
+     "MADAGASCAR",
+     "MALAWI",
+     "MALAYSIA",
+     "MALDIVES",
+     "MALI",
+     "MALTA",
+     "MARSHALL ISLANDS",
+     "MARTINIQUE",
+     "MAURITANIA",
+     "MAURITIUS",
+     "MAYOTTE",
+     "MEXICO",
+     "MICRONESIA, FEDERATED STATES",
+     "MOLDOVA, REPUBLIC OF",
+     "MONACO",
+     "MONGOLIA",
+     "MONTSERRAT",
+     "MOROCCO",
+     "MOZAMBIQUE",
+     "MYANMAR",
+     "NAMIBIA",
+     "NAURU",
+     "NEPAL",
+     "NETHERLANDS",
+     "NETHERLANDS ANTILLES",
+     "NEW CALEDONIA",
+     "NEW ZEALAND",
+     "NICARAGUA",
+     "NIGER",
+     "NIGERIA",
+     "NIUE",
+     "NORFOLK ISLAND",
+     "NORTHERN MARIANA ISLANDS",
+     "NORWAY",
+     "OMAN",
+     "PAKISTAN",
+     "PALAU",
+     "PANAMA",
+     "PAPUA NEW GUINEA",
+     "PARAGUAY",
+     "PERU",
+     "PHILIPPINES",
+     "PITCAIRN",
+     "POLAND",
+     "PORTUGAL",
+     "PUERTO RICO",
+     "QATAR",
+     "REUNION",
+     "ROMANIA",
+     "RUSSIAN FEDERATION",
+     "RWANDA",
+     "SAINT HELENA",
+     "SAINT KITTS AND NEVIS",
+     "SAINT LUCIA",
+     "SAINT PIERRE AND MIQUELON",
+     "SAINT VINCENT & THE GRENADINES",
+     "SAMOA",
+     "SAN MARINO",
+     "SAO TOME AND PRINCIPE",
+     "SAUDI ARABIA",
+     "SENEGAL",
+     "SERBIA",
+     "SEYCHELLES",
+     "SIERRA LEONE",
+     "SINGAPORE",
+     "SLOVAKIA",
+     "SLOVENIA",
+     "SOLOMON ISLANDS",
+     "SOMALIA",
+     "SOUTH AFRICA",
+     "SOUTH GEORGIA/S. SANDWICH ISL.",
+     "SPAIN",
+     "SRI LANKA",
+     "SUDAN",
+     "SURINAME",
+     "SVALBARD AND JAN MAYEN",
+     "SWAZILAND",
+     "SWEDEN",
+     "SWITZERLAND",
+     "SYRIAN ARAB REPUBLIC",
+     "TAIWAN",
+     "TAJIKISTAN",
+     "TANZANIA, UNITED REPUBLIC OF",
+     "THAILAND",
+     "TOGO",
+     "TOKELAU",
+     "TONGA",
+     "TRINIDAD AND TOBAGO",
+     "TUNISIA",
+     "TURKEY",
+     "TURKMENISTAN",
+     "TURKS AND CAICOS ISLANDS",
+     "TUVALU",
+     "U.S. MINOR OUTLYING ISLANDS",
+     "UGANDA",
+     "UKRAINE",
+     "UNITED ARAB EMIRATES",
+     "UNITED KINGDOM",
+     "URUGUAY",
+     "UZBEKISTAN",
+     "VANUATU",
+     "VENEZUELA",
+     "VIET NAM",
+     "VIRGIN ISLANDS, BRITISH",
+     "VIRGIN ISLANDS, U.S.",
+     "WALLIS AND FUTUNA",
+     "WESTERN SAHARA",
+     "YEMEN",
+     "YUGOSLAVIA",
+     "ZAMBIA",
+     "ZIMBABWE"
+    ]
+   },
+   {
+    "key": "f44",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f45",
+    "label": "State",
+    "type": "select",
+    "required": true,
+    "options": [
+     "--",
+     "Alabama",
+     "Alaska",
+     "American Samoa",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "District of Columbia",
+     "Florida",
+     "Georgia",
+     "Guam",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Massachusetts",
+     "Michigan",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Northern Mariana Islands",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Pennsylvania",
+     "Puerto Rico",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "US Minor Outlying Islands",
+     "US Virgin Islands",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f46",
+    "label": "Fill out application with my resume",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f47",
+    "label": "How did you hear about us?(optional)",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Online Job Board",
+     "Company Website",
+     "Friend or Family Member",
+     "Current Employee",
+     "Other"
+    ]
+   },
+   {
+    "key": "f52",
+    "label": "Currently Working Here",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload your resume and we'll automatically fill out your application",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Preferred First Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Mobile Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Home Phone Number",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Country",
+    "required": true,
+    "answer": "United States",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Address Line 1",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "County",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "State",
+    "required": true,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "Zip Code - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Available to Start",
+    "required": true,
+    "answer": "Within 2 weeks",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Desired Salary Type",
+    "required": true,
+    "need": "no salary band fits"
+   },
+   {
+    "n": 18,
+    "type": "text",
+    "label": "Salary Range",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 19,
+    "type": "text",
+    "label": "Skills",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "text",
+    "label": "Company Name",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "text",
+    "label": "Position",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 22,
+    "type": "text",
+    "label": "Company Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "Country",
+    "required": true,
+    "answer": "United States",
+    "standard": false
+   },
+   {
+    "n": 24,
+    "type": "select",
+    "label": "Address Line 1",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 25,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 26,
+    "type": "text",
+    "label": "County",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 27,
+    "type": "text",
+    "label": "State",
+    "required": true,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 28,
+    "type": "text",
+    "label": "Zip Code - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 29,
+    "type": "text",
+    "label": "Start Date",
+    "required": true,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 30,
+    "type": "text",
+    "label": "End Date",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 31,
+    "type": "text",
+    "label": "Reason for Leaving",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 32,
+    "type": "text",
+    "label": "Starting Salary",
+    "required": false,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 33,
+    "type": "text",
+    "label": "Ending Salary",
+    "required": false,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 34,
+    "type": "text",
+    "label": "School Name",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 35,
+    "type": "text",
+    "label": "Area of Study",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 36,
+    "type": "select",
+    "label": "School Type",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 37,
+    "type": "select",
+    "label": "Did you Graduate?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 38,
+    "type": "select",
+    "label": "Country",
+    "required": false,
+    "answer": "UNITED STATES",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 39,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 40,
+    "type": "select",
+    "label": "State",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 41,
+    "type": "checkbox",
+    "label": "Fill out application with my resume",
+    "required": false,
+    "need": "resume as text"
+   },
+   {
+    "n": 42,
+    "type": "text",
+    "label": "End Date - MM/YYYY",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 43,
+    "type": "text",
+    "label": "Country - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 44,
+    "type": "text",
+    "label": "County - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 45,
+    "type": "text",
+    "label": "State - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 46,
+    "type": "text",
+    "label": "Zip Code - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

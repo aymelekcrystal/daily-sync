@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:sonyinteractiveentertainmentglobal:6277272004",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:sonyinteractiveentertainmentglobal:6277272004",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:46.002Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "25 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,713 @@
     "Experience testing media applications, streaming services or media players, including playback and error scenarios"
    ]
   }
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://job-boards.greenhouse.io/sonyinteractiveentertainmentglobal/jobs/6277272004",
+  "fieldsHash": "2d5d6f4375e524a3",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Preferred First Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Country",
+    "type": "select",
+    "required": true,
+    "options": [
+     "United States +1",
+     "Afghanistan +93",
+     "Åland Islands +358",
+     "Albania +355",
+     "Algeria +213",
+     "American Samoa +1",
+     "Andorra +376",
+     "Angola +244",
+     "Anguilla +1",
+     "Antigua & Barbuda +1",
+     "Argentina +54",
+     "Armenia +374",
+     "Aruba +297",
+     "Ascension Island +247",
+     "Australia +61",
+     "Austria +43",
+     "Azerbaijan +994",
+     "Bahamas +1",
+     "Bahrain +973",
+     "Bangladesh +880",
+     "Barbados +1",
+     "Belarus +375",
+     "Belgium +32",
+     "Belize +501",
+     "Benin +229",
+     "Bermuda +1",
+     "Bhutan +975",
+     "Bolivia +591",
+     "Bosnia & Herzegovina +387",
+     "Botswana +267",
+     "Brazil +55",
+     "British Indian Ocean Territory +246",
+     "British Virgin Islands +1",
+     "Brunei +673",
+     "Bulgaria +359",
+     "Burkina Faso +226",
+     "Burundi +257",
+     "Cambodia +855",
+     "Cameroon +237",
+     "Canada +1",
+     "Cape Verde +238",
+     "Caribbean Netherlands +599",
+     "Cayman Islands +1",
+     "Central African Republic +236",
+     "Chad +235",
+     "Chile +56",
+     "China +86",
+     "Christmas Island +61",
+     "Cocos (Keeling) Islands +61",
+     "Colombia +57",
+     "Comoros +269",
+     "Congo - Brazzaville +242",
+     "Congo - Kinshasa +243",
+     "Cook Islands +682",
+     "Costa Rica +506",
+     "Côte d’Ivoire +225",
+     "Croatia +385",
+     "Cuba +53",
+     "Curaçao +599",
+     "Cyprus +357",
+     "Czechia +420",
+     "Denmark +45",
+     "Djibouti +253",
+     "Dominica +1",
+     "Dominican Republic +1",
+     "Ecuador +593",
+     "Egypt +20",
+     "El Salvador +503",
+     "Equatorial Guinea +240",
+     "Eritrea +291",
+     "Estonia +372",
+     "Eswatini +268",
+     "Ethiopia +251",
+     "Falkland Islands +500",
+     "Faroe Islands +298",
+     "Fiji +679",
+     "Finland +358",
+     "France +33",
+     "French Guiana +594",
+     "French Polynesia +689",
+     "Gabon +241",
+     "Gambia +220",
+     "Georgia +995",
+     "Germany +49",
+     "Ghana +233",
+     "Gibraltar +350",
+     "Greece +30",
+     "Greenland +299",
+     "Grenada +1",
+     "Guadeloupe +590",
+     "Guam +1",
+     "Guatemala +502",
+     "Guernsey +44",
+     "Guinea +224",
+     "Guinea-Bissau +245",
+     "Guyana +592",
+     "Haiti +509",
+     "Honduras +504",
+     "Hong Kong SAR China +852",
+     "Hungary +36",
+     "Iceland +354",
+     "India +91",
+     "Indonesia +62",
+     "Iran +98",
+     "Iraq +964",
+     "Ireland +353",
+     "Isle of Man +44",
+     "Israel +972",
+     "Italy +39",
+     "Jamaica +1",
+     "Japan +81",
+     "Jersey +44",
+     "Jordan +962",
+     "Kazakhstan +7",
+     "Kenya +254",
+     "Kiribati +686",
+     "Kosovo +383",
+     "Kuwait +965",
+     "Kyrgyzstan +996",
+     "Laos +856",
+     "Latvia +371",
+     "Lebanon +961",
+     "Lesotho +266",
+     "Liberia +231",
+     "Libya +218",
+     "Liechtenstein +423",
+     "Lithuania +370",
+     "Luxembourg +352",
+     "Macao SAR China +853",
+     "Madagascar +261",
+     "Malawi +265",
+     "Malaysia +60",
+     "Maldives +960",
+     "Mali +223",
+     "Malta +356",
+     "Marshall Islands +692",
+     "Martinique +596",
+     "Mauritania +222",
+     "Mauritius +230",
+     "Mayotte +262",
+     "Mexico +52",
+     "Micronesia +691",
+     "Moldova +373",
+     "Monaco +377",
+     "Mongolia +976",
+     "Montenegro +382",
+     "Montserrat +1",
+     "Morocco +212",
+     "Mozambique +258",
+     "Myanmar (Burma) +95",
+     "Namibia +264",
+     "Nauru +674",
+     "Nepal +977",
+     "Netherlands +31",
+     "New Caledonia +687",
+     "New Zealand +64",
+     "Nicaragua +505",
+     "Niger +227",
+     "Nigeria +234",
+     "Niue +683",
+     "Norfolk Island +672",
+     "North Korea +850",
+     "North Macedonia +389",
+     "Northern Mariana Islands +1",
+     "Norway +47",
+     "Oman +968",
+     "Pakistan +92",
+     "Palau +680",
+     "Palestinian Territories +970",
+     "Panama +507",
+     "Papua New Guinea +675",
+     "Paraguay +595",
+     "Peru +51",
+     "Philippines +63",
+     "Poland +48",
+     "Portugal +351",
+     "Puerto Rico +1",
+     "Qatar +974",
+     "Réunion +262",
+     "Romania +40",
+     "Russia +7",
+     "Rwanda +250",
+     "Samoa +685",
+     "San Marino +378",
+     "São Tomé & Príncipe +239",
+     "Saudi Arabia +966",
+     "Senegal +221",
+     "Serbia +381",
+     "Seychelles +248",
+     "Sierra Leone +232",
+     "Singapore +65",
+     "Sint Maarten +1",
+     "Slovakia +421",
+     "Slovenia +386",
+     "Solomon Islands +677",
+     "Somalia +252",
+     "South Africa +27",
+     "South Korea +82",
+     "South Sudan +211",
+     "Spain +34",
+     "Sri Lanka +94",
+     "St. Barthélemy +590",
+     "St. Helena +290",
+     "St. Kitts & Nevis +1",
+     "St. Lucia +1",
+     "St. Martin +590",
+     "St. Pierre & Miquelon +508",
+     "St. Vincent & Grenadines +1",
+     "Sudan +249",
+     "Suriname +597",
+     "Svalbard & Jan Mayen +47",
+     "Sweden +46",
+     "Switzerland +41",
+     "Syria +963",
+     "Taiwan +886",
+     "Tajikistan +992",
+     "Tanzania +255",
+     "Thailand +66",
+     "Timor-Leste +670",
+     "Togo +228",
+     "Tokelau +690",
+     "Tonga +676",
+     "Trinidad & Tobago +1",
+     "Tunisia +216",
+     "Turkey +90",
+     "Turkmenistan +993",
+     "Turks & Caicos Islands +1",
+     "Tuvalu +688",
+     "U.S. Virgin Islands +1",
+     "Uganda +256",
+     "Ukraine +380",
+     "United Arab Emirates +971",
+     "United Kingdom +44",
+     "Uruguay +598",
+     "Uzbekistan +998",
+     "Vanuatu +678",
+     "Vatican City +39",
+     "Venezuela +58",
+     "Vietnam +84",
+     "Wallis & Futuna +681",
+     "Western Sahara +212",
+     "Yemen +967",
+     "Zambia +260",
+     "Zimbabwe +263"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Location (City)",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Have you ever worked for a Sony company previously?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Are you authorized to work in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Will you now, or in the future, require sponsorship to work in the United States?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Will you need relocation assistance to work at this role's specified location?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Are you currently located in the Bay Area?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Are you related to, or in a close personal relationship with, anyone who currently works for SIE or any SIE-affiliated studios? (This includes spouses, domestic partners, and significant others.)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "If yes, please state their name, the department or studio they work for, and their job title (if you know it).",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "By selecting \"Yes\", I am certifying that, to the best of my knowledge, the information I have provided in this employment application is true and correct.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "Gender",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Female",
+     "Male",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Gender Identity",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Agender",
+     "Cisgender/Female",
+     "Cisgender/Male",
+     "Female",
+     "Genderqueer",
+     "Intersex",
+     "Male",
+     "Non-binary/Gender Non-Conforming/Gender Variant",
+     "Gender Identity Not Listed",
+     "Transgender",
+     "Two-Spirit",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "What are your personal pronouns?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "He/Him",
+     "He/They",
+     "She/Her",
+     "She/They",
+     "They/Them",
+     "Xe/Xem",
+     "Ze/Zir",
+     "Pronouns Not Listed",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Sexual Orientation",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Asexual",
+     "Bisexual",
+     "Gay/Lesbian",
+     "Heterosexual",
+     "Sexual Orientation Not Listed",
+     "Pansexual",
+     "Queer",
+     "Questioning",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Are you Hispanic/Latinx?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f23",
+    "label": "Please identify your race/ethnicity",
+    "type": "select",
+    "required": true,
+    "options": [
+     "American Indian or Alaskan Native",
+     "Asian",
+     "Black or African American",
+     "Native Hawaiian or Other Pacific Islander",
+     "Two or More Races",
+     "White",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "Are you a protected veteran?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I identify as one or more of the above categories of “protected veteran”",
+     "I do not fall into one of the above categories of “protected veteran”",
+     "I previously served in the military (US), but none of the above apply to me.",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f25",
+    "label": "Do you have a disability?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes, I have a disability, or have a history/record of having a disability",
+     "No, I don’t have a disability, or a history/record of having a disability",
+     "I don't wish to answer"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "By checking this box, I agree to allow PlayStation Global to retain my data for future opportunities for employment for up to 1460 days after the conclusion of consideration of my current application for employment.",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f27",
+    "label": "By checking this box, I consent to PlayStation Global collecting, storing, and processing my responses to the demographic data surveys above.",
+    "type": "checkbox",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Preferred First Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Country",
+    "required": true,
+    "answer": "United States +1",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Location (City)",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "LinkedIn Profile URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Have you ever worked for a Sony company previously?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Are you authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Will you now, or in the future, require sponsorship to work in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Will you need relocation assistance to work at this role's specified location?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Are you currently located in the Bay Area?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Are you related to, or in a close personal relationship with, anyone who currently works for SIE or any SIE-affiliated studios? (This includes spouses, domestic partners, and significant others.)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "By selecting \"Yes\", I am certifying that, to the best of my knowledge, the information I have provided in this employment application is true and correct.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Gender",
+    "required": true,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "select",
+    "label": "Gender Identity",
+    "required": true,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 19,
+    "type": "select",
+    "label": "What are your personal pronouns?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "select",
+    "label": "Sexual Orientation",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "select",
+    "label": "Are you Hispanic/Latinx?",
+    "required": true,
+    "answer": "No",
+    "standard": true
+   },
+   {
+    "n": 22,
+    "type": "select",
+    "label": "Please identify your race/ethnicity",
+    "required": true,
+    "answer": "White",
+    "standard": true
+   },
+   {
+    "n": 23,
+    "type": "select",
+    "label": "Are you a protected veteran?",
+    "required": true,
+    "need": "no option matches \"I am not a protected veteran\""
+   },
+   {
+    "n": 24,
+    "type": "select",
+    "label": "Do you have a disability?",
+    "required": true,
+    "answer": "No, I don’t have a disability, or a history/record of having a disability",
+    "standard": true
+   },
+   {
+    "n": 25,
+    "type": "checkbox",
+    "label": "By checking this box, I consent to PlayStation Global collecting, storing, and processing my responses to the demographic data surveys above.",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  }
 }

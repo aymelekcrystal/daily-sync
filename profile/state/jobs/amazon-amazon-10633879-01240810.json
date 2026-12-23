@@ -1,6 +1,6 @@
 {
  "id": "amazon:amazon:10633879",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "amazon:amazon:10633879",
   "ats": "amazon",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:08.871Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Use AI coding agents to generate test variations and analyze failures"
    ]
   }
+ },
+ "form": {
+  "ats": "amazon",
+  "url": "https://atoz.amazon/en-us/jobs/job/10633879#origurl=https%3A%2F%2Fwww.amazon.jobs%2Fen%2Fjobs%2F10633879%2Fsr-quality-engineer-alexa-personal-agents",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

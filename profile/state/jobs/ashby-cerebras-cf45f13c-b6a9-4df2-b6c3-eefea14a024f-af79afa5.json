@@ -1,6 +1,6 @@
 {
  "id": "ashby:cerebras:cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:cerebras:cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:03.305Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "9 questions"
   }
  ],
  "fit": {
@@ -74,5 +79,180 @@
     "microservices deployment, debugging and orchestration at scale"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/cerebras/cf45f13c-b6a9-4df2-b6c3-eefea14a024f/application",
+  "fieldsHash": "6d68cc575e892745",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Open to relocation if necessary",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "LinkedIn - https://example.com...",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "LinkedIn",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I am a U.S. person – this includes any individual who is a citizen of the United States, a permanent resident alien of the United States, or a protected individual as defined by 8 U.S.C. 1324b(a)(3).",
+     "I am not a U.S. person, and I am not a current citizen or permanent resident of Cuba, Iran, North Korea, or Syria.",
+     "I am not a U.S. person, and I am a current citizen or permanent resident of Cuba, Iran, North Korea, or Syria."
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Open to relocation if necessary",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:stellartech:293",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:stellartech:293",
   "ats": "bamboohr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:25.168Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "10 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,196 @@
     "A/B tests and remote config, in-app purchases and subscriptions"
    ]
   }
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://stellartech.bamboohr.com/careers/293",
+  "fieldsHash": "4121185d69ae9f59",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Date Available",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Desired Pay",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Website, Blog or Portfolio",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Could you please clarify whether you have hands-on commercial experience in building test automation frameworks from scratch? This is one of the key requirements for this position, and it would be difficult for us to move forward without this experience.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "Link to This Job",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Do you have full professional proficiency in at least one of the following languages: Ukrainian/Russian?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Yor experience is mobile e2e automation (+manual) for iOS and Android?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Do you have full professional proficiency in at least one of the following languages: Ukrainian/Russian?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Yor experience is mobile e2e automation (+manual) for iOS and Android?",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "comeet:43.001/F2.761",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "comeet:43.001/F2.761",
   "ats": "comeet",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:28.443Z",
    "note": "fixed resume, 1 model call, covers 80%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "Virtualization, cloud, networking or storage technologies"
    ]
   }
+ },
+ "form": {
+  "ats": "comeet",
+  "url": "https://www.comeet.com/jobs/vastdata/43.001/top-graduate-qa-automation-engineer---qforce---rtp/F2.761",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

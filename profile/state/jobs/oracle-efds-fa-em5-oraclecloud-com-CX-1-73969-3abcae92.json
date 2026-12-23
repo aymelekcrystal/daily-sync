@@ -1,6 +1,6 @@
 {
  "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:73969",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:73969",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:13.341Z",
    "note": "fixed resume, 1 model call, covers 91%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Apply AI governance requirements to agents before and after release"
    ]
   }
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/73969",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

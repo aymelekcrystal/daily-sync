@@ -1,6 +1,6 @@
 {
  "id": "betterteam:zipstaff.betterteam.com:test-lead-enterprise-integration",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "betterteam:zipstaff.betterteam.com:test-lead-enterprise-integration",
   "ats": "betterteam",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:18.356Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "4 questions"
   }
  ],
  "fit": {
@@ -74,5 +79,74 @@
     "Plan operational readiness testing"
    ]
   }
+ },
+ "form": {
+  "ats": "betterteam",
+  "url": "https://zipstaff.betterteam.com/test-lead-enterprise-integration/apply/standard",
+  "fieldsHash": "cfcaddc92668b09b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Your Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Your Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Cover Letter (Optional)",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Your Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Upload Your Resume",
+    "type": "file",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Your Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "email",
+    "label": "Your Email",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Your Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Upload Your Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
  }
 }

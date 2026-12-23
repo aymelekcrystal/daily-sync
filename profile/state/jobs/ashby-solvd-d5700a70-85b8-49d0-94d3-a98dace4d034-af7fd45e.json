@@ -1,6 +1,6 @@
 {
  "id": "ashby:solvd:d5700a70-85b8-49d0-94d3-a98dace4d034",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:solvd:d5700a70-85b8-49d0-94d3-a98dace4d034",
   "ats": "ashby",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:04.400Z",
    "note": "fixed resume, 1 model call, covers 82%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "7 questions"
   }
  ],
  "fit": {
@@ -69,5 +74,146 @@
     "Build freshness and retirement tests (source-modified-to-index-available lag, retired items disappear on sync)"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/Solvd/d5700a70-85b8-49d0-94d3-a98dace4d034/application",
+  "fieldsHash": "0501a6949ef8dd10",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f5",
+    "label": "Compensation Expectations",
+    "type": "number",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "A1-A2",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "B1-B2",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "C1-C2",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Native",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Do you currently have the legal right to work in the country where this role is based?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes, I am authorized to work without sponsorship",
+     "Yes, but I require visa sponsorship",
+     "No, I am not currently authorized"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "I agree",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "number",
+    "label": "Compensation Expectations",
+    "required": false,
+    "answer": "105000",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Do you currently have the legal right to work in the country where this role is based?",
+    "required": false,
+    "answer": "Yes, I am authorized to work without sponsorship",
+    "standard": false
+   }
+  ]
  }
 }

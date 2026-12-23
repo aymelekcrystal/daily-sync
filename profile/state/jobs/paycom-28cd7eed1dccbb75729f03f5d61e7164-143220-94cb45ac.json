@@ -1,6 +1,6 @@
 {
  "id": "paycom:28cd7eed1dccbb75729f03f5d61e7164:143220",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paycom:28cd7eed1dccbb75729f03f5d61e7164:143220",
   "ats": "paycom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:07.236Z",
    "note": "fixed resume, 1 model call, covers 67%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "embedded software testing"
    ]
   }
+ },
+ "form": {
+  "ats": "paycom",
+  "url": "https://www.paycomonline.net/v4/ats/web.php/portal/28cd7eed1dccbb75729f03f5d61e7164/jobs/143220",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

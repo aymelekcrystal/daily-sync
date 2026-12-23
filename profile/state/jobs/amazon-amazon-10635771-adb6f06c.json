@@ -1,6 +1,6 @@
 {
  "id": "amazon:amazon:10635771",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "amazon:amazon:10635771",
   "ats": "amazon",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:03.326Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Engage in code reviews to ensure testability and unit test designs"
    ]
   }
+ },
+ "form": {
+  "ats": "amazon",
+  "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10635771%2Fapply%3FapplicationTrackingId%3Da5120282-99ea-4a12-86d2-8628845cb780%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D75817218385885152726320838692365679322%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1798061056",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

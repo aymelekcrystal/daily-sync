@@ -1,6 +1,6 @@
 {
  "id": "ashby:plenful:d3166154-4e4d-4062-97ba-fc567cbfe360",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:plenful:d3166154-4e4d-4062-97ba-fc567cbfe360",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:04.651Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "12 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,214 @@
     "YAML-based testing"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/plenful/d3166154-4e4d-4062-97ba-fc567cbfe360/application",
+  "fieldsHash": "96797dfae6f0d5d6",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you current authorized to work in the location this job is posted?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "If you have a preferred name, please share it here.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f8",
+    "label": "LinkedIn Profile",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "Data Consent",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I agree",
+     "No, I do not agree"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you current authorized to work in the location this job is posted?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "url",
+    "label": "LinkedIn Profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Will you now, or in the future, require sponsorship?",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

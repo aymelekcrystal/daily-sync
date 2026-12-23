@@ -1,6 +1,6 @@
 {
  "id": "avature:143949",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "avature:143949",
   "ats": "avature",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:21:57.389Z",
    "note": "fixed resume, 1 model call, covers 90%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "Contribute to performance optimization and tuning of application infrastructure"
    ]
   }
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://login.ibm.com/authsvc/mtfim/sps/authsvc?PolicyId=urn:ibm:security:authentication:asf:basicldapuser&Target=https%3A%2F%2Flogin.ibm.com%2Foidc%2Fendpoint%2Fdefault%2Fauthorize%3Fclient_id%3DZmNmMjY5NjMtZTBlZS00%26stateId%3D49460b24-d2e6-4b48-a363-bd6a2a8d373d%26txn%3D41fad1b1-06d4-4d49-8374-433b12c729ea",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

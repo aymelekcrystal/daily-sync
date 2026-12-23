@@ -1,6 +1,6 @@
 {
  "id": "dayforce:moneygram|candidateportal:804",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "dayforce:moneygram|candidateportal:804",
   "ats": "dayforce",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:27.843Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Salesforce platform testing"
    ]
   }
+ },
+ "form": {
+  "ats": "dayforce",
+  "url": "https://jobs.dayforcehcm.com/en-US/moneygram/candidateportal/jobs/804",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "phenom:10167218",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:10167218",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:26.499Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Streaming media concepts (playback quality, ABR, DRM, codec behavior)"
    ]
   }
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://join.disneycareers.com/global/en/job/10167218/Software-Development-Engineer-in-Test-II-Disney-Media-Player",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

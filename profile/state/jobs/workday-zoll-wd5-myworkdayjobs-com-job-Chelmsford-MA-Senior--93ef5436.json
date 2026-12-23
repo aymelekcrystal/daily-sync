@@ -1,6 +1,6 @@
 {
  "id": "workday:zoll.wd5.myworkdayjobs.com/job/Chelmsford-MA/Senior-Automation-Engineer_R20937",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:zoll.wd5.myworkdayjobs.com/job/Chelmsford-MA/Senior-Automation-Engineer_R20937",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:47.492Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "C#/.NET backend"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://zoll.wd5.myworkdayjobs.com/zollmedicalcorp/job/Chelmsford-MA/Senior-Automation-Engineer_R20937",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

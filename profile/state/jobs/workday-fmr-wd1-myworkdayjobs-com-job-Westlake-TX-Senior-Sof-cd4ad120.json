@@ -1,6 +1,6 @@
 {
  "id": "workday:fmr.wd1.myworkdayjobs.com/job/Westlake-TX/Senior-Software-Quality-Engineer--Rest-Assured-or-Karate-_2135928",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:fmr.wd1.myworkdayjobs.com/job/Westlake-TX/Senior-Software-Quality-Engineer--Rest-Assured-or-Karate-_2135928",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:43.013Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -70,5 +75,13 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://fmr.wd1.myworkdayjobs.com/targeted/job/Westlake-TX/Senior-Software-Quality-Engineer--Rest-Assured-or-Karate-_2135928-2",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

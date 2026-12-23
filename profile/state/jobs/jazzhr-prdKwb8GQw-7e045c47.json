@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:prdKwb8GQw",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:prdKwb8GQw",
   "ats": "jazzhr",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:46.694Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -69,5 +74,13 @@
     "MS Office and related products"
    ]
   }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://zealogicsllc.applytojob.com/apply/jobs/details/prdKwb8GQw",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:CrownInnovationsInc:744000162400709",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:CrownInnovationsInc:744000162400709",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:06.167Z",
    "note": "fixed resume, 1 model call"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -67,5 +72,13 @@
    "F2",
    "F6"
   ]
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/CrownInnovationsInc/publication/50d1f36b-04ac-4b1c-9269-482f6d7759ab?dcr_ci=CrownInnovationsInc",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "breezy:urrly:3a6b31a29673",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:urrly:3a6b31a29673",
   "ats": "breezy",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:23.593Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "6 questions"
   }
  ],
  "fit": {
@@ -70,5 +75,109 @@
     "Distributed systems testing"
    ]
   }
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://urrly.breezy.hr/p/3a6b31a29673-qa-lead-ai-quality-engineering/apply",
+  "fieldsHash": "2c8bf8eeb50a504e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Experience Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Describe a reusable CI test harness you personally built for agents, conversational AI, or a similar complex workflow. What did you own, what was asserted deterministically versus scored, and how did you make failures reproducible and actionable?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "By providing your phone number you agree to receive informational text messages from Urrly. Urrly will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "textarea",
+    "label": "Describe a reusable CI test harness you personally built for agents, conversational AI, or a similar complex workflow. What did you own, what was asserted deterministically versus scored, and how did you make failures reproducible and actionable?",
+    "required": true,
+    "answer": "The closest thing I have built is the Playwright and TypeScript framework I architect and maintain at Teladoc. It uses Page Object Model so teams can reuse components, runs in Jenkins CI/CD, and sits alongside Postman and REST Assured checks on service behavior and response contracts. I own its design, the GitHub branching, and the test reporting, and I scope what to automate with development and product during refinement. Everything it asserts is deterministic: UI state, workflow steps, status codes, payload content, and backend records I check through SQL or JDBC. I have not yet built a separate scored evaluation layer for LLM output, and I won't pretend otherwise. I have used AI-powered self-healing and AI testing, and I would build the scored layer for conversational quality and relevance next to the deterministic checks, not in place of them. For reproducibility, I diagnose flaky tests by looking at timing, locators, and test data dependencies, then fix the cause instead of adding retries. Failures come with reproduction steps, evidence, severity, and environment details, which keeps triage short. That is the habit I would bring to your first-month goal of a critical customer regression suite running in CI with reproducible data and clear failure reports.",
+    "drafted": true
+   },
+   {
+    "n": 6,
+    "type": "checkbox",
+    "label": "By providing your phone number you agree to receive informational text messages from Urrly. Urrly will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
+  ]
  }
 }

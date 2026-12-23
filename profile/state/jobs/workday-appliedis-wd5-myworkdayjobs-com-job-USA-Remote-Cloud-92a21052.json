@@ -1,6 +1,6 @@
 {
  "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Cloud-Migration-Test-Automation-Engineer_JR2026001422",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Cloud-Migration-Test-Automation-Engineer_JR2026001422",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:50.242Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "validates Azure and AWS configurations after migration, including networking, DNS and identity"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://appliedis.wd5.myworkdayjobs.com/ais_careers/job/USA-Remote/Cloud-Migration-Test-Automation-Engineer_JR2026001422",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

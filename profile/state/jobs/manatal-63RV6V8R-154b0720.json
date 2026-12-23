@@ -1,6 +1,6 @@
 {
  "id": "manatal:63RV6V8R",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:63RV6V8R",
   "ats": "manatal",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:53.998Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "5 questions"
   }
  ],
  "fit": {
@@ -69,5 +74,100 @@
     "Familiarity with EHRs, HL7, and FHIR integrations"
    ]
   }
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/trac-recruiting/job/63RV6V8R/apply",
+  "fieldsHash": "b40235955728fd4a",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Are you authorized to work in the United States of America without current OR future sponsorship?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "Are you authorized to work in the United States of America without current OR future sponsorship?",
+    "required": true,
+    "answer": "No",
+    "standard": false,
+    "fillFailed": true
+   }
+  ]
  }
 }

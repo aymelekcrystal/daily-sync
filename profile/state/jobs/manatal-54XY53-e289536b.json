@@ -1,6 +1,6 @@
 {
  "id": "manatal:54XY53",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:54XY53",
   "ats": "manatal",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:51.626Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: required GitHub/portfolio link"
   }
  ],
  "fit": {
@@ -72,5 +77,95 @@
     "cloud-hosted testing solutions such as Sauce Labs or BrowserStack"
    ]
   }
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/forkpoint/job/54XY53/apply",
+  "fieldsHash": "042ae11db287cc84",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "GitHub, Bitbucket or GitLab",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "GitHub, Bitbucket or GitLab",
+    "required": true,
+    "need": "required GitHub/portfolio link"
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ],
+  "manual": "required GitHub/portfolio link"
  }
 }

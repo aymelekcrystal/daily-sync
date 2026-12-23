@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:cricut:744000167018530",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:cricut:744000167018530",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:18.775Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Work with telemetry, analytics and monitoring tools"
    ]
   }
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/Cricut/publication/2b59d8c1-4f6f-4c86-8937-db0ea03c7aed?dcr_ci=Cricut",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

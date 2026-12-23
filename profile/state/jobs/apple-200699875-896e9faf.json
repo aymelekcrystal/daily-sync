@@ -1,6 +1,6 @@
 {
  "id": "apple:200699875",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "apple:200699875",
   "ats": "apple",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:22:07.957Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Testing creative or professional media applications with stateful user workflows"
    ]
   }
+ },
+ "form": {
+  "ats": "apple",
+  "url": "https://jobs.apple.com/en-us/details/200699875/software-development-engineer-in-test",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

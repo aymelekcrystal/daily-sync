@@ -1,6 +1,6 @@
 {
  "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4747032",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4747032",
   "ats": "paylocity",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T21:23:13.738Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "25 questions"
   }
  ],
  "fit": {
@@ -70,5 +75,391 @@
     "Assist development in creating release notes"
    ]
   }
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4747032",
+  "fieldsHash": "fb63a16bb7d06c5c",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload your resume and we'll automatically fill out your application",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Middle Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Preferred First Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Email Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Mobile Number",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Home Phone Number",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Have you applied for a job with us before?",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f10",
+    "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f11",
+    "label": "Country",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Address Line 1",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f13",
+    "label": "Address Line 2(optional)",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "County",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Zip Code",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Available to Start",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f19",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f20",
+    "label": "Desired Salary Type",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f21",
+    "label": "Salary Range",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "to",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f23",
+    "label": "Referred by",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f24",
+    "label": "Skills",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f25",
+    "label": "Have you worked with us before?",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f26",
+    "label": "Upload Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f27",
+    "label": "Fill out application with my resume",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f28",
+    "label": "How did you hear about us?(optional)",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Online Job Board",
+     "Company Website",
+     "Friend or Family Member",
+     "Current Employee",
+     "Other"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload your resume and we'll automatically fill out your application",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Preferred First Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Mobile Number",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Home Phone Number",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Have you applied for a job with us before?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Country",
+    "required": true,
+    "answer": "United States",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Address Line 1",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "County",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "State",
+    "required": true,
+    "answer": "NC",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Zip Code",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 17,
+    "type": "text",
+    "label": "Available to Start",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 18,
+    "type": "select",
+    "label": "Desired Salary Type",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 19,
+    "type": "text",
+    "label": "Salary Range",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 20,
+    "type": "checkbox",
+    "label": "Fill out application with my resume",
+    "required": false,
+    "need": "resume as text"
+   },
+   {
+    "n": 21,
+    "type": "text",
+    "label": "Zip Code - ZIP",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 22,
+    "type": "text",
+    "label": "Country - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "County - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 24,
+    "type": "text",
+    "label": "State - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 25,
+    "type": "text",
+    "label": "Zip Code - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }
