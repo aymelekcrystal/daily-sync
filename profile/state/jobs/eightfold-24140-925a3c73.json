@@ -1,6 +1,6 @@
 {
  "id": "eightfold:24140",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "eightfold:24140",
   "ats": "eightfold",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -86,15 +91,16 @@
  },
  "form": {
   "ats": "eightfold",
-  "url": "https://slb.eightfold.ai/careers/apply?pid=563499734885268",
+  "url": "https://slb.eightfold.ai/careers/job/563499734885268",
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "the site shows a bot check"
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797334657.916719"
+  "ts": "1797334657.916719",
+  "removed": true
  },
  "checkedAt": "2026-12-23T20:08:05.936Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "icims:53486",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:53486",
   "ats": "icims",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -86,7 +91,7 @@
  },
  "form": {
   "ats": "icims",
-  "url": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?mobile=false&width=1170&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "url": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?in_iframe=1",
   "fieldsHash": "",
   "questions": [],
   "items": [],

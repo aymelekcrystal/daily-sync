@@ -1,6 +1,6 @@
 {
  "id": "icims:careers-itcfederal.icims.com:1808",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:careers-itcfederal.icims.com:1808",
   "ats": "icims",
@@ -91,6 +91,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {
@@ -121,7 +126,7 @@
  },
  "form": {
   "ats": "icims",
-  "url": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job?mobile=false&width=1134&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "url": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job",
   "fieldsHash": "",
   "questions": [],
   "items": [],

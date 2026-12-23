@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.pplweb.com:15384",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.pplweb.com:15384",
   "ats": "jibe",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -87,7 +92,7 @@
  },
  "form": {
   "ats": "jibe",
-  "url": "https://careers-pplweb.icims.com/jobs/15384/login?mobile=false&width=768&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "url": "https://careers-pplweb.icims.com/jobs/15384/login",
   "fieldsHash": "",
   "questions": [],
   "items": [],

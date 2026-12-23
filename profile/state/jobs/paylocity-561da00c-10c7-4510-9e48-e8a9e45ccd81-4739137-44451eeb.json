@@ -1,6 +1,6 @@
 {
  "id": "paylocity:561da00c-10c7-4510-9e48-e8a9e45ccd81:4739137",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:561da00c-10c7-4510-9e48-e8a9e45ccd81:4739137",
   "ats": "paylocity",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "25 questions"
   }
  ],
  "fit": {
@@ -424,19 +429,26 @@
    {
     "n": 22,
     "type": "text",
-    "label": "County - Address line 2",
+    "label": "City - Address line 2",
     "required": true,
     "need": "required, not filled"
    },
    {
     "n": 23,
     "type": "text",
-    "label": "State - Address line 2",
+    "label": "County - Address line 2",
     "required": true,
     "need": "required, not filled"
    },
    {
     "n": 24,
+    "type": "text",
+    "label": "State - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 25,
     "type": "text",
     "label": "Zip Code - Address line 2",
     "required": true,

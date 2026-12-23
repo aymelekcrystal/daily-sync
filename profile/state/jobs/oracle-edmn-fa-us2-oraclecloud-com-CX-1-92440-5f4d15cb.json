@@ -1,6 +1,6 @@
 {
  "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_1:92440",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_1:92440",
   "ats": "oracle",
@@ -63,6 +63,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailorFails": 1,

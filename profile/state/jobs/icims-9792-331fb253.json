@@ -1,6 +1,6 @@
 {
  "id": "icims:9792",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "icims:9792",
   "ats": "icims",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -87,7 +92,7 @@
  },
  "form": {
   "ats": "icims",
-  "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job",
+  "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job?in_iframe=1",
   "fieldsHash": "",
   "questions": [],
   "items": [],

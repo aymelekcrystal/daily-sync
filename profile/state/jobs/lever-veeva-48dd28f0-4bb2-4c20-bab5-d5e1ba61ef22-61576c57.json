@@ -1,6 +1,6 @@
 {
  "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
   "ats": "lever",
@@ -48,6 +48,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "11 questions"
   }
  ],
  "tailor": {
@@ -80,7 +85,7 @@
  "form": {
   "ats": "lever",
   "url": "https://jobs.lever.co/veeva/48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22/apply",
-  "fieldsHash": "1639cee631463c13",
+  "fieldsHash": "f4936563d5f40876",
   "questions": [
    {
     "key": "f0",
@@ -174,7 +179,7 @@
    },
    {
     "key": "f12",
-    "label": "Do you now, or in the future require sponsorship?",
+    "label": "Do you now, or will you in the future, require employment visa sponsorship to work in the United States? (For example, F-1, CPT/OPT, J-1, H-1B, TN, etc.)",
     "type": "radio",
     "required": true,
     "options": [
@@ -270,7 +275,7 @@
    {
     "n": 10,
     "type": "radio",
-    "label": "Do you now, or in the future require sponsorship?",
+    "label": "Do you now, or will you in the future, require employment visa sponsorship to work in the United States? (For example, F-1, CPT/OPT, J-1, H-1B, TN, etc.)",
     "required": true,
     "answer": "No",
     "standard": false

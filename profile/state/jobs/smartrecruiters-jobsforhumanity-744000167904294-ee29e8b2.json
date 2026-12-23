@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:jobsforhumanity:744000167904294",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "smartrecruiters:jobsforhumanity:744000167904294",
   "ats": "smartrecruiters",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -87,15 +92,16 @@
  },
  "form": {
   "ats": "smartrecruiters",
-  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/JobsForHumanity/publication/e56987a7-dc19-4e6b-858f-04de37e564f8?dcr_ci=JobsForHumanity",
+  "url": "https://jobs.smartrecruiters.com/JobsForHumanity/744000167904294-remote-software-test-engineer",
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "the site shows a bot check"
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797647144.146299"
+  "ts": "1797647144.146299",
+  "removed": true
  },
  "checkedAt": "2026-12-23T20:08:05.936Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:hudl:8325526",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:hudl:8325526",
   "ats": "greenhouse",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "18 questions"
   }
  ],
  "fit": {
@@ -666,7 +671,7 @@
     "type": "textarea",
     "label": "Why are you excited to focus your QA work on video and media data infrastructure? In 2–3 sentences, tell us what sparks your interest in playback quality and mention any relevant projects or testing experience you have (prior video experience is entirely optional).",
     "required": true,
-    "answer": "I am drawn to video and media data work because playback quality is something a coach or athlete notices immediately, and it depends on many layers behaving correctly, which is the kind of system I like to investigate. I have not tested video encoding directly, but I have spent seven years validating APIs, backend data and end-to-end workflows with Playwright, Selenium, REST Assured and SQL, and I have used JMeter to check how applications respond under load. Hudl's Core Video & Data team, where coaches and athletes rely on video to train and improve, is where I want to apply that experience and learn the video side of the stack.",
+    "answer": "I like QA work where the product has to hold up in front of people who depend on it, and Hudl's platform for coaches and athletes to capture video and analyze data is a good example. Playback quality is something users notice right away, so catching problems early matters, and I enjoy digging into root causes with data. I have not tested video encoding directly, but I have years of Playwright, API and SQL data validation, and risk-based testing at Teladoc, Allstate and Pendo that I would bring to Core Video & Data.",
     "drafted": true
    },
    {

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:racapitalmanagementllc:5496886008",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:racapitalmanagementllc:5496886008",
   "ats": "greenhouse",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "23 questions"
   }
  ],
  "fit": {
@@ -772,7 +777,7 @@
     "type": "textarea",
     "label": "Tell us about a bug or flaky test you tracked down. How did you find the cause, and what did you change?",
     "required": true,
-    "answer": "When a Playwright test at Teladoc passes on one run and fails on the next, I sort the cause into four buckets: timing, locators, test data dependencies, or real application behavior. I rerun the test in isolation and then in the full suite, and compare traces and logs from a passing and a failing run to see where they differ. Usually that shows whether the test is racing the page, matching a fragile locator, or relying on data left behind by another test. The fix follows the cause: I wait on the element or response the test needs instead of a fixed pause, use a stable locator in the Page Object, or have the test set up its own data. If the evidence points to the application, I write it up as a defect with reproduction steps instead of hiding it in the test.",
+    "answer": "At Teladoc I work on a Playwright and TypeScript framework, and part of my job is diagnosing flaky tests. My approach is to look at timing, locators, test data dependencies and the application's behavior, one at a time, until the failure repeats on demand. In a typical case I find that a test depends on data another run has changed, or that it clicks before the page has settled. The fix is usually to make the test create its own data and wait on a real condition in the app instead of a fixed pause, or to use a more stable locator. I like this work because a flaky suite makes people stop trusting results, and RMS needs releases that the team can trust.",
     "drafted": true
    },
    {
@@ -780,7 +785,7 @@
     "type": "textarea",
     "label": "How do you use AI tools such as Claude, Copilot or ChatGPT when you write or debug tests? Give one example of something you checked or fixed in AI-generated code.",
     "required": true,
-    "answer": "I use AI tools as a fast first draft and treat anything they produce like a pull request from a new teammate: I read it, run it, and question it. In my current work I also use AI-powered self-healing, where a tool repairs a broken locator, and I check that the healed locator still points at the element the test intends to verify, not just that the test turns green. A test that passes against the wrong element is worse than a failing one, so I review those changes and put the correct locator in the Page Object. I also look for AI-written tests that use fixed waits, weak assertions or shared test data, and I rewrite them so they are stable and actually check behavior. I am comfortable writing tests in Java, TypeScript and Python-style logic by hand, so the AI saves me typing time but does not replace my own judgment.",
+    "answer": "I use AI tools as a fast first draft, and I treat the output like code from a new teammate that needs review. They help me with boilerplate for page objects, ideas for edge cases, and reading unfamiliar error messages. What I check is whether the locators are stable, whether the assertions test real behavior, and whether the waits are sound, because generated tests often pass without proving much. For example, I have corrected generated UI tests that relied on fixed delays or brittle selectors by rewriting them to wait on actual conditions and to assert the specific outcome. I also write and debug tests by hand, and I make sure I can explain every line I keep.",
     "drafted": true
    },
    {

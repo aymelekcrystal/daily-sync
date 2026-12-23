@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:toshibaglobalcommercesolutions:5296697007",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:toshibaglobalcommercesolutions:5296697007",
   "ats": "greenhouse",
@@ -48,6 +48,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "28 questions"
   }
  ],
  "tailor": {
@@ -1059,7 +1064,7 @@
     "type": "textarea",
     "label": "Is there any reason why you would not be able to perform the duties of the job to which you have applied? If so, please explain.",
     "required": true,
-    "answer": "No, I don't know of any reason that would keep me from performing the duties of the Software Test Engineer III role. I have more than seven years in software test engineering, including Selenium, Cucumber, TestNG, Postman, REST Assured and Jenkins work, plus Java, which are the tools and skills the posting names. I have also written test strategies and traceability matrices, tracked defects through the Agile lifecycle, and mentored other QA engineers, which matches the guidance and documentation parts of the role. Some areas, such as Linux, containerized test environments and retail point of sale systems, are less central to my recent work, and I would be glad to build on them. Testing the self-checkout and in-store solutions that Toshiba Global Commerce Solutions builds for retailers is the kind of work I want to do.",
+    "answer": "No, I don't know of any reason that would keep me from performing the duties of this role. I have more than seven years in test automation, and I have worked with the tools you list: Selenium, Cucumber, TestNG, Jenkins, Postman and Java. I have also analyzed requirements, built traceability matrices, tracked defects through the Agile lifecycle and mentored other QA engineers, which matches the coverage, reporting and guidance work in the posting. Verifying Point of Sale solutions that people use at self-checkout and in stores every day is work I would take seriously, and I am glad to talk through any detail of the role with you.",
     "drafted": true
    },
    {

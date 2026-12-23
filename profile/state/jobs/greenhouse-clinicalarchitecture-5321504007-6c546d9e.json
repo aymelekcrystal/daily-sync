@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:clinicalarchitecture:5321504007",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:clinicalarchitecture:5321504007",
   "ats": "greenhouse",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "16 questions"
   }
  ],
  "fit": {
@@ -597,7 +602,7 @@
     "type": "textarea",
     "label": "Do you have at least 5 years of working experience testing applications for usability, functionality, and performance?",
     "required": true,
-    "answer": "Yes. I have more than seven years in QA, starting in May 2019 and continuing through my current role at Teladoc. In that time I have tested functionality through manual and automated regression, cross-browser, and web and mobile user story validation, and I have checked API behavior with Postman, REST Assured, and Karate. For performance, I built JMeter scenarios at Pendo to see how applications respond under different user loads, and I have used JMeter for basic performance testing of workflows and APIs at Teladoc. On usability, my experience is mostly through verifying customer-facing workflows against specifications, and I would be glad to grow that side of the work with your team. I also query Oracle SQL data to confirm that backend records match what the application shows, which fits the database validation this role asks for.",
+    "answer": "Yes. I have worked in software testing since May 2019, which is more than 7 years, across manual and automated work. At Pendo and Affirm I wrote and ran detailed functional, regression, and cross-browser test cases, and at Teladoc I still own QA from requirements through reporting. For performance, I built JMeter scenarios at Pendo to check application response under different user loads, and I have used JMeter at Teladoc for workflows and APIs. I also verify usability and functional behavior against user stories and specifications, and I check backend data with Oracle SQL, which matches what Clinical Architecture asks for in this role.",
     "drafted": true
    },
    {

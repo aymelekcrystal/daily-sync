@@ -1,6 +1,6 @@
 {
  "id": "jibe:careers.ctg.com:20976",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jibe:careers.ctg.com:20976",
   "ats": "jibe",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -87,7 +92,7 @@
  },
  "form": {
   "ats": "jibe",
-  "url": "https://usjobs-ctg.icims.com/jobs/20976/login?mobile=false&width=1230&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+  "url": "https://usjobs-ctg.icims.com/jobs/20976/login",
   "fieldsHash": "",
   "questions": [],
   "items": [],

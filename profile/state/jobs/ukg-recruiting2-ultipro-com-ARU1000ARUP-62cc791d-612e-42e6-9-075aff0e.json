@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
   "ats": "ukg",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {

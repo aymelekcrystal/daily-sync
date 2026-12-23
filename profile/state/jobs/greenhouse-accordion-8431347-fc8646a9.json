@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:accordion:8431347",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:accordion:8431347",
   "ats": "greenhouse",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "13 questions"
   }
  ],
  "fit": {
@@ -550,7 +555,7 @@
     "type": "textarea",
     "label": "Describe a specific AI-assisted workflow you've built or refined in the last 6 months — what it does, what you tried that didn't work, and what you'd change if you rebuilt it today.",
     "required": true,
-    "answer": "At Teladoc I use AI-powered self-healing in the TypeScript and Playwright framework I maintain, together with a routine for diagnosing flaky tests that run in Jenkins. Self-healing adjusts to locator changes, and I pair it with a review of each flaky failure for timing, locator, test data and application causes. What didn't work was leaning on self-healing alone, because it can quietly pass a test that should have failed and hide a real timing or data problem. So I stopped treating a healed locator as a fix and started treating it as a signal to look at. If I rebuilt it today, I would log every heal for human review and make a recurring heal on the same element open a ticket. I would also keep the flaky-test checklist next to the suite so other QA engineers can use it, since I mentor them on debugging. That habit of not trusting a green result without evidence is what draws me to Accordion, where the posting describes catching a plausible-but-wrong agent answer before a CFO sees it. I haven't built LLM evals yet, but I would bring the same discipline of checking what a passing result really proves.",
+    "answer": "At Teladoc I use AI powered self-healing on our TypeScript and Playwright suite, which is built with Page Object Model and runs in Jenkins. It repairs broken locators so small UI changes don't stop a run, and I pair it with my own diagnosis of flaky tests. What didn't work was treating healing as the whole answer. Many of the flaky failures came from timing and test data dependencies, and a better locator did nothing for those, so I had to look at application behavior and data setup as well. I also saw the risk that a healed test can pass while hiding a real change in the page. If I rebuilt it today, I would record every healed locator and have someone review it before it becomes permanent, so the tool never quietly decides what counts as correct. I would also sort failures by cause (locator, timing, data, real defect) from the start. This is part of why Accordion's role interests me, since your team is building agentic systems for CFOs and treats a plausible-but-wrong answer as a serious defect. I haven't built LLM evals yet, but the habit of not trusting an output just because it looks fine is one I already practice.",
     "drafted": true
    },
    {

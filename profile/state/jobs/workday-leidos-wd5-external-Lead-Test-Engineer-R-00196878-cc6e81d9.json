@@ -1,6 +1,6 @@
 {
  "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
   "ats": "workday",
@@ -49,6 +49,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "tailor": {

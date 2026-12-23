@@ -1,6 +1,6 @@
 {
  "id": "ashby:vultr:b86215dc-54b8-4917-8b8c-3c09343dd4c5",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:vultr:b86215dc-54b8-4917-8b8c-3c09343dd4c5",
   "ats": "ashby",
@@ -48,6 +48,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "9 questions"
   }
  ],
  "tailor": {
@@ -80,7 +85,7 @@
  "form": {
   "ats": "ashby",
   "url": "https://jobs.ashbyhq.com/Vultr/b86215dc-54b8-4917-8b8c-3c09343dd4c5/application",
-  "fieldsHash": "f3b1cd546b1a8bfa",
+  "fieldsHash": "1d6af1253c361ad5",
   "questions": [
    {
     "key": "f0",
@@ -104,52 +109,42 @@
    },
    {
     "key": "f4",
-    "label": "Are you currently employed?",
-    "type": "radio",
-    "required": true,
-    "options": [
-     "Yes",
-     "No"
-    ]
-   },
-   {
-    "key": "f6",
     "label": "resume",
     "type": "file",
     "required": false
    },
    {
-    "key": "f7",
+    "key": "f5",
     "label": "Name",
     "type": "text",
     "required": true
    },
    {
-    "key": "f8",
+    "key": "f6",
     "label": "Email",
     "type": "email",
     "required": true
    },
    {
-    "key": "f9",
+    "key": "f7",
     "label": "LinkedIn URL",
     "type": "text",
     "required": true
    },
    {
-    "key": "f10",
+    "key": "f8",
     "label": "Resume",
     "type": "file",
     "required": true
    },
    {
-    "key": "f11",
+    "key": "f9",
     "label": "Which U.S. State are you located in?",
     "type": "text",
     "required": true
    },
    {
-    "key": "f12",
+    "key": "f10",
     "label": "What are your compensation expectations?",
     "type": "text",
     "required": true
@@ -174,20 +169,13 @@
    },
    {
     "n": 3,
-    "type": "radio",
-    "label": "Are you currently employed?",
-    "required": true,
-    "need": "new question"
-   },
-   {
-    "n": 4,
     "type": "file",
     "label": "resume",
     "required": false,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 5,
+    "n": 4,
     "type": "text",
     "label": "Name",
     "required": true,
@@ -195,7 +183,7 @@
     "standard": false
    },
    {
-    "n": 6,
+    "n": 5,
     "type": "email",
     "label": "Email",
     "required": true,
@@ -203,7 +191,7 @@
     "standard": false
    },
    {
-    "n": 7,
+    "n": 6,
     "type": "text",
     "label": "LinkedIn URL",
     "required": true,
@@ -211,21 +199,21 @@
     "standard": false
    },
    {
-    "n": 8,
+    "n": 7,
     "type": "file",
     "label": "Resume",
     "required": true,
     "answer": "tailored resume (PDF below)"
    },
    {
-    "n": 9,
+    "n": 8,
     "type": "text",
     "label": "Which U.S. State are you located in?",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 10,
+    "n": 9,
     "type": "text",
     "label": "What are your compensation expectations?",
     "required": true,

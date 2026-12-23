@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
   "ats": "clearcompany",
@@ -65,6 +65,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {

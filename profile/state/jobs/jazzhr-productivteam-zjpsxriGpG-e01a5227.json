@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:productivteam:zjpsxriGpG",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:productivteam:zjpsxriGpG",
   "ats": "jazzhr",
@@ -64,6 +64,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "the posting is closed"
   }
  ],
  "tailor": {
@@ -96,176 +101,15 @@
  "form": {
   "ats": "jazzhr",
   "url": "https://productivteam.applytojob.com/apply/zjpsxriGpG/SDET-AIAssisted",
-  "fieldsHash": "01d07af7f6a9856a",
-  "questions": [
-   {
-    "key": "f0",
-    "label": "First Name",
-    "type": "text",
-    "required": true
-   },
-   {
-    "key": "f1",
-    "label": "Last Name",
-    "type": "text",
-    "required": true
-   },
-   {
-    "key": "f2",
-    "label": "Email Address",
-    "type": "email",
-    "required": true
-   },
-   {
-    "key": "f3",
-    "label": "Phone",
-    "type": "phone",
-    "required": true
-   },
-   {
-    "key": "f4",
-    "label": "Resume",
-    "type": "file",
-    "required": true
-   },
-   {
-    "key": "f5",
-    "label": "Which test automation frameworks have you worked with, and at what level?",
-    "type": "textarea",
-    "required": true
-   },
-   {
-    "key": "f6",
-    "label": "Which AI coding tools have you used, and what do you use them for in your testing work?",
-    "type": "textarea",
-    "required": true
-   },
-   {
-    "key": "f7",
-    "label": "What is your expected monthly or hourly rate (USD)?",
-    "type": "text",
-    "required": true
-   },
-   {
-    "key": "f8",
-    "label": "Are you located in Poland?",
-    "type": "select",
-    "required": true,
-    "options": [
-     "Yes",
-     "No"
-    ]
-   },
-   {
-    "key": "f9",
-    "label": "Working hours are 3:00 PM – 11:00 PM local time to fully overlap with US hours, plus a weekly 2:00 AM deployment. Are you comfortable with this schedule?",
-    "type": "select",
-    "required": true,
-    "options": [
-     "Yes",
-     "No"
-    ]
-   },
-   {
-    "key": "f10",
-    "label": "Do you consent to background check if offered?",
-    "type": "select",
-    "required": true,
-    "options": [
-     "Yes",
-     "No"
-    ]
-   }
-  ],
-  "items": [
-   {
-    "n": 1,
-    "type": "text",
-    "label": "First Name",
-    "required": true,
-    "answer": "Crystal",
-    "standard": false
-   },
-   {
-    "n": 2,
-    "type": "text",
-    "label": "Last Name",
-    "required": true,
-    "answer": "Aymelek",
-    "standard": false
-   },
-   {
-    "n": 3,
-    "type": "email",
-    "label": "Email Address",
-    "required": true,
-    "answer": "aymelek.crystal@gmail.com",
-    "standard": false
-   },
-   {
-    "n": 4,
-    "type": "phone",
-    "label": "Phone",
-    "required": true,
-    "answer": "9196355077",
-    "standard": false
-   },
-   {
-    "n": 5,
-    "type": "file",
-    "label": "Resume",
-    "required": true,
-    "answer": "tailored resume (PDF below)"
-   },
-   {
-    "n": 6,
-    "type": "textarea",
-    "label": "Which test automation frameworks have you worked with, and at what level?",
-    "required": true,
-    "answer": "My strongest current work is in Playwright with TypeScript, where I architect and maintain the UI framework at Teladoc using Page Object Model and run it in Jenkins. Before that I spent years in Selenium with Java, building Selenium Grid, TestNG and Maven suites at Pendo and extending a shared Selenium framework used by several product teams at Allstate. I have written Cucumber BDD tests with Gherkin on both stacks, and I have also used Playwright at Pendo and Allstate. For APIs I use REST Assured, Karate and Postman to check status codes, payloads and backend behavior. I would call my level hands-on and ownership-oriented: I design the structure, write the code, debug failures and mentor other QA engineers on it.",
-    "drafted": true
-   },
-   {
-    "n": 7,
-    "type": "textarea",
-    "label": "Which AI coding tools have you used, and what do you use them for in your testing work?",
-    "required": true,
-    "answer": "The AI work on my resume is AI-powered self-healing in my Teladoc automation, along with AI testing more broadly. I use self-healing to cut down locator breakage, and I still diagnose flaky tests myself by looking at timing, locators, test data dependencies and application behavior. I don't want to claim specific AI coding assistants that I can't back up, but I'm comfortable adopting new tools and judging their output the way I would in a code review. That is why your automation-first, AI-assisted approach to quality engineering appeals to me, and I'd like to use AI to write and maintain tests faster while sharing what works with the team.",
-    "drafted": true
-   },
-   {
-    "n": 8,
-    "type": "text",
-    "label": "What is your expected monthly or hourly rate (USD)?",
-    "required": true,
-    "need": "new question"
-   },
-   {
-    "n": 9,
-    "type": "select",
-    "label": "Are you located in Poland?",
-    "required": true,
-    "need": "new question"
-   },
-   {
-    "n": 10,
-    "type": "select",
-    "label": "Working hours are 3:00 PM – 11:00 PM local time to fully overlap with US hours, plus a weekly 2:00 AM deployment. Are you comfortable with this schedule?",
-    "required": true,
-    "need": "new question"
-   },
-   {
-    "n": 11,
-    "type": "select",
-    "label": "Do you consent to background check if offered?",
-    "required": true,
-    "need": "new question"
-   }
-  ]
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1796980395.151829"
+  "ts": "1796980395.151829",
+  "removed": true
  },
  "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {

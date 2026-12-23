@@ -1,6 +1,6 @@
 {
  "id": "amazon:amazon:10622630",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "amazon:amazon:10622630",
   "ats": "amazon",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -87,7 +92,7 @@
  },
  "form": {
   "ats": "amazon",
-  "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3D2957c1b7-cc18-4aef-9af2-c32f7827eb10%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D29873521019219626486296069361003079468%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1797334614",
+  "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3Dc806ef28-31c8-4a43-85d5-e8f1f4af6944%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D59082533831408103578598941761890151243%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1798056545",
   "fieldsHash": "",
   "questions": [],
   "items": [],

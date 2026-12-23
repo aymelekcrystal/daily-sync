@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:coforma:510809",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "pinpoint:coforma:510809",
   "ats": "pinpoint",
@@ -48,6 +48,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "25 questions"
   }
  ],
  "tailor": {
@@ -683,7 +688,7 @@
     "type": "textarea",
     "label": "What interests you the most about this role or Coforma in general?We really do care about your answer!",
     "required": true,
-    "answer": "What draws me most to this role is the way Coforma embeds SDETs with several engineering teams to advocate for good testing and mentor others on writing reliable tests. I already do this at Teladoc, where I mentor QA engineers on automation design, debugging, and risk-based testing, and I enjoy it as much as the testing itself. I also like that your teams work with researchers and designers early, because I have spent years clarifying acceptance criteria with developers and product people during refinement. The idea of building technology that improves lives for the communities your government and client partners serve is something I would be proud to contribute to.",
+    "answer": "What draws me to Coforma is the way the SDET role is set up: embedding with different engineering teams, reviewing code, and mentoring people on writing reliable tests. I already do a version of this at Teladoc, where I mentor QA engineers on automation design, debugging, and risk-based testing. I also like that engineers work with researchers and designers early, because I have spent a lot of time in refinement sessions clarifying acceptance criteria and finding risks before code is written. Building software for the communities your government and client partners serve gives the testing work a purpose I would be glad to put my time into.",
     "drafted": true
    },
    {
@@ -691,7 +696,7 @@
     "type": "textarea",
     "label": "What's your \"comfort\" tech stack?What tools, languages, frameworks, etc. do you feel most confident and comfortable using and why?",
     "required": true,
-    "answer": "My most comfortable stack is TypeScript with Playwright, using the Page Object Model, and Java with Selenium, TestNG, Cucumber and Maven. I currently architect a TypeScript and Playwright framework at Teladoc, and I have used Java based frameworks for years at Pendo, Allstate and Affirm, so both feel natural to me. For APIs I rely on Postman, REST Assured and Karate to check status codes, payloads and backend behavior, and I use SQL when I need to reconcile data. I run suites through Jenkins and keep code in GitHub. I like this set because it produces readable, maintainable tests that other people on a team can pick up and extend.",
+    "answer": "My comfort stack is TypeScript with Playwright, backed by Java for Selenium, Cucumber BDD, TestNG and Maven. I like Playwright and the Page Object Model because they keep tests readable and reusable, which is what I build and maintain at Teladoc today. For APIs I am most at ease with REST Assured, Karate and Postman, and I use SQL (Oracle and JDBC) to check backend data against what the application shows. I run suites through Jenkins and keep code in GitHub, and I have used Python and JavaScript for scripts and data validation. I am comfortable debugging flaky tests by looking at timing, locators and test data, because I have done it often enough to know where to look first.",
     "drafted": true
    },
    {
@@ -699,7 +704,7 @@
     "type": "textarea",
     "label": "Tell us about the most rewarding project you've worked on and what made it your favorite project.There are no right or wrong answers here, we just want to learn about the work you've done!",
     "required": true,
-    "answer": "One of my favorite projects was at Allstate, where I improved a shared Selenium framework that several product teams relied on. I built Java and Cucumber BDD components with Gherkin and JDBC, connected smoke and regression suites to CI, and used the results as release validation checkpoints. I also documented coverage, framework usage and known gaps so engineers and QA stakeholders could see what was and was not protected. It was rewarding because the work helped many people at once rather than just one team. I also liked that it combined technical design with clear communication, and I used risk-based prioritization to run the business-critical checks first.",
+    "answer": "The project I enjoyed most was the Playwright and TypeScript framework I architect and maintain at Teladoc. I got to shape it from the start with a Page Object Model, Jenkins integration and a clear approach to what should be automated, so teams get steady feedback instead of noise. I also work on flaky tests there, tracing them to timing, locators or test data, and I use AI powered self-healing to cut down on maintenance. What made it my favorite is the people side: I mentor other QA engineers on the design and debugging, and I see them start to write more reliable tests on their own. Having a framework that other people trust and extend is more satisfying to me than any single test I have written.",
     "drafted": true
    },
    {
@@ -722,15 +727,16 @@
     "type": "select",
     "label": "If an offer is made, what is your soonest available start date? - Day",
     "required": false,
-    "answer": "28",
-    "standard": false
+    "answer": "06",
+    "standard": false,
+    "fillFailed": true
    },
    {
     "n": 14,
     "type": "select",
     "label": "If an offer is made, what is your soonest available start date? - Month",
     "required": false,
-    "answer": "12",
+    "answer": "01",
     "standard": false,
     "fillFailed": true
    },
@@ -739,7 +745,7 @@
     "type": "select",
     "label": "If an offer is made, what is your soonest available start date? - Year",
     "required": false,
-    "answer": "2026",
+    "answer": "2027",
     "standard": false
    },
    {

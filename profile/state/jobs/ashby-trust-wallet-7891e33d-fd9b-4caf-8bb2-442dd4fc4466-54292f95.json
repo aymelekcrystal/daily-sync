@@ -1,6 +1,6 @@
 {
  "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:trust-wallet:7891e33d-fd9b-4caf-8bb2-442dd4fc4466",
   "ats": "ashby",
@@ -49,6 +49,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "13 questions"
   }
  ],
  "tailor": {
@@ -81,7 +86,7 @@
  "form": {
   "ats": "ashby",
   "url": "https://jobs.ashbyhq.com/trust-wallet/7891e33d-fd9b-4caf-8bb2-442dd4fc4466/application",
-  "fieldsHash": "a2072fd9bded5adb",
+  "fieldsHash": "196c3d5fd9abfe73",
   "questions": [
    {
     "key": "f0",
@@ -156,12 +161,18 @@
    },
    {
     "key": "f12",
+    "label": "What do you like most in Trust Wallet, and what would you change or add? Give a reason for each and your suggestion.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
     "label": "Describe a product you tested manually. What did you cover, and what was the most important bug you found?",
     "type": "text",
     "required": true
    },
    {
-    "key": "f13",
+    "key": "f14",
     "label": "How do you plan and run exploratory testing on a new feature with no spec? Give a recent example.",
     "type": "text",
     "required": true
@@ -227,7 +238,7 @@
     "type": "text",
     "label": "Why do you want to join Trust Wallet? Tell us what draws you to us and what you'd bring, in a few sentences.",
     "required": true,
-    "answer": "Trust Wallet's focus on self-custody, helping people own and control their digital assets while keeping Web3 easier and safer to use, is what draws me in. For a wallet, a flaky or missed bug affects people's money, so building quality gates into CI/CD matters a lot to me. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, run it in Jenkins pipelines, and diagnose flaky tests by looking at timing, locators and test data dependencies. I also mentor QA engineers and plan coverage by risk, which fits the way you describe testing. I have not worked on mobile or Web3 products directly, but I would bring strong TypeScript and CI/CD habits and I am keen to build that depth with your team.",
+    "answer": "I like that Trust Wallet is built around self-custody, so people keep control of their own digital assets, and that makes the quality of every release matter a great deal. The posting says the automation foundation is still being laid, and I want to help shape it. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, run it in Jenkins CI/CD, and diagnose flaky tests by looking at timing, locators and test data. I also mentor QA engineers and plan automation scope by risk. I would bring that framework ownership and flake-fixing habit to your mobile platform, and I would learn the Web3 side quickly.",
     "drafted": true
    },
    {
@@ -246,13 +257,21 @@
    },
    {
     "n": 11,
+    "type": "textarea",
+    "label": "What do you like most in Trust Wallet, and what would you change or add? Give a reason for each and your suggestion.",
+    "required": true,
+    "answer": "What I like most is that Trust Wallet makes it easier and safer for both new and experienced users to reach dApps and manage their crypto in one place, because that puts a lot of weight on reliability and trust. I would add stronger test observability around the release pipeline, such as dashboards and trend tracking for flaky tests, so the team can see stability change over time and act early. I have not built mobile automation with WebdriverIO or Appium, but I have worked on flaky test diagnosis, CI integration and risk-based regression prioritisation at Teladoc and Allstate. My suggestion is to quarantine unstable tests automatically and track them with clear stability metrics, so release gates stay trusted by engineers. The reason is simple: a gate that people doubt gets ignored, and in a wallet that is a risk worth avoiding.",
+    "drafted": true
+   },
+   {
+    "n": 12,
     "type": "text",
     "label": "Describe a product you tested manually. What did you cover, and what was the most important bug you found?",
     "required": true,
     "need": "new question"
    },
    {
-    "n": 12,
+    "n": 13,
     "type": "text",
     "label": "How do you plan and run exploratory testing on a new feature with no spec? Give a recent example.",
     "required": true,

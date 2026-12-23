@@ -1,6 +1,6 @@
 {
  "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paycom:d3bcd6715ff204ebccc0fa9029dd8f03:110384",
   "ats": "paycom",
@@ -63,6 +63,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {
@@ -97,7 +102,7 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "the site shows a bot check"
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  },
  "slack": {
   "channel": "C0CQUED2657",

@@ -1,6 +1,6 @@
 {
  "id": "phenom:R-10409185",
- "state": "tailored",
+ "state": "skipped",
  "job": {
   "id": "phenom:R-10409185",
   "ats": "phenom",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -86,15 +91,17 @@
  },
  "form": {
   "ats": "phenom",
-  "url": "https://careers.fiserv.com/us/en/job/R-10409185/Quality-Assurance-Engineering-Sr-Professional-II",
+  "url": "https://careers.fiserv.com/us/en/job/R-10409185",
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site needs an account first"
+  "manual": "this site needs an account first",
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797733499.983139"
+  "ts": "1797733499.983139",
+  "removed": true
  },
  "checkedAt": "2026-12-23T20:08:05.936Z"
 }

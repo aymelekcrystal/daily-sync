@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-9de7539b82f42bff",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-9de7539b82f42bff",
   "ats": "indeed",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "10 questions"
   }
  ],
  "fit": {
@@ -242,7 +247,7 @@
     "type": "textarea",
     "label": "In your current or most recent role, approximately what percentage of your weekly time is spent writing or interacting with code (e.g. writing new tests/automation code, reviewing code, debugging, scripting tooling)?",
     "required": true,
-    "answer": "Most of my week is spent in code, and the rest goes to refinement sessions, mentoring and triage conversations. At Teladoc I build and maintain a TypeScript and Playwright framework with Page Object Model, review automation changes in GitHub, and debug flaky tests by looking at timing, locators and test data. I also write Java and REST Assured checks for service contracts and keep the suites running in Jenkins. I would rather not put an exact percentage on it, since it shifts from sprint to sprint. This hands-on work is what draws me to the Quality Engineer role at Offchain Labs, where testing the Arbitrum stack means writing code and pipelines rather than clicking through screens.",
+    "answer": "Most of my week is spent in code, so I would call it the clear majority, though I would rather not give a precise figure I cannot back up. At Teladoc I architect and maintain a TypeScript and Playwright framework built on Page Object Model, manage it through GitHub branches, and wire the suites into Jenkins CI/CD. Much of my coding time goes to debugging flaky tests by looking at timing, locators and test data dependencies, and to writing REST Assured and Postman checks for service responses. The rest is refinement with developers and product, mentoring QA engineers, and test reporting. That hands-on focus matches this role, where the work is building and scaling automation frameworks for the Platform Engineering team.",
     "drafted": true
    },
    {

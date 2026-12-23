@@ -1,6 +1,6 @@
 {
  "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
   "ats": "gusto",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {

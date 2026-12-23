@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:unqork:8950127002",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:unqork:8950127002",
   "ats": "greenhouse",
@@ -48,6 +48,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "tailor": {

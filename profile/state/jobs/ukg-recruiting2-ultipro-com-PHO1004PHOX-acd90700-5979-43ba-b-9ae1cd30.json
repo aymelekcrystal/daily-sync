@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting2.ultipro.com|PHO1004PHOX|acd90700-5979-43ba-b9f1-2d34847188e0:f89a7409-e19e-441a-97c6-458294a2a35e",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ukg:recruiting2.ultipro.com|PHO1004PHOX|acd90700-5979-43ba-b9f1-2d34847188e0:f89a7409-e19e-441a-97c6-458294a2a35e",
   "ats": "ukg",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -87,7 +92,7 @@
  },
  "form": {
   "ats": "ukg",
-  "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SBwbHpSRnNFZDdZTk4zdVhzSGpWaW5YeExXb2FETTE4bKFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIE5FNDV1N0pCbGFsaDlMbHZodlZzYXM4Ql9QaUQ1YnEto2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en",
+  "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SBvd1N5TllKcDlzR3RRY0NLemxrcXo3ci12dVJKcnF6U6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFloMlhtUTVnaDRBTjFQdmg3VjhWdF9pS2lVOTVkbnE1o2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en",
   "fieldsHash": "",
   "questions": [],
   "items": [],

@@ -1,6 +1,6 @@
 {
  "id": "apple:200699213",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "apple:200699213",
   "ats": "apple",
@@ -50,6 +50,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:08:05.936Z",
    "note": "form read again"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:08:47.682Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
