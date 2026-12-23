@@ -105,6 +105,9 @@ describe("mistakes found in the 2026-12-12 backfill", () => {
     expect(classify({ from: "Quo Hiring Team <no-reply@ashbyhq.com>", subject: "An update on your application for QA Engineer at Quo", text: "Our recruiting team carefully reviewed your background and experience and, unfortunately, we won’t be moving forward with your application at this time." })).toBe("rejection");
   });
   it("'moving forward with candidates whose background ...' is a rejection, even with 'if you're still interested'", () => {
+    // Dec 22 2026: "offered the role to another candidate" was left as "maybe" (the text says "interview pool")
+    expect(classify({ from: "no-reply@us.greenhouse-mail.io", subject: "Following up on your Application", text: "The interview pool was very competitive and after careful consideration we have offered the role to another candidate." })).toBe("rejection");
+    expect(classify({ subject: "Senior QA", text: "Unfortunately, the position has been filled with another candidate." })).toBe("rejection");
     expect(classify({ from: "no-reply@oracle.com", subject: "Thank you for your interest in Holland America Line", text: "Currently, the team is moving forward with candidates whose background and experience align with our hiring needs. If you’re still interested in becoming part of our company, we encourage you to explore opportunities on our career page." })).toBe("rejection");
   });
   it("newsletters and job-board nudges are not interview mail", () => {
