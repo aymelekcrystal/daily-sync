@@ -1,6 +1,6 @@
 {
  "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "gusto:ce9bec5e-22b8-4f70-80d6-f11bdc082e53",
   "ats": "gusto",
@@ -55,6 +55,11 @@
    "state": "prepared",
    "at": "2026-12-23T20:08:47.682Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:14:50.387Z",
+   "note": "review updated"
   }
  ],
  "fit": {

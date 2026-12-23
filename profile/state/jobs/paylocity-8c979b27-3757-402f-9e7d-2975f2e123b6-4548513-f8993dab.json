@@ -1,6 +1,6 @@
 {
  "id": "paylocity:8c979b27-3757-402f-9e7d-2975f2e123b6:4548513",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "paylocity:8c979b27-3757-402f-9e7d-2975f2e123b6:4548513",
   "ats": "paylocity",
@@ -55,6 +55,11 @@
    "state": "prepared",
    "at": "2026-12-23T20:08:47.682Z",
    "note": "25 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:14:57.738Z",
+   "note": "review updated"
   }
  ],
  "fit": {

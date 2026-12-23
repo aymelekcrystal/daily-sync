@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-08d36816c05542a4",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "indeed:indeed:in-08d36816c05542a4",
   "ats": "indeed",
@@ -55,6 +55,11 @@
    "state": "prepared",
    "at": "2026-12-23T20:08:47.682Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:14:51.306Z",
+   "note": "review updated"
   }
  ],
  "fit": {

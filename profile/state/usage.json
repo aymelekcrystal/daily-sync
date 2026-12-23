@@ -368,5 +368,14 @@
   "limited": 0,
   "minutes": 9,
   "parallel": 10
+ },
+ {
+  "at": "2026-12-23T20:15:05.494Z",
+  "step": "recheck",
+  "calls": 10,
+  "inputTokens": 41423,
+  "outputTokens": 6014,
+  "costUsd": 0.23,
+  "limited": 0
  }
 ]

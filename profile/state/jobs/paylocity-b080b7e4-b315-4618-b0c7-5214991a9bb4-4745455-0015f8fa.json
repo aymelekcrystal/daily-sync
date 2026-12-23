@@ -1,6 +1,6 @@
 {
  "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
   "ats": "paylocity",
@@ -55,6 +55,11 @@
    "state": "prepared",
    "at": "2026-12-23T20:08:47.682Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:14:57.834Z",
+   "note": "review updated"
   }
  ],
  "fit": {

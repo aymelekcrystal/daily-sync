@@ -1,6 +1,6 @@
 {
  "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:215055",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:215055",
   "ats": "oracle",
@@ -55,6 +55,11 @@
    "state": "prepared",
    "at": "2026-12-23T20:08:47.682Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:14:55.879Z",
+   "note": "review updated"
   }
  ],
  "fit": {

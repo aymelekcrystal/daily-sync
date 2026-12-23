@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:28:52.056Z",
+ "updated": "2026-12-23T20:15:05.492Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -8,11 +8,11 @@
    "state": "posted",
    "company": "Amazon.com Services LLC",
    "title": "Quality Assurance Engineer III - AMZ10618396",
-   "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3D2957c1b7-cc18-4aef-9af2-c32f7827eb10%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D29873521019219626486296069361003079468%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1797334614",
+   "url": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3Dc806ef28-31c8-4a43-85d5-e8f1f4af6944%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D59082533831408103578598941761890151243%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1798056545",
    "salary": "",
    "resume": "profile/state/pdf/amazon_amazon_10622630/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3D2957c1b7-cc18-4aef-9af2-c32f7827eb10%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D29873521019219626486296069361003079468%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1797334614#ds=amazon%3Aamazon%3A10622630",
+   "go": "https://atoz-login.amazon.work/authenticate?returnUrl=https%3A%2F%2Fatoz.amazon.work%2Fen-us%2Fjobs-new%2Fapplications%2F10622630%2Fapply%3FapplicationTrackingId%3Dc806ef28-31c8-4a43-85d5-e8f1f4af6944%26sourceUrl%3Datoz.amazon%26adobe_mc%3DMCMID%253D59082533831408103578598941761890151243%257CMCORGID%253DCCBC879D5572070E7F000101%252540AdobeOrg%257CTS%253D1798056545#ds=amazon%3Aamazon%3A10622630",
    "items": []
   },
   {
@@ -790,7 +790,7 @@
      "label": "How many years of hands-on experience do you have building UI test automation with Playwright? Describe one project where you used it: what did you build, and what was your specific contribution?",
      "type": "textarea",
      "required": true,
-     "answer": "I have used Playwright in my last three roles, at Pendo for cross-browser regression runs, at Allstate for reusable scripts covering frequently run business workflows, and at Teladoc since March 2025, where I go deepest. I can't give a clean number of years for Playwright alone, but it sits within my 7+ years in QA automation. At Teladoc I architect and maintain the TypeScript and Playwright UI framework. I built it around the Page Object Model so people can write new tests from reusable pieces, and I manage the code and branching in GitHub. I also mentor other QA engineers on design and debugging, which fits Rain's goal of scaling a Playwright framework across squads.",
+     "answer": "I have used Playwright in my last three roles. I ran cross-browser Playwright regression tests and analyzed failures at Pendo, wrote reusable Playwright scripts for frequently run business workflows at Allstate from August 2024, and now architect the framework at Teladoc. At Teladoc I built and maintain a TypeScript and Playwright UI framework based on the Page Object Model, so tests reuse the same page classes instead of repeating locators. I own the structure, the code review and the GitHub branching for it. I also define the automation scope with developers and product during refinement, and I mentor other QA engineers on design and debugging. I like that Rain's product serves 3.5 million employees at companies like McDonald's and Marriott, because a UI framework there has to stay reliable as it grows.",
      "drafted": true
     },
     {
@@ -798,7 +798,7 @@
      "label": "Describe how you structured an automation framework you built or significantly extended. How did you apply the Page Object Model and object-oriented principles, and what would you change about it today?",
      "type": "textarea",
      "required": true,
-     "answer": "At Teladoc I structured a TypeScript and Playwright framework around the Page Object Model, with page classes owning locators and actions so the tests read as business steps. At Allstate I extended a shared Selenium framework used by several product teams, adding Java and Cucumber components with Gherkin, JDBC checks, and object-oriented design so teams could reuse the same building blocks. Working across teams taught me that shared code needs clear documentation, so I wrote down coverage, usage, and known gaps. Today I would write that documentation earlier and set stricter conventions for page and component classes from the start. I would also run the suite in containers for consistent environments, since Docker is the area where I would be learning on the job at Rain.",
+     "answer": "At Teladoc I structure the Playwright framework in TypeScript around the Page Object Model. Each page holds its own locators and actions, and the tests read as business steps. At Allstate I extended a shared Selenium framework used by several product teams, adding Java and Cucumber BDD components with Gherkin, JDBC and object-oriented design so teams could reuse them. I also documented coverage, how to use the framework, and known gaps so other teams could build on it. Today I would keep page objects thinner and separate test data setup from them earlier, because many flaky tests I have diagnosed came from data dependencies. I would also write the usage guide at the start rather than after the framework has grown.",
      "drafted": true
     },
     {
@@ -806,7 +806,7 @@
      "label": "Have you integrated automated tests into a CI/CD pipeline? Which tools did you use, and how did you handle flaky tests or failures in the pipeline?",
      "type": "textarea",
      "required": true,
-     "answer": "Yes. At Teladoc I integrate the automated suites into Jenkins workflows so the team gets continuous feedback, with the code in GitHub. At Allstate I connected smoke and regression suites to CI and used the results as release validation checkpoints. When a test fails, I first work out whether it is a real defect or a flaky test by looking at timing, locators, test data dependencies, and how the application behaved. I fix the cause rather than just rerunning, for example by correcting a wait or removing a shared data dependency. I have also used AI powered self-healing for locator problems.",
+     "answer": "Yes. At Teladoc I run automated suites through Jenkins workflows with code in GitHub, so developers get test feedback on every change. At Allstate I connected smoke and regression suites to CI and reviewed the results as release checkpoints, and at Pendo I built Java, TestNG and Maven suites. When a test fails, I look at timing, locators, test data dependencies and the application's behavior before deciding whether it is a product bug or a flaky test. That keeps real defects from being dismissed and keeps flaky tests from blocking a release. I have not used Docker in my pipelines, so that is the one piece I would learn on the job.",
      "drafted": true
     },
     {
@@ -827,7 +827,7 @@
      "label": "Describe a specific way you’ve used AI tools (Copilot, ChatGPT, Claude, etc.) in your QA or automation work. What did you use it for, what did it get wrong, and how did you verify its output before relying on it?",
      "type": "textarea",
      "required": true,
-     "answer": "At Teladoc I have used AI powered self-healing and AI assisted analysis to deal with brittle locators and flaky UI tests. It helps me find likely causes and repairs faster, especially when a UI change breaks a selector. The risk is that a suggestion can quietly adapt to a change that was actually a defect, or fix the symptom while the real cause is timing or test data. So I never accept a repair on trust. I check it against the application behavior and the acceptance criteria, rerun the test to see whether it is stable, and review the change like any other code. Rain describes itself as an AI Financial Health Platform, and I would want that same discipline of verifying AI output before it is relied on, particularly where money is involved.",
+     "answer": "I use AI powered self-healing in my Playwright work at Teladoc, where it helps keep tests running when locators change. The risk I watch for is a healed locator that points to a different element and lets a test pass when it should fail. So I do not trust a green result by itself. I review what was healed, compare it with the application's behavior, and check whether the failure came from timing, locators or test data. Where a healed locator is wrong, I fix it in the page object so the framework stays readable. That habit matters at Rain, where AI is part of the product and the tests need to be trustworthy.",
      "drafted": true
     },
     {
@@ -959,7 +959,7 @@
      "label": "Why do you want to join Trust Wallet? Tell us what draws you to us and what you'd bring, in a few sentences.",
      "type": "text",
      "required": true,
-     "answer": "Trust Wallet's focus on self-custody, helping people own and control their digital assets while keeping Web3 easier and safer to use, is what draws me in. For a wallet, a flaky or missed bug affects people's money, so building quality gates into CI/CD matters a lot to me. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, run it in Jenkins pipelines, and diagnose flaky tests by looking at timing, locators and test data dependencies. I also mentor QA engineers and plan coverage by risk, which fits the way you describe testing. I have not worked on mobile or Web3 products directly, but I would bring strong TypeScript and CI/CD habits and I am keen to build that depth with your team.",
+     "answer": "I like that Trust Wallet is built around self-custody, so people keep control of their own digital assets, and that makes the quality of every release matter a great deal. The posting says the automation foundation is still being laid, and I want to help shape it. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, run it in Jenkins CI/CD, and diagnose flaky tests by looking at timing, locators and test data. I also mentor QA engineers and plan automation scope by risk. I would bring that framework ownership and flake-fixing habit to your mobile platform, and I would learn the Web3 side quickly.",
      "drafted": true
     },
     {
@@ -976,12 +976,20 @@
     },
     {
      "n": 11,
+     "label": "What do you like most in Trust Wallet, and what would you change or add? Give a reason for each and your suggestion.",
+     "type": "textarea",
+     "required": true,
+     "answer": "What I like most is that Trust Wallet makes it easier and safer for both new and experienced users to reach dApps and manage their crypto in one place, because that puts a lot of weight on reliability and trust. I would add stronger test observability around the release pipeline, such as dashboards and trend tracking for flaky tests, so the team can see stability change over time and act early. I have not built mobile automation with WebdriverIO or Appium, but I have worked on flaky test diagnosis, CI integration and risk-based regression prioritisation at Teladoc and Allstate. My suggestion is to quarantine unstable tests automatically and track them with clear stability metrics, so release gates stay trusted by engineers. The reason is simple: a gate that people doubt gets ignored, and in a wallet that is a risk worth avoiding.",
+     "drafted": true
+    },
+    {
+     "n": 12,
      "label": "Describe a product you tested manually. What did you cover, and what was the most important bug you found?",
      "type": "text",
      "required": true
     },
     {
-     "n": 12,
+     "n": 13,
      "label": "How do you plan and run exploratory testing on a new feature with no spec? Give a recent example.",
      "type": "text",
      "required": true
@@ -1062,53 +1070,47 @@
     },
     {
      "n": 3,
-     "label": "Are you currently employed?",
-     "type": "radio",
-     "required": true
-    },
-    {
-     "n": 4,
      "label": "resume",
      "type": "file",
      "required": false,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 5,
+     "n": 4,
      "label": "Name",
      "type": "text",
      "required": true,
      "answer": "Crystal Aymelek"
     },
     {
-     "n": 6,
+     "n": 5,
      "label": "Email",
      "type": "email",
      "required": true,
      "answer": "aymelek.crystal@gmail.com"
     },
     {
-     "n": 7,
+     "n": 6,
      "label": "LinkedIn URL",
      "type": "text",
      "required": true,
      "answer": "https://www.linkedin.com/in/crystal-a-"
     },
     {
-     "n": 8,
+     "n": 7,
      "label": "Resume",
      "type": "file",
      "required": true,
      "answer": "tailored resume (PDF below)"
     },
     {
-     "n": 9,
+     "n": 8,
      "label": "Which U.S. State are you located in?",
      "type": "text",
      "required": true
     },
     {
-     "n": 10,
+     "n": 9,
      "label": "What are your compensation expectations?",
      "type": "text",
      "required": true,
@@ -1138,7 +1140,95 @@
    "resume": "profile/state/pdf/bamboohr_arctiq_380/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://arctiq.bamboohr.com/careers/380#ds=bamboohr%3Aarctiq%3A380",
-   "items": []
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 7,
+     "label": "ZIP",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Desired Pay",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "LinkedIn URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 11,
+     "label": "How many years of Test Automation do you have?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "What automation tools have you worked with?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Do you have experience designing, building and leading test automation frameworks?",
+     "type": "radio",
+     "required": true
+    }
+   ]
   },
   {
    "id": "breezy:seeknow:849648934e19",
@@ -1406,7 +1496,7 @@
    "url": "https://volantsoft-inc.careerplug.com/jobs/3695739/apps/new",
    "salary": "",
    "resume": "profile/state/pdf/careerplug_3695739/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://volantsoft-inc.careerplug.com/jobs/3695739/apps/new#ds=careerplug%3A3695739",
    "items": [
     {
@@ -1468,7 +1558,7 @@
    "url": "https://stealth-solutions-inc.careerplug.com/jobs/3719293/apps/new",
    "salary": "$80,000 – $105,000",
    "resume": "profile/state/pdf/careerplug_3719293/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://stealth-solutions-inc.careerplug.com/jobs/3719293/apps/new#ds=careerplug%3A3719293",
    "items": [
     {
@@ -1641,81 +1731,12 @@
    "state": "posted",
    "company": "MasterApp Labs",
    "title": "GenAI Evaluation Engineer",
-   "url": "https://masterapp-labs.careerplug.com/jobs/3731849/apps/new",
+   "url": "https://masterapp-labs.careerplug.com/account",
    "salary": "",
    "resume": "profile/state/pdf/careerplug_3731849/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://masterapp-labs.careerplug.com/jobs/3731849/apps/new#ds=careerplug%3A3731849",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address",
-     "type": "text",
-     "required": false,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "City",
-     "type": "text",
-     "required": false,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 7,
-     "label": "ZIP Code",
-     "type": "text",
-     "required": false,
-     "answer": "27616"
-    },
-    {
-     "n": 8,
-     "label": "Are you willing and able to commute to Dallas, TX office as required for this position?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 9,
-     "label": "Will you now or in the future require employment visa sponsorship to work in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 10,
-     "label": "Are you willing to provide three professional references upon request?",
-     "type": "select",
-     "required": true
-    }
-   ]
+   "go": "https://masterapp-labs.careerplug.com/account#ds=careerplug%3A3731849",
+   "items": []
   },
   {
    "id": "careerplug:3736978",
@@ -1936,7 +1957,7 @@
      "label": "Availability to start",
      "type": "date",
      "required": false,
-     "answer": "2026-12-28"
+     "answer": "2027-01-06"
     },
     {
      "n": 10,
@@ -2033,18 +2054,6 @@
    "resume": "profile/state/pdf/darwinbox_a6afdc908b2a2a/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://3pillar.darwinbox.com/ms/candidate/careers/a6afdc908b2a2a#ds=darwinbox%3Aa6afdc908b2a2a",
-   "items": []
-  },
-  {
-   "id": "eightfold:24140",
-   "state": "posted",
-   "company": "SLB",
-   "title": "Quality Assurance Engineer",
-   "url": "https://slb.eightfold.ai/careers/apply?pid=563499734885268",
-   "salary": "",
-   "resume": "profile/state/pdf/eightfold_24140/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://slb.eightfold.ai/careers/apply?pid=563499734885268#ds=eightfold%3A24140",
    "items": []
   },
   {
@@ -2249,7 +2258,7 @@
      "label": "Describe a specific AI-assisted workflow you've built or refined in the last 6 months — what it does, what you tried that didn't work, and what you'd change if you rebuilt it today.",
      "type": "textarea",
      "required": true,
-     "answer": "At Teladoc I use AI-powered self-healing in the TypeScript and Playwright framework I maintain, together with a routine for diagnosing flaky tests that run in Jenkins. Self-healing adjusts to locator changes, and I pair it with a review of each flaky failure for timing, locator, test data and application causes. What didn't work was leaning on self-healing alone, because it can quietly pass a test that should have failed and hide a real timing or data problem. So I stopped treating a healed locator as a fix and started treating it as a signal to look at. If I rebuilt it today, I would log every heal for human review and make a recurring heal on the same element open a ticket. I would also keep the flaky-test checklist next to the suite so other QA engineers can use it, since I mentor them on debugging. That habit of not trusting a green result without evidence is what draws me to Accordion, where the posting describes catching a plausible-but-wrong agent answer before a CFO sees it. I haven't built LLM evals yet, but I would bring the same discipline of checking what a passing result really proves.",
+     "answer": "At Teladoc I use AI powered self-healing on our TypeScript and Playwright suite, which is built with Page Object Model and runs in Jenkins. It repairs broken locators so small UI changes don't stop a run, and I pair it with my own diagnosis of flaky tests. What didn't work was treating healing as the whole answer. Many of the flaky failures came from timing and test data dependencies, and a better locator did nothing for those, so I had to look at application behavior and data setup as well. I also saw the risk that a healed test can pass while hiding a real change in the page. If I rebuilt it today, I would record every healed locator and have someone review it before it becomes permanent, so the tool never quietly decides what counts as correct. I would also sort failures by cause (locator, timing, data, real defect) from the start. This is part of why Accordion's role interests me, since your team is building agentic systems for CFOs and treats a plausible-but-wrong answer as a serious defect. I haven't built LLM evals yet, but the habit of not trusting an output just because it looks fine is one I already practice.",
      "drafted": true
     },
     {
@@ -2605,7 +2614,7 @@
      "label": "Do you have at least 5 years of working experience testing applications for usability, functionality, and performance?",
      "type": "textarea",
      "required": true,
-     "answer": "Yes. I have more than seven years in QA, starting in May 2019 and continuing through my current role at Teladoc. In that time I have tested functionality through manual and automated regression, cross-browser, and web and mobile user story validation, and I have checked API behavior with Postman, REST Assured, and Karate. For performance, I built JMeter scenarios at Pendo to see how applications respond under different user loads, and I have used JMeter for basic performance testing of workflows and APIs at Teladoc. On usability, my experience is mostly through verifying customer-facing workflows against specifications, and I would be glad to grow that side of the work with your team. I also query Oracle SQL data to confirm that backend records match what the application shows, which fits the database validation this role asks for.",
+     "answer": "Yes. I have worked in software testing since May 2019, which is more than 7 years, across manual and automated work. At Pendo and Affirm I wrote and ran detailed functional, regression, and cross-browser test cases, and at Teladoc I still own QA from requirements through reporting. For performance, I built JMeter scenarios at Pendo to check application response under different user loads, and I have used JMeter at Teladoc for workflows and APIs. I also verify usability and functional behavior against user stories and specifications, and I check backend data with Oracle SQL, which matches what Clinical Architecture asks for in this role.",
      "drafted": true
     },
     {
@@ -2642,197 +2651,6 @@
    "auto": false,
    "go": "https://www.codeandtheory.com/careers/8985473002?gh_jid=8985473002#ds=greenhouse%3Acodeandtheory%3A8985473002",
    "items": []
-  },
-  {
-   "id": "greenhouse:edelmanfinancialenginesllc:4454223009",
-   "state": "posted",
-   "company": "Edelman Financial Engines, LLC",
-   "title": "Senior QA Engineer",
-   "url": "https://job-boards.greenhouse.io/edelmanfinancialenginesllc/jobs/4454223009",
-   "salary": "",
-   "resume": "profile/state/pdf/greenhouse_edelmanfinancialenginesllc_4454223009/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://job-boards.greenhouse.io/edelmanfinancialenginesllc/jobs/4454223009#ds=greenhouse%3Aedelmanfinancialenginesllc%3A4454223009",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Preferred First Name",
-     "type": "text",
-     "required": false,
-     "answer": "Crystal"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "Country",
-     "type": "select",
-     "required": true,
-     "answer": "United States +1"
-    },
-    {
-     "n": 6,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 7,
-     "label": "Location (City)",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 8,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 9,
-     "label": "Start date month",
-     "type": "select",
-     "required": false,
-     "answer": "Within 2 weeks"
-    },
-    {
-     "n": 10,
-     "label": "Start date year",
-     "type": "number",
-     "required": false,
-     "answer": "Within 2 weeks"
-    },
-    {
-     "n": 11,
-     "label": "How did you hear about EFE and/or this role?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 12,
-     "label": "What is your home state?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 13,
-     "label": "What is your preferred work location (city/state)?",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 14,
-     "label": "Do you have the unrestricted right to work in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 15,
-     "label": "Will you now or in the future require sponsorship for employment visa status (i.e. H-1B, EAD, OPT, TN, etc.)?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 16,
-     "label": "Are you related to anyone presently employed by Edelman Financial Engines?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 17,
-     "label": "Have you ever been employed by Edelman Financial Engines, Edelman Financial Services, Financial Engines, or The Mutual Fund Store?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 18,
-     "label": "Have you previously applied for employment with Edelman Financial Engines?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 19,
-     "label": "Are you subject to any non-compete or non-solicitation agreements?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 20,
-     "label": "Do you need any accommodations to perform the job for which you are applying?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 21,
-     "label": "Are you involved in any Outside Business Activities (i.e. selling nonregistered insurance products or real estate, acting as a consultant, CPA, tax preparer, second jobs, or online social networking websites used with/for such activities)?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 22,
-     "label": "Have you ever been involuntarily terminated or asked to resign from an employer?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 23,
-     "label": "What are your compensation expectations?",
-     "type": "text",
-     "required": true,
-     "answer": "$95,000 - $115,000"
-    },
-    {
-     "n": 24,
-     "label": "Please select the link below and review our Arbitration Agreement and Non-Disclosure Agreement. After reviewing the document, please select \"I Agree\" if you have read and accept the terms of the document and understand their importance and effect upon your employment and accept the same as conditions of your employment with the Company, and agree to be bound by the terms and conditions of the agreements.",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 25,
-     "label": "Gender",
-     "type": "select",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 26,
-     "label": "Are you Hispanic/Latino?",
-     "type": "select",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 27,
-     "label": "Veteran Status",
-     "type": "select",
-     "required": false,
-     "answer": "I am not a protected veteran"
-    }
-   ]
   },
   {
    "id": "greenhouse:exiger:6253285004",
@@ -3153,7 +2971,7 @@
      "label": "Why are you excited to focus your QA work on video and media data infrastructure? In 2–3 sentences, tell us what sparks your interest in playback quality and mention any relevant projects or testing experience you have (prior video experience is entirely optional).",
      "type": "textarea",
      "required": true,
-     "answer": "I am drawn to video and media data work because playback quality is something a coach or athlete notices immediately, and it depends on many layers behaving correctly, which is the kind of system I like to investigate. I have not tested video encoding directly, but I have spent seven years validating APIs, backend data and end-to-end workflows with Playwright, Selenium, REST Assured and SQL, and I have used JMeter to check how applications respond under load. Hudl's Core Video & Data team, where coaches and athletes rely on video to train and improve, is where I want to apply that experience and learn the video side of the stack.",
+     "answer": "I like QA work where the product has to hold up in front of people who depend on it, and Hudl's platform for coaches and athletes to capture video and analyze data is a good example. Playback quality is something users notice right away, so catching problems early matters, and I enjoy digging into root causes with data. I have not tested video encoding directly, but I have years of Playwright, API and SQL data validation, and risk-based testing at Teladoc, Allstate and Pendo that I would bring to Core Video & Data.",
      "drafted": true
     },
     {
@@ -3998,7 +3816,7 @@
    "url": "https://job-boards.greenhouse.io/quince/jobs/5463919008",
    "salary": "$112,000 – $133,000",
    "resume": "profile/state/pdf/greenhouse_quince_5463919008/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://job-boards.greenhouse.io/quince/jobs/5463919008#ds=greenhouse%3Aquince%3A5463919008",
    "items": [
     {
@@ -4189,7 +4007,7 @@
      "label": "Tell us about a bug or flaky test you tracked down. How did you find the cause, and what did you change?",
      "type": "textarea",
      "required": true,
-     "answer": "When a Playwright test at Teladoc passes on one run and fails on the next, I sort the cause into four buckets: timing, locators, test data dependencies, or real application behavior. I rerun the test in isolation and then in the full suite, and compare traces and logs from a passing and a failing run to see where they differ. Usually that shows whether the test is racing the page, matching a fragile locator, or relying on data left behind by another test. The fix follows the cause: I wait on the element or response the test needs instead of a fixed pause, use a stable locator in the Page Object, or have the test set up its own data. If the evidence points to the application, I write it up as a defect with reproduction steps instead of hiding it in the test.",
+     "answer": "At Teladoc I work on a Playwright and TypeScript framework, and part of my job is diagnosing flaky tests. My approach is to look at timing, locators, test data dependencies and the application's behavior, one at a time, until the failure repeats on demand. In a typical case I find that a test depends on data another run has changed, or that it clicks before the page has settled. The fix is usually to make the test create its own data and wait on a real condition in the app instead of a fixed pause, or to use a more stable locator. I like this work because a flaky suite makes people stop trusting results, and RMS needs releases that the team can trust.",
      "drafted": true
     },
     {
@@ -4197,7 +4015,7 @@
      "label": "How do you use AI tools such as Claude, Copilot or ChatGPT when you write or debug tests? Give one example of something you checked or fixed in AI-generated code.",
      "type": "textarea",
      "required": true,
-     "answer": "I use AI tools as a fast first draft and treat anything they produce like a pull request from a new teammate: I read it, run it, and question it. In my current work I also use AI-powered self-healing, where a tool repairs a broken locator, and I check that the healed locator still points at the element the test intends to verify, not just that the test turns green. A test that passes against the wrong element is worse than a failing one, so I review those changes and put the correct locator in the Page Object. I also look for AI-written tests that use fixed waits, weak assertions or shared test data, and I rewrite them so they are stable and actually check behavior. I am comfortable writing tests in Java, TypeScript and Python-style logic by hand, so the AI saves me typing time but does not replace my own judgment.",
+     "answer": "I use AI tools as a fast first draft, and I treat the output like code from a new teammate that needs review. They help me with boilerplate for page objects, ideas for edge cases, and reading unfamiliar error messages. What I check is whether the locators are stable, whether the assertions test real behavior, and whether the waits are sound, because generated tests often pass without proving much. For example, I have corrected generated UI tests that relied on fixed delays or brittle selectors by rewriting them to wait on actual conditions and to assert the specific outcome. I also write and debug tests by hand, and I make sure I can explain every line I keep.",
      "drafted": true
     },
     {
@@ -4761,7 +4579,7 @@
    "url": "https://job-boards.greenhouse.io/system/jobs/6262754004",
    "salary": "$180,000 – $240,000",
    "resume": "profile/state/pdf/greenhouse_system_6262754004/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://job-boards.greenhouse.io/system/jobs/6262754004#ds=greenhouse%3Asystem%3A6262754004",
    "items": [
     {
@@ -4978,7 +4796,7 @@
      "label": "Is there any reason why you would not be able to perform the duties of the job to which you have applied? If so, please explain.",
      "type": "textarea",
      "required": true,
-     "answer": "No, I don't know of any reason that would keep me from performing the duties of the Software Test Engineer III role. I have more than seven years in software test engineering, including Selenium, Cucumber, TestNG, Postman, REST Assured and Jenkins work, plus Java, which are the tools and skills the posting names. I have also written test strategies and traceability matrices, tracked defects through the Agile lifecycle, and mentored other QA engineers, which matches the guidance and documentation parts of the role. Some areas, such as Linux, containerized test environments and retail point of sale systems, are less central to my recent work, and I would be glad to build on them. Testing the self-checkout and in-store solutions that Toshiba Global Commerce Solutions builds for retailers is the kind of work I want to do.",
+     "answer": "No, I don't know of any reason that would keep me from performing the duties of this role. I have more than seven years in test automation, and I have worked with the tools you list: Selenium, Cucumber, TestNG, Jenkins, Postman and Java. I have also analyzed requirements, built traceability matrices, tracked defects through the Agile lifecycle and mentored other QA engineers, which matches the coverage, reporting and guidance work in the posting. Verifying Point of Sale solutions that people use at self-checkout and in stores every day is work I would take seriously, and I am glad to talk through any detail of the role with you.",
      "drafted": true
     },
     {
@@ -5034,123 +4852,6 @@
    "auto": false,
    "go": "https://www.trexsolutionsllc.com/current-opportunities-at-trex/?gh_jid=8937069002#ds=greenhouse%3Atrexsolutions%3A8937069002",
    "items": []
-  },
-  {
-   "id": "greenhouse:unanet:8165813003",
-   "state": "posted",
-   "company": "Unanet",
-   "title": "Lead Mobile QA Automation Engineer",
-   "url": "https://job-boards.greenhouse.io/unanet/jobs/8165813003",
-   "salary": "$130,300 – $140,036",
-   "resume": "profile/state/pdf/greenhouse_unanet_8165813003/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://job-boards.greenhouse.io/unanet/jobs/8165813003#ds=greenhouse%3Aunanet%3A8165813003",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Preferred First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "Country",
-     "type": "select",
-     "required": true,
-     "answer": "United States +1"
-    },
-    {
-     "n": 6,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 7,
-     "label": "Location (City)",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 8,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 9,
-     "label": "LinkedIn URL: Please note, this can be helpful additional context for us in fully understanding your professional background.",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 10,
-     "label": "Do you now, or will you in the future, require visa sponsorship to work legally in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 11,
-     "label": "The salary range for this opportunity is $130,300 - $140,036 per year. On top of this, we offer a 15% bonus and employee equity. Understanding this, are you interested in proceeding further?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 12,
-     "label": "This role requires Mobile QA expertise. Please highlight which mobile automation frameworks you have recent experience with.",
-     "type": "textarea",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 13,
-     "label": "Gender",
-     "type": "select",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 14,
-     "label": "Are you Hispanic/Latino?",
-     "type": "select",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 15,
-     "label": "Veteran Status",
-     "type": "select",
-     "required": false,
-     "answer": "I am not a protected veteran"
-    }
-   ]
   },
   {
    "id": "greenhouse:unqork:8950127002",
@@ -5425,11 +5126,11 @@
    "state": "posted",
    "company": "PowerSchool Group LLC",
    "title": "Senior Quality Assurance Engineer",
-   "url": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?mobile=false&width=1170&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "url": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?in_iframe=1",
    "salary": "",
    "resume": "profile/state/pdf/icims_53486/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?mobile=false&width=1170&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=icims%3A53486",
+   "go": "https://careers-powerschool.icims.com/jobs/53486/senior-quality-assurance-engineer/job?in_iframe=1#ds=icims%3A53486",
    "items": []
   },
   {
@@ -5437,11 +5138,11 @@
    "state": "posted",
    "company": "Susquehanna International Group, LLP",
    "title": "QA Engineer | Regulatory Reporting | Experienced Hire",
-   "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job",
+   "url": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job?in_iframe=1",
    "salary": "",
    "resume": "profile/state/pdf/icims_9792/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job#ds=icims%3A9792",
+   "go": "https://careers-sig.icims.com/jobs/9792/qa-engineer-%7c-regulatory-reporting-%7c-experienced-hire/job?in_iframe=1#ds=icims%3A9792",
    "items": []
   },
   {
@@ -5449,11 +5150,11 @@
    "state": "posted",
    "company": "Itcfederal",
    "title": "Junior/Journeyman Manual Tester",
-   "url": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job?mobile=false&width=1134&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "url": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job",
    "salary": "",
    "resume": "profile/state/pdf/icims_careers-itcfederal_icims_com_1808/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job?mobile=false&width=1134&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=icims%3Acareers-itcfederal.icims.com%3A1808",
+   "go": "https://careers-itcfederal.icims.com/jobs/1808/junior-journeyman-manual-tester/job#ds=icims%3Acareers-itcfederal.icims.com%3A1808",
    "items": []
   },
   {
@@ -5657,7 +5358,7 @@
      "label": "In your current or most recent role, approximately what percentage of your weekly time is spent writing or interacting with code (e.g. writing new tests/automation code, reviewing code, debugging, scripting tooling)?",
      "type": "textarea",
      "required": true,
-     "answer": "Most of my week is spent in code, and the rest goes to refinement sessions, mentoring and triage conversations. At Teladoc I build and maintain a TypeScript and Playwright framework with Page Object Model, review automation changes in GitHub, and debug flaky tests by looking at timing, locators and test data. I also write Java and REST Assured checks for service contracts and keep the suites running in Jenkins. I would rather not put an exact percentage on it, since it shifts from sprint to sprint. This hands-on work is what draws me to the Quality Engineer role at Offchain Labs, where testing the Arbitrum stack means writing code and pipelines rather than clicking through screens.",
+     "answer": "Most of my week is spent in code, so I would call it the clear majority, though I would rather not give a precise figure I cannot back up. At Teladoc I architect and maintain a TypeScript and Playwright framework built on Page Object Model, manage it through GitHub branches, and wire the suites into Jenkins CI/CD. Much of my coding time goes to debugging flaky tests by looking at timing, locators and test data dependencies, and to writing REST Assured and Postman checks for service responses. The rest is refinement with developers and product, mentoring QA engineers, and test reporting. That hands-on focus matches this role, where the work is building and scaling automation frameworks for the Platform Engineering team.",
      "drafted": true
     },
     {
@@ -6011,18 +5712,6 @@
    ]
   },
   {
-   "id": "jazzhr:EPWZieoeCJ",
-   "state": "posted",
-   "company": "Bright Vision Technologies",
-   "title": "Digital Accessibility QA Lead",
-   "url": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/EPWZieoeCJ",
-   "salary": "$115,000 – $165,000",
-   "resume": "profile/state/pdf/jazzhr_EPWZieoeCJ/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://brightvisiontechnologies.applytojob.com/apply/jobs/details/EPWZieoeCJ#ds=jazzhr%3AEPWZieoeCJ",
-   "items": []
-  },
-  {
    "id": "jazzhr:capiogroup:5T9K72ki7f",
    "state": "posted",
    "company": "Capio Group",
@@ -6173,280 +5862,15 @@
    ]
   },
   {
-   "id": "jazzhr:productivteam:zjpsxriGpG",
-   "state": "posted",
-   "company": "Productiv Team",
-   "title": "SDET (AI-Assisted)",
-   "url": "https://productivteam.applytojob.com/apply/zjpsxriGpG/SDET-AIAssisted",
-   "salary": "",
-   "resume": "profile/state/pdf/jazzhr_productivteam_zjpsxriGpG/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://productivteam.applytojob.com/apply/zjpsxriGpG/SDET-AIAssisted#ds=jazzhr%3Aproductivteam%3AzjpsxriGpG",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email Address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 6,
-     "label": "Which test automation frameworks have you worked with, and at what level?",
-     "type": "textarea",
-     "required": true,
-     "answer": "My strongest current work is in Playwright with TypeScript, where I architect and maintain the UI framework at Teladoc using Page Object Model and run it in Jenkins. Before that I spent years in Selenium with Java, building Selenium Grid, TestNG and Maven suites at Pendo and extending a shared Selenium framework used by several product teams at Allstate. I have written Cucumber BDD tests with Gherkin on both stacks, and I have also used Playwright at Pendo and Allstate. For APIs I use REST Assured, Karate and Postman to check status codes, payloads and backend behavior. I would call my level hands-on and ownership-oriented: I design the structure, write the code, debug failures and mentor other QA engineers on it.",
-     "drafted": true
-    },
-    {
-     "n": 7,
-     "label": "Which AI coding tools have you used, and what do you use them for in your testing work?",
-     "type": "textarea",
-     "required": true,
-     "answer": "The AI work on my resume is AI-powered self-healing in my Teladoc automation, along with AI testing more broadly. I use self-healing to cut down locator breakage, and I still diagnose flaky tests myself by looking at timing, locators, test data dependencies and application behavior. I don't want to claim specific AI coding assistants that I can't back up, but I'm comfortable adopting new tools and judging their output the way I would in a code review. That is why your automation-first, AI-assisted approach to quality engineering appeals to me, and I'd like to use AI to write and maintain tests faster while sharing what works with the team.",
-     "drafted": true
-    },
-    {
-     "n": 8,
-     "label": "What is your expected monthly or hourly rate (USD)?",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 9,
-     "label": "Are you located in Poland?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 10,
-     "label": "Working hours are 3:00 PM – 11:00 PM local time to fully overlap with US hours, plus a weekly 2:00 AM deployment. Are you comfortable with this schedule?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 11,
-     "label": "Do you consent to background check if offered?",
-     "type": "select",
-     "required": true
-    }
-   ]
-  },
-  {
-   "id": "jazzhr:resourcepro:z1ZGGXnBb2",
-   "state": "posted",
-   "company": "ReSource Pro",
-   "title": "Senior Engineer- Quality Assurance",
-   "url": "https://resourcepro.applytojob.com/apply/z1ZGGXnBb2/Senior-Engineer-Quality-Assurance",
-   "salary": "$67,193 – $113,712",
-   "resume": "profile/state/pdf/jazzhr_resourcepro_z1ZGGXnBb2/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://resourcepro.applytojob.com/apply/z1ZGGXnBb2/Senior-Engineer-Quality-Assurance#ds=jazzhr%3Aresourcepro%3Az1ZGGXnBb2",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email Address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address - Street",
-     "type": "text",
-     "required": true,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "Address - City",
-     "type": "text",
-     "required": true,
-     "answer": "Raleigh"
-    },
-    {
-     "n": 7,
-     "label": "Address - State",
-     "type": "text",
-     "required": true,
-     "answer": "North Carolina"
-    },
-    {
-     "n": 8,
-     "label": "Address - ZIP",
-     "type": "text",
-     "required": true,
-     "answer": "27616"
-    },
-    {
-     "n": 9,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 10,
-     "label": "Desired salary",
-     "type": "text",
-     "required": true,
-     "answer": "$90,000"
-    },
-    {
-     "n": 11,
-     "label": "In 150 characters or fewer, tell us what makes you unique. Try to be creative and say something that will catch our eye!",
-     "type": "textarea",
-     "required": true,
-     "answer": "I turn flaky tests into trusted ones, and I mentor testers into automation engineers along the way. Seven years, four companies, one habit: leave it sturdier.",
-     "drafted": true
-    },
-    {
-     "n": 12,
-     "label": "What is your full legal name as it appears on a government-issued ID?",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 13,
-     "label": "What is your preferred name?",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 14,
-     "label": "Do you currently reside full time in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 15,
-     "label": "Are you legally authorized to work in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 16,
-     "label": "Will you now or in the future require employer sponsorship for work authorization or employment visa status (e.g., F-1 OPT or STEM OPT, H-1B, TN, O-1, to name a few)",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 17,
-     "label": "Do you currently or have you previously worked for ReSource Pro, MIS, Helix, or Lowry?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 18,
-     "label": "Were you referred by a current ReSource Pro, MIS, Helix, or Lowry Employee? If so, who?",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 19,
-     "label": "How many years of hands-on test automation experience do you have, and have you owned a configuration-driven framework from design through production across multiple deployments or clients?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 20,
-     "label": "This is a billable consulting role on enterprise insurance platforms (such as policy or claims administration) where you own test strategy, defect triage, release recommendations, and engagement setup. Which best describes your background?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 21,
-     "label": "Which best reflects your experience acting as a technical anchor across time zones for a distributed or offshore QA pod?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 22,
-     "label": "What base salary range are you targeting for this full-time, exempt U.S. remote position?",
-     "type": "select",
-     "required": true,
-     "answer": "$82,000 – $93,999"
-    },
-    {
-     "n": 23,
-     "label": "Gender",
-     "type": "select",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 24,
-     "label": "Race/Ethnicity",
-     "type": "select",
-     "required": false,
-     "answer": "White, not Hispanic or Latino"
-    }
-   ]
-  },
-  {
    "id": "jibe:careers.ctg.com:20976",
    "state": "posted",
    "company": "Computer Task Group, Inc",
    "title": "QA Lead-Test Automation & Quality Engineering (Selenium & Playwright)",
-   "url": "https://usjobs-ctg.icims.com/jobs/20976/login?mobile=false&width=1230&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "url": "https://usjobs-ctg.icims.com/jobs/20976/login",
    "salary": "",
    "resume": "profile/state/pdf/jibe_careers_ctg_com_20976/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://usjobs-ctg.icims.com/jobs/20976/login?mobile=false&width=1230&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=jibe%3Acareers.ctg.com%3A20976",
+   "go": "https://usjobs-ctg.icims.com/jobs/20976/login#ds=jibe%3Acareers.ctg.com%3A20976",
    "items": []
   },
   {
@@ -6454,11 +5878,11 @@
    "state": "posted",
    "company": "PPL Corporation",
    "title": "QA Team Lead",
-   "url": "https://careers-pplweb.icims.com/jobs/15384/login?mobile=false&width=768&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "url": "https://careers-pplweb.icims.com/jobs/15384/login",
    "salary": "",
    "resume": "profile/state/pdf/jibe_careers_pplweb_com_15384/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://careers-pplweb.icims.com/jobs/15384/login?mobile=false&width=768&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=jibe%3Acareers.pplweb.com%3A15384",
+   "go": "https://careers-pplweb.icims.com/jobs/15384/login#ds=jibe%3Acareers.pplweb.com%3A15384",
    "items": []
   },
   {
@@ -6466,11 +5890,11 @@
    "state": "posted",
    "company": "Publicis Groupe Holdings B.V",
    "title": "Data QA Analyst",
-   "url": "https://epsilon-publicisgroupe.icims.com/jobs/184077/login?mobile=false&width=1280&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0",
+   "url": "https://epsilon-publicisgroupe.icims.com/jobs/184077/login",
    "salary": "",
    "resume": "profile/state/pdf/jibe_careers_publicisgroupe_com_184077/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://epsilon-publicisgroupe.icims.com/jobs/184077/login?mobile=false&width=1280&height=500&bga=true&needsRedirect=false&jan1offset=0&jun1offset=0#ds=jibe%3Acareers.publicisgroupe.com%3A184077",
+   "go": "https://epsilon-publicisgroupe.icims.com/jobs/184077/login#ds=jibe%3Acareers.publicisgroupe.com%3A184077",
    "items": []
   },
   {
@@ -6986,7 +6410,7 @@
     },
     {
      "n": 10,
-     "label": "Do you now, or in the future require sponsorship?",
+     "label": "Do you now, or will you in the future, require employment visa sponsorship to work in the United States? (For example, F-1, CPT/OPT, J-1, H-1B, TN, etc.)",
      "type": "radio",
      "required": true,
      "answer": "No"
@@ -7102,7 +6526,7 @@
    "url": "https://www.careers-page.com/rapinno-tech-inc/job/L3W47438/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L3W47438/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://www.careers-page.com/rapinno-tech-inc/job/L3W47438/apply#ds=manatal%3AL3W47438",
    "items": [
     {
@@ -7143,7 +6567,7 @@
    "url": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L95599RY/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "go": "https://www.careers-page.com/nebulon-dynamics-limited-2/job/L95599RY/apply#ds=manatal%3AL95599RY",
    "items": [
     {
@@ -7222,11 +6646,11 @@
    "state": "posted",
    "company": "DTCC",
    "title": "Senior Software Development Engineer in Test (SDET)",
-   "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055",
+   "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055/easy-apply/email",
    "salary": "",
    "resume": "profile/state/pdf/oracle_ebxr_fa_us2_oraclecloud_com_CX_1_215055/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055#ds=oracle%3Aebxr.fa.us2.oraclecloud.com%7CCX_1%3A215055",
+   "go": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/215055/easy-apply/email#ds=oracle%3Aebxr.fa.us2.oraclecloud.com%7CCX_1%3A215055",
    "items": []
   },
   {
@@ -7246,11 +6670,11 @@
    "state": "posted",
    "company": "Edyo",
    "title": "IT Test Automation Engineer-ITTAENG",
-   "url": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26004240/apply/email",
+   "url": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26004240",
    "salary": "",
    "resume": "profile/state/pdf/oracle_edyo_fa_us2_oraclecloud_com_CX_26004240/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26004240/apply/email#ds=oracle%3Aedyo.fa.us2.oraclecloud.com%7CCX%3A26004240",
+   "go": "https://edyo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26004240#ds=oracle%3Aedyo.fa.us2.oraclecloud.com%7CCX%3A26004240",
    "items": []
   },
   {
@@ -7318,11 +6742,11 @@
    "state": "posted",
    "company": "URUS Group",
    "title": "QA Engineer",
-   "url": "https://hdjm.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5/job/2304",
+   "url": "https://hdjm.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5/job/2304/apply/email",
    "salary": "",
    "resume": "profile/state/pdf/oracle_hdjm_fa_ca2_oraclecloud_com_CX_5_2304/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://hdjm.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5/job/2304#ds=oracle%3Ahdjm.fa.ca2.oraclecloud.com%7CCX_5%3A2304",
+   "go": "https://hdjm.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5/job/2304/apply/email#ds=oracle%3Ahdjm.fa.ca2.oraclecloud.com%7CCX_5%3A2304",
    "items": []
   },
   {
@@ -7492,18 +6916,24 @@
     },
     {
      "n": 22,
-     "label": "County - Address line 2",
+     "label": "City - Address line 2",
      "type": "text",
      "required": true
     },
     {
      "n": 23,
-     "label": "State - Address line 2",
+     "label": "County - Address line 2",
      "type": "text",
      "required": true
     },
     {
      "n": 24,
+     "label": "State - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 25,
      "label": "Zip Code - Address line 2",
      "type": "text",
      "required": true
@@ -7649,24 +7079,36 @@
     },
     {
      "n": 20,
-     "label": "Country - Address line 2",
+     "label": "City",
      "type": "text",
      "required": true
     },
     {
      "n": 21,
-     "label": "County - Address line 2",
+     "label": "Country - Address line 2",
      "type": "text",
      "required": true
     },
     {
      "n": 22,
-     "label": "State - Address line 2",
+     "label": "City - Address line 2",
      "type": "text",
      "required": true
     },
     {
      "n": 23,
+     "label": "County - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "State - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 25,
      "label": "Zip Code - Address line 2",
      "type": "text",
      "required": true
@@ -7678,185 +7120,12 @@
    "state": "posted",
    "company": "GEOGRAPHIC SOLUTIONS INC",
    "title": "QA Analyst I",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4745455",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound",
    "salary": "",
    "resume": "profile/state/pdf/paylocity_b080b7e4-b315-4618-b0c7-5214991a9bb4_4745455/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4745455#ds=paylocity%3Ab080b7e4-b315-4618-b0c7-5214991a9bb4%3A4745455",
-   "items": [
-    {
-     "n": 1,
-     "label": "Upload your resume and we'll automatically fill out your application",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "Resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 3,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 4,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 5,
-     "label": "Preferred First Name",
-     "type": "text",
-     "required": false,
-     "answer": "Crystal"
-    },
-    {
-     "n": 6,
-     "label": "Email Address",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 7,
-     "label": "Mobile Number",
-     "type": "text",
-     "required": false,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 8,
-     "label": "Home Phone Number",
-     "type": "text",
-     "required": false,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 9,
-     "label": "Have you applied for a job with us before?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 10,
-     "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 11,
-     "label": "Country",
-     "type": "text",
-     "required": true,
-     "answer": "United States"
-    },
-    {
-     "n": 12,
-     "label": "Address Line 1",
-     "type": "select",
-     "required": true,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 13,
-     "label": "City",
-     "type": "text",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 14,
-     "label": "County",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 15,
-     "label": "State",
-     "type": "text",
-     "required": true,
-     "answer": "NC"
-    },
-    {
-     "n": 16,
-     "label": "Zip Code",
-     "type": "text",
-     "required": true,
-     "answer": "27616"
-    },
-    {
-     "n": 17,
-     "label": "Available to Start",
-     "type": "text",
-     "required": false,
-     "answer": "Within 2 weeks"
-    },
-    {
-     "n": 18,
-     "label": "Desired Salary Type",
-     "type": "select",
-     "required": true,
-     "answer": "$95,000 - $115,000"
-    },
-    {
-     "n": 19,
-     "label": "Salary Range",
-     "type": "text",
-     "required": true,
-     "answer": "$95,000 - $115,000"
-    },
-    {
-     "n": 20,
-     "label": "Fill out application with my resume",
-     "type": "checkbox",
-     "required": false
-    },
-    {
-     "n": 21,
-     "label": "Zip Code - ZIP",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 22,
-     "label": "Country - Address line 2",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 23,
-     "label": "City - Address line 2",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 24,
-     "label": "County - Address line 2",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 25,
-     "label": "State - Address line 2",
-     "type": "text",
-     "required": true
-    },
-    {
-     "n": 26,
-     "label": "Zip Code - Address line 2",
-     "type": "text",
-     "required": true
-    }
-   ]
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound#ds=paylocity%3Ab080b7e4-b315-4618-b0c7-5214991a9bb4%3A4745455",
+   "items": []
   },
   {
    "id": "phenom:10166669",
@@ -7880,18 +7149,6 @@
    "resume": "profile/state/pdf/phenom_278028/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II#ds=phenom%3A278028",
-   "items": []
-  },
-  {
-   "id": "phenom:R-10409185",
-   "state": "posted",
-   "company": "Fiserv",
-   "title": "Quality Assurance Engineering - Sr Professional II",
-   "url": "https://careers.fiserv.com/us/en/job/R-10409185/Quality-Assurance-Engineering-Sr-Professional-II",
-   "salary": "",
-   "resume": "profile/state/pdf/phenom_R-10409185/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://careers.fiserv.com/us/en/job/R-10409185/Quality-Assurance-Engineering-Sr-Professional-II#ds=phenom%3AR-10409185",
    "items": []
   },
   {
@@ -8138,7 +7395,7 @@
      "label": "What interests you the most about this role or Coforma in general?We really do care about your answer!",
      "type": "textarea",
      "required": true,
-     "answer": "What draws me most to this role is the way Coforma embeds SDETs with several engineering teams to advocate for good testing and mentor others on writing reliable tests. I already do this at Teladoc, where I mentor QA engineers on automation design, debugging, and risk-based testing, and I enjoy it as much as the testing itself. I also like that your teams work with researchers and designers early, because I have spent years clarifying acceptance criteria with developers and product people during refinement. The idea of building technology that improves lives for the communities your government and client partners serve is something I would be proud to contribute to.",
+     "answer": "What draws me to Coforma is the way the SDET role is set up: embedding with different engineering teams, reviewing code, and mentoring people on writing reliable tests. I already do a version of this at Teladoc, where I mentor QA engineers on automation design, debugging, and risk-based testing. I also like that engineers work with researchers and designers early, because I have spent a lot of time in refinement sessions clarifying acceptance criteria and finding risks before code is written. Building software for the communities your government and client partners serve gives the testing work a purpose I would be glad to put my time into.",
      "drafted": true
     },
     {
@@ -8146,7 +7403,7 @@
      "label": "What's your \"comfort\" tech stack?What tools, languages, frameworks, etc. do you feel most confident and comfortable using and why?",
      "type": "textarea",
      "required": true,
-     "answer": "My most comfortable stack is TypeScript with Playwright, using the Page Object Model, and Java with Selenium, TestNG, Cucumber and Maven. I currently architect a TypeScript and Playwright framework at Teladoc, and I have used Java based frameworks for years at Pendo, Allstate and Affirm, so both feel natural to me. For APIs I rely on Postman, REST Assured and Karate to check status codes, payloads and backend behavior, and I use SQL when I need to reconcile data. I run suites through Jenkins and keep code in GitHub. I like this set because it produces readable, maintainable tests that other people on a team can pick up and extend.",
+     "answer": "My comfort stack is TypeScript with Playwright, backed by Java for Selenium, Cucumber BDD, TestNG and Maven. I like Playwright and the Page Object Model because they keep tests readable and reusable, which is what I build and maintain at Teladoc today. For APIs I am most at ease with REST Assured, Karate and Postman, and I use SQL (Oracle and JDBC) to check backend data against what the application shows. I run suites through Jenkins and keep code in GitHub, and I have used Python and JavaScript for scripts and data validation. I am comfortable debugging flaky tests by looking at timing, locators and test data, because I have done it often enough to know where to look first.",
      "drafted": true
     },
     {
@@ -8154,7 +7411,7 @@
      "label": "Tell us about the most rewarding project you've worked on and what made it your favorite project.There are no right or wrong answers here, we just want to learn about the work you've done!",
      "type": "textarea",
      "required": true,
-     "answer": "One of my favorite projects was at Allstate, where I improved a shared Selenium framework that several product teams relied on. I built Java and Cucumber BDD components with Gherkin and JDBC, connected smoke and regression suites to CI, and used the results as release validation checkpoints. I also documented coverage, framework usage and known gaps so engineers and QA stakeholders could see what was and was not protected. It was rewarding because the work helped many people at once rather than just one team. I also liked that it combined technical design with clear communication, and I used risk-based prioritization to run the business-critical checks first.",
+     "answer": "The project I enjoyed most was the Playwright and TypeScript framework I architect and maintain at Teladoc. I got to shape it from the start with a Page Object Model, Jenkins integration and a clear approach to what should be automated, so teams get steady feedback instead of noise. I also work on flaky tests there, tracing them to timing, locators or test data, and I use AI powered self-healing to cut down on maintenance. What made it my favorite is the people side: I mentor other QA engineers on the design and debugging, and I see them start to write more reliable tests on their own. Having a framework that other people trust and extend is more satisfying to me than any single test I have written.",
      "drafted": true
     },
     {
@@ -8175,21 +7432,21 @@
      "label": "If an offer is made, what is your soonest available start date? - Day",
      "type": "select",
      "required": false,
-     "answer": "28"
+     "answer": "06"
     },
     {
      "n": 14,
      "label": "If an offer is made, what is your soonest available start date? - Month",
      "type": "select",
      "required": false,
-     "answer": "12"
+     "answer": "01"
     },
     {
      "n": 15,
      "label": "If an offer is made, what is your soonest available start date? - Year",
      "type": "select",
      "required": false,
-     "answer": "2026"
+     "answer": "2027"
     },
     {
      "n": 16,
@@ -8447,117 +7704,12 @@
    "state": "posted",
    "company": "BookNook, Inc",
    "title": "Quality Assurance Engineer",
-   "url": "https://ats.rippling.com/booknook-inc/jobs/29972646-5704-41a2-9438-16ddfa3ee820/apply?jobBoardSlug=booknook-inc&jobId=29972646-5704-41a2-9438-16ddfa3ee820&step=application",
+   "url": "https://ats.rippling.com/booknook-inc/jobs/29972646-5704-41a2-9438-16ddfa3ee820",
    "salary": "",
    "resume": "profile/state/pdf/rippling_booknook-inc_29972646-5704-41a2-9438-16ddfa3ee820/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://ats.rippling.com/booknook-inc/jobs/29972646-5704-41a2-9438-16ddfa3ee820/apply?jobBoardSlug=booknook-inc&jobId=29972646-5704-41a2-9438-16ddfa3ee820&step=application#ds=rippling%3Abooknook-inc%3A29972646-5704-41a2-9438-16ddfa3ee820",
-   "items": [
-    {
-     "n": 1,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 3,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "Phone country code",
-     "type": "select",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 6,
-     "label": "Phone number",
-     "type": "text",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 7,
-     "label": "Location",
-     "type": "text",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 8,
-     "label": "LinkedIn Link",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 9,
-     "label": "Are you permanently authorized to work in the US?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 10,
-     "label": "Will you now or in the future require sponsorship (STEM, OPT)?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 11,
-     "label": "Select",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 12,
-     "label": "Gender",
-     "type": "select",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 13,
-     "label": "Please identify your race",
-     "type": "select",
-     "required": false,
-     "answer": "White"
-    },
-    {
-     "n": 14,
-     "label": "Are you Hispanic/Latino?",
-     "type": "select",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 15,
-     "label": "Veteran Status",
-     "type": "select",
-     "required": false,
-     "answer": "I am not a protected veteran"
-    }
-   ]
+   "go": "https://ats.rippling.com/booknook-inc/jobs/29972646-5704-41a2-9438-16ddfa3ee820#ds=rippling%3Abooknook-inc%3A29972646-5704-41a2-9438-16ddfa3ee820",
+   "items": []
   },
   {
    "id": "rippling:janus:9483e8fb-da8e-41f7-a404-c4c0f411a81a",
@@ -8759,18 +7911,6 @@
    "items": []
   },
   {
-   "id": "smartrecruiters:jobsforhumanity:744000167904294",
-   "state": "posted",
-   "company": "Jobs for Humanity",
-   "title": "Remote Software Test Engineer",
-   "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/JobsForHumanity/publication/e56987a7-dc19-4e6b-858f-04de37e564f8?dcr_ci=JobsForHumanity",
-   "salary": "",
-   "resume": "profile/state/pdf/smartrecruiters_jobsforhumanity_744000167904294/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://jobs.smartrecruiters.com/oneclick-ui/company/JobsForHumanity/publication/e56987a7-dc19-4e6b-858f-04de37e564f8?dcr_ci=JobsForHumanity#ds=smartrecruiters%3Ajobsforhumanity%3A744000167904294",
-   "items": []
-  },
-  {
    "id": "smartrecruiters:joveosandbox:744000166212959",
    "state": "posted",
    "company": "Joveo Sandbox",
@@ -8811,11 +7951,11 @@
    "state": "posted",
    "company": "Tos1002Tabs",
    "title": "Sr. Software QA Analyst",
-   "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SA4Y2FGQV9zby1FUHVMSXNmNmpJVzF5dU5lb1JRdkhUX6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHZqTlphRjNBaVl1OXM2MGQtY3RzazZhWVRtNmZDb0kto2NpZNkkNmI3OTAxNmUtNzI2OS00OGFlLWI4NTktZDZlMDVjYzZlNjllpW9yZ2lktG9yZ19sUE9jb0VzcmNPU2RxRkVwp29yZ25hbWWrdG9zMTAwMnRhYnM&ui_locales=en",
+   "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SB5WXVFcmg2SGNjak5oa0lHSkMyMWlmN01EQXFlX1V6aKFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFRJYTFxcHFNTGdVellPU1Y4R1NHWXo1MGZIMFU4SC02o2NpZNkkNmI3OTAxNmUtNzI2OS00OGFlLWI4NTktZDZlMDVjYzZlNjllpW9yZ2lktG9yZ19sUE9jb0VzcmNPU2RxRkVwp29yZ25hbWWrdG9zMTAwMnRhYnM&ui_locales=en",
    "salary": "",
    "resume": "profile/state/pdf/ukg_recruiting_ultipro_com_TOS1002TABS_4e00f0f0-e066-43c0-9b38-8d30cafa7582_8422e319-40f3-47bb-bf8e-875b6c741123/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://signin-us.ultipro.com/u/login?state=hqFo2SA4Y2FGQV9zby1FUHVMSXNmNmpJVzF5dU5lb1JRdkhUX6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIHZqTlphRjNBaVl1OXM2MGQtY3RzazZhWVRtNmZDb0kto2NpZNkkNmI3OTAxNmUtNzI2OS00OGFlLWI4NTktZDZlMDVjYzZlNjllpW9yZ2lktG9yZ19sUE9jb0VzcmNPU2RxRkVwp29yZ25hbWWrdG9zMTAwMnRhYnM&ui_locales=en#ds=ukg%3Arecruiting.ultipro.com%7CTOS1002TABS%7C4e00f0f0-e066-43c0-9b38-8d30cafa7582%3A8422e319-40f3-47bb-bf8e-875b6c741123",
+   "go": "https://signin-us.ultipro.com/u/login?state=hqFo2SB5WXVFcmg2SGNjak5oa0lHSkMyMWlmN01EQXFlX1V6aKFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFRJYTFxcHFNTGdVellPU1Y4R1NHWXo1MGZIMFU4SC02o2NpZNkkNmI3OTAxNmUtNzI2OS00OGFlLWI4NTktZDZlMDVjYzZlNjllpW9yZ2lktG9yZ19sUE9jb0VzcmNPU2RxRkVwp29yZ25hbWWrdG9zMTAwMnRhYnM&ui_locales=en#ds=ukg%3Arecruiting.ultipro.com%7CTOS1002TABS%7C4e00f0f0-e066-43c0-9b38-8d30cafa7582%3A8422e319-40f3-47bb-bf8e-875b6c741123",
    "items": []
   },
   {
@@ -8835,11 +7975,11 @@
    "state": "posted",
    "company": "Pho1004Phox",
    "title": "Software Test- Automation Engineer- Modeling & Simulation",
-   "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SBwbHpSRnNFZDdZTk4zdVhzSGpWaW5YeExXb2FETTE4bKFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIE5FNDV1N0pCbGFsaDlMbHZodlZzYXM4Ql9QaUQ1YnEto2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en",
+   "url": "https://signin-us.ultipro.com/u/login?state=hqFo2SBvd1N5TllKcDlzR3RRY0NLemxrcXo3ci12dVJKcnF6U6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFloMlhtUTVnaDRBTjFQdmg3VjhWdF9pS2lVOTVkbnE1o2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en",
    "salary": "",
    "resume": "profile/state/pdf/ukg_recruiting2_ultipro_com_PHO1004PHOX_acd90700-5979-43ba-b9f1-2d34847188e0_f89a7409-e19e-441a-97c6-458294a2a35e/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://signin-us.ultipro.com/u/login?state=hqFo2SBwbHpSRnNFZDdZTk4zdVhzSGpWaW5YeExXb2FETTE4bKFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIE5FNDV1N0pCbGFsaDlMbHZodlZzYXM4Ql9QaUQ1YnEto2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en#ds=ukg%3Arecruiting2.ultipro.com%7CPHO1004PHOX%7Cacd90700-5979-43ba-b9f1-2d34847188e0%3Af89a7409-e19e-441a-97c6-458294a2a35e",
+   "go": "https://signin-us.ultipro.com/u/login?state=hqFo2SBvd1N5TllKcDlzR3RRY0NLemxrcXo3ci12dVJKcnF6U6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFloMlhtUTVnaDRBTjFQdmg3VjhWdF9pS2lVOTVkbnE1o2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en#ds=ukg%3Arecruiting2.ultipro.com%7CPHO1004PHOX%7Cacd90700-5979-43ba-b9f1-2d34847188e0%3Af89a7409-e19e-441a-97c6-458294a2a35e",
    "items": []
   },
   {
@@ -9185,7 +8325,7 @@
      "label": "Summary",
      "type": "textarea",
      "required": true,
-     "answer": "I am a QA automation engineer with more than seven years of experience across UI, API, and end-to-end testing. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, validate services with Postman and REST Assured, and run suites through Jenkins CI/CD. Earlier at Allstate and Pendo I built and extended Selenium and Cucumber frameworks, wrote Karate and REST Assured API checks, and used JMeter for basic performance testing. I also mentor other QA engineers and own QA work from requirements through reporting. Scalepex's work on healthcare tools built around HL7 FHIR APIs and EHR data appeals to me, because I enjoy API and data integrity testing and already work in a healthcare setting at Teladoc. I have not worked directly with FHIR or cloud platforms, but I would bring solid framework and API skills to the team and learn those quickly.",
+     "answer": "I am a QA automation engineer with more than seven years of experience across UI, API, and end-to-end testing. At Teladoc I architect a TypeScript and Playwright framework with Page Object Model, validate services with Postman and REST Assured, and run suites through Jenkins CI/CD. Earlier at Allstate and Pendo I built and extended Selenium and Cucumber frameworks in Java, tested REST endpoints with REST Assured and Karate, and used JMeter for basic performance checks. I also mentor other QA engineers and own QA work from requirements through reporting. Scalepex's work on healthcare technology built around HL7 FHIR APIs and EHR data appeals to me, because it calls for the careful API and data integrity testing I enjoy doing.",
      "drafted": true
     },
     {
@@ -9593,11 +8733,11 @@
    "state": "posted",
    "company": "Genpact",
    "title": "Lead Engineer, Testing & QA 4C",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/3409-Genpact-LLC-Connecticut-WFH---Virtual-US/Lead-Engineer--Testing---QA-4C_JR10035360",
+   "url": "https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/introduceYourself",
    "salary": "",
    "resume": "profile/state/pdf/workday_genpact_wd108_External_Careers_Lead-Engineer--Testing---QA-4C_JR10035360/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/3409-Genpact-LLC-Connecticut-WFH---Virtual-US/Lead-Engineer--Testing---QA-4C_JR10035360#ds=workday%3Agenpact%7Cwd108%7CExternal_Careers%3ALead-Engineer--Testing---QA-4C_JR10035360",
+   "go": "https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/introduceYourself#ds=workday%3Agenpact%7Cwd108%7CExternal_Careers%3ALead-Engineer--Testing---QA-4C_JR10035360",
    "items": []
   },
   {
@@ -9605,11 +8745,11 @@
    "state": "posted",
    "company": "3409 Genpact LLC",
    "title": "Lead Engineer, Testing & QA 4C",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual/Lead-Engineer--Testing---QA-4C_JR10036039",
+   "url": "https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/introduceYourself",
    "salary": "",
    "resume": "profile/state/pdf/workday_genpact_wd108_myworkdayjobs_com_job_3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual_Lead-Engineer--Testi/Crystal_Aymelek_Resume.pdf",
    "auto": false,
-   "go": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual/Lead-Engineer--Testing---QA-4C_JR10036039#ds=workday%3Agenpact.wd108.myworkdayjobs.com%2Fjob%2F3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual%2FLead-Engineer--Testing---QA-4C_JR10036039",
+   "go": "https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/introduceYourself#ds=workday%3Agenpact.wd108.myworkdayjobs.com%2Fjob%2F3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual%2FLead-Engineer--Testing---QA-4C_JR10036039",
    "items": []
   },
   {

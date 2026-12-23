@@ -1,6 +1,6 @@
 {
  "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
   "ats": "workday",
@@ -55,6 +55,11 @@
    "state": "prepared",
    "at": "2026-12-23T20:08:47.682Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:15:03.894Z",
+   "note": "review updated"
   }
  ],
  "fit": {
