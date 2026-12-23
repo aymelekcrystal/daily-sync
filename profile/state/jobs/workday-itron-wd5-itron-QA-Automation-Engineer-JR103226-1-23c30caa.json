@@ -1,6 +1,6 @@
 {
  "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:59:43.055Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:00:05.802Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059605.298819"
  }
 }

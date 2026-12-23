@@ -1,6 +1,6 @@
 {
  "id": "workable:adept-consulting-services-inc:72B038A494",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:adept-consulting-services-inc:72B038A494",
   "ats": "workable",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:59:43.055Z",
    "note": "14 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:00:04.032Z"
   }
  ],
  "fit": {
@@ -326,5 +330,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059603.016339"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:strayer.wd1.myworkdayjobs.com/job/Remote/QA-Analyst-Lead_R31799",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:strayer.wd1.myworkdayjobs.com/job/Remote/QA-Analyst-Lead_R31799",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:59:43.055Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:00:06.355Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059605.868029"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:MatterhornEarlyAccessPROD-FRAN:744000167674169",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "smartrecruiters:MatterhornEarlyAccessPROD-FRAN:744000167674169",
   "ats": "smartrecruiters",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:59:43.055Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:00:02.955Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059602.348529"
  }
 }
