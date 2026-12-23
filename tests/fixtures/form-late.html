@@ -1,0 +1,9 @@
+<!doctype html><html><body><form onsubmit="event.preventDefault()">
+<div class="field-entry"><label class="title required" for="fn">First Name</label><input id="fn" name="fn" required></div>
+<div class="field-entry"><label class="title required" for="em">Email</label><input id="em" name="em" required></div>
+<button type="submit" onclick="window.__clicks=(window.__clicks||0)+1;window.__sentWith=document.getElementById('fn').value;setTimeout(()=>{document.body.innerHTML='<h1>Thank you for applying!</h1>'},300)">Submit Application</button>
+</form>
+<script>
+// a page that finishes loading late: it resets its boxes once, shortly after they were first filled
+const t = setInterval(() => { const a = document.getElementById('fn'); if (a && a.value) { clearInterval(t); setTimeout(() => { a.value = ''; document.getElementById('em').value = ''; window.__wiped = true; }, 200); } }, 50);
+</script></body></html>

@@ -104,6 +104,19 @@ describe("pick", () => {
     expect(r.map((j) => j.id)).toEqual(["ral", "old", "m"]);
   });
 
+  it("ranks a posting whose remote status is not certain after sure remote and Raleigh ones, before relocation (2026-12-23)", () => {
+    const r = rank(
+      [
+        job({ id: "m", kind: "move", posted: "2026-12-09T00:00:00Z", why: "Relocation: office in Austin, TX" }),
+        job({ id: "chk", kind: "check", posted: "2026-12-09T00:00:00Z", why: "Remote, but country not stated" }),
+        job({ id: "old", posted: "2026-11-01T00:00:00Z" }),
+        job({ id: "new", posted: "2026-12-05T00:00:00Z" }),
+      ],
+      NOW,
+    );
+    expect(r.map((j) => j.id)).toEqual(["new", "old", "chk", "m"]);
+  });
+
   it("filters kinds, age, stale, platforms without a company link, and respects the cap", () => {
     const jobs = [
       job({ id: "1" }),

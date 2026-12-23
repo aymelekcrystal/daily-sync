@@ -29,7 +29,7 @@ so the engine can later run for someone else with their own profile.
    examples for future drafts (`profile/essay_examples.json`).
    **Automatic sending** (extension option, off by default): while her Chrome is open the extension opens one
    application at a time that `queue.json` marks `auto` (complete form, no drafted text, resume within
-   `limits.autoMaxProblems` check notes) in a background tab and sends it. Robot checks are never solved. These
+   `limits.autoMaxProblems` check notes) in a window of its own (not focused; freshest posting first) and sends it. Robot checks are never solved. These
    sends are written to `inbox/answers/`, so they are recorded at the next run and start no run of their own.
 6. **Mail**: the application Gmail is read (IMAP, read only), Spam folder included. Sorting leans toward showing
    her a mail: an invitation, a test, a chaser or an offer is posted to #interviews even inside a "we received

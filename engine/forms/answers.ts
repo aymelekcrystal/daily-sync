@@ -77,6 +77,14 @@ export function matchOption(options: string[], text: string): string | null {
   return null;
 }
 
+/** Her state in a list: "NC", "North Carolina", or "North Carolina, United States". */
+const STATE_NAMES: Record<string, string> = { NC: "north carolina" };
+const STATE_WANT = (c: AnswerContext): RegExp[] => {
+  const st = c.profile.person.state.toLowerCase();
+  const name = STATE_NAMES[c.profile.person.state.toUpperCase()];
+  return [new RegExp(`^${st}$`), ...(name ? [new RegExp(`^${name}$`), new RegExp(`^${name}\\b`)] : [])];
+};
+
 const YES = [/^yes\b/, /^y$/, /^true$/];
 const NO = [/^no\b/, /^n$/, /^false$/];
 
@@ -108,21 +116,32 @@ const RULES: Rule[] = [
   // identity
   [/^(legal )?first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
   [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
-  [/^(what is your )?preferred name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
-  [/^(full |legal )?name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$|^your name$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
-  [/^(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
+  [/^(what is your )?preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
+  [/^(full |legal )?name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$|^your name$|^name and surname$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
+  [/^(your )?(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
   [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
   // she is a US citizen (profile): status pickers get "US Citizen"
-  [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?$/, (q) =>
+  [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) =>
     q.options?.length ? choice(q, "US Citizen", [/^(us|u s|united states) citizen$/, /\b(us|u s|united states) citizen\b/], "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
   // legal questions about her current employment terms: only she knows (asked once, then learned)
   [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
   [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
   [/^(current )?(location|city)( city)?$|where (are you|you are) (currently )?(located|based)|where do you (currently )?reside( city state)?$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+  // where she lives, asked as a sentence (2026-12-23: these waited for her although the profile has the answer)
+  [/^(what |which |in what |in which |please select (your )?)?(current |us |u s )?state (of (permanent |current |primary )?residence|(do |are )?you (currently |permanently |primarily )?(reside|live|living|located|based)( in)?)$|^state of residence$/,
+    (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")],
+  [/^(what |which |in what |in which )?city (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
+  [/^town$|^(which|what) (town or city|city or town) are you (currently )?(based|located|living)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
+  [/^(which|what) (us |u s )?state are you (currently )?(located|based|living)( in)?$/, (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")],
+  [/^(what is your )?current (location|city (and )?state)$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+  [/^are you (currently )?(located|based) in the (us|u s|usa|united states)$/, (q) => yesNo(q, true, "profile")],
+  // the employer she named herself once (saved answer "current or most recent employer")
+  [/^current (company|employer)$/, (_q, c) => { const v = c.answers.learned["current or most recent employer"]; return v ? { kind: "value", value: v, source: "learned" } : NEXT; }],
+  [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
   [/^phone country( code)?$|^country code$/, (q) => choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
   [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
-  [/\b(zip|postal)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
+  [/\b(zip|postal|zipcode|postcode)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
   [/\b(address (line )?2|apartment|apt|suite|unit)\b/, () => ({ kind: "skip", reason: "no second address line" })],
   [/\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)
@@ -139,7 +158,7 @@ const RULES: Rule[] = [
     (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n(q.label)) ? yesNo(q, true, "fixed")
       : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed")
       : NEXT],
-  [/\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
+  [/\b(require|need)\b.*\b(sponsor|visa|immigration (support|assistance|help))|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
   [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
   [/\b(us |u s )?citizen(ship)?\b/, (q) => yesNo(q, true, "fixed")],
   [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
@@ -189,6 +208,9 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
     const p = part[1]!.toLowerCase();
     return { kind: "value", value: p.startsWith("y") ? m[1]! : p.startsWith("m") ? m[2]! : m[3]!, source: (whole as { source: string }).source };
   }
+  // a form that groups its address boxes under one heading reads as "City - Address line 2": the box is the city
+  const grouped = /^(city|state|province|country|county|zip( code)?|postal code) - address( line)?( \d)?$/i.exec(q.label.trim());
+  if (grouped) return answerFor({ ...q, label: grouped[1]! }, c);
   const key = questionKey(q.label);
   let ruled: Answer | undefined;
   for (const [re, f] of RULES) {
