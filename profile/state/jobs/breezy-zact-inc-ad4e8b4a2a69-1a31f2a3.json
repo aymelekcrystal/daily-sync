@@ -38,14 +38,38 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:01.185Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.470Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/breezy_zact-inc_ad4e8b4a2a69/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Drafted step definitions and tested data builders with GitHu...\" does not relate to the posting"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N3",
+   "T1",
+   "T3",
+   "T4",
+   "T9",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P1",
+   "P2",
+   "F4",
+   "F1",
+   "F2"
   ]
  },
  "form": {

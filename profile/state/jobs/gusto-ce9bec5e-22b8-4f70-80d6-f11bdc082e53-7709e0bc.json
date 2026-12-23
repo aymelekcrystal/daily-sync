@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-22T02:25:37.374Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.091Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/gusto_ce9bec5e-22b8-4f70-80d6-f11bdc082e53/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
-   "Allstate: \"Validated policy administration web services with Karate, ch...\" does not relate to the posting",
-   "summary copies words from the posting (\"test plans test cases and\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T10",
+   "T11",
+   "T1",
+   "T2",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P1",
+   "P4",
+   "P5",
+   "F2",
+   "F5",
+   "F6"
   ]
  },
  "form": {

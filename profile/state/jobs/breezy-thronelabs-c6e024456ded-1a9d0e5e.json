@@ -39,17 +39,37 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:00.197Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.482Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/breezy_thronelabs_c6e024456ded/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Apply AI powered self healing to keep locators stable across...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: API and database testing (key words, natural wording allowed: API, database testing), described as real QA work in your own words",
-   "Allstate: \"Verified claims web services with Karate, checking payload s...\" replace this bullet with one that shows a key posting requirement not covered yet: Test automation with AI tools (key words, natural wording allowed: test and process automation), described as real QA work in your own words",
-   "must have tools not in a Pendo bullet: Python",
-   "posting items not shown: API and database testing, Test automation with AI tools"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T2",
+   "T10",
+   "T11",
+   "T3",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P1",
+   "P2",
+   "P3",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

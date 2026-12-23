@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T14:29:44.488Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.628Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/darwinbox_a6afdc908b2a2a/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Pendo: \"Implemented Playwright tests in TypeScript for in app guidan...\" \"playwright\" already appears in two other bullets",
-   "Teladoc: \"Lead automation initiatives for patient and clinician workfl...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary does not reflect what the posting asks for, bring in: SQL, CI/CD pipelines"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "T9",
+   "T1",
+   "T4",
+   "T3",
+   "T11",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P6",
+   "P5",
+   "P1",
+   "P3",
+   "F5",
+   "F3",
+   "F4"
   ]
  },
  "form": {

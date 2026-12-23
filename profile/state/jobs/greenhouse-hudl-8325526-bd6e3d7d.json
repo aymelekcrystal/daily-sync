@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-16T14:32:58.934Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.801Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,13 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_hudl_8325526/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Define the risk based testing approach for each sprint by sc...\" repeats the phrase \"risk based testing\"",
-   "Teladoc: \"Generate test case drafts and edge case test data for intake...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Measuring quality and results (key words, natural wording allowed: measure quality, data-backed results), described as real QA work in your own words",
-   "Allstate: \"Coached QA engineers on code drafted with GitHub Copilot by ...\" does not relate to the posting",
-   "Allstate: \"Analyzed failed regression runs with AI assisted log summari...\" repeats the phrase \"with ai assisted\"; does not relate to the posting",
-   "posting items not shown: Measuring quality and results"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N7",
+   "T1",
+   "T9",
+   "T2",
+   "T3",
+   "T4",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P7",
+   "P1",
+   "P2",
+   "P3",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

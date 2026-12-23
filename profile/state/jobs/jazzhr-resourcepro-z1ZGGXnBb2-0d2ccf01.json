@@ -38,16 +38,37 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:14.792Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.384Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/jazzhr_resourcepro_z1ZGGXnBb2/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Mentor manual testers into automation contributors through p...\" copies words from the posting (\"manual testers into automation contributors\"), describe the same work in your own words",
-   "Teladoc: \"Test telehealth service APIs with Postman and REST Assured, ...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary does not reflect what the posting asks for, bring in: test strategy, CI/CD integration"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T4",
+   "T1",
+   "T2",
+   "T3",
+   "T5",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

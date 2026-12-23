@@ -15,15 +15,18 @@ import type { FixedSummaries } from "../tailor/fastpath.js";
 import { parseBank, parseResume, type BankBullet, type Resume } from "../tailor/resume.js";
 import type { Learned } from "../tailor/session.js";
 import { NeedsFull, tailor } from "../tailor/tailor.js";
+import { parsePool, poolTailor, type Pool } from "../tailor/pool.js";
 
 export interface TailorAssets {
   base: Resume;
   bank: BankBullet[];
   learn: Learned;
   fixed?: FixedSummaries;
+  /** Her approved bullets (pool mode); missing = the rewrite flow is used. */
+  pool?: Pool;
 }
 
-function loadTailorAssets(profileDir: string): TailorAssets {
+export function loadTailorAssets(profileDir: string): TailorAssets {
   const read = (f: string) => readFileSync(join(profileDir, f), "utf8");
   const learn = parse(read("learned.yaml")) as Learned;
   const fx = join(profileDir, "fixed_summaries.yaml");
@@ -33,13 +36,20 @@ function loadTailorAssets(profileDir: string): TailorAssets {
     // the fast path is used only after she approved both versions (design 5)
     if (f.approved === true && f.ai?.includes("{title}") && f.noAi?.includes("{title}")) fixed = { ai: f.ai, noAi: f.noAi };
   }
-  return { base: parseResume(read("base_resume.txt")), bank: parseBank(read("bullet_bank.tsv")), learn, fixed };
+  const pool = existsSync(join(profileDir, "bullet_pool.yaml")) ? parsePool(read("bullet_pool.yaml")) : undefined;
+  return { base: parseResume(read("base_resume.txt")), bank: parseBank(read("bullet_bank.tsv")), learn, fixed, pool };
 }
 
 /** File name a recruiter sees: First_Last_Resume.pdf; the folder keeps one per job. */
-function pdfPathFor(profileDir: string, id: string, stem: string): string {
+export function pdfPathFor(profileDir: string, id: string, stem: string): string {
   const safe = id.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 120);
   return join(profileDir, "state", "pdf", safe, `${stem}_Resume.pdf`);
+}
+
+/** The resume header: name, location line, phone, email (no LinkedIn, her rule). */
+export function headerFor(cfg: Config) {
+  const { profile } = cfg;
+  return { name: `${profile.person.firstName} ${profile.person.lastName}`, location: profile.pdf.locationLine, phone: profile.pdf.phone, email: profile.person.email };
 }
 
 export interface TailorStepResult {
@@ -74,18 +84,14 @@ function ownCounter(llm: Llm): Llm {
 
 export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets = loadTailorAssets(cfg.profileDir), opts: TailorStepOptions = {}): Promise<TailorStepResult> {
   const { profile } = cfg;
-  const header = {
-    name: `${profile.person.firstName} ${profile.person.lastName}`,
-    location: profile.pdf.locationLine,
-    phone: profile.pdf.phone,
-    email: profile.person.email,
-  };
+  const header = headerFor(cfg);
   const out: TailorStepResult = { done: 0, fast: 0, failed: 0, stoppedByLimit: false, closed: 0 };
   // writing slots left in this run: a job takes one when it starts and gives it back if it turns out fast-path
   let slots = profile.limits.tailorPerRun;
   const wide = profile.tailor.parallel > 2;
   let slow = false;
   const queue = store.inState("picked");
+  const usePool = profile.tailor.mode === "pool" && !!assets.pool;
 
   async function one(rec: (typeof queue)[number]): Promise<void> {
     if (opts.isClosed && slots > 0) {
@@ -98,6 +104,7 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
       }
     }
     const full = slots > 0;
+    if (usePool && !full) return; // one call per resume, the per-run cap still holds
     if (!full && (!assets.fixed || rec.needsFull)) return; // no writing slot left and the fast path cannot help
     if (!rec.description.trim()) {
       store.move(rec, "failed", "posting has no description");
@@ -105,6 +112,33 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
       return;
     }
     if (full) slots--;
+    if (usePool) {
+      try {
+        const r = await poolTailor(ownCounter(llm), { jd: rec.description, title: rec.job.title, company: rec.job.company, base: assets.base, pool: assets.pool!, learn: assets.learn, header });
+        const path = pdfPathFor(cfg.profileDir, rec.id, profile.pdf.fileStem);
+        mkdirSync(join(path, ".."), { recursive: true });
+        writeFileSync(path, r.pdf);
+        rec.tailor = { pdfPath: path.slice(cfg.root.length + 1), fastPath: false, checksPassed: r.problems.length === 0, problems: r.problems, mode: "pool", picks: r.picks, coverage: r.coverage };
+        delete rec.analysis;
+        delete rec.needsFull;
+        store.move(rec, "tailored", `fixed resume, ${r.modelCalls} model call${r.modelCalls === 1 ? "" : "s"}${r.coverage ? `, covers ${r.coverage.pct}%` : ""}`);
+        out.done++;
+        log.info("tailored", { id: rec.id, mode: "pool", calls: r.modelCalls, coverage: r.coverage?.pct ?? -1, fixedSummary: r.summaryFallback });
+      } catch (e) {
+        if (full) slots++;
+        if (e instanceof RateLimited) {
+          if (!out.stoppedByLimit) log.warn("model limit reached; remaining jobs wait for the next run", { id: rec.id });
+          out.stoppedByLimit = true;
+          return;
+        }
+        out.failed++;
+        log.error("tailor failed", { id: rec.id, error: (e as Error).message.split("\n")[0]!.slice(0, 160) });
+        rec.tailorFails = (rec.tailorFails ?? 0) + 1;
+        if (rec.tailorFails >= 2) store.move(rec, "failed", `tailoring failed twice: ${(e as Error).message.slice(0, 80)}`);
+        else store.save(rec);
+      }
+      return;
+    }
     try {
       const r = await tailor(ownCounter(llm), {
         jd: rec.description,

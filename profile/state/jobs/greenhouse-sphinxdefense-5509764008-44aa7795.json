@@ -40,16 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-14T20:28:27.685Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.974Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_sphinxdefense_5509764008/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Investigate flaky tests by reviewing traces, timing, locator...\" does not relate to the posting",
-   "Allstate: \"Validated web services and backend integration behavior with...\" does not relate to the posting",
-   "summary copies words from the posting (\"senior software test automation engineer\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N7",
+   "T1",
+   "T9",
+   "T2",
+   "T3",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P6",
+   "P4",
+   "P5",
+   "P7",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

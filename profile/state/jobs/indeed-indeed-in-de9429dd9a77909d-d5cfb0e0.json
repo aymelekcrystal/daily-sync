@@ -40,17 +40,37 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:35.027Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.273Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-de9429dd9a77909d/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Integrate automated regression suites into existing Jenkins ...\" copies words from the posting (\"continuous integration and continuous delivery pipelines\"), describe the same work in your own words",
-   "Pendo: \"Executed Playwright tests across Chromium, Firefox and WebKi...\" repeats the phrase \"analyzed failures from\"",
-   "summary does not reflect what the posting asks for, bring in: defect tracking",
-   "summary copies words from the posting (\"uft senior test automation engineer\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P3",
+   "P7",
+   "P1",
+   "P2",
+   "F1",
+   "F5",
+   "F2"
   ]
  },
  "form": {

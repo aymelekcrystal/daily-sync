@@ -40,18 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:34.369Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.252Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-c14e9a1ff315e424/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Applied gdb, core dumps and logs for debugging and fault fin...\" copies words from the posting (\"for debugging and fault finding\"), describe the same work in your own words",
-   "Pendo: \"Analyzed requirements and API specifications for analytics a...\" \"jira\" already appears in two other bullets",
-   "Allstate: \"Drafted Playwright test code for quoting workflows with GitH...\" replace this bullet with one that shows a key posting requirement not covered yet: API and RESTful testing (key words, natural wording allowed: API/RESTful service testing), described as real QA work in your own words",
-   "Teladoc: \"Create k6 load test scripts for visit scheduling and messagi...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "posting items not shown: API and RESTful testing"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N4",
+   "N6",
+   "N7",
+   "T4",
+   "T9",
+   "T11",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P1",
+   "P4",
+   "P5",
+   "F1",
+   "F5",
+   "F6"
   ]
  },
  "form": {

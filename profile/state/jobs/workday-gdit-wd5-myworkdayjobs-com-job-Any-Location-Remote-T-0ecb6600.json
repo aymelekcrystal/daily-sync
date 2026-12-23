@@ -40,16 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:45.769Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.187Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_gdit_wd5_myworkdayjobs_com_job_Any-Location--Remote_Test-Engineer-Senior_RQ233148/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Build and maintain web application and API tests in Playwrig...\" does not relate to the posting",
-   "Allstate: \"Tested an AI assistant used by claims agents with prompt tes...\" does not relate to the posting",
-   "summary does not reflect what the posting asks for, bring in: test planning, defect management, data validation"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P4",
+   "P5",
+   "P6",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

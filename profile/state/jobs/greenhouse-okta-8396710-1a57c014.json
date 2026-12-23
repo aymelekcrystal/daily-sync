@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-16T14:32:59.687Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.873Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_okta_8396710/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Test AI generated visit summaries in a Python pytest harness...\" does not relate to the posting",
-   "summary does not reflect what the posting asks for, bring in: SQL",
-   "summary copies words from the posting (\"staff software engineer in test\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N7",
+   "T9",
+   "T4",
+   "T1",
+   "T2",
+   "T3",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P4",
+   "P3",
+   "P5",
+   "P6",
+   "F5",
+   "F3",
+   "F1"
   ]
  },
  "form": {

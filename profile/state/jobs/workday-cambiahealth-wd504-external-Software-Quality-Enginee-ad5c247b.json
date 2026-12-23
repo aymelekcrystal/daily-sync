@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T14:27:13.774Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.115Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,10 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_cambiahealth_wd504_external_Software-Quality-Engineer-I---II--Facets-Application-Services-_R-6828/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "summary does not reflect what the posting asks for, bring in: TDD",
-   "summary reads like a cover letter (\"I\")"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "F2",
+   "F5",
+   "F6"
   ]
  },
  "form": {

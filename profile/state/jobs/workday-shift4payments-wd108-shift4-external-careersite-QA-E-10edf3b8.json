@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:07.475Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.391Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_shift4payments_wd108_shift4_external_careersite_QA-Engineer---SkyTab_JR0000555/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Investigate flaky tests by reviewing timing, locator strateg...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Test documentation and results (key words, natural wording allowed: document test cases, documentation of test results), described as real QA work in your own words",
-   "summary reads like a cover letter (\"I\")",
-   "posting items not shown: Test documentation and results"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N2",
+   "N3",
+   "T3",
+   "T11",
+   "T1",
+   "T2",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P6",
+   "P7",
+   "P2",
+   "F2",
+   "F3",
+   "F4"
   ]
  },
  "form": {

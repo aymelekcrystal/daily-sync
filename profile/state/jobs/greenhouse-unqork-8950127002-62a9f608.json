@@ -38,17 +38,37 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:12.830Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.047Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_unqork_8950127002/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Evaluate responses from an AI symptom checker against expect...\" does not relate to the posting",
-   "Allstate: \"Applied AI powered self healing to locators in shared browse...\" does not relate to the posting",
-   "Pendo: \"Implemented Playwright and TypeScript browser tests with fix...\" \"github\" already appears in two other bullets",
-   "summary repeats the verb \"tests\""
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T9",
+   "T2",
+   "T4",
+   "T11",
+   "A1",
+   "A5",
+   "A6",
+   "A2",
+   "P6",
+   "P7",
+   "P3",
+   "P1",
+   "F2",
+   "F5",
+   "F1"
   ]
  },
  "form": {

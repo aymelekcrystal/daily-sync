@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-22T02:25:39.114Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.175Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_firstnational_wd12_myworkdayjobs_com_job_Omaha---FN-Tower_Sr-Automation-Engineer--Onsite-Omaha--NE-_R-20262113/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "summary has 4 sentences, needs exactly 3",
-   "summary does not reflect what the posting asks for, bring in: CI/CD pipelines, regression testing strategy, load and performance testing, database automation",
-   "summary mentions AI although the posting does not ask for it"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T10",
+   "T1",
+   "T2",
+   "T3",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P3",
+   "P4",
+   "F5",
+   "F2",
+   "F3"
   ]
  },
  "form": {

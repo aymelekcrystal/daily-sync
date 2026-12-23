@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:06.687Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.011Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workable_fastbreak-ai_FF36636286/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Build and maintain automated test suites for Next.js web app...\" copies words from the posting (\"and maintain automated test suites for\"), describe the same work in your own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N5",
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "A1",
+   "A5",
+   "A6",
+   "A2",
+   "P7",
+   "P1",
+   "P3",
+   "P2",
+   "F2",
+   "F5",
+   "F6"
   ]
  },
  "form": {

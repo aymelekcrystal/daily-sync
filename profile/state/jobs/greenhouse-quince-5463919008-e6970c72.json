@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-16T14:33:01.368Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.904Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,12 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_quince_5463919008/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Created test reporting dashboards in Allure with failure ana...\" copies words from the posting (\"failure analytics and trend tracking\"), describe the same work in your own words; Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "Allstate: \"Designed a Page Object Model layer for the regression framew...\" replace this bullet with one that shows a key posting requirement not covered yet: Automation frameworks (key words, natural wording allowed: POM-based architecture), described as real QA work in your own words",
-   "summary copies words from the posting (\"for web api and mobile\"), say it in her own words",
-   "posting items not shown: Automation frameworks"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N6",
+   "N7",
+   "T9",
+   "T1",
+   "T3",
+   "A1",
+   "A4",
+   "A5",
+   "A6",
+   "P6",
+   "P4",
+   "P3",
+   "P5",
+   "F5",
+   "F3",
+   "F4"
   ]
  },
  "form": {

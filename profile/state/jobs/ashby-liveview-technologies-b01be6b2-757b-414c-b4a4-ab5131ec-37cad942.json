@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-18T02:25:58.241Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.313Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/ashby_liveview-technologies_b01be6b2-757b-414c-b4a4-ab5131ec7f5f/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Test an AI symptom intake assistant by writing prompt cases ...\" does not relate to the posting",
-   "Allstate: \"Added AI driven self healing locator fallbacks to the shared...\" does not relate to the posting",
-   "summary reads like a cover letter (\"I\")"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N5",
+   "N6",
+   "T1",
+   "T4",
+   "T9",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P3",
+   "P6",
+   "P7",
+   "P1",
+   "F3",
+   "F4",
+   "F5"
   ]
  },
  "form": {

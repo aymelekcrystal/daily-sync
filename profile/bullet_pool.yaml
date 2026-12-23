@@ -1,0 +1,80 @@
+# Her fixed resume (2026-12-23). Approved by Crystal in the "Madde havuzu taslağı" doc: 37 bullets T/A/P/F.
+# Pool mode never rewrites a bullet: per posting, one model call picks and orders bullets from this list and writes
+# the summary; skills are these lines with the posting's terms first. Job titles and dates come from base_resume.txt.
+# A bullet with approved: false is never used. A bullet with "needs" is used only when the posting names one of
+# those tools, and then it goes first under Teladoc (her rule, 2026-12-23).
+
+# Used when the model's summary breaks a rule. {title} = the posting's title.
+summary: "{title} with 7+ years of experience in test automation for web applications, APIs and databases, covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test strategy, defect tracking and reporting."
+
+skills:
+  - Java, JavaScript, TypeScript, Python, SQL
+  - Playwright, Selenium, Page Object Model, TestNG, Cucumber, Gherkin, BDD, JMeter
+  - REST API, Postman, REST Assured, Karate, JDBC, Oracle SQL, Jenkins, GitHub, Jira, CI/CD
+  - AI testing, AI powered self healing, Agile, functional testing, regression testing, cross browser testing, exploratory testing, performance testing, risk based testing, defect lifecycle, test strategy
+
+# Tools she confirmed (2026-12-23) that are added to a skills line only when the posting names them.
+# Index = skills line (0-based).
+extraSkills:
+  1: [Appium, Android]
+  2: [GitHub Actions, GitLab CI, AWS, Docker, Kubernetes, Snowflake, SQL Server]
+  3: [GitHub Copilot, Claude Code, Cursor, Codex]
+
+# Bullets per job in one resume: [fewest, most].
+counts:
+  Teladoc: [5, 6]
+  Allstate: [4, 5]
+  Pendo: [4, 5]
+  Affirm: [3, 3]
+
+bullets:
+  # Teladoc, present tense
+  - { id: T1, company: Teladoc, text: "Build and maintain a Playwright and TypeScript UI test framework with Page Object Model and reusable test components for patient and clinician telehealth workflows." }
+  - { id: T2, company: Teladoc, text: "Manage automation code and branching in GitHub, and keep shared page objects and test helpers reusable across the suite." }
+  - { id: T3, company: Teladoc, text: "Validate service behavior and response contracts with Postman and REST Assured, checking status codes, payloads and error responses." }
+  - { id: T4, company: Teladoc, text: "Integrate automated suites into existing Jenkins CI/CD pipelines for continuous test feedback, and review failed runs with developers." }
+  - { id: T5, company: Teladoc, text: "Diagnose flaky tests by analyzing timing, locators, test data dependencies and application behavior, and apply AI powered self healing to keep locators stable." }
+  - { id: T6, company: Teladoc, text: "Partner with development, product and QA during refinement to clarify acceptance criteria, identify risks and define automation scope." }
+  - { id: T7, company: Teladoc, text: "Own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and test reporting." }
+  - { id: T8, company: Teladoc, text: "Mentor QA engineers on automation design, debugging techniques and risk based testing practices." }
+  - { id: T9, company: Teladoc, text: "Design and run automated tests with Selenium WebDriver, Java and Cucumber BDD alongside the Playwright suite." }
+  - { id: T10, company: Teladoc, text: "Run basic performance tests with JMeter on application workflows and APIs." }
+  - { id: T11, company: Teladoc, text: "Write JavaScript for web application testing, data validation and automation utilities." }
+  - { id: T12, company: Teladoc, text: "Define the test approach for each release by risk, deciding which scenarios to automate, which to test manually and which to cover through API checks." }
+  # Teladoc, for tools she confirmed but that no other bullet shows. Approved by her 2026-12-23 19:49Z (voice).
+  - { id: N1, company: Teladoc, needs: [Python], text: "Write Python test scripts and helpers for API checks and test data setup alongside the Playwright suite." }
+  - { id: N2, company: Teladoc, needs: [GitHub Copilot, Copilot], text: "Draft and refactor test code with GitHub Copilot, and review every suggestion against framework conventions before merging." }
+  - { id: N3, company: Teladoc, needs: [Claude Code, Claude, Cursor, Codex], text: "Draft page objects, test data builders and assertions with AI coding assistants such as Claude Code, Cursor and Codex, and review the output before it enters the suite." }
+  - { id: N4, company: Teladoc, needs: [LLM, LLMs, generative AI, GenAI, model outputs, AI features, AI powered features, machine learning], text: "Test AI powered features by checking model responses against expected answers, covering edge cases, incorrect outputs and changes between releases." }
+  - { id: N5, company: Teladoc, needs: [Appium, Android, mobile automation], text: "Build mobile test automation with Appium for Android apps, covering key user flows on emulators and real devices." }
+  - { id: N6, company: Teladoc, needs: [GitHub Actions, GitLab CI, GitLab], text: "Run automated suites in GitHub Actions and GitLab CI pipelines on each code change, and review failed jobs with developers." }
+  - { id: N7, company: Teladoc, needs: [AWS, Docker, Kubernetes], text: "Run automated suites in Docker containers and test services deployed on AWS and Kubernetes." }
+  - { id: N8, company: Teladoc, needs: [Snowflake, SQL Server], text: "Validate backend data with SQL queries in Snowflake and SQL Server, comparing stored records with application and API results." }
+  # Allstate, past tense
+  - { id: A1, company: Allstate, text: "Enhanced a shared Selenium framework used by multiple product teams, building Java and Cucumber BDD components with Gherkin and object oriented design." }
+  - { id: A2, company: Allstate, text: "Wrote JDBC queries inside automated scenarios to check backend data against application behavior." }
+  - { id: A3, company: Allstate, text: "Connected smoke and regression suites to CI workflows and reviewed execution results as release validation checkpoints." }
+  - { id: A4, company: Allstate, text: "Validated web services, payloads and backend integration behavior with REST Assured and Karate." }
+  - { id: A5, company: Allstate, text: "Developed reusable Playwright test scripts for frequently executed business workflows." }
+  - { id: A6, company: Allstate, text: "Performed targeted manual and exploratory testing of complex scenarios that needed human judgment beyond scripted automation." }
+  - { id: A7, company: Allstate, text: "Prioritized regression execution by risk, running the most business critical functionality first in each cycle." }
+  - { id: A8, company: Allstate, text: "Documented automation coverage, framework usage and known gaps for engineering and QA stakeholders." }
+  # Pendo, past tense
+  - { id: P1, company: Pendo, text: "Analyzed business and technical requirements in Jira to create test strategies and map user stories to test scenarios across releases." }
+  - { id: P2, company: Pendo, text: "Designed and executed detailed test cases with preconditions, test data, steps and expected results." }
+  - { id: P3, company: Pendo, text: "Implemented a Selenium framework for high risk workflows and organized reusable test components." }
+  - { id: P4, company: Pendo, text: "Developed Java and TestNG suites to verify critical user paths across supported browsers." }
+  - { id: P5, company: Pendo, text: "Created and maintained Cucumber BDD scenarios in Gherkin with Java step definitions." }
+  - { id: P6, company: Pendo, text: "Built automation utilities and test logic in Java, JavaScript and TypeScript." }
+  - { id: P7, company: Pendo, text: "Executed Playwright tests across browsers and analyzed failures during regression testing." }
+  - { id: P8, company: Pendo, text: "Validated REST endpoints with REST Assured and Karate by checking status codes, payload content and service behavior." }
+  - { id: P9, company: Pendo, text: "Created JMeter scenarios to check application response under different user loads." }
+  - { id: P10, company: Pendo, text: "Produced defect reports with reproduction steps, evidence, severity and environment details, and supported triage discussions." }
+  - { id: P11, company: Pendo, text: "Reviewed web and mobile user stories to verify functional behavior against documented specifications." }
+  # Affirm, past tense
+  - { id: F1, company: Affirm, text: "Created and executed functional and cross browser test cases for customer facing payment and lending workflows." }
+  - { id: F2, company: Affirm, text: "Performed regression testing to confirm existing functionality after application changes." }
+  - { id: F3, company: Affirm, text: "Queried Oracle SQL data to reconcile backend records with application behavior and reporting results." }
+  - { id: F4, company: Affirm, text: "Reviewed Postman API responses to compare service output with expected application behavior." }
+  - { id: F5, company: Affirm, text: "Built early UI automation with Java, Selenium, Page Object Model and Cucumber BDD by converting stable manual scenarios into reusable tests." }
+  - { id: F6, company: Affirm, text: "Partnered with developers and product owners through the Agile defect lifecycle, from logging and prioritization to retesting and closure." }

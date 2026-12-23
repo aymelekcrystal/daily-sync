@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T14:29:46.103Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.182Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-08d36816c05542a4/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Drafted Java and Cucumber step definitions and tested data b...\" does not relate to the posting",
-   "Teladoc: \"Test offline mobile applications for clinician field use, va...\" Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary copies words from the posting (\"for web and mobile applications\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T9",
+   "T2",
+   "T3",
+   "T4",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P7",
+   "P1",
+   "P2",
+   "P3",
+   "F2",
+   "F1",
+   "F3"
   ]
  },
  "form": {

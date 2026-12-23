@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T11:37:48.975Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.917Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_racapitalmanagementllc_5496886008/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Test an AI symptom intake assistant by writing prompt scenar...\" does not relate to the posting"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N3",
+   "N6",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A5",
+   "A6",
+   "P6",
+   "P4",
+   "P5",
+   "P7",
+   "F3",
+   "F4",
+   "F5"
   ]
  },
  "form": {

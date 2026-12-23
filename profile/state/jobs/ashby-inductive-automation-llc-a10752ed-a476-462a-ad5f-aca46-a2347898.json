@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-16T14:32:50.015Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.300Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/ashby_inductive-automation-llc_a10752ed-a476-462a-ad5f-aca4622678f9/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Investigate failed test runs by parsing logs and stack trace...\" copies words from the posting (\"logs and stack traces and\"), describe the same work in your own words",
-   "Allstate: \"Integrated smoke and regression suites into existing Jenkins...\" replace this bullet with one that shows a key posting requirement not covered yet: Programming fundamentals (key words, natural wording allowed: Intermediate programming knowledge), described as real QA work in your own words",
-   "posting items not shown: Programming fundamentals"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N5",
+   "N7",
+   "T9",
+   "T4",
+   "T11",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P3",
+   "P4",
+   "P5",
+   "F5",
+   "F2",
+   "F3"
   ]
  },
  "form": {

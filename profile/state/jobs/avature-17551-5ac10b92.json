@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-20T02:24:59.499Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.405Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/avature_17551/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Validate service responses and contracts with Postman and RE...\" does not relate to the posting"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N3",
+   "N7",
+   "T1",
+   "T9",
+   "T2",
+   "T3",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P7",
+   "P1",
+   "P2",
+   "P3",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:03.468Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.239Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-bcf251c4502c6e1b/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Mentor QA engineers on automation design and debugging throu...\" does not relate to the posting",
-   "Pendo: \"Created end to end tests for Next.js and React analytics das...\" \"python\" already appears in two other bullets",
-   "summary does not reflect what the posting asks for, bring in: end-to-end tests, integration tests"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N4",
+   "T1",
+   "T4",
+   "T2",
+   "T3",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P1",
+   "P2",
+   "P3",
+   "F3",
+   "F1",
+   "F2"
   ]
  },
  "form": {

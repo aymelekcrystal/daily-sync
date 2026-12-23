@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:03.131Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.194Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-28d766d4fa6b4a65/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Develop and maintain Playwright and TypeScript test automati...\" replace this bullet with one that shows a key posting requirement not covered yet: Automation scripts (key words, natural wording allowed: test automation basics), described as real QA work in your own words",
-   "summary copies words from the posting (\"years of experience in independent integration testing\"), say it in her own words",
-   "posting items not shown: Automation scripts"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T10",
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P3",
+   "P9",
+   "P1",
+   "P2",
+   "F5",
+   "F6",
+   "F1"
   ]
  },
  "form": {

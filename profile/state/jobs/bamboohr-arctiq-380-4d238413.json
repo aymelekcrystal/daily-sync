@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-16T14:32:53.977Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.429Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/bamboohr_arctiq_380/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Connected smoke and regression suites to GitHub Actions CI/C...\" does not relate to the posting",
-   "Allstate: \"Drafted step definitions and tested data builders for claims...\" repeats \"github\" from another bullet in the same job; repeats the phrase \"and tested data\"; does not relate to the posting",
-   "summary copies words from the posting (\"ui api and integration testing\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N6",
+   "T9",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A5",
+   "A2",
+   "P6",
+   "P3",
+   "P4",
+   "P5",
+   "F5",
+   "F4",
+   "F6"
   ]
  },
  "form": {

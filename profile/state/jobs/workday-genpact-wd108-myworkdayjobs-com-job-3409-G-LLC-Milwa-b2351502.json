@@ -40,15 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-14T02:27:47.744Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.214Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_genpact_wd108_myworkdayjobs_com_job_3409-G-LLC-Milwaukee-County-ResearchWauwatosaWI-Virtual_Lead-Engineer--Testi/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Created a test set for an AI claims summarization feature, p...\" does not relate to the posting",
-   "Allstate: \"Drafted Gherkin scenarios from claims requirements with GitH...\" does not relate to the posting"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N6",
+   "N7",
+   "T9",
+   "T1",
+   "T4",
+   "T11",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P6",
+   "P5",
+   "P3",
+   "P4",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

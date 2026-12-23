@@ -38,15 +38,38 @@
   {
    "state": "posted",
    "at": "2026-12-13T08:44:13.358Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.101Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/hiringthing_1036767/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Evaluated an AI claims assistant by writing prompts and expe...\" does not relate to the posting; replace this bullet with one that shows a key posting requirement not covered yet: Reusable automation scripts (key words, natural wording allowed: formal test design strategies), described as real QA work in your own words",
-   "posting items not shown: Reusable automation scripts"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N3",
+   "N5",
+   "T9",
+   "T1",
+   "T4",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P6",
+   "P1",
+   "P3",
+   "P4",
+   "F5",
+   "F3",
+   "F6"
   ]
  },
  "form": {

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:05.093Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.728Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -52,11 +57,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/paylocity_8c979b27-3757-402f-9e7d-2975f2e123b6_4548513/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Draft scenarios and automation code from requirements with C...\" does not relate to the posting; copies words from the posting (\"black box and functional techniques\"), describe the same work in your own words",
-   "Allstate: \"Piloted AI powered self healing locators and ChatGPT generat...\" does not relate to the posting",
-   "Pendo: \"Queried SQL tables after each regression cycle to confirm re...\" \"sql\" already appears in two other bullets"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N3",
+   "T3",
+   "T1",
+   "T2",
+   "T4",
+   "T5",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "F3",
+   "F4",
+   "F1"
   ]
  },
  "form": {

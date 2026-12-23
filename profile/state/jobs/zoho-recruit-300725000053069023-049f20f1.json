@@ -39,16 +39,38 @@
   {
    "state": "posted",
    "at": "2026-12-14T02:27:49.865Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.506Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/zoho_recruit_300725000053069023/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Reviewed pull requests for shared framework changes, checkin...\" does not relate to the posting",
-   "summary names tools or languages (java), keep the summary to concepts",
-   "summary copies words from the posting (\"functional regression api and integration tests\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N6",
+   "N7",
+   "T9",
+   "T4",
+   "T10",
+   "T3",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "P5",
+   "P4",
+   "P3",
+   "P6",
+   "F5",
+   "F3",
+   "F6"
   ]
  },
  "form": {

@@ -108,17 +108,37 @@
   {
    "state": "posted",
    "at": "2026-12-09T05:21:37.445Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.234Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/ashby_allwyn-corp_011bdf60-cc15-4f49-8351-5831de031ae2/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Investigate flaky UI tests from failed Jenkins runs by revie...\" does not relate to the posting",
-   "Affirm: \"Built early UI automation with Cucumber BDD and page objects...\" repeats the phrase \"with cucumber bdd\"",
-   "Affirm: \"Reviewed Postman API responses for payment and repayment ser...\" repeats the phrase \"application behavior and\"",
-   "summary repeats the verb \"tests\""
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T10",
+   "T1",
+   "T4",
+   "T2",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P5",
+   "P3",
+   "P4",
+   "P6",
+   "F5",
+   "F3",
+   "F6"
   ]
  },
  "form": {

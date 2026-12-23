@@ -30,6 +30,7 @@ import { processInbox, writeQueue } from "./steps/queue.js";
 import { submitStep } from "./steps/submit.js";
 import { tidyStep } from "./steps/tidy.js";
 import { tailorStep } from "./steps/tailor.js";
+import { needsRetailor, retailorStep } from "./steps/retailor.js";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -126,6 +127,11 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     await persist("prepare");
     await postStep(cfg, store, slack);
     await persist("post");
+    // waiting reviews still on an old rewritten resume get her fixed resume (one call each)
+    if (needsRetailor(store).length) {
+      await retailorStep(cfg, store, claude(cfg), slack, { max: 200 });
+      await persist("retailor");
+    }
     // waiting reviews, oldest first: postings that closed are deleted from Slack (a page load each, no Claude).
     // Her ask (2026-12-13): every waiting review once a day, in the night run (and in the first run of a day that
     // had none); the other runs check a few.
@@ -219,6 +225,14 @@ async function main(): Promise<void> {
       writeQueue(cfg, store);
       logUsage(cfg);
       await statePersist(cfg, store)("recheck done");
+      break;
+    }
+    case "retailor": {
+      const sl = slack();
+      await retailorStep(cfg, store, claude(cfg), sl, { max: 500 });
+      writeQueue(cfg, store);
+      logUsage(cfg);
+      await statePersist(cfg, store)("retailor");
       break;
     }
     case "check":
