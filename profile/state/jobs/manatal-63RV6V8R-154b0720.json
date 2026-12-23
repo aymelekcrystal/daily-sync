@@ -1,0 +1,181 @@
+{
+ "id": "manatal:63RV6V8R",
+ "state": "posted",
+ "job": {
+  "id": "manatal:63RV6V8R",
+  "ats": "manatal",
+  "board": "manatal/TRAC Recruiting",
+  "title": "QA Analyst/Business Analyst (Hybrid onsite)",
+  "company": "TRAC Recruiting",
+  "location": "Delray Beach, Florida, United States",
+  "url": "https://www.careers-page.com/trac-recruiting/job/63RV6V8R",
+  "posted": "2026-11-17T16:15:01+00:00",
+  "first_seen": "2026-11-17T16:15:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Office city listed, but the description says remote",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "We are seeking a QA Analyst/Business Analyst (Hybrid Onsite) for a full time and direct hire role for one of our amazing healthcare software partners in South Florida. This role does NOT offer sponsorship, it's NOT a consulting role, it's NOT fully remote, and we do NOT work with 3rd parties. This healthcare technology company is dedicated to improving care through innovative software solutions. Their AI-powered platform helps clinicians document faster, improve measurement accuracy, streamline workflows, and gain actionable insights that enhance patient outcomes.\nWe are looking for a quality-focused professional who enjoys both validating software and helping define what should be built. This role combines hands-on quality assurance responsibilities with business analysis activities. It's ideal for someone who thrives on bringing clarity, structure, and accountability to the software development process. You will play a key role in ensuring product quality while helping transform business needs into clear, testable requirements. You will work closely with product, engineering, and stakeholders, and contribute to the delivery of reliable solutions used in real-world healthcare environments. You will be responsible for day-to-day quality assurance across a suite of web and mobile applications, while also supporting requirements gathering, documentation, and process improvement initiatives. You should have a strong attention to detail, enjoys investigating edge cases, and confidently bridge communication between business stakeholders and technical teams. In addition to supporting regular development cycles, you will participate in scheduled evening deployments and occasional Saturday release activities.\nResponsibilities:\nYou will contribute to quality and requirements management across a web-based dashboard and reporting platform, a cross-platform mobile application built using .NET MAUI, healthcare data integrations leveraging HL7 and FHIR standards, and connected systems and workflows supporting clinical operations.\nExecute testing for new features, enhancements, and defect fixes across web and mobile applications.\nPerform release validation activities, including support for scheduled evening and occasional weekend deployments.\nConduct regression testing to ensure existing functionality remains stable.\nVerify defect resolutions and confirm fixes address reported issues.\nCreate clear, detailed, and reproducible defect reports.\nCollaborate with distributed QA resources to maintain consistent testing coverage across time zones.\nIdentify risks, gaps, and opportunities to improve overall product quality.\nGather and document business and functional requirements.\nTranslate stakeholder needs into detailed, testable acceptance criteria.\nFacilitate communication between business users and development teams.\nHelp define, document, and refine internal processes and workflows.\nSupport backlog refinement and requirements clarification activities.\nEnsure requirements remain clear, actionable, and measurable throughout development.\nConsistently identify issues before they reach production environments.\nImprove the clarity, completeness, and testability of product requirements.\nContribute to smooth and reliable software releases.\nStrengthen documentation and operational processes.\nBuild productive relationships with technical teams, stakeholders, and QA partners.\nHelp create a culture of quality throughout the development lifecycle.\nRequirements:\n3–5 years of experience in Quality Assurance, Business Analysis, or a hybrid QA/BA role.\nExperience creating test cases, executing manual testing, and documenting findings.\nAbility to develop acceptance criteria and analyze ambiguous requirements.\nAvailability to participate in scheduled evening and occasional Saturday release activities.\nBachelor's degree in a relevant discipline or equivalent professional experience.\nPreferred Qualifications:\nExperience within healthcare, health technology, or clinical software environments.\nFamiliarity with electronic health records (EHRs), HL7, and FHIR integrations.\nExperience testing both web and mobile applications.\nUnderstanding of software testing methodologies and automation concepts.\nExposure to Agile development practices.\nAll qualified applicants will receive consideration for employment without regard to race, color, national origin, age, ancestry, religion, sex, sexual orientation, gender identity, gender expression, marital status, disability, medical condition, genetic information, pregnancy, or military or veteran status. You must be legally authorized to work in the United States without current or future sponsorship.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:53.998Z",
+   "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:36.564Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Hybrid QA/business analyst role, mainly mixed with BA work. (\"QA Analyst/Business Analyst (Hybrid onsite)\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_63RV6V8R/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T6",
+   "T7",
+   "T12",
+   "T1",
+   "T4",
+   "A6",
+   "A7",
+   "A3",
+   "A8",
+   "P1",
+   "P2",
+   "P10",
+   "P11",
+   "P7",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Familiarity with EHRs, HL7, and FHIR integrations"
+   ]
+  }
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/trac-recruiting/job/63RV6V8R/apply",
+  "fieldsHash": "b40235955728fd4a",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Are you authorized to work in the United States of America without current OR future sponsorship?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "Are you authorized to work in the United States of America without current OR future sponsorship?",
+    "required": true,
+    "answer": "No",
+    "standard": false,
+    "fillFailed": true
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061256.254839"
+ }
+}

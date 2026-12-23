@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:justmarkets:5081237101",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:justmarkets:5081237101",
+  "ats": "greenhouse",
+  "board": "greenhouse/justmarkets",
+  "title": "Quality Engineering Manager",
+  "company": "JustMarkets",
+  "location": "Remote (+1 more)",
+  "url": "https://job-boards.eu.greenhouse.io/justmarkets/jobs/5081237101",
+  "posted": "2026-12-16T13:26:39+00:00",
+  "first_seen": "2026-12-17T16:24:07+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "We are looking for an experienced Quality Engineering Manager to own, audit, and transform the company's testing function from end to end. You will start with a fast, structured audit of the current QA landscape, then lead the transition from manual testing to automation and, in parallel, to AI-agent-driven testing, while building a Shift-Left quality culture where product teams have self-service tools to own quality without slowing down releases.\nThis role combines hands-on quality engineering depth, change leadership, and stakeholder alignment across CTO, product, engineering, and security/data leaders, with a strong focus on speed, reliability, and zero critical defects in production.\nResponsibilities\n• Lead the Quality Engineering tribe (around 15-20 QA specialists across product teams), setting priorities, supporting growth and reskilling, and staying directly involved in hands-on technical and operational tasks where needed.\n• Conduct a fast audit of the testing function (processes, team structure, skills, tooling, coverage, and metrics) against a maturity model (e.g., TMMi), deliver a gap report and transformation roadmap within the first 4 weeks, and re-audit periodically to track maturity growth.\n• Prioritize what and when to automate based on risk and the test pyramid, lead change management so releases keep moving fast, and upskill manual QA engineers into automation and AI-assisted testing.\n• Launch AI-agent pilots on 1-2 products from month 2 and scale into team workflows by month 3 (test generation, test case analysis, smart bug triage), establish rules for validating AI outputs and controlling false positives/data security, and measure impact via clear KPIs.\n• Select, build, and mainаtain global testing tooling across UI, API, load/performance, and mobile device farms, keeping test execution fast, parallel, and non-blocking in CI/CD.\n• Introduce staged Quality Gates in deployment pipelines so code with less than 70% test coverage or critical vulnerabilities cannot reach production.\n• Involve QA early at the idea and requirements stage and equip product teams with self-service quality tools and actionable metrics.\n• Partner with the VP of Data to implement synthetic and anonymized test data mechanisms aligned with CISO policy (no real customer data in test environments).\n• Lead the matrix QA structure / QA Guild across product teams, drive hiring, grade calibration (Junior to Senior QA), mentoring, and reskilling.\n• Act as the company's primary testing authority and report regularly to CTO, engineering, and product leads on quality health, KPIs, and transformation progress.\nRequirements\n• 8+ years in QA, with 3+ years in a leadership role (QA Manager / Quality Engineering Manager), and p roven experience leading QA teams (around 10+ people in past experience is a plus, while hands-on transformation experience - moving from manual testing to automation/AI and reshaping QA processes is the top priority).\n• Proven experience auditing a testing function (processes, teams, maturity) and building an actionable transformation roadmap.\n• Proven track record moving teams from manual testing to automation, including change management and reskilling manual QAs.\n• Hands-on experience with AI tools/agents in testing (test generation, test case analysis, bug triage) and validating AI-generated outputs.\n• Deep QA expertise: test design, risk-based testing, test pyramid, test strategy, and QA maturity models (TMMi or similar).\n• Strong experience with test automation and CI/CD integration across UI, API, performance/load, and mobile.\n• Proven experience setting up Quality Gates and quality metrics/KPIs (coverage, escaped defects, flaky test rate, pipeline execution time).\n• Experience leading a matrix QA team or QA Guild, including hiring, mentoring, and grade calibration.\n• English Upper Intermediate (B2+) (written and spoken).\nNice to have\n• Experience in fintech or regulated industries.\n• Hands-on experience with Test Data Management (synthetic and anonymized data).\n• Experience building AI agents for QA or testing LLM-based features.\n• Consulting experience driving QA transformations across multiple companies.\nWe offer\n• Compensation for tax expenses of private entrepreneurs in Ukraine;\n• Qualified assistance and support for Ukrainian private entrepreneurs;\n• 10 paid sick leave days per year;\n• 20 paid vacation days per year;\n• Public holidays according to current Ukrainian legislation;\n• Medical insurance for employees;\n• Compensation for professional education and learning English;\n• Compensation for a sports subscription or sports equipment.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Management role requiring years of leadership experience; Ukraine-based. (\"8+ years in QA,"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Management role requiring years of leadership experience; Ukraine-based. (\"8+ years in QA, with 3+ years in a leadership role (QA Manager / Quality Engineering Manager)\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

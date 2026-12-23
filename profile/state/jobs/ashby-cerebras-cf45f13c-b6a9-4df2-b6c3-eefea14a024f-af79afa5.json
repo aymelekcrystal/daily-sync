@@ -1,0 +1,266 @@
+{
+ "id": "ashby:cerebras:cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
+ "state": "posted",
+ "job": {
+  "id": "ashby:cerebras:cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
+  "ats": "ashby",
+  "board": "ashby/cerebras",
+  "title": "Senior Inference ML API SDET",
+  "company": "Cerebras",
+  "location": "Sunnyvale, CA (+1 more)",
+  "url": "https://jobs.ashbyhq.com/cerebras/cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
+  "posted": "2026-12-16T18:13:43+00:00",
+  "first_seen": "2026-12-16T18:15:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Office city listed, but the description says remote",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "## About Cerebras\nCerebras Systems builds the world's largest AI chip, 56 times larger than GPUs. This architecture allows Cerebras to deliver industry-leading training and inference speeds.\nThis order of magnitude increase in speed is transforming the user experience of AI applications, unlocking real-time iteration and increasing intelligence via additional agentic computation.\nAbout The Team\nThe ML API Quality team is responsible for the confidence behind every production release shipped to Cerebras Inference Cloud. We work closely with platform, infrastructure, ML systems, and product engineering teams to ensure that rapid iteration never comes at the expense of customer trust. Our environment spans distributed cloud systems, multi-region deployments, APIs, orchestration layers, and hardware-backed inference services.\nWe are scaling quickly. The systems are growing in complexity, traffic is increasing rapidly, and release velocity remains high. We need engineers who can build quality systems that scale with the business.\nAbout The Role\nAs a Senior Software Engineer in Test for the ML API features team, you will lead testing strategy and execution for AI/ML models, evaluating accuracy, fairness, and performance at scale. You will serve as a key technical leader in delivering and validating all software and hardware components for Cerebras API Features. You will own software components feature integration quality and drive pre-deployment and production validation for Cerebras inference solutions. In this role, you will define and champion best testing practices, establish robust debugging methodologies, and mentor junior engineers while advocating for world-class product quality.\nWhat You’ll Do\n• Architect and own end-to-end test strategies for new features, developing scalable tests, frameworks, and tooling to ensure quality.\n• Lead contributions to industry-standard benchmarks and drive adoption of rigorous evaluation methodologies.\n• Define and drive automation initiatives to significantly improve internal engineering efficiency and test coverage.\n• Make strategic decisions around coverage trade-offs, resource requirements, and risk-based testing priorities.\n• Serve as a technical anchor in a highly agile environment, adapting quickly to shifting priorities while maintaining quality standards.\n• Mentor and guide junior SDETs on testing methodology, debugging practices, and automation development.\n• Proactively identify systemic quality gaps and drive cross-functional initiatives to address them.\n• Lead and facilitate effective technical communication across teams and time zones.\nWhat We’re Looking For\n• 5+ years of relevant industry experience in software integration, development, or quality engineering.\n• Deep expertise in automation and programming using one or more languages such as Python, C++, or Go; ability to design and build reusable test frameworks from the ground up.\n• Proven experience testing compute, machine learning, networking, or storage systems within large-scale enterprise environments.\n• Strong track record of debugging complex issues across distributed, scaled-out deployments.\n• Demonstrated ability to lead cross-functional quality initiatives involving product development, product management, customer operations, and field teams.\n• Excellent verbal and written communication skills, with experience presenting technical findings to both engineering and leadership audiences.\n• Strong organizational skills, ownership mindset, and ability to drive projects to completion independently.\n• Experience leading and mentoring engineers across geographically dispersed teams and time zones.\nAdditional Qualifications We Value\n• Hands-on experience with ML workloads including LLM and/or multimodal training or inference.\n• Deep familiarity with hardware architecture, performance optimizations, compilers, and ML frameworks.\n• Experience designing test strategies for distributed systems, cloud infrastructure, and security validation.\n• Experience with microservices deployment, debugging, and orchestration at scale.\n• Prior experience owning or significantly contributing to a team's quality engineering culture or test infrastructure.\nLocation\nThis role follows a hybrid schedule, requiring in-office presence 3 days per week. Fully remote is not an option.\nOffice locations: Sunnyvale, CA | Toronto, Canada\nWhy Join Cerebras\nPeople who are serious about software make their own hardware. At Cerebras, we have built a breakthrough architecture that is unlocking new opportunities for the AI industry. With dozens of model releases and rapid growth, we’ve reached an inflection point in our business. Members of our team tell us there are five main reasons they joined Cerebras:\n• Build a breakthrough AI platform beyond the constraints of the GPU.\n• Publish and open source their cutting-edge AI research.\n• Work on one of the fastest AI supercomputers in the world.\n• Enjoy job stability with startup vitality.\n• Our simple, non-corporate work culture that respects individual beliefs.\nFind out more about what it's like to work at Cerebras here !\nApply today and become part of the forefront of groundbreaking advancements in AI!\nCerebras Systems is committed to creating an equal and diverse environment and is proud to be an equal opportunity employer. We celebrate different backgrounds, perspectives, and skills. We believe inclusive teams build better products and companies. We try every day to build a work environment that empowers people to do their best work through continuous learning, growth and support of those around them.\nThis website or its third-party tools process personal data. For more details, click here to review our CCPA disclosure notice.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:03.305Z",
+   "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:29.623Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires hands-on testing of compute/ML/storage systems; hybrid on-site in Sunnyvale or Toronto. (\"Proven experience testing compute, machine learning, networking, or storage systems within large-scale enterpr\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_cerebras_cf45f13c-b6a9-4df2-b6c3-eefea14a024f/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N4",
+   "T3",
+   "T1",
+   "T4",
+   "T12",
+   "T8",
+   "A4",
+   "A1",
+   "A3",
+   "A7",
+   "A8",
+   "P1",
+   "P8",
+   "P6",
+   "P9",
+   "P7",
+   "F4",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "debugging complex issues across distributed, scaled-out deployments",
+    "microservices deployment, debugging and orchestration at scale"
+   ]
+  }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/cerebras/cf45f13c-b6a9-4df2-b6c3-eefea14a024f/application",
+  "fieldsHash": "6d68cc575e892745",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Open to relocation if necessary",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "LinkedIn - https://example.com...",
+    "type": "url",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "LinkedIn",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I am a U.S. person – this includes any individual who is a citizen of the United States, a permanent resident alien of the United States, or a protected individual as defined by 8 U.S.C. 1324b(a)(3).",
+     "I am not a U.S. person, and I am not a current citizen or permanent resident of Cuba, Iran, North Korea, or Syria.",
+     "I am not a U.S. person, and I am a current citizen or permanent resident of Cuba, Iran, North Korea, or Syria."
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Open to relocation if necessary",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061249.286519"
+ }
+}

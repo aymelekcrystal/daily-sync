@@ -1,0 +1,42 @@
+{
+ "id": "lever:rosaiclabs:cd7891ec-7c9f-4ff7-8418-e6374acac82f",
+ "state": "skipped",
+ "job": {
+  "id": "lever:rosaiclabs:cd7891ec-7c9f-4ff7-8418-e6374acac82f",
+  "ats": "lever",
+  "board": "lever/rosaiclabs",
+  "title": "Design for Test (DFT) Engineer",
+  "company": "Rosaiclabs",
+  "location": "Santa Clara, CA (+3 more)",
+  "url": "https://jobs.lever.co/rosaiclabs/cd7891ec-7c9f-4ff7-8418-e6374acac82f",
+  "posted": "2026-12-04T02:01:54+00:00",
+  "first_seen": "2026-12-23T02:15:01+00:00",
+  "salary": "$180,000 – $220,000",
+  "kind": "ece",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "RosaicLabs is seeking a DFT Engineer to develop and integrate the test infrastructure for its next-generation CPU products. This is a hands-on role spanning DFT planning, implementation, pattern generation, and silicon test support. The engineer will work with RTL, physical design, verification, and product test teams to make complex, multi-die devices testable at wafer and package level.\n## Core Responsibilities\nDefine and implement DFT plans for logic, memories, and integrated IP, including test access, coverage targets, pattern volume, and test time.\nInsert and validate scan chains, test compression, test points, and test clock and reset controls. Generate ATPG patterns and analyze fault coverage.\nIntegrate memory BIST and repair features for caches, register files, and other embedded memories, working with memory and physical design teams.\nDevelop the JTAG and internal test access architecture, including access to on-chip instruments and test features across power domains and dies.\nBuild and maintain DFT flows, checks, and automation. Review RTL and IP deliverables for testability and resolve integration issues.\nWork with physical design teams on scan stitching, test timing, clocking, power limits, and layout-driven DFT changes.\nDeliver test patterns and supporting collateral to product test teams for wafer sort and package test. Support test bring-up, failure diagnosis, yield analysis, and silicon debug.\nCoordinate with security architects to control access to scan and other test features during manufacturing and in deployed products.\n## Minimum Education and Experience\nBachelor’s degree in electrical engineering, computer engineering, or a related field, with 5+ years of DFT or semiconductor test experience; or equivalent practical experience.\nHands-on experience with scan insertion, ATPG, fault coverage analysis, and DFT integration in a complex SoC or processor.\nWorking knowledge of memory BIST, JTAG, test clocks and resets, and the interaction between DFT and physical design.\nAbility to debug RTL and gate-level issues and automate workflows using scripting languages such as Python or Tcl.\nExperience collaborating with design, verification, physical design, and product test teams.\n## Preferred Experience\nExperience with hierarchical DFT in large CPU or multi-die designs.\nExperience with scan compression, at-speed test, logic BIST, memory repair, or silicon diagnosis.\nFamiliarity with IEEE 1149.1 and IEEE 1687 test access standards.\nExperience taking a design through tapeout, automated test equipment bring-up, and yield improvement.\n## Eligibility\nIn compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification form upon hire. Visa sponsorship is available for this role for qualified candidates.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Chip design-for-test hardware work (\"5+ years of DFT or semiconductor test experience\")"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Chip design-for-test hardware work (\"5+ years of DFT or semiconductor test experience\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

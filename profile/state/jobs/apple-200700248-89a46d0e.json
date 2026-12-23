@@ -1,0 +1,42 @@
+{
+ "id": "apple:200700248",
+ "state": "skipped",
+ "job": {
+  "id": "apple:200700248",
+  "ats": "apple",
+  "board": "apple/Apple",
+  "title": "Software Development Engineer in Test - Energy Technologies",
+  "company": "Apple",
+  "location": "Cupertino",
+  "url": "https://jobs.apple.com/en-us/details/200700248/software-development-engineer-in-test-energy-technologies",
+  "posted": "2026-12-22T20:32:50+00:00",
+  "first_seen": "2026-12-23T16:00:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Cupertino",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "The Contextual Power Management (CPM) team builds the intelligence behind how Apple devices allocate their resources in real time. By combining on-device context signals with usage forecasts, CPM dynamically arbitrates trade-offs across performance, power, and thermals—powering customer-facing experiences like Low Power Mode, Adaptive Power, and the Always-On display alongside the core system policies that govern charging, sleep and wake transitions, and background execution.\nThis SDET role is a software development position focused on software quality. The Core OS Power & Performance organization is looking for a highly motivated, self-driven, and passionate software development engineer to join the quality engineering team supporting CPM. As a critical member of the team, you will work daily with systems software developers on policy infrastructure, context-aware system primitives, and related power and performance technologies across Apple platforms. Your responsibilities will span all phases of the software delivery process, from early design to product launch and beyond. Through ownership of the overall software quality of these technology areas, you will become deeply familiar with the underlying system software, policy algorithms, forecasting models, and hardware/OS interfaces. You will partner with cross-functional teams to solve large-scale, complex problems through automated test plan development and execution, building internal frameworks and tools, software unit and integration testing with mocks and stubs, process automation, systems engineering, and influencing design decisions in production software with a focus on quality in a technology area that users around the world rely upon.\n## Description\n• Create well-formulated, scalable software solutions and test tooling for contextual power management policy infrastructure, on-device context signals, OS primitives, and related power/performance features across Apple platforms.\n• Quickly gain a deep understanding of the design, requirements, and architecture of CPM daemons, low-level frameworks, sleep/wake APIs, and their integration with performance, thermal, and charging software.\n• Influence the inclusion of testability into system software designs, driving requirements for context-signal and usage-forecast emulation, power/thermal state mocks, telemetry hooks, and fault-injection capabilities.\n• Develop and automate unit, functional, integration, and system-level tests to validate policy trade-offs across performance, power, thermals, charging, and background work under real-world scenarios.\n• Validate customer-facing features such as Low Power Mode, Adaptive Power, and Always-On display, ensuring responsive user experiences without unexpected throttling, regressions, or power anomalies.\n• Collaborate cross-functionally with peer development, test, hardware, thermal, charging, and performance teams across Apple to investigate and resolve complex system-level power and performance issues.\n• Analyze field performance and telemetry data alongside automated test results to assess end-user impact, validate on-device experiments, and directly inform key product decisions and release readiness.\n• Explore novel approaches to create automated test frameworks, simulation and on-device experimentation harnesses, and CI infrastructure to streamline CPM qualification practices.\n## Minimum qualifications\nMinimum 3 to 5 years of experience in software development.\nExcellent understanding of writing, reading, and debugging C, C++, or Objective-C.\nExcellent understanding of developing class-based Python tests and Python frameworks.\nStrong foundation in operating systems, computer architecture, data structures, and algorithms.\nExperience in testing and automation of operating systems, daemons, or low-level systems software.\nDemonstrate strong critical thinking, debugging, and troubleshooting skills for breaking down large, complex problems into actionable solutions.\nExcellent collaborative and communication skills in large cross-functional team environments.\nDemonstrate excellent attention to detail and familiarity with bug triage.\n## Preferred qualifications\nFamiliarity with power management, performance, thermal, or charging technologies.\nExperience with Objective-C, Swift and Apple platforms and frameworks.\nExperience with data analytics and drawing clear conclusions from large-scale telemetry or field data.\nExperience designing and running on-device or A/B experiments to validate policies and measure impact.\nExperience using AI coding tools as part of your regular workflow, with the ability to critically review, verify, and debug AI-generated code.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Requires C/C++ and low-level OS systems testing she lacks. (\"Experience in testing and aut"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires C/C++ and low-level OS systems testing she lacks. (\"Experience in testing and automation of operating systems, daemons, or low-level systems software.\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

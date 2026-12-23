@@ -1,0 +1,298 @@
+{
+ "id": "ashby:plenful:d3166154-4e4d-4062-97ba-fc567cbfe360",
+ "state": "posted",
+ "job": {
+  "id": "ashby:plenful:d3166154-4e4d-4062-97ba-fc567cbfe360",
+  "ats": "ashby",
+  "board": "ashby/plenful",
+  "title": "Senior Quality Assurance Engineer",
+  "company": "Plenful",
+  "location": "San Francisco, CA",
+  "url": "https://jobs.ashbyhq.com/plenful/d3166154-4e4d-4062-97ba-fc567cbfe360",
+  "posted": "2026-12-09T15:56:31+00:00",
+  "first_seen": "2026-12-09T16:15:30+00:00",
+  "salary": "$116K - $163K",
+  "kind": "check",
+  "why": "Office city listed, but the description says remote",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "## About Plenful\nWe’re building indispensable AI for the future of pharmacy. Plenful helps pharmacy teams take on complex operational work, from patient intake and authorization to 340B program optimization and pharmacy revenue reconciliation. Our AI platform automates manual tasks so teams can put more of their expertise toward the decisions and patient care that need them.\nOur team brings together seasoned healthcare operators and talented AI technologists. We build alongside pharmacy teams at 120+ enterprise healthcare orgs, learning from the people who use our technology every day and grounding our work in the realities of their workflows. That partnership shapes what we build and how we build it: with rigor, curiosity, and respect for the stakes of working in healthcare.\nBacked by investors including Notable Capital, Bessemer Venture Partners, Arena Holdings, and TQ Ventures, we’re growing our team to build what’s next for pharmacy. Join us in advancing Plenful’s AI platform that puts more power in the hands of pharmacy teams, and help shape the future of pharmacy and patient care.\n## About the Role\nWe're looking for a Senior Quality Assurance Engineer who's passionate about quality engineering, automation, and building scalable testing practices from the ground up. You'll help define the future of quality at Plenful, partnering closely with Engineering, Product, and Design to deliver reliable software at startup speed.\nIn your first six months, you'll establish and improve automated testing coverage across our core platform, integrate automated testing throughout our deployment pipeline to reduce regression risk, and build the quality metrics that give engineering teams the confidence to ship faster without sacrificing reliability.\n## What You’ll Do\n• Own quality strategy across multiple products and engineering teams.\n• Own end-to-end quality across two or more engineering pods, driving test strategy, coverage, and release readiness for every feature and product they ship.\n• Design, build, and maintain robust automated test suites for web applications, APIs, backend services, and integrations.\n• Develop testing frameworks that are scalable, maintainable, and integrated into CI/CD pipelines.\n• Contribute to the QA Center of Excellence by building and optimizing shared QA agents, tools, and infrastructure that improve testing reliability and efficiency across engineering.\n• Partner with software engineers during feature development to identify quality risks early.\n• Define test plans, acceptance criteria, and release readiness for new product initiatives.\n• Perform exploratory, functional, regression, integration, and end-to-end testing where appropriate.\n• Drive automation-first testing practices while minimizing manual regression testing.\n• Work closely with Product Managers and Designers to ensure requirements are testable and complete.\n• Monitor production quality metrics and partner with engineering to investigate customer-reported issues.\n• Champion engineering excellence through code reviews of test automation, quality metrics, and continuous process improvements.\n• Mentor engineers on testing best practices and help build a culture where quality is everyone's responsibility.\n## You May Be a Fit If\n• You have 8+ years of experience in Quality Assurance or Quality Engineering.\n• You've built automated testing frameworks for modern SaaS applications.\n• You've tested REST APIs and microservice-based architectures.\n• You have experience with YAML-based testing.\n• You're proficient with one or more automation frameworks — Playwright, Cypress, Selenium, or similar.\n• You write automated tests in TypeScript, JavaScript, Python, Java, or C#\n• You have a strong understanding of CI/CD pipelines and integrating automated testing into deployment workflows.\n• You have experience with Git, GitHub, GitHub Actions, and modern software development practices.\n• You have experience designing and running performance and load tests with tools like k6, Gatling, JMeter, or Locust — and know how to interpret the results against real system behavior.\n• You're familiar with SQL and validating data across relational databases.\n• You have strong debugging and root-cause analysis skills.\n• You communicate well and collaborate easily across Engineering, Product, and Design.\n## Bonus points if you:\n• Have tested AI or machine learning-enabled applications\n• Have worked with healthcare software or in regulated environments\n• Are familiar with Kubernetes, Docker, and cloud-native architectures\n• Have experience with performance, load, or security testing\n• Have tested workflow automation platforms or enterprise SaaS products\n• Have exposure to observability platforms such as Datadog, Grafana, or similar\n• Have worked in fast-paced startup environments\nTechnologies you'll likely work with: Python, TypeScript, React, YAML, Node.js, PostgreSQL, Kubernetes, Docker, AWS, GitHub Actions, Playwright, REST APIs, and AI/LLM integrations\n## Why You'll Love Working Here\n• 🚀 Mission-Driven, World-Class Team — Join an exceptional group of professionals aligned around a meaningful mission and committed to making an impact\n• 📈 Opportunities for Growth — Strengthen your expertise through collaboration with experienced, high-performing leaders across the organization\n• 🏢 Flexible Hybrid Work Environment — We’re remote-first, with meaningful office presence in San Francisco and New York. Hybrid roles come into the office every week, and the number of days depends on the role.\n## Benefits & Perks\n• 🏥 Healthcare Coverage — Full medical, dental, and vision insurance for you and participation for your family\n• 💰 401(k) with Company Match — Plenful matches 50% of your first 3% contributed\n• 📊 Equity — Every full-time employee shares in our success\n• 🌴 Unlimited PTO — Take the time you need, when you need it\n• 🍽️ Daily Lunch Stipend — $100/week to cover your midday meals\n• 💪 Wellness Stipend — $100/month to support your health and well-being\n• 🚇 Commuter Benefits — $100/month for SF and NYC-based employees\n• 👶 Parental Leave — Paid leave to support growing families\n## Compensation\nThe compensation range for this position reflects the average span for this role. Where an offer lands depends on your experience, qualifications, and interview performance, measured against Plenful’s internal leveling guidelines and market benchmarks. We set offers individually.\nThis role is also eligible to participate in Plenful’s equity plan, subject to the terms of the applicable plans and policies.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:04.651Z",
+   "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "12 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:29.972Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Senior QA automation with Playwright, API, CI/CD; 8 years is acceptable.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_plenful_d3166154-4e4d-4062-97ba-fc567cbfe360/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N4",
+   "N6",
+   "T1",
+   "T3",
+   "T5",
+   "A4",
+   "A2",
+   "A6",
+   "A7",
+   "A3",
+   "P1",
+   "P7",
+   "P9",
+   "P6",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "YAML-based testing"
+   ]
+  }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/plenful/d3166154-4e4d-4062-97ba-fc567cbfe360/application",
+  "fieldsHash": "96797dfae6f0d5d6",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you current authorized to work in the location this job is posted?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f3",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "If you have a preferred name, please share it here.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f8",
+    "label": "LinkedIn Profile",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "Data Consent",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I agree",
+     "No, I do not agree"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you current authorized to work in the location this job is posted?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "phone",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "url",
+    "label": "LinkedIn Profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Will you now, or in the future, require sponsorship?",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061249.645829"
+ }
+}

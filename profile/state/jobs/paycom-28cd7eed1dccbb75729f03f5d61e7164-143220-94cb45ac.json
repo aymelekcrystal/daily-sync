@@ -1,0 +1,98 @@
+{
+ "id": "paycom:28cd7eed1dccbb75729f03f5d61e7164:143220",
+ "state": "posted",
+ "job": {
+  "id": "paycom:28cd7eed1dccbb75729f03f5d61e7164:143220",
+  "ats": "paycom",
+  "board": "paycom/28cd7eed1dccbb75729f03f5d61e7164",
+  "title": "Software Test Engineer",
+  "company": "Paycom employer",
+  "location": "RALEIGH - RALEIGH, NC 27615",
+  "url": "https://www.paycomonline.net/v4/ats/web.php/portal/28cd7eed1dccbb75729f03f5d61e7164/jobs/143220",
+  "posted": "2026-12-14T22:15:35+00:00",
+  "first_seen": "2026-12-14T22:15:35+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Raleigh area",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Position Summary:\nWe are seeking an experienced Software Test Engineer to lead validation strategy and execution across products, embedded software...",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:07.236Z",
+   "note": "fixed resume, 1 model call, covers 67%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:37.974Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "posting text too short to judge",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "thin": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paycom_28cd7eed1dccbb75729f03f5d61e7164_143220/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T12",
+   "T7",
+   "T6",
+   "T4",
+   "T3",
+   "T1",
+   "A7",
+   "A3",
+   "A6",
+   "A4",
+   "A1",
+   "P1",
+   "P2",
+   "P7",
+   "P8",
+   "P10",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 67,
+   "missing": [
+    "embedded software testing"
+   ]
+  }
+ },
+ "form": {
+  "ats": "paycom",
+  "url": "https://www.paycomonline.net/v4/ats/web.php/portal/28cd7eed1dccbb75729f03f5d61e7164/jobs/143220",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061257.820669"
+ }
+}

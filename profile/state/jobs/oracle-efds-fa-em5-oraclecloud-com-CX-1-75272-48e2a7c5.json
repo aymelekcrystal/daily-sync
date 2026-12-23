@@ -1,0 +1,42 @@
+{
+ "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:75272",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:75272",
+  "ats": "oracle",
+  "board": "oracle/efds.fa.em5.oraclecloud.com|CX_1",
+  "title": "Technical Lead Manager, Multimedia QA",
+  "company": "Ford",
+  "location": "Palo Alto, CA, United States",
+  "url": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/75272",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "first_seen": "2026-12-14T16:15:01+00:00",
+  "salary": "$150,200 – $283,500",
+  "kind": "move",
+  "why": "Relocation: office in Palo Alto, CA, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nOur team is delivering a software-defined vehicle (SDV) platform and the automated validation that gates it. We build on a Python/pytest automation framework and Ford in-house tooling wherever it applies, extending shared tooling rather than building one-off solutions, so that tests written once can run across simulation, bench, HIL, and vehicle environments and plug directly into CI/CD. You will work alongside feature developers, systems engineers, and integration teams to make quality measurable, repeatable, and visible.\nWe are seeking a Technical Lead Manager to lead the Multimedia QA team responsible for automated validation of in-vehicle multimedia on our SDV platform, spanning camera, audio, and Apple CarPlay / Android Auto. This is a player-coach role: you will manage and grow a team of test automation engineers, set the quality strategy and roadmap for multimedia, and stay hands-on technically in the Python automation framework and in-house tooling.\n## Responsibilities\nWhat you'll do...\n• Test Strategy & Ownership: Define and own the test strategy, coverage model, and automation roadmap for your domain on the SDV platform, aligned to system requirements and release milestones.\n• Python Framework & In-House Tooling: Build and maintain test libraries on the team’s Python/pytest framework, and use and extend Ford in-house tooling wherever applicable. Contribute reusable components back to shared infrastructure; adopt third-party tools only where no suitable in-house option exists.\n• Multi-Environment Execution: Design tests that run consistently across SIL, bench/HIL, and vehicle environments, with clean separation of test logic, test data, and environment configuration.\n• CI/CD Integration: Integrate automated suites into build and release pipelines with clear quality gates, containerized and VM-based execution, and stable, low-flake results.\n• Reporting & Traceability: Deliver dashboards and reports covering results, trends, coverage, and failures, with traceability from requirements to test evidence and reproducible inputs.\n• Failure Analysis: Lead triage and root-cause investigation of failures with development, systems, and integration teams; drive defects to resolution.\n• Technical Leadership: Set standards for code quality, test design, and review practices; mentor engineers; and influence engineering practices across the broader organization.\n• People Leadership: Hire, coach, and develop a team of test automation engineers; set goals, give regular feedback, manage performance, and support career growth.\n• Planning & Delivery: Own team planning, prioritization, and capacity; commit to and deliver against release milestones; escalate risks early and clearly.\n• Multimedia Test Strategy: Define coverage and automation priorities across camera, audio, and CarPlay/Android Auto, including video and audio quality, latency, A/V sync, and source-switching behavior.\n• Camera Display & Video Validation: Oversee automated validation of camera video paths as presented to the user (e.g., rear-view and surround-view display), including startup time, frame rate and latency, overlays, and display behavior.\n• Audio Validation: Oversee automated validation of audio playback, routing, mixing and prioritization, volume behavior, and audio quality across media sources and projection.\n• CarPlay / Android Auto Validation: Drive automated connection, projection, media, and handoff testing across wired and wireless CarPlay and Android Auto, across phone models and OS versions.\n• Release Quality Ownership: Provide data-driven quality assessments and go/no-go input for multimedia releases, backed by trend, coverage, and defect data.\n• Hands-On Technical Contribution: Review designs and code, and personally contribute to framework components, tooling, and complex investigations.\n• Partner & Vendor Management: Align with feature, systems, and integration teams, and with supplier and lab partners, on test scope, environments, and defect resolution.\n## Qualifications\nYou'll have...\n• Education: Bachelor’s degree in Computer Science, Electrical/Computer Engineering, or a related field, or equivalent practical experience.\n• Experience: 6+ years of experience in software test automation, software development in test, or embedded/automotive software development.\n• Python & pytest: Expert-level Python and deep experience architecting pytest-based (or comparable) automation frameworks used by multiple teams.\n• Engineering Fundamentals: Strong Linux, Git, and debugging skills, including log, trace, and system-level analysis.\n• CI/CD & Virtualization: Hands-on experience integrating automated tests into CI/CD pipelines (e.g., Jenkins, GitHub Actions) and running them in Docker containers and virtual machines.\n• Integration Environments: Experience testing embedded, Linux-, or Android-based platforms on bench, HIL/SIL, or vehicle setups.\n• Quality Practices: Experience with requirements-based test design, traceability, defect triage, and root-cause analysis.\n• Collaboration: Excellent written and verbal communication; proven ability to work cross-functionally and to mentor others.\n• Leadership: 2+ years of experience leading or managing engineers (as a people manager or formal technical lead), with experience hiring, developing, and retaining talent.\n• Multimedia Domain: Experience testing automotive or consumer multimedia systems, including some combination of camera/video, audio, and phone projection (Apple CarPlay, Android Auto).\n• UI & Device Automation: Hands-on experience with UI automation (e.g., Appium) and with Android or Android Automotive platforms and mobile device test setups.\n• Program Delivery: Experience planning and delivering test programs across multiple teams and releases, and communicating quality status to senior stakeholders.\nEven better, you may have...\n• Experience with SDV, centralized-compute, or service-oriented vehicle architectures.\n• Familiarity with CAN/CAN-FD, Automotive Ethernet, and vehicle data-acquisition workflows.\n• Experience with Proxmox or similar virtualization platforms for managing test VMs and lab infrastructure.\n• Experience with test observability (e.g., Grafana, Prometheus, ELK) and with automotive process standards such as ASPICE, ISO 26262, or ISO 21448 (SOTIF).\n• Experience with objective audio/video quality measurement, audio test hardware, or A/V sync and latency measurement.\n• Experience with automotive camera display paths, such as rear-view or surround-view video.\n• Experience with Android Automotive OS (AAOS), multimedia frameworks, and codecs.\n• Experience managing supplier or offshore/vendor test teams.\nYou may not check every box, or your experience may look a little different from what we've outlined, but if you think you can bring value to Ford Motor Company, we encourage you to apply!\nAs an established global company, we offer the benefit of choice. You can choose what your Ford future will look like: will your story s",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Manager role testing vehicles with HIL/SIL; requires people management. (\"Test automation "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Manager role testing vehicles with HIL/SIL; requires people management. (\"Test automation engineers; 2+ years of experience leading or managing engineers\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

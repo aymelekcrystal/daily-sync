@@ -1,0 +1,98 @@
+{
+ "id": "amazon:amazon:10631459",
+ "state": "posted",
+ "job": {
+  "id": "amazon:amazon:10631459",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Quality Assurance Engineer, II, Alexa Personal Agents",
+  "company": "Amazon.com Services LLC",
+  "location": "Irvine, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10631459/quality-assurance-engineer-ii-alexa-personal-agents",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-16T22:30:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Irvine, California, USA",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Help make the next generation of AI-powered experiences reliable, safe, and useful. Join Amazon as a Quality Assurance Engineer II and help shape how teams test and ship software built with AI.\nIn Amazon Devices Software and Services, you will own testing for major features and customer workflows that connect applications, AI capabilities, and cloud services. You will turn evolving requirements into practical test plans, investigate difficult failures, and provide the evidence teams need to make release decisions. This is a hands-on role combining exploratory testing, scripting, and reusable automation across application and service boundaries.\nAI-native development is central to how we work. You will use AI tools and coding agents to develop and maintain tests while independently verifying their coverage, assertions, and results. Working with engineers and applied scientists, you will evaluate agent behavior and help maintain product quality as models, prompts, and software change.\nKey job responsibilities\n• Own test planning and execution for major features, including difficult scenarios with dependencies across teams. Connect test cases to customer use cases and acceptance criteria, prioritize risks, and cover functional behavior, performance, load, and recovery.\n• Write reusable test scripts and automated tests using established frameworks. Maintain test data and environments, integrate tests into build and release pipelines, reduce manual regression effort\n• Validate customer journeys across mobile, web, connected-device applications, and supporting APIs. Combine automation with exploratory testing to find usability, accessibility, compatibility, and integration defects.\n• Test agent workflows across multiple steps, including tool, tool results, interruptions, retries, and failure recovery.\n• Diagnose failures using traces, and test artifacts. Produce minimal reproduction steps, distinguish product defects from test or environment failures, work with engineers to verify fixes.\n• Use coding agents to accelerate test creation and maintenance. Review generated scripts and assertions, verify that tests detect the intended failures, and retain reproducible evidence of what was tested.\n• Work with engineers to place coverage at the appropriate unit, integration, or end-to-end layer and reduce flaky tests, duplicate coverage, and execution time.\n• Analyze defects that reach customers, improve tests and quality metrics, and mentor QA peers on the product and testing practices.\nA day in the life\nYou might start by investigating a regression in an automated test or agent evaluation, using logs and traces to isolate the smallest reproducible failure. You could use a coding agent to draft a regression test, review its assertions, and confirm that it fails before the fix and passes afterward. Later, you might explore a customer journey on a mobile device, refine evaluation criteria with an applied scientist, or review a design for testability. You will share what the evidence says about release readiness and make practical decisions about where testing will reduce the most customer risk.\nAbout the team\nWe bring together engineers, quality specialists, product managers, designers, and applied scientists to build AI products and the systems behind them. We experiment quickly and use customer feedback and test evidence to guide delivery. Quality is a shared responsibility, and we invest in tools and practices that help people and coding agents build dependable software together.\n## Basic Qualifications\n• 4+ years of quality assurance engineering experience\n• Experience in manual testing\n• Experience in automation testing\n• Experience as QA lead on medium to large sized projects\n## Preferred Qualifications\n• Experience with at least one automated test framework like Selenium or Appium\n• Experience in gathering test requirements to create detailed test plans and defining quality metrics to measure product quality\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nLos Angeles County applicants: Job duties for this position include: work safely and cooperatively with other employees, supervisors, and staff; adhere to standards of excellence despite stressful conditions; communicate effectively and respectfully with employees, supervisors, and staff to ensure exceptional customer service; and follow all federal, state, and local laws and Company policies. Criminal history may have a direct, adverse, and negative relationship with some of the material job duties of this position. These include the duties and responsibilities listed above, as well as the abilities to adhere to company policies, exercise sound judgment, effectively manage stress and work safely and respectfully with others, exhibit trustworthiness and professionalism, and safeguard business operations and the Company’s reputation. Pursuant to the Los Angeles County Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.\nThe base salary range for this position is listed below. Your Amazon package will include sign-on payments and restricted stock units (RSUs). Final compensation will be determined based on factors including experience, qualifications, and location. Amazon also offers comprehensive benefits including health insurance (medical, dental, vision, prescription, Basic Life & AD&D insurance and option for Supplemental life plans, EAP, Mental Health Support, Medical Advice Line, Flexible Spending Accounts, Adoption and Surrogacy Reimbursement coverage), 401(k) matching, paid time off, and parental leave. Learn more about our benefits at https://amazon.jobs/en/benefits .\nUSA, CA, Irvine - 126,300.00 - 160,000.00 USD annually",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:10.928Z",
+   "note": "fixed resume, 1 model call, covers 77%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:28.116Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QA automation and AI testing, 4+ years required; fits her profile.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/amazon_amazon_10631459/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N5",
+   "T12",
+   "T1",
+   "T7",
+   "T5",
+   "T4",
+   "A6",
+   "A4",
+   "A1",
+   "A3",
+   "P1",
+   "P11",
+   "P10",
+   "P9",
+   "P2",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 77,
+   "missing": [
+    "test agent workflows including tool results, interruptions, retries and failure recovery",
+    "use coding agents to create and maintain tests",
+    "mentor QA peers on testing practices"
+   ]
+  }
+ },
+ "form": {
+  "ats": "amazon",
+  "url": "https://atoz.amazon/en-us/jobs/job/10631459#origurl=https%3A%2F%2Fwww.amazon.jobs%2Fen%2Fjobs%2F10631459%2Fquality-assurance-engineer-ii-alexa-personal-agents",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061247.932069"
+ }
+}

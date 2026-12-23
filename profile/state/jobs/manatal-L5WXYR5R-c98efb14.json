@@ -1,0 +1,164 @@
+{
+ "id": "manatal:L5WXYR5R",
+ "state": "posted",
+ "job": {
+  "id": "manatal:L5WXYR5R",
+  "ats": "manatal",
+  "board": "manatal/Rapinno Tech Inc",
+  "title": "SDET Level 3",
+  "company": "Rapinno Tech Inc",
+  "location": "Remote, OR, United States",
+  "url": "https://www.careers-page.com/rapinno-tech-inc/job/L5WXYR5R",
+  "posted": "2026-11-17T16:15:01+00:00",
+  "first_seen": "2026-11-17T16:15:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Job Title : SDET\nLocation: Remote - Flexible\nType: Contract to Hire\nDESIRED PREVIOUS JOB EXPERIENCE\nExperience monitoring application performance during performance tests or production usage using APM and other monitoring tools to isolate the fault domain, dive deep into application code, and identify root cause of performance issues\nExperience monitoring resource usage for physical servers, application servers and databases to drive optimization changes in production environment\nHave collaborated with development leads and project team to review and refine application NFRs, SLAs, & KPIs to create acceptance criteria and performance budgets necessary to measure, validate, and improve performance\nInteracted with project teams, development, operations, and infrastructure resources to recommend solutions to remediate performance issues\nDeveloped Shift left performance practices including execution of performance tests in Continuous Integration & Delivery pipeline\nMINIMUM POSITION QUALIFICATIONS\n6+ years of experience in Quality Assurance and software testing environment\n5+ years of experience developing and executing automated test scripts in UI and web services / API\n5+ years of experience working with automated test frameworks and test runners\n3+ years of experience with Java and developing Junits\n3+ years of experience with test case management and test case management tools\n3+ years of experience utilizing risk-based testing techniques\n2+ years of experience with defect management and using defect management tools\n2+ years of experience managing test environments and test data\n1 year of experience using SQL or other query methods to validate data changes in the database\nAny experience working in an Agile/Scrum environment\nAny experience mentoring and coaching team members (remote and onsite)",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:03.756Z",
+   "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "4 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:37.227Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software SDET with Java, API, UI automation; fits her skills.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_L5WXYR5R/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T3",
+   "T4",
+   "T10",
+   "T7",
+   "T8",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A7",
+   "P9",
+   "P1",
+   "P2",
+   "P10",
+   "P4",
+   "F3",
+   "F6",
+   "F1"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Monitoring application performance with APM and other monitoring tools to isolate the fault domain and root cause of performance issues",
+    "Monitoring resource usage for servers and databases to drive optimization in production"
+   ]
+  }
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/rapinno-tech-inc/job/L5WXYR5R/apply",
+  "fieldsHash": "af7b0a7d93630a16",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061256.907719"
+ }
+}

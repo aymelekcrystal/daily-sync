@@ -1,0 +1,338 @@
+{
+ "id": "careerplug:3738173",
+ "state": "posted",
+ "job": {
+  "id": "careerplug:3738173",
+  "ats": "careerplug",
+  "board": "careerplug/ZENITH INFOTEK LLC",
+  "title": "QA Automation with Playwright",
+  "company": "ZENITH INFOTEK LLC",
+  "location": "Denver, CO",
+  "url": "https://zenith-infotek-llc.careerplug.com/jobs/3738173",
+  "posted": "2026-12-16T18:52:56+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "$100,000 – $115,000",
+  "kind": "move",
+  "why": "Relocation: office in Denver, CO",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Title : QA Automation with Playwright\nJob Location:- Denver, CO- Onsite\nJob Type: Full Time\nJD:\nExperience: 6+ years in software QA and test automation (adjust based on junior, mid, or senior level).\nPlaywright & Coding: Hands-on experience with Playwright and strong programming skills in TypeScript/JavaScript (or Python/Java).\nTesting Fundamentals: Solid grasp of test design patterns (such as Page Object Model), assertions, API testing (e.g., Postman or automated API clients), and bug triage.\nTooling: Proficiency with Git, test runners/reporters, and CI/CD tools.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:21.840Z",
+   "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:31.846Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Playwright automation, 6+ years, onsite Denver; matches her skills.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3738173/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "T1",
+   "T3",
+   "T2",
+   "T4",
+   "T7",
+   "A5",
+   "A4",
+   "A3",
+   "A1",
+   "P7",
+   "P8",
+   "P10",
+   "P6",
+   "F5",
+   "F4",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
+ },
+ "form": {
+  "ats": "careerplug",
+  "url": "https://zenith-infotek-llc.careerplug.com/jobs/3738173/apps/new",
+  "fieldsHash": "6994d30730cd5df7",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "States",
+    "type": "select",
+    "required": false,
+    "options": [
+     "State",
+     "Alabama",
+     "Alaska",
+     "American Samoa",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "Dist. of Columbia",
+     "Florida",
+     "Georgia",
+     "Guam",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Marshall Islands",
+     "Massachusetts",
+     "Michigan",
+     "Micronesia",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Northern Marianas",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Palau",
+     "Pennsylvania",
+     "Puerto Rico",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Virgin Islands",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "ZIP Code",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Upload File",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Recent Job Title",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Recent Employer",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Do you have the required license/certification required to perform this position?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No",
+     "No, but willing to obtain"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "How many years of previous experience do you have as an Automotive Appraiser?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "None",
+     "Less than 1 year",
+     "1 - 2 years",
+     "3-4 years",
+     "5+ years"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Referral code from a current employee",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "Text me updates about my application",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP Code",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Do you have the required license/certification required to perform this position?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "How many years of previous experience do you have as an Automotive Appraiser?",
+    "required": true,
+    "need": "new question"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061251.535519"
+ }
+}

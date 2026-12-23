@@ -1,0 +1,41 @@
+{
+ "id": "workday:csiweb|wd1|CSI_Careers:QA-Engineer_R-100758",
+ "state": "failed",
+ "job": {
+  "id": "workday:csiweb|wd1|CSI_Careers:QA-Engineer_R-100758",
+  "ats": "workday",
+  "board": "workday/csiweb|wd1|CSI_Careers",
+  "title": "QA Engineer",
+  "company": "Csiweb",
+  "location": "Remote, USA",
+  "url": "https://csiweb.wd1.myworkdayjobs.com/CSI_Careers/job/Remote-USA/QA-Engineer_R-100758",
+  "posted": "2026-11-24T18:30:00+00:00",
+  "first_seen": "2026-12-01T18:30:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Description could not be read",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:23:25.586Z",
+   "note": "posting has no description"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "posting text too short to judge",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "thin": true
+ }
+}

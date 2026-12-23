@@ -1,0 +1,42 @@
+{
+ "id": "bamboohr:milltech:204",
+ "state": "skipped",
+ "job": {
+  "id": "bamboohr:milltech:204",
+  "ats": "bamboohr",
+  "board": "bamboohr/milltech",
+  "title": "Software Developer in Test",
+  "company": "Milltech",
+  "location": "",
+  "url": "https://milltech.bamboohr.com/careers/204",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "first_seen": "2026-12-23T14:45:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Position: Software Developer in Test\nSalary: £60k – £75k\nLine Manager/Reports to: QA Lead\nLocation: Remote-first, within UK, Hungary, Italy, Romania, Slovakia or Spain\nAbout MillTech\nFX is the world's largest financial market, with over $9.6 trillion traded every day.[1] MillTech was built to bring transparency and fairness to it.\nEvery year, organisations lose millions to currency moves they never hedged.[2] They also lose money to FX pricing they can't see and treasury processes that still run on spreadsheets and phone calls. MillTech gives corporates, asset managers and institutions direct access to transparent, multi-bank FX execution and hedging. Through a single platform, MillTech gives its clients access to preferential exchange rates from more than 15 leading global banks. Its independent, fixed-fee business model and third-party analysis of trading costs bring greater transparency, while its technology automates many of the manual tasks involved in managing currencies.\nMillTech was founded in 2019, and our platform supports over $500bn of FX transactions a year. Euromoney named us the world's best FX risk management solution for three years running, and we were recently named on the 2026 Deloitte Technology Fast 50. In April 2026, MillTech secured a $60 million minority investment from Apax Digital Funds, valuing the business at $325 million. Apax is also a client. Early investors also include Sir Ronald Cohen, co-founder of Apax Partners.\nAbout the role\nWe have scaled rapidly over the last few years, growing our client base, product set and team. We move large sums of money, so quality is key to everything we do. You will work in a full-stack product team of product people, designers, engineers, test engineers and subject matter experts.\nYou will be joining at an exciting time. We are growing the test team and there is plenty of opportunity: driving the testing of new products and their integrations, modernising our platform, or strengthening the testing practices already in place. Our engineering teams also work AI-first, using tools like Claude Code day to day.\nIn this role, you will:\n• Drive quality from conception to finished product.\n• Build automated tests across APIs, services, data and UI.\n• Improve our shared test framework and take on complex technical testing problems, such as async and data flows.\n• Extend our regression packs and keep automated coverage high as products evolve.\n• Write tests that set up and clean up their own data, so they run reliably in shared environments.\n• Keep suites healthy in CI: separate flaky tests from real failures and support release sign-off.\n• Investigate failures through logs and data, and work with engineers to resolve defects.\n• Stay up to date with new testing tools and strategies.\nYou may be a good fit if you:\n• Have proven experience building and maintaining automated test suites in a product engineering team.\n• Have strong TypeScript and Playwright skills, writing clean, maintainable, object-oriented test code.\n• Have strong API and back-end testing experience.\n• Have strong SQL skills.\n• Have experience running and maintaining automated suites in CI/CD pipelines.\n• Have strong knowledge of QA methodologies, with white-box and black-box testing experience.\n• Use AI tools effectively for coding, test planning and analysis, with the judgement to review what they produce.\n• Have good spoken and written English, a keen eye for detail and a high degree of personal integrity.\nAdditional skills you may have\n• Experience with FX, cash management or interest rate financial systems.\n• AWS experience, particularly testing cloud services.\n• Testing .NET systems.\n• Messaging and async systems (RabbitMQ, SQS, FIX).\n• Datadog or similar observability tools.\nWe are a fast-growth FinTech, so a growth mindset and the ability to roll up your sleeves and respond to changing circumstances with agility will be critical.\nWe encourage you to apply even if you do not believe you meet every single qualification. We'd rather see your work than have you rule yourself out.\nWhat we offer\nOur commitment is to help you flourish in this role, through support with your professional development, opportunities to be involved in key projects, and exposure to challenges you may not be offered in a larger organisation. We provide:\n• Competitive salary, reviewed annually.\n• 25 days of annual leave plus bank holidays and an additional day per year of service\n• Pension scheme with employer contributions.\n• Remote-first working, within ±2 hours of UK time.\n• Excellent staff development and training opportunities.\n• Gym membership contributions.\n• Medical insurance.\n• Life insurance.\n• Enhanced maternity and paternity leave.\n• Monthly lifestyle and wellness contribution (up to £70 a month).\n• EV and cycle to work scheme.\nHow to apply?\nAt MillTech we believe that diversity and inclusion are essential for fostering innovation and building a strong, supportive work environment. We are committed to embedding the best equality and diversity practices into all our activities, and we welcome candidates from all backgrounds and experiences.\nIf you think you're a good fit, upload your CV and one of the team will be in touch to discuss next steps.\n[1] Bank for International Settlements, Triennial Central Bank Survey: OTC foreign exchange turnover in April 2025 (September 2025). https://www.bis.org/statistics/rpfx25_fx.htm\n[2] Kyriba, Currency Impact Report (January 2023): North American and European multinationals reported $47.2bn of currency headwinds to earnings in Q3 2022 alone. https://www.kyriba.com/?p=104669",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Restricted to UK/Europe locations and time zones. (\"Remote-first, within UK, Hungary, Ital"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Restricted to UK/Europe locations and time zones. (\"Remote-first, within UK, Hungary, Italy, Romania, Slovakia or Spain\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

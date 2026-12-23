@@ -1,0 +1,163 @@
+{
+ "id": "manatal:QV6X543R",
+ "state": "posted",
+ "job": {
+  "id": "manatal:QV6X543R",
+  "ats": "manatal",
+  "board": "manatal/Rapinno Tech Inc",
+  "title": "Sr. QA Tester- SOA",
+  "company": "Rapinno Tech Inc",
+  "location": "Remote, Oregon, United States",
+  "url": "https://www.careers-page.com/rapinno-tech-inc/job/QV6X543R",
+  "posted": "2026-11-17T16:15:01+00:00",
+  "first_seen": "2026-11-17T16:15:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Note: Independent Consultant\nJob Title: Sr. QA Tester- SOA\nLocation: 100 % Remote\nDuration: 06+ Months Contract\non W2 or 1099 All Inc,\nClient: Kroger\nTop 3 Skills:\n• Functional Testing\n• End to End testing\n• Automation\n﻿\nJob Description:\nNeed minimum 08+ years of experience\nExperience working with CI tools (Jenkins, TeamCity, GitLab etc.)\nExperience with QA processes and deliverables in an Agile/Scrum environment\nProficient in defect tracking and analyzing root cause utilizing tools (Jira, Rally etc.)\nStrong understanding of test automation concepts and approaches.\nExperience working with or on remote teams\nUnderstand and utilize risk-based testing technique\nExperience in test environment and test data management\nStrong communication and collaboration skills, to challenge the norm\nSpecialization/Role Requirements for Automation\n3+ years of experience writing Selenium tests in Java or JavaScript using (Web Driver , Web Driver IO, Marathon , Appium etc.)\n1+ years of experience with SOA and integration testing, checking logs.\n3+ years of experience with test runners (Junit, TestNG, Mocha, Jasmine)\n3+ years of experience with CI tools (Jenkins, TeamCity, GitLab)\n1+ years of experience with Selenium Grid\n3+ years of using Jira for defect tracking\n2 +years of working with SQL for back-end database validation\nPrefer Selenium being utilized in the current/most recent project\nPrefer Kibana or Splunk tool experience\nPrefer Agile methodology being utilized in the current/most recent project\nPrefer experience in the SAFe Agile approach\nDevelop and maintain functional automation test scripts utilizing modular frameworks and best practices",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:03.707Z",
+   "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "4 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:37.615Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Remote senior QA automation with Selenium, Java, Jenkins; 8 years fine.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_QV6X543R/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N5",
+   "N6",
+   "T9",
+   "T1",
+   "T4",
+   "T3",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A6",
+   "P4",
+   "P3",
+   "P10",
+   "P1",
+   "P2",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Selenium Grid"
+   ]
+  }
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/rapinno-tech-inc/job/QV6X543R/apply",
+  "fieldsHash": "af7b0a7d93630a16",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061257.250759"
+ }
+}

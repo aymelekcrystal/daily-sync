@@ -1,0 +1,42 @@
+{
+ "id": "workday:jabil.wd5.myworkdayjobs.com/job/Austin-TX/Senior-Network-Rack-Test-Development-Engineer_J2474744",
+ "state": "skipped",
+ "job": {
+  "id": "workday:jabil.wd5.myworkdayjobs.com/job/Austin-TX/Senior-Network-Rack-Test-Development-Engineer_J2474744",
+  "ats": "workday",
+  "board": "workday/Jabil",
+  "title": "Senior Network Rack Test Development Engineer",
+  "company": "Jabil Inc.",
+  "location": "Austin, TX | Remote - USA",
+  "url": "https://jabil.wd5.myworkdayjobs.com/jabil_careers/job/Austin-TX/Senior-Network-Rack-Test-Development-Engineer_J2474744-1",
+  "posted": "2026-12-08T00:00:00+00:00",
+  "first_seen": "2026-12-13T16:00:01+00:00",
+  "salary": "$105,100 – $189,200",
+  "kind": "ece",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "At Jabil (NYSE: JBL), we are proud to be a trusted partner for the world's top brands, offering comprehensive engineering, supply chain, and manufacturing solutions.\nWith 60 years of experience across industries and a vast network of over 100 sites worldwide, Jabil combines global reach with local expertise to deliver both scalable and customized solutions.\nOur commitment extends beyond business success as we strive to build sustainable processes that minimize environmental impact and foster vibrant and diverse communities around the globe.\nAt Jabil (NYSE: JBL), we are proud to be a trusted partner for the world's top brands, offering comprehensive engineering, supply chain, and manufacturing solutions.\nWith 60 years of experience across industries and a vast network of over 100 sites worldwide, Jabil combines global reach with local expertise to deliver both scalable and customized solutions.\nOur commitment extends beyond business success as we strive to build sustainable processes that minimize environmental impact and foster vibrant and diverse communities around the globe.\nBuild your career with Jabil!\nWe challenge and empower you to make the most of your talents, working with outstanding colleagues from diverse backgrounds who share your drive and passion to make Jabil grow!\nSenior Network Rack Test Development Engineer Jabil is seeking a Senior Network Rack Test Development Engineer to support the development, deployment, and sustaining of manufacturing test solutions for next-generation datacenter networking racks within our Intelligent Infrastructure organization.\nThis position is focused on rack-level (L11) manufacturing test and validation of fully integrated datacenter networking racks consisting of network switches, optical interconnects, power distribution equipment, console servers, timing infrastructure, management networks, and associated rack-level hardware.\nSuccessful candidates must have direct experience developing, deploying, and sustaining automated rack-level (L11) test solutions for datacenter networking racks within a manufacturing production environment.\nThis is not a traditional software engineering role, IT networking role, QA role, or network operations role.\nThe ideal candidate has hands-on ownership of manufacturing test systems used to validate complete network racks before customer deployment.\nThis position can be onsite in Austin, Texas or remote.\nWhat will you do?\nRack-Level Manufacturing Test Development Design, develop, deploy, and sustain automated manufacturing test solutions for fully integrated datacenter networking racks (L11) Develop validation methodologies for complete rack-level systems including networking, optics, management infrastructure, and power components Create test plans, test procedures, automated test sequences, and pass/fail criteria for production deployment Develop solutions capable of supporting high-volume manufacturing environments across multiple global manufacturing sites Network Rack Validation Validate rack-level functionality including: Rack cabling verification Port-map verification Link validation Traffic generation and analysis Management network bring-up IPv4 and IPv6 connectivity DHCP and DHCP Relay Zero Touch Provisioning (ZTP) LLDP validation Routing and switching functionality End-to-end rack performance validation Test Automation Development Design and develop robust automation frameworks using Python and Linux Develop automated workflows for: Device configuration Firmware deployment Software upgrades Traffic generation Data collection Log analysis Report generation Create reusable automation capable of deployment across multiple customer programs and manufacturing facilities Production Deployment and Sustaining Support deployment of rack-level test infrastructure into manufacturing operations Sustain and enhance existing test platforms Troubleshoot production failures and test escapes Perform root-cause analysis and corrective actions Support NPI and transition-to-production activities Collaborate with manufacturing engineering and operations teams to improve quality, throughput, and efficiency AI-Assisted Test Development and Analysis Utilize AI coding assistants and AI agents to improve software development productivity and software quality Apply AI tools to: Develop and optimize Python automation Accelerate test software development Review and improve code quality Generate unit tests and validation routines Analyze production test logs Investigate rack-level failures Accelerate root cause determination and corrective action implementation Stay current with emerging AI tools and methodologies that improve engineering efficiency and manufacturing quality Cross-Functional Collaboration Partner with hardware, manufacturing, quality, and customer engineering teams Participate in design reviews and code reviews Work directly with customers to understand and translate requirements into manufacturing test solutions Support global teams across multiple manufacturing regions Minimum Qualifications Education Bachelor's degree in Electrical Engineering, Computer Engineering, Computer Science, or related discipline Equivalent combination of education and relevant experience may be considered Required Experience Rack-Level Datacenter Networking Test (Required) 8+ years of experience developing and sustaining manufacturing test solutions for enterprise or datacenter networking products Direct experience performing rack-level (L11) testing and validation of datacenter networking racks Experience validating complete rack solutions containing network switches, optics, management infrastructure, and supporting rack hardware Experience deploying rack-level test solutions into manufacturing production environments Manufacturing Test Development (Required) Experience developing automated manufacturing test systems in high-volume production environments Experience supporting deployment, sustaining, and continuous improvement of production test solutions Experience debugging manufacturing failures and driving root-cause resolution Software Development and Automation (Required) Advanced Python development skills Strong Bash scripting skills Strong Linux expertise, including Ubuntu and/or CentOS Experience developing production-quality automation and test frameworks Experience using Git and collaborative software development practices AI-Assisted Development (Required) Demonstrated experience using AI coding assistants and AI agents such as GitHub Copilot, Microsoft Copilot, Cursor, Claude, ChatGPT, or equivalent tools Experience leveraging AI tools to: Develop test automation Review software Debug failures Analyze logs Accelerate engineering productivity Core Technical Requirements Candidates should possess expertise in several of the following areas: Datacenter Networking Ethernet switching and routing Layer 1, Layer 2, and Layer 3 networking LLDP BGP DHCP Relay ECMP IPv6 SONiC or similar network operating syst",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Manufacturing hardware rack testing, not software QA (\"This is not a traditional software "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Manufacturing hardware rack testing, not software QA (\"This is not a traditional software engineering role, IT networking role, QA role\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

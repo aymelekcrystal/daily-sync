@@ -1,0 +1,98 @@
+{
+ "id": "amazon:amazon:10633879",
+ "state": "posted",
+ "job": {
+  "id": "amazon:amazon:10633879",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Sr. Quality Engineer, Alexa Personal Agents",
+  "company": "Amazon.com Services LLC",
+  "location": "Irvine, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10633879/sr-quality-engineer-alexa-personal-agents",
+  "posted": "2026-12-19T00:00:00+00:00",
+  "first_seen": "2026-12-19T03:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Irvine, California, USA",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Shape how Amazon tests AI agents before launch. You’ll lead the work to verify that agents complete tasks, respect customer choices, and recover safely from failures.\nAs a Senior Quality Assurance Engineer in Amazon Devices Software and Services, you’ll own the quality strategy for a product area spanning mobile and web applications, AI models, and cloud services. You’ll work with product managers, engineers, and applied scientists to define what success looks like when several outcomes may be valid. You’ll turn that definition into tests and a clear recommendation on what’s ready to launch.\nThis is a hands-on technical leadership role. You’ll explore new features, write reusable automation, and investigate failures across systems. You’ll also shape how our team uses AI coding agents to find gaps in coverage and build tests that catch defects earlier.\nKey job responsibilities\n• Define a product test strategy when requirements are still evolving. Map the customer journeys most at risk, agree on measurable release criteria, and coordinate testing across teams so that critical interactions have clear owners.\n• Review designs with engineers before implementation. Identify failures the team might miss and specify the traces, test data, and controls needed to reproduce them across applications and services.\n• Test workflows across iOS, Android, web, and service APIs. Interrupt requests, revoke permissions, and simulate slow responses to verify that agents honor approvals, protect private data, and report actions accurately.\n• Lead AI evaluation coverage for your product area. Select representative and adversarial scenarios, document acceptable outcomes and unacceptable actions, and work with applied scientists to define scoring rubrics and review ambiguous cases.\n• Run repeated evaluations across model, prompt, and software changes. Compare task completion, accuracy, and latency by scenario. Investigate serious failures even when overall scores improve, and explain their impact on the release.\n• Own the team’s automated test suites. Write and refactor modular scripts, fixtures, and assertions in existing frameworks. Decide which checks to automate, which need exploratory testing, and when to retire slow or redundant tests.\n• Work with software development engineers in test (SDETs) to close gaps in shared frameworks and evaluation tools. Specify the failure conditions you need to reproduce and verify that new capabilities expose them reliably.\n• Use AI coding agents to generate test variations and analyze failures. Check generated assertions against customer requirements and confirm that new tests catch known defects before adding them to the regression suite.\n• Recommend what to launch based on test results, open defects, and gaps in coverage. Define quality metrics before release, then compare them with production data and customer feedback to catch risks the tests missed.\n• Mentor QA engineers through paired investigations, test plan reviews, and automation reviews. Help partner teams resolve disagreements about risk and adopt practices that improve coverage and shorten the time to diagnose failures.\nA day in the life\nA new model improves task completion overall, but a few tests show a duplicate action after a timeout. You reproduce the failure on a phone, trace the retry through the service, and write a regression test that checks how many times the action occurred. With an applied scientist, you find that the evaluation counted both attempts as a single success. You agree on a scoring change and work with an SDET to verify it. At the launch review, you recommend holding the affected workflow, explain which scenarios can ship, and spell out what you’ll retest before expanding the rollout.\nAbout the team\nWe build AI experiences across applications and cloud services. Our engineers, designers, product managers, and applied scientists work together from the first prototype through launch. We use AI in our own development process, and we judge new testing practices by the customer problems they help us catch and how quickly we can fix them.\n## Basic Qualifications\n• 6+ years of quality assurance engineering experience\n• 4+ years of delivering test frameworks, test tools, leading the QA projects and initiatives experience\n• Knowledge of QA methodology and tools, with demonstrated experience in an QAE role\n• Experience in manual testing\n• Experience in automation testing\n## Preferred Qualifications\n• 2+ years of UI Automation (preferably on mobile platforms) experience\n• Knowledge of at least one modern object-oriented programming language such as C++, Java, Objective C\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nLos Angeles County applicants: Job duties for this position include: work safely and cooperatively with other employees, supervisors, and staff; adhere to standards of excellence despite stressful conditions; communicate effectively and respectfully with employees, supervisors, and staff to ensure exceptional customer service; and follow all federal, state, and local laws and Company policies. Criminal history may have a direct, adverse, and negative relationship with some of the material job duties of this position. These include the duties and responsibilities listed above, as well as the abilities to adhere to company policies, exercise sound judgment, effectively manage stress and work safely and respectfully with others, exhibit trustworthiness and professionalism, and safeguard business operations and the Company’s reputation. Pursuant to the Los Angeles County Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.\nThe base salary range for this position is listed below. Your Amazon package will include sign-on payments and restricted stock units (RSUs). Final compensation will be determined based on factors including experience, qualifications, and location. Amazon also offers comprehensive benefits including health insurance (medical, dental, vision, prescription, Basic Life & AD&D insurance and option for Supplemental life plans, EAP, Mental Health Support, Medical Advice Line, Flexible Spending Accounts, Adoption and Surrogacy Reimbursement coverage), 401(k) matching, paid time off, and parental leave. Learn more about our benefits at https://amazon.jobs/en/benefits .\nUSA, CA, Irvine - 133,300.00 - 180,300.00 USD annually",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:08.871Z",
+   "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:28.327Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software QA for AI agents, mobile and web; 6+ years fits.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/amazon_amazon_10633879/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T12",
+   "T1",
+   "T5",
+   "T3",
+   "T6",
+   "T8",
+   "A6",
+   "A7",
+   "A1",
+   "A5",
+   "A8",
+   "P1",
+   "P11",
+   "P7",
+   "P10",
+   "P6",
+   "F1",
+   "F5",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "Lead AI evaluation coverage and run repeated evaluations of model outputs",
+    "Use AI coding agents to generate test variations and analyze failures"
+   ]
+  }
+ },
+ "form": {
+  "ats": "amazon",
+  "url": "https://atoz.amazon/en-us/jobs/job/10633879#origurl=https%3A%2F%2Fwww.amazon.jobs%2Fen%2Fjobs%2F10633879%2Fsr-quality-engineer-alexa-personal-agents",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061248.141019"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "amazon:amazon:10631458",
+ "state": "skipped",
+ "job": {
+  "id": "amazon:amazon:10631458",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Software Engineer Test, II, Alexa Personal Agents",
+  "company": "Amazon.com Services LLC",
+  "location": "Irvine, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10631458/software-engineer-test-ii-alexa-personal-agents",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-16T22:30:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Irvine, California, USA",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Build the software that makes the next generation of AI-powered experiences reliable. Help shape AI-native development at Amazon by creating the testing and evaluation systems that engineers and AI coding agents use to build and ship with confidence.\nAmazon Devices Software and Services is seeking a Software Development Engineer in Test II to build reusable frameworks, tools, and automation for applications, cloud services, and agentic AI systems. You will own the design, implementation, and delivery of testing solutions for significant product areas, working with software engineers, quality assurance engineers, and applied scientists to prevent defects and make complex behavior measurable.\nThis is a hands-on software engineering role. You will write maintainable code, improve product testability, and bring reliable feedback into development workflows. You will also use AI coding tools to accelerate your work while independently validating generated code, test coverage, and results.\nKey job responsibilities\n• Design, implement, and maintain reusable test frameworks, harnesses, and developer tools. Make sound design tradeoffs, reuse existing capabilities, and test your own software through code reviews, unit tests, and integration tests.\n• Build automation across service APIs, web and native mobile applications, and their integrations. Select the right test layer, cover boundaries and failure cases, and reduce dependence on slow or fragile end-to-end tests.\n• Develop harnesses for multi-step agent workflows, including tool use, state transitions, retries, cancellation, and recovery. Create controlled test data, dependency simulators, and fault injection capabilities that make failures reproducible and diagnosable.\n• Build evaluation infrastructure with applied scientists, including versioned datasets, evaluation runners, scoring integrations, and result analysis. Combine deterministic checks with repeated evaluations to identify regressions in variable model behavior and task outcomes.\n• Integrate tests and evaluations into continuous integration and delivery workflows. Automate environment setup, parallel execution, and evidence collection, with results traceable to code, model, prompt, configuration, and test data versions.\n• Develop performance, load, and resilience testing tools to measure latency, resource use, and recovery. Extend automated coverage for permission boundaries, data isolation, and unsafe or unintended actions with security and engineering partners.\n• Improve product testability through instrumentation, modular interfaces, and diagnostic tooling. Investigate failures across application and service boundaries, identify root causes, and contribute code fixes that prevent recurrence.\n• Use AI coding agents to develop automation, generate candidate tests, and assist failure analysis. Review generated code and assertions, verify that tests detect the intended defects, and measure improvements in development speed and quality.\n• Define and analyze test effectiveness, escaped defects, flaky tests, and execution time. Partner with QAEs on coverage and release evidence, participate in design reviews, and document and mentor others in using the tools you build.\nA day in the life\nYou might start by tracing an intermittent failure across an application and a backend service, then write a simulator that reproduces it reliably. You could use an AI coding agent to help implement a harness improvement, review its changes, and add tests before integrating it into CI. Later, you may work with an applied scientist to compare evaluation results across model versions, or with a QAE to automate a high-risk customer scenario. Along the way, you review code, improve diagnostics, and help a teammate adopt your framework. Your day combines writing software with making its impact on quality measurable.\nAbout the team\nWe are building AI-powered experiences and the engineering foundations behind them. Our team brings together software engineering, quality engineering, and applied science to explore what agentic AI can make possible. We use AI throughout development, pair experimentation with rigorous validation, and value builders who take ownership, learn quickly, and earn customer trust through reliable software.\n## Basic Qualifications\n• 2+ years of non-internship professional software development testing experience\n• 1+ years of test automation frameworks and tools building experience\n• Experience programming with at least one modern language such as Java, C++, or C# including object-oriented design\n• Experience in penetration testing and exploitability-focused vulnerability assessment\n• Experience in platform-level security mitigations and hardening for Linux and Windows\n## Preferred Qualifications\n• Knowledge of overall system architecture, scalability, reliability, and performance in a database environment\n• Experience with security in service-oriented architectures and web services\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nLos Angeles County applicants: Job duties for this position include: work safely and cooperatively with other employees, supervisors, and staff; adhere to standards of excellence despite stressful conditions; communicate effectively and respectfully with employees, supervisors, and staff to ensure exceptional customer service; and follow all federal, state, and local laws and Company policies. Criminal history may have a direct, adverse, and negative relationship with some of the material job duties of this position. These include the duties and responsibilities listed above, as well as the abilities to adhere to company policies, exercise sound judgment, effectively manage stress and work safely and respectfully with others, exhibit trustworthiness and professionalism, and safeguard business operations and the Company’s reputation. Pursuant to the Los Angeles County Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.\nThe base salary range for this position is listed below. Your Amazon package will include sign-on payments and restricted stock units (RSUs). Final compensation will be determined based on factors including experience, qualifications, and location. Amazon also offers comprehensive benefits including health insurance (medical, dental, vision, prescription, Basic Life & AD&D insurance and option for Supplemental life plans, E",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Basic qualifications require penetration testing and platform security hardening experienc"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Basic qualifications require penetration testing and platform security hardening experience she lacks. (\"Experience in penetration testing and exploitability-focused vulnerability assessment\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

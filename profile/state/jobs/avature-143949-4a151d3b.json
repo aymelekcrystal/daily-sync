@@ -1,0 +1,96 @@
+{
+ "id": "avature:143949",
+ "state": "posted",
+ "job": {
+  "id": "avature:143949",
+  "ats": "avature",
+  "board": "avature/IBM",
+  "title": "Application Architect-Quality Engineering",
+  "company": "IBM",
+  "location": "DURHAM, North Carolina, United States",
+  "url": "https://careers.ibm.com/en_US/careers/JobDetail?jobId=143949",
+  "posted": "2026-11-16T00:00:00+00:00",
+  "first_seen": "2026-12-15T16:00:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Raleigh area",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "As an Application Architect with Quality Engineering expertise, you design and implement test solutions for enterprise-level applications, integrating test automation technologies to maximize test coverage and efficiency. You collaborate with business analysts, product owners, solution architects, and project managers to tailor test solutions to specific project needs.\nYour primary responsibilities will include:\n• Design Test Solutions: Design and implement test solutions that integrate with Agile and DevOps-based development approaches, ensuring high levels of automation and seamless collaboration with development teams.\n• Provide Technical Leadership: Provide technical leadership for all test activities, from test requirements to test design and execution, and assist Test Managers with overall test planning.\n• Optimize Test Automation: Enhance test quality, productivity, and cycle time improvements through technology-driven test automation, with a strong emphasis on high ROI.\n• Collaborate with Stakeholders: Collaborate with business analysts, product owners, solution architects, and project managers to tailor test solutions to specific project needs.\n• Ensure System Performance: Contribute to performance optimization and tuning of the application infrastructure, ensuring optimal system performance and availability.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:21:57.389Z",
+   "note": "fixed resume, 1 model call, covers 90%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:30.503Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Test automation architect role for enterprise applications, in Durham NC.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/avature_143949/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T4",
+   "T7",
+   "T6",
+   "T8",
+   "T10",
+   "A1",
+   "A3",
+   "A8",
+   "A4",
+   "A7",
+   "P1",
+   "P3",
+   "P9",
+   "P2",
+   "F6",
+   "F1",
+   "F5"
+  ],
+  "coverage": {
+   "pct": 90,
+   "missing": [
+    "Contribute to performance optimization and tuning of application infrastructure"
+   ]
+  }
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://login.ibm.com/authsvc/mtfim/sps/authsvc?PolicyId=urn:ibm:security:authentication:asf:basicldapuser&Target=https%3A%2F%2Flogin.ibm.com%2Foidc%2Fendpoint%2Fdefault%2Fauthorize%3Fclient_id%3DZmNmMjY5NjMtZTBlZS00%26stateId%3D49460b24-d2e6-4b48-a363-bd6a2a8d373d%26txn%3D41fad1b1-06d4-4d49-8374-433b12c729ea",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061250.338519"
+ }
+}

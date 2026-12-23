@@ -1,0 +1,263 @@
+{
+ "id": "jazzhr:foodchainidgroupinc:peKs5YiAe0",
+ "state": "posted",
+ "job": {
+  "id": "jazzhr:foodchainidgroupinc:peKs5YiAe0",
+  "ats": "jazzhr",
+  "board": "jazzhr/foodchainidgroupinc",
+  "title": "C - Test Engineer",
+  "company": "FoodChain ID Group, Inc",
+  "location": "Remote",
+  "url": "https://foodchainidgroupinc.applytojob.com/apply/peKs5YiAe0/C-Test-Engineer",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "first_seen": "2026-12-18T18:39:42+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Title: Test Engineer\nJob Duties:\n Split of 70% Test Automation and 30% Manual testing\n Write and execute test plans and test cases for software development\n Code, modify, and troubleshoot automated test scripts\n Create and manage test data\n Work within an Agile development team to enable frequent deployments and releases\n Collaborate with team members and stakeholders to identify testing requirements\n Contribute to product release documentation  Identify and implement opportunities for test automation\n Maintain and stay up-to-date with Artificial Intelligence from a test perspective\n Perform other testing-related duties as needed\nRequired:\n Enthusiasm for improving software quality and for automating quality assurance processes\n 5+ years’ experience in a software quality assurance role in an agile software development organization\n 3+ years’ experience in a software test engineering role or other role involving the coding of automated tests\nRecent hands-on experience with Playwright\n Additional knowledge with Selenium and Postman\n Knowledge of test plan development\n Proficiency in testing all layers of line-of-business software applications, including presentation (front-end), persistence (data), services, and APIs\n Ability to read and troubleshoot JSON and SQL\n Basic coding skills for writing automated test scripts using PowerShell, JavaScript, Python, or other scripting language\n Enthusiasm for AI Testing and Evaluation\nNot required but helpful:\n ISTQB CTFL certification\n University-level training in computer science, engineering, math, business, programming, or other applicable field\n Experience working in an agile software development organization utilizing Scrum or other defined Agile framework",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:45.217Z",
+   "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "11 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:35.319Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Remote software test automation with Playwright, Postman, SQL, AI testing.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_foodchainidgroupinc_peKs5YiAe0/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "T1",
+   "T3",
+   "T5",
+   "T7",
+   "T11",
+   "A2",
+   "A5",
+   "A6",
+   "A8",
+   "P1",
+   "P2",
+   "P7",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Identify and implement opportunities for test automation"
+   ]
+  }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://foodchainidgroupinc.applytojob.com/apply/peKs5YiAe0/C-Test-Engineer",
+  "fieldsHash": "4ee1f7921f68caca",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Who referred you to this position? Enter their first and last name here.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "What country do you currently reside in?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "USA",
+     "Brazil",
+     "Others"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "What country are you from?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "USA",
+     "Brazil",
+     "Others"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": false,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What country do you currently reside in?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "What country are you from?",
+    "required": true,
+    "need": "new question"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061255.016259"
+ }
+}

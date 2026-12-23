@@ -1,0 +1,40 @@
+{
+ "id": "taleo:2851",
+ "state": "skipped",
+ "job": {
+  "id": "taleo:2851",
+  "ats": "taleo",
+  "board": "taleo/Technatomy Corporation",
+  "title": "QA Automation Engineer",
+  "company": "Technatomy Corporation",
+  "location": "Remote",
+  "url": "https://phe.tbe.taleo.net/phe02/ats/careers/v2/viewRequisition?org=TECHNATOMY&cws=44&rid=2851",
+  "posted": "2026-11-30T00:00:00+00:00",
+  "first_seen": "2026-12-06T17:30:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "At Technatomy, we deliver innovative solutions through the efforts of our diverse and talented people who are dedicated to our customer’s success. We provide solutions to agencies and entities including the Department of Veterans Affairs, Department of Defense, Defense Logistics Agency, National Institutes of Health, and more. Everything we do is built on a commitment to do the right thing for our customers, our people, and our community. Our Mission, Vision, and Values guide the way we do business.\nIf this sounds like an environment where you can thrive, keep reading!\nTechnatomy is seeking a QA Automation Engineer to build automated API and user interface regression tests for the Department of Veterans Affairs (VA) pharmacy traceability project. You create repeatable checks that detect defects before release and verify that changes preserve existing behavior. You work with developers and QA analysts to maintain coverage across receiving, integration, and exception workflows.\nDUTIES AND RESPONSIBILITIES:\n• Automate API and UI tests across Dynamics 365 SCM receiving, SAP interfaces, Azure integration services, and approved Power Apps workflows, including SAP Fiori screens where required, using masked or synthetic data in approved test environments.\n• Create reusable test fixtures, setup and cleanup routines, and assertions that verify business outcomes, persisted data, and interface effects while keeping test runs repeatable.\n• Automate malformed EPCIS, GS1 identifier, duplicate-scan, lost-acknowledgement, and denied-access scenarios, checking persisted business outcomes and correlation evidence.\n• Integrate regression suites into build or release pipelines and maintain clear execution results.\n• Investigate test failures, distinguish application defects from unstable tests, and coordinate resolution with developers.\n• Maintain traceability between automated tests, requirements, defects, and release versions.\n• Document framework use, test maintenance, and execution procedures for ongoing release verification.\n• Build controlled tests for delayed responses, repeated events, and unavailable dependencies, and retain logs and correlation details that help teams reproduce and diagnose failures.\nKNOWLEDGE AND SKILLS REQUIRED:\n• At least 3 years of relevant professional experience in software testing or quality engineering, including test automation.\n• Experience developing automated tests for application interfaces or web-based user workflows.\n• Programming or scripting skills and familiarity with an established test automation framework.\n• Ability to design reliable assertions, manage test data, and investigate failures using application and API evidence.\n• Experience with source control, defect tracking, and automated test execution in delivery pipelines.\n• Understanding of functional testing, regression coverage, and maintainable test design.\n• Ability to manage test data and asynchronous assertions, isolate unstable dependencies, and distinguish product regressions from environment or automation problems.\nKNOWLEDGE AND SKILLS DESIRED:\n• Experience automating tests for SAP, Dynamics 365, or Power Platform applications.\n• Experience testing VRS timeouts, replay and reconciliation across SAP, Azure, and Dynamics 365 SCM, or Azure Service Bus redelivery after PeekLock loss.\n• Familiarity with accessibility checks, performance testing, or formal software quality practices.\n• Prior experience supporting Department of Veterans Affairs (VA) or other Federal agency applications or projects.\nEDUCATION:\n• Bachelor’s degree in Computer Science, Information Systems, Engineering, or a related discipline, or equivalent relevant experience.\nCLEARANCE:\n• Must be able to obtain and maintain a Public Trust clearance.\nWORK LOCATION:\n• Remote\nAs part of the application process, you are expected to be on camera during interviews and assessments. We reserve the right to take your picture to verify your identity and prevent fraud.\nThis position requires U.S. citizenship.\nTechnatomy Corporation is an Equal Opportunity Employer. It is the policy of Technatomy Corporation to afford equal employment opportunity regardless of race, color, religion, national origin, sex, age, marital status, disability or veteran status, or any other status protected by applicable law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Testing SAP and Dynamics 365 enterprise platforms is the core work. (\"Automate API and UI "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Testing SAP and Dynamics 365 enterprise platforms is the core work. (\"Automate API and UI tests across Dynamics 365 SCM receiving, SAP interfaces\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

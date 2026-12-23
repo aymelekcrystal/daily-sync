@@ -1,0 +1,42 @@
+{
+ "id": "ashby:aerovect:e8507f58-dcad-493d-897a-4a3c2ffd93f5",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:aerovect:e8507f58-dcad-493d-897a-4a3c2ffd93f5",
+  "ats": "ashby",
+  "board": "ashby/aerovect",
+  "title": "Test Engineer — Simulation & V&V",
+  "company": "Aerovect",
+  "location": "Atlanta - Hybrid (+5 more)",
+  "url": "https://jobs.ashbyhq.com/AeroVect/e8507f58-dcad-493d-897a-4a3c2ffd93f5",
+  "posted": "2026-12-15T16:06:07+00:00",
+  "first_seen": "2026-12-15T16:15:01+00:00",
+  "salary": "$130K - $160K",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "## Who We Are\nAeroVect is transforming ground handling with autonomy, redefining how airlines and ground service providers around the globe run day-to-day operations. We are a Series A company backed by top-tier venture capital investors in aviation and autonomous driving. Our customers include some of the world’s largest airlines and ground handling providers. For more information, visit www.aerovect.com .\nYou will own the scenario test set for our autonomy stack: what it tests, what it takes to pass, and whether each scenario is still valid. You will define which scenarios the stack must face, the quantitative criteria that decide whether each one passes, and the traceability that records which hazard or requirement each scenario covers. You define what simulation testing must show before a release ships, and you report where the stack stands against it.\n## You Will\n• Define scenario test suites from hazard analysis, functional requirements, and closed-course test specifications\n• Define the metrics and quantitative acceptance criteria each suite is measured against, at a level of precision that can be implemented without further interpretation\n• Generate and maintain scenario suites with our generation tooling and extend that tooling in Python.\n• Technically review the scenarios these tools generate and the scenarios others author against your suite definitions\n• Identify what is missing, what is redundant, and what cannot be meaningfully verified in simulation and needs another method\n• Own the traceability model linking each scenario to its hazard, functional requirement, or test ID, and keep it current as the system changes\n• Define test strategy: which suites gate which stage, and how verification is allocated between simulation and closed-course testing\n• Analyse results across suites, distinguish genuine regressions from test defects, and drive findings to the responsible subsystem team with evidence they can act on\n• Work with Autonomy to agree on verification scope, and hold the line on what must pass before a release ships\n## You Have\n• 3+ years defining and executing verification and validation plans for a safety-relevant product, including scenario-based testing of autonomous systems or ADAS\n• Working knowledge of the standards applied to autonomous system verification: ISO 26262, ISO 21448 (SOTIF), UL4600, ISO 13849\n• Familiarity with safety analysis methods (HARA, FMEA, FHA, STPA) and how test activity provides evidence against them\n• Strong Python knowledge and Git and standard code review workflow\n• Hands-on experience with a standard scenario description format, and with parameterizing scenarios into large test sets\n• Ability to specify quantitative acceptance criteria as measurable thresholds rather than qualitative descriptions\n• Coverage reasoning at scale: sampling and parameterization strategy, and the ability to state what a suite does and does not demonstrate\n• Judgement under incomplete information: verification decisions are routinely made on fewer samples than you would like, and you need a defensible position either way\n• Clear written communication: your suite definitions and verification reports are the basis for engineering and release decisions\n• Bachelor's or Master's degree in a relevant engineering field, or equivalent practical experience\n## We Prefer\n• Experience with a simulation environment for robotics or vehicles (CARLA, Gazebo, IsaacSim, or proprietary)\n• Experience with coverage-driven verification tools and verification plans (V-plans)\n• Safety-case development, or ownership of a release-readiness review process\n• Experience with autonomous vehicle software stacks\n• CI/CD systems and how test gating is implemented within them\n• Linux and Docker\n• Statistical methods for test coverage and residual risk quantification\n• Airport or airside operations knowledge\n• Understanding of vehicle dynamics or sensor modalities",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Autonomous systems V&V required; she lacks this domain experience. (\"3+ years defining and"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Autonomous systems V&V required; she lacks this domain experience. (\"3+ years defining and executing verification and validation plans for a safety-relevant product, including sce\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,341 @@
+{
+ "id": "jazzhr:digitalunitedllc:WdcpxQF75k",
+ "state": "posted",
+ "job": {
+  "id": "jazzhr:digitalunitedllc:WdcpxQF75k",
+  "ats": "jazzhr",
+  "board": "jazzhr/digitalunitedllc",
+  "title": "QA Analyst",
+  "company": "Digital United",
+  "location": "Remote",
+  "url": "https://digitalunitedllc.applytojob.com/apply/WdcpxQF75k/QA-Analyst",
+  "posted": "2026-11-24T00:00:00+00:00",
+  "first_seen": "2026-11-24T14:30:01+00:00",
+  "salary": "$60,000 – $75,000",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Taking applications from CT, FL, GA, IL, IN, IA, MD, MA, MI, NH, NY, NC, OH, RI, SC, TN, TX, VA\nWe are seeking a Quality Assurance (QA) Analyst to lead testing across the websites, platforms, and campaigns we build for clients. You bring 3+ years of QA experience, expertise in WCAG 2.2 accessibility, and a modern automation toolkit.\nYou will own test strategy for complex Sitecore and Drupal builds, keep our clients ahead of ADA Title II, Section 508, and European Accessibility Act requirements, and use AI tools to make our QA practice faster and more thorough. You will also help us test the AI features our clients are now launching, from chatbots to AI powered search and personalization.\nRESPONSIBLITIES:\n• Test strategy and leadership\n• Develop and manage test strategies, plans, and cases for websites, landing pages, emails, banners, and other digital products.\n• Lead QA across multiple concurrent client projects and own release readiness calls.\n• Partner with business analysts, developers, designers, and strategists early in each project to define acceptance criteria and shift testing left.\n• Functional and automated testing\n• Perform manual and automated testing, including functional, regression, integration, cross browser, and device testing.\n• Build and maintain automated test suites (Playwright preferred) and run them in CI/CD pipelines such as GitHub Actions or Azure DevOps.\n• Lead regression testing for platform upgrades and migrations, including Drupal 10 to 11 upgrades and Sitecore XP to SitecoreAI (formerly XM Cloud) moves.\n• Run visual regression testing to catch layout and component issues across releases.\n• Validate integrations, forms, and APIs, including CRM connections such as Slate and Salesforce.\n• Verify analytics, tag management, and consent behavior (GA4, Google Tag Manager, cookie consent tools).\n• Monitor performance and Core Web Vitals and flag regressions before launch.\n• Accessibility\n• Conduct accessibility audits against WCAG 2.2 AA using automated tools, manual review, and screen reader testing.\n• Test documents and PDFs for accessibility, along with web pages and mobile experiences.\n• Author VPATs and Accessibility Conformance Reports (ACRs) for clients.\n• Advise teams on remediation and help clients meet ADA Title II, Section 508, and European Accessibility Act obligations.\n• Build automated accessibility checks into CI pipelines so issues are caught on every build.\n• AI in QA\n• Use AI tools (GitHub Copilot, Claude, or similar) to speed up test case design, script writing, and audit documentation, while validating all output.\n• Test client AI features such as chatbots, AI search, and personalization for accuracy, accessibility, and responsible behavior.\n• Reporting\n• Identify, document, and track defects, and work with development teams to resolve them.\n• Deliver clear test reports to internal and client stakeholders covering results, defect status, accessibility conformance, and release readiness.\nQUALIFICATIONS :\n• 1-3+ years in QA, with strong manual and automated testing experience.\n• Knowledge of WCAG 2.2 and hands on experience finding and remediating accessibility issues.\n• Working knowledge of ADA Title II, Section 508, and the European Accessibility Act.\n• Experience testing Sitecore (XP, XM, or SitecoreAI) and Drupal (10 or 11) sites, including headless front ends.\n• Proficiency in JavaScript or TypeScript for test automation. Python or Java is a plus.\n• Experience with modern automation frameworks such as Playwright or Cypress, and running tests in CI/CD.\n• Experience with accessibility tools: axe DevTools, WAVE, Lighthouse, ANDI, plus screen readers including NVDA, JAWS, VoiceOver, and TalkBack.\n• Experience with test management and defect tracking tools such as Jira and TestRail.\n• Practical, responsible use of AI tools in daily QA work.\n• Understanding of the web development lifecycle, including CMS deployments.\n• Excellent written and verbal communication, with the ability to explain findings to technical and non technical stakeholders.\n• Ability to influence product, design, and engineering teams on QA and accessibility best practices.\n• Preferred qualifications:\n• Accessibility certification: IAAP CPACC or WAS, or DHS Trusted Tester.\n• QA certification such as ISTQB.\n• Agency experience supporting multiple clients at once.\n• Higher education, healthcare, or public sector client experience.\n• Experience with visual regression tools (Percy, BackstopJS) and device clouds (BrowserStack, LambdaTest).\n• Experience with API testing tools such as Postman.\n• Experience testing AI powered features or conversational interfaces.\n• Experience with PDF and document accessibility remediation.\nCompensation Range : We offer a competitive salary based on experience and qualifications. The compensation range for this position is $60,000-$75,000 annually, with potential for bonuses, stock and additional benefits.\nEEO & Accessibility Statement\nDIGITAL UNITED is an Equal Opportunity Employer. We celebrate diversity and are committed to creating an inclusive environment for all employees. If you require reasonable accommodation during the application or interview process, please contact ADArequests@digitalunited360.com.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:50.422Z",
+   "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:34.987Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires hands-on Sitecore/Drupal platform and WCAG accessibility experience she lacks. (\"Experience testing Sitecore (XP, XM, or SitecoreAI) and Drupal (10 or 11) sites\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_digitalunitedllc_WdcpxQF75k/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N4",
+   "T1",
+   "T12",
+   "T3",
+   "T4",
+   "A5",
+   "A4",
+   "A3",
+   "A7",
+   "A8",
+   "P1",
+   "P2",
+   "P7",
+   "P9",
+   "P10",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "accessibility audits against WCAG 2.2 AA with screen reader testing",
+    "verify analytics, tag management, and consent behavior"
+   ]
+  }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://digitalunitedllc.applytojob.com/apply/WdcpxQF75k/QA-Analyst",
+  "fieldsHash": "ba7eb5e5e4e1c1aa",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address - Street",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address - City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Address - State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Address - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Cover Letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "What's your citizenship / employment eligibility?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "No answer",
+     "I am a U.S. Citizen/Permanent Resident",
+     "Non-citizen allowed to work for any employer",
+     "Non-citizen allowed to work for current employer",
+     "Non-citizen seeking work authorization",
+     "I am a Canadian Citizen/Permanent Resident",
+     "Other"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn Profile URL",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "Desired salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Earliest start date?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Do you have knowledge of WCAG 2.2 and hands on experience finding and remediating accessibility issues?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Are you located in one of the following states: CT, FL, GA, IL, IN, IA, MD, MA, MI, NH, NY, NC, OH, RI, SC, TN, TX, VA?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "I agree to proceed with AI Screening for this application. I understand that this employer uses AI-enabled screening tools to assist with evaluating job-related qualifications, which may include chat-based screening and/or transcribed spoken responses evaluated based on the substance of my responses. The tool may generate a score, ranking, summary, recommendation, or similar output for recruiter review and is intended to support, not replace, human review. My application information and screening responses may be processed by the employer's third-party service providers for this purpose. I understand that my application will still be submitted if I do not complete AI Screening.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address - Street",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Address - City",
+    "required": true,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Address - State",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Address - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "What's your citizenship / employment eligibility?",
+    "required": true,
+    "need": "options do not match yes/no"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "LinkedIn Profile URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Desired salary",
+    "required": true,
+    "answer": "$68,000",
+    "standard": true
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Earliest start date?",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Do you have knowledge of WCAG 2.2 and hands on experience finding and remediating accessibility issues?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Are you located in one of the following states: CT, FL, GA, IL, IN, IA, MD, MA, MI, NH, NY, NC, OH, RI, SC, TN, TX, VA?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "checkbox",
+    "label": "I agree to proceed with AI Screening for this application. I understand that this employer uses AI-enabled screening tools to assist with evaluating job-related qualifications, which may include chat-based screening and/or transcribed spoken responses evaluated based on the substance of my responses. The tool may generate a score, ranking, summary, recommendation, or similar output for recruiter review and is intended to support, not replace, human review. My application information and screening responses may be processed by the employer's third-party service providers for this purpose. I understand that my application will still be submitted if I do not complete AI Screening.",
+    "required": false,
+    "need": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+   }
+  ],
+  "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061254.832789"
+ }
+}

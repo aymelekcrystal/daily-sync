@@ -1,0 +1,280 @@
+{
+ "id": "bamboohr:stellartech:293",
+ "state": "posted",
+ "job": {
+  "id": "bamboohr:stellartech:293",
+  "ats": "bamboohr",
+  "board": "bamboohr/stellartech",
+  "title": "Senior QA Automation Engineer",
+  "company": "Stellartech",
+  "location": "",
+  "url": "https://stellartech.bamboohr.com/careers/293",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-16T12:30:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "StellarTech is an international fast-growing IT company. We build B2C mobile products AI-first: small product teams of a product manager and few AI-fullstack engineers own the product, its delivery and quality, with an AI agentic development toolkit and tests from specifications (SDD).\nAbout the role\nQA here is not a step in delivery. It is an engineering function: it builds the tools and checks that let everyone who changes the product - engineers, product managers, marketing, content team - verify their change at the moment they make it and ensures product quality for the users.\nWe are looking for a hands-on engineer who will build this quality platform for mobile products and organise quality gateways all over the delivery process in an automated way (empowered with AI). This is an individual contributor role with no people management\nOur goal: everything is automated and the QA function does not grow with the number of products.\nMain Responsibilities\n• Own the test architecture and test pyramid for products: what levels of tests exist, where the gaps are, when e2e is not needed and API or integration tests do the job better.\n• Build the quality layer of our shared AI development toolkit: agents that write tests from specifications in an independent context, check completeness and triage reports.\n• Build checks that run at the moment of change, outside the app delivery cycle and CI: remote config and A/B tests, content releases, funnel publishing.\n• Build automated checks in production with test users.\n• Run tests on real iOS and Android devices.\n• Define the release check set. The product team makes the release decision based on it.\n• Review user scenarios and critical paths from the user's point of view.\n• Turn every escaped bug into a new check. Track production bugs, escaped bugs and the share of manual work.\n• Design and verify necessary checks with neighbouring teams: Platform, Marketing, Content, Customer Care.\n• Set testing standards and support two QA engineers transition to agentic/automation: review, pairing, technical guidance.\nRequirements\n• 5+ years in test automation / quality engineering at Senior or Lead level, including designing test architecture, required scope and toolkit, not only writing tests.\n• Strong coding skills: builds test autonomous frameworks, internal tools and CI pipelines personally.\n• Mobile e2e automation for iOS and Android, plus API and integration testing.\n• Practical experience with AI agents in development and testing: agentic tests, LLM-based workflows, Claude Code or similar tools. Not only chat.\n• CI/CD (GitHub Actions or similar), running tests on real devices or device farms.\n• B2C mobile apps with in-app purchases and subscriptions, A/B tests and remote config, localization.\n• Safe testing in production: test users, feature flags.\nBackground\n• Built a test automation framework or quality tooling from scratch and can show it.\n• Reduced manual testing with a measurable effect.\n• Worked in teams where engineers own the quality of their changes.\n• Moved a team or a product from manual testing to automation.\n• Product companies, B2C mobile.\nNice to have\n• Flutter, Patrol\n• Contract testing\n• Marketing funnels and web2app flows\n• Adapty, Firebase Remote Config, GrowthBook\nHow to Apply\nPlease send your CV or LinkedIn profile.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:25.168Z",
+   "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "10 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:30.821Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Individual contributor mobile and API test automation, with AI-agent testing.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/bamboohr_stellartech_293/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N3",
+   "N4",
+   "N5",
+   "T12",
+   "T6",
+   "T8",
+   "A1",
+   "A4",
+   "A3",
+   "A5",
+   "A7",
+   "P1",
+   "P3",
+   "P6",
+   "P11",
+   "F5",
+   "F4",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Safe testing in production: test users, feature flags",
+    "A/B tests and remote config, in-app purchases and subscriptions"
+   ]
+  }
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://stellartech.bamboohr.com/careers/293",
+  "fieldsHash": "4121185d69ae9f59",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "ZIP",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Date Available",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Desired Pay",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Website, Blog or Portfolio",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f12",
+    "label": "Could you please clarify whether you have hands-on commercial experience in building test automation frameworks from scratch? This is one of the key requirements for this position, and it would be difficult for us to move forward without this experience.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "Link to This Job",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f14",
+    "label": "Do you have full professional proficiency in at least one of the following languages: Ukrainian/Russian?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Yor experience is mobile e2e automation (+manual) for iOS and Android?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "ZIP",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Do you have full professional proficiency in at least one of the following languages: Ukrainian/Russian?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Yor experience is mobile e2e automation (+manual) for iOS and Android?",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061250.530799"
+ }
+}

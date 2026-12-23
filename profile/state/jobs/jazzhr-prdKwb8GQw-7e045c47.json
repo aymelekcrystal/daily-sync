@@ -1,0 +1,94 @@
+{
+ "id": "jazzhr:prdKwb8GQw",
+ "state": "posted",
+ "job": {
+  "id": "jazzhr:prdKwb8GQw",
+  "ats": "jazzhr",
+  "board": "jazzhr/Zealogics",
+  "title": "User Acceptance Tester II",
+  "company": "Zealogics",
+  "location": "Montvale, NJ",
+  "url": "https://zealogicsllc.applytojob.com/apply/jobs/details/prdKwb8GQw",
+  "posted": "2026-11-15T18:30:00+00:00",
+  "first_seen": "2026-11-15T18:30:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Office city listed, but the description says remote",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Please note this role is NOT fully remote and the selected candidate will be expected to report to the Montvale, NJ office on a hybrid basis.\nThe User Acceptance Testing (UAT) analyst is responsible for ensuring the code delivered by IT meets both functionality specified by the Business Analysts and the meets the ultimate needs of the business. They are responsible for reviewing and understanding the business requirements, creating a comprehensive set of testing to cover the functionality both in isolation and in combination, and to perform the tests themselves. Ultimately it is their responsibility to identify the defects and document the circumstances the defect was identified and able to retest their defects.\nThe UAT analyst will:\ncollaborate with key business stakeholders and IT in the analysis and delivery of enhancements and projects\ncoordinate, and execute tests to validate the solution delivered meets the business needs\nprovide oversight for business readiness plans, including communication, training and production validation\nprovide mentorship and guidance to other business analysts\nResponsibilities include:\nAnalysis and interpretation of Business Requirements, and where necessary, elicitation of further information from Business Analysts and Product Owners\nCreation of test scenarios per user story to be validated by the Business Lead, scripts and other UAT documentation including the identification and extraction of custom data for use in testing\nExecution of UAT against previously defined and signed-off business requirements or user stories, including fixed defects ready for retest\nCollation and reporting of test results for all documented test scenarios\nProvision of information to relevant parties to allow informed decisions to be made\nHighlighting key issues and problems relating to the product sign-off once the testing phase is complete\nEstablish good working relationships within IT and across the Business teams\nBe part of a cross functional team and advise this team on testability of business requirements\nCarry out analysis of business requirements as part of the review cycle/signoff process and give recommendation to Business Leads\nSupport and enable delivery of projects through completion\nSkills:\n5 years’ experience as a testing analyst\n5 years’ experience working at a professional services firm\nPrefer someone with real experience or high degree of familiarity with software development lifecycle methodologies\nAbility to independently develop and precisely follow test scripts with attention to detail, document findings\nAbility to independently schedule UAT tasks; excellent written and verbal communication skills, the ability to create strong relationships in a professional setting, the ability to multitask\nStrong analysis, evaluation and problem-solving skills\nMust be a self-starter with a sense of urgency, strong work ethic and results oriented team player\nExperience working on large global projects\nAbility to review both business and technical documentation\nGood understanding of the SDLC and cross departmental co-operation\nFamiliarity with CRM systems, SaaS, PaaS, IaaS service models\nStrong familiarity with MS Office and related products (MS Excel, MS Projects, MS Visio, Sharepoint),very good understanding of Test Tracking and Execution tools like HP ALM, Jeera; Familiarity with MS Visual Studio/Azure DevOps is a plus\nDemonstrates\nDrive quality\nApply a strategic perspective\nMakes sound decisions\nFoster innovation\nBuilds collaborative relationships\nDevelops and motivates others",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:46.694Z",
+   "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:35.511Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Business UAT role requiring professional services firm experience; matches skipped analyst postings. (\"5 years’ experience working at a professional services firm\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_prdKwb8GQw/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T6",
+   "T7",
+   "T12",
+   "T3",
+   "T8",
+   "A6",
+   "A7",
+   "A8",
+   "A2",
+   "P1",
+   "P11",
+   "P2",
+   "P10",
+   "F1",
+   "F6",
+   "F3"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Oversight of business readiness plans including training and production validation",
+    "MS Office and related products"
+   ]
+  }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://zealogicsllc.applytojob.com/apply/jobs/details/prdKwb8GQw",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061255.347799"
+ }
+}

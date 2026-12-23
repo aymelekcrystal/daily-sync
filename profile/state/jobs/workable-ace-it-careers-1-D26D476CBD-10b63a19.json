@@ -1,0 +1,203 @@
+{
+ "id": "workable:ace-it-careers-1:D26D476CBD",
+ "state": "posted",
+ "job": {
+  "id": "workable:ace-it-careers-1:D26D476CBD",
+  "ats": "workable",
+  "board": "workable/ace-it-careers-1",
+  "title": "QA Tester",
+  "company": "Ace IT Careers",
+  "location": "Raleigh, North Carolina",
+  "url": "https://apply.workable.com/j/D26D476CBD",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-17T03:30:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Raleigh area",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "## About the Opportunity\nAce IT Careers is recruiting for an entry-level Web Application QA Tester opportunity focused on validating the functionality, usability, and reliability of web applications.\nThis position is suited to individuals beginning their careers in software testing, including recent graduates and applicants with academic projects, internships, or introductory QA knowledge.\nPrevious professional QA employment is not required. Candidates should have an interest in understanding how web applications function, identifying software defects, and contributing to product quality.\n## Key Responsibilities\n• Perform functional testing of web applications.\n• Execute test scenarios for login pages, registration forms, navigation, and application features.\n• Identify, document, and report software defects.\n• Conduct basic browser compatibility and responsive-design testing.\n• Assist with regression and usability testing.\n• Prepare test cases based on application requirements.\n• Record testing outcomes and communicate issues clearly.\n• Collaborate with QA team members and developers.\n• Participate in Agile development and testing activities.\n• Verify resolved issues through repeat testing.\n## Application Information\nThere is no fee to apply for this position or participate in the recruitment and interview process.\nCandidates who may benefit from additional technical preparation can independently explore optional QA training and career-development services offered separately by Ace IT Careers.\nAny associated fees, services, payment terms, and refund conditions will be clearly explained before enrollment.\nParticipation in paid training is entirely optional, is not required for employment consideration, and does not guarantee interviews, job offers, or placement.\nRequirements\n• 0–1 year of professional software testing experience preferred.\n• No prior professional QA experience required.\n• Recent graduates and entry-level applicants are welcome.\n• Basic understanding of websites and web applications.\n• Familiarity with software testing concepts, SDLC, or STLC.\n• Ability to identify and clearly describe software issues.\n• Strong attention to detail and analytical thinking.\n• Good written and verbal communication skills.\n• Ability to work collaboratively in a remote team environment.\n• Currently residing in an approved U.S. hiring location.\n• Legally authorized to work in the United States, consistent with employer requirements.\n## Preferred but Not Mandatory\n• Academic or personal software testing projects.\n• Exposure to Jira or defect-tracking tools.\n• Familiarity with Chrome DevTools.\n• Basic understanding of HTML or CSS.\n• Exposure to SQL, Postman, or Selenium.\nBenefits\n• Health Care Plan (Medical, Dental & Vision)\n• Retirement Plan (401k, IRA)\n• Life Insurance (Basic, Voluntary & AD&D)\n• Paid Time Off (Vacation, Sick & Public Holidays)\n• Training & Development\n• Work From Home",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:21.470Z",
+   "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T21:23:55.436Z",
+   "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:40.788Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Web application functional QA testing; she applied to a similar Ace IT role.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_ace-it-careers-1_D26D476CBD/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T7",
+   "T6",
+   "T12",
+   "T3",
+   "T9",
+   "A6",
+   "A7",
+   "A2",
+   "A8",
+   "P2",
+   "P11",
+   "P10",
+   "P1",
+   "P4",
+   "F1",
+   "F6",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Familiarity with Chrome DevTools, HTML or CSS"
+   ]
+  }
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/ace-it-careers-1/j/D26D476CBD/apply/",
+  "fieldsHash": "2ee1f03eb346e901",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Headline",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Photo",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061260.469269"
+ }
+}
