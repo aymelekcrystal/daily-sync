@@ -43,6 +43,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:26.581Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:21:24.144Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "tailor": {
@@ -51,26 +56,32 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
    "N1",
    "T9",
-   "T1",
-   "T2",
-   "T3",
-   "T4",
+   "T7",
+   "T6",
+   "T5",
+   "T8",
    "A1",
-   "A2",
    "A3",
-   "A4",
+   "A7",
+   "A8",
+   "P1",
    "P3",
    "P5",
-   "P1",
-   "P2",
-   "F5",
-   "F6",
-   "F1"
-  ]
+   "P7",
+   "P10",
+   "F2",
+   "F1",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Selenium Grid and Maven"
+   ]
+  }
  },
  "form": {
   "ats": "manatal",

@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:26.446Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:21:09.538Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -60,25 +65,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
-   "T9",
    "T1",
-   "T4",
-   "T2",
+   "T5",
    "T3",
+   "T4",
+   "T6",
+   "T7",
    "A1",
    "A5",
-   "A2",
+   "A4",
    "A3",
-   "P3",
+   "A2",
    "P7",
-   "P1",
-   "P2",
-   "F5",
+   "P8",
+   "P3",
+   "P10",
    "F1",
-   "F2"
-  ]
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Coordinate QA activities across onshore and offshore teams",
+    "SAP Hybris / SAP Commerce Cloud and headless commerce"
+   ]
+  }
  },
  "form": {
   "ats": "jobvite",

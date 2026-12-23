@@ -60,6 +60,11 @@
    "state": "posted",
    "at": "2026-12-23T20:14:38.302Z",
    "note": "review updated"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:19:02.726Z",
+   "note": "resume rebuilt from her fixed resume, covers 64%"
   }
  ],
  "fit": {
@@ -74,26 +79,36 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
    "N1",
    "N5",
    "N6",
    "T1",
+   "T3",
    "T4",
-   "T9",
    "A1",
-   "A5",
+   "A4",
    "A2",
    "A3",
-   "P3",
+   "A6",
+   "P8",
+   "P9",
    "P6",
    "P7",
-   "P1",
+   "F5",
    "F3",
-   "F4",
-   "F5"
-  ]
+   "F4"
+  ],
+  "coverage": {
+   "pct": 64,
+   "missing": [
+    "Root cause analysis of intermittent failures",
+    "Mentor junior to mid level SDETs",
+    "Docker, Kubernetes and cloud environments (AWS)",
+    "Debugging with observability tools (ELK, Datadog, Splunk) and network protocols",
+    "OWASP Top 10 and automated security scanning (SAST/DAST)"
+   ]
+  }
  },
  "form": {
   "ats": "ashby",

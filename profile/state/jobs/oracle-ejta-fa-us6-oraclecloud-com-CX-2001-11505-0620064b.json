@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-23T20:14:56.322Z",
    "note": "review updated"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:21:34.521Z",
+   "note": "resume rebuilt from her fixed resume, covers 91%"
   }
  ],
  "tailor": {
@@ -83,26 +88,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
    "N2",
    "N3",
-   "T9",
    "T1",
-   "T2",
    "T3",
+   "T4",
+   "T12",
    "A1",
-   "A5",
-   "A2",
+   "A4",
    "A3",
-   "P1",
-   "P3",
+   "A5",
+   "A7",
    "P7",
+   "P1",
+   "P10",
+   "P3",
    "P2",
-   "F5",
-   "F6",
-   "F1"
-  ]
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 91,
+   "missing": [
+    "C#"
+   ]
+  }
  },
  "form": {
   "ats": "oracle",

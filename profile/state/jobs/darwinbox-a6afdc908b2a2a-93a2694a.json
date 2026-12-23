@@ -60,6 +60,11 @@
    "state": "posted",
    "at": "2026-12-23T20:14:42.188Z",
    "note": "review updated"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:19:42.089Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -74,26 +79,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
    "N1",
-   "T9",
    "T1",
-   "T4",
    "T3",
+   "T4",
    "T11",
+   "T6",
    "A1",
-   "A5",
+   "A4",
    "A2",
    "A3",
-   "P6",
-   "P5",
+   "A6",
    "P1",
-   "P3",
-   "F5",
+   "P2",
+   "P5",
+   "P7",
+   "P9",
+   "F1",
    "F3",
-   "F4"
-  ]
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Monitoring platforms such as Splunk"
+   ]
+  }
  },
  "form": {
   "ats": "darwinbox",

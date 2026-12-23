@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:25.556Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:19:33.113Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -59,25 +64,34 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
    "T1",
-   "T4",
-   "T9",
    "T11",
-   "T2",
+   "T5",
+   "T4",
+   "T3",
+   "T12",
    "A5",
    "A1",
-   "A2",
    "A3",
-   "P6",
+   "A4",
+   "A8",
    "P7",
-   "P1",
-   "P2",
+   "P4",
+   "P3",
+   "P6",
+   "P10",
    "F1",
-   "F2",
-   "F3"
-  ]
+   "F5",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Maintain backup and recovery procedures",
+    "Evaluate and review code for standards and structure"
+   ]
+  }
  },
  "form": {
   "ats": "careerplug",

@@ -58,6 +58,11 @@
    "state": "posted",
    "at": "2026-12-23T20:14:59.727Z",
    "note": "review updated"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:21:54.290Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "tailor": {
@@ -66,26 +71,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
    "N6",
    "T1",
-   "T2",
-   "T9",
-   "T11",
+   "T5",
    "T3",
+   "T6",
+   "T7",
    "A5",
    "A6",
-   "A1",
+   "A4",
    "A2",
-   "P1",
-   "P6",
+   "A3",
    "P7",
-   "P2",
-   "F1",
-   "F2",
-   "F3"
-  ]
+   "P1",
+   "P10",
+   "P8",
+   "P6",
+   "F6",
+   "F3",
+   "F1"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "Identify, triage and resolve customer issues with support and on-call engineers"
+   ]
+  }
  },
  "form": {
   "ats": "rippling",

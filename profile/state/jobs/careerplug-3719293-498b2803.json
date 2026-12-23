@@ -86,6 +86,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:25.503Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:19:21.154Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "tailor": {
@@ -94,25 +99,34 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "noModel": true,
   "picks": [
-   "T9",
-   "T10",
    "T1",
    "T3",
+   "T7",
+   "T6",
    "T4",
-   "A1",
+   "T5",
    "A5",
-   "A2",
+   "A4",
+   "A6",
    "A3",
-   "P7",
+   "A8",
+   "P2",
    "P1",
-   "P3",
-   "P9",
+   "P10",
+   "P7",
+   "P4",
+   "F1",
    "F2",
-   "F3",
-   "F4"
-  ]
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Validate accessibility against Section 508 and WCAG standards",
+    "Basic HTML, CSS and browser developer tools"
+   ]
+  }
  },
  "form": {
   "ats": "careerplug",
