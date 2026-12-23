@@ -1,6 +1,6 @@
 {
  "id": "workable:adept-consulting-services-inc:72B038A494",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:adept-consulting-services-inc:72B038A494",
   "ats": "workable",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:59:35.673Z",
+   "note": "fixed resume, 1 model call, covers 85%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Hands-on software test automation lead role; remote now, PA office relocation acceptable.",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_adept-consulting-services-inc_72B038A494/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T4",
+   "T12",
+   "T7",
+   "T6",
+   "T8",
+   "A1",
+   "A3",
+   "A7",
+   "A8",
+   "A4",
+   "P1",
+   "P3",
+   "P9",
+   "P10",
+   "F2",
+   "F6",
+   "F1"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Security testing",
+    "Track quality metrics and analyze defect trends to improve coverage and release readiness"
+   ]
+  }
  }
 }

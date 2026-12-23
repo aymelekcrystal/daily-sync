@@ -1,6 +1,6 @@
 {
  "id": "phenom:2030612",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:2030612",
   "ats": "phenom",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:59:38.452Z",
+   "note": "fixed resume, 1 model call, covers 92%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Software QA automation in NC; 8 years fits her 7+",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_2030612/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N7",
+   "T10",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A3",
+   "A6",
+   "A8",
+   "P9",
+   "P1",
+   "P7",
+   "P8",
+   "P10",
+   "F5",
+   "F6",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "Mentor junior team members"
+   ]
+  }
  }
 }

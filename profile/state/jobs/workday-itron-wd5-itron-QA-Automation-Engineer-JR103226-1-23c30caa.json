@@ -1,6 +1,6 @@
 {
  "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:59:31.337Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Software QA automation with TypeScript, API, mobile; fits her skills.",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_itron_wd5_itron_QA-Automation-Engineer_JR103226-1/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T5",
+   "T3",
+   "T4",
+   "T7",
+   "T6",
+   "A1",
+   "A4",
+   "A2",
+   "A6",
+   "A8",
+   "P7",
+   "P1",
+   "P8",
+   "P11",
+   "P10",
+   "F3",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Testing GIS based applications and geospatial data validation"
+   ]
+  }
  }
 }

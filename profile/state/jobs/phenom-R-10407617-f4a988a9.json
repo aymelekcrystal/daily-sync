@@ -1,6 +1,6 @@
 {
  "id": "phenom:R-10407617",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:R-10407617",
   "ats": "phenom",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:59:38.083Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,37 @@
   "why": "Software SDET role, 4+ years, on-site in Georgia is acceptable.",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_R-10407617/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N2",
+   "N3",
+   "N7",
+   "T1",
+   "T3",
+   "T4",
+   "A5",
+   "A1",
+   "A4",
+   "A3",
+   "P7",
+   "P8",
+   "P10",
+   "P1",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Migrate Selenium or other legacy automation scripts to Playwright"
+   ]
+  }
  }
 }
