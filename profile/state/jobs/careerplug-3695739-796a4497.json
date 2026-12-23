@@ -38,17 +38,38 @@
   {
    "state": "posted",
    "at": "2026-12-13T20:32:38.307Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.493Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/careerplug_3695739/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Evaluate a generative AI assistant that summarizes patient i...\" replace this bullet with one that shows a key posting requirement not covered yet: Functional and regression testing (key words, natural wording allowed: end-to-end testing, regression scenarios), described as real QA work in your own words",
-   "summary copies words from the posting (\"years of experience in quality assurance\"), say it in her own words",
-   "must haves not in Teladoc/Allstate bullets: GitHub Actions",
-   "posting items not shown: Functional and regression testing"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N2",
+   "N4",
+   "T9",
+   "T1",
+   "T3",
+   "A1",
+   "A4",
+   "A5",
+   "A2",
+   "P6",
+   "P4",
+   "P5",
+   "P1",
+   "F5",
+   "F3",
+   "F4"
   ]
  },
  "form": {

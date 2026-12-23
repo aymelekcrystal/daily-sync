@@ -38,13 +38,39 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:05.883Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.815Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/pinpoint_coforma_510809/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
   "checksPassed": true,
-  "problems": []
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N6",
+   "T1",
+   "T4",
+   "T9",
+   "T2",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P6",
+   "P4",
+   "P5",
+   "P7",
+   "F3",
+   "F5",
+   "F6"
+  ]
  },
  "form": {
   "ats": "pinpoint",

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T14:29:47.599Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.446Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -52,12 +57,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/jobvite_isoftstone_oFu8AfwB/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Evaluated claims assistant model outputs against expected an...\" does not relate to the posting",
-   "Allstate: \"Tested a policy document assistant built on retrieval augmen...\" repeats the phrase \"prompt injection and\"; does not relate to the posting",
-   "summary has 4 sentences, needs exactly 3",
-   "summary copies words from the posting (\"sr ai first test engineer qa lead with\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T1",
+   "T4",
+   "T2",
+   "T3",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P3",
+   "P7",
+   "P1",
+   "P2",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

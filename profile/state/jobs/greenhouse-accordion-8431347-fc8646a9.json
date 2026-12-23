@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T11:37:40.998Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.679Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_accordion_8431347/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Pendo: \"Developed Playwright tests in TypeScript for UI tests and AP...\" \"github\" already appears in two other bullets",
-   "Allstate: \"Wrote regression tests that replay prompt and modeled change...\" replace this bullet with one that shows a key posting requirement not covered yet: Testing for trust (key words, natural wording allowed: testing for trust, plausible-but-wrong answer), described as real QA work in your own words",
-   "posting items not shown: Testing for trust"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N3",
+   "N4",
+   "T1",
+   "T2",
+   "T4",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P1",
+   "P2",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

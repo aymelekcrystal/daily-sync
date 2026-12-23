@@ -38,16 +38,38 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:36.783Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.417Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/ashby_vultr_b86215dc-54b8-4917-8b8c-3c09343dd4c5/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Test an AI symptom checker by writing cases for prompts and ...\" does not relate to the posting",
-   "Allstate: \"Developed reusable Playwright scripts for quote and renewal ...\" does not relate to the posting",
-   "Allstate: \"Validated quote and policy services running on cloud infrast...\" does not relate to the posting"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N6",
+   "T9",
+   "T1",
+   "T11",
+   "T2",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P3",
+   "P6",
+   "P7",
+   "P1",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

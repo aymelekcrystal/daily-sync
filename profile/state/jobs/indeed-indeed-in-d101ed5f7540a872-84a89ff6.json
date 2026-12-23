@@ -40,20 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-10T15:55:42.862Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.263Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-d101ed5f7540a872/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Plan test coverage by risk for every telehealth release, sel...\" does not relate to the posting",
-   "Allstate: \"Wrote scenario outlines from policy and claims requirements ...\" repeats the phrase \"policy and claims\"",
-   "Pendo: \"Tested each new build with exploratory testing on iOS and An...\" repeats the phrase \"ios and android\"",
-   "Pendo: \"Logged defects with exact repro paths, screen recordings, se...\" repeats the phrase \"and environment details\"",
-   "Pendo: \"Executed regression testing across Chromium, Firefox and Web...\" repeats the phrase \"before each release\"",
-   "Affirm: \"Reviewed Postman API responses against expected application ...\" repeats the phrase \"on each build\"",
-   "Teladoc: \"Mentor QA engineers on automation design, debugging techniqu...\" the posting asks for HIPAA: rewrite this Teladoc bullet as a real QA task with HIPAA and protected health information (PHI), for example masked patient test data or access control checks; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N6",
+   "T2",
+   "T3",
+   "T1",
+   "T4",
+   "T5",
+   "A6",
+   "A1",
+   "A2",
+   "A3",
+   "P1",
+   "P7",
+   "P2",
+   "P3",
+   "F2",
+   "F4",
+   "F1"
   ]
  },
  "form": {

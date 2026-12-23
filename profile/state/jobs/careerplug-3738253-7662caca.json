@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-18T14:25:44.496Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.556Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/careerplug_3738253/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Pendo: \"Developed JavaScript tests in Playwright for analytics dashb...\" \"playwright\" already appears in two other bullets; \"javascript\" already appears in two other bullets"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T4",
+   "T9",
+   "T11",
+   "T2",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P1",
+   "P2",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

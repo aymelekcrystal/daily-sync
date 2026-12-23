@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T14:27:14.839Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.282Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_huntington_wd12_hnbcareers_Automation-Developer-Analyst-Sr_R0078114/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Evaluate responses from an LLM based symptom intake assistan...\" replace this bullet with one that shows a key posting requirement not covered yet: Test report automation (key words, natural wording allowed: Test report automation), described as real QA work in your own words",
-   "summary does not reflect what the posting asks for, bring in: test automation, functional testing, performance testing, test setup",
-   "posting items not shown: Test report automation"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N6",
+   "N7",
+   "T9",
+   "T1",
+   "T4",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P5",
+   "P6",
+   "P7",
+   "P3",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

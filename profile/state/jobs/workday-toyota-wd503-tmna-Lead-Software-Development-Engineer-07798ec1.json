@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T14:29:49.484Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.468Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,10 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_toyota_wd503_tmna_Lead-Software-Development-Engineer-in-Test--SDET-_10339742-1/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "summary copies words from the posting (\"lead software development engineer in test\"), say it in her own words",
-   "must have tools not in a Pendo bullet: GitHub Copilot, Claude Code"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N2",
+   "N3",
+   "T9",
+   "T1",
+   "T10",
+   "A1",
+   "A4",
+   "A5",
+   "A2",
+   "P6",
+   "P5",
+   "P7",
+   "P8",
+   "F5",
+   "F2",
+   "F1"
   ]
  },
  "form": {

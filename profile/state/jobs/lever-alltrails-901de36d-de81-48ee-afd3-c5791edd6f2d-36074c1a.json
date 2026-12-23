@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-22T02:25:38.782Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.460Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,10 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/lever_alltrails_901de36d-de81-48ee-afd3-c5791edd6f2d/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Wrote prompt checks for an AI assistant used in claims intak...\" does not relate to the posting",
-   "summary copies words from the posting (\"and exploratory testing based on risk\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N5",
+   "T4",
+   "T9",
+   "T11",
+   "T1",
+   "A1",
+   "A6",
+   "A2",
+   "A3",
+   "P6",
+   "P4",
+   "P5",
+   "P1",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

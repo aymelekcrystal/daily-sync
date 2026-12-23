@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:05.403Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.755Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,13 +56,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/phenom_10166669/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Write AI usage standards for the team covering where GitHub ...\" does not relate to the posting",
-   "Allstate: \"Built reusable Playwright test scripts with shared fixtures ...\" replace this bullet with one that shows a key posting requirement not covered yet: Test automation frameworks (key words, natural wording allowed: framework build & maintenance), described as real QA work in your own words",
-   "Allstate: \"Partnered with test engineers and developers in Jira on spri...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary copies words from the posting (\"7 years of experience in software quality engineering\"), say it in her own words",
-   "posting items not shown: Test automation frameworks"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N5",
+   "N7",
+   "T9",
+   "T3",
+   "T4",
+   "T1",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P5",
+   "P1",
+   "P3",
+   "P4",
+   "F5",
+   "F4",
+   "F6"
   ]
  },
  "form": {

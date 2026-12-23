@@ -39,16 +39,38 @@
   {
    "state": "posted",
    "at": "2026-12-13T15:05:36.418Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.361Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/ashby_trust-wallet_7891e33d-fd9b-4caf-8bb2-442dd4fc4466/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Write Claude Code skills and contribution guidelines that on...\" copies words from the posting (\"claude code skills and contribution guidelines\"), describe the same work in your own words; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "Allstate: \"Developed reusable Playwright scripts for frequently execute...\" does not relate to the posting",
-   "summary uses a filler phrase (\"automation frameworks\"), name the practice itself"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N3",
+   "N5",
+   "N6",
+   "T1",
+   "T2",
+   "T4",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P7",
+   "P1",
+   "P2",
+   "F2",
+   "F1",
+   "F3"
   ]
  },
  "form": {

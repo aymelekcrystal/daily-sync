@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-18T14:25:46.430Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.831Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,10 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/recruitee_hudsonmanpower_2840427/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Prioritized regression suites by business risk and planned t...\" repeats the phrase \"for each release\"; replace this bullet with one that shows a key posting requirement not covered yet: Test planning and estimation (key words, natural wording allowed: QA test plan development), described as real QA work in your own words",
-   "posting items not shown: Test planning and estimation"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T4",
+   "T1",
+   "T2",
+   "T3",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "F5",
+   "F1",
+   "F3"
   ]
  },
  "form": {

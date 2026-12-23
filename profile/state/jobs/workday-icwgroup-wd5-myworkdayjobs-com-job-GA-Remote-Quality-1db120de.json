@@ -40,15 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-13T03:05:46.448Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.302Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_icwgroup_wd5_myworkdayjobs_com_job_GA---Remote_Quality-Engineer-II_JR101634/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Pendo: \"Implemented Playwright suites in TypeScript and JavaScript f...\" \"playwright\" already appears in two other bullets",
-   "Allstate: \"Integrated smoke and regression tests into CI/CD pipelines, ...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N6",
+   "T9",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A5",
+   "A6",
+   "P6",
+   "P3",
+   "P4",
+   "P5",
+   "F5",
+   "F3",
+   "F4"
   ]
  },
  "form": {

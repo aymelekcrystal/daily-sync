@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T14:27:07.513Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.596Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,11 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/oracle_ebxr_fa_us2_oraclecloud_com_CX_1_215055/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Validate REST API responses, UI workflows and cross system b...\" opens with \"validate\" like another bullet in the same job; repeats the phrase \"intake and billing\"; Teladoc needs 1 bullet about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary does not reflect what the posting asks for, bring in: SQL, backend and database testing, SQL-based data validation, test automation",
-   "summary copies words from the posting (\"software development engineer in test\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T4",
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "A1",
+   "A6",
+   "A2",
+   "A3",
+   "P1",
+   "P4",
+   "P5",
+   "P6",
+   "F1",
+   "F3",
+   "F5"
   ]
  },
  "form": {

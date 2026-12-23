@@ -39,16 +39,38 @@
   {
    "state": "posted",
    "at": "2026-12-14T02:27:50.440Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.535Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/zoho_recruit_703510000010733001/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Partner with developers, product and design to shift testing...\" copies words from the posting (\"with developers product and design\"), describe the same work in your own words",
-   "Allstate: \"Drafted page object methods and API test code with GitHub Co...\" does not relate to the posting",
-   "summary has 27 words, needs 45 to 65"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N3",
+   "N5",
+   "T9",
+   "T1",
+   "T2",
+   "T3",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P5",
+   "P1",
+   "P4",
+   "P6",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

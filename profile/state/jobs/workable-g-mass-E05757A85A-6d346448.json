@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T14:29:49.093Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.023Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -52,7 +57,28 @@
   "pdfPath": "profile/state/pdf/workable_g-mass_E05757A85A/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
   "checksPassed": true,
-  "problems": []
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N4",
+   "N7",
+   "T1",
+   "T4",
+   "T9",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P1",
+   "P2",
+   "F3",
+   "F1",
+   "F2"
+  ]
  },
  "form": {
   "ats": "workable",

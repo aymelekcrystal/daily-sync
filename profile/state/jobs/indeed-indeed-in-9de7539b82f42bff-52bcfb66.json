@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T14:29:46.871Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.221Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -52,10 +57,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/indeed_indeed_in-9de7539b82f42bff/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Design the QA strategy for patient and clinician workflows a...\" copies words from the posting (\"build qa processes from the ground up\"), describe the same work in your own words",
-   "summary repeats the verb \"tests\""
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N7",
+   "T9",
+   "T1",
+   "T4",
+   "T2",
+   "T3",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P7",
+   "P3",
+   "P1",
+   "P2",
+   "F2",
+   "F5",
+   "F1"
   ]
  },
  "form": {

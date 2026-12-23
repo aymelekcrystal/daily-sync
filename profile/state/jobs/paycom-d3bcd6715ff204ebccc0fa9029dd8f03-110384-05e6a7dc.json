@@ -53,14 +53,37 @@
    "state": "posted",
    "at": "2026-12-12T02:53:30.036Z",
    "note": "review updated"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.719Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/paycom_d3bcd6715ff204ebccc0fa9029dd8f03_110384/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Affirm: \"Built UI automation by converting stable manual scenarios fo...\" repeats the phrase \"and tested data\""
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

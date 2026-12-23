@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-17T02:27:04.107Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.483Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -52,11 +57,28 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/lever_court-avenue_6af6f55f-2d92-4bb8-9de8-85c6468822aa/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Tested CMS driven sites for insurance products, covering con...\" does not relate to the posting",
-   "Pendo: \"Built analytics dashboard tests by prompting Claude Code and...\" \"playwright\" already appears in two other bullets; repeats the phrase \"for shallow assertions\"",
-   "summary does not reflect what the posting asks for, bring in: accessibility testing, regression suites, suites running in CI, test strategy"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N2",
+   "N3",
+   "T1",
+   "T2",
+   "T9",
+   "T11",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P1",
+   "P2",
+   "F2",
+   "F1",
+   "F3"
   ]
  },
  "form": {

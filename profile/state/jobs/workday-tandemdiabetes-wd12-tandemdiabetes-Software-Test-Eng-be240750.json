@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T14:27:15.360Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.435Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workday_tandemdiabetes_wd12_tandemdiabetes_Software-Test-Engineer-I--Systems-Test-_JR101675-1/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "summary reads like a cover letter (\"I\")"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T9",
+   "T1",
+   "T4",
+   "T11",
+   "T2",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P6",
+   "P3",
+   "P5",
+   "P1",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-15T11:37:43.373Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.718Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_clinicalarchitecture_5321504007/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Run exploratory and regression passes on new video visit fea...\" glues a test type onto a tool name (\"JMeter load tests\"), say what was tested instead"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T3",
+   "T1",
+   "T2",
+   "T4",
+   "T5",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "F3",
+   "F4",
+   "F1"
   ]
  },
  "form": {

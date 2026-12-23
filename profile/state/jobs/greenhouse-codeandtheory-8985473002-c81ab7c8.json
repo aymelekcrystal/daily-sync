@@ -40,14 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-14T20:28:25.441Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.749Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/greenhouse_codeandtheory_8985473002/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Allstate: \"Tested quote and claims pages for WCAG accessibility standar...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N3",
+   "N6",
+   "T1",
+   "T4",
+   "T2",
+   "T9",
+   "A5",
+   "A1",
+   "A2",
+   "A3",
+   "P6",
+   "P7",
+   "P9",
+   "P1",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

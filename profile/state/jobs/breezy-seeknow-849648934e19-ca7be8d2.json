@@ -40,18 +40,38 @@
   {
    "state": "posted",
    "at": "2026-12-12T09:14:24.834Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.447Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/breezy_seeknow_849648934e19/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Define a risk based test strategy for each telehealth releas...\" copies words from the posting (\"a risk based test strategy\"), describe the same work in your own words",
-   "Teladoc: \"Automate seeded test data and fixtures for telehealth test r...\" repeats the phrase \"ai coding agents\"",
-   "Allstate: \"Enhanced a shared Selenium and Java framework with reusable ...\" repeats the phrase \"ci cd pipelines\"; Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary repeats the verb \"tests\"",
-   "summary copies words from the posting (\"software development engineer in test\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N2",
+   "N3",
+   "N4",
+   "T2",
+   "T4",
+   "T1",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "F1",
+   "F2",
+   "F3"
   ]
  },
  "form": {

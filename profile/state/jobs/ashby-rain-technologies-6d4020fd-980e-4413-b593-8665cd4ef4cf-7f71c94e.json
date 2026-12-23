@@ -55,21 +55,38 @@
    "state": "posted",
    "at": "2026-12-12T02:53:22.773Z",
    "note": "review updated"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:25.347Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/ashby_rain-technologies_6d4020fd-980e-4413-b593-8665cd4ef4cf/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Own manual and automate testing for each release, from requi...\" repeats the phrase \"manual and automate\"; replace this bullet with one that shows a key posting requirement not covered yet: Manual and automated testing (key words, natural wording allowed: manual and automated testing), described as real QA work in your own words; Teladoc needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "Pendo: \"Designed Playwright UI suites in Python for product analytic...\" \"playwright\" already appears in two other bullets; repeats the phrase \"using page object\"; \"docker\" already appears in Teladoc, rewrite this bullet without it",
-   "Pendo: \"Implemented Selenium Grid and TestNG suites for critical use...\" repeats the phrase \"linux and unix\"",
-   "Pendo: \"Integrated browser regression tests with the existing CI/CD ...\" repeats the phrase \"ci cd pipelines\"",
-   "Allstate: \"Decided which policy workflows to automate first by ranking ...\" Allstate needs 2 or 3 bullets about a real AI testing or AI assisted QA task, rewrite this one as such",
-   "summary repeats the verb \"tests\"",
-   "summary copies words from the posting (\"automated tests into ci cd pipelines and\"), say it in her own words",
-   "posting items not shown: Manual and automated testing"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "N1",
+   "N5",
+   "N7",
+   "T9",
+   "T1",
+   "T4",
+   "A1",
+   "A5",
+   "A2",
+   "A3",
+   "P5",
+   "P7",
+   "P3",
+   "P1",
+   "F5",
+   "F1",
+   "F2"
   ]
  },
  "form": {

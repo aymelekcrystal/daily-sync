@@ -38,15 +38,37 @@
   {
    "state": "posted",
    "at": "2026-12-14T08:30:06.592Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:26.805Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "tailor": {
   "pdfPath": "profile/state/pdf/pinpoint_newfireglobal_606794/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "Teladoc: \"Write and peer review complex SQL queries inside automated r...\" copies words from the posting (\"and peer review complex sql queries\"), describe the same work in your own words",
-   "summary does not reflect what the posting asks for, bring in: SQL, test cases, Data Validation, Root Cause Analysis"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "F3",
+   "F1",
+   "F2"
   ]
  },
  "form": {

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-21T14:22:05.673Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T19:56:27.063Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -51,9 +56,27 @@
  "tailor": {
   "pdfPath": "profile/state/pdf/workable_tomorrow-hire_E2B386DEAA/Crystal_Aymelek_Resume.pdf",
   "fastPath": false,
-  "checksPassed": false,
-  "problems": [
-   "summary copies words from the posting (\"software tester qa analyst 3\"), say it in her own words"
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "noModel": true,
+  "picks": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "P1",
+   "P7",
+   "P2",
+   "P3",
+   "F2",
+   "F1",
+   "F3"
   ]
  },
  "form": {
