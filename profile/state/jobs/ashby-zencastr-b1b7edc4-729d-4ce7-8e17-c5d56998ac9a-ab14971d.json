@@ -1,6 +1,6 @@
 {
  "id": "ashby:zencastr:b1b7edc4-729d-4ce7-8e17-c5d56998ac9a",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:zencastr:b1b7edc4-729d-4ce7-8e17-c5d56998ac9a",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:51:23.067Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:51:48.667Z",
+   "note": "4 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,68 @@
     "Browser dev tools, network inspection and reading logs"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/zencastr/b1b7edc4-729d-4ce7-8e17-c5d56998ac9a/application",
+  "fieldsHash": "7619e7282703ca18",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
  }
 }

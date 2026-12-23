@@ -1,6 +1,6 @@
 {
  "id": "gusto:5888f725-5821-423a-bc9b-27fd388d76f3",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "gusto:5888f725-5821-423a-bc9b-27fd388d76f3",
   "ats": "gusto",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:51:26.967Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:51:48.667Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "mentor junior QA engineers"
    ]
   }
+ },
+ "form": {
+  "ats": "gusto",
+  "url": "https://jobs.gusto.com/postings/proscore-technologies-llc-senior-qa-engineer-5888f725-5821-423a-bc9b-27fd388d76f3",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

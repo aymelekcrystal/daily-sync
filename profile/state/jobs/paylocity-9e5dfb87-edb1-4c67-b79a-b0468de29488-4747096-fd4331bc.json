@@ -1,6 +1,6 @@
 {
  "id": "paylocity:9e5dfb87-edb1-4c67-b79a-b0468de29488:4747096",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:9e5dfb87-edb1-4c67-b79a-b0468de29488:4747096",
   "ats": "paylocity",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:51:45.200Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:51:48.667Z",
+   "note": "34 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,519 @@
     "Hardware-dependent testing"
    ]
   }
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4747096",
+  "fieldsHash": "e21ff2901f342e09",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload your resume and we'll automatically fill out your application",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f1",
+    "label": "Resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Middle Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Preferred First Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Email Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Mobile Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Have you applied for a job with us before?",
+    "type": "select",
+    "required": false,
+    "options": []
+   },
+   {
+    "key": "f9",
+    "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f10",
+    "label": "Country",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Address Line 1",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f12",
+    "label": "Address Line 2(optional) - Address line 2",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "County",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "Zip Code - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Desired Salary Type",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f18",
+    "label": "Salary Range",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "to",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f20",
+    "label": "Referred by",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f21",
+    "label": "Have you worked with us before?",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f22",
+    "label": "Upload Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f23",
+    "label": "Company Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f24",
+    "label": "Position",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f25",
+    "label": "Responsibilities",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f26",
+    "label": "Country",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f27",
+    "label": "Address Line 1",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f28",
+    "label": "Address Line 2(optional) - Address line 2",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f29",
+    "label": "City",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f30",
+    "label": "County",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f31",
+    "label": "State",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f32",
+    "label": "Zip Code - ZIP",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f33",
+    "label": "Start Date",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f34",
+    "label": "End Date",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f35",
+    "label": "Reason for Leaving",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f36",
+    "label": "Fill out application with my resume",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f37",
+    "label": "How did you hear about us?(optional)",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Online Job Board",
+     "Company Website",
+     "Friend or Family Member",
+     "Current Employee",
+     "Other"
+    ]
+   },
+   {
+    "key": "f42",
+    "label": "Currently Working Here",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload your resume and we'll automatically fill out your application",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "file",
+    "label": "Resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Preferred First Name",
+    "required": false,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "Mobile Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Country",
+    "required": true,
+    "answer": "United States",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Address Line 1",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "County",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "State",
+    "required": true,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "Zip Code - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Desired Salary Type",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Salary Range",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Have you worked with us before?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "text",
+    "label": "Company Name",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "text",
+    "label": "Country",
+    "required": true,
+    "answer": "United States",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 20,
+    "type": "select",
+    "label": "Address Line 1",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 21,
+    "type": "text",
+    "label": "City",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 22,
+    "type": "text",
+    "label": "County",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "State",
+    "required": true,
+    "answer": "NC",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 24,
+    "type": "text",
+    "label": "Zip Code - ZIP",
+    "required": true,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 25,
+    "type": "text",
+    "label": "Start Date",
+    "required": false,
+    "answer": "Within 2 weeks",
+    "standard": false
+   },
+   {
+    "n": 26,
+    "type": "checkbox",
+    "label": "Fill out application with my resume",
+    "required": false,
+    "need": "resume as text"
+   },
+   {
+    "n": 27,
+    "type": "text",
+    "label": "Position",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 28,
+    "type": "text",
+    "label": "Start Date - MM/DD/YYYY",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 29,
+    "type": "text",
+    "label": "End Date - MM/DD/YYYY",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 30,
+    "type": "text",
+    "label": "Country - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 31,
+    "type": "text",
+    "label": "City - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 32,
+    "type": "text",
+    "label": "County - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 33,
+    "type": "text",
+    "label": "State - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 34,
+    "type": "text",
+    "label": "Zip Code - Address line 2",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:equilend:5310814007",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "greenhouse:equilend:5310814007",
   "ats": "greenhouse",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:51:21.464Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:51:48.667Z",
+   "note": "17 questions"
   }
  ],
  "fit": {
@@ -70,5 +75,275 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "greenhouse",
+  "url": "https://equilend.com/careers/current-vacancies/senior-quality-engineer-5310814007?gh_jid=5310814007",
+  "fieldsHash": "ed5edd75e490be91",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "CV / Resume (PDF, Doc, DocX)",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Or paste your CV / resume",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Cover letter (optional)",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Or paste your cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Do you have experience using AI in the entire Software testing lifecycle from test case creation, automation to triaging.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "What is your experience level with Selenium, Playwright or similar automation tools?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I have demonstrable experience in these or similar tools",
+     "I have used these in the past, but not extensively",
+     "I have not worked with these tools in the past"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "What is your current location?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Which town or city are your currently based in?",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "We have a hybrid work policy of 100 remote days per annum. Are you able to work in our New York office each week?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes I can work in your office based on your hybrid policy",
+     "No I am not able to work from your office based on your hybrid policy",
+     "Yes I can work from the office based on your hybrid policy but I will relocate to do so"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Please share you future base compensation expectations",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Are you legally authorized or have a valid work permit, to be employed in the country for which you are applying?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Do you now, or will you in the future, require sponsorship for employment visa status in the country for which you are applying?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "I confirm that all information provided in my resume, including job titles, employment dates, and qualifications, is accurate and truthful. I understand that this information will be subject to verification during the onboarding background check process and that any discrepancies may affect my employment.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "I confirm"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Your email address",
+    "type": "email",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "CV / Resume (PDF, Doc, DocX)",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "textarea",
+    "label": "Or paste your CV / resume",
+    "required": false,
+    "need": "resume as text"
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Cover letter (optional)",
+    "required": true,
+    "answer": "cover letter written for this job (PDF in the thread): The Senior Quality Engineer (SDET) role at Equilend stands out because it is automation-first and tied to a platform that financial institutions depend on to tr...",
+    "drafted": true
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Do you have experience using AI in the entire Software testing lifecycle from test case creation, automation to triaging.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "What is your experience level with Selenium, Playwright or similar automation tools?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "What is your current location?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Which town or city are your currently based in?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "We have a hybrid work policy of 100 remote days per annum. Are you able to work in our New York office each week?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Please share you future base compensation expectations",
+    "required": true,
+    "answer": "$105,000",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Are you legally authorized or have a valid work permit, to be employed in the country for which you are applying?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Do you now, or will you in the future, require sponsorship for employment visa status in the country for which you are applying?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "I confirm that all information provided in my resume, including job titles, employment dates, and qualifications, is accurate and truthful. I understand that this information will be subject to verification during the onboarding background check process and that any discrepancies may affect my employment.",
+    "required": true,
+    "need": "resume as text"
+   },
+   {
+    "n": 17,
+    "type": "email",
+    "label": "Your email address",
+    "required": true,
+    "need": "new question"
+   }
+  ],
+  "coverPath": "profile/state/pdf/greenhouse_equilend_5310814007/Crystal_Aymelek_Equilend_Cover_Letter.pdf"
  }
 }

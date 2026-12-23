@@ -1,6 +1,6 @@
 {
  "id": "paylocity:d1a89910-aab3-4f21-b36a-410519b7eaef:4749257",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "paylocity:d1a89910-aab3-4f21-b36a-410519b7eaef:4749257",
   "ats": "paylocity",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:51:47.068Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:51:48.667Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Verify software compliance with security and regulatory requirements, including HIPAA"
    ]
   }
+ },
+ "form": {
+  "ats": "paylocity",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

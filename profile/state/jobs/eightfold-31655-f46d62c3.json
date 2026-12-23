@@ -1,6 +1,6 @@
 {
  "id": "eightfold:31655",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "eightfold:31655",
   "ats": "eightfold",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:51:24.993Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:51:48.667Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "Metrics development and analysis"
    ]
   }
+ },
+ "form": {
+  "ats": "eightfold",
+  "url": "https://lockheedmartin.eightfold.ai/careers/job/996478601004",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }
