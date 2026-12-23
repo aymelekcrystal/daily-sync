@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:prevail:5518922008",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:prevail:5518922008",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:51:27.802Z",
+   "note": "fixed resume, 1 model call, covers 86%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "US remote software QA automation, web and API",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_prevail_5518922008/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N7",
+   "T1",
+   "T3",
+   "T4",
+   "T5",
+   "A6",
+   "A7",
+   "A3",
+   "A4",
+   "A8",
+   "P1",
+   "P7",
+   "P9",
+   "P10",
+   "P2",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Test real-time audio/video functionality (WebRTC) across browsers, devices, and network conditions",
+    "Own the bug bounty and penetration testing programs"
+   ]
+  }
  }
 }

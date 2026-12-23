@@ -1,6 +1,6 @@
 {
  "id": "ashby:zencastr:b1b7edc4-729d-4ce7-8e17-c5d56998ac9a",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:zencastr:b1b7edc4-729d-4ce7-8e17-c5d56998ac9a",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:51:23.067Z",
+   "note": "fixed resume, 1 model call, covers 86%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Web/mobile QA automation; North Carolina is in the allowed states.",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_zencastr_b1b7edc4-729d-4ce7-8e17-c5d56998ac9a/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N5",
+   "N6",
+   "T1",
+   "T3",
+   "T5",
+   "T6",
+   "A6",
+   "A5",
+   "A3",
+   "A4",
+   "A8",
+   "P10",
+   "P2",
+   "P11",
+   "P7",
+   "P1",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Work with Support to reproduce customer-reported issues and verify fixes",
+    "Browser dev tools, network inspection and reading logs"
+   ]
+  }
  }
 }

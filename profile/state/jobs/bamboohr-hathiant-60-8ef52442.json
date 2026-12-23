@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:hathiant:60",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "bamboohr:hathiant:60",
   "ats": "bamboohr",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:51:31.588Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Software QA with Selenium, API, SQL; Public Trust allowed",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/bamboohr_hathiant_60/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N4",
+   "T9",
+   "T3",
+   "T5",
+   "T4",
+   "T6",
+   "A1",
+   "A3",
+   "A2",
+   "A4",
+   "A6",
+   "P1",
+   "P2",
+   "P4",
+   "P10",
+   "P9",
+   "F1",
+   "F3",
+   "F4"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Section 508 accessibility testing using JAWS"
+   ]
+  }
  }
 }

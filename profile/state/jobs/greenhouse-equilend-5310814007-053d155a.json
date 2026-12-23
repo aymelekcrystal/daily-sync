@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:equilend:5310814007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:equilend:5310814007",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:51:21.464Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -33,5 +38,37 @@
   "why": "Software QA automation with Selenium/Playwright, Cucumber, SQL, AI testing; 6+ years fits.",
   "at": "2026-12-23T20:49:44.735Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_equilend_5310814007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "T1",
+   "T9",
+   "T4",
+   "T5",
+   "T3",
+   "A1",
+   "A3",
+   "A2",
+   "A4",
+   "A6",
+   "P5",
+   "P1",
+   "P2",
+   "P7",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }
