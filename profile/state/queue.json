@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:23:23.932Z",
+ "updated": "2026-12-23T20:26:49.860Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -3809,89 +3809,6 @@
    ]
   },
   {
-   "id": "greenhouse:quince:5463919008",
-   "state": "posted",
-   "company": "Quince",
-   "title": "Software Engineering in Test II, (SDET II)",
-   "url": "https://job-boards.greenhouse.io/quince/jobs/5463919008",
-   "salary": "$112,000 – $133,000",
-   "resume": "profile/state/pdf/greenhouse_quince_5463919008/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://job-boards.greenhouse.io/quince/jobs/5463919008#ds=greenhouse%3Aquince%3A5463919008",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Preferred First Name",
-     "type": "text",
-     "required": false,
-     "answer": "Crystal"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "Country",
-     "type": "select",
-     "required": false,
-     "answer": "United States +1"
-    },
-    {
-     "n": 6,
-     "label": "Phone",
-     "type": "phone",
-     "required": false,
-     "answer": "9196355077"
-    },
-    {
-     "n": 7,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 8,
-     "label": "LinkedIn Profile",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 9,
-     "label": "Are you legally authorized to work in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 10,
-     "label": "Will you now or in the future require sponsorship from Quince for employment visa status?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    }
-   ]
-  },
-  {
    "id": "greenhouse:racapitalmanagementllc:5496886008",
    "state": "posted",
    "company": "RA Capital Management, LLC",
@@ -4568,75 +4485,6 @@
      "type": "select",
      "required": false,
      "answer": "I am not a protected veteran"
-    }
-   ]
-  },
-  {
-   "id": "greenhouse:system:6262754004",
-   "state": "posted",
-   "company": "System",
-   "title": "Senior Research Engineer, AI Evaluation",
-   "url": "https://job-boards.greenhouse.io/system/jobs/6262754004",
-   "salary": "$180,000 – $240,000",
-   "resume": "profile/state/pdf/greenhouse_system_6262754004/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://job-boards.greenhouse.io/system/jobs/6262754004#ds=greenhouse%3Asystem%3A6262754004",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Country",
-     "type": "select",
-     "required": false,
-     "answer": "United States +1"
-    },
-    {
-     "n": 5,
-     "label": "Phone",
-     "type": "phone",
-     "required": false,
-     "answer": "9196355077"
-    },
-    {
-     "n": 6,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 7,
-     "label": "LinkedIn Profile",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 8,
-     "label": "Will you now or in the future require work authorization sponsorship?",
-     "type": "select",
-     "required": true,
-     "answer": "No"
     }
    ]
   },
@@ -5672,7 +5520,7 @@
   },
   {
    "id": "isolved_hire:fathomanagement:1925316",
-   "state": "posted",
+   "state": "manual",
    "company": "Fathom Management LLC",
    "title": "Software Testing Senior (CPAC)",
    "url": "https://fathomanagement.isolvedhire.com/jobs/1925316",
@@ -6526,7 +6374,7 @@
    "url": "https://www.careers-page.com/rapinno-tech-inc/job/L3W47438/apply",
    "salary": "",
    "resume": "profile/state/pdf/manatal_L3W47438/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "go": "https://www.careers-page.com/rapinno-tech-inc/job/L3W47438/apply#ds=manatal%3AL3W47438",
    "items": [
     {
@@ -8083,61 +7931,6 @@
    ]
   },
   {
-   "id": "workable:clearlyagile:AEFCF98B75",
-   "state": "posted",
-   "company": "ClearlyAgile",
-   "title": "Lead Quality Engineer",
-   "url": "https://apply.workable.com/clearlyagile/j/AEFCF98B75/apply/",
-   "salary": "",
-   "resume": "profile/state/pdf/workable_clearlyagile_AEFCF98B75/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/clearlyagile/j/AEFCF98B75/apply/#ds=workable%3Aclearlyagile%3AAEFCF98B75",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address",
-     "type": "text",
-     "required": false,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
    "id": "workable:fastbreak-ai:FF36636286",
    "state": "posted",
    "company": "Fastbreak AI",
@@ -8216,68 +8009,6 @@
      "label": "This is an onsite position which will require you to report to our Charlotte office 4 days per week. Are you open to that schedule?",
      "type": "radio",
      "required": true
-    }
-   ]
-  },
-  {
-   "id": "workable:g-mass:E05757A85A",
-   "state": "posted",
-   "company": "G MASS",
-   "title": "Senior QA Automation Engineer",
-   "url": "https://apply.workable.com/g-mass/j/E05757A85A/apply/",
-   "salary": "",
-   "resume": "profile/state/pdf/workable_g-mass_E05757A85A/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/g-mass/j/E05757A85A/apply/#ds=workable%3Ag-mass%3AE05757A85A",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address",
-     "type": "text",
-     "required": true,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 7,
-     "label": "Expected Salary / Day Rate",
-     "type": "text",
-     "required": true,
-     "answer": "$95,000 - $115,000"
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "id": "workable:g-mass:E05757A85A",
- "state": "submitting",
+ "state": "unsure",
  "job": {
   "id": "workable:g-mass:E05757A85A",
   "ats": "workable",
@@ -59,6 +59,11 @@
   {
    "state": "submitting",
    "at": "2026-12-23T20:26:32.549Z"
+  },
+  {
+   "state": "unsure",
+   "at": "2026-12-23T20:26:49.360Z",
+   "note": "no confirmation page"
   }
  ],
  "fit": {
