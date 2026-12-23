@@ -112,6 +112,15 @@ describe("more dry run wordings", () => {
     expect(val(answerFor(q("In what City, State do you currently reside?"), ctx()))).toBe("Raleigh, NC");
     expect(val(answerFor(q("What is your current immigration status in the United States?", { options: ["US Citizen", "Green Card", "H1B"] }), ctx()))).toBe("US Citizen");
     expect(val(answerFor(q("Will you now, or in the future, require immigration support for employment?", { options: ["Yes", "No"] }), ctx()))).toBe("No");
+    expect(val(answerFor(q("Which U.S. State are you located in?"), ctx()))).toBe("NC");
+    expect(val(answerFor(q("Which town or city are your currently based in?"), ctx()))).toBe("ask");
+    expect(val(answerFor(q("Which town or city are you currently based in?"), ctx()))).toBe("Raleigh");
+    expect(val(answerFor(q("Current city & state"), ctx()))).toBe("Raleigh, NC");
+    expect(val(answerFor(q("Are you located in the US?", { options: ["Yes", "No"] }), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Your email address"), ctx()))).toBe(cfg.profile.person.email);
+    expect(val(answerFor(q("Name and Surname"), ctx()))).toBe("Crystal Aymelek");
+    expect(val(answerFor(q("Zipcode"), ctx()))).toBe(cfg.profile.person.zip);
+    expect(val(answerFor(q("Current Company"), ctx()))).toBe("Teladoc Health");
     // a state she does not live in is never chosen, and an unknown list is asked
     expect(answerFor(q("Which state do you currently reside in?", { options: ["Texas", "Ohio"] }), ctx()).kind).toBe("ask");
   });

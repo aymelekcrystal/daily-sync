@@ -116,9 +116,9 @@ const RULES: Rule[] = [
   // identity
   [/^(legal )?first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
   [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
-  [/^(what is your )?preferred name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
-  [/^(full |legal )?name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$|^your name$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
-  [/^(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
+  [/^(what is your )?preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
+  [/^(full |legal )?name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$|^your name$|^name and surname$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
+  [/^(your )?(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
   [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
   // she is a US citizen (profile): status pickers get "US Citizen"
   [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) =>
@@ -131,11 +131,17 @@ const RULES: Rule[] = [
   [/^(what |which |in what |in which |please select (your )?)?(current |us |u s )?state (of (permanent |current |primary )?residence|(do |are )?you (currently |permanently |primarily )?(reside|live|living|located|based)( in)?)$|^state of residence$/,
     (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")],
   [/^(what |which |in what |in which )?city (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
+  [/^town$|^(which|what) (town or city|city or town) are you (currently )?(based|located|living)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
+  [/^(which|what) (us |u s )?state are you (currently )?(located|based|living)( in)?$/, (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")],
+  [/^(what is your )?current (location|city (and )?state)$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+  [/^are you (currently )?(located|based) in the (us|u s|usa|united states)$/, (q) => yesNo(q, true, "profile")],
+  // the employer she named herself once (saved answer "current or most recent employer")
+  [/^current (company|employer)$/, (_q, c) => { const v = c.answers.learned["current or most recent employer"]; return v ? { kind: "value", value: v, source: "learned" } : NEXT; }],
   [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
   [/^phone country( code)?$|^country code$/, (q) => choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
   [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
-  [/\b(zip|postal)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
+  [/\b(zip|postal|zipcode|postcode)\b/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
   [/\b(address (line )?2|apartment|apt|suite|unit)\b/, () => ({ kind: "skip", reason: "no second address line" })],
   [/\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)
