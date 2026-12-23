@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:cricut:744000167018530",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "smartrecruiters:cricut:744000167018530",
   "ats": "smartrecruiters",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:39.459Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061259.314369"
  }
 }

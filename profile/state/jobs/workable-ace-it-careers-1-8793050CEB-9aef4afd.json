@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:8793050CEB",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:ace-it-careers-1:8793050CEB",
   "ats": "workable",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:40.444Z"
   }
  ],
  "fit": {
@@ -191,5 +195,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061260.139549"
  }
 }

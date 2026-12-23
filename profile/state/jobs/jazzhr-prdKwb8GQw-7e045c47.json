@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:prdKwb8GQw",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:prdKwb8GQw",
   "ats": "jazzhr",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:35.511Z"
   }
  ],
  "fit": {
@@ -82,5 +86,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061255.347799"
  }
 }

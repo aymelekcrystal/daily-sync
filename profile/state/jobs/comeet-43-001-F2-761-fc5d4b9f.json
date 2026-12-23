@@ -1,6 +1,6 @@
 {
  "id": "comeet:43.001/F2.761",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "comeet:43.001/F2.761",
   "ats": "comeet",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:32.371Z"
   }
  ],
  "fit": {
@@ -84,5 +88,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061252.215339"
  }
 }

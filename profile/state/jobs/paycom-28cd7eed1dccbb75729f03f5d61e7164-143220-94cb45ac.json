@@ -1,6 +1,6 @@
 {
  "id": "paycom:28cd7eed1dccbb75729f03f5d61e7164:143220",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "paycom:28cd7eed1dccbb75729f03f5d61e7164:143220",
   "ats": "paycom",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:37.974Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061257.820669"
  }
 }

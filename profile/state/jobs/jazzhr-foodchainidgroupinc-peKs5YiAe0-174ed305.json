@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:foodchainidgroupinc:peKs5YiAe0",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:foodchainidgroupinc:peKs5YiAe0",
   "ats": "jazzhr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "11 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:35.319Z"
   }
  ],
  "fit": {
@@ -251,5 +255,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061255.016259"
  }
 }

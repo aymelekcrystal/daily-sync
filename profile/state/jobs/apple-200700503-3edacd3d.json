@@ -1,6 +1,6 @@
 {
  "id": "apple:200700503",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "apple:200700503",
   "ats": "apple",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:28.897Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061248.728739"
  }
 }

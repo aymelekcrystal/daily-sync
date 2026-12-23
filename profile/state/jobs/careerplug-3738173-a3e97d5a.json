@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3738173",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "careerplug:3738173",
   "ats": "careerplug",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:31.846Z"
   }
  ],
  "fit": {
@@ -326,5 +330,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061251.535519"
  }
 }

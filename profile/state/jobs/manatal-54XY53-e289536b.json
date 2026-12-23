@@ -1,6 +1,6 @@
 {
  "id": "manatal:54XY53",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "manatal:54XY53",
   "ats": "manatal",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: required GitHub/portfolio link"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:35.889Z"
   }
  ],
  "fit": {
@@ -167,5 +171,9 @@
    }
   ],
   "manual": "required GitHub/portfolio link"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061255.720189"
  }
 }

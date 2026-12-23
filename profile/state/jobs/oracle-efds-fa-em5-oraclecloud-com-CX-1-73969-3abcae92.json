@@ -1,6 +1,6 @@
 {
  "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:73969",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:73969",
   "ats": "oracle",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:37.794Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061257.634489"
  }
 }

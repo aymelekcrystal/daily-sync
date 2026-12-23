@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:CrownInnovationsInc:744000162400709",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "smartrecruiters:CrownInnovationsInc:744000162400709",
   "ats": "smartrecruiters",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:39.292Z"
   }
  ],
  "fit": {
@@ -80,5 +84,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061259.133509"
  }
 }

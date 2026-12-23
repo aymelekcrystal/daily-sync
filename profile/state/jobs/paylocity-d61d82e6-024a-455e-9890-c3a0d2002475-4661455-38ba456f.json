@@ -1,6 +1,6 @@
 {
  "id": "paylocity:d61d82e6-024a-455e-9890-c3a0d2002475:4661455",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "paylocity:d61d82e6-024a-455e-9890-c3a0d2002475:4661455",
   "ats": "paylocity",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "46 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:38.741Z"
   }
  ],
  "fit": {
@@ -1089,5 +1093,9 @@
     "need": "required, not filled"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061258.424489"
  }
 }

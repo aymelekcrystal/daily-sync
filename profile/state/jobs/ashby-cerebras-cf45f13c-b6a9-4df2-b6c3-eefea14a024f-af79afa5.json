@@ -1,6 +1,6 @@
 {
  "id": "ashby:cerebras:cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "ashby:cerebras:cf45f13c-b6a9-4df2-b6c3-eefea14a024f",
   "ats": "ashby",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:29.623Z"
   }
  ],
  "fit": {
@@ -254,5 +258,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061249.286519"
  }
 }

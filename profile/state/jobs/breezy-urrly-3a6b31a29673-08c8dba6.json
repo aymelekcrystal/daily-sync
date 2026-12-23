@@ -1,6 +1,6 @@
 {
  "id": "breezy:urrly:3a6b31a29673",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:urrly:3a6b31a29673",
   "ats": "breezy",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:31.511Z"
   }
  ],
  "fit": {
@@ -179,5 +183,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061251.188179"
  }
 }

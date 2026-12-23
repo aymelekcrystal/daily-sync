@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:thenewyorktimes:4759238005",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:thenewyorktimes:4759238005",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T21:23:55.436Z",
    "note": "24 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T21:27:34.458Z"
   }
  ],
  "fit": {
@@ -831,5 +835,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798061254.087739"
  }
 }
