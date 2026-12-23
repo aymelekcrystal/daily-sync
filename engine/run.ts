@@ -87,7 +87,8 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await persist("submit");
     }
     const gmail = gmailCreds();
-    if (slack && gmail) {
+    // the Gmail sorter (apps-script/) posts #interviews itself: reading the same mail here would post it twice
+    if (slack && gmail && cfg.profile.mailSorter === "github") {
       try {
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
         await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined);
@@ -300,6 +301,10 @@ async function main(): Promise<void> {
       const persist = statePersist(cfg, store);
       const act = { job: process.env.DS_JOB ?? "", action: process.env.DS_ACT ?? "", user: process.env.DS_USER ?? "" };
       if (act.action === "mail") {
+        if (cfg.profile.mailSorter === "gmail") {
+          log.info("mail: sorted in Gmail by the Apps Script, nothing to do");
+          break;
+        }
         // job-radar's mail watch saw new mail that looks like an invitation: sort and post it now (no Claude)
         const gmail = gmailCreds();
         if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");

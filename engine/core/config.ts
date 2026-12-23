@@ -78,6 +78,9 @@ export const ProfileSchema = z.object({
   slack: z
     .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), applied: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), old: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })
     .optional(),
+  /** Who sorts the application Gmail into #interviews. gmail: the Apps Script in her Gmail (apps-script/, every
+   *  10 minutes, no Actions minutes; her choice); github: the full runs and quick.yml act=mail read it over IMAP. */
+  mailSorter: z.enum(["github", "gmail"]).default("github"),
   phase: z.enum(["A", "B"]).default("A"),
 });
 export type Profile = z.infer<typeof ProfileSchema>;

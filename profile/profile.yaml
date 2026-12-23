@@ -62,4 +62,6 @@ slack:                  # Daily Sync bot (2026-12-08)
   old: C0CRX0BEJ5Q        # reviews still waiting after 14 days move here (her option A; id given 2026-12-12)
   owner: U0CQLA2EVT5    # only her ✅/❌ count
 
+mailSorter: gmail       # her Gmail sorts its own mail every 10 min (apps-script/, 2026-12-23); github = old IMAP checks
+
 phase: A                # A: every application waits for her approval in Slack
