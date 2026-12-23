@@ -1,0 +1,42 @@
+{
+ "id": "lever:rosaiclabs:0fb3cedd-0dcd-4dd0-bda5-1b3557b9b747",
+ "state": "skipped",
+ "job": {
+  "id": "lever:rosaiclabs:0fb3cedd-0dcd-4dd0-bda5-1b3557b9b747",
+  "ats": "lever",
+  "board": "lever/rosaiclabs",
+  "title": "CPU Coherent Fabric Verification Engineer",
+  "company": "Rosaiclabs",
+  "location": "Santa Clara, CA (+4 more)",
+  "url": "https://jobs.lever.co/rosaiclabs/0fb3cedd-0dcd-4dd0-bda5-1b3557b9b747",
+  "posted": "2026-12-11T22:51:28+00:00",
+  "first_seen": "2026-12-23T02:15:01+00:00",
+  "salary": "$200,000 – $250,000",
+  "kind": "ece",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "RosaicLabs is seeking a verification engineer to ensure the correctness of its CPU coherent fabric. This person will verify how core clusters, caches, home agents, memory, and I/O communicate across the interconnect, with particular attention to coherence, ordering, congestion, and forward progress. The role works closely with fabric architects, RTL designers, and performance modelers from specification through tapeout.\n## Core Responsibilities\nDevelop verification plans for the coherent interconnect, home agents, directory and snoop behavior, and interfaces to caches, memory, I/O, and die-to-die links.\nBuild SystemVerilog and C++ protocol agents, traffic generators, monitors, scoreboards, and reference models for simulation and emulation.\nVerify coherence transactions and ordering across multiple agents, including snoops, ownership changes, atomics, barriers, and simultaneous requests to the same address.\nStress routing, arbitration, flow control, credits, retries, back-pressure, and QoS under heavy concurrent traffic.\nFind deadlock, livelock, starvation, and other forward-progress failures using targeted and long-running tests.\nDefine and close functional and code coverage goals. Apply assertions and formal methods to protocol and control invariants where appropriate.\nDebug failures across RTL and verification models, maintain regressions, and report verification progress and risks.\n## Minimum Education and Experience\nBachelor’s degree in electrical engineering, computer engineering, computer science, or a related field, with 5+ years of relevant design verification experience; or equivalent practical experience.\nStrong understanding of cache coherence, memory ordering, and on-chip interconnects.\nHands-on SystemVerilog experience with constrained-random verification, assertions, and functional coverage.\nProficiency in C or C++ and experience debugging concurrent hardware behavior using waveforms and transaction traces.\nAbility to automate tests and regressions using Python, Tcl, or a similar language.\n## Preferred Experience\nExperience verifying coherent fabrics or protocols such as AMBA CHI, ACE, or CXL.\nExperience with formal verification of protocol or forward-progress properties.\nExperience with multi-die interconnects, emulation, FPGA prototyping, or performance and QoS verification.\nExperience supporting a design through tapeout.\n## Eligibility\nIn compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification form upon hire. Visa sponsorship is available for this role for qualified candidates.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:49:44.735Z",
+   "note": "does not fit your background: CPU chip RTL hardware verification, not software QA (\"5+ years of relevant design verifica"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "CPU chip RTL hardware verification, not software QA (\"5+ years of relevant design verification experience\")",
+  "at": "2026-12-23T20:49:44.735Z",
+  "v": 2
+ }
+}

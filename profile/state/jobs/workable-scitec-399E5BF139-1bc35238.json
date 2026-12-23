@@ -1,0 +1,38 @@
+{
+ "id": "workable:scitec:399E5BF139",
+ "state": "picked",
+ "job": {
+  "id": "workable:scitec:399E5BF139",
+  "ats": "workable",
+  "board": "workable/scitec",
+  "title": "Staff / Senior Staff Test Automation Engineer",
+  "company": "SciTec",
+  "location": "Boulder, Colorado",
+  "url": "https://apply.workable.com/j/399E5BF139",
+  "posted": "2026-12-22T00:00:00+00:00",
+  "first_seen": "2026-12-22T19:30:00+00:00",
+  "salary": "$102,000 – $157,000",
+  "kind": "move",
+  "why": "Relocation: office in Boulder, Colorado",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "SciTec, a Firefly Aerospace Company, is a dynamic non-traditional defense contractor that delivers advanced technologies in support of U.S. National Security and Defense. For the past forty-five plus years, we have supported Department of Defense customers by developing innovative remote sensing algorithms, tools, and techniques to deliver world-class data exploitation capabilities supporting missile defense; intelligence, surveillance, & reconnaissance; space domain awareness; and aircraft survivability missions.\nImportant Notice: SciTec exclusively works on U.S. government contracts that require U.S. citizenship for all employees. Applicants that do not meet this requirement will not be considered.\nSciTec is seeking a Test Automation Engineer to design, build, and maintain a continuous deployment pipeline (Kubernetes manifests, Helm charts, ArgoCD, Ansible Playbooks) of an integrated infrastructure, platform, and software service stack in RHEL factory and test environments. Additional tasking includes developing automated test cases to validate program releases.\nThis involves supporting the seamless integration of various data sources, processing pipelines, and infrastructure components to meet complex mission requirements. Duties performed in Aurora, CO and Boulder, CO.\nResponsibilities:\n• Requirements: Understand requirement decomposition as applicable to success criteria for feature releases, and at times support requirement verification events.\n• Systems Integration: Collaborate on the integration of various systems, including internal and external tools and data sources, legacy systems, and modernized platforms. Define and help manage data flows, ensuring seamless data exchange.\n• Documentation: Incorporate documentation and traceability to test plans & procedures and requirement verification records in daily activities; maintain clear test documentation, reports, metrics.\n• Design, Implement, and maintain automated test procedures and test cases as well as traceability to program deliverable artifacts.\n• Develop automated tests across multiple layers, including infrastructure and platform services, APIs and microservices, Data pipelines and messaging systems, user-facing applications.\n• Integrate automated testing into CI/CD pipeline to support continuous integration and deployment to support release builds, checkouts, and new feature validation.\n• Collaborate with IVT lead, development leads, and security engineers to ensure test coverage\n• Identify gaps in test coverage and propose improvements to increase reliability and reduce risk\n• Support regression, performance, and integration testing efforts\n• Analyze test results, troubleshoot failures, and work with engineers to resolve issues within process\n• Support evolution to automated deployments and regression checkouts of system within a year.\n• Promote best practices for test automation, maintainability, and reliability\n• Participate in Agile development processes and planning activities.\n• Perform other duties as assigned\nRequirements\n• 3+ years of professional experience in test automation, software engineering, or systems engineering with an emphasis on system delivery and acceptance\n• Strong experience developing automated tests using Python, JavaScript\n• Strong experience with deployment pipelines and integration with automated tests\n• Experience working in Linux environments\n• Experience with GitLab CI version control\n• Strong understanding of software engineering principles, including testability and modular design\n• Knowledgeable in systems engineering and IV&V engineering principles and work products for software programs\n• Demonstrated attention to detail\n• Good verbal and written communication skills\nCandidates who have any of the following skills will be preferred:\n• Bachelors degree in a STEM or technical related discipline\n• Experience supporting infrastructure or platform teams (IaaS, PaaS, SRE, OpenShift)\n• Experience testing containerized systems (Docker, Kubernetes, OpenShift)\n• Familiarity with networking, storage, or system-level testing\n• Experience working in DevSecOps environments\n• Holds Secret Security clearance\n• Experience using Helm charts, ArgoCD, Ansible Playbooks\nBenefits\nSciTec offers a highly competitive salary and benefits package, including:\n• 4% Safe Harbor 401(k) match\n• 100% company paid HSA Medical insurance, with a choice of 2 buy-up options\n• 80% company paid Dental insurance\n• 100% company paid Vision insurance\n• 100% company paid Life insurance\n• 100% company paid Long-term Disability insurance\n• Short-term Disability insurance\n• Annual Profit-Sharing Plan\n• Discretionary Performance Bonus\n• Paid Parental Leave\n• Generous Paid Time Off, including Holiday, Vacation, and Sick Pay\n• Flexible Work Hours\nThe pay range for this position is $102,000- $157,000 / year. SciTec considers several factors when extending an offer of employment, including but not limited to the role and associated responsibilities, a candidate's work experience, education/training, and key skills. This is not a guarantee of compensation.\nSciTec is proud to be an Equal Opportunity employer. VET/Disabled.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T20:49:44.735Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires active Secret clearance, which she lacks. (\"Holds Secret Security clearance\")",
+  "at": "2026-12-23T20:49:44.735Z",
+  "v": 2,
+  "unsure": true
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "zoho_recruit:776047000014630152",
+ "state": "skipped",
+ "job": {
+  "id": "zoho_recruit:776047000014630152",
+  "ats": "zoho_recruit",
+  "board": "zoho_recruit/Remote Office",
+  "title": "Quality Assurance Engineer- AEM",
+  "company": "Remote Office",
+  "location": "",
+  "url": "https://remoteoffice.zohorecruit.com/jobs/Careers/776047000014630152",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "first_seen": "2026-12-23T16:00:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Remote US (confirmed from the description)",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "This is a remote position.\nThis is a remote position.\nExperience Level: 6+ Years\nWork Hours: 10:00 AM to 6:00 PM (Melbourne, Australia Time)\nNotice Period: Immediate Joiners Only\nRole Overview\nWe are looking for a QA engineer to own release quality on client websites built\non Adobe Experience Manager (AEM). You will test both the authoring side and the\nlive site, using manual testing and Playwright automation.\nKey Responsibilities\n• Test AEM components as an author would: dialogs, page creation, preview, and\npublishing\n• Turn requirements into test plans and test cases before the build starts\n• Build and maintain Playwright suites for UI and regression testing\n• Compare screenshots before and after each release to catch unplanned visual\nchanges\n• Check key pages across browsers and devices on BrowserStack\n• Report defects clearly, retest fixes, and advise whether a release is ready\nRequirement\n• AEM author testing: checking components, templates, and publishing from the\nauthor’s side\n• Playwright automation: writing and maintaining UI tests that stay reliable over\ntime\n• Manual testing: test cases, exploratory testing, and regression testing\n• Screenshot testing: before-and-after visual comparison, with sound\njudgement on which differences matter\n• Cross-browser testing: BrowserStack or a similar device and browser platform\n• Defect reporting: clear steps, evidence, and severity\n• AI tools in daily use: Claude Code, GitHub Copilot, Cursor, or similar, across\ntest planning, scripts, and defect analysis\n• Communication: clear written and spoken English with teammates and clients\nGood to have\n• API testing with Postman or similar\n• Accessibility testing against the Web Content Accessibility Guidelines (WCAG) 2.1 AA\n• Running automated tests in a release pipeline\n• Performance testing, including Core Web Vitals\n• Checking Adobe Analytics tracking",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:49:44.735Z",
+   "note": "does not fit your background: Tied to Australian working hours (\"Work Hours: 10:00 AM to 6:00 PM (Melbourne, Australia T"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Tied to Australian working hours (\"Work Hours: 10:00 AM to 6:00 PM (Melbourne, Australia Time)\")",
+  "at": "2026-12-23T20:49:44.735Z",
+  "v": 2
+ }
+}

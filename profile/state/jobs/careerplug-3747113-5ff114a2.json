@@ -1,0 +1,42 @@
+{
+ "id": "careerplug:3747113",
+ "state": "skipped",
+ "job": {
+  "id": "careerplug:3747113",
+  "ats": "careerplug",
+  "board": "careerplug/Veracity Ventures Inc.",
+  "title": "Summit Tester - Finastra Summit Automation",
+  "company": "Veracity Ventures Inc.",
+  "location": "Atlanta, GA",
+  "url": "https://veracity-ventures-inc.careerplug.com/jobs/3747113",
+  "posted": "2026-12-22T23:25:27+00:00",
+  "first_seen": "2026-12-23T16:00:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Atlanta, GA",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Summit Tester\nPosition Type: Contract / Permanent\nLocation: Onsite at VA/DC/Atlanta\nWe are seeking a highly technical Senior Software Development Engineer in Test (SDET) with deep, hands-on expertise in the Finastra Summit financial platform. In this role, you will design, build, and maintain robust automation frameworks to test complex Capital Markets, Treasury, and fixed-income workflows. You will bridge development and quality engineering, ensuring seamless integration across front-end desktop applications, backend databases, Unix batch schedules, and CI/CD pipelines.\nKey Responsibilities\n• Summit Platform Testing & Validation: Drive test planning, execution, and automation for Finastra Summit application workflows, trade lifecycles, and core financial interfaces.\n• Automation Framework Development: Design, scale, and maintain automated test scripts using Java (8/17) and Selenium. Implement Winium for robust desktop/UI automation of thick-client components within the Summit ecosystem.\n• Code Validation & Debugging: Utilize C++ knowledge to inspect code behavior, assist with troubleshooting, debug integration points, and perform white-box validation.\n• Backend & Batch Testing: Write complex SQL queries for Oracle databases to handle data validation, reconciliation, and state verification. Oversee and validate backend batch jobs and scheduling workflows using AutoSys in Unix/Linux environments.\n• CI/CD & DevOps Integration: Integrate automated test suites into continuous integration/continuous deployment pipelines (e.g., Jenkins, Git) to support rapid, reliable software releases.\n• Agile Collaboration: Participate actively in Agile ceremonies (Sprint Planning, Standups, Grooming, Retrospectives) and work closely with developers, product owners, and business analysts.\nRequired Qualifications & Skill Set\n• Experience: 6+ years of software testing and development experience, with a strong focus as an SDET within Banking, Capital Markets, or Treasury domains.\n• Summit Expertise: Mandatory hands-on test or development experience working directly with the Finastra Summit platform architecture and workflows.\n• Programming Languages: Proficiency in Java (Java 8 / Java 17) for framework creation; working knowledge of C++ for debugging and integration validation.\n• Automation Tools: Advanced expertise in Selenium and Winium (specifically tailored for desktop/legacy enterprise UI testing).\n• Databases & Back end: Strong Oracle and SQL skills for data reconciliation and backend testing.\n• Environment & Scheduling: Deep familiarity with Unix/Linux shell environments and AutoSys job scheduler monitoring and batch validation.\n• Pipeline & Methodologies: Hands-on experience with CI/CD tools, version control (Git), and working in fast-paced Agile/Scrum delivery teams.\nPreferred Qualifications\n• Experience testing specific financial instruments such as Foreign Exchange (FX), Money Markets, Interest Rate Derivatives, or Fixed Income products within Summit.\n• Exposure to Summit platform upgrades, version migrations, or production support environments.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:49:44.735Z",
+   "note": "does not fit your background: Requires experience with one enterprise platform, Finastra Summit. (\"Mandatory hands-on te"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires experience with one enterprise platform, Finastra Summit. (\"Mandatory hands-on test or development experience working directly with the Finastra Summit platform\")",
+  "at": "2026-12-23T20:49:44.735Z",
+  "v": 2
+ }
+}

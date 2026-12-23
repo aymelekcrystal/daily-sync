@@ -1,0 +1,42 @@
+{
+ "id": "dayforce:mirion|candidateportal:2537",
+ "state": "skipped",
+ "job": {
+  "id": "dayforce:mirion|candidateportal:2537",
+  "ats": "dayforce",
+  "board": "dayforce/mirion|candidateportal",
+  "title": "Software Quality Assurance (SQA) Manager - Contract to Hire",
+  "company": "Mirion",
+  "location": "Meriden, CT",
+  "url": "https://jobs.dayforcehcm.com/en-US/mirion/candidateportal/jobs/2537",
+  "posted": "2026-12-22T00:00:00+00:00",
+  "first_seen": "2026-12-22T16:30:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Meriden, CT",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "As a global leader in radiation safety, detection and measurement, Mirion Technologies is advancing radiation safety through innovative technologies and solutions.\nThe Software Quality Assurance (SQA) Manager will lead the SQA team - initially a team of 4, growing up to 10 SQA engineers - and drive the evolution of our SQA model, so it fits a modern CI/CD environment, while remaining compliant with the standards above and ready for customer audits. You will define how AI is used, either to controlled, and verified throughout the SQA process, from requirements review to release and records. You will also bring innovation to the testing of our legacy C++ products (MFC, Windows Forms, standalone and client/server applications), including the use of AI to accelerate test creation and understanding of legacy code.\nKey Responsibilities\n• Redesign the SQA model for CI/CD, defining automated quality gates (static analysis, unit and regression test thresholds, build reproducibility, traceability checks) that generate objective evidence compliant with NQA-1 and IEEE 730.\n• Define and lead the AI strategy for SQA across the full process: for requirements and design review, test cases and test data generation, code review and static analysis triage, defect analysis, traceability checking, and documentation and records preparation.\n• Select, evaluate, and govern SQA tools and technologies, including AI coding assistants and QMS platforms.\n• Establish rules for AI use that protect compliance: mandatory human review and approval of AI-generated artifacts, traceability of what was AI-assisted, documented prompts and outputs where they serve as quality records, and protection of confidential and export-controlled information.\n• Ensure the pipeline and its tools, including AI components, are controlled and qualified: tool validation, access control, configuration management, and records retention.\n• Integrate SQA activities, reviews, and records into the SDLC from requirements through release.\n• Ensure end-to-end traceability between requirements, design, code, and test cases, supported by appropriate tooling.\n• Propose and implement innovative testing approaches for legacy C++ products, such as UI test automation, characterization tests for under-documented code, and test harnesses that separate business logic from the UI, using AI to analyze legacy code, propose tests, and reduce manual effort.\n• Lead, mentor, and grow the SQA team, including hiring, workload planning, and skills development, and train the team to use AI tools effectively and critically, and coach developers on testing techniques and on reviewing automated tests.\n• Maintain customer audit readiness throughout the transition, and act as the main contact for customer and third-party audits.\n• Maintain SQA plans, procedures, and records, including software configuration and change control, nonconformance handling, and corrective and preventive actions, in line with ISO 9001:2015 and NQA-1.\n• Oversee defect triage and the resolution of critical defects with development teams, ensuring clear defect reports and timely corrective action.\n• Support the evaluation and reporting of defects and noncompliances under 10 CFR Part 21 where applicable, in line with NQA-1 nonconformance and corrective action processes.\n• Define and report quality metrics to senior management, such as test coverage, defect density, and pass/fail rates, to assess release readiness, including the effectiveness and reliability of AI-assisted activities.\n• Package SQA processes, templates, and tools as reusable assets, with implementation guidance, so other development teams can adopt standardized quality practices.\n• Stay technical on strategy and tooling, delegating day-to-day test creation and execution to the team.\nRequired Skills and Experience\n• Minimum of 7 years in software quality assurance, with at least 2 years in an SQA Manager role.\n• Demonstrated experience leading an NQA-1-audited SQA program, with in-depth knowledge of ASME NQA-1-2008 with NQA-1a-2009 addenda, particularly its software requirements and graded approach.\n• Working knowledge of ISO 9001:2015 and ANSI/IEEE 730.\n• Practical knowledge of using AI, including generative AI and AI assistants, across the software lifecycle and in SQA: test generation, code and requirements review, defect analysis, and documentation.\n• Experience managing a team of QA engineers.\n• Hands-on experience with CI/CD and DevOps tooling (e.g., Azure DevOps, Jenkins, GitLab CI) and test automation in a regulated environment, including integrating AI-based tools into pipelines and with test and requirements management tools (e.g., Jira, TestRail, Xray).\n• Experience testing and modernizing test practices for C++ desktop and client/server applications (MFC, Windows Forms, or equivalent).\n• Solid understanding of Agile/Scrum, shift-left testing, and TDD/BDD practices, and of how to apply them within a regulated NQA-1 framework.\n• Proven ability to integrate SQA into a structured SDLC.\n• Strong leadership and audit-facing skills, with the ability to explain quality risks and trade-offs to technical and non-technical stakeholders and to work across development, product, and operations teams.\n• Working knowledge of test automation scripting (e.g., Python) and of C++ test and UI automation frameworks, sufficient to guide strategy and review the team's work.\n• Bachelor's degree in engineering, computer science, or a related field, or equivalent practical experience.\nPreferred Qualifications\n• Experience in nuclear or other highly regulated industries.\n• Experience introducing AI tools into a regulated or audited quality system.\n• Familiarity with AI governance and risk frameworks (e.g., NIST AI RMF, ISO/IEC 42001).\n• Familiarity with IPC-A-610 and quality practices for hardware and software delivered together.\n• CSQE, ISO 9001 Lead Auditor, or similar certification.\nMirion offers a comprehensive benefits package that includes Vacation & PTO Time, medical, dental, and vision coverage, a 401(k) retirement savings plan with matching, HSA and FSA options, life and disability insurance, an Employee Assistance Program, wellness resources, and several voluntary benefits including legal assistance, identity protection, and pet insurance.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:49:44.735Z",
+   "note": "does not fit your background: Manager role requiring management experience and NQA-1 audit expertise. (\"Minimum of 7 yea"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Manager role requiring management experience and NQA-1 audit expertise. (\"Minimum of 7 years in software quality assurance, with at least 2 years in an SQA Manager role.\")",
+  "at": "2026-12-23T20:49:44.735Z",
+  "v": 2
+ }
+}

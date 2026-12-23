@@ -1,0 +1,42 @@
+{
+ "id": "ashby:standardsubsea:a9c96b90-d90f-4c84-be5f-8f2f7ed6f31a",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:standardsubsea:a9c96b90-d90f-4c84-be5f-8f2f7ed6f31a",
+  "ats": "ashby",
+  "board": "ashby/standardsubsea",
+  "title": "Test Engineer, Systems",
+  "company": "Standardsubsea",
+  "location": "El Segundo, CA",
+  "url": "https://jobs.ashbyhq.com/standardsubsea/a9c96b90-d90f-4c84-be5f-8f2f7ed6f31a",
+  "posted": "2026-12-23T19:20:04+00:00",
+  "first_seen": "2026-12-23T20:00:01+00:00",
+  "salary": "$105K - $145K",
+  "kind": "move",
+  "why": "Relocation: office in El Segundo, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About Standard Subsea\nStandard Subsea is building an autonomous construction company for the ocean. We’re developing a fleet of autonomous workboats to radically reduce the cost of offshore construction and make it economically viable to build entire industries at sea.\nThe Role\nYou will establish whether our vessels and underwater vehicles are ready for deployment. You will turn a mission requirement into a test the team can repeat, select the measurements that will settle the question, and report what passed and what still needs work. You will run bench tests and sea trials.\nResponsibilities:\n• Write test plans with defined configurations, operating conditions, and pass criteria\n• Select instruments and sampling rates for power, temperature, motion, load, and network data\n• Coordinate bench, environmental, dockside, and open-water tests with engineers and operators\n• Exercise failure cases such as a sensor dropout or interrupted link under controlled conditions\n• Use Python to align logs, compare runs, and identify the first sign of a system failure\n• Document defects, verify repairs, and summarize remaining risks for deployment reviews\nQualifications:\n• Experience planning and running tests on integrated hardware and software systems\n• Experience with instrumentation, calibration, data acquisition, and measurement uncertainty\n• Ability to write Python scripts that turn raw measurements into reproducible results\n• Experience isolating faults that span mechanical, electrical, and software interfaces\n• Ability to explain what a test demonstrated and where the evidence remains incomplete\nBonus Points:\n• Experience testing vessels, robots, vehicles, or other equipment in the field\n• Environmental qualification for vibration, temperature, water ingress, or corrosion\n• Hardware-in-the-loop testing or automated regression rigs\n• Experience correlating vehicle telemetry with an independent reference instrument",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T20:49:44.735Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T20:49:44.735Z",
+   "note": "does not fit your background: Testing physical vessels and underwater vehicles (\"You will run bench tests and sea trials"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Testing physical vessels and underwater vehicles (\"You will run bench tests and sea trials.\")",
+  "at": "2026-12-23T20:49:44.735Z",
+  "v": 2
+ }
+}
