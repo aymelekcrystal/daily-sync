@@ -1,6 +1,6 @@
 {
  "id": "workable:g-mass:E05757A85A",
- "state": "unsure",
+ "state": "posted",
  "job": {
   "id": "workable:g-mass:E05757A85A",
   "ats": "workable",
@@ -64,6 +64,11 @@
    "state": "unsure",
    "at": "2026-12-23T20:26:49.360Z",
    "note": "no confirmation page"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:39:42.499Z",
+   "note": "cloud send 2026-12-23 did not go (the site showed a \"Verify you are human\" check, no confirmation email): back to waiting for her"
   }
  ],
  "fit": {
