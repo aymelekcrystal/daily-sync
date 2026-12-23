@@ -307,6 +307,16 @@
     const before = await send({ type: "store:get", key: flag });
     if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); autoDone(false, "Submit was already pressed once for this job"); return; }
     if (isAuto() && robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
+    // a page that finishes loading late can wipe what was just filled (seen in background tabs 2026-12-14: name and
+    // email came back empty): fill the empty boxes again, twice at most, before giving up
+    if (empty.length && (state.refills = (state.refills || 0) + 1) <= 2) {
+      await sleep(3000);
+      state.fields = self.__dsRead();
+      for (const f of state.fields) { try { if (await fillOne(f)) state.filled[key(f.label)] = valueOf(f); } catch { /* skip field */ } }
+      await sleep(500);
+      state.autoSend = true;
+      return autoSubmit(self.__dsRead().filter((f) => f.required && isEmpty(f)));
+    }
     if (empty.length) {
       autoDone(false, `${empty.length} required box(es) empty: ${empty.slice(0, 3).map((f) => f.label).join("; ").slice(0, 90)}`);
       panel(`<b>Not sent yet:</b> ${empty.length} required box(es) are empty (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Fill them and press Submit; I will save the answers.`);

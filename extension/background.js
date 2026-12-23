@@ -103,7 +103,7 @@ async function diskNewer() {
 // ---- automatic sending: off until she switches it on in the options ----
 // Every few minutes one application the helper marked as complete (queue.json "auto") opens in a background tab with
 // send=1; the page code fills it, presses Submit only when every required box is filled, and reports back.
-// One tab at a time, each job tried once in 3 days. Robot checks are never solved: such a tab is left open for her.
+// One at a time, each job tried once in 3 days. Robot checks are never solved: such a tab is left open for her.
 const AUTO_TAB_MS = 5 * 60 * 1000;
 const AUTO_RETRY_MS = 3 * 24 * 3600 * 1000;
 
@@ -139,10 +139,21 @@ async function autoTick() {
   autoTried[job.id] = Date.now();
   await chrome.storage.local.set({ autoTried });
   if ((await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id]) return; // Gönder was already used for it
+  const tabId = await autoOpen(`${job.go}&send=1&auto=1`);
+  if (tabId != null) await chrome.storage.session.set({ autoTab: { tabId, id: job.id, at: Date.now() } });
+  else { delete autoTried[job.id]; await chrome.storage.local.set({ autoTried }); } // nothing opened: not a try
+}
+
+// The application opens in a window of its own that does not take the keyboard. A page in a hidden background tab
+// loads slowly and some sites reset their boxes there (2026-12-14: name and email came back empty, or the page never
+// confirmed); in its own window the page is on screen and behaves as when she presses Gönder herself. It also works
+// while no Chrome window is open (Chrome keeps running in the background: manifest permission "background").
+async function autoOpen(url) {
   try {
-    const tab = await chrome.tabs.create({ url: `${job.go}&send=1&auto=1`, active: false });
-    await chrome.storage.session.set({ autoTab: { tabId: tab.id, id: job.id, at: Date.now() } });
-  } catch { /* no browser window open right now */ }
+    const w = await chrome.windows.create({ url, focused: false, type: "normal", width: 1100, height: 850 });
+    if (w && w.tabs && w.tabs[0]) return w.tabs[0].id;
+  } catch { /* fall back to a tab */ }
+  try { return (await chrome.tabs.create({ url, active: false })).id; } catch { return null; }
 }
 
 async function autoReport(msg, sender) {

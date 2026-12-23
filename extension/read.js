@@ -87,6 +87,12 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     }
     return null;
   }
+  var STATE_NAMES = { NC: "north carolina" };
+  var STATE_WANT = (c) => {
+    const st = c.profile.person.state.toLowerCase();
+    const name = STATE_NAMES[c.profile.person.state.toUpperCase()];
+    return [new RegExp(`^${st}$`), ...name ? [new RegExp(`^${name}$`), new RegExp(`^${name}\\b`)] : []];
+  };
   var YES = [/^yes\b/, /^y$/, /^true$/];
   var NO = [/^no\b/, /^n$/, /^false$/];
   function yesNo(q, yes, source, text) {
@@ -117,11 +123,18 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
     [/\b(phone|mobile|cell)\b/, (q, c) => ({ kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" })],
     // she is a US citizen (profile): status pickers get "US Citizen"
-    [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?$/, (q) => q.options?.length ? choice(q, "US Citizen", [/^(us|u s|united states) citizen$/, /\b(us|u s|united states) citizen\b/], "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
+    [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) => q.options?.length ? choice(q, "US Citizen", [/^(us|u s|united states) citizen$/, /\b(us|u s|united states) citizen\b/], "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
     // legal questions about her current employment terms: only she knows (asked once, then learned)
     [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
     [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
     [/^(current )?(location|city)( city)?$|where (are you|you are) (currently )?(located|based)|where do you (currently )?reside( city state)?$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
+    // where she lives, asked as a sentence (2026-12-23: these waited for her although the profile has the answer)
+    [
+      /^(what |which |in what |in which |please select (your )?)?(current |us |u s )?state (of (permanent |current |primary )?residence|(do |are )?you (currently |permanently |primarily )?(reside|live|living|located|based)( in)?)$|^state of residence$/,
+      (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")
+    ],
+    [/^(what |which |in what |in which )?city (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" }],
+    [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" }],
     [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
     [/^phone country( code)?$|^country code$/, (q) => choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
     [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
@@ -141,7 +154,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       /^(?!.*\b(united states|u s a?|usa|us|america|american)\b).*\b(canada|canadian|united kingdom|uk|britain|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel)\b/,
       (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n(q.label)) ? yesNo(q, true, "fixed") : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed") : NEXT
     ],
-    [/\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
+    [/\b(require|need)\b.*\b(sponsor|visa|immigration (support|assistance|help))|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
     [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
     [/\b(us |u s )?citizen(ship)?\b/, (q) => yesNo(q, true, "fixed")],
     [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
@@ -184,6 +197,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       const p = part[1].toLowerCase();
       return { kind: "value", value: p.startsWith("y") ? m[1] : p.startsWith("m") ? m[2] : m[3], source: whole.source };
     }
+    const grouped = /^(city|state|province|country|county|zip( code)?|postal code) - address( line)?( \d)?$/i.exec(q.label.trim());
+    if (grouped) return answerFor({ ...q, label: grouped[1] }, c);
     const key = questionKey(q.label);
     let ruled;
     for (const [re, f] of RULES) {

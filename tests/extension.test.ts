@@ -146,6 +146,22 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(w.clicks).toBe(0);
     await page.close();
   }, 40000);
+  it("automatic sending fills again when a late-loading page wipes the boxes, then sends (2026-12-23)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Email", answer: "c@example.com" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-late") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 30000 });
+    const w = await page.evaluate(() => ({ msgs: (window as unknown as { __msgs: { type: string; sent?: boolean }[] }).__msgs, wiped: (window as unknown as { __wiped?: boolean }).__wiped, sentWith: (window as unknown as { __sentWith?: string }).__sentWith, clicks: (window as unknown as { __clicks?: number }).__clicks }));
+    expect(w.wiped).toBe(true);
+    expect(w.msgs.at(-1)).toMatchObject({ type: "auto:done", sent: true });
+    expect(w.sentWith).toBe("Crystal");
+    expect(w.clicks).toBe(1);
+    await page.close();
+  }, 45000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };

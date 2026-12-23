@@ -43,7 +43,11 @@ export function writeQueue(cfg: Config, store: JobStore): number {
   const p = cfg.profile;
   // a trial cap: automatic sends so far count against limits.autoTotal
   let autoLeft = p.limits.autoTotal ? Math.max(0, p.limits.autoTotal - store.all().filter((r) => r.history.some((h) => h.note === AUTO_NOTE)).length) : Infinity;
-  const jobs = store.inState("posted", "approved", "manual").map((r) => ({
+  // freshest posting first (remote and Raleigh before offices in other states): her browser sends in this order,
+  // so a new posting never waits behind one that has been open for weeks
+  const fresh = (r: JobRecord) => Date.parse(r.job.posted || r.job.first_seen || "") || 0;
+  const order = (a: JobRecord, b: JobRecord) => Number(a.job.kind === "move") - Number(b.job.kind === "move") || fresh(b) - fresh(a);
+  const jobs = store.inState("posted", "approved", "manual").sort(order).map((r) => ({
     id: r.id,
     state: r.state,
     company: r.job.company,

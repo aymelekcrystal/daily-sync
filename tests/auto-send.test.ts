@@ -82,3 +82,24 @@ describe("automatic sending: switch and trial cap in queue.json", () => {
     expect(read().jobs.filter((j: { auto: boolean }) => j.auto)).toHaveLength(2);
   });
 });
+
+describe("automatic sending: order", () => {
+  it("lists the freshest posting first, and offices in other states after remote ones (2026-12-23)", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "aa-"));
+    mkdirSync(join(tmp, "profile/state"), { recursive: true });
+    const real = loadConfig(root);
+    const cfg = { ...real, root: tmp, profileDir: join(tmp, "profile") };
+    const store = new JobStore(join(tmp, "profile/state"));
+    const add = (id: string, posted: string, kind: string) => {
+      const r = store.create({ ...job, id, url: `${job.url}${id}`, posted, kind }, "jd");
+      for (const st of ["tailored", "prepared", "posted"] as const) store.move(r, st);
+      store.save(r);
+    };
+    add("greenhouse:acme:old", "2026-11-20T00:00:00Z", "ok");
+    add("greenhouse:acme:move", "2026-12-22T00:00:00Z", "move");
+    add("greenhouse:acme:new", "2026-12-21T00:00:00Z", "ok");
+    writeQueue(cfg, store);
+    const ids = JSON.parse(readFileSync(join(tmp, "profile/state/queue.json"), "utf8")).jobs.map((j: { id: string }) => j.id);
+    expect(ids).toEqual(["greenhouse:acme:new", "greenhouse:acme:old", "greenhouse:acme:move"]);
+  });
+});
