@@ -1,6 +1,6 @@
 {
  "id": "gusto:5888f725-5821-423a-bc9b-27fd388d76f3",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "gusto:5888f725-5821-423a-bc9b-27fd388d76f3",
   "ats": "gusto",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:08.699Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059188.210369"
  }
 }

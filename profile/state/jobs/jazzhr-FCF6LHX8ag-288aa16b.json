@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:FCF6LHX8ag",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:FCF6LHX8ag",
   "ats": "jazzhr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "10 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:09.737Z"
   }
  ],
  "fit": {
@@ -249,5 +253,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059188.762009"
  }
 }

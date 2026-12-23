@@ -1,6 +1,6 @@
 {
  "id": "eightfold:31655",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "eightfold:31655",
   "ats": "eightfold",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "manual: the site shows a bot check"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:05.130Z"
   }
  ],
  "fit": {
@@ -84,5 +88,9 @@
   "questions": [],
   "items": [],
   "manual": "the site shows a bot check"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059184.532299"
  }
 }

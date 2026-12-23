@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:prevail:5518922008",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:prevail:5518922008",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "24 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:08.145Z"
   }
  ],
  "fit": {
@@ -780,5 +784,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059187.010649"
  }
 }

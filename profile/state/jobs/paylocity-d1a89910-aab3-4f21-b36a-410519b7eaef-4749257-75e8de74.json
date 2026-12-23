@@ -1,6 +1,6 @@
 {
  "id": "paylocity:d1a89910-aab3-4f21-b36a-410519b7eaef:4749257",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "paylocity:d1a89910-aab3-4f21-b36a-410519b7eaef:4749257",
   "ats": "paylocity",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:15.880Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059195.392499"
  }
 }

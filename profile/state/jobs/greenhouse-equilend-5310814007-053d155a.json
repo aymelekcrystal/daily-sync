@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:equilend:5310814007",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:equilend:5310814007",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "17 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:06.944Z"
   }
  ],
  "fit": {
@@ -345,5 +349,9 @@
    }
   ],
   "coverPath": "profile/state/pdf/greenhouse_equilend_5310814007/Crystal_Aymelek_Equilend_Cover_Letter.pdf"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059185.198469"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:hathiant:60",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "bamboohr:hathiant:60",
   "ats": "bamboohr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-23T20:51:48.667Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-23T20:53:03.475Z"
   }
  ],
  "fit": {
@@ -227,5 +231,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798059182.481579"
  }
 }
