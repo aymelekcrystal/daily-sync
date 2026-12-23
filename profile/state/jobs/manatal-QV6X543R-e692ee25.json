@@ -1,6 +1,6 @@
 {
  "id": "manatal:QV6X543R",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:QV6X543R",
   "ats": "manatal",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:03.707Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -31,5 +36,39 @@
   "why": "Remote senior QA automation with Selenium, Java, Jenkins; 8 years fine.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_QV6X543R/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N5",
+   "N6",
+   "T9",
+   "T1",
+   "T4",
+   "T3",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A6",
+   "P4",
+   "P3",
+   "P10",
+   "P1",
+   "P2",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Selenium Grid"
+   ]
+  }
  }
 }

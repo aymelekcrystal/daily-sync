@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:accenturefederalservices:4731298006",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:accenturefederalservices:4731298006",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:31.383Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -34,5 +39,39 @@
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_accenturefederalservices_4731298006/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T7",
+   "T3",
+   "T10",
+   "T4",
+   "T1",
+   "T5",
+   "A3",
+   "A2",
+   "A4",
+   "A1",
+   "A8",
+   "P1",
+   "P2",
+   "P10",
+   "P9",
+   "P7",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Experience supporting application migrations, upgrades or cloud transformation"
+   ]
+  }
  }
 }

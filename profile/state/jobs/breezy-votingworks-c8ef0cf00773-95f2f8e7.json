@@ -1,6 +1,6 @@
 {
  "id": "breezy:votingworks:c8ef0cf00773",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "breezy:votingworks:c8ef0cf00773",
   "ats": "breezy",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:22:06.866Z",
+   "note": "posting has no description"
   }
  ],
  "fit": {

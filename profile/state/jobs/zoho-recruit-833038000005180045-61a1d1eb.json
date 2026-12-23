@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:833038000005180045",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:833038000005180045",
   "ats": "zoho_recruit",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:53.574Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Web SaaS software QA, matches her skills; experience range fits.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_833038000005180045/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T5",
+   "T6",
+   "T7",
+   "T3",
+   "T12",
+   "T4",
+   "A6",
+   "A4",
+   "A2",
+   "A3",
+   "A5",
+   "P2",
+   "P1",
+   "P10",
+   "P11",
+   "P7",
+   "F1",
+   "F6",
+   "F3"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "evaluate user interfaces for visual consistency, usability and responsiveness"
+   ]
+  }
  }
 }

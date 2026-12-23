@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3745376",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3745376",
   "ats": "careerplug",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:37.462Z",
+   "note": "fixed resume, 1 model call, covers 86%"
   }
  ],
  "fit": {
@@ -34,5 +39,39 @@
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3745376/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T5",
+   "T3",
+   "T4",
+   "T12",
+   "T8",
+   "A1",
+   "A4",
+   "A3",
+   "A7",
+   "A2",
+   "P1",
+   "P2",
+   "P7",
+   "P10",
+   "F2",
+   "F3",
+   "F5"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Agentic QE architectures and production GenAI delivery using LLMs, RAG, MCP, multi-agent orchestration, agent evaluation and governance",
+    "Customer-facing technical leadership, roadmaps and reference architectures"
+   ]
+  }
  }
 }

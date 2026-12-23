@@ -1,6 +1,6 @@
 {
  "id": "breezy:continued:4f7a7608a8d3",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "breezy:continued:4f7a7608a8d3",
   "ats": "breezy",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:22:05.615Z",
+   "note": "posting has no description"
   }
  ],
  "fit": {

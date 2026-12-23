@@ -1,6 +1,6 @@
 {
  "id": "paylocity:ce35ef51-5752-4310-b3bc-cd8d405a1de1:4677848",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "paylocity:ce35ef51-5752-4310-b3bc-cd8d405a1de1:4677848",
   "ats": "paylocity",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:22:56.648Z",
+   "note": "posting has no description"
   }
  ],
  "fit": {

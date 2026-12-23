@@ -1,6 +1,6 @@
 {
  "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:214628",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "oracle:ebxr.fa.us2.oraclecloud.com|CX_1:214628",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:22:50.625Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Senior Java Selenium SDET with AI-driven testing; 6-8 years matches.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214628",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
  }
 }

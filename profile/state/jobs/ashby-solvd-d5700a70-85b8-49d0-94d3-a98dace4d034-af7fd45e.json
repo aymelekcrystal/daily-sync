@@ -1,6 +1,6 @@
 {
  "id": "ashby:solvd:d5700a70-85b8-49d0-94d3-a98dace4d034",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:solvd:d5700a70-85b8-49d0-94d3-a98dace4d034",
   "ats": "ashby",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:22:04.400Z",
+   "note": "fixed resume, 1 model call, covers 82%"
   }
  ],
  "fit": {
@@ -31,5 +36,38 @@
   "why": "AI evaluation and Python test automation with CI; matches her background.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_solvd_d5700a70-85b8-49d0-94d3-a98dace4d034/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N4",
+   "N7",
+   "T4",
+   "T5",
+   "T8",
+   "A3",
+   "A8",
+   "A4",
+   "A2",
+   "P10",
+   "P1",
+   "P8",
+   "P7",
+   "F6",
+   "F3",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 82,
+   "missing": [
+    "Build negative entitlement and security-focused negative tests (authorization, entitlement, data exposure) reported at the right severity",
+    "Build freshness and retirement tests (source-modified-to-index-available lag, retired items disappear on sync)"
+   ]
+  }
  }
 }

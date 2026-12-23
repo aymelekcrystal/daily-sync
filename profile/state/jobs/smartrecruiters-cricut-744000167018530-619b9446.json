@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:cricut:744000167018530",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:cricut:744000167018530",
   "ats": "smartrecruiters",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:18.775Z",
+   "note": "fixed resume, 1 model call, covers 85%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Software QA with web, mobile, API and AI testing; relocation to Utah is fine.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/smartrecruiters_cricut_744000167018530/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N4",
+   "T3",
+   "T5",
+   "T1",
+   "T6",
+   "T12",
+   "A4",
+   "A6",
+   "A2",
+   "A3",
+   "A1",
+   "P2",
+   "P1",
+   "P11",
+   "P10",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Validate software interactions with connected devices and hardware products",
+    "Work with telemetry, analytics and monitoring tools"
+   ]
+  }
  }
 }

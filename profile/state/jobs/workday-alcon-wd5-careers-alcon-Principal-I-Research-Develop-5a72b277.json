@@ -1,6 +1,6 @@
 {
  "id": "workday:alcon|wd5|careers_alcon:Principal-I--Research---Development-Quality-Assurance_R-2026-50959-1",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "workday:alcon|wd5|careers_alcon:Principal-I--Research---Development-Quality-Assurance_R-2026-50959-1",
   "ats": "workday",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:23:15.081Z",
+   "note": "posting has no description"
   }
  ],
  "fit": {

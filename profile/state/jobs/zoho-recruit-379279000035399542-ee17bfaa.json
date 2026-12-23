@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:379279000035399542",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:379279000035399542",
   "ats": "zoho_recruit",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:40.839Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -32,5 +37,34 @@
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2,
   "thin": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_379279000035399542/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T6",
+   "T7",
+   "T2",
+   "T4",
+   "A1",
+   "A3",
+   "A4",
+   "A8",
+   "P1",
+   "P3",
+   "P2",
+   "P6",
+   "F5",
+   "F6",
+   "F1"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }

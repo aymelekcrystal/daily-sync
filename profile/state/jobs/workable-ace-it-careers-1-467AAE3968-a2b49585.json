@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:467AAE3968",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workable:ace-it-careers-1:467AAE3968",
   "ats": "workable",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:18.506Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -33,5 +38,37 @@
   "why": "API and database testing with Postman and SQL; matches her skills.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workable_ace-it-careers-1_467AAE3968/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "T3",
+   "T4",
+   "T7",
+   "T6",
+   "T2",
+   "A4",
+   "A2",
+   "A3",
+   "A1",
+   "A8",
+   "P8",
+   "P10",
+   "P1",
+   "P2",
+   "P11",
+   "F3",
+   "F4",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }

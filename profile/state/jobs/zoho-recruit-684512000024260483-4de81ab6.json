@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:684512000024260483",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "zoho_recruit:684512000024260483",
   "ats": "zoho_recruit",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:23:35.634Z",
+   "note": "posting has no description"
   }
  ],
  "fit": {

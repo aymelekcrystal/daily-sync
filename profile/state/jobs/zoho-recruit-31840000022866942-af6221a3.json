@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:31840000022866942",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "zoho_recruit:31840000022866942",
   "ats": "zoho_recruit",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:23:48.861Z",
+   "note": "fixed resume, 1 model call, covers 92%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Playwright, API, SQL, BDD automation; banking domain only good to have.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/zoho_recruit_31840000022866942/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N6",
+   "T1",
+   "T3",
+   "T4",
+   "T5",
+   "A2",
+   "A5",
+   "A4",
+   "A1",
+   "A3",
+   "P7",
+   "P8",
+   "P5",
+   "P1",
+   "P10",
+   "F1",
+   "F3",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "Understanding of ISO 20022 payment messages such as pacs.008, pacs.009 and pain.001"
+   ]
+  }
  }
 }

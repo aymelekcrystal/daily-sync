@@ -1,6 +1,6 @@
 {
  "id": "ashby:centerfield:34f89607-bb76-44ad-b3ae-4ead1895f4fc",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:centerfield:34f89607-bb76-44ad-b3ae-4ead1895f4fc",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T21:21:59.862Z",
+   "note": "fixed resume, 1 model call, covers 92%"
   }
  ],
  "fit": {
@@ -33,5 +38,38 @@
   "why": "Senior QA automation role; 5+ years; hybrid LA office is acceptable.",
   "at": "2026-12-23T21:18:45.428Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_centerfield_34f89607-bb76-44ad-b3ae-4ead1895f4fc/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N4",
+   "N7",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A8",
+   "P6",
+   "P8",
+   "P1",
+   "P9",
+   "F3",
+   "F4",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "Serverless technologies and observability"
+   ]
+  }
  }
 }

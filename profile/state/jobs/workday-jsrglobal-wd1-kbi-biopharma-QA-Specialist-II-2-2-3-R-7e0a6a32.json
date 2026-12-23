@@ -1,6 +1,6 @@
 {
  "id": "workday:jsrglobal|wd1|kbi_biopharma:QA-Specialist-II--2-2-3-Rotation-12-hour-Night-Shift-_R00008973",
- "state": "picked",
+ "state": "failed",
  "job": {
   "id": "workday:jsrglobal|wd1|kbi_biopharma:QA-Specialist-II--2-2-3-Rotation-12-hour-Night-Shift-_R00008973",
   "ats": "workday",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "failed",
+   "at": "2026-12-23T21:23:29.358Z",
+   "note": "posting has no description"
   }
  ],
  "fit": {
