@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:53:18.967Z",
+ "updated": "2026-12-23T21:00:08.272Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -8391,6 +8391,18 @@
    "items": []
   },
   {
+   "id": "phenom:2030612",
+   "state": "posted",
+   "company": "Cisco",
+   "title": "Software QA Engineer",
+   "url": "https://careers.cisco.com/global/en/apply?jobSeqNo=CISCISGLOBAL2030612EXTERNALENGLOBAL&step=1&stepname=personalInformation",
+   "salary": "$167,700 – $282,000",
+   "resume": "profile/state/pdf/phenom_2030612/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.cisco.com/global/en/apply?jobSeqNo=CISCISGLOBAL2030612EXTERNALENGLOBAL&step=1&stepname=personalInformation#ds=phenom%3A2030612",
+   "items": []
+  },
+  {
    "id": "phenom:278028",
    "state": "posted",
    "company": "Duke Health",
@@ -8400,6 +8412,18 @@
    "resume": "profile/state/pdf/phenom_278028/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II#ds=phenom%3A278028",
+   "items": []
+  },
+  {
+   "id": "phenom:R-10407617",
+   "state": "posted",
+   "company": "Fiserv",
+   "title": "SDET / QA Automation Engineer",
+   "url": "https://careers.fiserv.com/us/en/job/R-10407617/SDET-QA-Automation-Engineer",
+   "salary": "",
+   "resume": "profile/state/pdf/phenom_R-10407617/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://careers.fiserv.com/us/en/job/R-10407617/SDET-QA-Automation-Engineer#ds=phenom%3AR-10407617",
    "items": []
   },
   {
@@ -9162,6 +9186,18 @@
    "items": []
   },
   {
+   "id": "smartrecruiters:MatterhornEarlyAccessPROD-FRAN:744000167674169",
+   "state": "posted",
+   "company": "Matterhorn Early Access (PROD-FRAN)",
+   "title": "Software tester",
+   "url": "https://jobs.smartrecruiters.com/MatterhornEarlyAccessPROD-FRAN/744000167674169-software-tester",
+   "salary": "",
+   "resume": "profile/state/pdf/smartrecruiters_MatterhornEarlyAccessPROD-FRAN_744000167674169/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.smartrecruiters.com/MatterhornEarlyAccessPROD-FRAN/744000167674169-software-tester#ds=smartrecruiters%3AMatterhornEarlyAccessPROD-FRAN%3A744000167674169",
+   "items": []
+  },
+  {
    "id": "smartrecruiters:joveosandbox:744000166212959",
    "state": "posted",
    "company": "Joveo Sandbox",
@@ -9232,6 +9268,110 @@
    "auto": false,
    "go": "https://signin-us.ultipro.com/u/login?state=hqFo2SBvd1N5TllKcDlzR3RRY0NLemxrcXo3ci12dVJKcnF6U6Fur3VuaXZlcnNhbC1sb2dpbqN0aWTZIFloMlhtUTVnaDRBTjFQdmg3VjhWdF9pS2lVOTVkbnE1o2NpZNkkMDRiMjAxNDUtZDIxNy00YmQ0LThmMjAtMjU1MDY3OTdiNmVjpW9yZ2lktG9yZ19tbGdNR3drcTh4ekoyMk5Sp29yZ25hbWWrcGhvMTAwNHBob3g&ui_locales=en#ds=ukg%3Arecruiting2.ultipro.com%7CPHO1004PHOX%7Cacd90700-5979-43ba-b9f1-2d34847188e0%3Af89a7409-e19e-441a-97c6-458294a2a35e",
    "items": []
+  },
+  {
+   "id": "workable:adept-consulting-services-inc:72B038A494",
+   "state": "posted",
+   "company": "Adept Consulting Services, Inc.",
+   "title": "Senior Software Quality Engineer",
+   "url": "https://apply.workable.com/adept-consulting-services-inc/j/72B038A494/apply/",
+   "salary": "",
+   "resume": "profile/state/pdf/workable_adept-consulting-services-inc_72B038A494/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://apply.workable.com/adept-consulting-services-inc/j/72B038A494/apply/#ds=workable%3Aadept-consulting-services-inc%3A72B038A494",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "What are your annual salary expectations in USD?",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 8,
+     "label": "Bachelor’s degree in Computer Science, Information Technology, Software Engineering, or a related field, or equivalent experience?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Extensive experience in software quality assurance or quality engineering for enterprise applications?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Hands-on experience designing, implementing, and maintaining automated test frameworks?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Experience developing test strategies that cover functional, regression, and integration testing, as well as planning for performance and security testing?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Ability to use quality metrics and defect data to identify recurring issues and prioritize improvements?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Experience LEADING quality initiatives across teams and communicating test results and release risks to technical and business stakeholders?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Are you CURRENTLY local and commutable to Harrisburg/Middletown PA?",
+     "type": "radio",
+     "required": true
+    }
+   ]
   },
   {
    "id": "workable:bask-health-1:18C0A53BDE",
@@ -9613,6 +9753,114 @@
     {
      "n": 11,
      "label": "Do you have experience with cloud platforms such as AWS, Azure, or GCP.",
+     "type": "radio",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "workable:scitec:399E5BF139",
+   "state": "posted",
+   "company": "SciTec",
+   "title": "Staff / Senior Staff Test Automation Engineer",
+   "url": "https://apply.workable.com/scitec/j/399E5BF139/apply/",
+   "salary": "$102,000 – $157,000",
+   "resume": "profile/state/pdf/workable_scitec_399E5BF139/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://apply.workable.com/scitec/j/399E5BF139/apply/#ds=workable%3Ascitec%3A399E5BF139",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "This position is primarily based in Boulder with occastional travel to Aurora required. Are you okay with this requirement?",
+     "type": "textarea",
+     "required": true,
+     "answer": "Yes, I am okay with that. Working primarily from Boulder with occasional travel to Aurora fits the way the posting describes the role, with duties split between those two sites. I like being close to the team when collaborating with development leads and the IVT lead on test coverage. My recent work has involved partnering with developers and product owners on acceptance criteria and automation scope, and that goes best when we share a space. I am glad to travel to Aurora whenever the work calls for it.",
+     "drafted": true
+    },
+    {
+     "n": 8,
+     "label": "If you currently have DoD security clearance, what level of security clearance do you maintain?",
+     "type": "textarea",
+     "required": true,
+     "answer": "I do not currently hold a DoD security clearance, so I have no level to report. I understand the work at SciTec supports U.S. national security programs such as missile defense and space domain awareness, and that it requires going through the government's process. I am willing to complete whatever the role requires to be considered for a clearance. I would bring seven years of test automation experience to the team while that process runs.",
+     "drafted": true
+    },
+    {
+     "n": 9,
+     "label": "What testing frameworks have you primarily used?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "What programming languages are you most comfortable testing?",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "This position requires the ability to obtain and maintain a DoD security clearance, including the ability to demonstrate United States citizenship and pass a background check. Are you a United States citizen?",
+     "type": "radio",
+     "required": true,
+     "answer": "YES"
+    },
+    {
+     "n": 12,
+     "label": "Do you have a current DoD security clearance?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "I authorize investigation of all statements contained in this application for employment as may be necessary in arriving at an employment decision. I hereby understand and acknowledge that, unless otherwise defined by applicable law, any employment relationship with this organization is of an \"at will\" nature, which means that the Employee may resign at any time and the Employer may discharge Employee at any time with or without cause. It is further understood that this \"at will\" employment relationship may not be changed by any written document or by conduct unless such change is specifically acknowledged in writing by an authorized executive of this organization. In the event of employment, I understand that false or misleading information given in my application or interview(s) may result in discharge. I understand, also, that I am required to abide by all rules and regulations of the employer.",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "I will complete the EEO forms listed on the following page. As a Federal Contractor, SciTec is subject to reporting this information by law. Information collected in these questions is not used in any applicant’s consideration for employment.",
      "type": "radio",
      "required": true
     }
@@ -10076,6 +10324,18 @@
    "items": []
   },
   {
+   "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
+   "state": "posted",
+   "company": "Itron",
+   "title": "QA Automation Engineer",
+   "url": "https://itron.wd5.myworkdayjobs.com/Itron/job/United-States-of-America-Illinois-Chicago/QA-Automation-Engineer_JR103226-1",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_itron_wd5_itron_QA-Automation-Engineer_JR103226-1/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://itron.wd5.myworkdayjobs.com/Itron/job/United-States-of-America-Illinois-Chicago/QA-Automation-Engineer_JR103226-1#ds=workday%3Aitron%7Cwd5%7Citron%3AQA-Automation-Engineer_JR103226-1",
+   "items": []
+  },
+  {
    "id": "workday:leidos|wd5|external:Lead-Test-Engineer_R-00196878",
    "state": "posted",
    "company": "Leidos",
@@ -10157,6 +10417,18 @@
    "resume": "profile/state/pdf/workday_solvenergy_wd1_solv_external_career_Software-QA-and-Support-Engineer_J14036/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://solvenergy.wd1.myworkdayjobs.com/SOLV_External_Career/job/Remote---CA/Software-QA-and-Support-Engineer_J14036#ds=workday%3Asolvenergy%7Cwd1%7Csolv_external_career%3ASoftware-QA-and-Support-Engineer_J14036",
+   "items": []
+  },
+  {
+   "id": "workday:strayer.wd1.myworkdayjobs.com/job/Remote/QA-Analyst-Lead_R31799",
+   "state": "posted",
+   "company": "Strategic Education, Inc.",
+   "title": "QA Analyst Lead",
+   "url": "https://strayer.wd1.myworkdayjobs.com/SEI/job/Remote/QA-Analyst-Lead_R31799",
+   "salary": "$119,300 – $178,900",
+   "resume": "profile/state/pdf/workday_strayer_wd1_myworkdayjobs_com_job_Remote_QA-Analyst-Lead_R31799/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://strayer.wd1.myworkdayjobs.com/SEI/job/Remote/QA-Analyst-Lead_R31799#ds=workday%3Astrayer.wd1.myworkdayjobs.com%2Fjob%2FRemote%2FQA-Analyst-Lead_R31799",
    "items": []
   },
   {
