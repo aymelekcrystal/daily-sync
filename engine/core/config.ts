@@ -69,8 +69,11 @@ export const ProfileSchema = z.object({
       oneCall: z.boolean().default(true),
       /** Resumes written at the same time (Actions minutes are billed per run, not per resume). */
       parallel: z.number().int().min(1).max(16).default(1),
+      /** pool: pick and order her approved bullets (profile/bullet_pool.yaml), one call per resume (her choice,
+       *  2026-12-23). rewrite: the older flow that writes every bullet fresh per posting. */
+      mode: z.enum(["pool", "rewrite"]).default("pool"),
     })
-    .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true, parallel: 1 }),
+    .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true, parallel: 1, mode: "pool" }),
   /** Slack channel ids and her member id (not secrets); the bot token is the SLACK_BOT_TOKEN secret. */
   slack: z
     .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), applied: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), old: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })

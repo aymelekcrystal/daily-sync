@@ -13,11 +13,11 @@ on:
         required: false
         default: ""
       step:
-        description: "run = full run · check = setup check · recheck = re-read unfinished reviews, close closed postings · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail · mailclean = delete wrong #interviews posts"
+        description: "run = full run · check = setup check · recheck = re-read unfinished reviews, close closed postings · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail · mailclean = delete wrong #interviews posts · retailor = rebuild waiting resumes from her fixed resume"
         required: false
         default: "run"
         type: choice
-        options: [run, check, recheck, repost, poll, redraft, mailcheck, mailback, mailclean]
+        options: [run, check, recheck, repost, poll, redraft, mailcheck, mailback, mailclean, retailor]
 permissions:
   contents: write
   actions: read # the minutes guard reads this month's runs
@@ -37,7 +37,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
       # official CLI, pinned; its own postinstall places the native binary
-      - if: contains(fromJSON('["run", "recheck", "repost", "redraft", "mailclean"]'), inputs.step || 'run')
+      - if: contains(fromJSON('["run", "recheck", "repost", "redraft", "mailclean", "retailor"]'), inputs.step || 'run')
         run: npm install -g @anthropic-ai/claude-code@2.1.337 && claude --version
       - name: Run
         env:

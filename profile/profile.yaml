@@ -52,6 +52,7 @@ tailor:
   models: { write: sonnet, quick: haiku }   # Claude Code CLI aliases, her own subscription
   usePlan: true         # side-by-side 2026-12-08: plan stays (method C, her choice)
   oneCall: true         # bullets + summary in one call (method C)
+  mode: pool            # her fixed resume: pick + order approved bullets from bullet_pool.yaml (2026-12-23); "rewrite" = old flow
   parallel: 10          # 10 resumes at once: writing is waiting on the model, so a run takes a third of the Actions minutes (a burst limit falls back to 2 at a time)
 
 slack:                  # Daily Sync bot (2026-12-08)

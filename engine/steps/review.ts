@@ -34,6 +34,7 @@ export function reviewJob(rec: JobRecord): ReviewJob {
     why: rec.job.why,
     checksPassed: rec.tailor?.checksPassed ?? false,
     problems: rec.tailor?.problems ?? [],
+    coverage: rec.tailor?.coverage,
     items: rec.form?.items ?? [],
     manual: rec.form?.manual,
   };

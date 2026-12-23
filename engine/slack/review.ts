@@ -35,6 +35,8 @@ export interface ReviewJob {
   why: string;
   checksPassed: boolean;
   problems: string[];
+  /** How much of the posting's requirements the resume shows (pool mode); shown, never blocks. */
+  coverage?: { pct: number; missing: string[] };
   items: ReviewItem[];
   manual?: string;
 }
@@ -47,6 +49,7 @@ export function reviewText(j: ReviewJob, footer = true): string {
   // only what is new for this job is listed: questions that need her and answers written for this job;
   // everything else comes from her saved answers and is visible in the screenshot of the filled form
   const fresh = j.items.filter((i) => i.answer === undefined || i.drafted || i.fillFailed);
+  if (j.coverage) lines.push(`:page_facing_up: Resume covers ${j.coverage.pct}% of the posting's requirements${j.coverage.missing.length ? ` (not shown: ${esc(j.coverage.missing.slice(0, 4).join(", "))})` : ""}`);
   if (j.manual) lines.push(`:raised_hand: *Do it yourself:* ${esc(j.manual)}. Your tailored resume is in the thread.`);
   else if (open.length || j.items.some((i) => i.fillFailed)) {
     if (open.length) lines.push(`:question: *Needs your answer:* question ${open.map((i) => i.n).join(", ")}. Press *Düzelt* and fill it in the browser, or reply here like \`${open[0]!.n}: your answer\``);
