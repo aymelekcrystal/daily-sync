@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:sutherland:744000166058059",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "smartrecruiters:sutherland:744000166058059",
   "ats": "smartrecruiters",
@@ -59,6 +59,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:26.916Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -100,7 +105,7 @@
   "channel": "C0CQUED2657",
   "ts": "1796937238.257579"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z",
+ "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {
   "ok": true,
   "why": "Software QA with AI/LLM testing, US remote; strong match.",

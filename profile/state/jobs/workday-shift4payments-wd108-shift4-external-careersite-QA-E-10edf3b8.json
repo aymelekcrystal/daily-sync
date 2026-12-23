@@ -1,6 +1,6 @@
 {
  "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "workday:shift4payments|wd108|shift4_external_careersite:QA-Engineer---SkyTab_JR0000555",
   "ats": "workday",
@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:27.391Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "fit": {
@@ -92,5 +97,5 @@
   "channel": "C0CQUED2657",
   "ts": "1797474427.082579"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z"
+ "checkedAt": "2026-12-23T20:08:05.936Z"
 }

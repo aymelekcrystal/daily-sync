@@ -1,6 +1,6 @@
 {
  "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "workday:revelyst.wd1.myworkdayjobs.com/job/Carlsbad-CA/Software-QA-Engineer_R0013702",
   "ats": "workday",
@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:27.368Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "fit": {
@@ -91,5 +96,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1797906339.158699"
- }
+ },
+ "checkedAt": "2026-12-23T20:08:05.936Z"
 }

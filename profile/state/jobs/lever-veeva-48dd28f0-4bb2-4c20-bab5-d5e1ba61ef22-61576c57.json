@@ -1,6 +1,6 @@
 {
  "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "lever:veeva:48dd28f0-4bb2-4c20-bab5-d5e1ba61ef22",
   "ats": "lever",
@@ -43,6 +43,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:26.527Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -283,7 +288,7 @@
   "channel": "C0CQUED2657",
   "ts": "1797098186.159439"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z",
+ "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {
   "ok": true,
   "why": "Software engineer in test, remote-friendly, matches her skills.",

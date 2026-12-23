@@ -1,6 +1,6 @@
 {
  "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "paylocity:b080b7e4-b315-4618-b0c7-5214991a9bb4:4745455",
   "ats": "paylocity",
@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:26.738Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "fit": {
@@ -477,5 +482,5 @@
   "channel": "C0CQUED2657",
   "ts": "1797733499.536209"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z"
+ "checkedAt": "2026-12-23T20:08:05.936Z"
 }

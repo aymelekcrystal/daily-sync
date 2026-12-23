@@ -1,6 +1,6 @@
 {
  "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "clearcompany:b6ef3cd7-e872-711f-fde5-04a6e2f4ef2e",
   "ats": "clearcompany",
@@ -60,6 +60,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:25.584Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -101,7 +106,7 @@
   "channel": "C0CQUED2657",
   "ts": "1796937235.430669"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z",
+ "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {
   "ok": true,
   "why": "Remote US software QA automation, matches her skills; 5+ years fine.",

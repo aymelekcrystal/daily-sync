@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3731849",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3731849",
   "ats": "careerplug",
@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:25.522Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -345,7 +350,7 @@
   "channel": "C0CQUED2657",
   "ts": "1797098183.315869"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z",
+ "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {
   "ok": true,
   "why": "AI evaluation and testing work with Python and CI/CD, which matches her background.",

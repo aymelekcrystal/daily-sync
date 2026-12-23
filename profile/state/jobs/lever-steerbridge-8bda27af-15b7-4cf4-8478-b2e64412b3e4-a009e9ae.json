@@ -1,6 +1,6 @@
 {
  "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "lever:steerbridge:8bda27af-15b7-4cf4-8478-b2e64412b3e4",
   "ats": "lever",
@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:26.517Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "fit": {
@@ -318,5 +323,5 @@
   "channel": "C0CQUED2657",
   "ts": "1797560759.020239"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z"
+ "checkedAt": "2026-12-23T20:08:05.936Z"
 }

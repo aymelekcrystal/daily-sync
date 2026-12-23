@@ -1,6 +1,6 @@
 {
  "id": "ashby:rain-technologies:6d4020fd-980e-4413-b593-8665cd4ef4cf",
- "state": "posted",
+ "state": "tailored",
  "job": {
   "id": "ashby:rain-technologies:6d4020fd-980e-4413-b593-8665cd4ef4cf",
   "ats": "ashby",
@@ -60,6 +60,11 @@
    "state": "posted",
    "at": "2026-12-23T19:56:25.347Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-23T20:08:05.936Z",
+   "note": "form read again"
   }
  ],
  "tailor": {
@@ -399,7 +404,7 @@
   "channel": "C0CQUED2657",
   "ts": "1796918132.792049"
  },
- "checkedAt": "2026-12-22T02:25:40.897Z",
+ "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {
   "ok": true,
   "why": "Playwright, API, mobile QA automation, remote US.",
