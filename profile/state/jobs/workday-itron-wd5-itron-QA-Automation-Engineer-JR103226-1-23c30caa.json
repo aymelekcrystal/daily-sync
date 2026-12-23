@@ -1,6 +1,6 @@
 {
  "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:itron|wd5|itron:QA-Automation-Engineer_JR103226-1",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:59:31.337Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:59:43.055Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Testing GIS based applications and geospatial data validation"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://itron.wd5.myworkdayjobs.com/Itron/job/United-States-of-America-Illinois-Chicago/QA-Automation-Engineer_JR103226-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "phenom:2030612",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:2030612",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:59:38.452Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:59:43.055Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Mentor junior team members"
    ]
   }
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.cisco.com/global/en/apply?jobSeqNo=CISCISGLOBAL2030612EXTERNALENGLOBAL&step=1&stepname=personalInformation",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

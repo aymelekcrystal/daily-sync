@@ -1,6 +1,6 @@
 {
  "id": "workable:scitec:399E5BF139",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:scitec:399E5BF139",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:59:35.205Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:59:43.055Z",
+   "note": "14 questions"
   }
  ],
  "fit": {
@@ -74,5 +79,232 @@
     "Helm charts, ArgoCD, Ansible Playbooks for deployment pipelines"
    ]
   }
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/scitec/j/399E5BF139/apply/",
+  "fieldsHash": "dbae060cc74da449",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f7",
+    "label": "Cover letter",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "This position is primarily based in Boulder with occastional travel to Aurora required. Are you okay with this requirement?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "If you currently have DoD security clearance, what level of security clearance do you maintain?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "What testing frameworks have you primarily used?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "What programming languages are you most comfortable testing?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "This position requires the ability to obtain and maintain a DoD security clearance, including the ability to demonstrate United States citizenship and pass a background check. Are you a United States citizen?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Do you have a current DoD security clearance?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "I authorize investigation of all statements contained in this application for employment as may be necessary in arriving at an employment decision. I hereby understand and acknowledge that, unless otherwise defined by applicable law, any employment relationship with this organization is of an \"at will\" nature, which means that the Employee may resign at any time and the Employer may discharge Employee at any time with or without cause. It is further understood that this \"at will\" employment relationship may not be changed by any written document or by conduct unless such change is specifically acknowledged in writing by an authorized executive of this organization. In the event of employment, I understand that false or misleading information given in my application or interview(s) may result in discharge. I understand, also, that I am required to abide by all rules and regulations of the employer.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "I will complete the EEO forms listed on the following page. As a Federal Contractor, SciTec is subject to reporting this information by law. Information collected in these questions is not used in any applicant’s consideration for employment.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "YES",
+     "NO"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "This position is primarily based in Boulder with occastional travel to Aurora required. Are you okay with this requirement?",
+    "required": true,
+    "answer": "Yes, I am okay with that. Working primarily from Boulder with occasional travel to Aurora fits the way the posting describes the role, with duties split between those two sites. I like being close to the team when collaborating with development leads and the IVT lead on test coverage. My recent work has involved partnering with developers and product owners on acceptance criteria and automation scope, and that goes best when we share a space. I am glad to travel to Aurora whenever the work calls for it.",
+    "drafted": true
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "If you currently have DoD security clearance, what level of security clearance do you maintain?",
+    "required": true,
+    "answer": "I do not currently hold a DoD security clearance, so I have no level to report. I understand the work at SciTec supports U.S. national security programs such as missile defense and space domain awareness, and that it requires going through the government's process. I am willing to complete whatever the role requires to be considered for a clearance. I would bring seven years of test automation experience to the team while that process runs.",
+    "drafted": true
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "What testing frameworks have you primarily used?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "What programming languages are you most comfortable testing?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "radio",
+    "label": "This position requires the ability to obtain and maintain a DoD security clearance, including the ability to demonstrate United States citizenship and pass a background check. Are you a United States citizen?",
+    "required": true,
+    "answer": "YES",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "Do you have a current DoD security clearance?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "I authorize investigation of all statements contained in this application for employment as may be necessary in arriving at an employment decision. I hereby understand and acknowledge that, unless otherwise defined by applicable law, any employment relationship with this organization is of an \"at will\" nature, which means that the Employee may resign at any time and the Employer may discharge Employee at any time with or without cause. It is further understood that this \"at will\" employment relationship may not be changed by any written document or by conduct unless such change is specifically acknowledged in writing by an authorized executive of this organization. In the event of employment, I understand that false or misleading information given in my application or interview(s) may result in discharge. I understand, also, that I am required to abide by all rules and regulations of the employer.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "I will complete the EEO forms listed on the following page. As a Federal Contractor, SciTec is subject to reporting this information by law. Information collected in these questions is not used in any applicant’s consideration for employment.",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:MatterhornEarlyAccessPROD-FRAN:744000167674169",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:MatterhornEarlyAccessPROD-FRAN:744000167674169",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:59:41.561Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:59:43.055Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "QA metrics and reporting dashboards"
    ]
   }
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/MatterhornEarlyAccessPROD-FRAN/744000167674169-software-tester",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

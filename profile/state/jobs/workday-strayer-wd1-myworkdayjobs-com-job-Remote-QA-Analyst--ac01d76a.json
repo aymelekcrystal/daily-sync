@@ -1,6 +1,6 @@
 {
  "id": "workday:strayer.wd1.myworkdayjobs.com/job/Remote/QA-Analyst-Lead_R31799",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:strayer.wd1.myworkdayjobs.com/job/Remote/QA-Analyst-Lead_R31799",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:59:40.243Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:59:43.055Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Define and report quality metrics such as escaped defects and flaky test rate"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://strayer.wd1.myworkdayjobs.com/SEI/job/Remote/QA-Analyst-Lead_R31799",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

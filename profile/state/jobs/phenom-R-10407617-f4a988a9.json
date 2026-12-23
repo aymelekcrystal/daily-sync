@@ -1,6 +1,6 @@
 {
  "id": "phenom:R-10407617",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:R-10407617",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-23T20:59:38.083Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-23T20:59:43.055Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -70,5 +75,13 @@
     "Migrate Selenium or other legacy automation scripts to Playwright"
    ]
   }
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.fiserv.com/us/en/job/R-10407617/SDET-QA-Automation-Engineer",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
