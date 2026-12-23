@@ -20,7 +20,7 @@ feed:
   jobsUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/jobs.json
   descUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/docs/desc.json
   appliedEncUrl: https://raw.githubusercontent.com/aymelekcrystal/job-radar/main/data/applied.enc
-  kinds: [ok, ece, move]   # move = office in another state: picked only after remote and Raleigh-area postings
+  kinds: [ok, ece, check, move]   # check = remote not certain (Crystal 2026-12-23: apply anyway, remote first); move = office in another state: picked only after remote and Raleigh-area postings
   # titles of other professions that only share a word with QA ("AI Evaluator" for lawyers, tax experts, doctors)
   titleExclude:
     - '\b(legal|law|lawyer|attorney|paralegal|tax|accounting|accountant|auditing|payroll)\b'
@@ -36,11 +36,11 @@ feed:
     - '\b(systems? administrator|configuration manager|help ?desk|service desk)\b'
 
 limits:
-  dailyCap: 30          # her choice 2026-12-14: 2 runs x 15 resumes so the free minutes last the month
-  tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
+  dailyCap: 400  # TEMP catch-up 2026-12-23 (her ask: prepare everything while the repo is public); was 30:         # her choice 2026-12-14: 2 runs x 15 resumes so the free minutes last the month
+  tailorPerRun: 80  # TEMP catch-up 2026-12-23; was 15:     # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
   minutesStop: 1950    # her choice 2026-12-14: 2 runs a day, stop new work just under the 2,000 free minutes (sends + mail keep a margin)
   maxAgeDays: 45
-  perCompany: 1         # her rule 2026-12-13: one application per company (never two different resumes to one company);
+  perCompany: 0  # no limit (Crystal 2026-12-23: "bir sınır olmasın", same fixed resume everywhere); was 1:        # her rule 2026-12-13: one application per company (never two different resumes to one company);
   perCompanyDays: 180   #   of several fitting openings the one asking for the fewest years is taken
   autoSend: true        # her browser sends complete applications by itself (Crystal 2026-12-12: trial of 10)
   autoMaxProblems: 3    # only resumes with at most this many open check notes
