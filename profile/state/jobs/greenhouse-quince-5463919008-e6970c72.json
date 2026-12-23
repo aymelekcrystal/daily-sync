@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:quince:5463919008",
- "state": "submitting",
+ "state": "unsure",
  "job": {
   "id": "greenhouse:quince:5463919008",
   "ats": "greenhouse",
@@ -59,6 +59,11 @@
   {
    "state": "submitting",
    "at": "2026-12-23T20:25:24.662Z"
+  },
+  {
+   "state": "unsure",
+   "at": "2026-12-23T20:25:42.225Z",
+   "note": "no confirmation page"
   }
  ],
  "fit": {
