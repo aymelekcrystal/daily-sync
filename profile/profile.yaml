@@ -36,8 +36,8 @@ feed:
     - '\b(systems? administrator|configuration manager|help ?desk|service desk)\b'
 
 limits:
-  dailyCap: 400  # TEMP catch-up 2026-12-23 (her ask: prepare everything while the repo is public); was 30:         # her choice 2026-12-14: 2 runs x 15 resumes so the free minutes last the month
-  tailorPerRun: 80  # TEMP catch-up 2026-12-23; was 15:     # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
+  dailyCap: 30          # her choice 2026-12-14: 2 runs x 15 resumes so the free minutes last the month
+  tailorPerRun: 15      # full (model) tailorings per run; one run stays inside one 5-hour window of her plan
   minutesStop: 1950    # her choice 2026-12-14: 2 runs a day, stop new work just under the 2,000 free minutes (sends + mail keep a margin)
   maxAgeDays: 45
   perCompany: 0  # no limit (Crystal 2026-12-23: "bir sınır olmasın", same fixed resume everywhere); was 1:        # her rule 2026-12-13: one application per company (never two different resumes to one company);
