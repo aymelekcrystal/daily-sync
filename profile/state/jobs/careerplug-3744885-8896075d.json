@@ -1,0 +1,42 @@
+{
+ "id": "careerplug:3744885",
+ "state": "skipped",
+ "job": {
+  "id": "careerplug:3744885",
+  "ats": "careerplug",
+  "board": "careerplug/SMART TECH SKILLS LLC",
+  "title": "QA/Test Manager 3",
+  "company": "SMART TECH SKILLS LLC",
+  "location": "Austin, TX",
+  "url": "https://smart-tech-skills.careerplug.com/jobs/3744885",
+  "posted": "2026-12-21T20:29:08+00:00",
+  "first_seen": "2026-12-22T16:00:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Austin, TX",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Benefits:\n• Competitive salary\nLocation\nOnsite in Austin, TX.\nExperience Level\nSenior Level (11+ years of relevant experience).\nRole Overview\nWe are seeking a Senior QA Lead to oversee quality assurance, test automation, and data validation for enterprise Electronic Health Record (EHR) SaaS implementations. This role focuses on EHR data migrations, ETL testing, clinical workflow validation, and automated testing frameworks. The QA Lead will establish testing strategies, coordinate defect resolution, and verify data integrity and application functionality throughout implementation. The position collaborates with development teams, healthcare stakeholders, vendors, and project leadership to support deployment readiness and compliance requirements.\nKey Responsibilities\nQA Strategy & Test Management\n• Lead QA strategy, test planning, and execution for enterprise EHR SaaS implementations.\n• Develop comprehensive test plans, test cases, traceability matrices, and execution reports.\n• Manage QA resources, testing schedules, and quality assurance deliverables.\n• Monitor testing progress, identify risks, and prepare executive status reports.\nTest Automation & Framework Development\n• Develop and maintain automated test scripts using Selenium, Playwright, and Cypress.\n• Build automated regression testing suites and reusable test frameworks.\n• Execute functional, integration, and regression testing across EHR applications.\n• Improve automated testing processes to support consistent application validation.\nEHR Data Migration & ETL Validation\n• Lead ETL validation and legacy EHR data conversion testing.\n• Perform SQL-based data validation, record reconciliation, and data integrity verification.\n• Identify and resolve data discrepancies during migration and conversion activities.\n• Validate migrated healthcare data against source records and business requirements.\nClinical Workflow & Integration Testing\n• Validate clinical, pharmacy, scheduling, medication, billing, and patient documentation workflows.\n• Coordinate system integration testing and healthcare interoperability validation.\n• Verify HL7 and FHIR integrations supporting clinical data exchange.\n• Support vendor release validation and end-to-end application testing.\nUAT, Compliance & Deployment Readiness\n• Coordinate user acceptance testing, defect triage, resolution, and retesting.\n• Track testing defects and collaborate with technical teams on corrective actions.\n• Maintain testing documentation and compliance evidence supporting HIPAA requirements.\n• Assess application readiness and support deployment validation.\nRequired Qualifications\n• 11+ years of experience in QA leadership, EHR testing, test automation, ETL validation, and healthcare SaaS implementations.\n• Proficiency in Selenium, Playwright, Cypress, automated test scripting, and test framework development.\n• Experience with EHR data migration, ETL testing, data reconciliation, SQL validation, and legacy system conversions.\n• Experience with functional testing, integration testing, regression testing, UAT, and clinical workflow validation.\n• Experience with Azure DevOps, Jira, ALM, and enterprise test management processes.\n• Experience with HL7, FHIR, HIPAA compliance, and healthcare data interoperability.\n• Excellent verbal and written communication skills.\nPreferred Qualifications\n• Experience coordinating vendor release validation and deployment readiness for enterprise EHR SaaS implementations.\n• Experience validating pharmacy, medication, scheduling, billing, and patient documentation workflows.\nCore Skills & Attributes\n• Strong QA leadership and test management capabilities.\n• Excellent analytical thinking and technical troubleshooting skills.\n• Attention to data accuracy, application quality, and regulatory compliance.\n• Ability to coordinate testing activities across technical teams, vendors, and healthcare stakeholders.\n• Strong organizational skills for managing testing schedules, resources, and defect resolution.\n• Clear verbal and written communication and executive reporting skills.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Requires 11+ years and EHR domain experience. (\"11+ years of experience in QA leadership, "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 11+ years and EHR domain experience. (\"11+ years of experience in QA leadership, EHR testing, test automation, ETL validation\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

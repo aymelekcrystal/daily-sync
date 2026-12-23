@@ -1,0 +1,35 @@
+{
+ "id": "greenhouse:freenome:8955354002",
+ "state": "picked",
+ "job": {
+  "id": "greenhouse:freenome:8955354002",
+  "ats": "greenhouse",
+  "board": "greenhouse/freenome",
+  "title": "Senior Software Test Engineer I (Contractor)",
+  "company": "Freenome",
+  "location": "Remote",
+  "url": "https://job-boards.greenhouse.io/freenome/jobs/8955354002",
+  "posted": "2026-11-30T17:10:18+00:00",
+  "first_seen": "2026-11-30T18:15:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "About this opportunity:\nAt Freenome, we’re seeking a Senior Software Test Engineer I with strong hands-on expertise in building test automation and defining comprehensive, risk-based test strategies. The ideal candidate combines deep test engineering knowledge with exceptional analytical skills and a strong interest in genomics. They can break down complex systems, trace data across services and workflows, identify failure modes, and translate ambiguous requirements into targeted verification plans.\nIn this role, you will shape test architecture and automation for complex, data-intensive software; design coverage across APIs, services, integrations, user interfaces, and end-to-end workflows; and use test results and system behavior to investigate issues and guide engineering decisions. You will collaborate across the organization to improve testability, identify defects early, and deliver reliable technology.\nYou’re energized by Freenome’s mission and the technical challenge of building software that supports advances in cancer screening. You bring a rigorous, evidence-based approach to quality and focus on outcomes: robust coverage, actionable findings, and dependable releases.\nWhat you’ll do:\n• Define and automate test plans across Freenome’s integrated platform and end-to-end lab workflows, covering data ingestion, processing, transformation, outputs, and interactions across connected systems.\n• Architect, build, and continuously improve scalable test automation frameworks using programming languages, libraries, and commercial and in-house tools.\n• Develop reusable automated tests across APIs, microservices, integrations, and end-to-end workflows, with clear links to requirements, risks, and release criteria.\n• Design and manage complex test data: create, manipulate, and validate datasets, and prepare payload files that exercise representative, boundary, and failure scenarios.\n• Investigate failures across pipeline stages and system boundaries, using data analysis and system behavior to isolate root causes and provide actionable findings.\n• Integrate AI development tools into test automation workflows to accelerate development, test generation, and debugging; review and validate generated code and tests for correctness, security, and maintainability.\n• Collaborate with cross-functional stakeholders across Freenome to clarify requirements, improve system testability, and assess release readiness.\n• Set high standards for automation quality through design and code reviews, technical guidance, and mentoring.\nMust haves:\n• 5+ years of hands-on test automation engineering experience and a proven track record of building and deploying automation frameworks for enterprise-scale distributed systems.\n• Working knowledge of using AI development tools such as Codex, Claude Code, Cursor or similar to accelerate automation development, test generation, debugging, and framework optimization.\n• Experience creating software quality processes, strategies, and metrics in an Agile environment\n• Expertise in designing and executing automated backend tests for REST APIs and microservices.\n• Strong proficiency in Python, including developing and maintaining automated test frameworks and suites, and integrating them with commercial and in-house testing tools.\n• Working knowledge of CI/CD concepts and familiarity with platforms such as GitLab CI/CD, Jenkins, or Azure Pipelines, including how automated tests are run and results are reviewed.\n• Demonstrated technical leadership in advancing test engineering practices, mentoring engineers, and fostering a sustainable culture of quality.\n• Proven ability to achieve goals in a highly collaborative, fast-paced environment.\n• BS or higher in computer science or a related technical field, or comparable experience.\nNice to haves:\n• Experience with cloud-native technologies used to deploy and operate distributed applications, such as Docker, Kubernetes, Terraform, or similar tools.\n• Experience applying risk-based verification, maintaining requirements traceability and controlled test evidence, and supporting change management for regulated software.\n• Domain-specific experience in computational biology, genomics or a related field\nAdditional information:\nContractors may be hired through a third-party provider and will be considered contingent workers. We invite you to check out our career page @ freenome.com/job-openings/ for additional company information.\nFreenome is proud to be an equal opportunity employer and we value diversity. Freenome does not discriminate on the basis of race, color, religion, marital status, age, national origin, ancestry, physical or mental disability, medical condition, pregnancy, genetic information, gender, sexual orientation, gender identity or expression, veteran status, or any other status protected under federal, state, or local law.\nApplicants have rights under Federal Employment Laws.\n• Family & Medical Leave Act (FMLA)\n• Equal Employment Opportunity (EEO)\n• Employee Polygraph Protection Act (EPPA)\nCalifornia applicants please review the CCPA Notice at Collection here:\n• California Consumer Privacy Act (CCPA)\n#LI-REMOTE",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Python, REST API automation, CI/CD, 5+ years; genomics only interest.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

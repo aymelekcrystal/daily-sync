@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:gusto:8244953",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:gusto:8244953",
+  "ats": "greenhouse",
+  "board": "greenhouse/gusto",
+  "title": "AI Quality and Evals Analyst",
+  "company": "Gusto, Inc.",
+  "location": "Atlanta, GA - Hybrid; Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid; Scottsdale, AZ - Hybrid; Toronto, ON - Hybrid (+1 more)",
+  "url": "https://job-boards.greenhouse.io/gusto/jobs/8244953",
+  "posted": "2026-12-22T18:32:42+00:00",
+  "first_seen": "2026-12-23T21:00:00+00:00",
+  "salary": "$91,800 – $108,000",
+  "kind": "move",
+  "why": "Relocation: office in Atlanta, GA - Hybrid; Denver, CO - Hybrid; New York, NY - Hy",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About Gusto\nAt Gusto, we're on a mission to grow the small business economy. We handle the hard stuff — payroll, health insurance, 401(k)s, and HR — so owners can focus on their craft and their customers. With teams in Denver, San Francisco, and New York, we support more than 500,000 small businesses nationwide and are building a workplace that reflects the people we serve.\nAll full-time employees receive competitive base pay, benefits, and equity (RSUs) — because everyone who helps build Gusto should share in its success. Offer amounts are determined by role, level, and location. Learn more about our Total Rewards philosophy .\nAI is a fundamental part of how work gets done at Gusto. We expect all team members to actively engage with AI tools relevant to their role and grow their fluency as the technology evolves. AI experience requirements vary by role and will be assessed during the interview process.\nAbout the Role:\nIn this role, you’ll be that human standard. You’ll read real conversations closely to find exactly what went wrong and why, whether an agent gave a wrong answer or took a wrong action. You’ll help build the human-verified answer key that automated checks are tested against, and you’ll surface failure patterns with clear evidence. You’ll work alongside product, engineering, and customer-facing teams, giving them well-supported findings so they can decide what to build and fix. We hire for judgment and comfort with ambiguity, and we teach the technical skills.\nAbout the Team:\nGusto’s AI agents answer questions and take actions on behalf of our customers and our own teams, on matters of pay, tax, and benefits, where a mistake costs a small business real money and trust. The Human Evaluation team is the human standard those agents are held to. We make it knowable whether our agents are getting it right, and we turn expert human judgment into the measurement and training data that product and engineering use to improve them. As Gusto automates more of its service, this work grows rather than disappears. Every new agent and every automated check needs a human standard to answer to.\nHere’s what you’ll do day-to-day:\nShape the agent from the start\n• Bring Gusto's service principles into the agent spec from day one: accuracy, honesty about limits, warm handoffs, and respect for the customer's time. Combine them with what the agent team cares most about, and write the result into expected behavior, voice and tone, persona differences, escalation rules, and guardrails\n• Turn how experts actually do the work (sales playbooks, care decision trees, compliance rules) into spec language, and build checks for it in stages as the agent gains capability\n• Define the ideal experience for your agent's key intents, whether that's resolving a payroll problem or running a strong discovery conversation, and use it to show the gap between today's behavior and great, including gaps the team hasn't named yet\nFind what's going wrong and why\n• Go deep on real conversations and traces, and on the anomalies Human Evaluation Analysts flag\n• Connect what you see to how the agent is built: say whether a failure comes from the prompt, a tool, a knowledge source, or a missing capability, and work it through with Eng\n• As agents take actions on a customer's behalf, define what a correct, permitted action looks like and how to grade it\nOwn the point of view\n• Form your own view of what a great experience looks like for this agent and bring it to the team. Their priorities shape where you focus; they don't replace your standard\n• Rank failure modes by customer impact, compliance risk, and frequency, recommend what to fix first, and put your name on the readout\n• Give PMs evidence they can trace back to the conversation, and tell Eng how we'll know a fix worked\n• Set what your agent's evaluation can and can't claim: decide coverage and sampling, and move the team from discovery findings to scored trend lines before quality decisions depend on them\nBuild the evals data pipeline\n• Make human review compound. Treat human review, annotated datasets, judge calibration, and training signal as one instrumented loop, so expert judgment improves the system instead of disappearing into a report\n• Partner with the AI Service Quality lead and other Embedded Evaluators on gold sets, labeled datasets, agreement thresholds, and a regular calibration cadence\n• Pilot better ways to see what's happening in the logs, such as topic and pattern detection, clustering, and smarter sampling. Set baselines and success criteria up front, keep a random sample alongside any automated triage, and turn what works into repeatable practice\n• Build the scorers for your agent yourself: write the judge prompt, rules, and pass/fail conditions, with one criterion per scorer\n• Calibrate each scorer against human-labeled samples, tune it until it agrees with human graders at the threshold you set, and recalibrate when the agent's capabilities change\n• Build and maintain the gold sets and labeled datasets your scorers are tested against\n• Ship scorers into production with Eng and MLAI, and monitor their results so the team can trust them\nPartner closely with Engineering\n• Work side by side with the engineers building your agent: pair on failures, walk through traces together, and agree on what a fix should change\n• Write tickets Eng can act on without a follow-up meeting: where the failure comes from, which intents it affects, and how the scorer will show it's fixed\n• Make changes yourself where you have access, such as prompt adjustments or evaluator updates, and bring in an engineer when a change touches agent behavior you're not yet comfortable with\n• After each fix, confirm the scorer moves from failing to passing, then run the loop again\nRun your own pipeline\n• Own your intake: track requests from PMs and Eng, set weekly priorities by customer impact and due dates, and keep stakeholders aligned on what's coming\n• Say no or renegotiate early when capacity is short, instead of absorbing the overflow\n• Maintain a productive bias for action, identify when additional subject matter expertise is required to achieve intended outcome and maintain integrity of signal (e.g. Legal, Compliance, Privacy, etc.)\n• Stay connected to core Labs through shared calibration and the failure taxonomy\nHand off and roll forward\n• Turn what you learn into rubrics Analysts apply and scores that run online, so the agent can move to steady-state monitoring, and set the rules for how AI assists graders (it can search and summarize; the grade stays human)\n• Roll off when online scores carry monitoring, no new failure modes are appearing, and the agent is not in active development. Roll back in for regressions or major launches\nHere’s what we're looking for:\n• Domain depth: 3+ years in a Gusto CX, Sales, Account Partner, or Onboarding role, or equivalent payroll, tax, or benefits work. You know what's correct and safe for the customer, drawing on compliance ",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Requires payroll/benefits domain experience she lacks. (\"3+ years in a Gusto CX, Sales, Ac"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires payroll/benefits domain experience she lacks. (\"3+ years in a Gusto CX, Sales, Account Partner, or Onboarding role, or equivalent payroll, tax, or benefits wo\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

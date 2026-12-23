@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:via:8973934002",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:via:8973934002",
+  "ats": "greenhouse",
+  "board": "greenhouse/via",
+  "title": "FIeld QA Engineer",
+  "company": "Via",
+  "location": "New York",
+  "url": "https://job-boards.greenhouse.io/via/jobs/8973934002",
+  "posted": "2026-12-07T08:59:18+00:00",
+  "first_seen": "2026-12-12T18:00:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Office city listed, but the description says remote",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Via is on a mission to create public transportation systems that provide far greater access to jobs, healthcare, and education. Our platform serves as the technology backbone for modern transit networks, transforming antiquated and siloed public transportation systems into smart, data-driven, and efficient digital networks. With hundreds of agency partners around the world, Via is recognized as the leading transportation technology and service provider globally.\nAs a Field Engineer at Via, you will bridge the gap between our core engineering organization and the real-world transit fleets running across the United States. You will lead the physical and digital deployment of Via’s onboard hardware and software ecosystems-transforming municipal transit buses into connected, data-driven vehicles. Sitting directly within our engineering org, you will install the onboard hardware that revolutionizes municipal buses—upgrading everyday vehicles into connected, modern transit experiences that genuinely delight riders. This is a hands-on, high-impact role on a collaborative team where your insights from the field directly shape Via’s future hardware architecture and deployment tooling.\nAbout the Role:\n• Lead end-to-end fleet deployments: Own the on-site installation, configuration, and commissioning of onboard hardware across partner transit depots nationwide.\n• Provision and debug onboard software: Deploy firmware updates, configure mobile device management (MDM) profiles, and troubleshoot Android/Linux-based vehicle software and cellular connectivity issues in live transit environments.\n• Automate and scale deployment workflows: Partner with software and systems engineers to streamline device provisioning, improve field diagnostics, and build repeatable installation playbooks that cut down per-bus setup time.\n• Act as the engineering feedback loop: Capture edge cases, hardware failure modes, and environmental quirks encountered in the field, translating them into crisp technical bug reports and architectural improvements for our R&D and product teams.\n• Spearhead pilot launches for next-gen hardware: Run early field trials for emerging transit technologies - such as automated passenger counters (APCs), fare validation systems, and CAN-bus integrations - before scaling them across new markets.\nAbout You:\n• Hands-on hardware and/or vehicle systems background: 2+ years of experience in field engineering, fleet telematics, IoT deployments, or low-voltage electrical installations (12V/24V vehicle systems, wiring harnesses, and hardware mounting).\n• Software and networking fluency: Comfortable troubleshooting cellular routers, GPS/GNSS modules, MDM platforms, and Android or Linux-based environments using logs, diagnostic tools, and APIs.\n• Scripting and automation chops: Familiarity with Python, Bash, or similar tools to automate device setup, run health checks, or parse telemetry data is a strong plus.\n• Experience using AI models and tools to diagnose technical issues, interpret logs, or speed up root-cause analysis in the field is a plus\n• Ready for nationwide travel with remote flexibility: Able to travel up to 50–75% of the time to partner transit depots across the US (valid US driver's license required). When you are not on-site with a fleet, this role is remote-flexible with no daily in-office requirement.\n• Methodical, real-world problem solver: You enjoy diagnosing messy, physical-meets-digital issues - whether it is a flaky cellular handoff in a concrete depot or an unexpected wiring quirk on a 10-year-old bus.\n• Adaptable communicator: You can effortlessly switch gears between talking shop with fleet mechanics on a garage floor and writing clear technical root-cause analyses for backend engineers.\n• High-ownership operator: You thrive with autonomy in the field, taking full responsibility for getting a fleet safely live while knowing exactly when to loop in core engineering to unblock complex issues.\nCompensation and Benefits:\n• Base Salary Range: 80-120$ per year plus variable pay and equity as part of a total compensation package. Final compensation will be determined by the candidate’s experience, knowledge, and skills.\n• Comprehensive health coverage, with low-cost dental and vision plans.\n• A 401(k) with company match and vesting.\n• Fully paid parental leave for new parents, with extended leave options.\n• Additional benefits (mental health, pet insurance, and other wellness perks).\n• 20 days of paid time off (PTO) annually.\nThere has never been a more exciting time to be on the cutting edge of public mobility. Ready to join the ride?\nVia is an equal opportunity employer.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Physical hardware installation on buses, not software QA (\"Hands-on hardware and/or vehicl"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Physical hardware installation on buses, not software QA (\"Hands-on hardware and/or vehicle systems background: 2+ years of experience in field engineering, fleet telema\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

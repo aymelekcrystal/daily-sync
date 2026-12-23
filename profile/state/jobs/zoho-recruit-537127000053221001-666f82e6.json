@@ -1,0 +1,40 @@
+{
+ "id": "zoho_recruit:537127000053221001",
+ "state": "skipped",
+ "job": {
+  "id": "zoho_recruit:537127000053221001",
+  "ats": "zoho_recruit",
+  "board": "zoho_recruit/CTI Consulting",
+  "title": "Automation Tester 181166",
+  "company": "CTI Consulting",
+  "location": "",
+  "url": "https://cticonsulting.zohorecruit.com/jobs/Careers/537127000053221001",
+  "posted": "2026-12-02T00:00:00+00:00",
+  "first_seen": "2026-12-03T17:30:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "The Role We are seeking a highly experienced software engineer to lead the design and development of next-generation trading systems.\nThis is a hands-on technical leadership role focused on building scalable, resilient, and high-performance trading infrastructure.\nYou’ll collaborate across teams, mentor engineers, and drive innovation in a mission-critical environment.\nDesign, develop, and optimize KDB+ databases and q analytics for high?volume trading and market data Develop Python-based AI and quantitative models for research, prediction, classification, and signal generation Apply machine learning techniques to time?series data (feature engineering, model training, evaluation) Build research and backtesting frameworks integrating AI models with historical data Translate quantitative and ML research into robust, production-ready systems Integrate AI models into real-time and batch pipelines Optimize analytics and model evaluation for performance, stability, and scalability Collaborate with quants, product owners, and engineering teams on model deployment and monitoring The Expertise You Have: Experienced in Serenity Cucumber Framework, Selenium, Playwright or Cypress Experienced in Core Java and Java technologies Background in KDB+ or other time-series databases / vector databases Familiar with Linux environments and Unix shell scripting Experience with Capital Markets or Brokerage systems, especially order management Solid understanding of the FIX protocol and FIX engines Familiarity with AI developer assist tools (e.g.\nGitHub Copilot) Experience with CI/CD tools such as GitHub, Maven, Jenkins, Artifactory, and uDeploy Ability to understand sophisticated, end-to-end systems and identify performance, scalability, or resilience bottlenecks",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Mainly trading-systems development with KDB+, FIX and capital markets requirements, not QA"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Mainly trading-systems development with KDB+, FIX and capital markets requirements, not QA. (\"lead the design and development of next-generation trading systems\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

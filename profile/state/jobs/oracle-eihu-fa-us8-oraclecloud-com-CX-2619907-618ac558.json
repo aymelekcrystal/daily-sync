@@ -1,0 +1,42 @@
+{
+ "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619907",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2619907",
+  "ats": "oracle",
+  "board": "oracle/eihu.fa.us8.oraclecloud.com|CX",
+  "title": "Gray Eagle UAS Operator, Software Tester",
+  "company": "SAIC",
+  "location": "Huntsville, AL, United States",
+  "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2619907",
+  "posted": "2026-12-10T00:00:00+00:00",
+  "first_seen": "2026-12-12T17:45:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Huntsville, AL, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nSAIC is seeking a Senior Gray Eagle Unmanned Aircraft Systems (UAS) Operator / Software Tester to join the Army UAS Training Test team at Redstone Arsenal in Huntsville, Alabama.\nThis position primarily supports the Gray Eagle MQ-1C training platform and may also support a broader portfolio of Army UAS simulation and training products. The selected candidate will apply hands-on Gray Eagle operational experience to evaluate training software, simulation systems, UAS control interfaces, and supporting information technology systems.\nPrior professional software-testing experience is not required. We are seeking an experienced Gray Eagle Aircraft Commander who can apply real-world operational knowledge to develop and execute test scenarios, identify system deficiencies, and provide clear, actionable feedback to software developers and engineers.\nThe selected candidate will serve as a link between the operational user, customer, and development team, helping ensure UAS training systems are operationally accurate, realistic, reliable, and effective. This position is part of a multidisciplinary test team responsible for evaluating physical and virtual network systems, software applications, simulation systems, and UAS control interfaces.\nJOB RESPONSIBILITIES:\n• Develop and execute test plans, test cases, test procedures, test schedules, and test approaches to ensure UAS training products meet organizational standards and end-user requirements.\n• Apply Gray Eagle operational experience to test and evaluate UAS simulation and training systems.\n• Develop realistic operational scenarios and identify the data, system configurations, and environmental conditions required to conduct testing.\n• Write test cases and test scripts based on system requirements, operational publications, technical manuals, and approved procedures.\n• Conduct test-case and test-script walkthroughs with test managers, project managers, software developers, systems engineers, and other stakeholders.\n• Operate Gray Eagle training systems, including the Embedded Trainer (ET) and Universal Mission Simulator (UMS), during test events.\n• Evaluate aircraft behavior, system responses, control interfaces, mission functions, and training realism against operational expectations and approved requirements.\n• Perform and lead functional, regression, integration, verification, and user-acceptance testing.\n• Perform verification activities on software and other work products using defined methods, procedures, criteria, and appropriate test environments.\n• Identify, document, and track software, hardware, interface, and system-level defects.\n• Prepare clear and reproducible defect reports that describe test conditions, expected results, actual results, and supporting evidence.\n• Analyze complex technical problems and work with software developers, systems engineers, and other testers to identify and implement practical solutions.\n• Support analysis of test results and resolution of open issues.\n• Verify corrected defects and determine whether software changes adversely affect existing system functionality.\n• Review test cases and procedures for consistency with current Army technical manuals, operator publications, system requirements, and approved procedures.\n• Document and communicate test results to technical and nontechnical stakeholders.\n• Create daily test metrics, status reports, and defect-resolution updates for test leadership and program management.\n• Report test progress, significant technical issues, risks, and problem-resolution status to management.\n• Recommend improvements to test procedures, operational scenarios, system configurations, and testing processes.\n• Develop models of possible future system and test-environment configurations.\n• Independently determine and develop approaches to assigned testing objectives under general management direction.\n• Provide technical direction and test support to other employees in accordance with established policies and management guidance.\n• Represent the organization in customer and inter-organizational discussions involving difficult technical or operational issues.\n• Support testing across Windows- and Linux-based systems, physical and virtual networks, software applications, and UAS control interfaces.\n• Occasionally support related IT systems-engineering activities, including requirements analysis, design, installation, integration, operation, sustainment, and technical support.\n## Qualifications\nREQUIRED QUALIFICATIONS:\n• Bachelors and five (5) years of experience; four years of experience in lieu of degree.\n• Current or previous qualification on the Gray Eagle MQ-1C UAS.\n• Two or more years of Gray Eagle UAS operational experience.\n• A minimum of 100 documented hours as Aircraft Commander in the Gray Eagle MQ-1C UAS.\n• Working knowledge of Gray Eagle aircraft systems, ground control station functions, mission systems, normal procedures, and emergency procedures.\n• Experience operating the Gray Eagle MQ-1C or associated simulation and training systems.\n• Ability to review technical manuals, operator publications, system requirements, test procedures, test results, and acceptance criteria.\n• Ability to lead test activities and provide technical direction when required.\nDESIRED QUALIFICATIONS:\n• Previous experience as a Gray Eagle UAS Instructor Operator.\n• Recent Gray Eagle operational or simulator experience.\n• At least 12 hours as Aircraft Commander within the preceding 12 months.\n• At least 50 hours operating UAS training systems, including the Embedded Trainer or Universal Mission Simulator.\n• Experience with software testing, systems testing, software integration, or test and evaluation.\n• Experience developing test plans, test schedules, test procedures, test cases, operational scenarios, or acceptance criteria.\n• Experience leading formal test activities or test-case walkthroughs.\n• Experience identifying, documenting, and tracking software or system defects.\n• Experience creating test metrics, status reports, and defect-resolution reports.\n• Experience with defect-tracking or application-lifecycle-management tools.\n• Familiarity with Microsoft Azure or Azure DevOps.\n• Familiarity with Windows and Linux operating systems.\nCLEARANCE REQUIREMENT:\n• The selected candidate must possess an active Interim Secret security clearance and must be able to obtain and maintain a Secret security clearance.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Requires active clearance and Gray Eagle UAS operator experience. (\"must possess an active"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires active clearance and Gray Eagle UAS operator experience. (\"must possess an active Interim Secret security clearance\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

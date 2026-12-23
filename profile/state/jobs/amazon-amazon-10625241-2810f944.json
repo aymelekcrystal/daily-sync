@@ -1,0 +1,42 @@
+{
+ "id": "amazon:amazon:10625241",
+ "state": "skipped",
+ "job": {
+  "id": "amazon:amazon:10625241",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Senior Quality Assurance Engineer, Fauna",
+  "company": "Amazon.com Services LLC",
+  "location": "Sunnyvale, California, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10625241/senior-quality-assurance-engineer-fauna",
+  "posted": "2026-12-10T00:00:00+00:00",
+  "first_seen": "2026-12-12T17:45:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Sunnyvale, California, USA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "We are looking for a Senior Quality Assurance Engineer to lead quality and validation for robot manipulation on our platform. You will define how we test learned manipulation policies, from simulation through real-robot deployment. You will build the test infrastructure, metrics, and release criteria that tell us whether a policy is ready to ship. You will work with applied scientists, software engineers, and hardware teams so that our robots handle objects reliably and safely in everyday human spaces.\nThis role suits someone who enjoys testing hard, non-deterministic systems such as machine-learned models running on physical hardware, and who wants to own quality for a product area end to end.\nKey job responsibilities\n• Own the test strategy for robot manipulation, including test plans, quality metrics, and release criteria for learned policies (for example, vision-language-action and imitation learning models).\n• Design and build automated test frameworks for evaluation in simulation, hardware-in-the-loop testing, and real-robot regression testing.\n• Set up repeatable evaluation protocols on physical robots, covering success rate, robustness to variation (objects, lighting, placement), recovery from failure, and safety behavior.\n• Build pipelines that run evaluations continuously on new model checkpoints and software builds, and report regressions to the team quickly.\n• Triage failures across perception, policy, controls, and hardware. Find root causes and work with owners to fix them. - Define and track metrics for quality, reliability, and safety, and report them to leadership.\n• Help improve data quality by validating teleoperation datasets, annotations, and simulation-generated data used for training.\n• Work with scientists and engineers early in development so features are designed to be testable.\n• Mentor other QA engineers and raise the bar for testing practices across the team.\nAbout the team\nFauna Robotics, an Amazon company, is building capable, safe, and genuinely delightful robots for everyday life. Our goal is simple: make robots people actually want to live and interact with in everyday human spaces.\nWe believe that future won’t arrive until building for robotics becomes far more accessible. Today, too much effort is spent reinventing the fundamentals. We’re changing that by developing tightly integrated hardware and software systems that make it faster, safer, and more intuitive to create real-world robotic products.\nOur work spans the full stack: mechanical design, control systems, dynamic modeling, and intelligent software. The focus is not just functionality, but experience. We’re building robots that feel responsive, expressive, and genuinely useful.\nAt Fauna, you’ll work at the frontier of this space, helping define how robots move, manipulate, and interact with people in natural environments. It’s an opportunity to solve hard problems across hardware and software with a team focused on making robotics accessible and joyful to build.\nIf you care about making robotics real for everyone and building systems that are as delightful as they are capable, we’re interested in hearing from you\n## Basic Qualifications\n• 6+ years of quality assurance engineering experience\n• 4+ years of delivering test frameworks, test tools, leading the QA projects and initiatives experience\n• Knowledge of QA methodology and tools, with demonstrated experience in an QAE role\n• Experience scripting or coding (Python, C++, or similar)\n## Preferred Qualifications\n• Experience testing or evaluating machine learning models, including non-deterministic or stochastic system behavior\n• Experience with robotics simulation tools (for example, Isaac Sim, MuJoCo, or Gazebo) and ROS/ROS 2\n• Experience with hardware-in-the-loop testing and test automation on physical robots\n• Experience building CI/CD test pipelines and dashboards for test results and metrics\n• Experience with Linux, Docker, and GPU-based workloads\n• Familiarity with robot safety standards or functional safety practices\n• Experience leading quality for a product area and mentoring other engineer\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nLos Angeles County applicants: Job duties for this position include: work safely and cooperatively with other employees, supervisors, and staff; adhere to standards of excellence despite stressful conditions; communicate effectively and respectfully with employees, supervisors, and staff to ensure exceptional customer service; and follow all federal, state, and local laws and Company policies. Criminal history may have a direct, adverse, and negative relationship with some of the material job duties of this position. These include the duties and responsibilities listed above, as well as the abilities to adhere to company policies, exercise sound judgment, effectively manage stress and work safely and respectfully with others, exhibit trustworthiness and professionalism, and safeguard business operations and the Company’s reputation. Pursuant to the Los Angeles County Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.\nThe base salary range for this position is listed below. Your Amazon package will include sign-on payments and restricted stock units (RSUs). Final compensation will be determined based on factors including experience, qualifications, and location. Amazon also offers comprehensive benefits including health insurance (medical, dental, vision, prescription, Basic Life & AD&D insurance and option for Supplemental life plans, EAP, Mental Health Support, Medical Advice Line, Flexible Spending Accounts, Adoption and Surrogacy Reimbursement coverage), 401(k) matching, paid time off, and parental leave. Learn more about our benefits at https://amazon.jobs/en/benefits .\nUSA, CA, Sunnyvale - 153,300.00 - 207,400.00 USD annually",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Core work is testing physical robots. (\"lead quality and validation for robot manipulation"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Core work is testing physical robots. (\"lead quality and validation for robot manipulation on our platform\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

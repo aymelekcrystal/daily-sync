@@ -1,0 +1,35 @@
+{
+ "id": "breezy:urrly:3a6b31a29673",
+ "state": "picked",
+ "job": {
+  "id": "breezy:urrly:3a6b31a29673",
+  "ats": "breezy",
+  "board": "breezy/urrly",
+  "title": "QA Lead, AI Quality Engineering",
+  "company": "Urrly",
+  "location": "Remote Raleigh, NC (+1 more)",
+  "url": "https://urrly.breezy.hr/p/3a6b31a29673-qa-lead-ai-quality-engineering",
+  "posted": "2026-12-01T23:22:42+00:00",
+  "first_seen": "2026-12-01T23:30:00+00:00",
+  "salary": "$125,000 – $155,000 / year",
+  "kind": "ok",
+  "why": "Raleigh area",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "## QA Lead, AI Quality Engineering\nBuild the test infrastructure behind complex AI-driven workflows. This full-time, hands-on lead role is for an engineering-minded SDET who can design reusable CI test harnesses, separate deterministic assertions from scored AI evaluation, and make failures reproducible, actionable, and fast for engineers to diagnose.\nYou’ll join a confidential AI-native healthcare technology team building enterprise-grade conversational and workflow automation systems. Your first-month target is concrete: partner with engineering to get a critical customer regression suite running in CI with reproducible data and actionable failure reporting.\n## What You’ll Own\n• Architect and build reusable test harnesses across APIs, integrations, end-to-end regression, distributed services, and AI-driven workflows.\n• Create fixtures, synthetic test data, service mocks, replayable scenarios, and failure diagnostics that reduce flakiness and manual investigation.\n• Establish deterministic checks for business rules, workflow execution, state transitions, tool actions, API behavior, and expected system outcomes.\n• Build a separate evaluation approach for conversational quality, response accuracy, relevance, safety, and AI behavior where scored evaluation is more appropriate than pass/fail assertions.\n• Integrate automated regression suites and quality gates into CI/CD so engineers can run tests, reproduce failures, and validate changes independently.\n• Improve sprint execution by clarifying test ownership, QA capacity, coverage, release readiness, and handoffs throughout the development cycle.\n• Mentor engineers and QA teammates on automation design, testability, debugging, AI-assisted testing, and shared quality ownership.\n## What Success Looks Like\n• In the first 30 days, you assess current QA workflows, identify bottlenecks, and deliver at least one CI-based regression suite for a critical customer workflow.\n## Required Qualifications\n• Bachelor’s degree in Computer Science, Software Engineering, a related technical discipline, or equivalent practical experience.\n• 8+ years of experience in software engineering, SDET, or quality engineering, including significant hands-on development and automation work.\n• 3+ years leading quality engineering initiatives, architecting test frameworks, or providing technical leadership across engineering teams.\n• Strong programming ability in Python, TypeScript/JavaScript, Java, or a comparable modern language.\n• Hands-on experience designing, building, and maintaining reusable test automation frameworks and infrastructure; experience operating existing tools alone is insufficient.\n• Experience building and running a test harness for AI agents, conversational AI, or comparably complex multistep workflows in a continuous integration environment.\n• Experience creating test fixtures, synthetic data, reproducible scenarios, and actionable failure diagnostics.\n• Deep understanding of API testing, integration testing, distributed systems, and modern web application architectures.\n• Experience with automation frameworks such as Playwright, Cypress, pytest, or equivalent tools.\n• Experience integrating automated testing, regression suites, and quality gates into CI/CD pipelines.\n• Practical use of AI coding assistants or AI-powered testing tools to improve productivity and automation effectiveness.\n• Ability to remain deeply hands-on while setting technical direction and improving quality practices across teams.\n## Preferred Qualifications\n• Experience testing LLM-powered applications, conversational AI, agentic systems, or AI-enabled enterprise software.\n• Familiarity with evaluation frameworks for LLMs, RAG pipelines, tool calling, and multistep AI workflows.\n• Experience with Python-based AI applications, LangGraph, LangSmith, DeepEval, promptfoo, or similar tools.\n• Experience with Azure, cloud-native SaaS architectures, multi-tenant platforms, or configurable enterprise workflows.\n• Familiarity with healthcare technology, HIPAA, SOC 2, or other regulated environments.\n• Experience testing omnichannel workflows involving SMS, email, web chat, or voice.\n• Experience building or transforming quality engineering capabilities in a B2B SaaS or AI startup environment.\n## Location, Work Model, and Compensation\n• Full-time role.\n• Remote anywhere in the United States.\n• Raleigh, NC is used as the posting market only; Raleigh residency is not required.\n• Base salary range: USD 125,000 to 155,000 yearly.\nAt Urrly, fairness matters. We use AI to review every application against the same clear requirements for the role. Candidates are evaluated only on job-related factors such as skills, certifications, and experience, not personal attributes.\nApply to be considered.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Hands-on AI quality SDET lead; 8+ years fine; US remote.",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

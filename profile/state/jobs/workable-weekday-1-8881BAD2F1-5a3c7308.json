@@ -1,0 +1,40 @@
+{
+ "id": "workable:weekday-1:8881BAD2F1",
+ "state": "skipped",
+ "job": {
+  "id": "workable:weekday-1:8881BAD2F1",
+  "ats": "workable",
+  "board": "workable/weekday-1",
+  "title": "Formal Mathematics & Theorem Proving Specialist (AI Evaluation)",
+  "company": "Weekday AI",
+  "location": "United States",
+  "url": "https://apply.workable.com/j/8881BAD2F1",
+  "posted": "2026-11-17T00:00:00+00:00",
+  "first_seen": "2026-11-17T08:00:00+00:00",
+  "salary": "$80 – $130 / hour",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "This role is for one of our clients\nCompensation: $80 - $130 per hour\n## 1. Role Overview\nJoin a leading AI lab’s cutting-edge Generative AI team and contribute to the development of next-generation foundational AI models. We are seeking highly skilled Formal Mathematics and Theorem Proving Specialists with hands-on experience in interactive theorem provers such as Lean, Coq (Rocq), and Isabelle.\nIn this role, you will apply your expertise in advanced mathematics, mathematical logic, and formal verification to design rigorous mathematical problems, develop machine-checkable proofs, and evaluate AI-generated mathematical reasoning. You will help improve AI models’ ability to understand mathematical concepts, construct logically sound arguments, and produce accurate formal proofs.\nThe ideal candidate has a strong foundation in proof-based mathematics, practical experience with formal proof assistants, and the ability to translate complex mathematical reasoning into precise, machine-verifiable statements.\nThis is a W-2 employment opportunity, with the opportunity to work as part of a leading AI lab’s extended workforce.\nRequirements\n## 2. Key Responsibilities\n• Collaborate with research and engineering teams to identify knowledge gaps and improve AI model performance in formal mathematics, automated theorem proving, proof verification, and advanced mathematical reasoning.\n• Design challenging, domain-specific mathematical tasks covering formal proofs, theorem proving, mathematical logic, and graduate-level mathematics.\n• Develop accurate, logically rigorous, and well-structured solutions to formal mathematics and theorem-proving problems.\n• Write, review, validate, and debug formal proofs and mathematical statements using Lean, Coq (Rocq), or Isabelle.\n• Translate informal mathematical arguments and problem statements into precise formal definitions, propositions, lemmas, and machine-verifiable proofs.\n• Evaluate AI-generated mathematical solutions for logical correctness, completeness, proof validity, and adherence to formal verification standards.\n• Identify errors in formalized statements and proof implementations, and provide clear, actionable technical feedback.\n• Develop evaluation rubrics to assess the correctness, faithfulness, clarity, and elegance of formal mathematical statements and proofs.\n• Work with other subject matter experts to maintain mathematical accuracy, consistency, and quality across AI training datasets.\n## 3. Core Qualifications & Experience\n• Graduate-level academic training in Mathematics, Computer Science, Mathematical Logic, or a closely related discipline , with an MS, PhD, or ongoing PhD qualification. Equivalent professional experience in formal verification or theorem proving will also be considered.\n• Practical, hands-on experience with at least one interactive theorem prover, such as:\n• Lean 4 , including experience with the Mathlib mathematical library.\n• Coq (Rocq) and its formal proof development ecosystem.\n• Isabelle/HOL or comparable proof assistants.\n• Demonstrable experience writing, checking, debugging, and formalizing mathematical proofs using proof assistants, supported by open-source contributions, research projects, academic work, or publications.\n• Strong foundation in proof-based mathematics, with expertise in one or more areas such as algebra, real or complex analysis, number theory, combinatorics, mathematical logic, or related advanced mathematical disciplines.\n• Ability to translate informal mathematical reasoning into precise formal statements and construct rigorous proofs that can be validated by automated theorem provers.\n• Strong understanding of mathematical logic, proof construction, formal verification principles, and the relationship between informal and formal mathematical reasoning.\n• Demonstrated track record of mathematical research, formal verification, theorem proving, or contributions to formal mathematics projects.\n• Ability to analyse complex mathematical arguments, identify logical gaps, and develop precise, verifiable solutions.\n• Familiarity with mathematical libraries, proof-assistant environments, and formalization workflows is highly desirable.\n• Ability to commit reliably to at least 20 hours per week during weekdays .\n• Excellent written communication skills, with the ability to explain advanced mathematical concepts, proof strategies, and technical decisions clearly.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Requires formal theorem proving expertise and graduate math; not software QA. (\"hands-on e"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires formal theorem proving expertise and graduate math; not software QA. (\"hands-on experience with interactive theorem provers such as Lean, Coq (Rocq), and Isabelle\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

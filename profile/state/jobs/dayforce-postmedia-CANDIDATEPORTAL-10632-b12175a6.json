@@ -1,0 +1,40 @@
+{
+ "id": "dayforce:postmedia|CANDIDATEPORTAL:10632",
+ "state": "skipped",
+ "job": {
+  "id": "dayforce:postmedia|CANDIDATEPORTAL:10632",
+  "ats": "dayforce",
+  "board": "dayforce/postmedia|CANDIDATEPORTAL",
+  "title": "Quality Assurance Engineer - Full Stack (Mobile, Web, API, Salesforce)",
+  "company": "Postmedia Network Inc",
+  "location": "",
+  "url": "https://jobs.dayforcehcm.com/en-CA/postmedia/CANDIDATEPORTAL/jobs/10632",
+  "posted": "2026-12-03T00:00:00+00:00",
+  "first_seen": "2026-12-03T22:15:00+00:00",
+  "salary": "$70,000 – $80,000",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "stale": false
+ },
+ "description": "Position: Quality Assurance Engineer - Full Stack (Mobile, Web, API, Salesforce)\nPosition Type: Full time, Permanent (Existing Vacancy)\nLocation: Canada (Remote)\nThe Company:\nPostmedia is a Canadian news media company representing more than 110 brands across multiple print, online and mobile platforms. Award-winning journalists and innovative product development teams bring engaging content to millions of people every week whenever and wherever they want it.\nThis exceptional content, reach and scope offers advertisers and marketers compelling solutions to effectively reach target audiences. We are always on the lookout for talented individuals to join our team.\nThe Opportunity:\nWe are looking for a QA Engineer to own quality across our mobile apps, websites, Salesforce, and the APIs that connect them. You should be familiar with automated testing and be able to test for real-world conditions, such as low connectivity for mobile app users on the road.\nWhat you’ll do:\nMobile App Testing (iOS & Android)\n• Experience testing mobile apps on iOS and Android\n• Test planning for offline and low-connectivity scenarios (network drops, partial sync, data consistency)\n• Hands-on experience with mobile test automation (Appium, Patrol, Flutter integration tests, or similar) and device farms (AWS Device Farm, BrowserStack, or similar)\n• Understanding of mobile concerns: battery, memory, GPS, background transitions, push notifications, and device fragmentation\nWeb Application Testing\n• Experience testing web applications across browsers and devices\n• Familiarity with web automation tools (Selenium, Cypress, Playwright, or similar)\n• Understanding of web performance, accessibility (WCAG), and basic security testing\nSalesforce Testing\n• Experience testing Salesforce flows, automations, and configurations in sandbox environments\n• Understanding of how Salesforce changes affect mobile and web behavior\nAPI & Integration Testing\n• Experience with API testing tools (Postman, REST Assured, or similar) for AWS-hosted APIs\n• Ability to validate data integrity end to end (mobile → API → DynamoDB → Salesforce), including asynchronous flows\nProcess, Tools & CI/CD\n• Experience integrating automated tests into CI/CD pipelines and moving a team from manual to automated testing\n• Proficiency with Git and GitHub workflows\n• Ability to prioritize testing by risk and operational impact\nWho you are:\n• 4+ years of QA experience across mobile, web, and API\n• Strong test strategy and planning skills, including risk-based prioritization\n• Experience with manual and automated testing, and knowing when each fits\n• Clear, reproducible bug reports and strong communication of quality risks\n• Familiarity with test management and defect tracking tools\nPreferred Qualifications:\n• Experience testing apps in field/delivery, logistics, or last-mile scenarios\n• Familiarity with Flutter's testing layers (unit, widget, integration)\n• Experience with network simulation tools (Charles Proxy, network link conditioner)\nCompensation:\nEmployment offers presented to the selected candidate are based on a combination of qualifications, experience, responsibilities of the role and the candidate's location.\nBase Salary: $70,000 - $80,000\nWe thank in advance all applicants for their interest, however only those candidates under consideration will be contacted. Only candidates legally eligible to work in Canada will be considered. No phone calls or agencies please.\nPostmedia Network Inc. is committed to providing accommodations for people with disabilities in all areas of the hiring process. If you require accommodation during the hiring process, please make your needs known in advance. Accommodation requests will be provided on an individual basis.\nPostmedia Network Inc. is committed to employment equity and an inclusive barrier-free selection process and work environment. Postmedia Network Inc. encourages applications from women, indigenous peoples, persons with disabilities and members of visible minorities.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Canada-tied job; also Salesforce testing experience required. (\"Only candidates legally el"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Canada-tied job; also Salesforce testing experience required. (\"Only candidates legally eligible to work in Canada will be considered.\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}

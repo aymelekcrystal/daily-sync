@@ -1,0 +1,38 @@
+{
+ "id": "betterteam:zipstaff.betterteam.com:test-lead-enterprise-integration",
+ "state": "picked",
+ "job": {
+  "id": "betterteam:zipstaff.betterteam.com:test-lead-enterprise-integration",
+  "ats": "betterteam",
+  "board": "betterteam/ZipStaff Inc.",
+  "title": "Test Lead – Enterprise Integration",
+  "company": "ZipStaff Inc.",
+  "location": "Cary, North Carolina, US (+1 more)",
+  "url": "https://zipstaff.betterteam.com/test-lead-enterprise-integration",
+  "posted": "2026-12-01T01:14:09+00:00",
+  "first_seen": "2026-12-22T16:00:00+00:00",
+  "salary": "$49 – $50 / hour",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Title: Test Lead – Enterprise Integration\nLocation: Cary, NC (Remote)\nType: Contract\nOverview:\nZipStaff is hiring a Test Lead – Enterprise Integration for our client, a major East Coast energy utility. You'll lead quality assurance and production release readiness for an enterprise integration modernization program migrating the integration landscape from BizTalk to Boomi in phased release groups. You'll set the testing approach, make sure the environments, data, and access needed for testing are in place, and direct system integration, user acceptance, performance, regression, and operational readiness testing so every release meets agreed quality standards before go-live. You'll work closely with program leadership, architecture, IT/infrastructure, application owners, and business users in a fast-paced, highly regulated environment. This is a fully remote contract. All candidates selected for an interview must complete a mandatory identity verification process.\nResponsibilities:\n• Own and approve the program test strategy and hold each release group to it.\n• Track test progress, risks, and defects in Azure DevOps (ADO) and report status to program leadership and the PMO.\n• Size and direct the QA team and resources for each release.\n• Define non-functional requirements with program and business partners before each release group's system integration testing (SIT).\n• Coordinate test and pre-production environment setup and refresh, test data readiness, and access for everyone involved in testing.\n• Review SIT and UAT test plans and test cases for coverage and timing, and develop additional scenarios as each release builds on the last.\n• Direct SIT and UAT execution, data setup, and defect triage to resolution so every go-live is validated.\n• Plan and oversee end-to-end, regression, and performance testing, and sign off results against agreed service levels.\n• Determine regression testing scope for each release.\n• Plan operational readiness testing with operations and application teams to confirm support, monitoring, and run procedures are production-ready.\n• Provide clear daily and weekly status updates and well-supported go/no-go recommendations.\nRequired Qualifications:\n• Proven experience as a Test Lead or QA Lead on enterprise integration or middleware programs.\n• Experience leading SIT, UAT, regression, performance, and operational readiness testing.\n• Hands-on experience tracking tests and defects in Azure DevOps (ADO).\n• Experience coordinating test environments, test data, and access across multiple teams.\n• Strong communication skills with the ability to report status and risks to leadership.\n• Comfortable working in a fast-paced, highly regulated environment.\nPreferred Qualifications:\n• Experience with BizTalk to Boomi or similar integration platform migrations.\n• Utility or energy industry experience.\nBenefits:\n• Health Insurance.\n• Dental Insurance.\n• Vision Insurance.\n• 401(k) + matching.\n• Paid time off.\n• Referral Program.\nAbout ZipStaff:\nZipStaff connects skilled technology professionals with leading organizations across the United States, matching top talent with impactful contract and full-time opportunities.\nTo apply, submit your resume through this posting. Qualified candidates will be contacted by a ZipStaff recruiter.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Program test lead managing teams for BizTalk-to-Boomi middleware migration; not hands-on automation. (\"Size and direct the QA team and resources for each release.\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2,
+  "unsure": true
+ }
+}

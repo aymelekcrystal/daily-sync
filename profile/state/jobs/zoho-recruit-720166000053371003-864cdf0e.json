@@ -1,0 +1,41 @@
+{
+ "id": "zoho_recruit:720166000053371003",
+ "state": "skipped",
+ "job": {
+  "id": "zoho_recruit:720166000053371003",
+  "ats": "zoho_recruit",
+  "board": "zoho_recruit/Embracesoftwareinc",
+  "title": "Principal QA Engineer",
+  "company": "Embracesoftwareinc",
+  "location": "",
+  "url": "https://embracesoftwareinc.zohorecruit.com/jobs/Careers/720166000053371003",
+  "posted": "2026-11-25T00:00:00+00:00",
+  "first_seen": "2026-11-26T16:15:01+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "Remote US (confirmed from the description)",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "This is a remote position.\nEmbrace Technology Group is our shared engineering, cloud, security, AI and quality function. It builds core capabilities once and makes them available to every portfolio company. As Principal QA Engineer, you will own the quality engineering practice across our portfolio. You will define the test strategy, build the reference automation framework, set the quality gates and metrics, and make sure test evidence stands up to regulated customers and auditors.\nThis is a senior, hands-on individual contributor role with no direct reports. QA engineers across portfolio companies work with you on a dotted line for standards, tooling and practice. You lead through the quality of the standard, working code and measured results. In your first year, you will write framework code, review test code and solve the hardest automation problems yourself.\nKey Responsibilities\n• Quality engineering strategy and standards\nDefine and maintain the portfolio quality engineering strategy: test policy, risk-based test approach, test levels, and the expected balance across unit, service/API, integration, UI and end-to-end testing.\nPublish and maintain the quality engineering standard: test design conventions, definition of done for testing, defect severity and priority taxonomy, entry/exit criteria and release readiness criteria.\nKeep the standard as a versioned body of practice, with documented exceptions that each carry an owner and an expiry date.\nBuild a quality engineering maturity model, assess each portfolio company against it, and agree a sequenced improvement plan with each company's technology leader.\n• Test architecture and reference automation framework\nDesign and own the reference test automation architecture across web, API, mobile, desktop and data layers.\nBuild and maintain the reference implementation, starter kits and templates so teams can adopt automation in days.\nDefine the approach to contract testing, service virtualization and integration testing for products with heavy external integrations.\nDefine the testing approach for legacy and mixed technology estates, including characterization tests that protect existing behavior before modernization, re-platforming or consolidation.\nDefine the standard for data migration and reconciliation testing in modernization and consolidation programs.\nStay hands-on: write and review framework code, review test code across the portfolio, and solve the hardest automation problems directly.\n• Toolchain, CI/CD and test environments\nSelect and govern the QA toolchain (automation frameworks, test management, browser and device infrastructure, accessibility and performance tools, reporting), with a reference stack and approved alternatives where needed.\nIdentify and recommend license and contract consolidation across companies where it reduces cost or duplication.\nDefine CI/CD quality gates with the DevSecOps engineer who implements them, and set standards for test parallelization, execution time and flaky test management.\nDefine test environment standards with the cloud platform team, including on-demand and ephemeral environments where supported.\n• Test data management\nSet the portfolio standard for synthetic data generation, masking and subsetting.\nEnsure, with the Security, Risk & Compliance lead, that production PHI, personal data, student records and financial data are not used in non-production environments without approved controls.\n• Non-functional and specialist testing\nAccessibility: Define the testing standard against WCAG 2.1/2.2 AA and Section 508, combining automated, manual and assistive technology testing. Own the evidence behind Accessibility Conformance Reports.\nPerformance: Define the performance and load testing approach, baselines and release regression checks. Scope a dedicated performance engineering role when contractual latency or scale commitments require one.\nSecurity: Include dynamic security testing and security regression cases in test suites, within the scope set by the security function.\nProduction signals: Use escaped defects, incident data, synthetic monitoring and observability data to decide where to focus testing effort.\n• Regulated quality evidence and traceability\nDefine the requirements-to-test traceability standard so every release produces auditable evidence: what was tested, against which requirement, on which build, with what result and by whom.\nAlign test and release evidence with SOC 2 change management, HIPAA and government and education buyer requirements, working with the security function.\nDefine the validation approach and evidence package where a product or contract requires formal software validation.\nSupport customer audits, buyer quality reviews and procurement questionnaires with test evidence.\n• Quality engineering for AI\nWith the AI function, define how AI features are evaluated before and after release: evaluation datasets, acceptance thresholds, regression testing of model and prompt changes, non-deterministic output and human review for high-consequence workflows.\nEvaluate AI-assisted test generation, maintenance and agent-driven exploratory testing; adopt them where they measurably improve coverage or cycle time, and document where they are not yet reliable.\nDefine test and acceptance requirements for code written by AI coding agents.\n• Quality metrics, reporting and release readiness\nDefine and publish portfolio quality metrics: escaped defects by severity, automated regression coverage of critical workflows, regression cycle time, flaky test rate, change failure rate and time to detect defects.\nMaintain a portfolio quality dashboard and issue a quarterly quality report that non-technical executives can act on.\nDefine release readiness criteria and the evidence needed to meet them, and advise company leadership on release risk.\n• Practice leadership and capability development\nLead the portfolio QA community of practice through regular standards reviews, technical sessions and shared learning.\nSet the hiring bar for QA roles (role profiles, levels, interview loops, technical assessments) and take part in QA hiring decisions.\nDefine the onboarding program for new QA engineers, the skills matrix for the discipline, and a growth path from manual testing to automation and SDET.\nProvide written input to the performance reviews of dotted-line QA engineers, and agree development plans with their line managers.\n• Acquisitions and delivery engagements\nAssess the quality engineering maturity of newly acquired companies and define the quality workstream of their integration plans.\nSet the quality approach for the Technology Group's embedded delivery engagements, and feed reusable test assets and lessons back into the reference framework.\nRequirements\n12+ years in software quality engineering, test engineering or SDET roles, including 4+ years setting test strategy and automation architecture across multiple teams or products.\nA test automation framework you designed",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-23T21:18:45.428Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-23T21:18:45.428Z",
+   "note": "does not fit your background: Requires 12+ years, above her 7+. (\"12+ years in software quality engineering, test engine"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 12+ years, above her 7+. (\"12+ years in software quality engineering, test engineering or\")",
+  "at": "2026-12-23T21:18:45.428Z",
+  "v": 2
+ }
+}
