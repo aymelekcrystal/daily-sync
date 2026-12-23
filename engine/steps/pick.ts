@@ -14,6 +14,9 @@ import { backgroundOf, candidateOf, FIT_NOTE, judgeFit } from "../pick/fit.js";
 import { tasteFrom } from "../pick/taste.js";
 import type { Llm } from "../llm/llm.js";
 
+/** Shorter than this is a title or an error page, not a posting text. */
+export const MIN_DESC = 300;
+
 export interface PickStepOptions {
   dryRun: boolean;
   /** Lower than the profile cap when the run's budget says so; never higher. */
@@ -74,14 +77,17 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const taste = tasteFrom(store.all());
   const judging = !!o.llm;
   const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
-  const r = pick(feed.jobs, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 3 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
+  // a posting job-radar could not read (no description) can neither be judged for fit nor get a resume: it is left
+  // for a later run, when the text may be there (2026-12-23: 14 such postings were taken and all failed)
+  const readable = feed.jobs.filter((j) => (feed.desc[j.id] ?? "").trim().length >= MIN_DESC);
+  const r = pick(readable, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 3 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
   const fit = judging ? await judgeFit(o.llm, background, taste, r.picked.map((j) => candidateOf(j, feed.desc[j.id] ?? "")), "write", now, { twice: true }) : { verdicts: new Map(), errors: [] as string[] };
   for (const e of fit.errors) log.warn("fit check failed for a batch: its postings are kept", { error: e });
   const dropped = r.picked.filter((j) => fit.verdicts.get(j.id)?.ok === false);
   const kept = r.picked.filter((j) => fit.verdicts.get(j.id)?.ok !== false).slice(0, room);
   for (const j of dropped) log.info("fit: dropped", { id: j.id, title: j.title.slice(0, 70), why: fit.verdicts.get(j.id)?.why ?? "" });
-  log.info("pick", { feed: feed.jobs.length, picked: kept.length, room, backlog, herSkips: taste.skipped.length, fitDropped: dropped.length, ...r.reasons });
+  log.info("pick", { feed: feed.jobs.length, noDescription: feed.jobs.length - readable.length, picked: kept.length, room, backlog, herSkips: taste.skipped.length, fitDropped: dropped.length, ...r.reasons });
   if (!o.dryRun) {
     for (const j of kept) {
       const rec = store.create(j, feed.desc[j.id] ?? "", now);

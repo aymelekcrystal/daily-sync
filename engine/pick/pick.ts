@@ -49,12 +49,19 @@ function isMove(j: FeedJob): boolean {
   return j.kind === "move";
 }
 
+/** Remote is not certain (job-radar kind "check"): taken, but after every posting that is surely remote or in the
+ *  Raleigh area (Crystal 2026-12-23: apply anyway, remote stays the priority). */
+function isUnsure(j: FeedJob): boolean {
+  return j.kind === "check";
+}
+
 /**
  * Order: postings up to 30 days old first (remote, then Raleigh area), then 31-45 days (remote, then Raleigh),
- * and offices in other states (relocation) after all of those; newest first inside each tier.
+ * then postings whose remote status is not certain, and offices in other states (relocation) after all of those;
+ * newest first inside each tier.
  */
 export function rank(jobs: FeedJob[], now = new Date()): FeedJob[] {
-  const tier = (j: FeedJob) => (isMove(j) ? 4 : 0) + (ageDays(j.posted, now) > 30 ? 2 : 0) + (isRaleigh(j) ? 1 : 0);
+  const tier = (j: FeedJob) => (isMove(j) ? 8 : 0) + (isUnsure(j) ? 4 : 0) + (ageDays(j.posted, now) > 30 ? 2 : 0) + (isRaleigh(j) ? 1 : 0);
   return [...jobs].sort((a, b) => tier(a) - tier(b) || Date.parse(b.posted) - Date.parse(a.posted));
 }
 
