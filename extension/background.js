@@ -101,9 +101,8 @@ async function diskNewer() {
 }
 
 // ---- automatic sending: off until she switches it on in the options ----
-// Every few minutes one application the helper marked as complete (queue.json "auto") opens in a background tab with
-// send=1; the page code fills it, presses Submit only when every required box is filled, and reports back.
-// One at a time, each job tried once in 3 days. Robot checks are never solved: such a tab is left open for her.
+// Applications the helper marked as complete (queue.json "auto") open with send=1; the page code fills each one,
+// presses Submit only when every required box is filled, and reports back. Each job is tried once in 3 days. Robot checks are never solved: such a tab is left open for her.
 const AUTO_TAB_MS = 5 * 60 * 1000;
 const AUTO_RETRY_MS = 3 * 24 * 3600 * 1000;
 
@@ -120,49 +119,70 @@ async function autoNote(id, text) {
   }
 }
 
-async function autoTick() {
-  const cur = (await chrome.storage.session.get("autoTab")).autoTab;
-  if (cur) {
-    if (Date.now() - cur.at < AUTO_TAB_MS) return;
+// several at once, each on a different site (one site never gets two forms at the same moment), so a waiting list
+// empties in minutes instead of hours; a posting is never opened twice (autoTried, and "sent:<id>" in the page code)
+const AUTO_MAX = 4;
+const hostOf = (u) => { try { return new URL(u).host.split(".").slice(-2).join("."); } catch { return ""; } };
+let autoLock = Promise.resolve();
+const locked = (fn) => (autoLock = autoLock.then(fn, fn));
+
+// one at a time through the lock: two ticks side by side would open the same posting twice
+const autoTick = () => locked(autoTickNow);
+async function autoTickNow() {
+  const { autoTabs = {} } = await chrome.storage.session.get("autoTabs");
+  for (const [tabId, cur] of Object.entries(autoTabs)) {
+    if (Date.now() - cur.at < AUTO_TAB_MS) continue;
     // Submit was pressed but no confirmation came (robot check or an error on the page): that tab stays for her
-    if (!cur.clicked) await chrome.tabs.remove(cur.tabId).catch(() => {});
+    if (!cur.clicked) await chrome.tabs.remove(Number(tabId)).catch(() => {});
     await autoNote(cur.id, cur.clicked ? "Submit pressed, no confirmation seen: the tab was left open for you" : "no result in 5 minutes");
-    await chrome.storage.session.remove("autoTab");
+    delete autoTabs[tabId];
   }
+  await chrome.storage.session.set({ autoTabs });
+  if (Object.keys(autoTabs).length >= AUTO_MAX) return;
   const { auto, autoTried = {} } = await chrome.storage.local.get(["auto", "autoTried"]);
   let q;
   try { q = await queue(true); } catch { return; }
   if (!auto && !q.autoOn) return; // her checkbox, or switched on from the helper's settings (queue.json autoOn)
   for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
-  const job = (q.jobs || []).find((j) => j.auto && j.go && !autoTried[j.id]);
-  if (!job) return;
-  autoTried[job.id] = Date.now();
-  await chrome.storage.local.set({ autoTried });
-  if ((await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id]) return; // Gönder was already used for it
-  const tabId = await autoOpen(`${job.go}&send=1&auto=1`);
-  if (tabId != null) await chrome.storage.session.set({ autoTab: { tabId, id: job.id, at: Date.now() } });
-  else { delete autoTried[job.id]; await chrome.storage.local.set({ autoTried }); } // nothing opened: not a try
+  const busy = new Set(Object.values(autoTabs).map((t) => t.host));
+  for (const job of q.jobs || []) {
+    if (Object.keys(autoTabs).length >= AUTO_MAX) break;
+    const host = hostOf(job.go);
+    if (!job.auto || !job.go || autoTried[job.id] || busy.has(host)) continue;
+    autoTried[job.id] = Date.now();
+    await chrome.storage.local.set({ autoTried });
+    if ((await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id]) continue; // Gönder was already used for it
+    const tabId = await autoOpen(`${job.go}&send=1&auto=1`, Object.keys(autoTabs).length);
+    if (tabId == null) { delete autoTried[job.id]; await chrome.storage.local.set({ autoTried }); break; } // nothing opened: not a try
+    autoTabs[tabId] = { id: job.id, host, at: Date.now() };
+    busy.add(host);
+    await chrome.storage.session.set({ autoTabs });
+  }
 }
 
 // The application opens in a window of its own that does not take the keyboard. A page in a hidden background tab
 // loads slowly and some sites reset their boxes there (2026-12-14: name and email came back empty, or the page never
 // confirmed); in its own window the page is on screen and behaves as when she presses Gönder herself. It also works
 // while no Chrome window is open (Chrome keeps running in the background: manifest permission "background").
-async function autoOpen(url) {
+async function autoOpen(url, n = 0) {
   try {
-    const w = await chrome.windows.create({ url, focused: false, type: "normal", width: 1100, height: 850 });
+    const w = await chrome.windows.create({ url, focused: false, type: "normal", width: 1100, height: 850, left: 40 + 60 * n, top: 40 + 40 * n });
     if (w && w.tabs && w.tabs[0]) return w.tabs[0].id;
   } catch { /* fall back to a tab */ }
   try { return (await chrome.tabs.create({ url, active: false })).id; } catch { return null; }
 }
 
-async function autoReport(msg, sender) {
-  const cur = (await chrome.storage.session.get("autoTab")).autoTab;
-  if (!cur || !sender.tab || sender.tab.id !== cur.tabId) return;
-  if (msg.type === "auto:clicked") { await chrome.storage.session.set({ autoTab: { ...cur, clicked: true, at: Date.now() } }); return; }
+const autoReport = (msg, sender) => locked(() => autoReportNow(msg, sender));
+async function autoReportNow(msg, sender) {
+  const { autoTabs = {} } = await chrome.storage.session.get("autoTabs");
+  const cur = sender.tab && autoTabs[sender.tab.id];
+  if (!cur) return;
+  if (msg.type === "auto:clicked") { autoTabs[sender.tab.id] = { ...cur, clicked: true, at: Date.now() }; await chrome.storage.session.set({ autoTabs }); return; }
+  delete autoTabs[sender.tab.id];
+  await chrome.storage.session.set({ autoTabs });
   await autoNote(cur.id, msg.sent ? "sent" : `not sent: ${String(msg.why || "").slice(0, 120)}`);
-  await chrome.storage.session.remove("autoTab");
-  await chrome.tabs.remove(cur.tabId).catch(() => {});
+  await chrome.tabs.remove(sender.tab.id).catch(() => {});
+  autoTick().catch(() => {}); // a place is free: open the next one now
 }
 
 let installing = null;
@@ -174,8 +194,8 @@ async function autoLogUpload() {
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(autoLog, null, 1) + "\n")));
   await gh(`contents/profile/state/autolog/${new Date().toISOString().replace(/[:.]/g, "-")}-log.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "extension: automatic sending log", content, branch: "main" }) });
 }
-chrome.runtime.onInstalled.addListener(() => { autoLogUpload().catch(() => {}); ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
-chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 3 }); });
+chrome.runtime.onInstalled.addListener(() => { autoLogUpload().catch(() => {}); ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 1 }); });
+chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 1 }); });
 chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === "update") { diskNewer(); ensure().catch(() => {}); }
   if (a.name === "auto") autoTick().catch(() => {});
