@@ -11,7 +11,7 @@ import { mergeState } from "./merge.js";
 /** Bring the checkout up to date before reading the state (another workflow may have pushed since checkout). */
 export function gitPull(root: string): void {
   try {
-    execFileSync("git", ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "pull", "-q", "--rebase", "--autostash"], { cwd: root, stdio: "pipe" });
+    execFileSync("git", ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "-c", "merge.directoryRenames=false", "pull", "-q", "--rebase", "--autostash"], { cwd: root, stdio: "pipe" });
   } catch {
     try { execFileSync("git", ["rebase", "--abort"], { cwd: root, stdio: "pipe" }); } catch { /* none */ }
   }
@@ -19,7 +19,10 @@ export function gitPull(root: string): void {
 
 export function gitPersist(root: string, derived?: () => void) {
   // identity on every call: a pull with --autostash commits a stash too
-  const id = ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "-c", "core.editor=true"];
+  // merge.directoryRenames=false: a run moves the inbox files it handled to inbox/done; git took that for "the
+  // folder was renamed" and moved a send that arrived during the run to done as well, unhandled (2026-12-24: two
+  // sent applications stayed "waiting")
+  const id = ["-c", "user.name=daily-sync", "-c", "user.email=daily-sync@users.noreply.github.com", "-c", "core.editor=true", "-c", "merge.directoryRenames=false"];
   const git = (...a: string[]) => execFileSync("git", [...id, ...a], { cwd: root, stdio: "pipe", env: { ...process.env, GIT_EDITOR: "true" } }).toString();
   const commit = (why: string) => {
     git("add", "profile");
