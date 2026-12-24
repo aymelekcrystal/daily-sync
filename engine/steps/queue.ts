@@ -26,6 +26,9 @@ export const AUTO_NOTE = "sent automatically (extension)";
 const ACCOUNT_PAGE = /\b(register|registration|sign-?up|sign-?in|log-?in|account|authentication|create-?profile)\b/i;
 const NAME_LABEL = /\b(first|full|legal|last|given|family)?\s*name\b/i;
 
+/** sites that refuse an automatic Submit: never disguised, left for her */
+const NO_AUTO_ATS = new Set(["workable"]);
+
 export function autoOk(r: JobRecord, maxProblems: number): boolean {
   if (r.state !== "posted" || !r.form || r.form.manual || r.form.closed || !r.tailor) return false;
   if ((r.tailor.problems ?? []).length > maxProblems) return false;
@@ -36,6 +39,9 @@ export function autoOk(r: JobRecord, maxProblems: number): boolean {
   // "register" page with only email + phone was marked for automatic sending)
   if (ACCOUNT_PAGE.test(new URL(r.form.url, "https://x/").pathname)) return false;
   if (!r.form.items.some((i) => NAME_LABEL.test(i.label))) return false;
+  // Workable refuses a Submit it did not see a person press ("We couldn't process your request. Please access the
+  // application from a different browser", 2026-12-24, three of three): those stay pre-filled for her own press
+  if (NO_AUTO_ATS.has(r.job.ats)) return false;
   return readyToSubmit(reviewJob(r), new Map()) && fixUrl(r.form.url, r.id).includes("#ds=");
 }
 
