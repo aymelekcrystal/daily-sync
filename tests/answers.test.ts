@@ -114,7 +114,7 @@ describe("more dry run wordings", () => {
     expect(val(answerFor(q("What is your current immigration status in the United States?", { options: ["US Citizen", "Green Card", "H1B"] }), ctx()))).toBe("US Citizen");
     expect(val(answerFor(q("Will you now, or in the future, require immigration support for employment?", { options: ["Yes", "No"] }), ctx()))).toBe("No");
     expect(val(answerFor(q("Which U.S. State are you located in?"), ctx()))).toBe("NC");
-    expect(val(answerFor(q("Which town or city are your currently based in?"), ctx()))).toBe("ask");
+    expect(val(answerFor(q("Which town or city are your currently based in?"), ctx()))).toBe("Raleigh"); // the form's own typo ("are your")
     expect(val(answerFor(q("Which town or city are you currently based in?"), ctx()))).toBe("Raleigh");
     expect(val(answerFor(q("Current city & state"), ctx()))).toBe("Raleigh, NC");
     expect(val(answerFor(q("Are you located in the US?", { options: ["Yes", "No"] }), ctx()))).toBe("Yes");

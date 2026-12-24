@@ -132,12 +132,12 @@ const RULES: Rule[] = [
   [/^(what |which |in what |in which |please select (your )?)?(current |us |u s )?state (of (permanent |current |primary )?residence|(do |are )?you (currently |permanently |primarily )?(reside|live|living|located|based)( in)?)$|^state of residence$/,
     (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")],
   [/^(what |which |in what |in which )?city (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
-  [/^town$|^(which|what) (town or city|city or town) are you (currently )?(based|located|living)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
+  [/^town$|^(which|what) (town or city|city or town) are (you|your) (currently )?(based|located|living)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: c.profile.person.city, source: "profile" })],
   [/^(which|what) (us |u s )?state are you (currently )?(located|based|living)( in)?$/, (q, c) => choice(q, c.profile.person.state, STATE_WANT(c), "profile")],
   [/^(what is your )?current (location|city (and )?state)$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^are you (currently )?(located|based) in the (us|u s|usa|united states)$/, (q) => yesNo(q, true, "profile")],
   // the employer she named herself once (saved answer "current or most recent employer")
-  [/^current (company|employer)$/, (_q, c) => { const v = c.answers.learned["current or most recent employer"]; return v ? { kind: "value", value: v, source: "learned" } : NEXT; }],
+  [/^(current )?(company|employer)( name)?$|^current (company|employer)$/, (_q, c) => { const v = c.answers.learned["current or most recent employer"]; return v ? { kind: "value", value: v, source: "learned" } : NEXT; }],
   [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
   [/^phone country( code)?$|^country code$/, (q) => choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
@@ -150,7 +150,9 @@ const RULES: Rule[] = [
   [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
   // fixed answers
   [/\b(current|previous|last) (salary|compensation|pay)\b/, () => ({ kind: "ask", reason: "current salary" })],
-  [/\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)/, (q, c) => salary(q, c)],
+  // the unit of her pay, not an amount ("Desired Salary Type": Hourly / Yearly)
+  [/\b(salary|pay|compensation) (type|basis|frequency|period)\b/, (q) => (q.options?.length ? choice(q, "Yearly", [/^year(ly)?$/, /^annual(ly)?$/, /\b(year|annual)/], "fixed") : NEXT)],
+  [/\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b/, (q, c) => salary(q, c)],
   [/\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
   // work permission for another country only (her authorization is the US one): "authorized to work in Canada?" is No
@@ -160,24 +162,43 @@ const RULES: Rule[] = [
       : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed")
       : NEXT],
   [/\b(require|need)\b.*\b(sponsor|visa|immigration (support|assistance|help))|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
-  [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
-  [/\b(us |u s )?citizen(ship)?\b/, (q) => yesNo(q, true, "fixed")],
+  // status pickers asked as a sentence ("What is your current immigration status in the United States? (Select ...)")
+  [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => (q.options?.length ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : NEXT)],
+  // export control questions: the option that says she is a US citizen; "would you meet the requirements" is yes
+  [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : yesNo(q, true, "profile"))],
+  [/\bverification of (both )?(your )?(identity|authori[sz]ation)\b|\bverify (your )?(identity|employment eligibility)\b/, (q) => yesNo(q, true, "fixed")],
+  [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|^(are you|will you be) (legally )?able to work (lawfully )?in the (united states|us|u s)\b/, (q, c) => {
+    // "Yes, and I will not require sponsorship ..." / "Yes, but I will require sponsorship ...": the one without sponsorship
+    const o = q.options?.length && !c.answers.workAuthorization.needsSponsorship ? chooseOption(q.options, [/^yes\b(?=.*\b(not|no|without)\b.*\bsponsor)/]) : null;
+    return o ? { kind: "value", value: o, source: "fixed" } : yesNo(q, c.answers.workAuthorization.authorized, "fixed");
+  }],
+  [/\bdo you (currently )?(live|reside) in the (united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
+  [/^(are you )?(a )?legal (resident|residence)\b.*\b(united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
+  [/\b(us |u s )?citizen(ship)?\b/, (q) => (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed"))],
+  // one list of "USA-NC", "CAN-ON", ...: her state in her country
+  [/^(what|which) state and country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? choice(q, `USA-${c.profile.person.state}`, [new RegExp(`^(usa|us) ${c.profile.person.state.toLowerCase()}$`), new RegExp(`\\b${c.profile.person.state.toLowerCase()}\\b.*\\b(usa|united states)\\b`)], "profile") : NEXT)],
+  [/^(what|which) country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$|^country of residence$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
+  // she lives in Raleigh (US Eastern time): overlap questions with Eastern hours are yes
+  [/\b(overlap\w*|work)\b.*\b(u s |us )?eastern (business )?(hours|time)\b|\beastern (time|hours)\b.*\boverlap/, (q) => yesNo(q, true, "profile")],
   [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
-  [/^(are you|do you) (currently )?(located|based|living|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
+  [/^(are you|do you) (currently )?(located|based|living|live|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
   [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => yesNo(q, true, "fixed", c.answers.relocation)],
   [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over)\b/, (q) => yesNo(q, true, "fixed")],
   // EEO (her own answers)
   [/\bgender\b|\bsex\b/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
   [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo"))],
   [/\brace\b|\bethnicity\b/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white\b/], "eeo")],
-  [/\bveteran\b/, (q, c) => choice(q, c.answers.eeo.veteran, [/not a protected veteran/, /\bnot a veteran\b/, /^no\b/, /^i am not\b/], "eeo")],
+  [/\bveteran\b/, (q, c) => choice(q, c.answers.eeo.veteran, [/not a protected veteran/, /\bnot a veteran\b/, /\bdo not fall into\b/, /^no\b/, /^i am not\b/], "eeo")],
   [/\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b/, /^no\b/], "eeo")],
 ];
 
 function salary(q: Question, c: AnswerContext): Answer {
   const s = c.answers.salary;
   // her numbers are yearly: a monthly amount would be off by twelve
-  if (/\bmonth(ly)?\b|\bper month\b/.test(n(q.label))) return { kind: "ask", reason: "monthly pay" };
+  if (/\bmonth(ly)?\b|\bper month\b/.test(n(q.label))) {
+    const m = Math.round(s.single / 12 / 50) * 50;
+    return q.options?.length ? { kind: "ask", reason: "monthly pay band" } : { kind: "value", value: q.type === "number" ? String(m) : fmtMoney(m), source: "fixed" };
+  }
   const pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
   if (pay) {
     const mid = midpoint(pay);
