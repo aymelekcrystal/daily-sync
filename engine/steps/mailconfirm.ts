@@ -8,44 +8,59 @@ import { join } from "node:path";
 import { log } from "../core/log.js";
 import type { Mail } from "../mail/watch.js";
 
-export interface Waiting { id: string; company: string; title: string }
+export interface Waiting { id: string; company: string; title: string; state?: string }
 
 const plain = (s: string) => ` ${s.toLowerCase().replace(/&amp;/g, "&").replace(/[^a-z0-9]+/g, " ").trim()} `;
 const company = (s: string) => plain(s).replace(/ (inc|llc|ltd|corp|corporation|co|company|careers|gmbh|plc)(?= )/g, "").replace(/\s+/g, " ");
 
-/** The one waiting posting this mail confirms, or null when none or more than one fits. */
-export function confirmedBy(m: Pick<Mail, "from" | "subject" | "text">, waiting: Waiting[]): string | null {
+/**
+ * The one pressed posting this mail confirms, or null. `all` = every record (any state): when the company has more
+ * than one, the mail must name the title, and the title it names must be the pressed one (her other application at
+ * the same company may be what the mail is about).
+ */
+export function confirmedBy(m: Pick<Mail, "from" | "subject" | "text">, pressed: Waiting[], all: Waiting[] = pressed): string | null {
   const text = plain(`${m.from} ${m.subject} ${m.text.slice(0, 2000)}`);
-  const same = waiting.filter((w) => { const c = company(w.company); return c.trim().length >= 4 && text.includes(c); });
-  if (same.length === 1) return same[0]!.id;
-  const byTitle = same.filter((w) => text.includes(plain(w.title)));
-  return byTitle.length === 1 ? byTitle[0]!.id : null;
+  const of = (list: Waiting[]) => list.filter((w) => { const c = company(w.company); return c.trim().length >= 4 && text.includes(c); });
+  const same = of(pressed);
+  if (!same.length) return null;
+  const known = of([...all, ...pressed.filter((p) => !all.some((a) => a.id === p.id))]);
+  if (known.length === 1 && same.length === 1) return same[0]!.id;
+  // the longest title the mail names decides ("QA Tester" is also inside "Associate QA Tester")
+  const named = known.filter((w) => plain(w.title).trim() && text.includes(plain(w.title))).sort((a, b) => b.title.length - a.title.length);
+  if (!named.length || (named[1] && named[1].title.length === named[0]!.title.length && named[1].title !== named[0]!.title)) return null;
+  const top = named.filter((w) => w.title === named[0]!.title);
+  const hit = top.filter((w) => same.some((x) => x.id === w.id));
+  return top.length === 1 && hit.length === 1 ? hit[0]!.id : null;
 }
 
-/** Postings on which the extension pressed Submit without seeing a confirmation (its log in state/autolog). */
-export function pressedIds(stateDir: string): Set<string> {
+/** Postings on which Submit was pressed without a confirmation on the page, with the time of the first press. */
+export function pressedAt(stateDir: string): Map<string, number> {
   const dir = join(stateDir, "autolog");
-  const ids = new Set<string>();
+  const ids = new Map<string, number>();
   if (!existsSync(dir)) return ids;
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
     try {
       const d = JSON.parse(readFileSync(join(dir, f), "utf8")) as unknown;
-      for (const e of (Array.isArray(d) ? d : [d]) as { id?: string; job?: string; text?: string }[]) {
-        if (/^Submit (pressed|was already pressed)/.test(e.text ?? "")) ids.add(e.id ?? e.job ?? "");
+      for (const e of (Array.isArray(d) ? d : [d]) as { id?: string; job?: string; text?: string; at?: string }[]) {
+        const id = e.id ?? e.job ?? "";
+        if (!id || !/Submit (pressed|was already pressed)/.test(e.text ?? "")) continue;
+        const at = Date.parse(e.at ?? "") || 0;
+        if (!ids.has(id) || at < ids.get(id)!) ids.set(id, at);
       }
     } catch { /* not a log file */ }
   }
-  ids.delete("");
   return ids;
 }
+export const pressedIds = (stateDir: string) => new Set(pressedAt(stateDir).keys());
 
 /** Writes one "sent" inbox file per confirmed posting; the next run records it like any other send. */
-export function confirmByMail(stateDir: string, received: Mail[], waiting: Waiting[]): string[] {
-  const pressed = pressedIds(stateDir);
-  let left = waiting.filter((w) => pressed.has(w.id));
+export function confirmByMail(stateDir: string, received: Mail[], all: Waiting[]): string[] {
+  const pressed = pressedAt(stateDir);
+  let left = all.filter((w) => (w.state ?? "posted") === "posted" && pressed.has(w.id));
   const out: string[] = [];
   for (const m of received) {
-    const id = confirmedBy(m, left);
+    // a mail from before the press is about something else (an earlier application at the same company)
+    const id = confirmedBy(m, left.filter((w) => m.date.getTime() >= pressed.get(w.id)! - 5 * 60 * 1000), all);
     if (!id) continue;
     left = left.filter((w) => w.id !== id);
     const at = m.date.toISOString();

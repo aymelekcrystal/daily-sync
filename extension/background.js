@@ -52,6 +52,52 @@ async function file(path) {
   return b64(await r.arrayBuffer());
 }
 
+// A confirmed send whose write to GitHub fails (network, conflict) is kept here and written at the next tick: the
+// application went out, so its record must not depend on one request.
+async function outboxFlush() {
+  const { outbox = [] } = await chrome.storage.local.get("outbox");
+  if (!outbox.length) return;
+  const left = [];
+  for (const m of outbox) { try { await inbox(m); } catch { left.push(m); } }
+  await chrome.storage.local.set({ outbox: left });
+}
+async function inboxSafe(msg) {
+  try { return await inbox(msg); } catch (e) {
+    if (!msg || !msg.sent) throw e;
+    const { outbox = [] } = await chrome.storage.local.get("outbox");
+    outbox.push(msg);
+    await chrome.storage.local.set({ outbox: outbox.slice(-50) });
+    return "queued";
+  }
+}
+// a send was confirmed (by the page, whoever pressed): Submit is never pressed for this posting again
+async function markSent(id, tabId) {
+  const k = "u:sent:" + id;
+  const cur = await chrome.storage.local.get([k, "autoTried", "leftTabs"]);
+  const autoTried = cur.autoTried || {};
+  autoTried[id] = Date.now();
+  const set = { autoTried };
+  if (!cur[k]) set[k] = new Date().toISOString();
+  const leftTabs = cur.leftTabs || {};
+  // a window left open after "no confirmation seen" that confirmed later (she solved the check): close it now
+  if (tabId != null && leftTabs[tabId]) { delete leftTabs[tabId]; set.leftTabs = leftTabs; await chrome.tabs.remove(tabId).catch(() => {}); }
+  await chrome.storage.local.set(set);
+  await needsSet(id, null).catch(() => {});
+}
+// test-and-set in one step (through the same queue as the ticks): of two pages of one posting only one may press
+const claim = (id) => locked(async () => {
+  const k = "u:sent:" + id;
+  const at = (await chrome.storage.local.get(k))[k];
+  if (at) return { granted: false, at };
+  await chrome.storage.local.set({ [k]: new Date().toISOString() });
+  return { granted: true };
+});
+async function pressNote(id) {
+  const name = `${new Date().toISOString().replace(/[:.]/g, "-")}-${String(id).replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60)}.json`;
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify({ at: new Date().toISOString(), job: id, text: "Submit pressed" }, null, 1) + "\n")));
+  await gh(`contents/profile/state/autolog/${name}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: `extension: pressed ${id}`, content, branch: "main" }) });
+}
+
 async function inbox(msg) {
   const name = `${new Date().toISOString().replace(/[:.]/g, "-")}-${(msg.job || "page").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 80)}.json`;
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(msg, null, 1))));
@@ -110,7 +156,10 @@ async function install() {
 async function diskNewer() {
   try {
     const disk = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json();
-    if (disk.version && disk.version !== chrome.runtime.getManifest().version) chrome.runtime.reload();
+    if (!disk.version || disk.version === chrome.runtime.getManifest().version) return;
+    // never in the middle of a send: a reload cuts the open windows off from this code (their result would be lost)
+    const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
+    if (!Object.keys(autoTabs).length) chrome.runtime.reload();
   } catch { /* keep running */ }
 }
 
@@ -164,17 +213,21 @@ async function needsSet(id, entry) {
 // one at a time through the lock: two ticks side by side would open the same posting twice
 const autoTick = () => locked(autoTickNow);
 async function autoTickNow() {
-  const { autoTabs = {} } = await chrome.storage.session.get("autoTabs");
+  await outboxFlush().catch(() => {});
+  const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
   for (const [tabId, cur] of Object.entries(autoTabs)) {
-    if (Date.now() - cur.at < (cur.probe && !cur.clicked ? PROBE_TAB_MS : AUTO_TAB_MS)) continue;
+    // the window is gone (she closed it, or Chrome was restarted): its place is free and the try is written down
+    const gone = chrome.tabs.get ? !(await chrome.tabs.get(Number(tabId)).catch(() => null)) : false;
+    if (!gone && Date.now() - cur.at < (cur.probe && !cur.clicked ? PROBE_TAB_MS : AUTO_TAB_MS)) continue;
     // Submit was pressed but no confirmation came (robot check or an error on the page): that tab stays for her
-    if (!cur.clicked) await chrome.tabs.remove(Number(tabId)).catch(() => {});
-    const text = cur.clicked ? "Submit pressed, no confirmation seen: the tab was left open for you" : cur.probe ? "the page gave no form to fill (it may be inside a frame or behind a sign-in)" : "no result in 5 minutes";
+    if (!cur.clicked && !gone) await chrome.tabs.remove(Number(tabId)).catch(() => {});
+    if (cur.clicked && !gone) { const { leftTabs = {} } = await chrome.storage.local.get("leftTabs"); leftTabs[tabId] = cur.id; await chrome.storage.local.set({ leftTabs }); }
+    const text = gone ? (cur.clicked ? "Submit pressed, no confirmation seen: the window was closed" : "the window was closed before a result") : cur.clicked ? "Submit pressed, no confirmation seen: the tab was left open for you" : cur.probe ? "the page gave no form to fill (it may be inside a frame or behind a sign-in)" : "no result in 5 minutes";
     await autoNote(cur.id, text);
     await needsSet(cur.id, { company: cur.company, title: cur.title, go: cur.go, why: text, at: new Date().toISOString() });
     delete autoTabs[tabId];
   }
-  await chrome.storage.session.set({ autoTabs });
+  await chrome.storage.local.set({ autoTabs });
   if (Object.keys(autoTabs).length >= AUTO_MAX) return;
   const { auto, autoTried = {} } = await chrome.storage.local.get(["auto", "autoTried"]);
   let q;
@@ -206,7 +259,7 @@ async function autoTickNow() {
     }
     autoTabs[tabId] = { id: job.id, host, at: Date.now(), probe: !send, company: job.company, title: job.title, go: job.go };
     busy.add(host);
-    await chrome.storage.session.set({ autoTabs });
+    await chrome.storage.local.set({ autoTabs });
   }
 }
 
@@ -224,12 +277,12 @@ async function autoOpen(url, n = 0) {
 
 const autoReport = (msg, sender) => locked(() => autoReportNow(msg, sender));
 async function autoReportNow(msg, sender) {
-  const { autoTabs = {} } = await chrome.storage.session.get("autoTabs");
+  const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
   const cur = sender.tab && autoTabs[sender.tab.id];
   if (!cur) return;
-  if (msg.type === "auto:clicked") { autoTabs[sender.tab.id] = { ...cur, clicked: true, at: Date.now() }; await chrome.storage.session.set({ autoTabs }); return; }
+  if (msg.type === "auto:clicked") { autoTabs[sender.tab.id] = { ...cur, clicked: true, at: Date.now() }; await chrome.storage.local.set({ autoTabs }); return; }
   delete autoTabs[sender.tab.id];
-  await chrome.storage.session.set({ autoTabs });
+  await chrome.storage.local.set({ autoTabs });
   const text = msg.sent ? "sent" : `not sent: ${String(msg.why || "").slice(0, 300)}`;
   await autoNote(cur.id, text);
   await needsSet(cur.id, msg.sent ? null : { company: cur.company, title: cur.title, go: cur.go, why: String(msg.why || "").slice(0, 300), at: new Date().toISOString() });
@@ -273,7 +326,22 @@ async function handle(msg, sender) {
   }
   if (msg.type === "auto:clicked" || msg.type === "auto:done") { await autoReport(msg, sender); return { ok: true }; }
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
-  if (msg.type === "inbox") { const r = await inbox(msg.body); if (msg.body && msg.body.sent && msg.body.job) await needsSet(msg.body.job, null).catch(() => {}); return { ok: true, data: r }; }
+  if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); return { ok: true, data: r }; }
+  if (msg.type === "claim") { const r = await claim(msg.id); if (r.granted) pressNote(msg.id).catch(() => {}); return { ok: true, data: r }; }
+  // is this tab one the automatic sender opened? (the page asks: its own note does not survive a move to another site or frame)
+  if (msg.type === "auto?") { const { autoTabs = {} } = await chrome.storage.local.get("autoTabs"); const t = sender.tab && autoTabs[sender.tab.id]; return { ok: true, data: t ? { probe: !!t.probe, clicked: !!t.clicked } : null }; }
+  // Submit was pressed in this tab: the next page of the tab (also on another site) may show the confirmation
+  if (msg.type === "pending:set") { if (sender.tab) await chrome.storage.session.set({ ["pend" + sender.tab.id]: { ...msg.body, hops: 0 } }); return { ok: true }; }
+  if (msg.type === "pending:clear") { if (sender.tab) await chrome.storage.session.remove("pend" + sender.tab.id); return { ok: true }; }
+  if (msg.type === "pending?") {
+    const k = sender.tab ? "pend" + sender.tab.id : "";
+    const p = k ? (await chrome.storage.session.get(k))[k] : null;
+    if (!p) return { ok: true, data: null };
+    // only the first two pages after the press, within 5 minutes: a later page that lists old applications is not it
+    if (Date.now() - p.at > 5 * 60 * 1000 || p.hops >= 2) { await chrome.storage.session.remove(k); return { ok: true, data: null }; }
+    await chrome.storage.session.set({ [k]: { ...p, hops: p.hops + 1 } });
+    return { ok: true, data: p };
+  }
   if (msg.type === "fill-tab") { await fillTab(msg.tabId); return { ok: true }; }
   if (msg.type === "install") return { ok: true, data: await install() };
   // generic helpers so new page code (auto-updated) rarely needs a new background

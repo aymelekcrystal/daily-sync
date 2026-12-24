@@ -23,12 +23,27 @@ describe("a company's confirmation mail settles a send the page never confirmed 
   it("only postings on which Submit was pressed are recorded, each once", () => {
     const state = mkdtempSync(join(tmpdir(), "ds-mc-"));
     mkdirSync(join(state, "autolog"));
-    writeFileSync(join(state, "autolog", "a.json"), JSON.stringify({ at: "x", job: "careerplug:1", text: "Submit pressed, no confirmation seen: the tab was left open for you" }));
+    writeFileSync(join(state, "autolog", "a.json"), JSON.stringify({ at: "2026-12-24T21:19:00Z", job: "careerplug:1", text: "Submit pressed, no confirmation seen: the tab was left open for you" }));
     writeFileSync(join(state, "autolog", "log.json"), JSON.stringify([{ id: "workable:2", text: "not sent: 2 required box(es) empty" }]));
     expect([...pressedIds(state)]).toEqual(["careerplug:1"]);
     const m1 = mail("notifications@careerplug.com", "Thank You For Your Application", "position with Stealth Solutions, Inc.");
     const m2 = mail("noreply@candidates.workablemail.com", "Thanks for applying to Ace IT Careers", "the Associate QA Tester job");
     expect(confirmByMail(state, [m1, m1, m2], waiting)).toEqual(["careerplug:1"]);
     expect(readdirSync(join(state, "inbox", "answers")).length).toBe(1);
+  });
+
+  it("a mail from before the press, or about her other application at that company, confirms nothing", () => {
+    const state = mkdtempSync(join(tmpdir(), "ds-mc-"));
+    mkdirSync(join(state, "autolog"));
+    writeFileSync(join(state, "autolog", "a.json"), JSON.stringify({ at: "2026-12-24T22:00:00Z", job: "workable:3", text: "not sent: Submit was already pressed once for this job" }));
+    expect([...pressedIds(state)]).toEqual(["workable:3"]);
+    const about2 = mail("noreply@candidates.workablemail.com", "Thanks for applying to Ace IT Careers", "Your application for the Associate QA Tester job was submitted successfully.");
+    // 21:19 mail, press at 22:00: too early; and it names the other posting's title
+    expect(confirmByMail(state, [about2], waiting)).toEqual([]);
+    const late = { ...about2, date: new Date("2026-12-24T22:03:00Z") };
+    expect(confirmByMail(state, [late], waiting)).toEqual([]);
+    const right = { ...mail("noreply@candidates.workablemail.com", "Thanks for applying to Ace IT Careers", "Your application for the QA Lead job was submitted successfully."), date: new Date("2026-12-24T22:03:00Z") };
+    expect(confirmByMail(state, [right], waiting)).toEqual(["workable:3"]);
+    expect(confirmedBy(mail("x@y.com", "Thanks", "the QA Tester job at Ace IT Careers"), [{ id: "a", company: "Ace IT Careers", title: "QA Tester" }], [{ id: "a", company: "Ace IT Careers", title: "QA Tester" }, { id: "b", company: "Ace IT Careers", title: "Associate QA Tester" }])).toBe("a");
   });
 });

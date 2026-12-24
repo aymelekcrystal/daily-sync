@@ -90,7 +90,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     if (slack && gmail) {
       try {
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined, 12, store.all().filter((r) => r.state === "posted").map((r) => ({ id: r.id, company: r.job.company, title: r.job.title })));
+        await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
         save();
       } catch (e) {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
@@ -304,8 +304,9 @@ async function main(): Promise<void> {
         const gmail = gmailCreds();
         if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        await mailStep(cfg, mails, sl, false, undefined, 12, store.all().filter((r) => r.state === "posted").map((r) => ({ id: r.id, company: r.job.company, title: r.job.title })));
+        await mailStep(cfg, mails, sl, false, undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
         save();
+        await processInbox(cfg, store, sl); // a send the mail just confirmed is recorded in this run
         await persist("mail");
         break;
       }

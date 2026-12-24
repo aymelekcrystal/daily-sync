@@ -33,6 +33,12 @@ export function mergeState(path: string, upstream: string, ours: string): string
     return out([...a, ...b.filter((x) => !seen.has(JSON.stringify(x)))]);
   }
   const hist = (v: unknown) => ((v as { history?: unknown[] })?.history ?? []).length;
-  if (path.includes("/jobs/")) return hist(a) > hist(b) ? out(a) : ours;
+  if (path.includes("/jobs/")) {
+    // a recorded send is never lost to a merge: the side that says "submitted" wins
+    const st = (v: unknown) => (v as { state?: string })?.state;
+    if (st(a) === "submitted" && st(b) !== "submitted") return out(a);
+    if (st(b) === "submitted") return ours;
+    return hist(a) > hist(b) ? out(a) : ours;
+  }
   return ours;
 }
