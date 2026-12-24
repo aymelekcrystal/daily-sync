@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:quince:5463915008",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "greenhouse:quince:5463915008",
   "ats": "greenhouse",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:33.690Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T21:47:49.527Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T21:47:49.527Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "fit": {
@@ -491,7 +501,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798061253.336909"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798148869.550429",
+  "applied": true
  }
 }
