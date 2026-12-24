@@ -19,7 +19,7 @@ function setup() {
   const job = { id: "g:a:1", ats: "greenhouse", board: "a", title: "QA", company: "Acme", location: "", url: "u", posted: "2026-12-08", first_seen: "", salary: "", kind: "ok", why: "", ai: false, via: "direct", direct_link: false, stale: false };
   const rec = store.create(job, "d");
   for (const st of ["tailored", "prepared", "posted"] as const) store.move(rec, st);
-  rec.form = { ats: "greenhouse", url: "u", fieldsHash: "h", questions: [], items: [{ n: 1, label: "First Name", required: true, answer: "Crystal" }, { n: 2, label: "How did you hear about us?", required: true, need: "new question" }] };
+  rec.form = { ats: "greenhouse", url: "u", fieldsHash: "h", questions: [], items: [{ n: 1, label: "First Name", required: true, answer: "Crystal" }, { n: 2, label: "Which shift do you prefer?", required: true, need: "new question" }] };
   rec.slack = { channel: "C0APP", ts: "100.1" };
   store.save(rec);
   return { cfg, store };
@@ -47,7 +47,7 @@ describe("review poll", () => {
     const { cfg, store } = setup();
     const f = fake([{ name: "white_check_mark", users: [ME], count: 1 }], [{ ts: "101", user: ME, text: "2: LinkedIn" }]);
     expect((await pollStep(cfg, store, f.s)).approved).toBe(1);
-    expect(readFileSync(join(cfg.profileDir, "answers.yaml"), "utf8")).toContain("how did you hear about us: LinkedIn");
+    expect(readFileSync(join(cfg.profileDir, "answers.yaml"), "utf8")).toContain("which shift do you prefer: LinkedIn");
   });
   it("skip moves the job to skipped", async () => {
     const { cfg, store } = setup();

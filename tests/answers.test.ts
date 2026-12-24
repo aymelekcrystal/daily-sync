@@ -65,11 +65,11 @@ describe("form answers", () => {
   });
   it("never guesses: new required questions are asked, optional ones left empty, learned answers reused", () => {
     expect(answerFor(q("Why do you want to work at Acme?", { type: "textarea" }), ctx()).kind).toBe("ask");
-    // without her saved answers: this question was learned for real on 2026-12-24 and the rule under test is the empty case
-    expect(answerFor(q("How did you hear about us?", { required: false }), { ...ctx(), answers: { ...ctx().answers, learned: {} } }).kind).toBe("skip");
+    // without her saved answers: the rule under test is the empty case
+    expect(answerFor(q("Which shift do you prefer?", { required: false }), { ...ctx(), answers: { ...ctx().answers, learned: {} } }).kind).toBe("skip");
     const c = ctx();
-    c.answers = { ...c.answers, learned: { [questionKey("How did you hear about us?")]: "LinkedIn" } };
-    expect(val(answerFor(q("How did you hear about us? *", { options: ["Indeed", "LinkedIn", "Other"] }), c))).toBe("LinkedIn");
+    c.answers = { ...c.answers, learned: { [questionKey("Which shift do you prefer?")]: "LinkedIn" } };
+    expect(val(answerFor(q("Which shift do you prefer? *", { options: ["Night", "LinkedIn", "Other"] }), c))).toBe("LinkedIn");
   });
   it("asks when the options do not clearly match", () => {
     expect(answerFor(q("Gender", { options: ["Option A", "Option B"] }), ctx()).kind).toBe("ask");
