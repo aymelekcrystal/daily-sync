@@ -26,7 +26,7 @@ export function asksAboutAutomation(label: string): boolean {
 }
 
 // a picture code (CAPTCHA) is new on every page: one saved from a Zoho form would be typed into the next (2026-12-24)
-const NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition/i;
+const NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition/i;
 
 export function neverLearn(label: string): boolean {
   return NEVER.test(label) || asksAboutAutomation(label);
