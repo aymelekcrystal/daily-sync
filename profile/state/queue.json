@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:43:23.214Z",
+ "updated": "2026-12-24T20:55:54.033Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -704,47 +704,6 @@
     {
      "n": 4,
      "label": "Upload Your Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
-   "id": "ashby:zencastr:b1b7edc4-729d-4ce7-8e17-c5d56998ac9a",
-   "state": "posted",
-   "company": "Zencastr",
-   "title": "QA Engineer",
-   "url": "https://jobs.ashbyhq.com/zencastr/b1b7edc4-729d-4ce7-8e17-c5d56998ac9a/application",
-   "salary": "",
-   "resume": "profile/state/pdf/ashby_zencastr_b1b7edc4-729d-4ce7-8e17-c5d56998ac9a/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://jobs.ashbyhq.com/zencastr/b1b7edc4-729d-4ce7-8e17-c5d56998ac9a/application#ds=ashby%3Azencastr%3Ab1b7edc4-729d-4ce7-8e17-c5d56998ac9a",
-   "items": [
-    {
-     "n": 1,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 2,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Resume",
      "type": "file",
      "required": true,
      "answer": "tailored resume (PDF below)"
