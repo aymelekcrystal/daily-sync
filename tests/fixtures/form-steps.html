@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- a two-step form (CareerPlug pattern): step 1 is hidden, step 2 appears; plus look-alike options -->
+<html><body>
+<form>
+  <div id="s1">
+    <div class="field"><label for="fn">First Name</label><input id="fn" required></div>
+    <div class="field"><label for="em">Email</label><input id="em" required></div>
+    <button type="button" id="next" onclick="go()">Continue</button>
+  </div>
+  <div id="s2" style="display:none"></div>
+</form>
+<script>
+  function go() {
+    document.getElementById("s1").style.display = "none";
+    const s2 = document.getElementById("s2");
+    s2.style.display = "";
+    s2.innerHTML = '<div class="field"><label for="ct">City</label><input id="ct" required></div>' +
+      '<div class="field"><label for="co">Country</label><select id="co" required><option value="">- Please Select -</option><option>United States Minor Outlying Islands</option><option>United States of America</option><option>Canada</option></select></div>' +
+      '<div class="field"><label for="au">Are you authorized to work?</label><select id="au" required><option value="0">Select...</option><option>Yes, but I will require visa sponsorship</option><option>Yes, without sponsorship</option><option>No</option></select></div>' +
+      '<div class="field"><label for="st">Start date</label><input id="st" placeholder="MM/DD/YYYY" required></div>';
+  }
+</script>
+</body></html>

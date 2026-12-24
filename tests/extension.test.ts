@@ -219,6 +219,30 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 30000);
 
+  it("second step of a form is filled into its own boxes; look-alike options are never guessed (audit 2026-12-24)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "careerplug:9", company: "Acme", title: "QA", url: "https://example.com/c", items: [
+      { n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Email", answer: "c@example.com" }, { n: 3, label: "City", answer: "Raleigh" },
+      { n: 4, label: "Country", answer: "United States" }, { n: 5, label: "Are you authorized to work?", answer: "Yes" }, { n: 6, label: "Start date", answer: "Within 2 weeks" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-steps") + "#ds=" + encodeURIComponent("careerplug:9"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (document.getElementById("em") as HTMLInputElement).value !== "", undefined, { timeout: 20000 });
+    await page.click("#next");
+    await page.waitForFunction(() => (document.getElementById("ct") as HTMLInputElement | null)?.value === "Raleigh", undefined, { timeout: 20000 });
+    await page.waitForTimeout(1500);
+    const w = await page.evaluate(() => ({
+      country: (document.getElementById("co") as HTMLSelectElement).selectedOptions[0]!.text,
+      auth: (document.getElementById("au") as HTMLSelectElement).selectedIndex,
+      start: (document.getElementById("st") as HTMLInputElement).value,
+      left: (JSON.parse(document.documentElement.getAttribute("data-ds-left")!) as { l: string }[]).map((x) => x.l).sort(),
+    }));
+    // the country that is the United States; the two "Yes..." options are not guessed; words are not put in a date box
+    expect(w).toEqual({ country: "United States of America", auth: 0, start: "", left: ["Are you authorized to work?", "Start date"] });
+    await page.close();
+  }, 60000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };
