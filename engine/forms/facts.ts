@@ -254,7 +254,9 @@ const FACT_RULES: FactRule[] = [
   }],
   [/\breferr(ed|al)\b/, (q, f) => {
     if (f.referred !== "no") return undefined;
-    if (!q.options?.length && q.type !== "checkbox" && /\b(name|who)\b/.test(n(q.label))) return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
+    // a box for the referrer's name, email or code (not a yes/no question): empty, or N/A when required
+    if (!q.options?.length && q.type !== "checkbox" && (/\b(name|who|code|email|e mail|id)\b/.test(n(q.label)) || !/^(were|was|are|have|did|do|is)\b/.test(n(q.label))))
+      return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
     return yn(q, false);
   }],
   [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => (f.militaryOrGov5y === undefined ? undefined : yn(q, f.militaryOrGov5y))],

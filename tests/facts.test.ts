@@ -38,6 +38,7 @@ describe("fact sheet answers", () => {
     expect(val(answerFor(q("Have you ever been employed by Acme or any of its subsidiaries?"), ctx()))).toBe("No");
     expect(answerFor(q("Have you previously worked for Teladoc?"), ctx("Teladoc Health")).kind).toBe("ask");
     expect(val(answerFor(q("If you were referred by a current Acme employee, please type their name here.", { type: "text", options: undefined }), ctx()))).toBe("N/A");
+    expect(answerFor(q("Referral code from a current employee", { type: "text", options: undefined, required: false }), ctx()).kind).toBe("skip");
   });
   it("offices elsewhere: hybrid follows her choice, living there is No, a relocate option wins", () => {
     expect(val(answerFor(q("This is a hybrid position in our Chicago office. Are you available for hybrid work?"), ctx()))).toBe("Yes");
