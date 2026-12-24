@@ -10,6 +10,7 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import { bulkSender, classify, interviewText, maybePersonal, sharedSender, type Mail, type MailKind } from "../mail/watch.js";
 import type { Slack } from "../slack/client.js";
+import { confirmByMail, type Waiting } from "./mailconfirm.js";
 
 const addr = (from: string) => (/[\w.+-]+@[\w.-]+/.exec(from)?.[0] ?? "").toLowerCase();
 const readSet = (file: string) => new Set<string>(existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as string[]) : []);
@@ -22,7 +23,7 @@ export type MailJudge = (m: Mail) => Promise<boolean>;
  * `judge` (the quick model, at most `maxJudged` mails per run) looks at personal-looking mail the rules left as
  * "other"; without it such mail is only counted as "unsure" in the log.
  */
-export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list = false, judge?: MailJudge, maxJudged = 12): Promise<Record<string, number>> {
+export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list = false, judge?: MailJudge, maxJudged = 12, waiting: Waiting[] = []): Promise<Record<string, number>> {
   const state = join(cfg.profileDir, "state");
   const sendersFile = join(state, "interview-senders.json");
   const postedFile = join(state, "interview-posted.json");
@@ -33,6 +34,7 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
   const threads = readSet(threadsFile);
   let judged = 0;
   const kinds: Record<string, number> = {};
+  const got: Mail[] = [];
   const save = () => {
     writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
     writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
@@ -53,6 +55,7 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
     if (k === "maybe") k = "other";
     kinds[k] = (kinds[k] ?? 0) + 1;
     if (list) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)} | ${m.from.replace(/\s+/g, " ").slice(0, 60)} | ${m.subject.slice(0, 100)}`);
+    if (k === "received" && !m.spam) got.push(m);
     if (k !== "interview") continue;
     if (!m.spam && !sharedSender(m.from)) senders.add(addr(m.from));
     if (m.thread && !m.spam) threads.add(m.thread);
@@ -64,6 +67,8 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
     }
   }
   if (slack) save();
+  // a company's "we received it" settles a send whose page showed no confirmation
+  if (slack && waiting.length) { const n = confirmByMail(state, got, waiting).length; if (n) kinds.confirmed = n; }
   log.info("mail", { total: mails.length, ...kinds });
   return kinds;
 }
