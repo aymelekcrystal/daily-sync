@@ -129,6 +129,8 @@
     return /^(-+|select( an?)?( option| one)?\.*|choose( an?)?( option| one)?\.*|please select.*|none)?$/i.test(t) ? "" : t;
   }
 
+  // a whole click, the way a person's press arrives: pointer and mouse down/up, then click
+  const tap = (x) => { for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) x.dispatchEvent(new (t.startsWith("pointer") && typeof PointerEvent === "function" ? PointerEvent : MouseEvent)(t, { bubbles: true, cancelable: true, button: 0, view: window })); };
   const openOptions = () => [...document.querySelectorAll(OPTION)].filter(visible);
 
   async function fillCombo(e, v) {
@@ -153,7 +155,7 @@
     e.focus();
     if (control) control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
     setNative(e, v);
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 12; i++) {
       await sleep(250);
       const opts = openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText }));
       const hit = pick(opts, v);
@@ -161,6 +163,16 @@
         hit.o.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
         hit.o.click();
         return true;
+      }
+      // job-boards.greenhouse.io (2026-12-24): its lists open only on a whole click that starts outside the box, not
+      // on focus + mouse-down. Nothing opened after 0.75 s: leave the box, click it like a person, then type
+      if (i === 2 && !opts.length && control) {
+        setNative(e, "");
+        e.blur();
+        await sleep(150);
+        tap(control);
+        await sleep(300);
+        if (!pick(openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText })), v)) setNative(e, v);
       }
     }
     e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
