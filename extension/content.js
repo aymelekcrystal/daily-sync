@@ -54,8 +54,11 @@
     if (/[#&]auto=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-auto", "1"); } catch { /* private mode */ } }
     // "try every waiting one": fill and tell what is left, never press Submit (probe=1)
     if (/[#&]probe=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-probe", "1"); history.replaceState(null, "", location.href.replace(/&probe=1\b/, "").replace(/[#&]auto=1\b/, "")); } catch { /* private mode */ } }
+    const m0 = /[#&]ds=([^&]+)/.exec(location.hash);
     if (/[#&]send=1\b/.test(location.hash)) {
       state.autoSend = true;
+      // the next page of a form with several pages may be a new document (sign-in, next step): it may still send
+      try { if (m0) sessionStorage.setItem("ds-send", decodeURIComponent(m0[1])); } catch { /* private mode */ }
       try { history.replaceState(null, "", location.href.replace(/&send=1\b/, "").replace(/&auto=1\b/, "")); } catch { /* keep going */ }
     }
     const m = /[#&]ds=([^&]+)/.exec(location.hash);
@@ -67,7 +70,13 @@
     // the next step of the same application (the address changes, the #ds tag is gone): only on that posting's own path
     let saved = null;
     try { saved = sessionStorage.getItem("ds-job"); } catch { /* private mode */ }
-    if (saved) { const j = data.jobs.find((x) => x.id === saved); if (j && samePosting(j.url)) return j; }
+    if (saved) {
+      const j = data.jobs.find((x) => x.id === saved);
+      if (j && samePosting(j.url)) {
+        try { if (sessionStorage.getItem("ds-send") === j.id) state.autoSend = true; } catch { /* private mode */ }
+        return j;
+      }
+    }
     const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
     return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch { return false; } }) || null;
   }
@@ -239,7 +248,9 @@
   const stepMark = () => (document.querySelector(WD("progressBarActiveStep"))?.innerText || "") + "|" + location.pathname;
   // her name was asked on an earlier page of this application (also before a page load: sign-in, next step)
   // pages that collect a profile but are no application for this posting
-  const NOT_APP_RE = /talent (community|network|pool)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|no longer (accepting|available)/i;
+  const NOT_APP_RE = /talent (community|network)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|no longer (accepting|available)/i;
+  // only what the page says it is (title and headings): footers and side boxes ("Create a Job Alert") do not count
+  const pageIs = () => [document.title, ...[...document.querySelectorAll("h1, h2, [role=heading][aria-level='1'], [role=heading][aria-level='2']")].filter(visible).map((h) => h.innerText)].join(" | ");
   // the last page of a form with several pages: a button that says Submit (not any submit-type button), page settled
   const finalPage = () => { const b = submitButton(); return !!b && SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()); };
   // compared with the page this code filled last (stepAt is set after every fill), never with an older one
@@ -463,7 +474,7 @@
     // in (never the answer itself)
     try { document.documentElement.setAttribute("data-ds-left", JSON.stringify(empty.map((f) => ({ l: f.label.slice(0, 60), t: kindOf(f), known: known(f) })))); } catch { /* page forbids it */ }
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
-    const nb = !empty.length && state.job && window.top === window ? stepButton() : null;
+    const nb = !empty.length && state.job && window.top === window && (isWorkday() || flowPage()) ? stepButton() : null;
     if (nb) {
       panel(`Filled ${done} of ${fields.length}. Going to the next page...`);
       if (await nextStep(nb)) { await sleep(1500); return fillNow(); }
@@ -479,7 +490,7 @@
     watchNew();
     watchTyping();
     // sent by her Chrome although the cloud never saw the form: only an application that asked who she is
-    if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && (!state.seenApp() || NOT_APP_RE.test(document.body.innerText || ""))) { state.autoSend = false; if (isAuto()) return autoDone(false, why("this page may not be the application itself (no name and resume asked, or a talent community / job alert page): check it")); }
+    if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && (!state.seenApp() || NOT_APP_RE.test(pageIs()) || !finalPage())) { state.autoSend = false; if (isAuto()) return autoDone(false, why("this page may not be the application itself (no name and resume asked, no Submit button, or a talent community / job alert page): check it")); }
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
     else { askDrafts(fields); guard(); }
@@ -792,20 +803,22 @@
 
   function robotCheck() {
     const shown = (f) => { const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== "hidden" && r.width > 100 && r.height > 40; };
-    // a box she ticks counts only while it is not passed yet: its hidden answer field is filled once it is
-    const passed = (sel) => [...document.querySelectorAll(sel)].some((x) => (x.value || "").trim());
+    // a box she ticks counts only while it is not passed yet: its own hidden answer field (in the same widget) is
+    // filled once it is; no answer field found = not passed
+    const passed = (f, sel) => { let b = f.parentElement; for (let i = 0; b && i < 4; i++, b = b.parentElement) { const x = b.querySelector(sel); if (x) return !!(x.value || "").trim(); } return false; };
     return [...document.querySelectorAll("iframe")].some((f) => {
       const src = f.src || "";
       if (!shown(f) || /invisible/.test(src)) return false;
       // the picture challenge
-      if (/recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(src) && f.getBoundingClientRect().height > 100) return true;
-      // "I'm not a robot", Turnstile, hCaptcha boxes
-      if (/recaptcha\/(api2|enterprise)\/anchor/.test(src)) return !passed('textarea[name="g-recaptcha-response"]');
-      if (/challenges\.cloudflare\.com\/cdn-cgi\/challenge-platform/.test(src)) return !passed('input[name="cf-turnstile-response"]');
-      if (/hcaptcha\.com\/.*frame=checkbox/.test(src)) return !passed('textarea[name="h-captcha-response"]');
+      if (/recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge/.test(src) && f.getBoundingClientRect().height > 100) return true;
+      // "I'm not a robot", Cloudflare (Turnstile or its full-page check), hCaptcha boxes
+      if (/recaptcha\/(api2|enterprise)\/anchor/.test(src)) return !passed(f, 'textarea[name="g-recaptcha-response"]');
+      if (/challenges\.cloudflare\.com/.test(src)) return !passed(f, 'input[name="cf-turnstile-response"]');
+      if (/hcaptcha\.com\/.*frame=checkbox/.test(src)) return !passed(f, 'textarea[name="h-captcha-response"]');
       return false;
     });
   }
+
 
 
   // many sites load a new "thank you" page after Submit, which stops this script before it can report:

@@ -398,7 +398,7 @@ async function lineupOpen(lu) {
     const before = await Promise.resolve().then(() => chrome.tabs.get(lu.tab)).catch(() => null);
     tab = await chrome.tabs.update(lu.tab, { url: url.replace(/[#&]$/, ""), active: true }).catch(() => null);
     // only the part after # differs: the page would not load again and would keep the last job
-    if (tab && before && before.url && before.url.split("#")[0] === url.split("#")[0]) await Promise.resolve().then(() => chrome.tabs.reload(lu.tab)).catch(() => {});
+    if (tab && before && before.url && before.url.split("#")[0] === url.split("#")[0]) { await new Promise((r) => setTimeout(r, 500)); await Promise.resolve().then(() => chrome.tabs.reload(lu.tab)).catch(() => {}); }
   }
   if (!tab) tab = await chrome.tabs.create({ url: url.replace(/[#&]$/, ""), active: true });
   await chrome.storage.local.set({ lineup: { tab: tab.id, id: job.id, at: Date.now() } });
