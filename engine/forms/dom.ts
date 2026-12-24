@@ -66,7 +66,13 @@ export function readInPage(): PageField[] {
       return q ? `${q} - ${al.toLowerCase()}` : al;
     }
     // "Select" / "Search" say what the control is, not what is asked (Rippling dropdowns)
-    if (al && !/^(select|search|choose|please select|select an option|select one)\W*$/i.test(al)) return al;
+    // a Workday question in a fieldset: its legend is the question, however long
+    if (el.matches('button[aria-haspopup="listbox"]')) {
+      const lg = el.closest("fieldset")?.querySelector("legend");
+      if (lg && txt(lg)) return txt(lg);
+    }
+    // Workday's list buttons say "Select One Required" (the question is in the label or legend)
+    if (al && !/^(select|search|choose|please select|select an option|select one)\W*( required)?$/i.test(al)) return al;
     const wrap = el.closest("label");
     if (wrap) {
       const t = without(wrap as HTMLElement, el);
@@ -136,7 +142,7 @@ export function readInPage(): PageField[] {
     return !!l && /(^|[\s_-])required/i.test(l.className || "");
   };
   const isReq = (el: HTMLElement, label: string) =>
-    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label) || /[a-z)]\s+Required$/.test(label) || reqClass(el);
+    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /\brequired$/i.test(el.getAttribute("aria-label") ?? "") || /[*✱]|\(required\)/i.test(label) || /[a-z)]\s+Required$/.test(label) || reqClass(el);
   const tag = (el: Element) => {
     const k = `f${n++}`;
     el.setAttribute("data-aa-key", k);
@@ -168,7 +174,10 @@ export function readInPage(): PageField[] {
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: "radio", required: req, options: Object.keys(optionKeys), optionKeys });
   }
   const groups = new Map<string, HTMLInputElement[]>();
-  const els = Array.from(document.querySelectorAll<HTMLElement>("input, textarea, select, [role=combobox]"));
+  // Workday: its lists are buttons that open a listbox, and "How did you hear about us?" is a search prompt
+  const WD_LIST = 'button[aria-haspopup="listbox"]';
+  const WD_PROMPT = '[data-uxi-widget-type="selectinput"]';
+  const els = Array.from(document.querySelectorAll<HTMLElement>(`input, textarea, select, [role=combobox], ${WD_LIST}`));
   for (const el of els) {
     if (el.closest("[data-aa-skip]")) continue;
     // bot traps ("honeypot" fields a person never sees or fills): never touch them
@@ -187,6 +196,8 @@ export function readInPage(): PageField[] {
     // helper inputs of custom selects (react-select keeps a hidden required input for validation)
     if (el.getAttribute("aria-hidden") === "true" || (el.tabIndex === -1 && el.tagName === "INPUT" && t !== "file" && !el.getAttribute("role"))) continue;
     if (el.getAttribute("role") === "combobox" && el.tagName === "INPUT" && el.closest("[role=combobox]") !== el) continue;
+    // the plain text box Workday keeps beside each list button is its helper, not a question
+    if (el.tagName === "INPUT" && (el as HTMLInputElement).type === "text" && !el.id && !el.getAttribute("name") && el.previousElementSibling?.matches(WD_LIST)) continue;
     let label = labelOf(el);
     if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label)) {
       let p = el.parentElement;
@@ -201,16 +212,18 @@ export function readInPage(): PageField[] {
     const type: Question["type"] =
       el.tagName === "TEXTAREA" ? "textarea"
       : el.tagName === "SELECT" ? ((el as HTMLSelectElement).multiple ? "multiselect" : "select")
-      : el.getAttribute("role") === "combobox" ? "select"
+      : el.getAttribute("role") === "combobox" || el.matches(WD_LIST) || el.matches(WD_PROMPT) ? "select"
       : t === "file" ? "file" : t === "email" ? "email" : t === "tel" ? "phone" : t === "url" ? "url" : t === "number" ? "number" : t === "date" ? "date" : "text";
     const f: PageField = { key: tag(el), label: strip(label), type, required: isReq(el, label) };
     if (el.tagName === "SELECT") f.options = Array.from((el as HTMLSelectElement).options).map((o) => clean(o.textContent)).filter((o) => o && !/^(select|choose|please select|--)/i.test(o));
-    if (el.getAttribute("role") === "combobox") f.combobox = true;
+    if (el.getAttribute("role") === "combobox" || el.matches(WD_LIST) || el.matches(WD_PROMPT)) f.combobox = true;
     out.push(f);
   }
   for (const g of groups.values()) {
     const first = g[0]!;
-    if (!g.some(visible) && !g.some((x) => x.closest("label") && visible(x.closest("label")!))) continue;
+    // a box drawn by the site over a hidden input is still there when its label shows (wrapping it, or label[for]: Oracle)
+    const shownLabel = (x: HTMLInputElement) => { const l = x.closest("label") ?? (x.id ? document.querySelector(`label[for="${CSS.escape(x.id)}"]`) : null); return !!l && visible(l); };
+    if (!g.some(visible) && !g.some(shownLabel)) continue;
     const isRadio = first.type === "radio";
     if (!isRadio && g.length === 1) {
       const label = labelOf(first);

@@ -12,8 +12,16 @@
   // a button that only opens the form (Zoho Recruit)
   // wording that contains the confirmation words but says the opposite
   const REFUSED_RE = /(not|n't|could not|unable to|failed to|before (your|the) application (is|can be)) (be |been )?(successfully )?(submitted|received|sent|processed|complete)|couldn['’]t process your request/i;
-  const OPEN_RE = /^(i['’]m interested|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"
+  const OPEN_RE = /^(i['’]m interested|quick apply|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"; Paycom's "Quick Apply" (no account)
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
+  // the button that only goes to the next page of a form with several pages (Workday, Oracle): it sends nothing
+  const STEP_RE = /^\s*(next|continue|save (and|&) continue|next step)\s*$/i;
+  // Workday: its own buttons and screens, by their stable data-automation-id names
+  const WD = (id) => `[data-automation-id="${id}"]`;
+  const WD_PROMPT = '[data-uxi-widget-type="selectinput"]';
+  // a page of an application with several pages, which may hold one box only (Workday's resume page, Oracle's email page)
+  const flowPage = () => !!document.querySelector(`${WD("applyFlowPage")}, quick-email-verification-form, .apply-flow__content`);
+  const isWorkday = () => /myworkdayjobs\.com$|myworkdaysite\.com$/.test(location.hostname) || !!document.querySelector(`${WD("applyFlowPage")}, ${WD("adventureButton")}`);
   // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
   const NEVER = { test: (l) => (typeof self.__dsNeverLearn === "function" ? self.__dsNeverLearn(l) : /password|social security|\bssn\b|date of birth|passport|\bdate\b|salary|website|linkedin|github/i.test(l)) };
   const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
@@ -46,8 +54,11 @@
     if (/[#&]auto=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-auto", "1"); } catch { /* private mode */ } }
     // "try every waiting one": fill and tell what is left, never press Submit (probe=1)
     if (/[#&]probe=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-probe", "1"); history.replaceState(null, "", location.href.replace(/&probe=1\b/, "").replace(/[#&]auto=1\b/, "")); } catch { /* private mode */ } }
+    const m0 = /[#&]ds=([^&]+)/.exec(location.hash);
     if (/[#&]send=1\b/.test(location.hash)) {
       state.autoSend = true;
+      // the next page of a form with several pages may be a new document (sign-in, next step): it may still send
+      try { if (m0) sessionStorage.setItem("ds-send", decodeURIComponent(m0[1])); } catch { /* private mode */ }
       try { history.replaceState(null, "", location.href.replace(/&send=1\b/, "").replace(/&auto=1\b/, "")); } catch { /* keep going */ }
     }
     const m = /[#&]ds=([^&]+)/.exec(location.hash);
@@ -59,7 +70,13 @@
     // the next step of the same application (the address changes, the #ds tag is gone): only on that posting's own path
     let saved = null;
     try { saved = sessionStorage.getItem("ds-job"); } catch { /* private mode */ }
-    if (saved) { const j = data.jobs.find((x) => x.id === saved); if (j && samePosting(j.url)) return j; }
+    if (saved) {
+      const j = data.jobs.find((x) => x.id === saved);
+      if (j && samePosting(j.url)) {
+        try { if (sessionStorage.getItem("ds-send") === j.id) state.autoSend = true; } catch { /* private mode */ }
+        return j;
+      }
+    }
     const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
     return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch { return false; } }) || null;
   }
@@ -71,7 +88,10 @@
       if (u.host !== location.host) return false;
       const seg = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean).slice(0, 3);
       const here = location.pathname.split("/").filter(Boolean);
-      return seg.every((s, i) => here[i] === s);
+      if (seg.every((s, i) => here[i] === s)) return true;
+      // Workday adds a language to the address on the way ("/en-US/..."): the posting's own name still says it
+      const last = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean).pop() || "";
+      return isWorkday() && last.length > 8 && here.includes(last);
     } catch { return false; }
   }
 
@@ -83,6 +103,9 @@
       const it = job.items.find((i) => key(i.label) === key(f.label));
       if (it && it.answer != null && !/^tailored resume|^cover letter written/.test(it.answer)) return it.answer;
     }
+    // Workday's own lists first: the engine's phone rule would put her number into "Phone Device Type"
+    const wd = isWorkday() && f.combobox ? WD_LISTS.find(([re]) => re.test(f.label)) : null;
+    if (wd) return wd[1];
     const r = rules(f);
     if (r === LEAVE) return undefined;
     if (r != null) return r;
@@ -93,6 +116,10 @@
     const s = similar(k, Object.keys(bank));
     return s ? bank[s] : undefined;
   }
+
+  // Workday's own lists that every company has, with her plain answers (she lives and works in the US, on her mobile)
+  // and where she found the posting: on the company's own careers site (job-radar reads those)
+  const WD_LISTS = [[/^phone device type$/i, "Mobile"], [/^country phone code$/i, "United States of America"], [/^country$/i, "United States of America"], [/^how did you hear about us\??$/i, "Company Website"]];
 
   // the engine's own answer rules (bundled into read.js): sponsorship, age, EEO, start date, salary, learned...
   const LEAVE = {}; // a rule says: leave this box alone
@@ -136,6 +163,7 @@
   const openOptions = () => [...document.querySelectorAll(OPTION)].filter(visible);
 
   async function fillCombo(e, v) {
+    if (e.matches(WD_PROMPT)) return wdPrompt(e, v);
     if (plainList(e)) {
       if (plainValue(e)) return true; // never overwrite what is already there
       e.focus();
@@ -181,6 +209,97 @@
     setNative(e, ""); // what was typed to search must not stay in the box
     e.blur();
     return false;
+  }
+
+  // Workday's "How did you hear about us?": a list of groups (Job Boards, Social Media...) whose entries open on a
+  // click; typing does not search. The company's own site first (where job-radar finds postings), then near choices,
+  // then the chosen group's first entry.
+  const WD_SOURCE = ["company website", "career site", "careers website", "careers page", "website", "job board", "internet", "online", "linkedin", "other"];
+  const wdChosen = (e) => { const c = e.closest(WD("multiSelectContainer")) || e.closest('[data-automation-id^="formField"]'); return !!c && c.querySelectorAll(`${WD("selectedItemList")} li, ${WD("selectedItem")}`).length > 0; };
+  async function wdPrompt(e, v) {
+    if (wdChosen(e)) return true;
+    const opts = () => [...document.querySelectorAll(WD("promptOption"))].filter(visible).map((o) => ({ o, t: o.innerText }));
+    const want = [String(v || ""), ...WD_SOURCE].filter(Boolean);
+    const choose = (list) => { for (const w of want) { const h = pick(list, w); if (h) return h; } return null; };
+    tap(e);
+    for (let level = 0; level < 3 && !wdChosen(e); level++) {
+      let list = [];
+      for (let i = 0; i < 12 && !list.length; i++) { await sleep(250); list = opts(); }
+      if (!list.length) break;
+      const h = choose(list) || (level > 0 ? list[0] : null);
+      if (!h) break;
+      tap(h.o.closest('[role="option"]') || h.o);
+      await sleep(700);
+    }
+    e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    return wdChosen(e);
+  }
+
+  // ---- forms with several pages (Workday, Oracle and others): once a page is complete, go to the next one ----
+  function stepButton() {
+    const wd = document.querySelector(`${WD("bottom-navigation-next-button")}, ${WD("pageFooterNextButton")}`);
+    if (wd && visible(wd)) return STEP_RE.test(wd.innerText || "") ? wd : null; // on Workday's last page it says Submit
+    if (submitButton()) return null;
+    const inBanner = (b) => !!b.closest('[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [id*="onetrust" i], [id*="didomi" i], [class*="didomi" i], [class*="cky-" i], [id*="usercentrics" i], [class*="gdpr" i], [id*="gdpr" i]');
+    return [...document.querySelectorAll('button, input[type="submit"], input[type="button"], [role="button"], a.btn, a.button')].filter(visible)
+      .find((b) => STEP_RE.test(b.innerText || b.value || b.getAttribute("aria-label") || "") && !inBanner(b)) || null;
+  }
+  // which page of the form is showing: Workday's progress bar, else the address and the first box this code read
+  const stepMark = () => (document.querySelector(WD("progressBarActiveStep"))?.innerText || "") + "|" + location.pathname;
+  // her name was asked on an earlier page of this application (also before a page load: sign-in, next step)
+  // pages that collect a profile but are no application for this posting
+  const NOT_APP_RE = /talent (community|network)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|no longer (accepting|available)/i;
+  // only what the page says it is (title and headings): footers and side boxes ("Create a Job Alert") do not count
+  const pageIs = () => [document.title, ...[...document.querySelectorAll("h1, h2, [role=heading][aria-level='1'], [role=heading][aria-level='2']")].filter(visible).map((h) => h.innerText)].join(" | ");
+  // the last page of a form with several pages: a button that says Submit (not any submit-type button), page settled
+  const finalPage = () => { const b = submitButton(); return !!b && SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()); };
+  // compared with the page this code filled last (stepAt is set after every fill), never with an older one
+  function stepMoved() {
+    const first = state.fields[0] && el(state.fields[0].key);
+    return (state.stepAt != null && stepMark() !== state.stepAt) || (!!state.fields.length && (!first || !first.isConnected));
+  }
+  async function nextStep(btn) {
+    state.steps = (state.steps || 0) + 1;
+    if (state.steps > 15) return false;
+    // Workday reads the resume after the upload: going on before that loses what it fills in on the next pages
+    for (let i = 0; i < 40 && isWorkday() && document.querySelector(`${WD("file-upload-input-ref")}`) && !/successfully uploaded|upload successful/i.test(document.body.innerText || "") && document.querySelector('input[type="file"]')?.files?.length; i++) await sleep(500);
+    state.stepAt = stepMark();
+    tap(btn);
+    for (let i = 0; i < 40; i++) { await sleep(500); if (stepMoved()) break; }
+    if (!stepMoved()) return false;
+    await settle();
+    state.settled = false;
+    state.tried = {};
+    return true;
+  }
+  const pageErrors = () => [...document.querySelectorAll(`${WD("errorMessage")}, [role="alert"], [class*="error" i]`)].filter(visible).map((x) => x.innerText.trim()).filter((t) => t && t.length < 200).slice(0, 3).join("; ");
+
+  // ---- Workday: the posting page opens the application with Apply, then "Autofill with Resume" (Workday reads her
+  // resume into the experience pages), and asks once per company for a sign-in
+  async function wdOpen() {
+    if (state.wdOpened || window.top !== window) return false;
+    const apply = document.querySelector(WD("adventureButton"));
+    if (!apply || !visible(apply)) return false;
+    state.wdOpened = true;
+    tap(apply);
+    for (let i = 0; i < 20; i++) {
+      await sleep(400);
+      const b = [WD("autofillWithResume"), WD("applyManually")].map((x) => document.querySelector(x)).find((x) => x && visible(x));
+      if (b) { tap(b); return true; }
+    }
+    return true;
+  }
+  const wdSignIn = () => isWorkday() && [WD("SignInWithEmailButton"), WD("signInContent"), WD("createAccountLink"), WD("signInSubmitButton"), WD("createAccountSubmitButton")].some((x) => { const b = document.querySelector(x); return b && visible(b); });
+  function waitSignIn() {
+    if (state.waitingSignIn) return;
+    state.waitingSignIn = true;
+    const t = setInterval(() => {
+      if (wdSignIn()) return;
+      clearInterval(t);
+      state.waitingSignIn = false;
+      state.settled = false;
+      setTimeout(() => fill(), 2000);
+    }, 2000);
   }
 
   async function attach(input, path, name) {
@@ -259,6 +378,7 @@
     // that list is not a question of its own
     if (f.combobox && (state.fields || []).some((x) => x !== f && !x.combobox && !x.optionKeys && x.type !== "file" && key(x.label) === key(f.label))) return false;
     if (f.combobox && lyte(e)) return !lyteValue(e);
+    if (f.combobox && e.matches(WD_PROMPT)) return !wdChosen(e);
     if (f.combobox && plainList(e)) return !plainValue(e);
     if (f.combobox) {
       const box = e.closest('[class*="control"]') || e.parentElement;
@@ -282,12 +402,20 @@
     return (e.value || "").trim();
   }
 
+  // one fill at a time: a new page, a wipe and her Fill press can all ask for one
   async function fill() {
+    if (state.filling) return;
+    state.filling = true;
+    try { return await fillNow(); } finally { state.filling = false; }
+  }
+  async function fillNow() {
     let fields = [];
     for (let i = 0; i < 20; i++) {
       fields = self.__dsRead();
-      if (fields.length >= 2) break;
+      if (fields.length >= 2 || (fields.length && flowPage()) || (state.steps && finalPage())) break;
       // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
+      if (i === 1 && state.job && isWorkday() && (await wdOpen())) continue;
+      if (wdSignIn()) break;
       if (i === 2 && state.job && !state.opened && window.top === window) {
         const b = [...document.querySelectorAll("button, a, [role=button], input[type=button]")].filter(visible).find((x) => OPEN_RE.test((x.innerText || x.value || "").trim()));
         if (b) { state.opened = true; b.click(); }
@@ -301,6 +429,16 @@
     if (window.top !== window && state.autoSend && !fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label))) state.autoSend = false;
     if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
+    if (state.job && wdSignIn()) {
+      waitSignIn();
+      panel("This company's Workday site asks you to sign in once (<b>Sign in with Google</b> is quickest, or Create Account with your application email). After that I fill every page.");
+      return autoDone(false, why("sign in once on this company's Workday site, then everything else is filled"));
+    }
+    // a page with a single box is a real step (Workday's "Autofill with Resume", Oracle's email page), and the last page
+    // of a form with several pages may have none (Review, with only Submit)
+    if (state.job && fields.length < 2 && ((fields.length && flowPage()) || (state.steps && finalPage()))) {
+      while (fields.length < 2) fields.push({ key: "", label: "", type: "text", required: false, virtual: true });
+    }
     if (fields.length < 2) {
       if (window.top !== window) return;
       // opened by the extension itself: say so now instead of leaving the tab open until it times out (a form inside
@@ -308,6 +446,17 @@
       if (isAuto() && state.job && !document.querySelector("iframe")) return autoDone(false, why("the form did not open on this page"));
       return panel(document.querySelector("iframe") ? "If the form is inside the page frame it is being filled there. Otherwise press Apply on the page, then <b>Fill</b>." : "No form on this page yet. Press Apply on the page, then <b>Fill</b>.");
     }
+    fields = fields.filter((f) => !f.virtual);
+    state.fields = fields;
+    state.stepAt = stepMark();
+    // her name was asked on some page of this application (a talent-community or newsletter form never asks it)
+    // what this application asked on some page: her name and her resume (a talent-community, newsletter or job-alert
+    // page may ask the name too, but never as an application with a resume); kept for later pages of the same job
+    const seen = (k) => { try { const v = JSON.parse(sessionStorage.getItem("ds-seen") || "{}"); return v.job === (state.job && state.job.id) && !!v[k]; } catch { return false; } };
+    const see = (k) => { try { const v = JSON.parse(sessionStorage.getItem("ds-seen") || "{}"); const n = v.job === (state.job && state.job.id) ? v : { job: state.job && state.job.id }; n[k] = 1; sessionStorage.setItem("ds-seen", JSON.stringify(n)); } catch { /* private mode */ } };
+    if (fields.some((f) => /\b(first|full|legal|last|given|family)?\s*name\b/i.test(f.label) && !/company|employer|school|reference|referr/i.test(f.label))) see("name");
+    if (fields.some((f) => f.type === "file")) see("resume");
+    state.seenApp = () => seen("name") && seen("resume");
     let done = 0;
     for (const f of fields) {
       try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
@@ -324,12 +473,24 @@
     // what is left, for whoever checks the page: the question, its kind, and whether an answer exists but did not go
     // in (never the answer itself)
     try { document.documentElement.setAttribute("data-ds-left", JSON.stringify(empty.map((f) => ({ l: f.label.slice(0, 60), t: kindOf(f), known: known(f) })))); } catch { /* page forbids it */ }
+    // a complete page of a form with several pages: go on to the next page (this button sends nothing)
+    const nb = !empty.length && state.job && window.top === window && (isWorkday() || flowPage()) ? stepButton() : null;
+    if (nb) {
+      panel(`Filled ${done} of ${fields.length}. Going to the next page...`);
+      if (await nextStep(nb)) { await sleep(1500); return fillNow(); }
+      const err = pageErrors();
+      panel(`The next page did not open${err ? ": " + esc(err) : ""}. Check this page and press its button yourself.`);
+      if (isAuto()) return autoDone(false, why(`the next page did not open${err ? ": " + err.slice(0, 120) : ""}`));
+      return;
+    }
     const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
     panel(`Filled ${done} of ${fields.length}.${left}`);
     for (const f of fields) state.tried[f.key + f.label] = true;
     watchSubmit();
     watchNew();
     watchTyping();
+    // sent by her Chrome although the cloud never saw the form: only an application that asked who she is
+    if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && (!state.seenApp() || NOT_APP_RE.test(pageIs()) || !finalPage())) { state.autoSend = false; if (isAuto()) return autoDone(false, why("this page may not be the application itself (no name and resume asked, no Submit button, or a talent community / job alert page): check it")); }
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
     else { askDrafts(fields); guard(); }
@@ -528,6 +689,8 @@
       if (t) return;
       t = setTimeout(async () => {
         t = null;
+        // a new page of a form with several pages (she pressed Next herself): fill it whole; never after Submit
+        if (state.job && (isWorkday() || state.steps) && state.fields.length && stepMoved() && !state.filling && !state.beforeText && (state.refillPages = (state.refillPages || 0) + 1) <= 20) { state.settled = false; state.tried = {}; fill(); return; }
         const fresh = [...document.querySelectorAll("input, textarea, select, [role=combobox]")].filter((x) => !x.hasAttribute("data-aa-key") && !x.closest("[data-aa-skip]") && (x.type === "file" || visible(x)) && !/^(hidden|submit|button|image|reset|search)$/i.test(x.type || ""));
         if (!fresh.length) return;
         const fields = self.__dsRead();
@@ -639,8 +802,24 @@
   }
 
   function robotCheck() {
-    return [...document.querySelectorAll("iframe")].some((f) => /recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(f.src || "") && f.getBoundingClientRect().width > 100 && f.getBoundingClientRect().height > 100 && getComputedStyle(f).visibility !== "hidden");
+    const shown = (f) => { const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== "hidden" && r.width > 100 && r.height > 40; };
+    // a box she ticks counts only while it is not passed yet: its own hidden answer field (in the same widget) is
+    // filled once it is; no answer field found = not passed
+    const passed = (f, sel) => { let b = f.parentElement; for (let i = 0; b && i < 4; i++, b = b.parentElement) { const x = b.querySelector(sel); if (x) return !!(x.value || "").trim(); } return false; };
+    return [...document.querySelectorAll("iframe")].some((f) => {
+      const src = f.src || "";
+      if (!shown(f) || /invisible/.test(src)) return false;
+      // the picture challenge
+      if (/recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge/.test(src) && f.getBoundingClientRect().height > 100) return true;
+      // "I'm not a robot", Cloudflare (Turnstile or its full-page check), hCaptcha boxes
+      if (/recaptcha\/(api2|enterprise)\/anchor/.test(src)) return !passed(f, 'textarea[name="g-recaptcha-response"]');
+      if (/challenges\.cloudflare\.com/.test(src)) return !passed(f, 'input[name="cf-turnstile-response"]');
+      if (/hcaptcha\.com\/.*frame=checkbox/.test(src)) return !passed(f, 'textarea[name="h-captcha-response"]');
+      return false;
+    });
   }
+
+
 
   // many sites load a new "thank you" page after Submit, which stops this script before it can report:
   // the next page (same site, same tab) finishes the report

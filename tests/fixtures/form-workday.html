@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- A small stand-in for a Workday application (structure as read from real Workday pages, December 2026):
+     posting page -> Apply -> "Autofill with Resume" / "Apply Manually" -> sign-in once -> resume page -> My Information
+     -> Application Questions -> Review (Submit). Pages change without loading a new document, like Workday's own app.
+     ?signedin=0 shows the sign-in screen first. -->
+<html><head><meta charset="utf-8"><title>Workday test</title>
+<style>body{font:14px sans-serif} button{margin:4px} li[role=option]{padding:2px} .err{color:#b00}</style></head>
+<body>
+<div id="app"></div>
+<script>
+const A = (id) => `data-automation-id="${id}"`;
+const steps = ["My Information", "Application Questions", "Review"];
+let signedIn = !/signedin=0/.test(location.search);
+let page = "posting";
+window.__wd = { submitted: false, pages: [] };
+const app = document.getElementById("app");
+
+function progress(cur) {
+  return `<ol ${A("progressBar")}>${["Autofill with Resume", ...steps].map((s, i) => `<li ${A(i === cur ? "progressBarActiveStep" : "progressBarInactiveStep")}><label>${i === cur ? "current " : ""}step ${i + 1} of 4</label><label>${s}</label></li>`).join("")}</ol>`;
+}
+function listButton(id, label, options) {
+  return `<div ${A("formField-" + id)}><fieldset><legend><div ${A("richText")}><p><b>${label}</b><abbr>*</abbr></p></div></legend>
+    <div><button aria-haspopup="listbox" type="button" aria-label="Select One Required" name="${id}" id="q--${id}" data-options="${options.join("|")}">Select One</button><input type="text"><span></span></div></fieldset></div>`;
+}
+function render() {
+  window.__wd.pages.push(page);
+  if (page === "posting") {
+    app.innerHTML = `<div ${A("jobPostingPage")}><h2>Senior QA Engineer</h2><a role="button" ${A("adventureButton")} href="#">Apply</a><p>We build things.</p></div>`;
+    return;
+  }
+  if (page === "signin") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<div ${A("signInContent")}><button ${A("GoogleSignInButton")}>Sign in with Google</button><button ${A("SignInWithEmailButton")}>Sign in with email</button></div></div>`;
+    return;
+  }
+  if (page === "resume") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h3>Autofill with Resume</h3><div>Upload either DOC, DOCX, HTML, PDF, or TXT file types (5MB max)</div>
+      <div ${A("file-upload-drop-zone")}><input type="file" ${A("file-upload-input-ref")} style="position:absolute;width:1px;height:1px;opacity:0"><button ${A("select-files")}>Select file</button></div><div id="up"></div>
+      <div><button ${A("bottom-navigation-next-button")}>Continue</button></div></div>`;
+    document.querySelector("input[type=file]").addEventListener("change", () => setTimeout(() => { document.getElementById("up").textContent = "Successfully Uploaded!"; window.__wd.resume = document.querySelector("input[type=file]").files[0]?.name; }, 600));
+    return;
+  }
+  if (page === "info") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(1)}<h3>My Information</h3>
+      <div ${A("formField-source")}><label for="source--source"><span>How Did You Hear About Us?<abbr aria-hidden="true">*</abbr></span></label>
+        <div tabindex="-1" ${A("multiSelectContainer")}><div ${A("multiselectInputContainer")}><input placeholder="Search" aria-required="true" autocomplete="off" data-uxi-widget-type="selectinput" id="source--source"><ul role="listbox" ${A("selectedItemList")}></ul></div></div></div>
+      <div ${A("formField-candidateIsPreviousWorker")}><fieldset><legend><label><span>Have you ever worked for Acme?<abbr aria-hidden="true">*</abbr></span></label></legend>
+        <div aria-required="true"><div><input id="pw1" name="candidateIsPreviousWorker" type="radio" value="true"><label for="pw1">Yes</label></div><div><input id="pw2" name="candidateIsPreviousWorker" type="radio" value="false"><label for="pw2">No</label></div></div></fieldset></div>
+      <div ${A("formField-country")}><label for="country--country"><span>Country<abbr aria-hidden="true">*</abbr></span></label><div><button aria-haspopup="listbox" type="button" aria-label="Select One Required" name="country" id="country--country" data-options="Canada|United States of America|Mexico">Select One</button><input type="text"><span></span></div></div>
+      <div><label for="name--legalName--firstName"><span>First Name<abbr aria-hidden="true">*</abbr></span></label><input type="text" id="name--legalName--firstName" aria-required="true"></div>
+      <div><label for="name--legalName--lastName"><span>Last Name<abbr aria-hidden="true">*</abbr></span></label><input type="text" id="name--legalName--lastName" aria-required="true"></div>
+      <div><label for="phoneNumber--phoneType"><span>Phone Device Type<abbr aria-hidden="true">*</abbr></span></label><div><button aria-haspopup="listbox" type="button" aria-label="Select One Required" id="phoneNumber--phoneType" data-options="Home|Mobile|Work">Select One</button><input type="text"></div></div>
+      <div><label for="phoneNumber--phoneNumber"><span>Phone Number<abbr aria-hidden="true">*</abbr></span></label><input type="text" id="phoneNumber--phoneNumber" aria-required="true"></div>
+      <div id="errs"></div>
+      <div><button ${A("bottom-navigation-next-button")}>Save and Continue</button></div></div>`;
+    return;
+  }
+  if (page === "questions") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(2)}<h3>Application Questions</h3>
+      ${listButton("a1", "Are you legally authorized to work in the United States?", ["Yes", "No"])}
+      ${listButton("a2", "Will you now or in the future require sponsorship for employment visa status?", ["Yes", "No"])}
+      <div id="errs"></div>
+      <div><button ${A("bottom-navigation-next-button")}>Save and Continue</button></div></div>`;
+    return;
+  }
+  if (page === "review") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(3)}<h3>Review</h3><p>Please review your application.</p><div><button ${A("bottom-navigation-next-button")}>Submit</button></div></div>`;
+    return;
+  }
+  if (page === "done") app.innerHTML = `<h2>Application Submitted</h2><p>Thank you for applying. We have received your application.</p>`;
+}
+
+// Workday-like widgets: a list button opens a listbox at the end of the page; the source prompt opens groups first
+document.addEventListener("click", (ev) => {
+  const t = ev.target;
+  const adv = t.closest("[data-automation-id=adventureButton]");
+  if (adv) {
+    ev.preventDefault();
+    const m = document.createElement("div");
+    m.innerHTML = `<div role="dialog"><button ${A("autofillWithResume")}>Autofill with Resume</button><button ${A("applyManually")}>Apply Manually</button><button ${A("useMyLastApplication")}>Use My Last Application</button></div>`;
+    document.body.appendChild(m);
+    return;
+  }
+  if (t.closest("[data-automation-id=autofillWithResume]")) { t.closest("[role=dialog]").remove(); try { history.pushState(null, "", location.pathname + location.search + "/apply/autofillWithResume" + location.hash); } catch { /* file pages may not change their path */ } page = signedIn ? "resume" : "signin"; render(); return; }
+  const lb = t.closest("button[aria-haspopup=listbox]");
+  if (lb) {
+    document.querySelectorAll("ul.pop").forEach((x) => x.remove());
+    const ul = document.createElement("ul");
+    ul.className = "pop"; ul.setAttribute("role", "listbox");
+    ul.innerHTML = `<li role="option" aria-disabled="true"><div>Select One</div></li>` + lb.dataset.options.split("|").map((o) => `<li role="option"><div>${o}</div></li>`).join("");
+    ul.__for = lb;
+    document.body.appendChild(ul);
+    return;
+  }
+  const opt = t.closest("ul.pop li[role=option]");
+  if (opt && opt.getAttribute("aria-disabled") !== "true") { const ul = opt.closest("ul"); ul.__for.textContent = opt.innerText.trim(); ul.remove(); return; }
+  const src = t.closest("[data-uxi-widget-type=selectinput]");
+  if (src) { showPrompt(["Job Boards", "Social Media", "Other"], true); return; }
+  const po = t.closest("[data-automation-id=menuItem]");
+  if (po) {
+    const name = po.innerText.trim();
+    const pop = po.closest(".prompt");
+    pop.remove();
+    if (pop.dataset.top === "1" && name === "Job Boards") return showPrompt(["Indeed", "LinkedIn", "Dice"], false);
+    if (pop.dataset.top === "1" && name === "Social Media") return showPrompt(["Facebook", "Instagram"], false);
+    const li = document.createElement("li"); li.textContent = name; li.setAttribute("data-automation-id", "selectedItem");
+    document.querySelector("[data-automation-id=selectedItemList]").appendChild(li);
+    return;
+  }
+  const nb = t.closest("[data-automation-id=bottom-navigation-next-button]");
+  if (nb) {
+    const errs = document.getElementById("errs");
+    const missing = [...document.querySelectorAll("[aria-required=true]")].filter((x) => (x.tagName === "INPUT" && x.type !== "radio" && !x.value && !x.matches("[data-uxi-widget-type=selectinput]")) || (x.matches("[data-uxi-widget-type=selectinput]") && !document.querySelector("[data-automation-id=selectedItemList] li")) || (x.tagName === "DIV" && !x.querySelector("input:checked")));
+    const lists = [...document.querySelectorAll("button[aria-haspopup=listbox]")].filter((b) => b.textContent === "Select One");
+    if (missing.length || lists.length) { if (errs) errs.innerHTML = `<div role="alert" ${A("errorMessage")}>Errors Found: ${missing.length + lists.length} required fields</div>`; return; }
+    setTimeout(() => { page = { resume: "info", info: "questions", questions: "review", review: "done" }[page]; if (page === "done") window.__wd.submitted = true; render(); }, 400);
+  }
+});
+function showPrompt(items, top) {
+  const d = document.createElement("div");
+  d.className = "prompt"; d.dataset.top = top ? "1" : "0";
+  d.innerHTML = `<div role="listbox" ${A("activeListContainer")}>${items.map((i) => `<div role="option" ${A("menuItem")}><div ${A("promptLeafNode")}><div ${A("promptOption")}>${i}</div></div></div>`).join("")}</div>`;
+  document.body.appendChild(d);
+}
+window.__signIn = () => { signedIn = true; page = "resume"; render(); };
+render();
+</script>
+</body></html>
