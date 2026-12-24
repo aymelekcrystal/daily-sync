@@ -136,19 +136,42 @@ async function autoNote(id, text) {
 // several at once, each on a different site (one site never gets two forms at the same moment), so a waiting list
 // empties in minutes instead of hours; a posting is never opened twice (autoTried, and "sent:<id>" in the page code)
 const AUTO_MAX = 4;
+const PROBE_TAB_MS = 90 * 1000;
 const hostOf = (u) => { try { return new URL(u).host.split(".").slice(-2).join("."); } catch { return ""; } };
 let autoLock = Promise.resolve();
 const locked = (fn) => (autoLock = autoLock.then(fn, fn));
+
+// "Try every waiting one" (her ask, 2026-12-24): a file sweep.json beside these files ({"id": "..."}; written to her
+// disk for her, like facts.json) starts one round over the whole waiting list. Each posting opens once: where the
+// helper allows a send ("full") Submit is pressed if her answers fill every required box; every other page is only
+// filled and read ("probe"), and its tab is closed. What is left for her goes to the "needs you" list.
+async function sweepId() {
+  try {
+    const r = await fetch(chrome.runtime.getURL("sweep.json"), { cache: "no-store" });
+    return r.ok ? String((await r.json()).id || "") : "";
+  } catch { return ""; }
+}
+
+// ---- "needs you": what could not be finished, with the one thing left for her; a count on the toolbar icon ----
+async function needsSet(id, entry) {
+  const { needs = {} } = await chrome.storage.local.get("needs");
+  if (entry) needs[id] = entry; else delete needs[id];
+  await chrome.storage.local.set({ needs });
+  const n = Object.keys(needs).length;
+  try { await chrome.action.setBadgeBackgroundColor({ color: "#1f3a6b" }); await chrome.action.setBadgeText({ text: n ? String(n) : "" }); } catch { /* no badge */ }
+}
 
 // one at a time through the lock: two ticks side by side would open the same posting twice
 const autoTick = () => locked(autoTickNow);
 async function autoTickNow() {
   const { autoTabs = {} } = await chrome.storage.session.get("autoTabs");
   for (const [tabId, cur] of Object.entries(autoTabs)) {
-    if (Date.now() - cur.at < AUTO_TAB_MS) continue;
+    if (Date.now() - cur.at < (cur.probe && !cur.clicked ? PROBE_TAB_MS : AUTO_TAB_MS)) continue;
     // Submit was pressed but no confirmation came (robot check or an error on the page): that tab stays for her
     if (!cur.clicked) await chrome.tabs.remove(Number(tabId)).catch(() => {});
-    await autoNote(cur.id, cur.clicked ? "Submit pressed, no confirmation seen: the tab was left open for you" : "no result in 5 minutes");
+    const text = cur.clicked ? "Submit pressed, no confirmation seen: the tab was left open for you" : cur.probe ? "the page gave no form to fill (it may be inside a frame or behind a sign-in)" : "no result in 5 minutes";
+    await autoNote(cur.id, text);
+    await needsSet(cur.id, { company: cur.company, title: cur.title, go: cur.go, why: text, at: new Date().toISOString() });
     delete autoTabs[tabId];
   }
   await chrome.storage.session.set({ autoTabs });
@@ -158,17 +181,30 @@ async function autoTickNow() {
   try { q = await queue(true); } catch { return; }
   if (!auto && !q.autoOn) return; // her checkbox, or switched on from the helper's settings (queue.json autoOn)
   for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
+  const sid = await sweepId();
+  let { sweep = { id: "", done: {} } } = await chrome.storage.local.get("sweep");
+  if (sid && sweep.id !== sid) sweep = { id: sid, done: {} };
   const busy = new Set(Object.values(autoTabs).map((t) => t.host));
   for (const job of q.jobs || []) {
     if (Object.keys(autoTabs).length >= AUTO_MAX) break;
+    if (!job.go) continue;
+    const inSweep = !!sid && !sweep.done[job.id];
+    if (!(job.auto && !autoTried[job.id]) && !inSweep) continue;
     const host = hostOf(job.go);
-    if (!job.auto || !job.go || autoTried[job.id] || busy.has(host)) continue;
-    autoTried[job.id] = Date.now();
-    await chrome.storage.local.set({ autoTried });
-    if ((await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id]) continue; // Gönder was already used for it
-    const tabId = await autoOpen(`${job.go}&send=1&auto=1`, Object.keys(autoTabs).length);
-    if (tabId == null) { delete autoTried[job.id]; await chrome.storage.local.set({ autoTried }); break; } // nothing opened: not a try
-    autoTabs[tabId] = { id: job.id, host, at: Date.now() };
+    if (busy.has(host)) continue;
+    // Submit is pressed at most once per posting: not again after an earlier try or her own Gönder
+    const pressed = !!autoTried[job.id] || !!(await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id];
+    if (inSweep) { sweep.done[job.id] = 1; await chrome.storage.local.set({ sweep }); }
+    if (pressed) continue;
+    const send = !!job.auto || !!job.full;
+    if (send) { autoTried[job.id] = Date.now(); await chrome.storage.local.set({ autoTried }); }
+    const tabId = await autoOpen(job.go + (job.go.includes("#") ? "&" : "#") + (send ? "send=1&auto=1" : "auto=1&probe=1"), Object.keys(autoTabs).length);
+    if (tabId == null) { // nothing opened: not a try
+      if (send) { delete autoTried[job.id]; await chrome.storage.local.set({ autoTried }); }
+      if (inSweep) { delete sweep.done[job.id]; await chrome.storage.local.set({ sweep }); }
+      break;
+    }
+    autoTabs[tabId] = { id: job.id, host, at: Date.now(), probe: !send, company: job.company, title: job.title, go: job.go };
     busy.add(host);
     await chrome.storage.session.set({ autoTabs });
   }
@@ -194,7 +230,9 @@ async function autoReportNow(msg, sender) {
   if (msg.type === "auto:clicked") { autoTabs[sender.tab.id] = { ...cur, clicked: true, at: Date.now() }; await chrome.storage.session.set({ autoTabs }); return; }
   delete autoTabs[sender.tab.id];
   await chrome.storage.session.set({ autoTabs });
-  await autoNote(cur.id, msg.sent ? "sent" : `not sent: ${String(msg.why || "").slice(0, 120)}`);
+  const text = msg.sent ? "sent" : `not sent: ${String(msg.why || "").slice(0, 300)}`;
+  await autoNote(cur.id, text);
+  await needsSet(cur.id, msg.sent ? null : { company: cur.company, title: cur.title, go: cur.go, why: String(msg.why || "").slice(0, 300), at: new Date().toISOString() });
   await chrome.tabs.remove(sender.tab.id).catch(() => {});
   autoTick().catch(() => {}); // a place is free: open the next one now
 }
@@ -235,7 +273,8 @@ async function handle(msg, sender) {
   }
   if (msg.type === "auto:clicked" || msg.type === "auto:done") { await autoReport(msg, sender); return { ok: true }; }
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
-  if (msg.type === "inbox") return { ok: true, data: await inbox(msg.body) };
+  if (msg.type === "inbox") { const r = await inbox(msg.body); if (msg.body && msg.body.sent && msg.body.job) await needsSet(msg.body.job, null).catch(() => {}); return { ok: true, data: r }; }
+  if (msg.type === "fill-tab") { await fillTab(msg.tabId); return { ok: true }; }
   if (msg.type === "install") return { ok: true, data: await install() };
   // generic helpers so new page code (auto-updated) rarely needs a new background
   if (msg.type === "store:get") return { ok: true, data: (await chrome.storage.local.get("u:" + msg.key))["u:" + msg.key] ?? null };
@@ -251,10 +290,10 @@ function listener(msg, sender, reply) {
 chrome.runtime.onMessage.addListener(listener);
 if (chrome.runtime.onUserScriptMessage) chrome.runtime.onUserScriptMessage.addListener(listener);
 
-// toolbar button: fill the current page even if it is not in the queue (answer bank only)
-chrome.action.onClicked.addListener(async (tab) => {
-  if (!tab.id) return;
+// "Fill this page" in the toolbar popup: fill the current page even if it is not in the queue (answer bank only)
+async function fillTab(tabId) {
+  if (!tabId) return;
   if (userScriptsOn() && chrome.userScripts.execute) {
-    chrome.userScripts.execute({ target: { tabId: tab.id }, js: [{ code: "window.__dsFillNow && window.__dsFillNow()" }], world: "USER_SCRIPT" }).catch(() => {});
-  } else chrome.tabs.sendMessage(tab.id, { type: "fill-now" }).catch(() => {});
-});
+    await chrome.userScripts.execute({ target: { tabId }, js: [{ code: "window.__dsFillNow && window.__dsFillNow()" }], world: "USER_SCRIPT" }).catch(() => {});
+  } else await chrome.tabs.sendMessage(tabId, { type: "fill-now" }).catch(() => {});
+}

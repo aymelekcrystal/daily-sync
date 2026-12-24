@@ -175,6 +175,21 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 30000);
 
+  it("try-all round on a page the helper leaves to her: fills, says what is left, never presses Submit (2026-12-24)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "zoho_recruit:9", company: "Acme", title: "QA", url: "https://example.com/q", manual: "the form asks for the code in a picture", items: [{ n: 1, label: "First Name", answer: "Crystal" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-zoho") + "#ds=" + encodeURIComponent("zoho_recruit:9") + "&auto=1&probe=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 25000 });
+    const w = await page.evaluate(() => ({ done: (window as unknown as { __msgs: { type: string; sent?: boolean; why?: string }[] }).__msgs.find((m) => m.type === "auto:done"), clicked: (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:clicked"), fn: (document.getElementById("fn") as HTMLInputElement).value }));
+    expect(w.done).toMatchObject({ sent: false, why: "the form asks for the code in a picture | 1 required box(es) empty: Email" });
+    expect(w.clicked).toBe(false);
+    expect(w.fn).toBe("Crystal");
+    await page.close();
+  }, 35000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };
