@@ -80,7 +80,7 @@ async function markSent(id, tabId) {
   if (!cur[k]) set[k] = new Date().toISOString();
   const leftTabs = cur.leftTabs || {};
   // a window left open after "no confirmation seen" that confirmed later (she solved the check): close it now
-  if (tabId != null && leftTabs[tabId]) { delete leftTabs[tabId]; set.leftTabs = leftTabs; await chrome.tabs.remove(tabId).catch(() => {}); }
+  if (tabId != null && leftTabs[tabId] === id) { delete leftTabs[tabId]; set.leftTabs = leftTabs; await chrome.tabs.remove(tabId).catch(() => {}); }
   await chrome.storage.local.set(set);
   await needsSet(id, null).catch(() => {});
 }

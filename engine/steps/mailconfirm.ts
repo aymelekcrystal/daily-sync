@@ -18,19 +18,23 @@ const company = (s: string) => plain(s).replace(/ (inc|llc|ltd|corp|corporation|
  * than one, the mail must name the title, and the title it names must be the pressed one (her other application at
  * the same company may be what the mail is about).
  */
-export function confirmedBy(m: Pick<Mail, "from" | "subject" | "text">, pressed: Waiting[], all: Waiting[] = pressed): string | null {
+export function confirmedBy(m: Pick<Mail, "from" | "subject" | "text">, pressed: Waiting[], all: Waiting[] = pressed, sentOrPressed: Waiting[] = all): string | null {
   const text = plain(`${m.from} ${m.subject} ${m.text.slice(0, 2000)}`);
   const of = (list: Waiting[]) => list.filter((w) => { const c = company(w.company); return c.trim().length >= 4 && text.includes(c); });
   const same = of(pressed);
   if (!same.length) return null;
-  const known = of([...all, ...pressed.filter((p) => !all.some((a) => a.id === p.id))]);
-  if (known.length === 1 && same.length === 1) return same[0]!.id;
-  // the longest title the mail names decides ("QA Tester" is also inside "Associate QA Tester")
-  const named = known.filter((w) => plain(w.title).trim() && text.includes(plain(w.title))).sort((a, b) => b.title.length - a.title.length);
-  if (!named.length || (named[1] && named[1].title.length === named[0]!.title.length && named[1].title !== named[0]!.title)) return null;
-  const top = named.filter((w) => w.title === named[0]!.title);
-  const hit = top.filter((w) => same.some((x) => x.id === w.id));
-  return top.length === 1 && hit.length === 1 ? hit[0]!.id : null;
+  const plus = (list: Waiting[]) => of([...list, ...pressed.filter((p) => !list.some((a) => a.id === p.id))]);
+  // a title the mail names decides, whichever of her records at that company carries it; the longest one counts
+  // ("QA Tester" is also inside "Associate QA Tester")
+  const named = plus(all).filter((w) => plain(w.title).trim() && text.includes(plain(w.title))).sort((a, b) => b.title.length - a.title.length);
+  if (named.length) {
+    if (named[1] && named[1].title.length === named[0]!.title.length && named[1].title !== named[0]!.title) return null;
+    const top = named.filter((w) => w.title === named[0]!.title);
+    const hit = top.filter((w) => same.some((x) => x.id === w.id));
+    return top.length === 1 && hit.length === 1 ? hit[0]!.id : null;
+  }
+  // no title in the mail: clear only when this is her one application there that could have produced a mail
+  return same.length === 1 && plus(sentOrPressed).length === 1 ? same[0]!.id : null;
 }
 
 /** Postings on which Submit was pressed without a confirmation on the page, with the time of the first press. */
@@ -57,10 +61,12 @@ export const pressedIds = (stateDir: string) => new Set(pressedAt(stateDir).keys
 export function confirmByMail(stateDir: string, received: Mail[], all: Waiting[]): string[] {
   const pressed = pressedAt(stateDir);
   let left = all.filter((w) => (w.state ?? "posted") === "posted" && pressed.has(w.id));
+  // only records that could have produced a mail count as "her other application there": sent or pressed ones
+  const rel = all.filter((w) => w.state === "submitted" || pressed.has(w.id));
   const out: string[] = [];
   for (const m of received) {
     // a mail from before the press is about something else (an earlier application at the same company)
-    const id = confirmedBy(m, left.filter((w) => m.date.getTime() >= pressed.get(w.id)! - 5 * 60 * 1000), all);
+    const id = confirmedBy(m, left.filter((w) => m.date.getTime() >= pressed.get(w.id)! - 5 * 60 * 1000), all, rel);
     if (!id) continue;
     left = left.filter((w) => w.id !== id);
     const at = m.date.toISOString();

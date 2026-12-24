@@ -18,7 +18,7 @@ export interface PageField extends Question {
 /** Runs in the page. Kept dependency free: Playwright serializes it. */
 export function readInPage(): PageField[] {
   const out: PageField[] = [];
-  let n = 0;
+  const n = 0;
   const clean = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
   // visible text only: icons carry fallback text ("SVGs not supported by this browser." on Workable) that no
   // person reads, so it must never become part of a question or an option
@@ -33,7 +33,10 @@ export function readInPage(): PageField[] {
   const visible = (el: Element) => {
     const s = getComputedStyle(el as HTMLElement);
     const r = (el as HTMLElement).getBoundingClientRect();
-    return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0);
+    // parked far outside the page (a trap box a person never sees): not visible
+    // (a list's own input is no trap: react-select parks the input of a list without search just off the left edge)
+    const off = el.getAttribute("role") !== "combobox" && (r.right + window.scrollX < -50 || r.bottom + window.scrollY < -50);
+    return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0) && !off;
   };
   const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => txt(document.getElementById(id))).join(" "));
   /** Text of a label that wraps its control, without the control, its options and its shown value. */
@@ -143,8 +146,18 @@ export function readInPage(): PageField[] {
   };
   const isReq = (el: HTMLElement, label: string) =>
     (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /\brequired$/i.test(el.getAttribute("aria-label") ?? "") || /[*✱]|\(required\)/i.test(label) || /[a-z)]\s+Required$/.test(label) || reqClass(el);
+  // A key stays with its box for the life of the page: numbering from f0 on every read gave a later step of a
+  // multi-step form the keys of the hidden first step, so its boxes were never filled and counted as filled
+  // (audit 2026-12-24). New boxes get the next number of a page-wide counter.
   const tag = (el: Element) => {
-    const k = `f${n++}`;
+    const had = el.getAttribute("data-aa-key");
+    // a copied row ("Add another") carries its original's key: only the first holder keeps it
+    if (had && document.querySelector(`[data-aa-key="${had}"]`) === el) return had;
+    // the counter sits on the page itself, so every reader of this page continues the same numbering
+    const root = document.documentElement;
+    const next = Number(root.getAttribute("data-aa-n") ?? n) || 0;
+    root.setAttribute("data-aa-n", String(next + 1));
+    const k = `f${next}`;
     el.setAttribute("data-aa-key", k);
     return k;
   };
@@ -173,6 +186,32 @@ export function readInPage(): PageField[] {
     const req = /[*✱]/.test(label) || (!!lab && /(^|[\s_-])required/i.test(lab.className || ""));
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: "radio", required: req, options: Object.keys(optionKeys), optionKeys });
   }
+  // custom radio / checkbox groups drawn without inputs (<div role="radiogroup"><div role="radio">): one question
+  for (const c of Array.from(document.querySelectorAll<HTMLElement>('[role="radiogroup"], [role="group"]'))) {
+    // only the innermost group is a question: a section that holds other groups, lists or boxes is not one
+    if (c.parentElement?.closest("[data-aa-skip]") || c.querySelector('input, select, textarea, [role="radiogroup"], [role="group"], [role="combobox"], [contenteditable]') || !visible(c)) continue;
+    const opts = Array.from(c.querySelectorAll<HTMLElement>('[role="radio"], [role="checkbox"]')).filter((o) => txt(o));
+    if (opts.length < 2) continue;
+    c.setAttribute("data-aa-skip", "");
+    const label = byIds(c.getAttribute("aria-labelledby")) || clean(c.getAttribute("aria-label")) || nearbyLabel(c);
+    const optionKeys: Record<string, string> = {};
+    for (const o of opts) optionKeys[txt(o)] = tag(o);
+    const radio = opts[0]!.getAttribute("role") === "radio";
+    out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: radio ? "radio" : "multiselect", required: c.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label), options: Object.keys(optionKeys), optionKeys });
+  }
+  let solo = 0;
+  const holders = new Map<Element, string>();
+  const unnamed = (el: HTMLInputElement, t: string): string => {
+    let p = el.parentElement;
+    for (let i = 0; p && i < 5 && p.tagName !== "FORM" && p !== document.body; i++, p = p.parentElement) {
+      const same = Array.from(p.querySelectorAll<HTMLInputElement>(`input[type="${t}"]`)).filter((x) => !x.name && !x.id);
+      if (same.length < 2) continue;
+      if (p.querySelector(`input:not([type="${t}"]):not([type=hidden]), select, textarea`)) break;
+      if (!holders.has(p)) holders.set(p, `__grp${holders.size}`);
+      return holders.get(p)!;
+    }
+    return `__solo${solo++}`;
+  };
   const groups = new Map<string, HTMLInputElement[]>();
   // Workday: its lists are buttons that open a listbox, and "How did you hear about us?" is a search prompt
   const WD_LIST = 'button[aria-haspopup="listbox"]';
@@ -186,7 +225,9 @@ export function readInPage(): PageField[] {
     const t = (el.getAttribute("type") ?? "").toLowerCase();
     if (el.tagName === "INPUT" && ["hidden", "submit", "button", "image", "reset", "search"].includes(t)) continue;
     if (el.tagName === "INPUT" && (t === "radio" || t === "checkbox")) {
-      const name = sharedQuestion(el) ?? ((el as HTMLInputElement).name || el.id);
+      // boxes without name and id: those that sit together (a holder with two or more of them and no other field)
+      // are one question; a lone checkbox stands alone
+      const name = sharedQuestion(el) ?? (((el as HTMLInputElement).name || el.id) || unnamed(el as HTMLInputElement, t));
       const g = groups.get(name) ?? [];
       g.push(el as HTMLInputElement);
       groups.set(name, g);
@@ -195,9 +236,12 @@ export function readInPage(): PageField[] {
     if (t !== "file" && !visible(el)) continue; // file inputs are often hidden behind a button
     // helper inputs of custom selects (react-select keeps a hidden required input for validation)
     if (el.getAttribute("aria-hidden") === "true" || (el.tabIndex === -1 && el.tagName === "INPUT" && t !== "file" && !el.getAttribute("role"))) continue;
-    if (el.getAttribute("role") === "combobox" && el.tagName === "INPUT" && el.closest("[role=combobox]") !== el) continue;
     // the plain text box Workday keeps beside each list button is its helper, not a question
     if (el.tagName === "INPUT" && (el as HTMLInputElement).type === "text" && !el.id && !el.getAttribute("name") && el.previousElementSibling?.matches(WD_LIST)) continue;
+    // <div role="combobox"><input></div> (ARIA 1.1, MUI, Downshift): the box inside is the one list, not two fields
+    const inner = el.tagName !== "INPUT" && el.getAttribute("role") === "combobox" ? Array.from(el.querySelectorAll<HTMLInputElement>("input")).find((x) => visible(x) && ["", "text", "search"].includes((x.getAttribute("type") ?? "").toLowerCase()) && x.getAttribute("aria-hidden") !== "true" && !(x.tabIndex === -1 && !x.getAttribute("role")) && !x.readOnly) : undefined;
+    if (inner && !el.closest("lyte-dropdown") && !el.querySelector("lyte-dropdown")) continue;
+    const wrapped = el.tagName === "INPUT" && !!el.parentElement?.closest("[role=combobox]") && !el.closest("lyte-dropdown");
     let label = labelOf(el);
     if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label)) {
       let p = el.parentElement;
@@ -212,11 +256,11 @@ export function readInPage(): PageField[] {
     const type: Question["type"] =
       el.tagName === "TEXTAREA" ? "textarea"
       : el.tagName === "SELECT" ? ((el as HTMLSelectElement).multiple ? "multiselect" : "select")
-      : el.getAttribute("role") === "combobox" || el.matches(WD_LIST) || el.matches(WD_PROMPT) ? "select"
+      : el.getAttribute("role") === "combobox" || wrapped || el.matches(WD_LIST) || el.matches(WD_PROMPT) ? "select"
       : t === "file" ? "file" : t === "email" ? "email" : t === "tel" ? "phone" : t === "url" ? "url" : t === "number" ? "number" : t === "date" ? "date" : "text";
     const f: PageField = { key: tag(el), label: strip(label), type, required: isReq(el, label) };
     if (el.tagName === "SELECT") f.options = Array.from((el as HTMLSelectElement).options).map((o) => clean(o.textContent)).filter((o) => o && !/^(select|choose|please select|--)/i.test(o));
-    if (el.getAttribute("role") === "combobox" || el.matches(WD_LIST) || el.matches(WD_PROMPT)) f.combobox = true;
+    if (el.getAttribute("role") === "combobox" || wrapped || el.matches(WD_LIST) || el.matches(WD_PROMPT)) f.combobox = true;
     out.push(f);
   }
   for (const g of groups.values()) {
@@ -314,9 +358,9 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       for (const o of vals) {
         const k = f.optionKeys[o];
         if (!k) return `option "${o}" not on the form`;
-        const isButton = await loc(k).evaluate((e) => e.tagName === "BUTTON");
+        const isButton = await loc(k).evaluate((e) => e.tagName !== "INPUT");
         if (isButton) {
-          if ((await loc(k).getAttribute("aria-pressed")) !== "true") await loc(k).click({ timeout: 5000 });
+          if ((await loc(k).getAttribute("aria-pressed")) !== "true" && (await loc(k).getAttribute("aria-checked")) !== "true") await loc(k).click({ timeout: 5000 });
         } else await loc(k).check({ force: true });
       }
       return null;
@@ -412,7 +456,7 @@ export async function emptyFields(page: Page, fields: PageField[]): Promise<stri
     spec.forEach(function (f) {
       var e = el(f.key);
       if (f.optionKeys.length) {
-        if (!f.optionKeys.some(function (k) { var x = el(k); return x && (x.checked || x.getAttribute("aria-pressed") === "true"); })) out.push(f.key);
+        if (!f.optionKeys.some(function (k) { var x = el(k); return x && (x.checked || x.getAttribute("aria-pressed") === "true" || x.getAttribute("aria-checked") === "true"); })) out.push(f.key);
         return;
       }
       if (!e) return;

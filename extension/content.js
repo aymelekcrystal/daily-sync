@@ -99,8 +99,13 @@
   // then saved answers. A rule that says "leave it" (optional link, automation question) stops here.
   function answerFor(f) {
     const job = state.job;
+    // the n-th box with one question text gets the n-th prepared answer (two "If yes, please explain" boxes under
+    // different questions both got the first one's text)
+    const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label));
+    const nth = Math.max(0, twins.findIndex((x) => x.key === f.key));
     if (job) {
-      const it = job.items.find((i) => key(i.label) === key(f.label));
+      const its = job.items.filter((i) => key(i.label) === key(f.label));
+      const it = its.length > 1 || nth > 0 ? its[nth] : its[0];
       if (it && it.answer != null && !/^tailored resume|^cover letter written/.test(it.answer)) return it.answer;
     }
     // Workday's own lists first: the engine's phone rule would put her number into "Phone Device Type"
@@ -110,6 +115,8 @@
     if (r === LEAVE) return undefined;
     if (r != null) return r;
     if (NEVER.test(f.label)) return undefined;
+    // a follow-up box means something else under every question: never from saved answers, nor a second twin
+    if (nth > 0 || /^(if (yes|so|no|not|applicable)\b|please (explain|specify|describe|elaborate)|other\b|comments?\b|explain\b|details?\b)/i.test(f.label.trim())) return undefined;
     const bank = state.data.bank || {};
     const k = key(f.label);
     if (bank[k] != null) return bank[k];
@@ -144,19 +151,50 @@
     e.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  const STATES = { al: "alabama", ak: "alaska", az: "arizona", ar: "arkansas", ca: "california", co: "colorado", ct: "connecticut", de: "delaware", fl: "florida", ga: "georgia", hi: "hawaii", id: "idaho", il: "illinois", in: "indiana", ia: "iowa", ks: "kansas", ky: "kentucky", la: "louisiana", me: "maine", md: "maryland", ma: "massachusetts", mi: "michigan", mn: "minnesota", ms: "mississippi", mo: "missouri", mt: "montana", ne: "nebraska", nv: "nevada", nh: "new hampshire", nj: "new jersey", nm: "new mexico", ny: "new york", nc: "north carolina", nd: "north dakota", oh: "ohio", ok: "oklahoma", or: "oregon", pa: "pennsylvania", ri: "rhode island", sc: "south carolina", sd: "south dakota", tn: "tennessee", tx: "texas", ut: "utah", vt: "vermont", va: "virginia", wa: "washington", wv: "west virginia", wi: "wisconsin", wy: "wyoming", dc: "district of columbia" };
+  // The option that IS the answer. A looser match counts only when exactly one option fits: the first of several
+  // look-alikes was taken before ("United States" -> "United States Minor Outlying Islands", "Yes" -> "Yes, but I
+  // will require sponsorship"; audit 2026-12-24). Several fits = nothing chosen, and the box is reported.
   function pick(options, want) {
     const w = norm(want);
-    return options.find((o) => norm(o.t) === w) || options.find((o) => norm(o.t).startsWith(w)) || options.find((o) => w && norm(o.t).includes(w)) || options.find((o) => /^yes|^no/.test(w) && norm(o.t).startsWith(w.slice(0, 2) === "ye" ? "yes" : "no"));
+    if (!w) return undefined;
+    const one = (list) => (list.length === 1 ? list[0] : undefined);
+    const exact = options.find((o) => norm(o.t) === w);
+    if (exact) return exact;
+    const yn = /^(yes|no)\b/.exec(w);
+    if (yn) return one(options.filter((o) => new RegExp("^" + yn[1] + "\\b").test(norm(o.t))));
+    if (/^(united states( of america)?|u\.?s\.?a?\.?)$/.test(w)) {
+      const us = options.filter((o) => /^(united states( of america)?|u\.?s\.?a?\.?)(\s*\(?\+?1\)?)?$/.test(norm(o.t)));
+      if (us.length) return us[0];
+    }
+    if (STATES[w]) { const st = options.find((o) => norm(o.t) === STATES[w]); if (st) return st; }
+    // only as whole words ("Male" is not in "Female", "US" not in "Australia"), and never behind a word that turns
+    // the meaning ("2 weeks" is not "More than 2 weeks")
+    const word = new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)");
+    const starts = options.filter((o) => norm(o.t).startsWith(w) && word.test(norm(o.t)));
+    if (starts.length) return one(starts);
+    const TURN = /(^|[^a-z])(more|less|fewer|greater|over|under|than|not|non|no|never|except|without|other|former|un)[^a-z]/;
+    return one(options.filter((o) => { const t = norm(o.t); const m = word.exec(t); return !!m && !TURN.test(t.slice(0, m.index + 1)); }));
+  }
+  // "Raleigh, NC" in a city list that offers "Raleigh, North Carolina, United States": the city, in her state
+  function pickPlace(options, want) {
+    const [city, rest] = norm(want).split(/\s*,\s*/);
+    if (!city || !rest) return undefined;
+    const st = STATES[rest] || rest;
+    return options.find((o) => { const t = norm(o.t); return t.startsWith(city) && (t.includes(st) || new RegExp("\\b" + rest.replace(/[^a-z0-9 ]/g, "") + "\\b").test(t)); });
   }
 
   // a list that is not a text box (react-widgets on Paylocity: <div role=combobox> showing "--"): what it shows is
   // its value, and it opens on a click
   const plainList = (e) => !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
   const press = (x) => { for (const t of ["mousedown", "mouseup", "click"]) x.dispatchEvent(new MouseEvent(t, { bubbles: true })); };
+  // what a list shows while nothing is chosen ("Select a state", "- Please Select -", "--", "-None-")
+  const PLACEHOLDER = /^[\s\-–—(\[]*(select|choose|please|pick|search|start typing|type)\b|^[\W_]*$|^[\s\-–—(\[]+none[\s\-–—)\]]+$/i;
   function plainValue(e) {
     const t = (e.innerText || "").replace(/\s+/g, " ").trim();
-    return /^(-+|select( an?)?( option| one)?\.*|choose( an?)?( option| one)?\.*|please select.*|none)?$/i.test(t) ? "" : t;
+    return PLACEHOLDER.test(t) || /^none$/i.test(t) ? "" : t;
   }
+  const noChoice = (sel) => { const o = sel.options[sel.selectedIndex]; return !o || !sel.value || o.disabled || PLACEHOLDER.test(o.text.trim()); };
 
   // a whole click, the way a person's press arrives: pointer and mouse down/up, then click
   const tap = (x) => { for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) x.dispatchEvent(new (t.startsWith("pointer") && typeof PointerEvent === "function" ? PointerEvent : MouseEvent)(t, { bubbles: true, cancelable: true, button: 0, view: window })); };
@@ -166,29 +204,38 @@
     if (e.matches(WD_PROMPT)) return wdPrompt(e, v);
     if (plainList(e)) {
       if (plainValue(e)) return true; // never overwrite what is already there
+      const before = new Set(openOptions()); // another list's options still on the page are not this list's
       e.focus();
       press(e);
       for (let i = 0; i < 10; i++) {
         await sleep(250);
-        const hit = pick([...document.querySelectorAll(OPTION)].filter(visible).map((o) => ({ o, t: o.innerText })), v);
+        const hit = pick(openOptions().filter((o) => !before.has(o)).map((o) => ({ o, t: o.innerText })), v);
         if (hit) { press(hit.o); return true; }
       }
       press(e); // close it again
       return false;
     }
     const control = e.closest('[class*="control"]') || e.parentElement;
+    // never overwrite what is already chosen or typed (this runs again on every refill)
+    if (control && control.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]')) return true;
+    const ownList = e.getAttribute("role") === "combobox"; // a list of its own; otherwise a text box with suggestions
+    if (!ownList && (e.value || "").trim()) return true;
+    let offered = false;
     // a list left open by an earlier box (greenhouse 2026-12-24: the country list stayed open and every later list
     // then looked at its 244 countries and found no match): close it, and never count options that were there before
     let stale = openOptions();
     if (stale.length) { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); await sleep(150); stale = openOptions(); }
     const old = new Set(stale);
+    // a city list is searched by the city alone ("Raleigh, NC" finds nothing; "Raleigh" offers "Raleigh, North Carolina, United States")
+    const typed = /,/.test(v) ? v.split(",")[0].trim() : v;
     e.focus();
     if (control) control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
-    setNative(e, v);
+    setNative(e, typed);
     for (let i = 0; i < 12; i++) {
       await sleep(250);
       const opts = openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText }));
-      const hit = pick(opts, v);
+      if (opts.length) offered = true;
+      const hit = pick(opts, v) || (typed !== v ? pickPlace(opts, v) : undefined);
       if (hit) {
         hit.o.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
         hit.o.click();
@@ -202,10 +249,12 @@
         await sleep(150);
         tap(control);
         await sleep(300);
-        if (!pick(openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText })), v)) setNative(e, v);
+        if (!pick(openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText })), v)) setNative(e, typed);
       }
     }
     e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    // a text box that only suggests, and suggested nothing: her text is the answer
+    if (!ownList && !offered) { setNative(e, v); e.blur(); return true; }
     setNative(e, ""); // what was typed to search must not stay in the box
     e.blur();
     return false;
@@ -334,7 +383,10 @@
     if (v == null || v === "") return false;
     if (f.optionKeys) {
       const opts = Object.entries(f.optionKeys).map(([t, k]) => ({ t, k }));
-      const want = String(v).split(/,\s*/);
+      // the whole answer first: an option text may itself hold commas ("Yes, I am authorized, no sponsorship needed"
+      // was cut up and its last piece ticked "No"). Several choices only for a tick list, never for a radio.
+      const whole = pick(opts, String(v));
+      const want = whole ? [String(v)] : f.type === "radio" ? [] : String(v).split(/,\s*/);
       let any = false;
       for (const w of want) {
         const o = pick(opts, w);
@@ -347,19 +399,36 @@
     if (f.combobox) return fillCombo(e, String(v));
     if (e.tagName === "SELECT") {
       const o = pick([...e.options].map((o) => ({ o, t: o.text })), String(v));
-      if (!o) return false;
+      // no option fits her answer: whatever the list shows by itself is not her answer (a list without an empty
+      // first line shows its first option)
+      if (!o) { (state.unfit = state.unfit || {})[f.key] = e.value; return false; }
       e.value = o.o.value;
       e.dispatchEvent(new Event("change", { bubbles: true }));
       return true;
     }
     if (f.type === "checkbox") { if (/^(true|yes)$/i.test(String(v)) && !e.checked) e.click(); return true; }
     if ((e.value || "").trim()) return true; // never overwrite what is already there
-    setNative(e, String(v));
-    return true;
+    let text = String(v);
+    // a box that wants a date ("MM/DD/YYYY") gets a date in that shape or nothing; a number box gets the number
+    const ph = (e.getAttribute("placeholder") || "").trim();
+    if (/^(mm|dd|yyyy)[\/\-. ]/i.test(ph)) {
+      const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
+      const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim());
+      const d = iso ? [iso[1], iso[2], iso[3]] : us ? [us[3], us[1].padStart(2, "0"), us[2].padStart(2, "0")] : null;
+      if (!d) return false; // words ("Within 2 weeks") do not go into a date box
+      text = ph.toLowerCase().replace("yyyy", d[0]).replace("mm", d[1]).replace("dd", d[2]);
+    }
+    if (e.type === "number") {
+      const bare = /phone|mobile|\btel/i.test(f.label) ? text.replace(/\D/g, "") : text.replace(/[$,\s]/g, "");
+      if (!/^-?\d+(\.\d+)?$/.test(bare)) return false; // only a plain number, never a piece of a longer answer
+      text = bare;
+    }
+    setNative(e, text);
+    return (e.value || "").trim() !== "";
   }
 
   // a radio/checkbox, or a Yes/No button (Ashby) that is pressed
-  function on(x) { return !!x && (x.checked || x.getAttribute("aria-pressed") === "true"); }
+  function on(x) { return !!x && (x.checked || x.getAttribute("aria-pressed") === "true" || x.getAttribute("aria-checked") === "true"); }
 
   // Zoho's own dropdown (lyte-dropdown): what it shows on its button is the chosen value, "-None-" means nothing
   function lyte(e) { return e.closest("lyte-dropdown") || (e.querySelector && e.querySelector("lyte-dropdown")); }
@@ -369,6 +438,7 @@
     return /^-?\s*(none|select)?\s*-?$/i.test(t) ? "" : t;
   }
 
+  const unfit = (f, e) => !!state.unfit && state.unfit[f.key] === e.value;
   function isEmpty(f) {
     const e = el(f.key);
     if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => on(el(k)));
@@ -385,7 +455,7 @@
       const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
       return !v && !(e.value || "").trim();
     }
-    if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return !e.value || (o && /^(select|choose|please|--)/i.test(o.text.trim())); }
+    if (e.tagName === "SELECT") return noChoice(e) || unfit(f, e);
     if (f.type === "checkbox") return !e.checked;
     return !(e.value || "").trim();
   }
@@ -397,9 +467,25 @@
     if (f.combobox && lyte(e)) return lyteValue(e);
     if (f.combobox && plainList(e)) return plainValue(e);
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
-    if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return o && !/^(select|choose|please|--)/i.test(o.text.trim()) ? o.text.trim() : ""; }
+    if (e.tagName === "SELECT") return noChoice(e) || unfit(f, e) ? "" : e.options[e.selectedIndex].text.trim();
     if (f.type === "checkbox") return "";
     return (e.value || "").trim();
+  }
+
+  // what is still empty: yellow marks, the note for whoever checks the page, and the panel
+  function showLeft(fields, done) {
+    const empty = fields.filter((f) => f.required && isEmpty(f));
+    document.querySelectorAll("[data-ds-mark]").forEach((x) => { x.style.outline = ""; x.removeAttribute("data-ds-mark"); });
+    for (const f of empty) {
+      const e = el(f.key) || (f.optionKeys && el(Object.values(f.optionKeys)[0]));
+      if (e) { const t = e.closest("fieldset, [class*='field'], [class*='question']") || e; t.style.outline = "3px solid #f5c400"; t.setAttribute("data-ds-mark", "1"); }
+    }
+    // what is left, for whoever checks the page: the question, its kind, and whether an answer exists but did not go
+    // in (never the answer itself)
+    try { document.documentElement.setAttribute("data-ds-left", JSON.stringify(empty.map((f) => ({ l: f.label.slice(0, 60), t: kindOf(f), known: known(f) })))); } catch { /* page forbids it */ }
+    const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
+    panel((done == null ? "" : `Filled ${done} of ${fields.length}.`) + left);
+    return empty;
   }
 
   // one fill at a time: a new page, a wipe and her Fill press can all ask for one
@@ -426,7 +512,11 @@
     // emptied again, so wait until nothing on it has changed for a moment (at most 8 s), then read the form afresh.
     // "press Submit" reaches every frame of the page: only the application form itself may act on it, never a
     // newsletter or contact form that happens to sit in another frame
-    if (window.top !== window && state.autoSend && !fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label))) state.autoSend = false;
+    const hasForm = fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label));
+    if (window.top !== window && state.autoSend && !hasForm) state.autoSend = false;
+    // the same for a top page that only frames the application (its own search or contact form is not it)
+    const framed = window.top === window && !hasForm && [...document.querySelectorAll("iframe")].some((x) => { const r = x.getBoundingClientRect(); return r.width > 300 && r.height > 200 && !/recaptcha|hcaptcha|cloudflare|googletagmanager|doubleclick/i.test(x.src || ""); });
+    if (framed && (state.autoSend || isProbe())) { state.framed = true; state.autoSend = false; }
     if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (state.job && wdSignIn()) {
@@ -459,20 +549,13 @@
     state.seenApp = () => seen("name") && seen("resume");
     let done = 0;
     for (const f of fields) {
+      state.tried[f.key + f.label] = true; // only what this pass really tried: boxes that appear meanwhile are new
       try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
     }
     await sleep(500);
     fields = self.__dsRead();
     state.fields = fields;
-    const empty = fields.filter((f) => f.required && isEmpty(f));
-    document.querySelectorAll("[data-ds-mark]").forEach((x) => { x.style.outline = ""; x.removeAttribute("data-ds-mark"); });
-    for (const f of empty) {
-      const e = el(f.key) || (f.optionKeys && el(Object.values(f.optionKeys)[0]));
-      if (e) { const t = e.closest("fieldset, [class*='field'], [class*='question']") || e; t.style.outline = "3px solid #f5c400"; t.setAttribute("data-ds-mark", "1"); }
-    }
-    // what is left, for whoever checks the page: the question, its kind, and whether an answer exists but did not go
-    // in (never the answer itself)
-    try { document.documentElement.setAttribute("data-ds-left", JSON.stringify(empty.map((f) => ({ l: f.label.slice(0, 60), t: kindOf(f), known: known(f) })))); } catch { /* page forbids it */ }
+    const empty = showLeft(fields, done);
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
     const nb = !empty.length && state.job && window.top === window && (isWorkday() || flowPage()) ? stepButton() : null;
     if (nb) {
@@ -483,16 +566,13 @@
       if (isAuto()) return autoDone(false, why(`the next page did not open${err ? ": " + err.slice(0, 120) : ""}`));
       return;
     }
-    const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
-    panel(`Filled ${done} of ${fields.length}.${left}`);
-    for (const f of fields) state.tried[f.key + f.label] = true;
     watchSubmit();
     watchNew();
     watchTyping();
     // sent by her Chrome although the cloud never saw the form: only an application that asked who she is
     if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && (!state.seenApp() || NOT_APP_RE.test(pageIs()) || !finalPage())) { state.autoSend = false; if (isAuto()) return autoDone(false, why("this page may not be the application itself (no name and resume asked, no Submit button, or a talent community / job alert page): check it")); }
     if (state.autoSend && state.job) autoSubmit(empty);
-    else if (isProbe() && state.job) probeDone(empty);
+    else if (isProbe() && state.job && !state.framed) probeDone(empty);
     else { askDrafts(fields); guard(); }
   }
 
@@ -685,23 +765,27 @@
     if (state.observing || !state.job) return;
     state.observing = true;
     let t = null;
-    new MutationObserver(() => {
+    const later = () => {
       if (t) return;
       t = setTimeout(async () => {
         t = null;
         // a new page of a form with several pages (she pressed Next herself): fill it whole; never after Submit
         if (state.job && (isWorkday() || state.steps) && state.fields.length && stepMoved() && !state.filling && !state.beforeText && (state.refillPages = (state.refillPages || 0) + 1) <= 20) { state.settled = false; state.tried = {}; fill(); return; }
-        const fresh = [...document.querySelectorAll("input, textarea, select, [role=combobox]")].filter((x) => !x.hasAttribute("data-aa-key") && !x.closest("[data-aa-skip]") && (x.type === "file" || visible(x)) && !/^(hidden|submit|button|image|reset|search)$/i.test(x.type || ""));
-        if (!fresh.length) return;
+        // every box not tried yet, whoever read (and numbered) it first: another reader of the page may have got
+        // there before this one, and "has no number yet" then missed the new boxes
         const fields = self.__dsRead();
         state.fields = fields;
+        let any = false;
         for (const f of fields) {
           if (state.tried[f.key + f.label]) continue;
           state.tried[f.key + f.label] = true;
-          try { if (await fillOne(f)) state.filled[key(f.label)] = valueOf(f); } catch { /* skip field */ }
+          try { if (await fillOne(f)) { any = true; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
         }
+        if (any) { await sleep(300); showLeft(self.__dsRead()); }
       }, 1500);
-    }).observe(document.body, { childList: true, subtree: true });
+    };
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    later(); // boxes that appeared while the first fill was still running
   }
 
   // What she types is saved a few seconds later (not only on Submit), so it is never lost and is reused next time
