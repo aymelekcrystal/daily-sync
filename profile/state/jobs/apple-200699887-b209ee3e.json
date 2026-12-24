@@ -1,0 +1,42 @@
+{
+ "id": "apple:200699887",
+ "state": "skipped",
+ "job": {
+  "id": "apple:200699887",
+  "ats": "apple",
+  "board": "apple/Apple",
+  "title": "Senior Software Engineer, LLM Test Architect — Private Cloud Compute",
+  "company": "Apple",
+  "location": "Seattle",
+  "url": "https://jobs.apple.com/en-us/details/200699887/senior-software-engineer-llm-test-architect-private-cloud-compute",
+  "posted": "2026-12-15T20:06:10+00:00",
+  "first_seen": "2026-12-16T15:45:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Seattle",
+  "ai": true,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Apple’s Private Cloud Compute (PCC) team is looking for a Senior Engineer to architect how we test and qualify the Large Language Models that power Apple Intelligence for hundreds of millions of users. This is a high-visibility, high-impact role at the center of Apple’s next-generation datacenter initiatives. We are seeking a hands-on technical leader who builds rather than delegates—someone who uses agentic development and automation to define how world-class LLM inference systems are tested, validated, and released at scale.\nIn this role, you will own the test architecture for LLM inference on PCC: deciding what we measure, building the agents and tooling that measure it, and turning results into clear release decisions. Your work will directly determine whether the models and software reaching production are performant, accurate, secure, and reliable.\n## Description\nAs the LLM Test Architect for Private Cloud Compute, you will define the end-to-end test strategy for LLM inference—spanning functional correctness, model quality, performance, reliability, and privacy/security—and build the automation that executes it every day across OS release trains and hardware platforms. This is a hands-on senior engineering role: you will write production code, design frameworks, and set technical direction for others.\nA core part of this role is agentic development. You will design and ship LLM-powered agents and tools that automate the hard, repetitive work of qualification: generating and maintaining tests, triaging failures, correlating logs and telemetry, identifying root causes, and drafting build recommendations. You will use AI coding agents as a daily part of your own workflow and help establish the patterns, guardrails, and evaluations that let the broader team do the same safely.\nYou will partner with Foundation Models, AIML, Privacy, Security, and platform teams to validate new models and novel compute platforms before they reach production. If you are a senior engineer who wants to build test systems that have never been built before—with agents and automation doing much of the work—this is the role for you.\n## Minimum qualifications\n10+ years of software engineering experience, including 5+ years designing test architecture, test automation, or validation infrastructure for large-scale distributed systems.\nExceptional Coding Skills: Expert-level Python and strong proficiency in Swift or C++. You write production-quality tools, services, and frameworks, not just scripts.\nAgentic Development: Hands-on experience building and shipping LLM-powered agents or tools, including tool/function calling, MCP or similar integrations, prompt and context engineering, multi-step orchestration, and evaluating agent reliability.\nAI-Assisted Engineering: Daily, fluent use of AI coding agents to design, write, test, and review code, with sound judgment about verifying their output.\nAutomation & CI/CD at Scale: Proven track record designing test orchestration and CI/CD systems with a focus on reliability, flake reduction, caching, and cost efficiency.\nSystems Debugging: Ability to debug complex failures across distributed services, the OS, and hardware using logs, metrics, and traces.\nTechnical Leadership: Track record of defining a test or tooling strategy adopted across multiple teams, and of shipping on fixed deadlines tied to major OS or hardware launches.\nEducation: BS in Computer Science or equivalent experience. MS or PhD is a plus.\n## Preferred qualifications\nInference Expertise: Understanding of LLM inference internals (batching, KV caching, quantization, speculative decoding) and experience validating ML/LLM workloads on GPUs, NPUs, or Apple Silicon.\nLLM Evaluation: Experience building model evaluation frameworks, benchmark suites, or LLM-as-judge systems with measured agreement against human labels.\nMulti-Agent Systems: Experience designing supervisor/sub-agent architectures, agent safety guardrails, or human-in-the-loop approval flows.\nObservability & Data: Experience building analytics and dashboards over large telemetry datasets (e.g., Splunk, time-series metrics) to drive release decisions.\nLow-Level Systems: Experience building test infrastructure at the hardware-software boundary, including firmware, drivers, or low-level platform software.\nCloud Infrastructure: Prior experience in private cloud, hyperscale datacenter, or privacy- and security-sensitive environments.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-24T21:33:36.414Z",
+   "note": "does not fit your background: Requires 10+ years minimum. (\"10+ years of software engineering experience, including 5+ y"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years minimum. (\"10+ years of software engineering experience, including 5+ years designing test architecture\")",
+  "at": "2026-12-24T21:33:36.414Z",
+  "v": 2
+ }
+}

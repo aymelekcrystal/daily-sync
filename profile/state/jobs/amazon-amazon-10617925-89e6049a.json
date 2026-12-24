@@ -1,0 +1,42 @@
+{
+ "id": "amazon:amazon:10617925",
+ "state": "skipped",
+ "job": {
+  "id": "amazon:amazon:10617925",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Sr Software Engineer - Test, Alexa Shopping, Core",
+  "company": "Amazon.com Services LLC",
+  "location": "Seattle, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10617925/sr-software-engineer-test-alexa-shopping-core",
+  "posted": "2026-12-01T00:00:00+00:00",
+  "first_seen": "2026-12-12T21:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Seattle, Washington, USA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Alexa is a strategic investment for Amazon, and we're building a voice and touch shopping assistant convenient enough that customers worldwide reach for it every day. Alexa Shopping aims to understand the needs of all shoppers, regardless of language, background, abilities, or economic means.\nWith Alexa Shopping now live on Amazon.com in addition to devices, the surface area of our features has expanded several times over. We're going from dozens of customer experiences to several hundred, spanning voice, visual, and touch across hundreds of millions of endpoints, and each experience behaves differently depending on the endpoint it lands on. A customer's journey might start on their Alexa-powered earbuds, continue in their car, and finish in the Amazon mobile app, and they expect it to feel seamless. Manual validation and traditional test automation no longer keep pace. We're building a new framework to prove the quality of everything we ship. We're looking for a Senior SDET to own the quality architecture behind it: what gets measured, how coverage gets decided, and what \"tested\" has to mean before a change reaches a customer.\nYou'll help architect and build a next-generation quality framework with AI at its core, and set testing and quality direction for Alexa Shopping across its endpoints and locales, working through other engineers as much as through your own code. That includes shaping how testable our services are before a line of test code gets written. A few of the problems you'll solve at scale: How do you check correctness when the output is generated rather than retrieved, and there's no right answer to compare against? How do you decide which release gates need automated checks and which don't? How do you make a quality signal reliable enough that teams ship on it instead of working around it? Your answers become the bar the rest of the org builds against, and the methodology other engineers implement.\nThis is a new team and a genuine 0-to-1 opportunity. What you own a year in will be shaped as much by what you find as by what we've written down. You'll have room to experiment and invent on behalf of customers, and you'll work with a leadership team that treats senior engineers as technical leaders, including mentorship inside and outside the org.\n## Basic Qualifications\n• Experience programming with at least one software programming language, or experience in professional, non-internship software development\n• Experience as a mentor, tech lead or leading an engineering team\n• 8+ years of non-internship professional software development experience\n• 5+ years of non-internship design or architecture (design patterns, reliability and scaling) of new and existing systems experience\n## Preferred Qualifications\n• Experience leading the architecture and design (architecture, design patterns, reliability and scaling) of new and current systems, or experience as a mentor, tech lead or leading an engineering team\n• Experience preparing quality metrics and effectively engaging with stakeholders to set and drive quality goals\n• Experience using AI-assisted development tools in academic or professional settings\n• Experience with test-driven development\n• Bachelor's degree in Computer Science or related technical field\n• Experience testing distributed services and multi-modal or device-based clients\n• Experience instrumenting CI/CD quality gates that teams ship against\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.\nThe base salary range for this position is listed below. Your Amazon package will include sign-on payments and restricted stock units (RSUs). Final compensation will be determined based on factors including experience, qualifications, and location. Amazon also offers comprehensive benefits including health insurance (medical, dental, vision, prescription, Basic Life & AD&D insurance and option for Supplemental life plans, EAP, Mental Health Support, Medical Advice Line, Flexible Spending Accounts, Adoption and Surrogacy Reimbursement coverage), 401(k) matching, paid time off, and parental leave. Learn more about our benefits at https://amazon.jobs/en/benefits .\nUSA, WA, Seattle - 168,100.00 - 227,400.00 USD annually",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-24T21:33:36.414Z",
+   "note": "does not fit your background: Software development engineer role requiring 8+ years of development, not QA. (\"8+ years o"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Software development engineer role requiring 8+ years of development, not QA. (\"8+ years of non-internship professional software development experience\")",
+  "at": "2026-12-24T21:33:36.414Z",
+  "v": 2
+ }
+}

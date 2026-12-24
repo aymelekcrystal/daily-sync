@@ -1,0 +1,42 @@
+{
+ "id": "paylocity:8fc5e59d-6c0d-4b55-bef0-6bf038e99380:4674806",
+ "state": "skipped",
+ "job": {
+  "id": "paylocity:8fc5e59d-6c0d-4b55-bef0-6bf038e99380:4674806",
+  "ats": "paylocity",
+  "board": "paylocity/8fc5e59d-6c0d-4b55-bef0-6bf038e99380",
+  "title": "Sr. Test Automation Engineer - Connected Devices",
+  "company": "Paylocity employer",
+  "location": "Michigan",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4674806",
+  "posted": "2026-11-18T19:27:30+00:00",
+  "first_seen": "2026-12-15T23:23:42+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Michigan",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Description\nWhisker is redefining what it means to live with cats—designing intelligent systems that remove friction, elevate the everyday, and celebrate the quiet brilliance of feline companionship. Today, Litter-Robot leads the category. Tomorrow, an entire ecosystem that expands what’s possible for cats and the people who love them. We believe the future is feline. And we’re imagining that future today.\nWe work onsite 4+ days a week, with our team based in Auburn Hills, Michigan, and Juneau, Wisconsin. Our team of 700+ passionate pet people thrives on collaboration, innovation, and the occasional office cameo from a four-legged friend.\nWhat You’ll Do :\nThe Senior Automation Engineer helps the QE team build and run the automation platform that tests Whisker's robots, firmware, backend services and mobile app. They maintain the shared framework and CI pipelines, bring new features and products under automated test faster, and build the lab rigs, hardware-in-the-loop (HIL) setups and tools that make system-level testing possible. They step in on API, firmware and app testing as the team needs, and keep automated results fast, reliable and trusted.\nRequirements and Qualifications:\nThis list of duties and responsibilities is not all-inclusive and may be expanded to include other duties and responsibilities as deemed necessary.\n• Maintains and extends the shared automation framework and its CI/CD pipelines across firmware, backend services and the mobile app\n• Brings new features and products under automated test quickly, working with engineers and QE to decide what to automate and how\n• Designs and builds lab test rigs, hardware-in-the-loop (HIL) setups and simulation environments that make system-level testing possible\n• Builds internal tools and libraries that speed up test authoring, execution and reporting for QE and engineering teams\n• Keeps the lab reliable: device management, automated flashing and provisioning, test agents and CI runners, and recovery from device faults without manual intervention\n• Builds end-to-end tests that span device, cloud and mobile app, including long-duration soak and stability runs\n• Develops and maintains automated tests at the API, firmware and mobile app layers, and supports test execution where the team needs it\n• Triages automated failures, separates product defects from test defects, and reduces flaky tests so results can be trusted\n• Partners with firmware, backend and app engineers on testability and early test planning\n• Reports test health and coverage so teams can see release readiness\n• Uses AI tools to write, refactor and review test code, generate test scenarios and analyze failures, and brings new AI-enabled practices to the team\n• Documents automation interfaces and test harnesses\n• Mentors QE engineers and shares automation practices across the team\n• Will perform additional responsibilities when required\nRequirements\nWhat You’ll Bring :\n• Bachelor's degree in Computer Science, Computer Engineering, Electrical Engineering or a related field, and / or equivalent years of experience.\n• 5+ years of experience in test automation or an SDET role, building and maintaining automated test frameworks.\n• Programming and scripting experience for test automation, such as Python or TypeScript.\n• Experience with CI/CD pipelines (for example GitHub Actions, including self-hosted runners), containers (Docker) and source control (Git).\n• Experience with API test automation.\n• Hands-on experience with hardware or embedded test benches, lab equipment (for example multimeters and oscilloscopes), or HIL setups.\n• Experience testing connected or IoT products across device, cloud and mobile app.\n• Strong debugging and problem-solving skills.\n• Hands-on experience using AI tools (such as AI coding assistants) in daily work to write, refactor and review test code, generate test scenarios, and analyze failures and defects.\n• Experience with test management and defect tracking tools (for example Jira).\n• Familiarity with agile development methodologies.\n• Able to explain complex technical topics to technical and non-technical partners.\n• Maintains confidentiality of proprietary information.\n• Able to build and maintain cooperative working relationships with team members and colleagues.\n• Comfortable with office pets (cats, dogs).\nNot Required but Nice to Have!\n• Experience testing firmware or embedded systems, including debugging with tools such as JTAG or logic analyzers, and OTA updates.\n• Experience with mobile test automation (iOS and Android).\n• Experience with AWS services such as CloudWatch, API Gateway, Kinesis, Cognito or VPC.\n• Familiarity with device communication interfaces (UART, SPI, I2C) and wireless protocols.\n• Experience building or maintaining device simulators or virtual robots for testing.\nBenefits & Perks:\nJoin a tenacious, inventive company that empowers team members to chart their own path, lead by grounding decisions in the “why”, and has a strong sense of empathy and openness to new perspectives. Be a part of exciting growth, work with incredible people, and create tomorrow’s pet products—plus a whole lot of extras. You will also be provided with:\n• Premium Medical/Dental/Vision insurance\n• Paid parental leave\n• Whisker Parents Program\n• 1 day \"pawternity\" leave for new pet adoption\n• Pet Insurance Discount\n• 401K match\n• Flexible spending accounts\n• Company-paid short-term disability and life insurance\n• Employee Assistance Program (EAP)\n• Generous paid time off\n• 14 Paid Holidays\n• Top of the line equipment\n• Pet-friendly office\n• Whisker products and swag\n• Continuing education Support\n• On-site gym with Peloton\n• Referral program\nStatement of Inclusivity:\nWe believe different perspectives make Whisker better and strive to create a place where everyone has equal opportunities to thrive.\nPlease ensure to regularly check your email spam folder for any communication from Whisker to avoid missing important updates regarding your application status.\n#onsite1",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-24T21:33:36.414Z",
+   "note": "does not fit your background: Tests robots and firmware with required hardware/HIL experience. (\"Hands-on experience wit"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Tests robots and firmware with required hardware/HIL experience. (\"Hands-on experience with hardware or embedded test benches, lab equipment (for example multimeters and oscillo\")",
+  "at": "2026-12-24T21:33:36.414Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2620001",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:eihu.fa.us8.oraclecloud.com|CX:2620001",
+  "ats": "oracle",
+  "board": "oracle/eihu.fa.us8.oraclecloud.com|CX",
+  "title": "Senior Electronics Test Engineer",
+  "company": "SAIC",
+  "location": "Middletown, RI, United States",
+  "url": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/2620001",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "first_seen": "2026-12-14T16:15:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Middletown, RI, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nSAIC is seeking an Electronics Test Engineer to join our team in Middletown, RI, in support of the MK 710 program. In this role, you will plan and conduct functional and environmental testing of electronic assemblies and systems, working closely with cross-functional engineering teams to ensure designs meet performance and reliability requirements. Scope and responsibility will scale based on experience level.\nKey Responsibilities:\n• Plan, execute, and document functional and environmental tests for electronic assemblies and systems.\n• Coordinate test hardware, fixtures, and instrumentation shared across multiple test events and programs.\n• Develop and maintain test procedures, test setups, and test configurations in alignment with requirements.\n• Analyze test data, identify anomalies, and support root-cause investigation and corrective actions.\n• Generate clear, concise test reports and maintain configuration-controlled test documentation.\n## Qualifications\nRequired Qualifications:\n• B.S. in Electrical Engineering, Computer Engineering, or a related field and five (5) years of experience.\n• Must have the ability to obtain a SECRET clearance.\n• Experience with electronic test equipment (e.g., oscilloscopes, DMMs, power supplies, function generators).\n• Familiarity with reading and interpreting schematics, datasheets, and test requirements.\n• Strong cross-discipline communication skills, with the ability to collaborate effectively with mechanical, software, systems, and manufacturing teams to clarify requirements, align test approaches, and resolve issues.\n• Strong written and verbal communication skills, including technical documentation.\nDesired Qualifications:\n• Basic understanding of signal integrity, power electronics, or mixed-signal circuits.\n• Hands-on experience in an electronics lab (soldering, rework, building prototypes, and debugging).\n• Experience with automated test setups and scripting (e.g., Python, LabVIEW, or similar tools).\n• Comfort working around high-density PCBs, connectors, and harnesses in a lab environment.\n• Knowledge of ESD handling practices, safe lab procedures, and equipment calibration basics.\n• Familiarity with configuration management tools and basic requirements traceability.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-24T21:33:36.414Z",
+   "note": "does not fit your background: Electronics hardware testing; also requires clearance eligibility. (\"functional and enviro"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Electronics hardware testing; also requires clearance eligibility. (\"functional and environmental tests for electronic assemblies and systems\")",
+  "at": "2026-12-24T21:33:36.414Z",
+  "v": 2
+ }
+}

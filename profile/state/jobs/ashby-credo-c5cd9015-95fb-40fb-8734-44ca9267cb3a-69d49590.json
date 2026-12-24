@@ -1,0 +1,42 @@
+{
+ "id": "ashby:credo:c5cd9015-95fb-40fb-8734-44ca9267cb3a",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:credo:c5cd9015-95fb-40fb-8734-44ca9267cb3a",
+  "ats": "ashby",
+  "board": "ashby/credo",
+  "title": "Senior Staff Test Engineer",
+  "company": "Credo",
+  "location": "Credo HQ - San Jose, CA",
+  "url": "https://jobs.ashbyhq.com/credo/c5cd9015-95fb-40fb-8734-44ca9267cb3a",
+  "posted": "2026-12-18T07:16:17+00:00",
+  "first_seen": "2026-12-24T15:00:01+00:00",
+  "salary": "$160,000 – $210,000",
+  "kind": "move",
+  "why": "Relocation: office in Credo HQ - San Jose, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Credo is seeking a Senior Staff Test Engineer to lead the development of scalable software systems for automated validation of 800G and 1.6T OSFP and QSFP-DD optical modules. You’ll architect lab automation frameworks, integrate advanced optical and electrical test equipment, and define the next-generation validation infrastructure that enables rapid deployment of Credo’s high-speed data center interconnect products.\nBase salary range is $160,000 – $210,000 a year. The base salary offer will depend on factors such as education, experience, training, skills, qualifications, and location. This position is also eligible for a discretionary bonus, equity and a full range of medical and other benefits.\nWhy Credo\n• Purpose: We invest in what matters. From meaningful-future shaping projects to competitive compensation, we empower you to grow your career while making a lasting impact.\n• People: Connection starts within. We collaborate, celebrate wins, and create an environment where everyone can do their best work.\n• Possibilities: Our belief shapes what’s next. Our technology powers the most reliable and energy-efficient connections around the world – and our team powers new products and markets that come next.\nBasic Qualifications\n• B.S. or M.S. in Electrical Engineering, Computer Engineering, Computer Science, or Photonics, with eight or more years of experience in test automation, instrumentation, or optical systems.\n• Strong proficiency in Python and/or C++, with hands-on experience with SCPI, PyVISA, and Linux.\n• Hands-on experience with DCAs, VNAs, optical switches, and VOAs.\n• Working knowledge of PAM4, signal integrity, and optical link budgets.\n• Experience with QSFP-DD and OSFP modules at 400G, 800G, and 1.6T.\nPreferred Qualifications\n• Experience automating Arista EOS, SONiC, or Cumulus Linux.\n• Familiarity with IEEE 802.3 and OIF specifications.\n• Experience with high-volume validation or manufacturing test systems.\n• Architect and develop lab automation frameworks in Python and C++, integrating and controlling instrumentation using SCPI, VISA, and REST APIs.\n• Automate testing with DCAs (eye, jitter, TDECQ) and VNAs (S-parameters), and develop workflows with optical switches and VOAs for margin and sensitivity testing.\n• Enable system-level validation across Arista EOS, NVIDIA (Cumulus/SONiC), and Juniper platforms, and automate 800G and 1.6T traffic and breakout modes using traffic generators.\n• Build data pipelines, dashboards, and statistical analysis tools for test results.\n• Lead distributed lab orchestration, CI/CD integration, and test infrastructure.\nCredo’s mission is to transform connectivity at scale through fast, reliable, and energy-efficient system solutions. Our high-speed copper and optical interconnect products deliver industry-leading power and performance at up to 1.6T to meet the ever-expanding data infrastructure demands of AI.\nOur product portfolio includes ZeroFlap (ZF) Active Electrical Cables (AECs) and ZF optical transceivers, OmniConnect memory solutions, and a suite of retimers and DSPs for optical and copper Ethernet and PCIe, all leveraging the PILOT diagnostic and analytics software platform. Credo innovations enable our customers to connect the systems that connect the world.\nCredo is committed to creating an inclusive environment for all employees and welcome applicants from diverse backgrounds without regard to race, color, religion, gender, sex, gender identity, sexual orientation, pregnancy, marital status, national origin, ethnicity, genetic information, age, disability, veteran status, or any other legally protected basis. If you have a disability or special need that requires accommodation to navigate our website or complete the application process, email people@credosemi.com.\n## Credo's Privacy Policy",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-24T21:33:36.414Z",
+   "note": "does not fit your background: Hardware optical module lab testing with required instrumentation experience. (\"automated "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware optical module lab testing with required instrumentation experience. (\"automated validation of 800G and 1.6T OSFP and QSFP-DD optical modules\")",
+  "at": "2026-12-24T21:33:36.414Z",
+  "v": 2
+ }
+}

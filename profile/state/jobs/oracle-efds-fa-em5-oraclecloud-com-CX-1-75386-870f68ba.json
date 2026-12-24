@@ -1,0 +1,42 @@
+{
+ "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:75386",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:efds.fa.em5.oraclecloud.com|CX_1:75386",
+  "ats": "oracle",
+  "board": "oracle/efds.fa.em5.oraclecloud.com|CX_1",
+  "title": "Staff Software Test Automation Engineer – Mapping",
+  "company": "Ford",
+  "location": "Palo Alto, CA, United States",
+  "url": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/75386",
+  "posted": "2026-12-14T00:00:00+00:00",
+  "first_seen": "2026-12-14T23:15:01+00:00",
+  "salary": "$150,200 – $283,500",
+  "kind": "move",
+  "why": "Relocation: office in Palo Alto, CA, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nOur team is delivering a software-defined vehicle (SDV) platform and the automated validation that gates it. We build on a Python/pytest automation framework and Ford in-house tooling wherever it applies, extending shared tooling rather than building one-off solutions, so that tests written once can run across simulation, bench, HIL, and vehicle environments and plug directly into CI/CD. You will work alongside feature developers, systems engineers, and integration teams to make quality measurable, repeatable, and visible.\nWe are seeking a Staff Software Test Automation Engineer to lead automated validation of navigation, localization, map data, and map-delivery workflows on our SDV platform. As a senior individual contributor, you will set the technical direction for mapping test automation, building Python-based systems that verify route guidance, positioning, and map content and updates across simulated, bench, and real-world scenarios.\n## Responsibilities\nWhat you'll do...\n• Test Strategy & Ownership: Define and own the test strategy, coverage model, and automation roadmap for your domain on the SDV platform, aligned to system requirements and release milestones.\n• Python Framework & In-House Tooling: Build and maintain test libraries on the team’s Python/pytest framework, and use and extend Ford in-house tooling wherever applicable. Contribute reusable components back to shared infrastructure; adopt third-party tools only where no suitable in-house option exists.\n• Multi-Environment Execution: Design tests that run consistently across SIL, bench/HIL, and vehicle environments, with clean separation of test logic, test data, and environment configuration.\n• CI/CD Integration: Integrate automated suites into build and release pipelines with clear quality gates, containerized and VM-based execution, and stable, low-flake results.\n• Reporting & Traceability: Deliver dashboards and reports covering results, trends, coverage, and failures, with traceability from requirements to test evidence and reproducible inputs.\n• Failure Analysis: Lead triage and root-cause investigation of failures with development, systems, and integration teams; drive defects to resolution.\n• Technical Leadership: Set standards for code quality, test design, and review practices; mentor engineers; and influence engineering practices across the broader organization.\n• Navigation Feature Validation: Automate end-to-end tests for destination entry, route calculation and rerouting, maneuver guidance, map rendering, search, points of interest, traffic, and connectivity-dependent behavior.\n• Map Data Quality: Create automated checks for road connectivity, attributes, restrictions, speed limits, and POIs, and for consistency between map releases.\n• Localization & Positioning: Validate position and heading accuracy, stability, availability, and recovery using GNSS and vehicle/sensor inputs in challenging conditions such as urban canyons, tunnels, and GNSS degradation.\n• Map Update & Data Pipeline Testing: Test map-package download, integrity, installation, versioning, rollback/recovery, and regional coverage, including interrupted or invalid updates.\n• SIL/HIL & Vehicle Integration: Integrate with GNSS simulators or logs, vehicle signals, bench/HIL systems, and instrumented drives. Validate interfaces, timing, coordinate references, and diagnostics.\n## Qualifications\nWhat you'll have...\n• Education: Bachelor’s degree in Computer Science, Electrical/Computer Engineering, or a related field, or equivalent practical experience.\n• Experience: 6+ years of experience in software test automation, software development in test, or embedded/automotive software development.\n• Python & pytest: Expert-level Python and deep experience architecting pytest-based (or comparable) automation frameworks used by multiple teams.\n• Engineering Fundamentals: Strong Linux, Git, and debugging skills, including log, trace, and system-level analysis.\n• CI/CD & Virtualization: Hands-on experience integrating automated tests into CI/CD pipelines (e.g., Jenkins, GitHub Actions) and running them in Docker containers and virtual machines.\n• Integration Environments: Experience testing embedded, Linux-, or Android-based platforms on bench, HIL/SIL, or vehicle setups.\n• Quality Practices: Experience with requirements-based test design, traceability, defect triage, and root-cause analysis.\n• Collaboration: Excellent written and verbal communication; proven ability to work cross-functionally and to mentor others.\n• Navigation & Mapping: Working knowledge of digital maps, routing, GNSS-based navigation, coordinate systems, localization, or GIS.\n• Data & Interfaces: Experience validating APIs, structured and geospatial datasets, or distributed software components, and investigating data-quality issues from system logs.\n• Data Analysis: Proficiency with NumPy, pandas, or GeoPandas, and with reproducible test-data management.\n• Scope & Influence: Demonstrated ability to lead technical direction for a test domain and influence across teams as a senior individual contributor.\nEven better, you may have...\n• Experience with SDV, centralized-compute, or service-oriented vehicle architectures.\n• Familiarity with CAN/CAN-FD, Automotive Ethernet, and vehicle data-acquisition workflows.\n• Experience with Proxmox or similar virtualization platforms for managing test VMs and lab infrastructure.\n• Experience with test observability (e.g., Grafana, Prometheus, ELK) and with automotive process standards such as ASPICE, ISO 26262, or ISO 21448 (SOTIF).\n• Experience with GNSS, dead reckoning, IMU/odometry, map matching, and positioning performance analysis.\n• Familiarity with GeoJSON, Shapefile, OpenStreetMap, PostGIS, QGIS, or equivalent tools.\n• Experience testing map update delivery, regional map packages, and cloud-connected navigation, traffic, or POI services.\nYou may not check every box, or your experience may look a little different from what we've outlined, but if you think you can bring value to Ford Motor Company, we encourage you to apply!\nAs an established global company, we offer the benefit of choice. You can choose what your Ford future will look like: will your story span the globe, or keep you close to home? Will your career be a deep dive into what you love, or a series of new teams and new skills? Will you be a leader, a changemaker, a technical expert, a culture builder…or all of the above? No matter what you choose, we offer a work life that works for you, including:\n• Immediate medical, dental, vision and prescription drug coverage\n• Flexible family care days, paid parental leave, new parent ramp-up programs, subsidized back-up child care and more\n• Family building benefits including adoption and surrogacy expense reimbursement, fertility treatments, and more\n• Vehicle discount program for employees and family members and management leases\n• Tuition assistance\n• Established and active employee resource groups\n• Paid time ",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-24T21:33:36.414Z",
+   "note": "does not fit your background: Automotive vehicle platform testing with SIL/HIL. (\"Design tests that run consistently acr"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Automotive vehicle platform testing with SIL/HIL. (\"Design tests that run consistently across SIL, bench/HIL, and vehicle environments\")",
+  "at": "2026-12-24T21:33:36.414Z",
+  "v": 2
+ }
+}
