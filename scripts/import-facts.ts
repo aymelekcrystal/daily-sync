@@ -62,7 +62,7 @@ export function toFacts(r: Raw): Facts {
   f.accessibility = yes("wcag");
   f.mobile = /İkisi/.test(s("mobile")) ? "both" : /iOS/.test(s("mobile")) ? "ios" : /Android/.test(s("mobile")) ? "android" : s("mobile") === "Hayır" ? "none" : undefined;
   const years: Record<string, number> = {};
-  for (const k of Object.keys(r).filter((k) => k.startsWith("y_"))) { const v = num(k); if (v !== undefined) years[k.slice(2)] = v; }
+  for (const k of Object.keys(r).filter((k) => k.startsWith("y_"))) { const v = num(k); if (v !== undefined) years[k === "y_auto" ? "automation" : k.slice(2)] = v; }
   if (Object.keys(years).length) f.years = years;
   return JSON.parse(JSON.stringify(f)) as Facts; // drops undefined
 }
