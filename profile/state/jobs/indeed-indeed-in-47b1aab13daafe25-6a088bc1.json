@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-47b1aab13daafe25",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "indeed:indeed:in-47b1aab13daafe25",
   "ats": "indeed",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-24T21:35:07.321Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-24T21:35:37.975Z"
   }
  ],
  "fit": {
@@ -84,5 +88,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798148137.512789"
  }
 }

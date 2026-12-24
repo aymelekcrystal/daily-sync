@@ -1,6 +1,6 @@
 {
  "id": "manatal:93V56X74",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "manatal:93V56X74",
   "ats": "manatal",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-24T21:35:07.321Z",
    "note": "21 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-24T21:35:41.061Z"
   }
  ],
  "fit": {
@@ -536,5 +540,9 @@
     "fillFailed": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798148140.045899"
  }
 }
