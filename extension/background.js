@@ -326,7 +326,8 @@ async function handle(msg, sender) {
   }
   if (msg.type === "auto:clicked" || msg.type === "auto:done") { await autoReport(msg, sender); return { ok: true }; }
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
-  if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); return { ok: true, data: r }; }
+  if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); if (msg.body && msg.body.sent) lineupSent(sender.tab && sender.tab.id, msg.body.job).catch(() => {}); return { ok: true, data: r }; }
+  if (msg.type === "lineup") return { ok: true, data: await lineup(msg.act) };
   if (msg.type === "claim") { const r = await claim(msg.id); if (r.granted) pressNote(msg.id).catch(() => {}); return { ok: true, data: r }; }
   // is this tab one the automatic sender opened? (the page asks: its own note does not survive a move to another site or frame)
   if (msg.type === "auto?") { const { autoTabs = {} } = await chrome.storage.local.get("autoTabs"); const t = sender.tab && autoTabs[sender.tab.id]; return { ok: true, data: t ? { probe: !!t.probe, clicked: !!t.clicked } : null }; }
@@ -365,3 +366,49 @@ async function fillTab(tabId) {
     await chrome.userScripts.execute({ target: { tabId }, js: [{ code: "window.__dsFillNow && window.__dsFillNow()" }], world: "USER_SCRIPT" }).catch(() => {});
   } else await chrome.tabs.sendMessage(tabId, { type: "fill-now" }).catch(() => {});
 }
+
+// ---- "One by one" (popup): the applications left to her open one after another in one visible tab, each already
+// filled, so only her part is left (a picture code, a robot check, a sign-in, a box nobody knows, her Submit press).
+// After a confirmed send the next one opens by itself; "Next" in the popup skips one.
+async function lineupList() {
+  const { needs = {}, lineupDone = {} } = await chrome.storage.local.get(["needs", "lineupDone"]);
+  let q = { jobs: [] };
+  try { q = await queue(false); } catch { /* list from "needs" only */ }
+  const byId = Object.fromEntries((q.jobs || []).map((j) => [j.id, j]));
+  // what was tried and needs her, least work first; then what was never tried and is left to her
+  const tried = Object.entries(needs).sort((a, b) => String(a[1].why).length - String(b[1].why).length).map(([id]) => id);
+  const rest = (q.jobs || []).filter((j) => j.manual && !needs[j.id]).map((j) => j.id);
+  return [...tried, ...rest].filter((id) => !lineupDone[id] && byId[id] && byId[id].go).map((id) => byId[id]);
+}
+async function lineupOpen(lu) {
+  const list = await lineupList();
+  const job = list[0];
+  if (!job) { await chrome.storage.local.set({ lineup: null }); return { left: 0 }; }
+  const { lineupDone = {} } = await chrome.storage.local.get("lineupDone");
+  lineupDone[job.id] = Date.now();
+  await chrome.storage.local.set({ lineupDone });
+  // Submit is pressed by the page code only where her answers fill every required box and it may send by itself
+  const send = !!(job.auto || job.full || job.chrome);
+  const url = job.go + (job.go.includes("#") ? "&" : "#") + (send ? "send=1" : "");
+  let tab = null;
+  if (lu && lu.tab) tab = await chrome.tabs.update(lu.tab, { url: url.replace(/[#&]$/, ""), active: true }).catch(() => null);
+  if (!tab) tab = await chrome.tabs.create({ url: url.replace(/[#&]$/, ""), active: true });
+  await chrome.storage.local.set({ lineup: { tab: tab.id, id: job.id, at: Date.now() } });
+  return { left: list.length - 1, company: job.company, title: job.title };
+}
+async function lineup(act) {
+  const { lineup: lu } = await chrome.storage.local.get("lineup");
+  if (act === "stop") { await chrome.storage.local.set({ lineup: null }); return { left: 0 }; }
+  if (act === "start") await chrome.storage.local.set({ lineupDone: {} });
+  if (act === "start" || act === "next") return lineupOpen(act === "next" ? lu : null);
+  return { on: !!lu, left: (await lineupList()).length, id: lu && lu.id };
+}
+async function lineupSent(tabId, job) {
+  const { lineup: lu } = await chrome.storage.local.get("lineup");
+  // only the one this tab is on, once (the thank-you page can report the same send again)
+  if (!lu || !tabId || lu.tab !== tabId || (job && lu.id !== job)) return;
+  await chrome.storage.local.set({ lineup: { ...lu, id: "" } });
+  await new Promise((r) => setTimeout(r, 4000)); // let her see "Sent"
+  await lineupOpen(lu);
+}
+chrome.tabs.onRemoved.addListener((tabId) => { chrome.storage.local.get("lineup").then(({ lineup: lu }) => { if (lu && lu.tab === tabId) chrome.storage.local.set({ lineup: null }); }); });

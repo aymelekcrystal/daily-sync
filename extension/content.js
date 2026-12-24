@@ -12,7 +12,7 @@
   // a button that only opens the form (Zoho Recruit)
   // wording that contains the confirmation words but says the opposite
   const REFUSED_RE = /(not|n't|could not|unable to|failed to|before (your|the) application (is|can be)) (be |been )?(successfully )?(submitted|received|sent|processed|complete)|couldn['’]t process your request/i;
-  const OPEN_RE = /^(i['’]m interested|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"
+  const OPEN_RE = /^(i['’]m interested|quick apply|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"; Paycom's "Quick Apply" (no account)
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
   // the button that only goes to the next page of a form with several pages (Workday, Oracle): it sends nothing
   const STEP_RE = /^\s*(next|continue|save (and|&) continue|next step|proceed)\s*$/i;

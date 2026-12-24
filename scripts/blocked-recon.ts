@@ -55,7 +55,7 @@ async function main(): Promise<void> {
   const urls = process.argv.slice(2);
   const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
   for (const arg of urls) {
-    const [url, ...needles] = arg.split("::");
+    const [url = "", ...needles] = arg.split("::");
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
     try {
@@ -79,9 +79,9 @@ async function main(): Promise<void> {
         const html = await page.evaluate((t) => {
           const hit = [...document.querySelectorAll("label, button, span, a, div")].find((e) => e.children.length < 4 && (e.textContent || "").trim().toLowerCase().startsWith(t.toLowerCase()));
           let b: Element | null | undefined = hit;
-          for (let i = 0; i < 4 && b?.parentElement; i++) b = b.parentElement;
+          for (let i = 0; i < 2 && b?.parentElement; i++) b = b.parentElement;
           return b ? b.outerHTML.replace(/\s+/g, " ").slice(0, 3000) : "(not found)";
-        }, n).catch((e: Error) => String(e.message));
+        }, n!).catch((e: Error) => String(e.message));
         console.log(`  -- html around "${n}":\n${html}`);
       }
     } catch (e) {

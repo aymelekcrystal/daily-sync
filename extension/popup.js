@@ -17,3 +17,16 @@ chrome.storage.local.get(["needs", "sweep"]).then(async ({ needs = {}, sweep }) 
     document.getElementById("sweep").textContent = `Trying every waiting application: ${done}${total ? " of " + total : ""} opened.`;
   }
 });
+
+// "One by one": what is left for her opens in one tab, already filled; after each send the next one opens
+const lu = (act) => chrome.runtime.sendMessage({ type: "lineup", act }).then((r) => (r && r.ok ? r.data : null)).catch(() => null);
+const luShow = (d, on) => {
+  document.getElementById("lunext").hidden = !on;
+  document.getElementById("lustop").hidden = !on;
+  document.getElementById("lustart").hidden = on;
+  document.getElementById("lutext").textContent = d ? (on ? `${d.left} more after this one` : d.left ? `${d.left} waiting for you` : "") : "";
+};
+document.getElementById("lustart").onclick = async () => { const d = await lu("start"); luShow(d, !!(d && d.company)); window.close(); };
+document.getElementById("lunext").onclick = async () => { const d = await lu("next"); luShow(d, !!(d && d.company)); window.close(); };
+document.getElementById("lustop").onclick = async () => { luShow(await lu("stop"), false); };
+lu("state").then((d) => luShow(d, !!(d && d.on)));
