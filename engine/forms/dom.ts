@@ -221,7 +221,9 @@ export function readInPage(): PageField[] {
   }
   for (const g of groups.values()) {
     const first = g[0]!;
-    if (!g.some(visible) && !g.some((x) => x.closest("label") && visible(x.closest("label")!))) continue;
+    // a box drawn by the site over a hidden input is still there when its label shows (wrapping it, or label[for]: Oracle)
+    const shownLabel = (x: HTMLInputElement) => { const l = x.closest("label") ?? (x.id ? document.querySelector(`label[for="${CSS.escape(x.id)}"]`) : null); return !!l && visible(l); };
+    if (!g.some(visible) && !g.some(shownLabel)) continue;
     const isRadio = first.type === "radio";
     if (!isRadio && g.length === 1) {
       const label = labelOf(first);

@@ -80,4 +80,19 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     await page.waitForFunction(() => (window as unknown as W).__wd.pages.includes("review"), undefined, { timeout: 90000 });
     await page.close();
   }, 150000);
+
+  it("Oracle: email and terms on the first page, NEXT, then the application is filled and sent (auto)", async () => {
+    // her fact sheet (on her computer only) says to tick terms / privacy consent boxes
+    const q = { ...queue, ctx: { ...queue.ctx, answers: { ...cfg.answers, facts: { ...(cfg.answers.facts ?? {}), attest: true } } }, jobs: [{ id: "oracle:acme:9", company: "Acme", title: "QA", url: "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/9", chrome: true, manual: "this site needs an account first", items: [] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(q));
+    await page.goto(fixture.replace("form-workday", "form-oracle") + "#ds=" + encodeURIComponent("oracle:acme:9") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 60000 });
+    const w = await page.evaluate(() => ({ or: (window as unknown as { __or: { pages: string[]; submitted: boolean } }).__or, msgs: (window as unknown as W).__msgs }));
+    expect(w.msgs.at(-1)).toMatchObject({ sent: true });
+    expect(w.or).toEqual({ pages: ["email", "form"], submitted: true });
+    await page.close();
+  }, 90000);
 });

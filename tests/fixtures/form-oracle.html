@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- A small stand-in for Oracle Recruiting's apply flow (structure as read from real pages, December 2026): an email
+     page with a terms box drawn over a hidden checkbox and NEXT, then the application with Submit. One document. -->
+<html><head><meta charset="utf-8"><title>Oracle test</title>
+<style>.cb input{position:absolute;opacity:0;width:0;height:0}.cb label{display:inline-block;padding-left:22px}</style></head>
+<body><main><section class="apply-flow__content" id="app"></section></main>
+<script>
+window.__or = { pages: [], submitted: false };
+const app = document.getElementById("app");
+function email() {
+  window.__or.pages.push("email");
+  app.innerHTML = `<form novalidate><h1>You don't need to have an account</h1><quick-email-verification-form>
+    <div class="input-row"><label class="input-row__label input-row__label--required" for="primary-email-1"><span>Email Address</span><span aria-hidden="true"></span></label>
+    <input id="primary-email-1" name="primary-email" type="email" aria-required="true"></div>
+    <input type="text" name="honeypot" style="position:absolute;left:-9999px">
+    <div class="cb"><input type="checkbox" id="legal-1" aria-required="true"><label for="legal-1">I agree with the terms and conditions, have read the privacy policy</label></div>
+    </quick-email-verification-form><button type="button" id="cancel">CANCEL</button> <button type="submit" id="next">NEXT</button></form>`;
+  app.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!document.getElementById("primary-email-1").value || !document.getElementById("legal-1").checked) return;
+    setTimeout(form, 500);
+  });
+}
+function form() {
+  window.__or.pages.push("form");
+  app.innerHTML = `<form novalidate><h2>Contact Information</h2>
+    <label for="fn">First Name *</label><input id="fn" aria-required="true"><label for="ln">Last Name *</label><input id="ln" aria-required="true">
+    <label for="ph">Phone Number *</label><input id="ph" type="tel" aria-required="true">
+    <button type="submit">Submit</button></form>`;
+  app.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (![...app.querySelectorAll("input")].every((i) => i.value)) return;
+    window.__or.submitted = true;
+    app.innerHTML = "<h2>Thank you for applying.</h2><p>We have received your application.</p>";
+  });
+}
+email();
+</script></body></html>

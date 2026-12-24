@@ -19,6 +19,8 @@
   // Workday: its own buttons and screens, by their stable data-automation-id names
   const WD = (id) => `[data-automation-id="${id}"]`;
   const WD_PROMPT = '[data-uxi-widget-type="selectinput"]';
+  // a page of an application with several pages, which may hold one box only (Workday's resume page, Oracle's email page)
+  const flowPage = () => !!document.querySelector(`${WD("applyFlowPage")}, quick-email-verification-form, .apply-flow__content`);
   const isWorkday = () => /myworkdayjobs\.com$|myworkdaysite\.com$/.test(location.hostname) || !!document.querySelector(`${WD("applyFlowPage")}, ${WD("adventureButton")}`);
   // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
   const NEVER = { test: (l) => (typeof self.__dsNeverLearn === "function" ? self.__dsNeverLearn(l) : /password|social security|\bssn\b|date of birth|passport|\bdate\b|salary|website|linkedin|github/i.test(l)) };
@@ -392,7 +394,7 @@
     let fields = [];
     for (let i = 0; i < 20; i++) {
       fields = self.__dsRead();
-      if (fields.length >= 2 || (fields.length && document.querySelector(WD("applyFlowPage"))) || (state.steps && submitButton())) break;
+      if (fields.length >= 2 || (fields.length && flowPage()) || (state.steps && submitButton())) break;
       // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
       if (i === 1 && state.job && isWorkday() && (await wdOpen())) continue;
       if (wdSignIn()) break;
@@ -414,9 +416,9 @@
       panel("This company's Workday site asks you to sign in once (<b>Sign in with Google</b> is quickest, or Create Account with your application email). After that I fill every page.");
       return autoDone(false, why("sign in once on this company's Workday site, then everything else is filled"));
     }
-    // a page with a single box is a real step on Workday ("Autofill with Resume": only the resume), and the last page
+    // a page with a single box is a real step (Workday's "Autofill with Resume", Oracle's email page), and the last page
     // of a form with several pages may have none (Review, with only Submit)
-    if (state.job && fields.length < 2 && ((fields.length && document.querySelector(WD("applyFlowPage"))) || (state.steps && submitButton()))) {
+    if (state.job && fields.length < 2 && ((fields.length && flowPage()) || (state.steps && submitButton()))) {
       while (fields.length < 2) fields.push({ key: "", label: "", type: "text", required: false, virtual: true });
     }
     if (fields.length < 2) {
