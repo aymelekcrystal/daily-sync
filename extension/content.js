@@ -177,7 +177,7 @@
     const [city, rest] = norm(want).split(/\s*,\s*/);
     if (!city || !rest) return undefined;
     const st = STATES[rest] || rest;
-    return options.find((o) => { const t = norm(o.t); return t.startsWith(city) && (t.includes(st) || new RegExp("\\b" + rest + "\\b").test(t)); });
+    return options.find((o) => { const t = norm(o.t); return t.startsWith(city) && (t.includes(st) || new RegExp("\\b" + rest.replace(/[^a-z0-9 ]/g, "") + "\\b").test(t)); });
   }
 
   // a list that is not a text box (react-widgets on Paylocity: <div role=combobox> showing "--"): what it shows is
@@ -200,17 +200,23 @@
     if (e.matches(WD_PROMPT)) return wdPrompt(e, v);
     if (plainList(e)) {
       if (plainValue(e)) return true; // never overwrite what is already there
+      const before = new Set(openOptions()); // another list's options still on the page are not this list's
       e.focus();
       press(e);
       for (let i = 0; i < 10; i++) {
         await sleep(250);
-        const hit = pick([...document.querySelectorAll(OPTION)].filter(visible).map((o) => ({ o, t: o.innerText })), v);
+        const hit = pick(openOptions().filter((o) => !before.has(o)).map((o) => ({ o, t: o.innerText })), v);
         if (hit) { press(hit.o); return true; }
       }
       press(e); // close it again
       return false;
     }
     const control = e.closest('[class*="control"]') || e.parentElement;
+    // never overwrite what is already chosen or typed (this runs again on every refill)
+    if (control && control.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]')) return true;
+    const ownList = e.getAttribute("role") === "combobox"; // a list of its own; otherwise a text box with suggestions
+    if (!ownList && (e.value || "").trim()) return true;
+    let offered = false;
     // a list left open by an earlier box (greenhouse 2026-12-24: the country list stayed open and every later list
     // then looked at its 244 countries and found no match): close it, and never count options that were there before
     let stale = openOptions();
@@ -224,6 +230,7 @@
     for (let i = 0; i < 12; i++) {
       await sleep(250);
       const opts = openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText }));
+      if (opts.length) offered = true;
       const hit = pick(opts, v) || (typed !== v ? pickPlace(opts, v) : undefined);
       if (hit) {
         hit.o.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
@@ -242,6 +249,8 @@
       }
     }
     e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    // a text box that only suggests, and suggested nothing: her text is the answer
+    if (!ownList && !offered) { setNative(e, v); e.blur(); return true; }
     setNative(e, ""); // what was typed to search must not stay in the box
     e.blur();
     return false;
@@ -370,7 +379,10 @@
     if (v == null || v === "") return false;
     if (f.optionKeys) {
       const opts = Object.entries(f.optionKeys).map(([t, k]) => ({ t, k }));
-      const want = String(v).split(/,\s*/);
+      // the whole answer first: an option text may itself hold commas ("Yes, I am authorized, no sponsorship needed"
+      // was cut up and its last piece ticked "No"). Several choices only for a tick list, never for a radio.
+      const whole = pick(opts, String(v));
+      const want = whole ? [String(v)] : f.type === "radio" ? [] : String(v).split(/,\s*/);
       let any = false;
       for (const w of want) {
         const o = pick(opts, w);
@@ -394,12 +406,17 @@
     // a box that wants a date ("MM/DD/YYYY") gets a date in that shape or nothing; a number box gets the number
     const ph = (e.getAttribute("placeholder") || "").trim();
     if (/^(mm|dd|yyyy)[\/\-. ]/i.test(ph)) {
-      const d = /^\d{4}-\d{2}-\d{2}/.test(text) ? new Date(text.slice(0, 10) + "T12:00:00") : /\d/.test(text) ? new Date(text) : null;
-      if (!d || isNaN(d.getTime())) return false;
-      const p2 = (n) => String(n).padStart(2, "0");
-      text = ph.toLowerCase().replace("yyyy", d.getFullYear()).replace("mm", p2(d.getMonth() + 1)).replace("dd", p2(d.getDate()));
+      const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
+      const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim());
+      const d = iso ? [iso[1], iso[2], iso[3]] : us ? [us[3], us[1].padStart(2, "0"), us[2].padStart(2, "0")] : null;
+      if (!d) return false; // words ("Within 2 weeks") do not go into a date box
+      text = ph.toLowerCase().replace("yyyy", d[0]).replace("mm", d[1]).replace("dd", d[2]);
     }
-    if (e.type === "number") { const m = /-?\d+(\.\d+)?/.exec(text.replace(/,/g, "")); if (!m) return false; text = m[0]; }
+    if (e.type === "number") {
+      const bare = /phone|mobile|\btel/i.test(f.label) ? text.replace(/\D/g, "") : text.replace(/[$,\s]/g, "");
+      if (!/^-?\d+(\.\d+)?$/.test(bare)) return false; // only a plain number, never a piece of a longer answer
+      text = bare;
+    }
     setNative(e, text);
     return (e.value || "").trim() !== "";
   }
@@ -488,7 +505,11 @@
     // emptied again, so wait until nothing on it has changed for a moment (at most 8 s), then read the form afresh.
     // "press Submit" reaches every frame of the page: only the application form itself may act on it, never a
     // newsletter or contact form that happens to sit in another frame
-    if (window.top !== window && state.autoSend && !fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label))) state.autoSend = false;
+    const hasForm = fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label));
+    if (window.top !== window && state.autoSend && !hasForm) state.autoSend = false;
+    // the same for a top page that only frames the application (its own search or contact form is not it)
+    const framed = window.top === window && !hasForm && [...document.querySelectorAll("iframe")].some((x) => { const r = x.getBoundingClientRect(); return r.width > 300 && r.height > 200 && !/recaptcha|hcaptcha|cloudflare|googletagmanager|doubleclick/i.test(x.src || ""); });
+    if (framed && (state.autoSend || isProbe())) { state.framed = true; state.autoSend = false; }
     if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (state.job && wdSignIn()) {
@@ -544,7 +565,7 @@
     // sent by her Chrome although the cloud never saw the form: only an application that asked who she is
     if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && (!state.seenApp() || NOT_APP_RE.test(pageIs()) || !finalPage())) { state.autoSend = false; if (isAuto()) return autoDone(false, why("this page may not be the application itself (no name and resume asked, no Submit button, or a talent community / job alert page): check it")); }
     if (state.autoSend && state.job) autoSubmit(empty);
-    else if (isProbe() && state.job) probeDone(empty);
+    else if (isProbe() && state.job && !state.framed) probeDone(empty);
     else { askDrafts(fields); guard(); }
   }
 

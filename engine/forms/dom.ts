@@ -150,9 +150,13 @@ export function readInPage(): PageField[] {
   // (audit 2026-12-24). New boxes get the next number of a page-wide counter.
   const tag = (el: Element) => {
     const had = el.getAttribute("data-aa-key");
-    if (had) return had;
-    const w = window as unknown as { __aaN?: number };
-    const k = `f${(w.__aaN = (w.__aaN ?? n) + 1) - 1}`;
+    // a copied row ("Add another") carries its original's key: only the first holder keeps it
+    if (had && document.querySelector(`[data-aa-key="${had}"]`) === el) return had;
+    // the counter sits on the page itself, so every reader of this page continues the same numbering
+    const root = document.documentElement;
+    const next = Number(root.getAttribute("data-aa-n") ?? n) || 0;
+    root.setAttribute("data-aa-n", String(next + 1));
+    const k = `f${next}`;
     el.setAttribute("data-aa-key", k);
     return k;
   };
@@ -183,7 +187,8 @@ export function readInPage(): PageField[] {
   }
   // custom radio / checkbox groups drawn without inputs (<div role="radiogroup"><div role="radio">): one question
   for (const c of Array.from(document.querySelectorAll<HTMLElement>('[role="radiogroup"], [role="group"]'))) {
-    if (c.closest("[data-aa-skip]") || c.querySelector("input, select, textarea") || !visible(c)) continue;
+    // only the innermost group is a question: a section that holds other groups, lists or boxes is not one
+    if (c.parentElement?.closest("[data-aa-skip]") || c.querySelector('input, select, textarea, [role="radiogroup"], [role="group"], [role="combobox"], [contenteditable]') || !visible(c)) continue;
     const opts = Array.from(c.querySelectorAll<HTMLElement>('[role="radio"], [role="checkbox"]')).filter((o) => txt(o));
     if (opts.length < 2) continue;
     c.setAttribute("data-aa-skip", "");
@@ -194,6 +199,18 @@ export function readInPage(): PageField[] {
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: radio ? "radio" : "multiselect", required: c.getAttribute("aria-required") === "true" || /[*✱]|\(required\)/i.test(label), options: Object.keys(optionKeys), optionKeys });
   }
   let solo = 0;
+  const holders = new Map<Element, string>();
+  const unnamed = (el: HTMLInputElement, t: string): string => {
+    let p = el.parentElement;
+    for (let i = 0; p && i < 5 && p.tagName !== "FORM" && p !== document.body; i++, p = p.parentElement) {
+      const same = Array.from(p.querySelectorAll<HTMLInputElement>(`input[type="${t}"]`)).filter((x) => !x.name && !x.id);
+      if (same.length < 2) continue;
+      if (p.querySelector(`input:not([type="${t}"]):not([type=hidden]), select, textarea`)) break;
+      if (!holders.has(p)) holders.set(p, `__grp${holders.size}`);
+      return holders.get(p)!;
+    }
+    return `__solo${solo++}`;
+  };
   const groups = new Map<string, HTMLInputElement[]>();
   // Workday: its lists are buttons that open a listbox, and "How did you hear about us?" is a search prompt
   const WD_LIST = 'button[aria-haspopup="listbox"]';
@@ -207,9 +224,9 @@ export function readInPage(): PageField[] {
     const t = (el.getAttribute("type") ?? "").toLowerCase();
     if (el.tagName === "INPUT" && ["hidden", "submit", "button", "image", "reset", "search"].includes(t)) continue;
     if (el.tagName === "INPUT" && (t === "radio" || t === "checkbox")) {
-      // boxes without name and id are not one question: each checkbox stands alone, radios go by their own group
-      const box = t === "radio" ? el.closest('fieldset, [role="radiogroup"]') : null;
-      const name = sharedQuestion(el) ?? (((el as HTMLInputElement).name || el.id) || (box ? `__box${Array.from(document.querySelectorAll('fieldset, [role="radiogroup"]')).indexOf(box)}` : `__solo${solo++}`));
+      // boxes without name and id: those that sit together (a holder with two or more of them and no other field)
+      // are one question; a lone checkbox stands alone
+      const name = sharedQuestion(el) ?? (((el as HTMLInputElement).name || el.id) || unnamed(el as HTMLInputElement, t));
       const g = groups.get(name) ?? [];
       g.push(el as HTMLInputElement);
       groups.set(name, g);
@@ -221,7 +238,7 @@ export function readInPage(): PageField[] {
     // the plain text box Workday keeps beside each list button is its helper, not a question
     if (el.tagName === "INPUT" && (el as HTMLInputElement).type === "text" && !el.id && !el.getAttribute("name") && el.previousElementSibling?.matches(WD_LIST)) continue;
     // <div role="combobox"><input></div> (ARIA 1.1, MUI, Downshift): the box inside is the one list, not two fields
-    const inner = el.tagName !== "INPUT" && el.getAttribute("role") === "combobox" ? Array.from(el.querySelectorAll<HTMLElement>("input:not([type=hidden])")).find(visible) : undefined;
+    const inner = el.tagName !== "INPUT" && el.getAttribute("role") === "combobox" ? Array.from(el.querySelectorAll<HTMLInputElement>("input")).find((x) => visible(x) && ["", "text", "search"].includes((x.getAttribute("type") ?? "").toLowerCase()) && x.getAttribute("aria-hidden") !== "true" && !(x.tabIndex === -1 && !x.getAttribute("role")) && !x.readOnly) : undefined;
     if (inner && !el.closest("lyte-dropdown") && !el.querySelector("lyte-dropdown")) continue;
     const wrapped = el.tagName === "INPUT" && !!el.parentElement?.closest("[role=combobox]") && !el.closest("lyte-dropdown");
     let label = labelOf(el);
@@ -340,9 +357,9 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       for (const o of vals) {
         const k = f.optionKeys[o];
         if (!k) return `option "${o}" not on the form`;
-        const isButton = await loc(k).evaluate((e) => e.tagName === "BUTTON");
+        const isButton = await loc(k).evaluate((e) => e.tagName !== "INPUT");
         if (isButton) {
-          if ((await loc(k).getAttribute("aria-pressed")) !== "true") await loc(k).click({ timeout: 5000 });
+          if ((await loc(k).getAttribute("aria-pressed")) !== "true" && (await loc(k).getAttribute("aria-checked")) !== "true") await loc(k).click({ timeout: 5000 });
         } else await loc(k).check({ force: true });
       }
       return null;
@@ -438,7 +455,7 @@ export async function emptyFields(page: Page, fields: PageField[]): Promise<stri
     spec.forEach(function (f) {
       var e = el(f.key);
       if (f.optionKeys.length) {
-        if (!f.optionKeys.some(function (k) { var x = el(k); return x && (x.checked || x.getAttribute("aria-pressed") === "true"); })) out.push(f.key);
+        if (!f.optionKeys.some(function (k) { var x = el(k); return x && (x.checked || x.getAttribute("aria-pressed") === "true" || x.getAttribute("aria-checked") === "true"); })) out.push(f.key);
         return;
       }
       if (!e) return;

@@ -243,6 +243,29 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 60000);
 
+  it("edge cases of the third audit: comma in an option, number boxes, a filled suggestion box, nested groups", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "x:9", company: "Acme", title: "QA", url: "https://example.com/e", items: [
+      { n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Work authorization", answer: "Yes, I am authorized to work in the US, no sponsorship needed" },
+      { n: 3, label: "Phone", answer: "(919) 555-0100" }, { n: 4, label: "Years of experience", answer: "8+ years" }, { n: 5, label: "City", answer: "Durham" },
+      { n: 6, label: "Veteran status", answer: "I am not a protected veteran" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-edge") + "#ds=" + encodeURIComponent("x:9"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
+    const w = await page.evaluate(() => ({
+      yes: (document.getElementById("wa1") as HTMLInputElement).checked, no: (document.getElementById("wa2") as HTMLInputElement).checked,
+      phone: (document.getElementById("ph") as HTMLInputElement).value, years: (document.getElementById("yr") as HTMLInputElement).value,
+      city: (document.getElementById("ct") as HTMLInputElement).value,
+      vet: [document.getElementById("v1")!.getAttribute("aria-checked"), document.getElementById("v2")!.getAttribute("aria-checked")],
+      left: (JSON.parse(document.documentElement.getAttribute("data-ds-left")!) as { l: string }[]).map((x) => x.l),
+    }));
+    // "8+ years" is not a plain number: the box stays empty and is reported, never "8" from a longer answer
+    expect(w).toEqual({ yes: true, no: false, phone: "9195550100", years: "", city: "Raleigh", vet: ["false", "true"], left: ["Years of experience"] });
+    await page.close();
+  }, 60000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };

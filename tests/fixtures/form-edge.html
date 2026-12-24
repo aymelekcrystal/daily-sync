@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- edge cases from the third audit (2026-12-24) -->
+<html><body>
+<form>
+  <div class="field"><label for="fn">First Name</label><input id="fn" required></div>
+  <fieldset><legend>Work authorization *</legend>
+    <label><input type="radio" name="wa" id="wa1"> Yes, I am authorized to work in the US, no sponsorship needed</label>
+    <label><input type="radio" name="wa" id="wa2"> No, I am not authorized</label>
+  </fieldset>
+  <div class="field"><label for="ph">Phone</label><input id="ph" type="number" required></div>
+  <div class="field"><label for="yr">Years of experience</label><input id="yr" type="number" required></div>
+  <div class="field"><label id="cl">City</label><div role="combobox" aria-labelledby="cl"><input id="ct" aria-autocomplete="list" value="Raleigh"></div></div>
+  <div role="group" aria-label="Self identification">
+    <div role="radiogroup" aria-label="Veteran status" aria-required="true"><div role="radio" id="v1" aria-checked="false" onclick="this.setAttribute('aria-checked','true')">I am a veteran</div><div role="radio" id="v2" aria-checked="false" onclick="this.setAttribute('aria-checked','true')">I am not a protected veteran</div></div>
+  </div>
+  <button type="submit">Submit</button>
+</form>
+</body></html>
