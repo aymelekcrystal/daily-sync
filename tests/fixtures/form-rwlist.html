@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Paylocity's list (react-widgets): a div that shows "--" and opens its options on a click -->
+<html><body>
+<form>
+  <div class="form-group"><label for="fn">First Name</label><input id="fn" name="fn" required></div>
+  <div class="form-group"><label for="em">Email</label><input id="em" name="em" required></div>
+  <div class="form-group form-required"><label id="l1">May we text you?</label>
+    <div><div id="sms" role="combobox" aria-labelledby="l1" aria-required="true" tabindex="0" class="rw-dropdownlist rw-widget"><div class="rw-input">--</div></div></div>
+  </div>
+  <button type="submit">Submit</button>
+</form>
+<script>
+  const box = document.getElementById("sms");
+  box.addEventListener("click", () => {
+    if (document.getElementById("pop")) { document.getElementById("pop").remove(); return; }
+    const ul = document.createElement("ul"); ul.id = "pop";
+    for (const t of ["Yes", "No"]) { const li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = t; li.addEventListener("click", (ev) => { ev.stopPropagation(); box.querySelector(".rw-input").textContent = t; ul.remove(); }); ul.appendChild(li); }
+    document.body.appendChild(ul);
+  });
+</script>
+</body></html>

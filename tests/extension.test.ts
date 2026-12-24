@@ -206,6 +206,19 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 50000);
 
+  it("a list that opens on a click and shows its value as text is filled and read (Paylocity, 2026-12-24)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "paylocity:9", company: "Acme", title: "QA", url: "https://example.com/p", items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "May we text you?", answer: "No" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-rwlist") + "#ds=" + encodeURIComponent("paylocity:9"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 20000 });
+    const w = await page.evaluate(() => ({ shown: document.querySelector("#sms .rw-input")!.textContent, left: (JSON.parse(document.documentElement.getAttribute("data-ds-left")!) as { l: string }[]).map((x) => x.l) }));
+    expect(w).toEqual({ shown: "No", left: ["Email"] });
+    await page.close();
+  }, 30000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };

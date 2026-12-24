@@ -10,7 +10,7 @@
   const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
   // a button that only opens the form (Zoho Recruit)
-  const OPEN_RE = /^i['’]m interested$/i;
+  const OPEN_RE = /^(i['’]m interested|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
   // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
   const NEVER = { test: (l) => (typeof self.__dsNeverLearn === "function" ? self.__dsNeverLearn(l) : /password|social security|\bssn\b|date of birth|passport|\bdate\b|salary|website|linkedin|github/i.test(l)) };
@@ -120,7 +120,28 @@
     return options.find((o) => norm(o.t) === w) || options.find((o) => norm(o.t).startsWith(w)) || options.find((o) => w && norm(o.t).includes(w)) || options.find((o) => /^yes|^no/.test(w) && norm(o.t).startsWith(w.slice(0, 2) === "ye" ? "yes" : "no"));
   }
 
+  // a list that is not a text box (react-widgets on Paylocity: <div role=combobox> showing "--"): what it shows is
+  // its value, and it opens on a click
+  const plainList = (e) => !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
+  const press = (x) => { for (const t of ["mousedown", "mouseup", "click"]) x.dispatchEvent(new MouseEvent(t, { bubbles: true })); };
+  function plainValue(e) {
+    const t = (e.innerText || "").replace(/\s+/g, " ").trim();
+    return /^(-+|select( an?)?( option| one)?\.*|choose( an?)?( option| one)?\.*|please select.*|none)?$/i.test(t) ? "" : t;
+  }
+
   async function fillCombo(e, v) {
+    if (plainList(e)) {
+      if (plainValue(e)) return true; // never overwrite what is already there
+      e.focus();
+      press(e);
+      for (let i = 0; i < 10; i++) {
+        await sleep(250);
+        const hit = pick([...document.querySelectorAll(OPTION)].filter(visible).map((o) => ({ o, t: o.innerText })), v);
+        if (hit) { press(hit.o); return true; }
+      }
+      press(e); // close it again
+      return false;
+    }
     const control = e.closest('[class*="control"]') || e.parentElement;
     e.focus();
     if (control) control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
@@ -215,6 +236,7 @@
     // that list is not a question of its own
     if (f.combobox && (state.fields || []).some((x) => x !== f && !x.combobox && !x.optionKeys && x.type !== "file" && key(x.label) === key(f.label))) return false;
     if (f.combobox && lyte(e)) return !lyteValue(e);
+    if (f.combobox && plainList(e)) return !plainValue(e);
     if (f.combobox) {
       const box = e.closest('[class*="control"]') || e.parentElement;
       const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
@@ -230,6 +252,7 @@
     if (f.optionKeys) return Object.entries(f.optionKeys).filter(([, k]) => on(el(k))).map(([t]) => t).join(", ");
     if (!e || f.type === "file") return "";
     if (f.combobox && lyte(e)) return lyteValue(e);
+    if (f.combobox && plainList(e)) return plainValue(e);
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
     if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return o && !/^(select|choose|please|--)/i.test(o.text.trim()) ? o.text.trim() : ""; }
     if (f.type === "checkbox") return "";
@@ -248,6 +271,9 @@
       }
       await sleep(1000);
     }
+    // her ask (2026-12-24): let the whole page load first. Boxes filled while the page is still building itself are
+    // emptied again, so wait until nothing on it has changed for a moment (at most 8 s), then read the form afresh.
+    if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (fields.length < 2) {
       if (window.top !== window) return;
@@ -281,6 +307,17 @@
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
     else { askDrafts(fields); guard(); }
+  }
+
+  function settle(quiet = 1200, max = 8000) {
+    return new Promise((done) => {
+      let t = null;
+      const end = () => { obs.disconnect(); clearTimeout(t); clearTimeout(cap); done(); };
+      const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(end, quiet); });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      t = setTimeout(end, quiet);
+      const cap = setTimeout(end, max);
+    });
   }
 
   const kindOf = (f) => (f.optionKeys ? "options" : f.combobox ? "list" : f.type || "text");
