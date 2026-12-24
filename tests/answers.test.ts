@@ -195,3 +195,24 @@ describe("a date in three boxes", () => {
     expect(answerFor(q("Are you 18 years or older?", { type: "select", options: ["Yes", "No"] }), ctx())).toMatchObject({ kind: "value", value: "Yes" });
   });
 });
+
+describe("audit of 2026-12-24: wordings that were answered the wrong way round", () => {
+  const yn = (label: string) => val(answerFor(q(label, { type: "select", options: ["Yes", "No"] }), ctx()));
+  it("work authorization without sponsorship, restrictions", () => {
+    expect(yn("Are you legally authorized to work in the United States without sponsorship?")).toBe("Yes");
+    expect(yn("Can you work in the US without visa sponsorship?")).toBe("Yes");
+    expect(yn("Do you have any restrictions on your right to work in the US?")).toBe("No");
+  });
+  it("other citizenships are hers to answer; non-US citizen is no", () => {
+    expect(answerFor(q("Are you a Canadian citizen?", { type: "select", options: ["Yes", "No"] }), ctx()).kind).toBe("ask");
+    expect(answerFor(q("Do you have dual citizenship?", { type: "select", options: ["Yes", "No"] }), ctx()).kind).toBe("ask");
+    expect(yn("Are you a non-US citizen?")).toBe("No");
+    expect(yn("Are you a U.S. citizen?")).toBe("Yes");
+  });
+  it("essential functions, pronouns, phone country code", () => {
+    expect(yn("Can you perform the essential functions of this job with or without reasonable accommodation?")).toBe("Yes");
+    expect(answerFor(q("What are your gender pronouns?", { type: "select", options: ["She/Her", "He/Him"] }), ctx()).kind).not.toBe("value");
+    expect(val(answerFor(q("Phone country code", { type: "select", options: ["United States (+1)", "Canada (+1)"] }), ctx()))).toBe("United States (+1)");
+    expect(val(answerFor(q("Phone Country Code"), ctx()))).toBe("+1");
+  });
+});
