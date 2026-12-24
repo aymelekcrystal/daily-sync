@@ -10,7 +10,7 @@
   const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
   // a button that only opens the form (Zoho Recruit)
-  const OPEN_RE = /^i['’]m interested$/i;
+  const OPEN_RE = /^(i['’]m interested|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
   // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
   const NEVER = { test: (l) => (typeof self.__dsNeverLearn === "function" ? self.__dsNeverLearn(l) : /password|social security|\bssn\b|date of birth|passport|\bdate\b|salary|website|linkedin|github/i.test(l)) };
@@ -271,6 +271,9 @@
       }
       await sleep(1000);
     }
+    // her ask (2026-12-24): let the whole page load first. Boxes filled while the page is still building itself are
+    // emptied again, so wait until nothing on it has changed for a moment (at most 8 s), then read the form afresh.
+    if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (fields.length < 2) {
       if (window.top !== window) return;
@@ -304,6 +307,17 @@
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
     else { askDrafts(fields); guard(); }
+  }
+
+  function settle(quiet = 1200, max = 8000) {
+    return new Promise((done) => {
+      let t = null;
+      const end = () => { obs.disconnect(); clearTimeout(t); clearTimeout(cap); done(); };
+      const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(end, quiet); });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      t = setTimeout(end, quiet);
+      const cap = setTimeout(end, max);
+    });
   }
 
   const kindOf = (f) => (f.optionKeys ? "options" : f.combobox ? "list" : f.type || "text");
