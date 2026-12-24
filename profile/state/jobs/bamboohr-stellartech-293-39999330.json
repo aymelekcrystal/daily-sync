@@ -270,6 +270,14 @@
     "required": false,
     "answer": "(919) 635-5077",
     "standard": false
+   },
+   {
+    "n": 11,
+    "label": "Could you please clarify whether you have hands-on commercial experience in building test automation frameworks from scratch? This is one of the key requirements for this position, and it would be difficult for us to move forward without this experience.",
+    "type": "textarea",
+    "required": false,
+    "answer": "Yes, I have hands-on commercial experience building automation frameworks. At Teladoc I architect and maintain a TypeScript and Playwright UI framework using Page Object Model, with the code and branching managed in GitHub and the suites running in Jenkins CI/CD. At Pendo I implemented a Selenium framework for high-risk workflows and organized reusable components, and at Affirm I built my first UI automation with Java, Selenium, Page Object Model and Cucumber by converting stable manual scenarios into reusable tests. I also use AI powered self-healing and flaky test analysis in my current work, so the idea of building the quality layer of your AI development toolkit, with agents that write tests from specifications, is what draws me to StellarTech. I should be open that my framework work has been in web and API testing rather than mobile, but building and owning frameworks is something I have done in several roles.",
+    "drafted": true
    }
   ]
  },
