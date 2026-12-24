@@ -193,6 +193,14 @@
     "label": "Resume",
     "required": false,
     "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 7,
+    "label": "Summary",
+    "type": "textarea",
+    "required": false,
+    "answer": "I am a QA automation engineer with over seven years of experience, and the API and database work in this role is something I have done throughout my career. I have validated REST endpoints with Postman, REST Assured and Karate, checking status codes, payload content and service behavior. I started at Affirm querying Oracle SQL data to reconcile backend records with application behavior, and I later used JDBC in Java and Cucumber work at Allstate. I write defect reports with reproduction steps, evidence and severity, and I keep test reporting accurate while working closely with developers and product owners. Ace IT Careers' focus on testing integrations and data accuracy across backend systems matches the work I enjoy most, and I would be glad to bring that experience to your Quality Engineering team.",
+    "drafted": true
    }
   ]
  },
