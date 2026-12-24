@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:22:21.681Z",
+ "updated": "2026-12-24T21:29:05.698Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -2390,61 +2390,6 @@
    "resume": "profile/state/pdf/workable_ace-it-careers-1_4C99CCF22C/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://apply.workable.com/ace-it-careers-1/j/4C99CCF22C/apply/#ds=workable%3Aace-it-careers-1%3A4C99CCF22C",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "Address",
-     "type": "text",
-     "required": false,
-     "answer": "Old Coach Road"
-    },
-    {
-     "n": 6,
-     "label": "Resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
-   "id": "workable:ace-it-careers-1:8793050CEB",
-   "state": "posted",
-   "company": "Ace IT Careers",
-   "title": "Associate QA Tester",
-   "url": "https://apply.workable.com/ace-it-careers-1/j/8793050CEB/apply/",
-   "salary": "$64,000 – $76,000",
-   "resume": "profile/state/pdf/workable_ace-it-careers-1_8793050CEB/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "go": "https://apply.workable.com/ace-it-careers-1/j/8793050CEB/apply/#ds=workable%3Aace-it-careers-1%3A8793050CEB",
    "items": [
     {
      "n": 1,
@@ -7180,88 +7125,6 @@
      "type": "radio",
      "required": true,
      "answer": "No"
-    }
-   ]
-  },
-  {
-   "id": "manatal:L5WXYR5R",
-   "state": "posted",
-   "company": "Rapinno Tech Inc",
-   "title": "SDET Level 3",
-   "url": "https://www.careers-page.com/rapinno-tech-inc/job/L5WXYR5R/apply",
-   "salary": "",
-   "resume": "profile/state/pdf/manatal_L5WXYR5R/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://www.careers-page.com/rapinno-tech-inc/job/L5WXYR5R/apply#ds=manatal%3AL5WXYR5R",
-   "items": [
-    {
-     "n": 1,
-     "label": "Full Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 2,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 3,
-     "label": "Phone",
-     "type": "text",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 4,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    }
-   ]
-  },
-  {
-   "id": "manatal:LRVV4RRR",
-   "state": "posted",
-   "company": "Thehivecareers",
-   "title": "Automation Tester",
-   "url": "https://www.careers-page.com/thehivecareers/job/LRVV4RRR/apply",
-   "salary": "",
-   "resume": "profile/state/pdf/manatal_LRVV4RRR/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
-   "go": "https://www.careers-page.com/thehivecareers/job/LRVV4RRR/apply#ds=manatal%3ALRVV4RRR",
-   "items": [
-    {
-     "n": 1,
-     "label": "Full Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 2,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 3,
-     "label": "Phone",
-     "type": "text",
-     "required": true,
-     "answer": "(919) 635-5077"
-    },
-    {
-     "n": 4,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
     }
    ]
   },
@@ -14722,7 +14585,8 @@
   "gender": "Female",
   "are you hispanic latino": "No",
   "are you authorized to work in us or canada": "YES",
-  "will you require tiger analytics to sponsor you for work authorization now or in the future": "NO"
+  "will you require tiger analytics to sponsor you for work authorization now or in the future": "NO",
+  "current company": "Teladoc"
  },
  "ctx": {
   "profile": {
@@ -14815,8 +14679,10 @@
     "are you hispanic latino": "No",
     "phone number": "9196355077",
     "are you authorized to work in us or canada": "YES",
-    "will you require tiger analytics to sponsor you for work authorization now or in the future": "NO"
-   }
+    "will you require tiger analytics to sponsor you for work authorization now or in the future": "NO",
+    "current company": "Teladoc"
+   },
+   "factMap": {}
   }
  }
 }
