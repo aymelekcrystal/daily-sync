@@ -26,10 +26,11 @@ function form() {
   app.innerHTML = `<form novalidate><h2>Contact Information</h2>
     <label for="fn">First Name *</label><input id="fn" aria-required="true"><label for="ln">Last Name *</label><input id="ln" aria-required="true">
     <label for="ph">Phone Number *</label><input id="ph" type="tel" aria-required="true">
+    <label for="cv">Resume</label><input id="cv" type="file">
     <button type="submit">Submit</button></form>`;
   app.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
-    if (![...app.querySelectorAll("input")].every((i) => i.value)) return;
+    if (![...app.querySelectorAll("input:not([type=file])")].every((i) => i.value) || !document.getElementById("cv").files.length) return;
     window.__or.submitted = true;
     app.innerHTML = "<h2>Thank you for applying.</h2><p>We have received your application.</p>";
   });

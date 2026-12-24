@@ -83,7 +83,7 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
 
   it("Oracle: email and terms on the first page, NEXT, then the application is filled and sent (auto)", async () => {
     // her fact sheet (on her computer only) says to tick terms / privacy consent boxes
-    const q = { ...queue, ctx: { ...queue.ctx, answers: { ...cfg.answers, facts: { ...(cfg.answers.facts ?? {}), attest: true } } }, jobs: [{ id: "oracle:acme:9", company: "Acme", title: "QA", url: "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/9", chrome: true, manual: "this site needs an account first", items: [] }] };
+    const q = { ...queue, ctx: { ...queue.ctx, answers: { ...cfg.answers, facts: { ...(cfg.answers.facts ?? {}), attest: true } } }, jobs: [{ id: "oracle:acme:9", company: "Acme", title: "QA", url: "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/9", resume: "profile/state/pdf/x/Crystal_Aymelek_Resume.pdf", chrome: true, manual: "this site needs an account first", items: [] }] };
     const page = await browser.newPage();
     await page.addInitScript(stub(q));
     await page.goto(fixture.replace("form-workday", "form-oracle") + "#ds=" + encodeURIComponent("oracle:acme:9") + "&send=1&auto=1");
@@ -96,9 +96,10 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     await page.close();
   }, 90000);
 
-  it("her Chrome never sends a page left to her that never asked her name (talent community), nor past a robot-check box", async () => {
-    const q = { ...queue, jobs: [{ id: "x:acme:1", company: "Acme", title: "QA", url: "https://x.com/1", chrome: true, manual: "the form did not open by itself", items: [] }] };
+  it("her Chrome never sends a talent-community page (name but no resume), nor past a robot-check box", async () => {
     for (const search of ["", "?robot=1"]) {
+      // the robot-check case is a job allowed to go out by itself anyway: only the check may stop it
+      const q = { ...queue, jobs: [{ id: "x:acme:1", company: "Acme", title: "QA", url: "https://x.com/1", ...(search ? { full: true } : { chrome: true, manual: "the form did not open by itself" }), items: [] }] };
       const page = await browser.newPage();
       await page.addInitScript(stub(q));
       await page.goto(fixture.replace("form-workday", "form-talent") + search + "#ds=" + encodeURIComponent("x:acme:1") + "&send=1&auto=1");
@@ -107,7 +108,20 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
       await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });
       const w = await page.evaluate(() => ({ clicks: (window as unknown as { __clicks: number }).__clicks, msgs: (window as unknown as W).__msgs }));
       expect(w.clicks).toBe(0);
-      expect(w.msgs.at(-1)!.why).toMatch(search ? /robot check/ : /never asked her name/);
+      expect(w.msgs.at(-1)!.why).toMatch(search ? /robot check/ : /may not be the application/);
+      await page.close();
+    }
+  }, 90000);
+
+  it("a robot box that is already passed, or the invisible kind, does not stop a send that may go out", async () => {
+    for (const search of ["?robot=solved", "?robot=invisible"]) {
+      const q = { ...queue, jobs: [{ id: "x:acme:2", company: "Acme", title: "QA", url: "https://x.com/2", full: true, items: [] }] };
+      const page = await browser.newPage();
+      await page.addInitScript(stub(q));
+      await page.goto(fixture.replace("form-workday", "form-talent") + search + "#ds=" + encodeURIComponent("x:acme:2") + "&send=1&auto=1");
+      await page.addScriptTag({ content: ext("read.js") });
+      await page.addScriptTag({ content: ext("content.js") });
+      await page.waitForFunction(() => (window as unknown as { __clicks: number }).__clicks > 0, undefined, { timeout: 40000 });
       await page.close();
     }
   }, 90000);

@@ -2,17 +2,22 @@
 <!-- a "join our talent community" page: email and interests, no name; and a page with a robot-check box -->
 <html><head><meta charset="utf-8"></head><body>
 <form id="f"><h2>Join our talent community</h2>
+<label for="nm">First Name *</label><input id="nm" required>
 <label for="em">Email *</label><input id="em" type="email" required>
 <label for="ph">Phone *</label><input id="ph" type="tel" required>
 <button type="submit">Submit</button></form>
 <script>
 window.__clicks = 0;
 document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); window.__clicks++; });
-if (/robot=1/.test(location.search)) {
-  const l = document.createElement("label"); l.htmlFor = "fn"; l.textContent = "First Name *"; const i = document.createElement("input"); i.id = "fn"; i.required = true;
-  document.getElementById("f").prepend(l, i);
-  const fr = document.createElement("iframe"); fr.src = "about:blank#https://www.google.com/recaptcha/api2/anchor?k=x&size=normal"; fr.width = "304"; fr.height = "78";
-  Object.defineProperty(fr, "src", { get: () => "https://www.google.com/recaptcha/api2/anchor?ar=1&k=x&size=normal" });
+// robot=1: an unticked "I'm not a robot" box; robot=solved: the same box, already passed; robot=invisible: the kind
+// that shows nothing (size=invisible)
+const robot = (/robot=(\w+)/.exec(location.search) || [])[1];
+if (robot) {
+  const fr = document.createElement("iframe"); fr.width = "304"; fr.height = "78";
+  const size = robot === "invisible" ? "invisible" : "normal";
+  Object.defineProperty(fr, "src", { get: () => "https://www.google.com/recaptcha/api2/anchor?ar=1&k=x&size=" + size });
   document.getElementById("f").appendChild(fr);
+  const t = document.createElement("textarea"); t.name = "g-recaptcha-response"; t.style.display = "none"; t.value = robot === "solved" ? "token" : "";
+  document.getElementById("f").appendChild(t);
 }
 </script></body></html>

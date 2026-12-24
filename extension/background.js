@@ -394,7 +394,12 @@ async function lineupOpen(lu) {
   const send = !!(job.auto || job.full || job.chrome);
   const url = job.go + (job.go.includes("#") ? "&" : "#") + (send ? "send=1" : "");
   let tab = null;
-  if (lu && lu.tab) tab = await chrome.tabs.update(lu.tab, { url: url.replace(/[#&]$/, ""), active: true }).catch(() => null);
+  if (lu && lu.tab) {
+    const before = await Promise.resolve().then(() => chrome.tabs.get(lu.tab)).catch(() => null);
+    tab = await chrome.tabs.update(lu.tab, { url: url.replace(/[#&]$/, ""), active: true }).catch(() => null);
+    // only the part after # differs: the page would not load again and would keep the last job
+    if (tab && before && before.url && before.url.split("#")[0] === url.split("#")[0]) await Promise.resolve().then(() => chrome.tabs.reload(lu.tab)).catch(() => {});
+  }
   if (!tab) tab = await chrome.tabs.create({ url: url.replace(/[#&]$/, ""), active: true });
   await chrome.storage.local.set({ lineup: { tab: tab.id, id: job.id, at: Date.now() } });
   return { left: list.length - 1, company: job.company, title: job.title };
@@ -402,14 +407,15 @@ async function lineupOpen(lu) {
 async function lineup(act) {
   const { lineup: lu } = await chrome.storage.local.get("lineup");
   if (act === "stop") { await chrome.storage.local.set({ lineup: null }); return { left: 0 }; }
-  if (act === "start") await chrome.storage.local.set({ lineupDone: {} });
-  if (act === "start" || act === "next") return lineupOpen(act === "next" ? lu : null);
+  if (act === "start" && !lu) await chrome.storage.local.set({ lineupDone: {} });
+  // a second "One by one" while one runs goes on in the same tab
+  if (act === "start" || act === "next") return lineupOpen(lu || null);
   return { on: !!lu, left: (await lineupList()).length, id: lu && lu.id };
 }
 async function lineupSent(tabId, job) {
   const { lineup: lu } = await chrome.storage.local.get("lineup");
   // only the one this tab is on, once (the thank-you page can report the same send again)
-  if (!lu || !tabId || lu.tab !== tabId || (job && lu.id !== job)) return;
+  if (!lu || !tabId || lu.tab !== tabId || !job || lu.id !== job) return;
   await chrome.storage.local.set({ lineup: { ...lu, id: "" } });
   await new Promise((r) => setTimeout(r, 4000)); // let her see "Sent"
   // she pressed Next in the meantime: that one is open now, leave it

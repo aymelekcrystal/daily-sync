@@ -15,7 +15,7 @@
   const OPEN_RE = /^(i['’]m interested|quick apply|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"; Paycom's "Quick Apply" (no account)
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
   // the button that only goes to the next page of a form with several pages (Workday, Oracle): it sends nothing
-  const STEP_RE = /^\s*(next|continue|save (and|&) continue|next step|proceed)\s*$/i;
+  const STEP_RE = /^\s*(next|continue|save (and|&) continue|next step)\s*$/i;
   // Workday: its own buttons and screens, by their stable data-automation-id names
   const WD = (id) => `[data-automation-id="${id}"]`;
   const WD_PROMPT = '[data-uxi-widget-type="selectinput"]';
@@ -238,7 +238,10 @@
   // which page of the form is showing: Workday's progress bar, else the address and the first box this code read
   const stepMark = () => (document.querySelector(WD("progressBarActiveStep"))?.innerText || "") + "|" + location.pathname;
   // her name was asked on an earlier page of this application (also before a page load: sign-in, next step)
-  const nameAsked = () => { try { return !!state.job && sessionStorage.getItem("ds-name") === state.job.id; } catch { return false; } };
+  // pages that collect a profile but are no application for this posting
+  const NOT_APP_RE = /talent (community|network|pool)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|no longer (accepting|available)/i;
+  // the last page of a form with several pages: a button that says Submit (not any submit-type button), page settled
+  const finalPage = () => { const b = submitButton(); return !!b && SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()); };
   // compared with the page this code filled last (stepAt is set after every fill), never with an older one
   function stepMoved() {
     const first = state.fields[0] && el(state.fields[0].key);
@@ -253,6 +256,7 @@
     tap(btn);
     for (let i = 0; i < 40; i++) { await sleep(500); if (stepMoved()) break; }
     if (!stepMoved()) return false;
+    await settle();
     state.settled = false;
     state.tried = {};
     return true;
@@ -397,7 +401,7 @@
     let fields = [];
     for (let i = 0; i < 20; i++) {
       fields = self.__dsRead();
-      if (fields.length >= 2 || (fields.length && flowPage()) || (state.steps && submitButton())) break;
+      if (fields.length >= 2 || (fields.length && flowPage()) || (state.steps && finalPage())) break;
       // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
       if (i === 1 && state.job && isWorkday() && (await wdOpen())) continue;
       if (wdSignIn()) break;
@@ -421,7 +425,7 @@
     }
     // a page with a single box is a real step (Workday's "Autofill with Resume", Oracle's email page), and the last page
     // of a form with several pages may have none (Review, with only Submit)
-    if (state.job && fields.length < 2 && ((fields.length && flowPage()) || (state.steps && submitButton()))) {
+    if (state.job && fields.length < 2 && ((fields.length && flowPage()) || (state.steps && finalPage()))) {
       while (fields.length < 2) fields.push({ key: "", label: "", type: "text", required: false, virtual: true });
     }
     if (fields.length < 2) {
@@ -435,7 +439,13 @@
     state.fields = fields;
     state.stepAt = stepMark();
     // her name was asked on some page of this application (a talent-community or newsletter form never asks it)
-    if (fields.some((f) => /\b(first|full|legal|last|given|family)?\s*name\b/i.test(f.label) && !/company|employer|school|reference|referr/i.test(f.label))) { state.sawName = true; try { sessionStorage.setItem("ds-name", state.job ? state.job.id : ""); } catch { /* private mode */ } }
+    // what this application asked on some page: her name and her resume (a talent-community, newsletter or job-alert
+    // page may ask the name too, but never as an application with a resume); kept for later pages of the same job
+    const seen = (k) => { try { const v = JSON.parse(sessionStorage.getItem("ds-seen") || "{}"); return v.job === (state.job && state.job.id) && !!v[k]; } catch { return false; } };
+    const see = (k) => { try { const v = JSON.parse(sessionStorage.getItem("ds-seen") || "{}"); const n = v.job === (state.job && state.job.id) ? v : { job: state.job && state.job.id }; n[k] = 1; sessionStorage.setItem("ds-seen", JSON.stringify(n)); } catch { /* private mode */ } };
+    if (fields.some((f) => /\b(first|full|legal|last|given|family)?\s*name\b/i.test(f.label) && !/company|employer|school|reference|referr/i.test(f.label))) see("name");
+    if (fields.some((f) => f.type === "file")) see("resume");
+    state.seenApp = () => seen("name") && seen("resume");
     let done = 0;
     for (const f of fields) {
       try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
@@ -469,7 +479,7 @@
     watchNew();
     watchTyping();
     // sent by her Chrome although the cloud never saw the form: only an application that asked who she is
-    if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && !state.sawName && !nameAsked()) { state.autoSend = false; if (isAuto()) return autoDone(false, why("the page never asked her name, so it may not be the application: check it")); }
+    if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && (!state.seenApp() || NOT_APP_RE.test(document.body.innerText || ""))) { state.autoSend = false; if (isAuto()) return autoDone(false, why("this page may not be the application itself (no name and resume asked, or a talent community / job alert page): check it")); }
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
     else { askDrafts(fields); guard(); }
@@ -782,11 +792,21 @@
 
   function robotCheck() {
     const shown = (f) => { const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== "hidden" && r.width > 100 && r.height > 40; };
-    // the picture challenge, and the boxes a person must tick ("I'm not a robot", Cloudflare Turnstile, hCaptcha);
-    // the invisible kind (size=invisible) shows nothing and asks nothing
-    return [...document.querySelectorAll("iframe")].some((f) => shown(f) && (/recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(f.src || "") && f.getBoundingClientRect().height > 100
-      || (/recaptcha\/(api2|enterprise)\/anchor/.test(f.src || "") && !/size=invisible/.test(f.src || "")) || /challenges\.cloudflare\.com\/cdn-cgi\/challenge-platform|hcaptcha\.com\/.*checkbox/.test(f.src || "")));
+    // a box she ticks counts only while it is not passed yet: its hidden answer field is filled once it is
+    const passed = (sel) => [...document.querySelectorAll(sel)].some((x) => (x.value || "").trim());
+    return [...document.querySelectorAll("iframe")].some((f) => {
+      const src = f.src || "";
+      if (!shown(f) || /invisible/.test(src)) return false;
+      // the picture challenge
+      if (/recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(src) && f.getBoundingClientRect().height > 100) return true;
+      // "I'm not a robot", Turnstile, hCaptcha boxes
+      if (/recaptcha\/(api2|enterprise)\/anchor/.test(src)) return !passed('textarea[name="g-recaptcha-response"]');
+      if (/challenges\.cloudflare\.com\/cdn-cgi\/challenge-platform/.test(src)) return !passed('input[name="cf-turnstile-response"]');
+      if (/hcaptcha\.com\/.*frame=checkbox/.test(src)) return !passed('textarea[name="h-captcha-response"]');
+      return false;
+    });
   }
+
 
   // many sites load a new "thank you" page after Submit, which stops this script before it can report:
   // the next page (same site, same tab) finishes the report
