@@ -5,7 +5,7 @@
  *   - queue.json is derived: ours is kept and the caller writes it again from the merged jobs;
  *   - a job file: the version with the longer history (it moved further) wins;
  *   - lists (ledger, posted mail ids, senders, style examples): both sides' entries, no duplicates;
- *   - answers.yaml: ours, plus learned answers only the other side has;
+ *   - answers.yaml: ours, plus learned answers and fact matches only the other side has;
  *   - anything else: ours.
  */
 import { parseDocument } from "yaml";
@@ -13,9 +13,10 @@ import { parseDocument } from "yaml";
 export function mergeState(path: string, upstream: string, ours: string): string {
   if (/\/queue\.json$/.test(path)) return ours;
   if (/\/answers\.ya?ml$/.test(path)) {
-    const up = parseDocument(upstream).toJSON() as { learned?: Record<string, string> } | null;
+    const up = parseDocument(upstream).toJSON() as { learned?: Record<string, string>; factMap?: Record<string, unknown> } | null;
     const doc = parseDocument(ours);
     for (const [k, v] of Object.entries(up?.learned ?? {})) if (!doc.hasIn(["learned", k])) doc.setIn(["learned", k], v);
+    for (const [k, v] of Object.entries(up?.factMap ?? {})) if (!doc.hasIn(["factMap", k])) doc.setIn(["factMap", k], doc.createNode(v));
     return doc.toString();
   }
   if (!path.endsWith(".json")) return ours;

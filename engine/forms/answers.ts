@@ -7,6 +7,7 @@ import type { FeedJob, Question } from "../core/types.js";
 import { addDays } from "../core/time.js";
 import { fmtMoney, midpoint, parsePay } from "./salary.js";
 import { asksAboutAutomation, neverLearn } from "./guards.js";
+import { factAnswer, factValue, type Facts } from "./facts.js";
 
 export type Answer =
   | { kind: "value"; value: string | string[]; source: string }
@@ -175,6 +176,8 @@ const RULES: Rule[] = [
 
 function salary(q: Question, c: AnswerContext): Answer {
   const s = c.answers.salary;
+  // her numbers are yearly: a monthly amount would be off by twelve
+  if (/\bmonth(ly)?\b|\bper month\b/.test(n(q.label))) return { kind: "ask", reason: "monthly pay" };
   const pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
   if (pay) {
     const mid = midpoint(pay);
@@ -221,6 +224,15 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
     break;
   }
   if (ruled && ruled.kind !== "ask") return ruled;
+  // her fact sheet, then wordings the model matched to one of her facts (only while that fact is unchanged)
+  const fact = factAnswer(q, c);
+  if (fact) return fact;
+  const mapped = c.answers.factMap?.[key];
+  if (mapped && factValue(c.answers.facts as Facts | undefined, mapped.fact) === mapped.from) {
+    if (!q.options?.length) return { kind: "value", value: mapped.answer, source: "facts (matched)" };
+    const o = matchOption(q.options, mapped.answer);
+    if (o) return { kind: "value", value: o, source: "facts (matched)" };
+  }
   const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
   if (learned !== undefined && !neverLearn(q.label)) {
     if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };

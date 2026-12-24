@@ -22,8 +22,22 @@ async function gh(path, opts = {}, raw = false) {
 async function queue(force) {
   if (!force && cache.data && Date.now() - cache.at < 90_000) return cache.data;
   const r = await gh("contents/profile/state/queue.json?ref=main", {}, true);
-  cache = { at: Date.now(), data: await r.json() };
+  const data = await r.json();
+  // her fact sheet kept only on her computer (facts.json beside these files, never in the repo): the page code's
+  // answer rules read it from ctx.answers.facts like the cloud reads answers.yaml "facts"
+  const facts = await localFacts();
+  if (facts && data.ctx && data.ctx.answers && !data.ctx.answers.facts) data.ctx.answers = { ...data.ctx.answers, facts };
+  cache = { at: Date.now(), data };
   return cache.data;
+}
+
+async function localFacts() {
+  try {
+    const r = await fetch(chrome.runtime.getURL("facts.json"), { cache: "no-store" });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 function b64(buf) {
