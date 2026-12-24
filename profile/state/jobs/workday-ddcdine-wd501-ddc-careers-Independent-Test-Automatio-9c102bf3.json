@@ -1,6 +1,6 @@
 {
  "id": "workday:ddcdine|wd501|ddc_careers:Independent-Test-Automation-Engineer-II--PAMS_JR100536",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:ddcdine|wd501|ddc_careers:Independent-Test-Automation-Engineer-II--PAMS_JR100536",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:35:05.077Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Execute Section 508, security-remediation and COOP/recovery checks"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Independent-Test-Automation-Engineer-II--PAMS_JR100536",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

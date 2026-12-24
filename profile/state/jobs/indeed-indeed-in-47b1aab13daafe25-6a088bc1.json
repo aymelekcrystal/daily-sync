@@ -1,6 +1,6 @@
 {
  "id": "indeed:indeed:in-47b1aab13daafe25",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "indeed:indeed:in-47b1aab13daafe25",
   "ats": "indeed",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:34:50.273Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "Set up and organize QA tooling, test repositories and test management processes"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://mutualofomaha.wd108.myworkdayjobs.com/en-US/External/job/Remote/Sr-QA-Automation-Enablement-Engineer_JR100364",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

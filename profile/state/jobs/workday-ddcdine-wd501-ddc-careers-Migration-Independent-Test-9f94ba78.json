@@ -1,6 +1,6 @@
 {
  "id": "workday:ddcdine|wd501|ddc_careers:Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:ddcdine|wd501|ddc_careers:Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:35:05.994Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Analyze data migration comparisons, cutover outcomes and rollback/recovery tests"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:7X736V5X",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "manatal:7X736V5X",
   "ats": "manatal",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:34:49.719Z",
    "note": "fixed resume, 1 model call, covers 91%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "21 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,465 @@
     "Coordinate user acceptance testing with business stakeholders"
    ]
   }
+ },
+ "form": {
+  "ats": "manatal",
+  "url": "https://www.careers-page.com/lucid-consulting-group/job/7X736V5X/apply",
+  "fieldsHash": "2e1540db182539ae",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Birthdate [MM/DD]",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Location",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Desired Pay Range (Hourly/Annual Salary)",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Desired Pay Range (Hourly/Annual Salary)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Barbados dollar",
+     "Guinean Franc",
+     "Guatemalan Quetzal",
+     "Hong Kong Dollar",
+     "Haitian Gourde",
+     "Comorian Franc",
+     "South Korean Won",
+     "Kuwaiti Dinar",
+     "Kazakhstani Tenge",
+     "Lebanese Pound",
+     "Sri Lankan Rupee",
+     "Libyan Dinar",
+     "Moroccan Dirham",
+     "Moldovan Leu",
+     "Malagasy Ariary",
+     "Papua New Guinean Kina",
+     "Zimbabwe Dollar",
+     "Venezuelan Bolívar",
+     "Angolan kwanza",
+     "Bolivian Boliviano",
+     "Brazilian Real",
+     "Macedonian Denar",
+     "Mauritian Rupee",
+     "Mexican Peso",
+     "Malaysian Ringgit",
+     "Russian Ruble",
+     "Saudi Riyal",
+     "Sudanese Pound",
+     "Swedish Krona",
+     "Singapore Dollar",
+     "US Dollar",
+     "United Arab Emirates Dirham",
+     "Afghan Afghani",
+     "Albanian Lek",
+     "Armenian Dram",
+     "Argentine Peso",
+     "Australian Dollar",
+     "Azerbaijani Manat",
+     "Bosnia-Herzegovina Convertible Mark",
+     "Myanma Kyat",
+     "Mongolian tögrög",
+     "Macanese Pataca",
+     "Yemeni Rial",
+     "South African Rand",
+     "Zambian Kwacha",
+     "Bangladeshi Taka",
+     "Bulgarian Lev",
+     "Bahraini Dinar",
+     "Burundian Franc",
+     "Brunei Dollar",
+     "Botswanan Pula",
+     "Belize Dollar",
+     "Canadian Dollar",
+     "Congolese Franc",
+     "Swiss Franc",
+     "Chilean Peso",
+     "British Pound Sterling",
+     "Georgian Lari",
+     "Ghanaian Cedi",
+     "Rwandan Franc",
+     "Chinese Yuan",
+     "Colombian Peso",
+     "Costa Rican Colón",
+     "Cape Verdean Escudo",
+     "Czech Republic Koruna",
+     "Djiboutian Franc",
+     "Danish Krone",
+     "Dominican Peso",
+     "Algerian Dinar",
+     "Egyptian Pound",
+     "Eritrean Nakfa",
+     "Ethiopian Birr",
+     "Euro",
+     "Honduran Lempira",
+     "Croatian Kuna",
+     "Hungarian Forint",
+     "Indonesian Rupiah",
+     "Israeli New Sheqel",
+     "Indian Rupee",
+     "Iraqi Dinar",
+     "Iranian Rial",
+     "Icelandic Króna",
+     "Jamaican Dollar",
+     "Jordanian Dinar",
+     "Japanese Yen",
+     "Kenyan Shilling",
+     "Cambodian Riel",
+     "Nicaraguan Córdoba",
+     "Norwegian Krone",
+     "Nepalese Rupee",
+     "New Zealand Dollar",
+     "Omani Rial",
+     "Panamanian Balboa",
+     "Peruvian Nuevo Sol",
+     "Philippine Peso",
+     "Pakistani Rupee",
+     "Polish Zloty",
+     "Paraguayan Guarani",
+     "Qatari Rial",
+     "Mozambican Metical",
+     "Namibian Dollar",
+     "Nigerian Naira",
+     "Romanian Leu",
+     "Serbian Dinar",
+     "Somali Shilling",
+     "Suriname Dollar",
+     "Syrian Pound",
+     "Thai Baht",
+     "Tunisian Dinar",
+     "Tongan Paʻanga",
+     "Turkish Lira",
+     "Trinidad and Tobago Dollar",
+     "New Taiwan Dollar",
+     "Tanzanian Shilling",
+     "Ukrainian Hryvnia",
+     "Ugandan Shilling",
+     "Uruguayan Peso",
+     "Uzbekistan Som",
+     "Vietnamese Dong",
+     "CFA Franc BEAC",
+     "CFA Franc BCEAO"
+    ]
+   },
+   {
+    "key": "f7",
+    "label": "Desired Pay Range (Hourly/Annual Salary)",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Hourly",
+     "Daily",
+     "Weekly",
+     "Monthly",
+     "Yearly"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "Interview Availability",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Current Job/Project End Date: [MM/DD/YYYY]",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "Interviews in the Pipeline: [Yes/No]",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Available Start Date: [MM/DD/YYYY]",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Immediately",
+     "10 days",
+     "20 days",
+     "30 days",
+     "40 days",
+     "50 days",
+     "60 days",
+     "70 days",
+     "80 days",
+     "90 days",
+     "100 days",
+     "110 days",
+     "120 days",
+     "120+ days"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Expected Time Off in the Next 3 Months: [Yes/No, specify dates if any]",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "MSFT Experience (FTE/Contractor)",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Previous MSFT Alias",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Have you previously worked at Microsoft Corporation as a full-time employee (FTE) or contractor? Please specify your role, employment type (FTE/Contractor), and the duration of your tenure.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "What was your primary role at Microsoft Corporation, and what specific responsibilities or projects did you handle?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "Top 3 Skills: [Highlight your top three skills]",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Desired Roles: [List the types of roles you are interested in]",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "Resume - Portfolio/Sample Works [If applicable]",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "Note: Only candidates with the required previous experience at Microsoft Corporation will be considered for this position. Please ensure your responses to the above questions are detailed and accurate to facilitate the screening process.",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f22",
+    "label": "US Work Authorization",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "I agree to the terms and conditions & privacy policy",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Birthdate [MM/DD]",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "number",
+    "label": "Desired Pay Range (Hourly/Annual Salary)",
+    "required": true,
+    "answer": "105000",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Desired Pay Range (Hourly/Annual Salary)",
+    "required": true,
+    "need": "no salary band fits"
+   },
+   {
+    "n": 8,
+    "type": "select",
+    "label": "Desired Pay Range (Hourly/Annual Salary)",
+    "required": true,
+    "need": "no salary band fits"
+   },
+   {
+    "n": 9,
+    "type": "text",
+    "label": "Interview Availability",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Current Job/Project End Date: [MM/DD/YYYY]",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Interviews in the Pipeline: [Yes/No]",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Available Start Date: [MM/DD/YYYY]",
+    "required": true,
+    "answer": "Within 2 weeks",
+    "standard": false,
+    "fillFailed": true
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "Expected Time Off in the Next 3 Months: [Yes/No, specify dates if any]",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "text",
+    "label": "MSFT Experience (FTE/Contractor)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "text",
+    "label": "Previous MSFT Alias",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Have you previously worked at Microsoft Corporation as a full-time employee (FTE) or contractor? Please specify your role, employment type (FTE/Contractor), and the duration of your tenure.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 17,
+    "type": "textarea",
+    "label": "Top 3 Skills: [Highlight your top three skills]",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 18,
+    "type": "textarea",
+    "label": "Desired Roles: [List the types of roles you are interested in]",
+    "required": true,
+    "answer": "I am looking for mid-level QA Analyst and Test Engineer roles, including QA Automation Engineer and Software Test Engineer positions, where I can combine hands-on testing with test planning and requirements validation. My seven years of experience cover functional, regression, API, and database testing, along with automation in Playwright and Selenium, so I am a good fit for the role at Lucid Consulting Group. I also enjoy owning QA work from requirements and traceability through defect tracking and test reporting, which matches the RTM and status reporting work in this posting. I am drawn to Lucid's public sector focus on system validation and implementation readiness, and I would welcome a hybrid contract role in the Raleigh area.",
+    "drafted": true
+   },
+   {
+    "n": 19,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 20,
+    "type": "file",
+    "label": "Resume - Portfolio/Sample Works [If applicable]",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 21,
+    "type": "multiselect",
+    "label": "US Work Authorization",
+    "required": true,
+    "answer": "Yes",
+    "standard": false,
+    "fillFailed": true
+   }
+  ]
  }
 }

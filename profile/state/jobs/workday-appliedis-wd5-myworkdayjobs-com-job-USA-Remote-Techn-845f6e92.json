@@ -1,6 +1,6 @@
 {
  "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:34:49.641Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "review technical acceptance packages and provide Go/No-Go recommendations"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://appliedis.wd5.myworkdayjobs.com/ais_careers/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

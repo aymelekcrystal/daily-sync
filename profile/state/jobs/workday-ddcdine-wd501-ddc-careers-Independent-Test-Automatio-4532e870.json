@@ -1,6 +1,6 @@
 {
  "id": "workday:ddcdine|wd501|ddc_careers:Independent-Test-Automation-Engineer-II--IMDS_JR100534-1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:ddcdine|wd501|ddc_careers:Independent-Test-Automation-Engineer-II--IMDS_JR100534-1",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:34:47.687Z",
    "note": "fixed resume, 1 model call, covers 80%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Section 508, security remediation and recovery checks"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Independent-Test-Automation-Engineer-II--IMDS_JR100534-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

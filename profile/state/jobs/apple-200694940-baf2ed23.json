@@ -1,6 +1,6 @@
 {
  "id": "apple:200694940",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "apple:200694940",
   "ats": "apple",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-24T21:34:45.793Z",
    "note": "fixed resume, 1 model call, covers 90%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-24T21:35:07.321Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "developing mobile test automation and frameworks"
    ]
   }
+ },
+ "form": {
+  "ats": "apple",
+  "url": "https://jobs.apple.com/en-us/details/200694940/machine-translation-quality-engineer",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }
