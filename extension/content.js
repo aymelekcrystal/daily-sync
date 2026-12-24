@@ -276,7 +276,7 @@
     watchNew();
     watchTyping();
     if (state.autoSend && state.job) autoSubmit(empty);
-    else if (isProbe() && state.job) autoDone(false, why(empty.length ? `${empty.length} required box(es) empty: ${empty.slice(0, 8).map((f) => f.label.slice(0, 40)).join("; ")}` : robotCheck() ? "everything is filled; the site shows a robot check, then press Submit" : "everything required is filled: check it and press Submit"));
+    else if (isProbe() && state.job) probeDone(empty);
     else askDrafts(fields);
   }
 
@@ -327,6 +327,20 @@
   // what is left for her, after the helper's own reason for leaving this posting to her (account, picture code...)
   function why(t) { return (state.job && state.job.manual ? String(state.job.manual).slice(0, 80) + " | " : "") + t; }
   function autoDone(sent, why) { if (isAuto()) send({ type: "auto:done", sent, why: why || "" }); }
+
+  // "try every waiting one" on a page that is left to her: say what is still empty, never press Submit. A page that
+  // finishes loading late wipes what was filled (careers-page.com), so the empty boxes are filled again, twice at most,
+  // before the list is made
+  async function probeDone(empty) {
+    for (let i = 0; i < 2 && empty.length; i++) {
+      await sleep(3000);
+      state.fields = self.__dsRead();
+      for (const f of state.fields) { try { if (await fillOne(f)) state.filled[key(f.label)] = valueOf(f); } catch { /* skip field */ } }
+      await sleep(500);
+      empty = self.__dsRead().filter((f) => f.required && isEmpty(f));
+    }
+    autoDone(false, why(empty.length ? `${empty.length} required box(es) empty: ${empty.slice(0, 8).map((f) => f.label.slice(0, 40)).join("; ")}` : robotCheck() ? "everything is filled; the site shows a robot check, then press Submit" : "everything required is filled: check it and press Submit"));
+  }
 
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
   async function autoSubmit(empty) {
