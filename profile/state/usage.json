@@ -439,5 +439,16 @@
   "outputTokens": 244,
   "costUsd": 0.01,
   "limited": 0
+ },
+ {
+  "at": "2026-12-24T21:35:45.935Z",
+  "step": "run",
+  "calls": 23,
+  "inputTokens": 166088,
+  "outputTokens": 40618,
+  "costUsd": 1.07,
+  "limited": 0,
+  "minutes": 5,
+  "parallel": 10
  }
 ]

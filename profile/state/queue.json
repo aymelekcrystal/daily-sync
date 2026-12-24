@@ -1,8 +1,625 @@
 {
- "updated": "2026-12-24T21:33:29.702Z",
+ "updated": "2026-12-24T21:35:45.976Z",
  "autoOn": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "indeed:indeed:in-47b1aab13daafe25",
+   "state": "posted",
+   "company": "Mutual of Omaha",
+   "title": "Sr QA Automation Enablement Engineer",
+   "url": "https://mutualofomaha.wd108.myworkdayjobs.com/en-US/External/job/Remote/Sr-QA-Automation-Enablement-Engineer_JR100364",
+   "salary": "$110,000 – $145,000",
+   "resume": "profile/state/pdf/indeed_indeed_in-47b1aab13daafe25/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://mutualofomaha.wd108.myworkdayjobs.com/en-US/External/job/Remote/Sr-QA-Automation-Enablement-Engineer_JR100364#ds=indeed%3Aindeed%3Ain-47b1aab13daafe25",
+   "items": []
+  },
+  {
+   "id": "greenhouse:fanaticscollectibles:4518644009",
+   "state": "posted",
+   "company": "Fanatics Collectibles",
+   "title": "Staff QA Engineer (Remote)",
+   "url": "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4518644009",
+   "salary": "$150,000 – $180,000",
+   "resume": "profile/state/pdf/greenhouse_fanaticscollectibles_4518644009/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4518644009#ds=greenhouse%3Afanaticscollectibles%3A4518644009",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Are you over the age of 18 ?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 10,
+     "label": "Are you a collector?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "This role is designated as on-site and requires working from the office five days per week. Can you meet this requirement?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Do you now require visa sponsorship for employment?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 13,
+     "label": "Will you in future require visa sponsorship to maintain work authorization?",
+     "type": "select",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 14,
+     "label": "Are you able to provide proof of your legal work authorization?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 15,
+     "label": "Are you now, or have you ever been employed by Fanatics, Inc. or any of its affiliates or subsidiaries?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Are you subject to any restrictive covenants (e.g., non-compete or non-solicitation agreements)?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "How did you hear about us?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "What is your base salary compensation expectation?",
+     "type": "text",
+     "required": true,
+     "answer": "$165,000"
+    },
+    {
+     "n": 19,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 20,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 21,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "manatal:5W7X3995",
+   "state": "posted",
+   "company": "Lucid Consulting Group",
+   "title": "Junior Quality Assurance Analyst / Software Tester",
+   "url": "https://www.careers-page.com/lucid-consulting-group/job/5W7X3995/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/manatal_5W7X3995/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://www.careers-page.com/lucid-consulting-group/job/5W7X3995/apply#ds=manatal%3A5W7X3995",
+   "items": [
+    {
+     "n": 1,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 2,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 4,
+     "label": "Birthdate [MM/DD]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 5,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "number",
+     "required": true,
+     "answer": "105000"
+    },
+    {
+     "n": 7,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Interview Availability",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Current Job/Project End Date: [MM/DD/YYYY]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Interviews in the Pipeline: [Yes/No]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Available Start Date: [MM/DD/YYYY]",
+     "type": "select",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 13,
+     "label": "Expected Time Off in the Next 3 Months: [Yes/No, specify dates if any]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "MSFT Experience (FTE/Contractor)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Previous MSFT Alias",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Have you previously worked at Microsoft Corporation as a full-time employee (FTE) or contractor? Please specify your role, employment type (FTE/Contractor), and the duration of your tenure.",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Top 3 Skills: [Highlight your top three skills]",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Desired Roles: [List the types of roles you are interested in]",
+     "type": "textarea",
+     "required": true,
+     "answer": "I am looking for QA roles where I can test applications for functional quality and help teams release with confidence, such as Quality Assurance Analyst, Software Tester, and QA Automation Engineer. My seven years of work cover manual testing, regression, API testing with Postman and REST Assured, SQL data checks, and defect tracking in Jira, so a role like this one fits what I already do well. I also enjoy writing test cases, documenting results clearly, and working with developers and business teams on requirements and acceptance criteria. Lucid's public sector application testing work interests me, and I would be glad to support UAT and test documentation on those projects.",
+     "drafted": true
+    },
+    {
+     "n": 19,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 20,
+     "label": "Resume - Portfolio/Sample Works [If applicable]",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 21,
+     "label": "US Work Authorization",
+     "type": "multiselect",
+     "required": true,
+     "answer": "Yes"
+    }
+   ]
+  },
+  {
+   "id": "manatal:7X736V5X",
+   "state": "posted",
+   "company": "Lucid Consulting Group",
+   "title": "Mid-Level Quality Assurance Analyst / Test Engineer",
+   "url": "https://www.careers-page.com/lucid-consulting-group/job/7X736V5X/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/manatal_7X736V5X/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://www.careers-page.com/lucid-consulting-group/job/7X736V5X/apply#ds=manatal%3A7X736V5X",
+   "items": [
+    {
+     "n": 1,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 2,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 4,
+     "label": "Birthdate [MM/DD]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 5,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "number",
+     "required": true,
+     "answer": "105000"
+    },
+    {
+     "n": 7,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Interview Availability",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Current Job/Project End Date: [MM/DD/YYYY]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Interviews in the Pipeline: [Yes/No]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Available Start Date: [MM/DD/YYYY]",
+     "type": "select",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 13,
+     "label": "Expected Time Off in the Next 3 Months: [Yes/No, specify dates if any]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "MSFT Experience (FTE/Contractor)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Previous MSFT Alias",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Have you previously worked at Microsoft Corporation as a full-time employee (FTE) or contractor? Please specify your role, employment type (FTE/Contractor), and the duration of your tenure.",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Top 3 Skills: [Highlight your top three skills]",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Desired Roles: [List the types of roles you are interested in]",
+     "type": "textarea",
+     "required": true,
+     "answer": "I am looking for mid-level QA Analyst and Test Engineer roles, including QA Automation Engineer and Software Test Engineer positions, where I can combine hands-on testing with test planning and requirements validation. My seven years of experience cover functional, regression, API, and database testing, along with automation in Playwright and Selenium, so I am a good fit for the role at Lucid Consulting Group. I also enjoy owning QA work from requirements and traceability through defect tracking and test reporting, which matches the RTM and status reporting work in this posting. I am drawn to Lucid's public sector focus on system validation and implementation readiness, and I would welcome a hybrid contract role in the Raleigh area.",
+     "drafted": true
+    },
+    {
+     "n": 19,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 20,
+     "label": "Resume - Portfolio/Sample Works [If applicable]",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 21,
+     "label": "US Work Authorization",
+     "type": "multiselect",
+     "required": true,
+     "answer": "Yes"
+    }
+   ]
+  },
+  {
+   "id": "manatal:93V56X74",
+   "state": "posted",
+   "company": "Lucid Consulting Group",
+   "title": "Senior Quality Assurance Lead / Test Manager",
+   "url": "https://www.careers-page.com/lucid-consulting-group/job/93V56X74/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/manatal_93V56X74/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://www.careers-page.com/lucid-consulting-group/job/93V56X74/apply#ds=manatal%3A93V56X74",
+   "items": [
+    {
+     "n": 1,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 2,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 3,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 4,
+     "label": "Birthdate [MM/DD]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 5,
+     "label": "Location",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 6,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "number",
+     "required": true,
+     "answer": "105000"
+    },
+    {
+     "n": 7,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Desired Pay Range (Hourly/Annual Salary)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 9,
+     "label": "Interview Availability",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Current Job/Project End Date: [MM/DD/YYYY]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Interviews in the Pipeline: [Yes/No]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Available Start Date: [MM/DD/YYYY]",
+     "type": "select",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 13,
+     "label": "Expected Time Off in the Next 3 Months: [Yes/No, specify dates if any]",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "MSFT Experience (FTE/Contractor)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Previous MSFT Alias",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Have you previously worked at Microsoft Corporation as a full-time employee (FTE) or contractor? Please specify your role, employment type (FTE/Contractor), and the duration of your tenure.",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Top 3 Skills: [Highlight your top three skills]",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Desired Roles: [List the types of roles you are interested in]",
+     "type": "textarea",
+     "required": true,
+     "answer": "I am looking for senior QA roles such as QA Lead, Test Manager, or Senior QA Automation Engineer, where I can shape test strategy and mentor other testers. This role at Lucid Consulting Group fits well because it asks for enterprise test strategy, requirements traceability, defect triage, and automation strategy, which I have worked on across seven years at Teladoc, Allstate, Pendo, and Affirm. I also like that Lucid works with public-sector clients on complex technology programs, since that kind of work needs careful release readiness and clear reporting. I would be glad to move toward formal test leadership while keeping my hands-on automation and CI/CD background.",
+     "drafted": true
+    },
+    {
+     "n": 19,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 20,
+     "label": "Resume - Portfolio/Sample Works [If applicable]",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 21,
+     "label": "US Work Authorization",
+     "type": "multiselect",
+     "required": true,
+     "answer": "Yes"
+    }
+   ]
+  },
   {
    "id": "manatal:54XY53",
    "state": "posted",
@@ -486,6 +1103,42 @@
    ]
   },
   {
+   "id": "workday:ddcdine|wd501|ddc_careers:Independent-Test-Automation-Engineer-II--IMDS_JR100534-1",
+   "state": "posted",
+   "company": "Ddcdine",
+   "title": "Independent Test/Automation Engineer II--IMDS",
+   "url": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Independent-Test-Automation-Engineer-II--IMDS_JR100534-1",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_ddcdine_wd501_ddc_careers_Independent-Test-Automation-Engineer-II--IMDS_JR100534-1/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Independent-Test-Automation-Engineer-II--IMDS_JR100534-1#ds=workday%3Addcdine%7Cwd501%7Cddc_careers%3AIndependent-Test-Automation-Engineer-II--IMDS_JR100534-1",
+   "items": []
+  },
+  {
+   "id": "workday:ddcdine|wd501|ddc_careers:Independent-Test-Automation-Engineer-II--PAMS_JR100536",
+   "state": "posted",
+   "company": "Ddcdine",
+   "title": "Independent Test/Automation Engineer II--PAMS",
+   "url": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Independent-Test-Automation-Engineer-II--PAMS_JR100536",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_ddcdine_wd501_ddc_careers_Independent-Test-Automation-Engineer-II--PAMS_JR100536/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Independent-Test-Automation-Engineer-II--PAMS_JR100536#ds=workday%3Addcdine%7Cwd501%7Cddc_careers%3AIndependent-Test-Automation-Engineer-II--PAMS_JR100536",
+   "items": []
+  },
+  {
+   "id": "workday:ddcdine|wd501|ddc_careers:Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1",
+   "state": "posted",
+   "company": "Ddcdine",
+   "title": "Migration/Independent Test Engineer II--FMxC2",
+   "url": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_ddcdine_wd501_ddc_careers_Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://ddcdine.wd501.myworkdayjobs.com/DDC_Careers/job/Remote/Migration-Independent-Test-Engineer-II--FMxC2_JR100535-1#ds=workday%3Addcdine%7Cwd501%7Cddc_careers%3AMigration-Independent-Test-Engineer-II--FMxC2_JR100535-1",
+   "items": []
+  },
+  {
    "id": "greenhouse:prevail:5518922008",
    "state": "posted",
    "company": "Prevail",
@@ -809,6 +1462,18 @@
    "resume": "profile/state/pdf/workday_appliedis_wd5_myworkdayjobs_com_job_USA-Remote_Cloud-Migration-Test-Automation-Engineer_JR2026001422/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://appliedis.wd5.myworkdayjobs.com/ais_careers/job/USA-Remote/Cloud-Migration-Test-Automation-Engineer_JR2026001422#ds=workday%3Aappliedis.wd5.myworkdayjobs.com%2Fjob%2FUSA-Remote%2FCloud-Migration-Test-Automation-Engineer_JR2026001422",
+   "items": []
+  },
+  {
+   "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
+   "state": "posted",
+   "company": "Applied Information Sciences",
+   "title": "Technical QA and Automation Lead",
+   "url": "https://appliedis.wd5.myworkdayjobs.com/ais_careers/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
+   "salary": "$116,000 – $175,000",
+   "resume": "profile/state/pdf/workday_appliedis_wd5_myworkdayjobs_com_job_USA-Remote_Technical-QA-and-Automation-Lead_JR2026001421/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://appliedis.wd5.myworkdayjobs.com/ais_careers/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421#ds=workday%3Aappliedis.wd5.myworkdayjobs.com%2Fjob%2FUSA-Remote%2FTechnical-QA-and-Automation-Lead_JR2026001421",
    "items": []
   },
   {
@@ -2390,6 +3055,61 @@
    "resume": "profile/state/pdf/workable_ace-it-careers-1_4C99CCF22C/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://apply.workable.com/ace-it-careers-1/j/4C99CCF22C/apply/#ds=workable%3Aace-it-careers-1%3A4C99CCF22C",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
+   "id": "workable:ace-it-careers-1:9ECD954974",
+   "state": "posted",
+   "company": "Ace IT Careers",
+   "title": "QA Tester - Manual, Automation & AI-Assisted Testing",
+   "url": "https://apply.workable.com/ace-it-careers-1/j/9ECD954974/apply/",
+   "salary": "$78,000 – $90,000",
+   "resume": "profile/state/pdf/workable_ace-it-careers-1_9ECD954974/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://apply.workable.com/ace-it-careers-1/j/9ECD954974/apply/#ds=workable%3Aace-it-careers-1%3A9ECD954974",
    "items": [
     {
      "n": 1,
@@ -8775,6 +9495,61 @@
    ]
   },
   {
+   "id": "ashby:clera:61a36f28-da94-4389-971a-9d63ae7c569a",
+   "state": "posted",
+   "company": "Clera",
+   "title": "QA Engineer",
+   "url": "https://jobs.ashbyhq.com/Clera/61a36f28-da94-4389-971a-9d63ae7c569a/application",
+   "salary": "$180K - $200K",
+   "resume": "profile/state/pdf/ashby_clera_61a36f28-da94-4389-971a-9d63ae7c569a/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.ashbyhq.com/Clera/61a36f28-da94-4389-971a-9d63ae7c569a/application#ds=ashby%3Aclera%3A61a36f28-da94-4389-971a-9d63ae7c569a",
+   "items": [
+    {
+     "n": 1,
+     "label": "Do you have work authorization to work in that country?",
+     "type": "radio",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 2,
+     "label": "resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 6,
+     "label": "LinkedIn",
+     "type": "url",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    }
+   ]
+  },
+  {
    "id": "eightfold:31655",
    "state": "posted",
    "company": "Lockheed Martin",
@@ -9657,6 +10432,18 @@
    "resume": "profile/state/pdf/smartrecruiters_MatterhornEarlyAccessPROD-FRAN_744000167674169/Crystal_Aymelek_Resume.pdf",
    "auto": false,
    "go": "https://jobs.smartrecruiters.com/MatterhornEarlyAccessPROD-FRAN/744000167674169-software-tester#ds=smartrecruiters%3AMatterhornEarlyAccessPROD-FRAN%3A744000167674169",
+   "items": []
+  },
+  {
+   "id": "apple:200694940",
+   "state": "posted",
+   "company": "Apple",
+   "title": "Machine Translation Quality Engineer",
+   "url": "https://jobs.apple.com/en-us/details/200694940/machine-translation-quality-engineer",
+   "salary": "",
+   "resume": "profile/state/pdf/apple_200694940/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "go": "https://jobs.apple.com/en-us/details/200694940/machine-translation-quality-engineer#ds=apple%3A200694940",
    "items": []
   },
   {
