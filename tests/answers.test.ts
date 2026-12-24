@@ -65,11 +65,11 @@ describe("form answers", () => {
   });
   it("never guesses: new required questions are asked, optional ones left empty, learned answers reused", () => {
     expect(answerFor(q("Why do you want to work at Acme?", { type: "textarea" }), ctx()).kind).toBe("ask");
-    // without her saved answers: this question was learned for real on 2026-12-24 and the rule under test is the empty case
-    expect(answerFor(q("How did you hear about us?", { required: false }), { ...ctx(), answers: { ...ctx().answers, learned: {} } }).kind).toBe("skip");
+    // without her saved answers: the rule under test is the empty case
+    expect(answerFor(q("Which shift do you prefer?", { required: false }), { ...ctx(), answers: { ...ctx().answers, learned: {} } }).kind).toBe("skip");
     const c = ctx();
-    c.answers = { ...c.answers, learned: { [questionKey("How did you hear about us?")]: "LinkedIn" } };
-    expect(val(answerFor(q("How did you hear about us? *", { options: ["Indeed", "LinkedIn", "Other"] }), c))).toBe("LinkedIn");
+    c.answers = { ...c.answers, learned: { [questionKey("Which shift do you prefer?")]: "LinkedIn" } };
+    expect(val(answerFor(q("Which shift do you prefer? *", { options: ["Night", "LinkedIn", "Other"] }), c))).toBe("LinkedIn");
   });
   it("asks when the options do not clearly match", () => {
     expect(answerFor(q("Gender", { options: ["Option A", "Option B"] }), ctx()).kind).toBe("ask");
@@ -114,7 +114,7 @@ describe("more dry run wordings", () => {
     expect(val(answerFor(q("What is your current immigration status in the United States?", { options: ["US Citizen", "Green Card", "H1B"] }), ctx()))).toBe("US Citizen");
     expect(val(answerFor(q("Will you now, or in the future, require immigration support for employment?", { options: ["Yes", "No"] }), ctx()))).toBe("No");
     expect(val(answerFor(q("Which U.S. State are you located in?"), ctx()))).toBe("NC");
-    expect(val(answerFor(q("Which town or city are your currently based in?"), ctx()))).toBe("ask");
+    expect(val(answerFor(q("Which town or city are your currently based in?"), ctx()))).toBe("Raleigh"); // the form's own typo ("are your")
     expect(val(answerFor(q("Which town or city are you currently based in?"), ctx()))).toBe("Raleigh");
     expect(val(answerFor(q("Current city & state"), ctx()))).toBe("Raleigh, NC");
     expect(val(answerFor(q("Are you located in the US?", { options: ["Yes", "No"] }), ctx()))).toBe("Yes");

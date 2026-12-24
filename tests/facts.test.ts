@@ -93,3 +93,26 @@ describe("model matching of new wordings", () => {
     expect(answerFor(qs[0]!, { ...ctx(), answers: changed }).kind).toBe("ask");
   });
 });
+
+describe("second round (2026-12-24 evening)", () => {
+  const more: Facts = { ...FACTS, did: ["frameworks", "strategy", "apiUi", "cicd"], tools: "Playwright, Selenium", mainLanguage: "JavaScript or TypeScript", address: "1 Sample St, Raleigh, NC 27616", byQuestion: { "are you a collector": "No" }, years: { qa: 7, automation: 7, ai: 2 } };
+  const c2 = (company = "Acme Corp") => ({ ...ctx(company), answers: { ...cfg.answers, facts: more as Record<string, unknown> } });
+  it("profile-only wordings: status pickers, US work, Eastern hours, monthly pay, pay type", () => {
+    expect(val(answerFor(q("What is your current immigration status in the United States? (Select the option that best describes your status.)", { options: ["Green Card holder", "US Citizen", "H-1B"] }), c2()))).toBe("US Citizen");
+    expect(val(answerFor(q("Are you authorized to work lawfully in the United States?", { options: ["Yes, but I will require sponsorship", "Yes, and I will not require sponsorship now or in the future.", "No"] }), c2()))).toBe("Yes, and I will not require sponsorship now or in the future.");
+    expect(val(answerFor(q("Are you able to work in the United States?"), c2()))).toBe("Yes");
+    expect(val(answerFor(q("Can you work at least 3 to 4 hours a day overlapping with U.S. Eastern business hours?"), c2()))).toBe("Yes");
+    expect(val(answerFor(q("What is your monthly expected compensation? Please express it in USD.", { type: "number", options: undefined }), c2()))).toBe("8750");
+    expect(val(answerFor(q("Desired Salary Type", { options: ["--", "Hourly", "Yearly"] }), c2()))).toBe("Yearly");
+  });
+  it("thresholds, ticked list, exact questions", () => {
+    expect(val(answerFor(q("Do you have at least 2 years of experience in software QA or testing?"), c2()))).toBe("Yes");
+    expect(val(answerFor(q("Do you have more than 10 years of exp?"), c2()))).toBe("No");
+    expect(val(answerFor(q("Do you have experience designing, building and leading test automation frameworks?"), c2()))).toBe("Yes");
+    expect(val(answerFor(q("Do you have experience with cloud platforms such as AWS, Azure, or GCP."), c2()))).toBe("No");
+    expect(val(answerFor(q("Are you a collector?"), c2()))).toBe("No");
+    expect(val(answerFor(q("What is your physical address?", { type: "textarea", options: undefined }), c2()))).toBe("1 Sample St, Raleigh, NC 27616");
+    expect(val(answerFor(q("In which language do you write most of your test code?", { options: ["Python", "Java", "JavaScript or TypeScript"] }), c2()))).toBe("JavaScript or TypeScript");
+    expect(answerFor(q("Do you have the required license/certification required to perform this position?"), c2()).kind).toBe("ask");
+  });
+});

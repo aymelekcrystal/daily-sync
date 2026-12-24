@@ -14,7 +14,7 @@ import { chooseOption, questionKey } from "./answers.js";
 export type YesNoAsk = "yes" | "no" | "ask";
 
 export interface Facts {
-  degree?: { level?: string; field?: string; school?: string; year?: string; city?: string; usEquivalent?: boolean };
+  degree?: { level?: string; field?: string; school?: string; year?: string; city?: string; usEquivalent?: boolean; relevant?: boolean };
   clearanceEligible?: YesNoAsk;
   backgroundCheck?: boolean;
   drugTest?: boolean;
@@ -33,6 +33,8 @@ export interface Facts {
   hybridElsewhere?: YesNoAsk;
   onsiteElsewhere?: YesNoAsk;
   relocationAssistance?: YesNoAsk;
+  /** She would like relocation help but does not need it: "will you need ..." is No. */
+  prefersRelocationHelp?: boolean;
   /** Most travel she accepts, percent of time. */
   travelPercent?: number;
   employment?: ("fulltime" | "contract-w2" | "1099" | "c2c")[];
@@ -54,6 +56,25 @@ export interface Facts {
   accessibility?: boolean;
   mobile?: "both" | "ios" | "android" | "none";
   years?: Record<string, number>;
+  /** Full street address with house number (the profile has the street only). */
+  address?: string;
+  /** Test tools and frameworks she names when asked (from her resume, confirmed by her). */
+  tools?: string;
+  testLanguages?: string;
+  /** The language most of her test code is in. */
+  mainLanguage?: string;
+  reasonLeaving?: string;
+  /** Short skills summary for "Skills" / "Top 3 skills" boxes. */
+  topSkills?: string;
+  countryFrom?: string;
+  /** "Do you meet the basic qualifications?": yes, the "not sure" option, or ask her. */
+  basicQuals?: "yes" | "unsure" | "ask";
+  /** Companies she interviewed with in the last year ([] = none). */
+  interviewedCompanies?: string[];
+  /** Things she has done ("have you done X" questions; unticked = no): keys of DID below. */
+  did?: string[];
+  /** Answers to one exact question (company specific), by question key. */
+  byQuestion?: Record<string, string>;
 }
 
 const n = questionKey;
@@ -120,7 +141,8 @@ const YEAR_WORDS = new Set(
     "test tests testing tester automation automated automating software qa quality assurance engineering engineer engineers sdet " +
     "strategy strategies framework frameworks scripts script production paid job role roles career industry field level " +
     "selenium playwright java javascript typescript js ts python jmeter performance load api apis rest sql database databases ci cd " +
-    "jenkins pipeline pipelines manual ai gen genai llm web ui end to e2e e integration regression functional").split(" "),
+    "jenkins pipeline pipelines manual ai gen genai llm web ui end to e2e e integration regression functional " +
+    "written part internship co op coursework personal projects yourself that includes include including at least more than plus").split(" "),
 );
 function years(q: Question, f: Facts): Answer | undefined {
   const k = n(q.label);
@@ -145,7 +167,34 @@ const PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|l
 
 type FactRule = [RegExp, (q: Question, f: Facts, c: AnswerContext) => Answer | undefined];
 
+/** "Have you done X?" topics -> key of her ticked list. A question naming several needs all of them. */
+const DID: [RegExp, string][] = [
+  [/\b(design\w*|build\w*|built|implement\w*|architect\w*|lead\w*|maintain\w*)\b.*\b(test )?automation frameworks?\b|\bautomated test frameworks?\b|\btest automation frameworks?\b/, "frameworks"],
+  [/\btest strateg\w*\b/, "strategy"],
+  [/\b(quality )?metrics\b|\bdefect data\b/, "metrics"],
+  [/\blead\w* quality initiatives\b|\b(release )?risks? to (technical and business )?stakeholders\b/, "leadQuality"],
+  [/\b(api and ui|ui and api) (testing|automation)\b|\bautomated api and ui\b/, "apiUi"],
+  [/\b(ci ?cd|pipelines?)\b|\btriggered by commits\b|\bwithout manual execution\b/, "cicd"],
+  [/\b(performance|load) test\w*\b/, "performance"],
+  [/\b(aws|azure|gcp|google cloud|cloud platforms?)\b/, "cloud"],
+  [/\bhl7\b|\bfhir\b/, "fhir"],
+  [/\b(golang|go|rust)\b/, "goRust"],
+  [/\benterprise applications?\b/, "enterprise"],
+  [/\bai\b.*\b(entire|whole|full|end to end)\b.*\b(life ?cycle)\b/, "aiLifecycle"],
+  [/\blegacy code\w*\b/, "legacy"],
+  [/\b(crypto\w*|wallets?|dex|dexs|blockchain|web3)\b/, "crypto"],
+  [/\b(young children|education products|learning products|edtech)\b/, "eduProducts"],
+];
+
 const FACT_RULES: FactRule[] = [
+  // her answer to this exact question (company specific)
+  [/./, (q, f) => {
+    const v = f.byQuestion?.[n(q.label)];
+    if (v === undefined) return undefined;
+    if (!q.options?.length) return q.type === "checkbox" ? (/^(yes|evet|true)$/i.test(v) ? { kind: "value", value: "true", source: "facts" } : { kind: "skip", reason: "unchecked (facts)" }) : { kind: "value", value: v, source: "facts" };
+    const o = q.options.find((x) => x === v) ?? q.options.find((x) => n(x) === n(v));
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
   // legal history (one employer asked eleven of these): all No when she said so
   [/\b(convicted|felony|misdemeanor|fugitive|indictment|court order|restraining|dishonorabl\w*|mental (defective|institution)|unlawful user|addicted|debarred|excluded by the oig|illegally or unlawfully)\b/,
     (q, f) => (f.legalAllNo ? yn(q, false) : undefined)],
@@ -189,7 +238,8 @@ const FACT_RULES: FactRule[] = [
   [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
     const k = n(q.label);
     const co = n(c.job.company).split(" ").filter((w) => w.length > 2 && !/^(inc|llc|ltd|corp|the|company|group|technologies|services)$/.test(w))[0];
-    const aboutThem = (co && new RegExp(`\\b${co}\\b`).test(k)) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
+    const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
+    const aboutThem = (co && new RegExp(`\\b${co}\\b`).test(k)) || (initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k)) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
     if (!aboutThem || /\bhave you (ever )?(previously )?(applied|interviewed)\b|\breferr|\brelat(ed|ive)|\bfamily\b/.test(k)) return undefined;
     if (f.otherEmployers === undefined) return undefined;
     const mine = [...(f.resumeEmployers ?? []), ...f.otherEmployers].map((e) => n(e));
@@ -210,7 +260,8 @@ const FACT_RULES: FactRule[] = [
   [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => (f.militaryOrGov5y === undefined ? undefined : yn(q, f.militaryOrGov5y))],
   [/\binterview\b.*\brecord\w*|\brecord\w*\b.*\binterview\b/, (q, f) => (f.interviewRecording === undefined ? undefined : yn(q, f.interviewRecording))],
   // relocation assistance (the relocation rule in answers.ts leaves these out)
-  [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) => tri(q, f.relocationAssistance)],
+  [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) =>
+    tri(q, f.relocationAssistance) ?? (f.prefersRelocationHelp && /\b(need|require)\b/.test(n(q.label)) ? yn(q, false) : undefined)],
   [/\btravel\b/, (q, f) => {
     if (f.travelPercent === undefined || q.options?.some((o) => /%/.test(o))) return undefined;
     const p = /(\d{1,3})\s*%/.exec(q.label);
@@ -221,7 +272,8 @@ const FACT_RULES: FactRule[] = [
   [/\bc2c\b|\bcorp to corp\b/, (q, f) => (f.employment ? yn(q, f.employment.includes("c2c")) : undefined)],
   [/\b1099\b|\bindependent contractor\b|\bindividual contractor\b/, (q, f) => {
     if (!f.employment) return undefined;
-    if (q.options?.length) return val(q, "Individual contractor", f.employment.includes("1099") ? [/\bindividual\b/, /\bindependent\b/] : [/^no$/]);
+    // "as an individual or on behalf of an agency": she is an individual either way
+    if (q.options?.length) return val(q, "Individual contractor", [/\bindividual\b/, /\bindependent\b/, /\bmyself\b/]);
     return yn(q, f.employment.includes("1099"));
   }],
   [/\b(expected|desired|target) (hourly )?rate\b|\bhourly rate\b|\brate in usd\b/, (q, f) =>
@@ -257,16 +309,17 @@ const FACT_RULES: FactRule[] = [
     const o = chooseOption(q.options, want);
     return o ? { kind: "value", value: o, source: "facts" } : undefined;
   }],
-  [/^(school|school name|university|college|institution|school or university|name of (school|university|institution))$/, (q, f) => val(q, f.degree?.school, f.degree?.school ? [new RegExp(`^${n(f.degree.school)}$`), new RegExp(`\\b${n(f.degree.school).split(" ")[0]}\\b`)] : undefined)],
+  [/^(school|school name|university|college|institution|school or university|name of (school|university|institution))$/, (q, f) =>
+    val(q, f.degree?.school, f.degree?.school ? [new RegExp(`^${n(f.degree.school)}$`), new RegExp(`\\b${n(f.degree.school).split(" ")[0]}\\b`), /^other\b/] : undefined)],
   [/^(discipline|major|field of study|area of study|area of study major|course of study|degree field)$/, (q, f) => val(q, f.degree?.field)],
   [/\bgraduation (year|date)\b|\byear of graduation\b|^(year )?graduated$/, (q, f) => val(q, f.degree?.year)],
   [/^school location\b|\bschool (city|country)\b/, (q, f) => val(q, f.degree?.city)],
   [/^did you graduate$/, (q, f) => (f.degree?.level ? yn(q, true) : undefined)],
-  [/^school type$/, (q, f) => (f.degree?.level && q.options?.length ? val(q, "University", [/^universit/, /^(college|university)$/, /^college$/]) : undefined)],
-  [/\b(hold|have)\b.*\bbachelor s?( degree)?\b/, (q, f) => {
+  [/^school type$/, (q, f) => (f.degree?.level && q.options?.length ? val(q, "University", [/^universit/, /^(college|university)$/, /\buniversit/, /^college$/]) : undefined)],
+  [/\b(hold|have)\b.*\bbachelor s?( degree)?\b|^bachelor s? degree in\b/, (q, f) => {
     const d = f.degree;
     if (!d?.usEquivalent || !d.level) return undefined;
-    if (/\brelevant|related|computer|engineering\b/.test(n(q.label)) && !/\b(comput|software|information|engineer)/i.test(d.field ?? "")) return undefined;
+    if (/\b(relevant|related|computer|engineering|information technology)\b/.test(n(q.label)) && !d.relevant && !/\b(comput|software|information|engineer)/i.test(d.field ?? "")) return undefined;
     return yn(q, true);
   }],
   // years per skill (options are year bands)
@@ -285,10 +338,103 @@ const FACT_RULES: FactRule[] = [
     if (/\bmedical device\b|\bsamd\b/.test(k)) asked.push(has(/samd/));
     return asked.length ? yn(q, asked.some(Boolean)) : undefined;
   }],
+  // "hands-on testing myself" vs "planned and led test cycles for other testers"
+  [/\bdirects? other testers\b|\b(led|lead|leading|directed|managed)\b.*\btesters\b/, (q, f) => {
+    if (!f.ledTeams || !q.options?.length || chooseOption(q.options, YES)) return undefined;
+    const o = chooseOption(q.options, f.ledTeams === "lead" ? [/\b(planned|led|lead|directed)\b/] : [/\bhands on testing myself\b/, /\bhands on\b(?!.*\b(led|lead|planned)\b)/]);
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
   [/\b(led|lead|leading|directed|directing|managed|managing)\b.*\b(testers|test team|qa team|team of|qa engineers|other testers)\b/, (q, f) =>
     !f.ledTeams || q.options?.some((o) => !/^(yes|no)\b/i.test(o)) ? undefined : yn(q, f.ledTeams === "lead")],
   [/^(do you have|have you)\b.*\b(wcag|section 508|accessibility)\b/, (q, f) => (f.accessibility === undefined || /\b(remediat\w*|fixing)\b/.test(n(q.label)) ? undefined : yn(q, f.accessibility))],
   [/^(do you have|have you)\b.*\bmobile (app )?test\w*\b/, (q, f) => (f.mobile ? yn(q, f.mobile !== "none") : undefined)],
+  // her full address (the profile street has no house number)
+  [/^(your )?(physical|legal|home|mailing|residential|permanent|current) address$|^what is your (physical|home|legal|mailing|current) address$|^full address$/, (q, f) => (f.address && !q.options?.length ? { kind: "value", value: f.address, source: "facts" } : undefined)],
+  [/^(what|which) (test |testing )?(automation )?(tools|frameworks|testing frameworks|test frameworks|automation tools)( have you| do you)( primarily| mostly)? (worked with|used|use)\b|^(what|which) testing frameworks have you\b/, (q, f) => (f.tools && !q.options?.length ? { kind: "value", value: f.tools, source: "facts" } : undefined)],
+  [/^(what|which) programming languages (are you|do you)\b/, (q, f) => (f.testLanguages && !q.options?.length ? { kind: "value", value: f.testLanguages, source: "facts" } : undefined)],
+  [/\b(which|what) (programming )?language do you (write|use) (most|mostly)\b|\blanguage do you write most of your test code\b/, (q, f) => {
+    if (!f.mainLanguage) return undefined;
+    if (!q.options?.length) return { kind: "value", value: f.mainLanguage, source: "facts" };
+    const want = /typescript|javascript/i.test(f.mainLanguage) ? [/\b(javascript|typescript)\b/] : [new RegExp(`^${n(f.mainLanguage)}$`), new RegExp(`\\b${n(f.mainLanguage)}\\b`)];
+    const o = chooseOption(q.options, want);
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
+  [/^(skills|key skills|top (3|three) skills|highlight your (professional |technical |professional technical )?skills|technical skills)( highlight your top (3|three) skills)?$/, (q, f) => (f.topSkills && !q.options?.length ? { kind: "value", value: f.topSkills, source: "facts" } : undefined)],
+  [/^reason for leaving$|^why (are you|did you) (leaving|leave|looking)\b/, (q, f) => (f.reasonLeaving && !q.options?.length ? { kind: "value", value: f.reasonLeaving, source: "facts" } : undefined)],
+  [/^(what|which) country are you (from|originally from)$|^country of (origin|birth)$/, (q, f) => val(q, f.countryFrom, f.countryFrom ? [new RegExp(`^${n(f.countryFrom)}$`), /^others?$/] : undefined)],
+  [/\b(meet|satisfy) (each of |all of )?the (basic|minimum|required) qualifications\b/, (q, f) => {
+    if (f.basicQuals === "yes") return yn(q, true);
+    if (f.basicQuals === "unsure" && q.options?.length) { const o = chooseOption(q.options, [/\bnot sure\b|\bunsure\b/]); return o ? { kind: "value", value: o, source: "facts" } : undefined; }
+    return undefined;
+  }],
+  [/\b(previously|ever) interviewed with\b|\binterviewed (with|at) .* (before|within|in the past)\b/, (q, f, c) => {
+    if (!f.interviewedCompanies) return undefined;
+    const co = n(c.job.company);
+    return f.interviewedCompanies.some((x) => n(x) && (co.includes(n(x)) || n(x).includes(co))) ? undefined : yn(q, false);
+  }],
+  [/^(current |most recent )?(position|job title|title|current title|current job title)$/, (q, f) => (f.resumeEmployers?.length && !q.options?.length ? { kind: "value", value: "QA Automation Engineer", source: "facts" } : undefined)],
+  // "Current Salary" asked as a currency and a period list
+  [/\b(current|previous|present) (base )?(salary|compensation|pay)\b/, (q, f) => {
+    if (!f.currentSalary || !q.options?.length) return undefined;
+    const o = chooseOption(q.options, [/^(us dollar|usd|united states dollar)\b/, /\bus dollar\b|\busd\b/, /^year(ly)?$/, /^annual(ly)?$/]);
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
+  // "Do you have 2+ years of ...", "more than 4 years of exp": her years against the number asked
+  [/\b(\d+)\s*\+?\s*(years|yrs)\b|\b(at least|more than|over|minimum of) (\d+) (years|yrs)\b/, (q, f) => {
+    if (!f.years || q.type === "textarea" || (q.options?.length && !chooseOption(q.options, YES))) return undefined;
+    const k = n(q.label);
+    if (!/^(do|have|are|did)\b/.test(k) || /\bhow many\b/.test(k)) return undefined;
+    const rest = k.replace(/\b\d+\b/g, " ").split(" ").filter((w) => w && !YEAR_WORDS.has(w) && !/^(do|you|have|has|are|of|exp|experience|years|yrs|in|with|a|the|least|more|than|over|minimum|focused|on|or|and|plus|that|includes|yourself|writing|software|including|engineering)$/.test(w));
+    if (rest.length) return undefined;
+    const nums = [...q.label.matchAll(/(\d+)\s*\+?\s*(?:years|yrs)/gi)].map((m) => Number(m[1]));
+    const need = Math.max(...nums, ...[...k.matchAll(/\b(?:at least|more than|over|minimum of) (\d+)/g)].map((m) => Number(m[1]) + (/more than|over/.test(m[0]) ? 0.01 : 0)));
+    const skill = SKILLS.find(([re]) => re.test(k))?.[1] ?? "qa";
+    const have = f.years[skill] ?? f.years.qa;
+    return have === undefined || !Number.isFinite(need) ? undefined : yn(q, have >= need);
+  }],
+  [/^(have you|do you) (used|use)\b.*\b(gen ?ai|genai|generative ai|ai) (tools?|assistants?)\b.*\b(testing|development|work)\b/, (q, f) => (f.years?.ai !== undefined ? yn(q, f.years.ai > 0) : undefined)],
+  [/\bexperience level with\b.*\b(selenium|playwright)\b/, (q, f) => {
+    const y = Math.max(f.years?.selenium ?? 0, f.years?.playwright ?? 0);
+    if (!q.options?.length || !y) return undefined;
+    const o = chooseOption(q.options, y >= 2 ? [/\bdemonstrable\b/, /\bextensive\w*\b/, /\bexpert\b/] : [/\bnot extensively\b/]);
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
+  // a contract at a stated hourly rate: yes when it is at least her rate and she takes contracts
+  [/\b\d+( \d+)? (hour|hr)\b|\bper hour\b/, (q, f) => {
+    const m = /\$\s?(\d+(?:\.\d+)?)\s*(?:\/|per)\s*(?:hour|hr)/i.exec(q.label);
+    if (!m || !f.hourlyRate || !f.employment || !/\bcontract\b/i.test(q.label)) return undefined;
+    return yn(q, Number(m[1]) >= f.hourlyRate && f.employment.includes("contract-w2"));
+  }],
+  // a location list with a "willing to relocate" choice (no yes/no)
+  [/\b(work )?location\b|\bwhich of the following applies\b/, (q, f) => {
+    if (!q.options?.length || chooseOption(q.options, YES) || f.onsiteElsewhere !== "yes" || q.options.some((o) => HOME.test(n(o)))) return undefined;
+    const o = chooseOption(q.options, [/\bwilling to relocate\b/, /\bwill relocate\b/]);
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
+  // "are you within driving distance of one of our hub cities?" with a "none of these" choice
+  [/\b(driving|commuting) distance\b|\bwithin reason(able)? (distance|driving)\b/, (q) => {
+    if (!q.options?.length || q.options.some((o) => HOME.test(n(o)))) return undefined;
+    const o = chooseOption(q.options, [/\bdo not live\b|\bnot within\b|\bnone of\b|\bnot in (driving|commuting) distance\b/]);
+    return o ? { kind: "value", value: o, source: "facts" } : undefined;
+  }],
+  // multi-choice "which of these have you done QA for" with a "none of these"
+  [/\b(which|select all) .*\b(have you|you have) (done|worked on|tested)\b|\bhave you done qa for\b/, (q, f) => {
+    if (!f.did || !q.options?.length) return undefined;
+    const picked = q.options.filter((o) => { const hits = DID.filter(([re]) => re.test(n(o))); return hits.length && hits.every(([, key]) => f.did!.includes(key)); });
+    if (picked.length) return { kind: "value", value: q.type === "multiselect" || q.type === "checkbox" ? picked : picked[0]!, source: "facts" };
+    if (q.options.every((o) => DID.some(([re]) => re.test(n(o))) || /\bnone\b/.test(n(o)))) { const none = chooseOption(q.options, [/\bnone\b/]); return none ? { kind: "value", value: none, source: "facts" } : undefined; }
+    return undefined;
+  }],
+  // "have you done X" from her ticked list: every topic named must be one of hers
+  [/^(do you have|have you|are you familiar|experience|hands on experience|ability to|bachelor)\b|\bexperience\b.*\?$/, (q, f) => {
+    if (!f.did || q.type === "textarea" || (q.options?.length && !chooseOption(q.options, YES))) return undefined;
+    const k = n(q.label);
+    const hits = DID.filter(([re]) => re.test(k)).map(([, key]) => key);
+    if (!hits.length) return undefined;
+    if (hits.every((h) => f.did!.includes(h))) return yn(q, true);
+    // "no" only when the question is about one topic alone (a list of several topics may be met in part)
+    return hits.length === 1 ? yn(q, false) : undefined;
+  }],
   // offices in another place: hybrid / onsite (Raleigh-area questions are yes)
   [PLACE_Q, (q, f) => {
     const k = n(q.label);
@@ -315,8 +461,8 @@ const FACT_RULES: FactRule[] = [
     return yn(q, v === "yes");
   }],
   // "information is true" / privacy / terms consent boxes
-  [/\b(certify|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
-    if (!f.attest || /\b(marked|safe sender|sender addresses)\b/.test(n(q.label))) return undefined;
+  [/\b(certif\w*|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
+    if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return undefined;
     if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
     if (q.options?.length) {
       const o = chooseOption(q.options, [/^(yes|i agree|agree|i confirm|confirm|acknowledge|i acknowledge|accept|i accept|i certify)\b/]);
