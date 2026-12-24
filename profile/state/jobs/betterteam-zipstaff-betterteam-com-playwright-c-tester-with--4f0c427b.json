@@ -1,6 +1,6 @@
 {
  "id": "betterteam:zipstaff.betterteam.com:playwright-c-tester-with-ai",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "betterteam:zipstaff.betterteam.com:playwright-c-tester-with-ai",
   "ats": "betterteam",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-23T20:53:04.471Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T22:24:48.615Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T22:24:48.615Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "fit": {
@@ -151,7 +161,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798059183.539959"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798151088.776989",
+  "applied": true
  }
 }
