@@ -197,7 +197,7 @@ export function readInPage(): PageField[] {
     if (el.getAttribute("aria-hidden") === "true" || (el.tabIndex === -1 && el.tagName === "INPUT" && t !== "file" && !el.getAttribute("role"))) continue;
     if (el.getAttribute("role") === "combobox" && el.tagName === "INPUT" && el.closest("[role=combobox]") !== el) continue;
     // the plain text box Workday keeps beside each list button is its helper, not a question
-    if (el.tagName === "INPUT" && el.previousElementSibling?.matches(WD_LIST)) continue;
+    if (el.tagName === "INPUT" && (el as HTMLInputElement).type === "text" && !el.id && !el.getAttribute("name") && el.previousElementSibling?.matches(WD_LIST)) continue;
     let label = labelOf(el);
     if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label)) {
       let p = el.parentElement;

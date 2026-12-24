@@ -26,6 +26,8 @@ export const AUTO_NOTE = "sent automatically (extension)";
 const ACCOUNT_PAGE = /\b(register|registration|sign-?up|sign-?in|log-?in|account|authentication|create-?profile)\b/i;
 const NAME_LABEL = /\b(first|full|legal|last|given|family)?\s*name\b/i;
 
+const hostOf = (u: string): string => { try { return new URL(u).hostname; } catch { return ""; } };
+
 /** sites that refuse an automatic Submit: never disguised, left for her */
 const NO_AUTO_ATS = new Set(["workable"]);
 
@@ -46,7 +48,8 @@ export function autoBase(r: JobRecord, maxProblems: number): boolean {
   if (!r.form.items.some((i) => NAME_LABEL.test(i.label))) return false;
   // Workable refuses a Submit it did not see a person press ("We couldn't process your request. Please access the
   // application from a different browser", 2026-12-24, three of three): those stay pre-filled for her own press
-  if (NO_AUTO_ATS.has(r.job.ats)) return false;
+  // the form's own site counts, not where the posting was found (a job-board posting whose form is on Workable)
+  if (NO_AUTO_ATS.has(r.job.ats) || NO_AUTO_ATS.has(r.form.ats) || /(^|\.)workable\.com$/i.test(hostOf(r.form.url))) return false;
   return fixUrl(r.form.url, r.id).includes("#ds=");
 }
 
@@ -61,6 +64,8 @@ const CLOUD_ONLY = /^(this site needs an account first|the form did not open by 
 /** Her Chrome may send this one when the page is complete, although the cloud left it to her (see CLOUD_ONLY). */
 export function chromeOk(r: JobRecord, maxProblems: number): boolean {
   if (!r.form?.manual || !CLOUD_ONLY.test(r.form.manual)) return false;
+  // the cloud never saw the form, so it cannot know whether it asks her name: her Chrome checks that before Submit
+  // (content.js sawName), so a talent-community or newsletter page is never sent as an application
   return autoBase({ ...r, form: { ...r.form, manual: undefined, items: [{ n: 0, label: "Name", required: true }, ...r.form.items] } } as JobRecord, maxProblems);
 }
 

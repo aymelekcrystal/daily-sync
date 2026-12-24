@@ -80,6 +80,10 @@ describe("her Chrome may send what only the cloud could not open (2026-12-24)", 
     wk.job = { ...wk.job, ats: "workable" };
     expect(chromeOk(wk, 0)).toBe(false);
     expect(chromeOk(rec([], [], { manual: "the form did not open by itself", url: "https://x.icims.com/jobs/1/login" }), 0)).toBe(false);
+    // found on a job board, form on Workable: still never by itself
+    expect(chromeOk(rec([], [], { manual: "the site shows a bot check", ats: "workable" }), 0)).toBe(false);
+    expect(chromeOk(rec([], [], { manual: "the site shows a bot check", ats: "indeed", url: "https://apply.workable.com/acme/j/1/apply/" }), 0)).toBe(false);
+    expect(autoOk(rec([], [item({})], { ats: "workable" }), 0)).toBe(false);
   });
 });
 

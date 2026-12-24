@@ -54,4 +54,11 @@ describe("one by one: what is left for her, in one visible tab", () => {
     expect((await t.lineup("next")).left).toBe(0);
     expect(mem.lineup).toBeNull();
   });
+
+  it("never opens one whose Submit was already pressed", async () => {
+    const { t, tabs, mem } = load([j("a", { manual: "this site needs an account first" }), j("b", { manual: "this site needs an account first" })]);
+    mem["u:sent:a"] = "2026-12-24T22:00:00Z";
+    expect(await t.lineup("start")).toMatchObject({ company: "B", left: 0 });
+    expect(tabs.map((x) => x.url)).toEqual(["https://x.com/b#ds=b"]);
+  });
 });

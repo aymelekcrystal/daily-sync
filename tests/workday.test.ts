@@ -95,4 +95,20 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     expect(w.or).toEqual({ pages: ["email", "form"], submitted: true });
     await page.close();
   }, 90000);
+
+  it("her Chrome never sends a page left to her that never asked her name (talent community), nor past a robot-check box", async () => {
+    const q = { ...queue, jobs: [{ id: "x:acme:1", company: "Acme", title: "QA", url: "https://x.com/1", chrome: true, manual: "the form did not open by itself", items: [] }] };
+    for (const search of ["", "?robot=1"]) {
+      const page = await browser.newPage();
+      await page.addInitScript(stub(q));
+      await page.goto(fixture.replace("form-workday", "form-talent") + search + "#ds=" + encodeURIComponent("x:acme:1") + "&send=1&auto=1");
+      await page.addScriptTag({ content: ext("read.js") });
+      await page.addScriptTag({ content: ext("content.js") });
+      await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });
+      const w = await page.evaluate(() => ({ clicks: (window as unknown as { __clicks: number }).__clicks, msgs: (window as unknown as W).__msgs }));
+      expect(w.clicks).toBe(0);
+      expect(w.msgs.at(-1)!.why).toMatch(search ? /robot check/ : /never asked her name/);
+      await page.close();
+    }
+  }, 90000);
 });

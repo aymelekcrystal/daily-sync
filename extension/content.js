@@ -231,12 +231,15 @@
     const wd = document.querySelector(`${WD("bottom-navigation-next-button")}, ${WD("pageFooterNextButton")}`);
     if (wd && visible(wd)) return STEP_RE.test(wd.innerText || "") ? wd : null; // on Workday's last page it says Submit
     if (submitButton()) return null;
-    const inBanner = (b) => !!b.closest('[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [id*="onetrust" i]');
+    const inBanner = (b) => !!b.closest('[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [id*="onetrust" i], [id*="didomi" i], [class*="didomi" i], [class*="cky-" i], [id*="usercentrics" i], [class*="gdpr" i], [id*="gdpr" i]');
     return [...document.querySelectorAll('button, input[type="submit"], input[type="button"], [role="button"], a.btn, a.button')].filter(visible)
       .find((b) => STEP_RE.test(b.innerText || b.value || b.getAttribute("aria-label") || "") && !inBanner(b)) || null;
   }
   // which page of the form is showing: Workday's progress bar, else the address and the first box this code read
   const stepMark = () => (document.querySelector(WD("progressBarActiveStep"))?.innerText || "") + "|" + location.pathname;
+  // her name was asked on an earlier page of this application (also before a page load: sign-in, next step)
+  const nameAsked = () => { try { return !!state.job && sessionStorage.getItem("ds-name") === state.job.id; } catch { return false; } };
+  // compared with the page this code filled last (stepAt is set after every fill), never with an older one
   function stepMoved() {
     const first = state.fields[0] && el(state.fields[0].key);
     return (state.stepAt != null && stepMark() !== state.stepAt) || (!!state.fields.length && (!first || !first.isConnected));
@@ -430,6 +433,9 @@
     }
     fields = fields.filter((f) => !f.virtual);
     state.fields = fields;
+    state.stepAt = stepMark();
+    // her name was asked on some page of this application (a talent-community or newsletter form never asks it)
+    if (fields.some((f) => /\b(first|full|legal|last|given|family)?\s*name\b/i.test(f.label) && !/company|employer|school|reference|referr/i.test(f.label))) { state.sawName = true; try { sessionStorage.setItem("ds-name", state.job ? state.job.id : ""); } catch { /* private mode */ } }
     let done = 0;
     for (const f of fields) {
       try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
@@ -462,6 +468,8 @@
     watchSubmit();
     watchNew();
     watchTyping();
+    // sent by her Chrome although the cloud never saw the form: only an application that asked who she is
+    if (state.autoSend && state.job && state.job.chrome && !state.job.full && !state.job.auto && !state.sawName && !nameAsked()) { state.autoSend = false; if (isAuto()) return autoDone(false, why("the page never asked her name, so it may not be the application: check it")); }
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
     else { askDrafts(fields); guard(); }
@@ -660,7 +668,8 @@
       if (t) return;
       t = setTimeout(async () => {
         t = null;
-        if (state.job && (isWorkday() || state.steps) && state.fields.length && stepMoved() && !state.filling) { state.settled = false; state.tried = {}; fill(); return; }
+        // a new page of a form with several pages (she pressed Next herself): fill it whole; never after Submit
+        if (state.job && (isWorkday() || state.steps) && state.fields.length && stepMoved() && !state.filling && !state.beforeText && (state.refillPages = (state.refillPages || 0) + 1) <= 20) { state.settled = false; state.tried = {}; fill(); return; }
         const fresh = [...document.querySelectorAll("input, textarea, select, [role=combobox]")].filter((x) => !x.hasAttribute("data-aa-key") && !x.closest("[data-aa-skip]") && (x.type === "file" || visible(x)) && !/^(hidden|submit|button|image|reset|search)$/i.test(x.type || ""));
         if (!fresh.length) return;
         const fields = self.__dsRead();
@@ -772,7 +781,11 @@
   }
 
   function robotCheck() {
-    return [...document.querySelectorAll("iframe")].some((f) => /recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(f.src || "") && f.getBoundingClientRect().width > 100 && f.getBoundingClientRect().height > 100 && getComputedStyle(f).visibility !== "hidden");
+    const shown = (f) => { const r = f.getBoundingClientRect(); return getComputedStyle(f).visibility !== "hidden" && r.width > 100 && r.height > 40; };
+    // the picture challenge, and the boxes a person must tick ("I'm not a robot", Cloudflare Turnstile, hCaptcha);
+    // the invisible kind (size=invisible) shows nothing and asks nothing
+    return [...document.querySelectorAll("iframe")].some((f) => shown(f) && (/recaptcha\/(api2|enterprise)\/bframe|hcaptcha\.com.*challenge|challenges\.cloudflare\.com/.test(f.src || "") && f.getBoundingClientRect().height > 100
+      || (/recaptcha\/(api2|enterprise)\/anchor/.test(f.src || "") && !/size=invisible/.test(f.src || "")) || /challenges\.cloudflare\.com\/cdn-cgi\/challenge-platform|hcaptcha\.com\/.*checkbox/.test(f.src || "")));
   }
 
   // many sites load a new "thank you" page after Submit, which stops this script before it can report:

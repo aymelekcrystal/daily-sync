@@ -378,7 +378,10 @@ async function lineupList() {
   // what was tried and needs her, least work first; then what was never tried and is left to her
   const tried = Object.entries(needs).sort((a, b) => String(a[1].why).length - String(b[1].why).length).map(([id]) => id);
   const rest = (q.jobs || []).filter((j) => j.manual && !needs[j.id]).map((j) => j.id);
-  return [...tried, ...rest].filter((id) => !lineupDone[id] && byId[id] && byId[id].go).map((id) => byId[id]);
+  // never one whose Submit was already pressed (by her or by this code): she could otherwise send it twice
+  const ids = [...tried, ...rest].filter((id) => !lineupDone[id] && byId[id] && byId[id].go);
+  const pressed = await chrome.storage.local.get(ids.map((id) => "u:sent:" + id));
+  return ids.filter((id) => !pressed["u:sent:" + id]).map((id) => byId[id]);
 }
 async function lineupOpen(lu) {
   const list = await lineupList();
@@ -409,6 +412,9 @@ async function lineupSent(tabId, job) {
   if (!lu || !tabId || lu.tab !== tabId || (job && lu.id !== job)) return;
   await chrome.storage.local.set({ lineup: { ...lu, id: "" } });
   await new Promise((r) => setTimeout(r, 4000)); // let her see "Sent"
+  // she pressed Next in the meantime: that one is open now, leave it
+  const { lineup: now } = await chrome.storage.local.get("lineup");
+  if (!now || now.tab !== lu.tab || now.id) return;
   await lineupOpen(lu);
 }
 chrome.tabs.onRemoved.addListener((tabId) => { chrome.storage.local.get("lineup").then(({ lineup: lu }) => { if (lu && lu.tab === tabId) chrome.storage.local.set({ lineup: null }); }); });
