@@ -129,6 +129,8 @@
     return /^(-+|select( an?)?( option| one)?\.*|choose( an?)?( option| one)?\.*|please select.*|none)?$/i.test(t) ? "" : t;
   }
 
+  const openOptions = () => [...document.querySelectorAll(OPTION)].filter(visible);
+
   async function fillCombo(e, v) {
     if (plainList(e)) {
       if (plainValue(e)) return true; // never overwrite what is already there
@@ -143,12 +145,17 @@
       return false;
     }
     const control = e.closest('[class*="control"]') || e.parentElement;
+    // a list left open by an earlier box (greenhouse 2026-12-24: the country list stayed open and every later list
+    // then looked at its 244 countries and found no match): close it, and never count options that were there before
+    let stale = openOptions();
+    if (stale.length) { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); await sleep(150); stale = openOptions(); }
+    const old = new Set(stale);
     e.focus();
     if (control) control.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
     setNative(e, v);
     for (let i = 0; i < 10; i++) {
       await sleep(250);
-      const opts = [...document.querySelectorAll(OPTION)].filter(visible).map((o) => ({ o, t: o.innerText }));
+      const opts = openOptions().filter((o) => !old.has(o)).map((o) => ({ o, t: o.innerText }));
       const hit = pick(opts, v);
       if (hit) {
         hit.o.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
@@ -157,6 +164,8 @@
       }
     }
     e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    setNative(e, ""); // what was typed to search must not stay in the box
+    e.blur();
     return false;
   }
 
