@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:833038000005180045",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "zoho_recruit:833038000005180045",
   "ats": "zoho_recruit",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:42.683Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T22:27:15.006Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T22:27:15.007Z",
+   "note": "sent by her (extension)"
   }
  ],
  "fit": {
@@ -543,7 +553,8 @@
   "manual": "the form asks for the code in a picture"
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798061262.527409"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798151235.029439",
+  "applied": true
  }
 }

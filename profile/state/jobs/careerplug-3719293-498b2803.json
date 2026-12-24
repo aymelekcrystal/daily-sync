@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3719293",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "careerplug:3719293",
   "ats": "careerplug",
@@ -91,6 +91,16 @@
    "state": "posted",
    "at": "2026-12-23T20:19:21.154Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T22:27:13.600Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T22:27:13.600Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "tailor": {
@@ -344,8 +354,9 @@
   ]
  },
  "slack": {
-  "channel": "C0CRX0BEJ5Q",
-  "ts": "1798058956.259259"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798151233.694499",
+  "applied": true
  },
  "checkedAt": "2026-12-23T20:08:05.936Z",
  "fit": {

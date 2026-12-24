@@ -1,6 +1,6 @@
 {
  "id": "workable:clearlyagile:AEFCF98B75",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "workable:clearlyagile:AEFCF98B75",
   "ats": "workable",
@@ -68,6 +68,16 @@
    "state": "posted",
    "at": "2026-12-23T20:39:42.499Z",
    "note": "cloud send 2026-12-23 did not go (page stayed on \"Submitting...\", no confirmation page and no confirmation email): back to waiting for her"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T22:27:14.181Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T22:27:14.182Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "tailor": {
@@ -212,8 +222,9 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797280109.885739"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798151234.201269",
+  "applied": true
  },
  "fit": {
   "ok": true,
