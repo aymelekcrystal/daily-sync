@@ -190,6 +190,22 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 35000);
 
+  it("a page that wipes the boxes and removes the panel after the fill is filled again (greenhouse, 2026-12-24)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "zoho_recruit:9", company: "Acme", title: "QA", url: "https://example.com/q", items: [{ n: 1, label: "First Name", answer: "Crystal" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-zoho") + "#ds=" + encodeURIComponent("zoho_recruit:9"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (document.getElementById("fn") as HTMLInputElement).value === "Crystal" && [...document.documentElement.children].some((e) => e.shadowRoot), undefined, { timeout: 20000 });
+    // the page "finishes loading": boxes empty again, panel gone
+    await page.evaluate(() => { (document.getElementById("fn") as HTMLInputElement).value = ""; [...document.documentElement.children].filter((e) => e.shadowRoot).forEach((e) => e.remove()); });
+    await page.waitForFunction(() => (document.getElementById("fn") as HTMLInputElement).value === "Crystal" && [...document.documentElement.children].some((e) => e.shadowRoot), undefined, { timeout: 20000 });
+    const left = await page.evaluate(() => JSON.parse(document.documentElement.getAttribute("data-ds-left") || "[]") as { l: string; known: boolean }[]);
+    expect(left.some((x) => x.l === "Email" && x.known === false)).toBe(true);
+    await page.close();
+  }, 50000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };

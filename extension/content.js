@@ -269,6 +269,9 @@
       const e = el(f.key) || (f.optionKeys && el(Object.values(f.optionKeys)[0]));
       if (e) { const t = e.closest("fieldset, [class*='field'], [class*='question']") || e; t.style.outline = "3px solid #f5c400"; t.setAttribute("data-ds-mark", "1"); }
     }
+    // what is left, for whoever checks the page: the question, its kind, and whether an answer exists but did not go
+    // in (never the answer itself)
+    try { document.documentElement.setAttribute("data-ds-left", JSON.stringify(empty.map((f) => ({ l: f.label.slice(0, 60), t: kindOf(f), known: known(f) })))); } catch { /* page forbids it */ }
     const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
     panel(`Filled ${done} of ${fields.length}.${left}`);
     for (const f of fields) state.tried[f.key + f.label] = true;
@@ -277,7 +280,28 @@
     watchTyping();
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job) probeDone(empty);
-    else askDrafts(fields);
+    else { askDrafts(fields); guard(); }
+  }
+
+  const kindOf = (f) => (f.optionKeys ? "options" : f.combobox ? "list" : f.type || "text");
+  function known(f) { if (f.type === "file") return false; try { const v = answerFor(f); return v != null && v !== ""; } catch { return false; } }
+  // "label [answer known]" marks a box whose answer exists but would not go in: a fault of this code, not a question for her
+  const leftList = (empty) => empty.slice(0, 8).map((f) => f.label.slice(0, 40) + (known(f) ? " [answer known]" : "")).join("; ");
+
+  // A page that finishes loading after the fill (React pages: job-boards.greenhouse.io 2026-12-24) puts every box back
+  // to empty and removes this panel: she then sees an unfilled page with nothing to press. Look again twice and fill
+  // once more when a box that was filled is empty again or the panel is gone.
+  function guard() {
+    if (state.guarding) return;
+    state.guarding = true;
+    let runs = 0;
+    const look = async () => {
+      const gone = window.top === window && state.panel && !state.panel.host.isConnected;
+      if (gone) state.panel = null;
+      const wiped = self.__dsRead().some((f) => state.filled[key(f.label)] && f.type !== "file" && isEmpty(f));
+      if ((gone || wiped) && runs < 2) { runs++; await fill(); }
+    };
+    for (const ms of [3000, 8000, 15000]) setTimeout(() => { look().catch(() => { /* next look */ }); }, ms);
   }
 
   // Written questions the system has no answer for (it could not see them in the morning): ask for drafts now.
@@ -339,7 +363,7 @@
       await sleep(500);
       empty = self.__dsRead().filter((f) => f.required && isEmpty(f));
     }
-    autoDone(false, why(empty.length ? `${empty.length} required box(es) empty: ${empty.slice(0, 8).map((f) => f.label.slice(0, 40)).join("; ")}` : robotCheck() ? "everything is filled; the site shows a robot check, then press Submit" : "everything required is filled: check it and press Submit"));
+    autoDone(false, why(empty.length ? `${empty.length} required box(es) empty: ${leftList(empty)}` : robotCheck() ? "everything is filled; the site shows a robot check, then press Submit" : "everything required is filled: check it and press Submit"));
   }
 
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
@@ -361,7 +385,7 @@
       return autoSubmit(self.__dsRead().filter((f) => f.required && isEmpty(f)));
     }
     if (empty.length) {
-      autoDone(false, `${empty.length} required box(es) empty: ${empty.slice(0, 8).map((f) => f.label.slice(0, 40)).join("; ")}`);
+      autoDone(false, `${empty.length} required box(es) empty: ${leftList(empty)}`);
       panel(`<b>Not sent yet:</b> ${empty.length} required box(es) are empty (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Fill them and press Submit; I will save the answers.`);
       return;
     }
