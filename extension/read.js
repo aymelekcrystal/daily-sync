@@ -214,7 +214,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     }],
     [/\breferr(ed|al)\b/, (q, f) => {
       if (f.referred !== "no") return void 0;
-      if (!q.options?.length && q.type !== "checkbox" && /\b(name|who)\b/.test(n(q.label))) return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
+      if (!q.options?.length && q.type !== "checkbox" && (/\b(name|who|code|email|e mail|id)\b/.test(n(q.label)) || !/^(were|was|are|have|did|do|is)\b/.test(n(q.label))))
+        return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
       return yn(q, false);
     }],
     [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => f.militaryOrGov5y === void 0 ? void 0 : yn(q, f.militaryOrGov5y)],
