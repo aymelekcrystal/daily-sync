@@ -29,12 +29,17 @@ const NAME_LABEL = /\b(first|full|legal|last|given|family)?\s*name\b/i;
 /** sites that refuse an automatic Submit: never disguised, left for her */
 const NO_AUTO_ATS = new Set(["workable"]);
 
-export function autoOk(r: JobRecord, maxProblems: number): boolean {
+/**
+ * May go out by itself once every required box is filled: everything autoOk asks except a complete form. Her
+ * browser knows answers the cloud does not (the fact sheet kept on her computer), so a form with blanks here can
+ * still be complete there; the page code presses Submit only when nothing required is empty.
+ */
+export function autoBase(r: JobRecord, maxProblems: number): boolean {
   if (r.state !== "posted" || !r.form || r.form.manual || r.form.closed || !r.tailor) return false;
   if ((r.tailor.problems ?? []).length > maxProblems) return false;
   // never by itself unless the fit check said the posting fits her background (2026-12-14: AeroVect vehicle testing)
   if (r.fit?.ok !== true || r.fit.thin || r.fit.unsure) return false;
-  if (r.form.items.some((i) => i.drafted || i.need)) return false;
+  if (r.form.items.some((i) => i.drafted)) return false;
   // never by itself on a sign-up / sign-in page or a form that does not ask her name (2026-12-13: a staffing site's
   // "register" page with only email + phone was marked for automatic sending)
   if (ACCOUNT_PAGE.test(new URL(r.form.url, "https://x/").pathname)) return false;
@@ -42,7 +47,11 @@ export function autoOk(r: JobRecord, maxProblems: number): boolean {
   // Workable refuses a Submit it did not see a person press ("We couldn't process your request. Please access the
   // application from a different browser", 2026-12-24, three of three): those stay pre-filled for her own press
   if (NO_AUTO_ATS.has(r.job.ats)) return false;
-  return readyToSubmit(reviewJob(r), new Map()) && fixUrl(r.form.url, r.id).includes("#ds=");
+  return fixUrl(r.form.url, r.id).includes("#ds=");
+}
+
+export function autoOk(r: JobRecord, maxProblems: number): boolean {
+  return autoBase(r, maxProblems) && !r.form!.items.some((i) => i.need) && readyToSubmit(reviewJob(r), new Map());
 }
 
 export function writeQueue(cfg: Config, store: JobStore): number {
@@ -65,6 +74,10 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     // the extension may send this one by itself (only when she switched that on): the form is complete without any
     // drafted text, nothing is left for her, and the resume passed its checks
     auto: autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
+    // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
+    full: autoBase(r, p.limits.autoMaxProblems),
+    // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
+    manual: r.form?.manual,
     go: fixUrl(r.form?.url ?? r.job.url, r.id),
     items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer, drafted: i.drafted })),
   }));

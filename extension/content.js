@@ -42,6 +42,8 @@
   function findJob(data) {
     // Gönder in Slack opens the page with #ds=<id>&send=1: fill and press Submit by itself (once)
     if (/[#&]auto=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-auto", "1"); } catch { /* private mode */ } }
+    // "try every waiting one": fill and tell what is left, never press Submit (probe=1)
+    if (/[#&]probe=1\b/.test(location.hash)) { try { sessionStorage.setItem("ds-probe", "1"); history.replaceState(null, "", location.href.replace(/&probe=1\b/, "").replace(/[#&]auto=1\b/, "")); } catch { /* private mode */ } }
     if (/[#&]send=1\b/.test(location.hash)) {
       state.autoSend = true;
       try { history.replaceState(null, "", location.href.replace(/&send=1\b/, "").replace(/&auto=1\b/, "")); } catch { /* keep going */ }
@@ -249,6 +251,9 @@
     state.fields = fields;
     if (fields.length < 2) {
       if (window.top !== window) return;
+      // opened by the extension itself: say so now instead of leaving the tab open until it times out (a form inside
+      // a frame is filled there and cannot answer for this page, so that case waits)
+      if (isAuto() && state.job && !document.querySelector("iframe")) return autoDone(false, why("the form did not open on this page"));
       return panel(document.querySelector("iframe") ? "If the form is inside the page frame it is being filled there. Otherwise press Apply on the page, then <b>Fill</b>." : "No form on this page yet. Press Apply on the page, then <b>Fill</b>.");
     }
     let done = 0;
@@ -271,6 +276,7 @@
     watchNew();
     watchTyping();
     if (state.autoSend && state.job) autoSubmit(empty);
+    else if (isProbe() && state.job) autoDone(false, why(empty.length ? `${empty.length} required box(es) empty: ${empty.slice(0, 8).map((f) => f.label.slice(0, 40)).join("; ")}` : robotCheck() ? "everything is filled; the site shows a robot check, then press Submit" : "everything required is filled: check it and press Submit"));
     else askDrafts(fields);
   }
 
@@ -317,6 +323,9 @@
 
   // opened by the extension itself (automatic sending): tell it how this tab ended, it closes the tab
   function isAuto() { try { return sessionStorage.getItem("ds-auto") === "1"; } catch { return false; } }
+  function isProbe() { try { return sessionStorage.getItem("ds-probe") === "1"; } catch { return false; } }
+  // what is left for her, after the helper's own reason for leaving this posting to her (account, picture code...)
+  function why(t) { return (state.job && state.job.manual ? String(state.job.manual).slice(0, 80) + " | " : "") + t; }
   function autoDone(sent, why) { if (isAuto()) send({ type: "auto:done", sent, why: why || "" }); }
 
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
@@ -338,7 +347,7 @@
       return autoSubmit(self.__dsRead().filter((f) => f.required && isEmpty(f)));
     }
     if (empty.length) {
-      autoDone(false, `${empty.length} required box(es) empty: ${empty.slice(0, 3).map((f) => f.label).join("; ").slice(0, 90)}`);
+      autoDone(false, `${empty.length} required box(es) empty: ${empty.slice(0, 8).map((f) => f.label.slice(0, 40)).join("; ")}`);
       panel(`<b>Not sent yet:</b> ${empty.length} required box(es) are empty (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Fill them and press Submit; I will save the answers.`);
       return;
     }
