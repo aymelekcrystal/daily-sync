@@ -117,6 +117,14 @@ const Inbox = z.object({
 
 export async function processInbox(cfg: Config, store: JobStore, slack?: Slack): Promise<number> {
   const dir = join(cfg.profileDir, "state", "inbox");
+  // an "Applied" post that failed earlier (Slack error) is made now: nothing else would try it again
+  if (slack && cfg.profile.slack?.applied) {
+    for (const r of store.all().filter((x) => x.state === "submitted" && x.slack && !x.slack.applied && !x.slack.removed)) {
+      const auto = r.history.some((h) => h.note === AUTO_NOTE);
+      await recordApplied(cfg, slack, r, auto ? "sent automatically (browser)" : "sent by you (browser)");
+      if (r.slack?.applied) store.save(r);
+    }
+  }
   if (!existsSync(dir)) return 0;
   const done = join(dir, "done");
   mkdirSync(done, { recursive: true });
@@ -148,8 +156,11 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
         if (!v || v.length > 500 || neverLearn(a.label) || perCompany(a.label) || /^(true|false|on)$/i.test(v)) continue;
         learned[questionKey(a.label)] = v;
       }
-      if (m.sent && rec && ["posted", "approved", "manual", "skipped", "unsure"].includes(rec.state)) {
-        if (rec.state === "posted" || rec.state === "approved") store.move(rec, "manual", "she finished it in her browser");
+      // a send counts in whatever state the record is: one that arrives while the posting is being re-read or
+      // re-tailored must not be dropped (the review would come back and could be sent a second time)
+      if (m.sent && rec && rec.state !== "submitted") {
+        if (rec.state === "failed") store.move(rec, "picked", "sent from the browser after all");
+        if (!["manual", "skipped", "unsure"].includes(rec.state)) store.move(rec, "manual", "she finished it in her browser");
         store.move(rec, "submitted", m.auto ? AUTO_NOTE : "sent by her (extension)");
         ledger.add({ id: rec.id, company: rec.job.company, title: rec.job.title, url: rec.job.url, appliedAt: m.submittedAt, source: "manual" });
         if (slack) {

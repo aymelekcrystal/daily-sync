@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { root } from "./helpers.js";
 
 // the extension's background file, run against a stand-in for Chrome
-function load(jobs: object[], sweep = "") {
+function load(jobs: object[], sweep = "", net = { putFails: false }) {
   const mem = { local: {} as Record<string, unknown>, session: {} as Record<string, unknown> };
   const area = (s: Record<string, unknown>) => ({
     get: async (k: string | string[]) => Object.fromEntries((Array.isArray(k) ? k : [k]).filter((x) => x in s).map((x) => [x, structuredClone(s[x])])),
@@ -19,17 +19,18 @@ function load(jobs: object[], sweep = "") {
   const chrome = {
     storage: { local: area(mem.local), session: area(mem.session) },
     windows: { create: async ({ url }: { url: string }) => { const id = opened.length + 1; opened.push({ id, url }); return { tabs: [{ id }] }; } },
-    tabs: { create: async () => ({ id: 99 }), remove: async (id: number) => { closed.push(id); }, onRemoved: ev(), onUpdated: ev() },
+    tabs: { get: async (id: number) => ((globalThis as unknown as { __gone?: boolean }).__gone ? Promise.reject(new Error("no tab")) : { id }), create: async () => ({ id: 99 }), remove: async (id: number) => { closed.push(id); }, onRemoved: ev(), onUpdated: ev() },
     runtime: { onInstalled: ev(), onStartup: ev(), onMessage: ev(), getManifest: () => ({ version: "0" }), getURL: (f: string) => "ext://" + f },
     alarms: { create() {}, onAlarm: ev() },
     action: { onClicked: ev(), setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {} },
   };
-  const fetch = async (u: string) => u.startsWith("ext://")
+  const fetch = async (u: string, o?: { method?: string }) => u.startsWith("ext://")
     ? { ok: u.endsWith("sweep.json") && !!sweep, json: async () => ({ id: sweep }) }
+    : (o?.method === "PUT" && net.putFails) ? { ok: false, status: 409, json: async () => ({}), text: async () => "conflict" }
     : { ok: true, json: async () => (u.includes("queue.json") ? { autoOn: true, jobs } : {}) };
   const ctx = vm.createContext({ chrome, fetch, URL, Date, Promise, setTimeout, btoa, unescape, encodeURIComponent, console, structuredClone });
-  vm.runInContext(readFileSync(join(root, "extension/background.js"), "utf8") + "\nglobalThis.t = { autoTick, autoReport };", ctx);
-  return { t: (ctx as { t: { autoTick(): Promise<void>; autoReport(m: object, s: object): Promise<void> } }).t, opened, closed, mem };
+  vm.runInContext(readFileSync(join(root, "extension/background.js"), "utf8") + "\nglobalThis.t = { autoTick, autoReport, handle };", ctx);
+  return { t: (ctx as { t: { autoTick(): Promise<void>; autoReport(m: object, s: object): Promise<void>; handle(m: object, s: object): Promise<{ ok: boolean; data?: unknown }> } }).t, opened, closed, mem, net };
 }
 
 const j = (id: string, host: string, auto = true) => ({ id, auto, go: `https://${host}/apply/${id}#ds=${id}` });
@@ -59,11 +60,11 @@ describe("automatic sending: several at once", () => {
     const { t, closed, mem } = load([j("w1", "apply.workable.com")]);
     await t.autoTick();
     await t.autoReport({ type: "auto:clicked" }, { tab: { id: 1 } });
-    const tabs = mem.session.autoTabs as Record<string, { at: number }>;
+    const tabs = mem.local.autoTabs as Record<string, { at: number }>;
     tabs["1"]!.at = Date.now() - 6 * 60 * 1000;
     await t.autoTick();
     expect(closed).toEqual([]);
-    expect(mem.session.autoTabs).toEqual({});
+    expect(mem.local.autoTabs).toEqual({});
   });
 
   it("try every waiting one: each opens once, Submit only where the helper allows it, the rest is only read", async () => {
@@ -86,5 +87,40 @@ describe("automatic sending: several at once", () => {
     mem.local["u:sent:a1"] = "2026-12-24T21:00:00Z";
     await t.autoTick();
     expect(opened).toHaveLength(0);
+  });
+
+  it("a send she confirmed herself stops the automatic sender for that posting (2026-12-24 audit)", async () => {
+    const { t, opened, mem } = load([j("a1", "jobs.ashbyhq.com")]);
+    await t.handle({ type: "inbox", body: { job: "a1", sent: true, auto: false, answers: [] } }, { tab: { id: 7 } });
+    expect(mem.local["u:sent:a1"]).toBeTruthy();
+    await t.autoTick();
+    expect(opened).toEqual([]);
+  });
+
+  it("only one of two pages of a posting may press Submit", async () => {
+    const { t } = load([]);
+    const [a, b] = await Promise.all([t.handle({ type: "claim", id: "x1" }, {}), t.handle({ type: "claim", id: "x1" }, {})]);
+    expect([(a.data as { granted: boolean }).granted, (b.data as { granted: boolean }).granted].sort()).toEqual([false, true]);
+  });
+
+  it("a confirmed send whose write fails is kept and written at the next tick", async () => {
+    const { t, mem, net } = load([], "", { putFails: true });
+    const r = await t.handle({ type: "inbox", body: { job: "g9", sent: true, auto: true, answers: [] } }, { tab: { id: 3 } });
+    expect(r).toMatchObject({ ok: true, data: "queued" });
+    expect(mem.local.outbox).toHaveLength(1);
+    net.putFails = false;
+    await t.autoTick();
+    expect(mem.local.outbox).toEqual([]);
+  }, 40000);
+
+  it("a window that is gone frees its place and is written down", async () => {
+    const { t, mem } = load([j("a1", "jobs.ashbyhq.com")]);
+    await t.autoTick();
+    expect(Object.keys(mem.local.autoTabs as object)).toEqual(["1"]);
+    (globalThis as unknown as { __gone?: boolean }).__gone = true;
+    await t.autoTick();
+    delete (globalThis as unknown as { __gone?: boolean }).__gone;
+    expect(mem.local.autoTabs).toEqual({});
+    expect((mem.local.autoLog as { text: string }[])[0]!.text).toBe("the window was closed before a result");
   });
 });

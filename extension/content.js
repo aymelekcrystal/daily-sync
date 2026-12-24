@@ -10,6 +10,8 @@
   const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
   // a button that only opens the form (Zoho Recruit)
+  // wording that contains the confirmation words but says the opposite
+  const REFUSED_RE = /(not|n't|could not|unable to|failed to|before (your|the) application (is|can be)) (be |been )?(successfully )?(submitted|received|sent|processed|complete)|couldn['’]t process your request/i;
   const OPEN_RE = /^(i['’]m interested|apply( for (this|the) (job|position|role))?( now)?)$/i; // Zoho Recruit; BambooHR's "Apply for This Job"
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
   // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
@@ -294,6 +296,9 @@
     }
     // her ask (2026-12-24): let the whole page load first. Boxes filled while the page is still building itself are
     // emptied again, so wait until nothing on it has changed for a moment (at most 8 s), then read the form afresh.
+    // "press Submit" reaches every frame of the page: only the application form itself may act on it, never a
+    // newsletter or contact form that happens to sit in another frame
+    if (window.top !== window && state.autoSend && !fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label))) state.autoSend = false;
     if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (fields.length < 2) {
@@ -452,10 +457,19 @@
     if (again.length) return autoSubmit(again);
     const btn = submitButton();
     if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); autoDone(false, "Submit button not found"); return; }
-    await send({ type: "store:set", key: flag, value: new Date().toISOString() });
+    // only one page of a posting may press: the background checks and sets the flag in one step (two pages that both
+    // read "not pressed yet" a moment apart pressed twice). An older background without it: read again, then set.
+    const c = await send({ type: "claim", id: state.job.id });
+    let granted = c.ok && c.data ? !!c.data.granted : null;
+    if (granted === null) {
+      const now = await send({ type: "store:get", key: flag });
+      granted = !(now.ok && now.data);
+      if (granted) await send({ type: "store:set", key: flag, value: new Date().toISOString() });
+    }
+    if (!granted) { panel("Submit was already pressed for this job in another page. I did not press it again."); autoDone(false, "Submit was already pressed once for this job"); return; }
     panel("Everything is filled. <b>Sending...</b>");
     state.beforeText = document.body.innerText || "";
-    if (isAuto()) send({ type: "auto:clicked" });
+    if (isAuto()) await send({ type: "auto:clicked" }); // before the click: a page that leaves at once would drop it
     btn.click();
   }
 
@@ -632,15 +646,33 @@
   // the next page (same site, same tab) finishes the report
   function markPending() {
     if (!state.job) return;
-    try { sessionStorage.setItem("ds-pending", JSON.stringify({ job: state.job.id, at: Date.now(), url: location.href })); } catch { /* private mode */ }
+    const p = { job: state.job.id, at: Date.now(), url: location.href };
+    try { sessionStorage.setItem("ds-pending", JSON.stringify({ ...p, hops: 0 })); } catch { /* private mode */ }
+    send({ type: "pending:set", body: p }); // the thank-you page may be on another site: the background keeps it by tab
   }
-  async function checkPending() {
+  function clearPending() {
+    try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ }
+    send({ type: "pending:clear" });
+  }
+  // Only the first two pages after the press, within 5 minutes, can confirm it: a later page of the site that lists
+  // old applications ("Application received") is not a confirmation of this one.
+  async function pendingHere() {
     let p = null;
     try { p = JSON.parse(sessionStorage.getItem("ds-pending") || "null"); } catch { /* none */ }
-    if (!p || Date.now() - p.at > 15 * 60 * 1000) return;
+    if (p) {
+      if (Date.now() - p.at > 5 * 60 * 1000 || (p.hops || 0) >= 2) { try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ } p = null; }
+      else { try { sessionStorage.setItem("ds-pending", JSON.stringify({ ...p, hops: (p.hops || 0) + 1 })); } catch { /* private mode */ } }
+    }
+    const r = await send({ type: "pending?" });
+    return p || (r.ok && r.data) || null;
+  }
+  async function checkPending() {
+    if (window.top !== window) return;
+    const p = await pendingHere();
+    if (!p) return;
     for (let i = 0; i < 10; i++) {
-      if (CONFIRM_RE.test(document.body.innerText || "")) {
-        try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ }
+      if (CONFIRM_RE.test(document.body.innerText || "") && !REFUSED_RE.test(document.body.innerText || "")) {
+        clearPending();
         const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, auto: isAuto(), answers: [] } });
         if (r.ok) autoDone(true);
         if (window.top === window) { state.job = state.job || { id: p.job, company: "" }; panel(r.ok ? "Sent. Saved as applied." : `Could not save: ${esc(r.error)}`); }
@@ -666,22 +698,32 @@
     let sent = false;
     let told = false;
     let extra = 0;
-    for (let i = 0; i < 15 && !sent; i++) {
+    let saved = false;
+    // some sites take long to answer (CareerPlug 2026-12-24: the company's mail came, the page was never seen to
+    // confirm in 15 s): an automatic window waits its whole time, her own press one minute
+    const limit = isAuto() ? 270 : 60;
+    for (let i = 0; i < limit && !sent; i++) {
       await sleep(1000);
-      sent = !said && CONFIRM_RE.test(document.body.innerText || "");
+      const text = document.body.innerText || "";
+      sent = !said && CONFIRM_RE.test(text) && !REFUSED_RE.test(text);
+      // what she typed is saved after 15 s whatever the page does later
+      if (!sent && i === 14 && answers.length && !saved) { saved = true; const w = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent: false, auto: false, answers } }); panel(w.ok ? `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).` : `Could not save: ${esc(w.error)}`); }
       if (!sent && robotCheck()) {
         if (!told) { panel("The site wants a robot check: pick the pictures and press Verify. I will finish after that."); told = true; }
         if (extra++ < 180) i = Math.min(i, 10); // keep waiting (up to ~3 min) while she solves it
       }
     }
+    // the page stayed and never confirmed: a later page of this site must not be taken for the confirmation
+    if (!sent && location.href === startUrl) clearPending();
+    if (!sent && saved) return;
     if (!sent && !answers.length) {
       // a new page may still confirm it (ds-pending); Gönder will not press Submit again for this job
       panel("I did not see a confirmation yet. If the page shows an error, fix it and press Submit yourself; otherwise check your email.");
       return;
     }
     state.learnSent = sent;
-    if (sent) { try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ } }
-    const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, auto: sent && isAuto(), answers } });
+    if (sent) clearPending();
+    const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, auto: sent && isAuto(), answers: saved ? [] : answers } });
     if (sent && r.ok) autoDone(true);
     panel(r.ok ? (sent ? "Sent. Saved as applied" + (answers.length ? ` and learned ${answers.length} new answer(s).` : ".") : `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).`) : `Could not save: ${esc(r.error)}`);
   }
@@ -693,6 +735,9 @@
     const local = await send({ type: "store:get", key: "bank" });
     if (local.ok && local.data) state.data.bank = { ...(state.data.bank || {}), ...local.data };
     state.job = findJob(r.data);
+    // a tab the automatic sender opened stays one on every site and frame it shows (this page's own note is per site)
+    const au = await send({ type: "auto?" });
+    if (au.ok && au.data) { try { sessionStorage.setItem("ds-auto", "1"); if (au.data.probe && !au.data.clicked) sessionStorage.setItem("ds-probe", "1"); } catch { /* private mode */ } }
     // embedded forms (iframes) belong to the job the top page found; "" clears what an earlier page in this tab set
     if (window.top === window) send({ type: "tabjob", id: state.job ? state.job.id + (state.autoSend ? "\n1" : "") : "" });
     if (window.top !== window && !state.job) {
