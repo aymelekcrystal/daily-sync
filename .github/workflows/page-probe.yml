@@ -27,4 +27,6 @@ jobs:
           # url "survey": rehearse the prepare step on waiting jobs (texts = filter | max); nothing is saved or sent
           # url "fit": rehearse the fit check on waiting reviews (texts = extra job ids); nothing is saved or deleted
           if [ "$URL" = "fit" ]; then npx tsx scripts/fit-dry.ts "${T[@]}"; exit; fi
+          # url "recon": read-only look at sites that need her (texts = urls); presses only Apply-type buttons
+          if [ "$URL" = "recon" ]; then npx tsx scripts/blocked-recon.ts "${T[@]}"; exit; fi
           if [ "$URL" = "survey" ]; then npx tsx scripts/form-survey.ts "${T[@]}"; else npx tsx scripts/page-probe.ts "$URL" "${T[@]}"; fi
