@@ -1,6 +1,6 @@
 {
  "id": "manatal:7X736V5X",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "manatal:7X736V5X",
   "ats": "manatal",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-24T21:33:36.414Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-24T21:34:49.719Z",
+   "note": "fixed resume, 1 model call, covers 91%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Software QA/test engineer, 3-6 years, Raleigh hybrid; matches her skills.",
   "at": "2026-12-24T21:33:36.414Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/manatal_7X736V5X/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T7",
+   "T3",
+   "T6",
+   "T12",
+   "T1",
+   "T4",
+   "A2",
+   "A4",
+   "A6",
+   "A3",
+   "A8",
+   "P1",
+   "P2",
+   "P11",
+   "P10",
+   "P7",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 91,
+   "missing": [
+    "Coordinate user acceptance testing with business stakeholders"
+   ]
+  }
  }
 }
