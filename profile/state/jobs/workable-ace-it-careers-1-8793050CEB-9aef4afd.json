@@ -1,6 +1,6 @@
 {
  "id": "workable:ace-it-careers-1:8793050CEB",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "workable:ace-it-careers-1:8793050CEB",
   "ats": "workable",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:40.444Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T21:28:21.694Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T21:28:21.695Z",
+   "note": "sent by her (extension)"
   }
  ],
  "fit": {
@@ -197,7 +207,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798061260.139549"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798147701.731629",
+  "applied": true
  }
 }
