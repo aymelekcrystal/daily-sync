@@ -50,6 +50,20 @@ export function autoBase(r: JobRecord, maxProblems: number): boolean {
   return fixUrl(r.form.url, r.id).includes("#ds=");
 }
 
+/**
+ * Reasons that only say what the cloud's browser could not do: a sign-in it does not have, a form that did not open
+ * for it, a robot check shown to a data-centre address. Her own Chrome often gets through (2026-12-24 round: CareerPlug
+ * and Indeed postings "left to her" were filled completely there), so there the page code may press Submit once every
+ * required box is filled and no robot check shows. A picture code, a required link or an automation question stays hers.
+ */
+const CLOUD_ONLY = /^(this site needs an account first|the form did not open by itself|the site shows a bot check)/;
+
+/** Her Chrome may send this one when the page is complete, although the cloud left it to her (see CLOUD_ONLY). */
+export function chromeOk(r: JobRecord, maxProblems: number): boolean {
+  if (!r.form?.manual || !CLOUD_ONLY.test(r.form.manual)) return false;
+  return autoBase({ ...r, form: { ...r.form, manual: undefined, items: [{ n: 0, label: "Name", required: true }, ...r.form.items] } } as JobRecord, maxProblems);
+}
+
 export function autoOk(r: JobRecord, maxProblems: number): boolean {
   return autoBase(r, maxProblems) && !r.form!.items.some((i) => i.need) && readyToSubmit(reviewJob(r), new Map());
 }
@@ -76,6 +90,8 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     auto: autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
     // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
     full: autoBase(r, p.limits.autoMaxProblems),
+    // left to her only because the cloud could not get in: her Chrome may send it when every required box is filled
+    chrome: chromeOk(r, p.limits.autoMaxProblems),
     // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
     manual: r.form?.manual,
     go: fixUrl(r.form?.url ?? r.job.url, r.id),

@@ -3,7 +3,7 @@ import { mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { JobStore } from "../engine/core/store.js";
-import { AUTO_NOTE, autoOk, writeQueue } from "../engine/steps/queue.js";
+import { AUTO_NOTE, autoOk, chromeOk, writeQueue } from "../engine/steps/queue.js";
 import { loadConfig } from "../engine/core/config.js";
 import { readFileSync, mkdirSync } from "node:fs";
 import { root } from "./helpers.js";
@@ -58,6 +58,28 @@ describe("automatic sending: which applications qualify", () => {
     unsure.fit = { ok: true, why: "borderline: needs Web3", at: "", unsure: true };
     expect(autoOk(unsure, 0)).toBe(false);
     expect(autoOk(no, 0)).toBe(false);
+  });
+});
+
+describe("her Chrome may send what only the cloud could not open (2026-12-24)", () => {
+  it("account sites, forms that did not open and bot checks seen by the cloud: yes; picture codes and the rest: no", () => {
+    expect(chromeOk(rec([], [], { manual: "this site needs an account first" }), 0)).toBe(true);
+    expect(chromeOk(rec([], [], { manual: "the form did not open by itself (it may want a sign-in or an extra click)" }), 0)).toBe(true);
+    expect(chromeOk(rec([], [], { manual: "the site shows a bot check" }), 0)).toBe(true);
+    expect(chromeOk(rec([], [], { manual: "the form asks for the code in a picture" }), 0)).toBe(false);
+    expect(chromeOk(rec([], [], { manual: "required GitHub/portfolio link" }), 0)).toBe(false);
+    expect(chromeOk(rec([], [], { manual: "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)" }), 0)).toBe(false);
+    expect(chromeOk(rec([], [item({})]), 0)).toBe(false); // not left to her: the usual rules decide
+  });
+  it("keeps every other rule: fit verdict, resume checks, Workable, sign-in pages", () => {
+    const misfit = rec([], [], { manual: "this site needs an account first" });
+    misfit.fit = { ok: false, why: "hardware testing", at: "" };
+    expect(chromeOk(misfit, 0)).toBe(false);
+    expect(chromeOk(rec(["Pendo: repeats the phrase"], [], { manual: "this site needs an account first" }), 0)).toBe(false);
+    const wk = rec([], [], { manual: "the site shows a bot check" });
+    wk.job = { ...wk.job, ats: "workable" };
+    expect(chromeOk(wk, 0)).toBe(false);
+    expect(chromeOk(rec([], [], { manual: "the form did not open by itself", url: "https://x.icims.com/jobs/1/login" }), 0)).toBe(false);
   });
 });
 

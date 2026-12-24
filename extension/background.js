@@ -249,7 +249,7 @@ async function autoTickNow() {
     const pressed = !!autoTried[job.id] || !!(await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id];
     if (inSweep) { sweep.done[job.id] = 1; await chrome.storage.local.set({ sweep }); }
     if (pressed) continue;
-    const send = !!job.auto || !!job.full;
+    const send = !!job.auto || !!job.full || !!job.chrome; // chrome: left to her only because the cloud could not get in
     if (send) { autoTried[job.id] = Date.now(); await chrome.storage.local.set({ autoTried }); }
     const tabId = await autoOpen(job.go + (job.go.includes("#") ? "&" : "#") + (send ? "send=1&auto=1" : "auto=1&probe=1"), Object.keys(autoTabs).length);
     if (tabId == null) { // nothing opened: not a try

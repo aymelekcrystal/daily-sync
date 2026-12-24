@@ -54,7 +54,8 @@ async function press(page: Page, re: RegExp, autoId?: string): Promise<boolean> 
 async function main(): Promise<void> {
   const urls = process.argv.slice(2);
   const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
-  for (const url of urls) {
+  for (const arg of urls) {
+    const [url, ...needles] = arg.split("::");
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
     try {
@@ -72,6 +73,16 @@ async function main(): Promise<void> {
         if (await press(page, /^(i['’]m interested|apply( now)?)$/i)) await dump(page, "after I'm interested");
       } else if (!/\/apply\/email|login/.test(url)) {
         if (await press(page, /^\s*(apply( now| for this (job|position))?|apply online)\s*$/i)) await dump(page, "after Apply");
+      }
+      // the HTML around texts given after "::" (to teach the page code a widget), e.g. url::I agree::NEXT
+      for (const n of needles) {
+        const html = await page.evaluate((t) => {
+          const hit = [...document.querySelectorAll("label, button, span, a, div")].find((e) => e.children.length < 4 && (e.textContent || "").trim().toLowerCase().startsWith(t.toLowerCase()));
+          let b: Element | null | undefined = hit;
+          for (let i = 0; i < 4 && b?.parentElement; i++) b = b.parentElement;
+          return b ? b.outerHTML.replace(/\s+/g, " ").slice(0, 3000) : "(not found)";
+        }, n).catch((e: Error) => String(e.message));
+        console.log(`  -- html around "${n}":\n${html}`);
       }
     } catch (e) {
       console.log(`\n=== ${url}\n  error: ${(e as Error).message.slice(0, 200)}`);
