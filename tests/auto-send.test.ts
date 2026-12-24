@@ -22,6 +22,12 @@ function rec(problems: string[], items: object[], extra: object = {}) {
 }
 
 describe("automatic sending: which applications qualify", () => {
+  it("Workable refuses automatic presses: never by itself there", () => {
+    const r = rec([], [item({})]);
+    r.job = { ...r.job, ats: "workable" };
+    expect(autoOk(r, 0)).toBe(false);
+  });
+
   it("a complete form with a checked resume qualifies", () => {
     expect(autoOk(rec([], [item({})]), 0)).toBe(true);
   });

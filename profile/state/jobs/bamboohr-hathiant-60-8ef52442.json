@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:hathiant:60",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "bamboohr:hathiant:60",
   "ats": "bamboohr",
@@ -40,6 +40,16 @@
   {
    "state": "posted",
    "at": "2026-12-23T20:53:03.475Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T21:21:47.425Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T21:21:47.426Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "fit": {
@@ -233,7 +243,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798059182.481579"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798147307.713569",
+  "applied": true
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "manatal:L3W47438",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "manatal:L3W47438",
   "ats": "manatal",
@@ -48,6 +48,16 @@
    "state": "posted",
    "at": "2026-12-23T20:21:23.008Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T21:21:51.366Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T21:21:51.366Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "tailor": {
@@ -162,8 +172,9 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1797174338.455269"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798147311.403429",
+  "applied": true
  },
  "fit": {
   "ok": true,

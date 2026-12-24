@@ -1,6 +1,6 @@
 {
  "id": "manatal:L3766W6W",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "manatal:L3766W6W",
   "ats": "manatal",
@@ -38,6 +38,16 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:36.882Z"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-24T21:21:50.765Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-24T21:21:50.765Z",
+   "note": "sent automatically (extension)"
   }
  ],
  "fit": {
@@ -157,7 +167,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798061256.585849"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798147310.790209",
+  "applied": true
  }
 }
