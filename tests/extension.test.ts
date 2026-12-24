@@ -266,6 +266,27 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 60000);
 
+  it("a look-alike option is never taken, and a list's own first option is not her answer", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "x:8", company: "Acme", title: "QA", url: "https://example.com/p", auto: true, full: true, items: [
+      { n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Gender", answer: "Male" }, { n: 3, label: "Country", answer: "US" },
+      { n: 4, label: "Notice period", answer: "2 weeks" }, { n: 5, label: "Years of QA experience", answer: "7" }, { n: 6, label: "Degree", answer: "Bachelor" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.addInitScript(() => { addEventListener("click", (e) => { if ((e.target as HTMLElement).matches?.("button[type=submit]")) { e.preventDefault(); (window as unknown as { __clicks: number }).__clicks = ((window as unknown as { __clicks?: number }).__clicks || 0) + 1; } }, true); });
+    await page.goto(page0.replace("form-basic", "form-pick") + "#ds=" + encodeURIComponent("x:8") + "&send=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
+    await page.waitForTimeout(3000);
+    const w = await page.evaluate(() => ({
+      v: ["g", "c", "n", "y", "d"].map((id) => { const e = document.getElementById(id) as HTMLSelectElement; return e.options[e.selectedIndex]!.text; }),
+      left: (JSON.parse(document.documentElement.getAttribute("data-ds-left")!) as { l: string }[]).map((x) => x.l).sort(),
+      clicks: (window as unknown as { __clicks?: number }).__clicks || 0,
+    }));
+    expect(w).toEqual({ v: ["Select...", "Select...", "Select...", "0-1", "Bachelor's degree"], left: ["Country", "Gender", "Notice period", "Years of QA experience"], clicks: 0 });
+    await page.close();
+  }, 60000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };

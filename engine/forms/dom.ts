@@ -34,7 +34,8 @@ export function readInPage(): PageField[] {
     const s = getComputedStyle(el as HTMLElement);
     const r = (el as HTMLElement).getBoundingClientRect();
     // parked far outside the page (a trap box a person never sees): not visible
-    const off = r.right + window.scrollX < -50 || r.bottom + window.scrollY < -50;
+    // (a list's own input is no trap: react-select parks the input of a list without search just off the left edge)
+    const off = el.getAttribute("role") !== "combobox" && (r.right + window.scrollX < -50 || r.bottom + window.scrollY < -50);
     return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0) && !off;
   };
   const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => txt(document.getElementById(id))).join(" "));

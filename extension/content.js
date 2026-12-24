@@ -168,9 +168,13 @@
       if (us.length) return us[0];
     }
     if (STATES[w]) { const st = options.find((o) => norm(o.t) === STATES[w]); if (st) return st; }
-    const starts = options.filter((o) => norm(o.t).startsWith(w));
+    // only as whole words ("Male" is not in "Female", "US" not in "Australia"), and never behind a word that turns
+    // the meaning ("2 weeks" is not "More than 2 weeks")
+    const word = new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)");
+    const starts = options.filter((o) => norm(o.t).startsWith(w) && word.test(norm(o.t)));
     if (starts.length) return one(starts);
-    return one(options.filter((o) => norm(o.t).includes(w)));
+    const TURN = /(^|[^a-z])(more|less|fewer|greater|over|under|than|not|non|no|never|except|without|other|former|un)[^a-z]/;
+    return one(options.filter((o) => { const t = norm(o.t); const m = word.exec(t); return !!m && !TURN.test(t.slice(0, m.index + 1)); }));
   }
   // "Raleigh, NC" in a city list that offers "Raleigh, North Carolina, United States": the city, in her state
   function pickPlace(options, want) {
@@ -395,7 +399,9 @@
     if (f.combobox) return fillCombo(e, String(v));
     if (e.tagName === "SELECT") {
       const o = pick([...e.options].map((o) => ({ o, t: o.text })), String(v));
-      if (!o) return false;
+      // no option fits her answer: whatever the list shows by itself is not her answer (a list without an empty
+      // first line shows its first option)
+      if (!o) { (state.unfit = state.unfit || {})[f.key] = e.value; return false; }
       e.value = o.o.value;
       e.dispatchEvent(new Event("change", { bubbles: true }));
       return true;
@@ -432,6 +438,7 @@
     return /^-?\s*(none|select)?\s*-?$/i.test(t) ? "" : t;
   }
 
+  const unfit = (f, e) => !!state.unfit && state.unfit[f.key] === e.value;
   function isEmpty(f) {
     const e = el(f.key);
     if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => on(el(k)));
@@ -448,7 +455,7 @@
       const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
       return !v && !(e.value || "").trim();
     }
-    if (e.tagName === "SELECT") return noChoice(e);
+    if (e.tagName === "SELECT") return noChoice(e) || unfit(f, e);
     if (f.type === "checkbox") return !e.checked;
     return !(e.value || "").trim();
   }
@@ -460,7 +467,7 @@
     if (f.combobox && lyte(e)) return lyteValue(e);
     if (f.combobox && plainList(e)) return plainValue(e);
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
-    if (e.tagName === "SELECT") return noChoice(e) ? "" : e.options[e.selectedIndex].text.trim();
+    if (e.tagName === "SELECT") return noChoice(e) || unfit(f, e) ? "" : e.options[e.selectedIndex].text.trim();
     if (f.type === "checkbox") return "";
     return (e.value || "").trim();
   }
