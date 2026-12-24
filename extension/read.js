@@ -2,15 +2,15 @@
 self.__dsRead = function () { var __name = function (f) { return f; }; return (function readInPage(){const out=[];let n=0;const clean=__name(t=>(t??"").replace(/\s+/g," ").trim(),"clean");const HIDDEN_TEXT="svg,style,script,noscript,template";const txt=__name(n2=>{if(!n2)return"";if(!n2.querySelector(HIDDEN_TEXT))return clean(n2.textContent);const c=n2.cloneNode(true);c.querySelectorAll(HIDDEN_TEXT).forEach(x=>x.remove());return clean(c.textContent)},"txt");const visible=__name(el=>{const s=getComputedStyle(el);const r=el.getBoundingClientRect();return s.display!=="none"&&s.visibility!=="hidden"&&(r.width>0||r.height>0)},"visible");const byIds=__name(ids=>clean((ids??"").split(/\s+/).map(id=>txt(document.getElementById(id))).join(" ")),"byIds");const without=__name((label,el)=>{el.setAttribute("data-aa-self","");const c=label.cloneNode(true);el.removeAttribute("data-aa-self");let top=c.querySelector("[data-aa-self]");while(top&&top.parentElement!==c)top=top.parentElement;top?.remove();if(txt(c))return txt(c);const d=label.cloneNode(true);d.querySelectorAll("input,select,textarea,option,ul,[role=listbox],.application-field,[class*=dropdown],[class*=single-value],[class*=placeholder]").forEach(x=>x.remove());return txt(d)},"without");const labelOf=__name(el=>{const id=el.id;if(id){const l=document.querySelector(`label[for="${CSS.escape(id)}"]`);if(l&&l.contains(el)&&without(l,el))return without(l,el);if(l&&!l.contains(el)&&txt(l))return txt(l)}const lb=byIds(el.getAttribute("aria-labelledby"));if(lb)return lb;const al=clean(el.getAttribute("aria-label"));if(al&&/^(month|day|year|mm|dd|yyyy)$/i.test(al)){const q=precedingText(el);return q?`${q} - ${al.toLowerCase()}`:al}if(al&&!/^(select|search|choose|please select|select an option|select one)\W*$/i.test(al))return al;const wrap=el.closest("label");if(wrap){const t=without(wrap,el);if(t)return t}if(el.type==="checkbox"&&el.parentElement&&el.parentElement.querySelectorAll("input,select,textarea").length===1){const own=txt(el.parentElement);if(own&&own.length<300)return own}const ph=clean(el.getAttribute("placeholder"));const genericPh=!ph||/^(type|enter|select|search|start typing|your (answer|response)|choose|\.\.\.)/i.test(ph);if(!genericPh&&el.closest("fieldset, [class*=address], [class*=Address]"))return ph;const near=nearbyLabel(el)||(genericPh?precedingText(el):"");if(near)return near;return ph||clean(el.getAttribute("name"))},"labelOf");const nearbyLabel=__name(el=>{let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const cands=Array.from(p.querySelectorAll('label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4')).reverse();for(const cand of cands){if(cand.contains(el)||cand.querySelector("input,select,textarea"))continue;if(cand.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING)continue;const t=txt(cand);if(t&&t.length<400)return t}if(p.querySelectorAll("input:not([type=hidden]),select,textarea").length>6)break}return""},"nearbyLabel");const precedingText=__name(el=>{let q=el;for(let i=0;q&&i<7;i++,q=q.parentElement){const prev=q.previousElementSibling;if(prev&&!prev.querySelector("input,select,textarea,[role=combobox],button")){const t=txt(prev);if(t&&t.length>2&&t.length<400)return t}if(q.parentElement&&q.parentElement.querySelectorAll("input:not([type=hidden]),select,textarea,[role=combobox]").length>3)break}return""},"precedingText");const groupLabel=__name(el=>{const fs=el.closest("fieldset");const lg=fs?.querySelector("legend");if(lg&&txt(lg))return txt(lg);const g=el.closest('[role="radiogroup"],[role="group"]');if(g){const t=byIds(g.getAttribute("aria-labelledby"))||clean(g.getAttribute("aria-label"));if(t)return t}const near=nearbyLabel(el);if(near)return near;let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const cand=p.querySelector(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label");if(cand&&!cand.contains(el)&&!cand.querySelector("input")&&txt(cand))return txt(cand)}return clean(el.getAttribute("name"))},"groupLabel");const reqClass=__name(el=>{const l=el.id&&document.querySelector(`label[for="${CSS.escape(el.id)}"]`)||el.closest('[class*="fieldEntry"],[class*="field-entry"]')?.querySelector("label");return!!l&&/(^|[\s_-])required/i.test(l.className||"")},"reqClass");const isReq=__name((el,label)=>el.required||el.getAttribute("aria-required")==="true"||/[*✱]|\(required\)/i.test(label)||/[a-z)]\s+Required$/.test(label)||reqClass(el),"isReq");const tag=__name(el=>{const k=`f${n++}`;el.setAttribute("data-aa-key",k);return k},"tag");const strip=__name(l=>l.split(" | ")[0].replace(/\s+(choose|select|upload|attach) (a )?file\b/i,"").replace(/[*✱]/g," ").replace(/\(required\)/gi," ").replace(/\s+/g," ").trim().replace(/([a-z)])\s+Required$/,"$1").replace(/\s*:$/,""),"strip");const sharedQuestion=__name(el=>{if(el.type!=="checkbox")return void 0;const holder=el.closest("[aria-labelledby]");const ids=(holder?.getAttribute("aria-labelledby")??"").split(/\s+/).filter(Boolean);return ids.length>=2&&document.getElementById(ids[0])&&!holder.contains(document.getElementById(ids[0]))?`lb:${ids[0]}`:void 0},"sharedQuestion");const yesNo=Array.from(document.querySelectorAll('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]')).filter(c=>c.querySelectorAll("button[aria-pressed]").length>=2&&visible(c)&&!c.parentElement?.closest('[class*="yesno"], [class*="yes-no"], [class*="YesNo"]'));for(const c of yesNo){c.setAttribute("data-aa-skip","");const entry=c.closest('[class*="fieldEntry"],[class*="field-entry"]')??c.parentElement;const lab=entry.querySelector("label");const label=txt(lab)||nearbyLabel(c);const optionKeys={};for(const b of Array.from(c.querySelectorAll("button[aria-pressed]")))optionKeys[txt(b)]=tag(b);const req=/[*✱]/.test(label)||!!lab&&/(^|[\s_-])required/i.test(lab.className||"");out.push({key:optionKeys[Object.keys(optionKeys)[0]],label:strip(label),type:"radio",required:req,options:Object.keys(optionKeys),optionKeys})}const groups=new Map;const els=Array.from(document.querySelectorAll("input, textarea, select, [role=combobox]"));for(const el of els){if(el.closest("[data-aa-skip]"))continue;const ident=[el.getAttribute("name"),el.id,el.getAttribute("data-automation-id")].join(" ").toLowerCase();if(/honey|beecatcher|bot.?trap|hp_|_hp\b/.test(ident))continue;const t=(el.getAttribute("type")??"").toLowerCase();if(el.tagName==="INPUT"&&["hidden","submit","button","image","reset","search"].includes(t))continue;if(el.tagName==="INPUT"&&(t==="radio"||t==="checkbox")){const name=sharedQuestion(el)??(el.name||el.id);const g=groups.get(name)??[];g.push(el);groups.set(name,g);continue}if(t!=="file"&&!visible(el))continue;if(el.getAttribute("aria-hidden")==="true"||el.tabIndex===-1&&el.tagName==="INPUT"&&t!=="file"&&!el.getAttribute("role"))continue;if(el.getAttribute("role")==="combobox"&&el.tagName==="INPUT"&&el.closest("[role=combobox]")!==el)continue;let label=labelOf(el);if(t==="file"&&!/r[eé]sum[eé]|cv|cover/i.test(label)){let p=el.parentElement;for(let i=0;p&&i<5;i++,p=p.parentElement){const m=/(r[eé]sum[eé]\s*\/\s*cv|r[eé]sum[eé]|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent??"");if(m){label=m[1].normalize("NFD").replace(/[\u0300-\u036f]/g,"")+(/[*✱]/.test(p.textContent??"")&&/\b(required)\b|[*✱]/.test(label+(p.querySelector("label")?.textContent??""))?" *":"");break}}}const type=el.tagName==="TEXTAREA"?"textarea":el.tagName==="SELECT"?el.multiple?"multiselect":"select":el.getAttribute("role")==="combobox"?"select":t==="file"?"file":t==="email"?"email":t==="tel"?"phone":t==="url"?"url":t==="number"?"number":t==="date"?"date":"text";const f={key:tag(el),label:strip(label),type,required:isReq(el,label)};if(el.tagName==="SELECT")f.options=Array.from(el.options).map(o=>clean(o.textContent)).filter(o=>o&&!/^(select|choose|please select|--)/i.test(o));if(el.getAttribute("role")==="combobox")f.combobox=true;out.push(f)}for(const g of groups.values()){const first=g[0];if(!g.some(visible)&&!g.some(x=>x.closest("label")&&visible(x.closest("label"))))continue;const isRadio=first.type==="radio";if(!isRadio&&g.length===1){const label2=labelOf(first);out.push({key:tag(first),label:strip(label2),type:"checkbox",required:isReq(first,label2)});continue}const shared=sharedQuestion(first);const label=shared&&txt(document.getElementById(shared.slice(3)))||groupLabel(first);const optionKeys={};for(const x of g)optionKeys[labelOf(x)||x.value]=tag(x);out.push({key:optionKeys[Object.keys(optionKeys)[0]],label:strip(label),type:isRadio?"radio":"multiselect",required:g.some(x=>x.required)||isReq(first,label),options:Object.keys(optionKeys),optionKeys})}out.forEach((f,i)=>{const next=out[i+1];if(f.type==="select"&&/^(search|select\W*|)$/i.test(f.label)&&next&&(next.type==="phone"||/phone/i.test(next.label)))f.label="Phone country code"});const seen={};for(const f of out)seen[f.label]=(seen[f.label]??0)+1;const PARTS=[[/street|address.?(1|line.?1)?$|addr1|line1/i,"Street"],[/address.?2|line.?2|addr2|apt|suite|unit/i,"Address line 2"],[/city|town|locality/i,"City"],[/state|province|region/i,"State"],[/zip|postal|post.?code/i,"ZIP"],[/country/i,"Country"]];for(const f of out){if((seen[f.label]??0)<2||f.optionKeys)continue;const e=document.querySelector(`[data-aa-key="${f.key}"]`);if(!e)continue;const ph=clean(e.getAttribute("placeholder"));const ident=[e.getAttribute("name"),e.id,e.getAttribute("autocomplete"),ph].join(" ");const part=PARTS.find(([re])=>re.test(ident))?.[1]??(ph&&!/^(type|enter|select|search|start typing|your|choose)/i.test(ph)?ph:"");if(part&&part.toLowerCase()!==f.label.toLowerCase())f.label=`${f.label} - ${part}`}return out})(); };
 (() => {
   // engine/core/time.ts
-  function addDays(d, n2) {
-    return new Date(d.getTime() + n2 * 864e5);
+  function addDays(d, n3) {
+    return new Date(d.getTime() + n3 * 864e5);
   }
 
   // engine/forms/salary.ts
   var NUM = String.raw`\$\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([kK])?`;
   var RANGE = new RegExp(`${NUM}\\s*(?:-|\u2013|\u2014|to)\\s*${NUM}(?:\\s*(?:/|per)\\s*(hour|hr|year|yr|annum))?`, "i");
-  function toNum(n2, k) {
-    const v = parseFloat(n2.replace(/,/g, ""));
+  function toNum(n3, k) {
+    const v = parseFloat(n3.replace(/,/g, ""));
     return k ? v * 1e3 : v;
   }
   function parsePay(text) {
@@ -27,7 +27,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const mid = (p.min + p.max) / 2;
     return p.unit === "hour" ? Math.round(mid) : Math.round(mid / 1e3) * 1e3;
   }
-  var fmtMoney = (n2) => "$" + n2.toLocaleString("en-US");
+  var fmtMoney = (n3) => "$" + n3.toLocaleString("en-US");
 
   // engine/forms/guards.ts
   var norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -38,7 +38,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     new RegExp(String.raw`\b${AI}\b.*\b${APP}\b`),
     new RegExp(String.raw`\b${APP}\b.*\b${AI}\b`),
     /\b(written|completed|filled( out)?|generated|prepared|submitted|assisted) (by|with|using) (an? )?(ai|human|person|tool|bot|chat ?gpt|software)\b/,
-    /\bare you (a )?(real )?(human|person)\b/
+    /\bare you (a )?(real )?(human|person)\b/,
+    // seen on waiting forms 2026-12-24: "Are you applying via an automated script or spoofing?", "To confirm you are a human applicant, select..."
+    /\b(automated scripts?|spoofing)\b/,
+    /\b(confirm|prove|verify) (that )?you are (a )?(real )?(human|person)\b/
   ];
   function asksAboutAutomation(label) {
     const k = norm(label);
@@ -49,11 +52,287 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     return NEVER.test(label) || asksAboutAutomation(label);
   }
 
+  // engine/forms/facts.ts
+  var n = questionKey;
+  var YES = [/^yes\b/, /^y$/, /^true$/];
+  var NO = [/^no\b/, /^n$/, /^false$/];
+  var DECLINE = [/\b(prefer not|don t wish|do not wish|choose not|decline|not to (say|disclose|answer)|rather not)\b/];
+  function yn(q, yes) {
+    if (q.options?.length) {
+      const o = chooseOption(q.options, yes ? YES : NO);
+      return o ? { kind: "value", value: o, source: "facts" } : void 0;
+    }
+    if (q.type === "checkbox") return yes ? { kind: "value", value: "true", source: "facts" } : { kind: "skip", reason: "unchecked (facts)" };
+    return { kind: "value", value: yes ? "Yes" : "No", source: "facts" };
+  }
+  var tri = (q, v) => v === "yes" ? yn(q, true) : v === "no" ? yn(q, false) : void 0;
+  var val = (q, v, want) => {
+    if (!v) return void 0;
+    if (!q.options?.length) return { kind: "value", value: v, source: "facts" };
+    const o = chooseOption(q.options, want ?? [new RegExp(`^${n(v)}$`), new RegExp(`\\b${n(v)}\\b`)]);
+    return o ? { kind: "value", value: o, source: "facts" } : void 0;
+  };
+  function yearBand(options, years2) {
+    const fits = [];
+    for (const o of options) {
+      const k = n(o);
+      let lo, hi;
+      let m;
+      if (/^(none|no experience|0)$/.test(k) || /^none\b/.test(k)) [lo, hi] = [0, 0];
+      else if ((m = /\b(less than|under|fewer than|below) (\d+)/.exec(k)) || (m = /^<\s*(\d+)/.exec(o.trim()))) [lo, hi] = [0, Number(m[m.length - 1]) - 0.01];
+      else if (m = /\b(more than|over|above) (\d+)/.exec(k)) [lo, hi] = [Number(m[2]) + 0.01, Infinity];
+      else if ((m = /^(\d+)\s*\+/.exec(o.trim())) || (m = /\b(\d+) (or more|and above|plus)\b/.exec(k))) [lo, hi] = [Number(m[1]), Infinity];
+      else if (m = /\b(\d+)\s*(?:-|to)\s*(\d+)\b/.exec(o.replace(/–/g, "-"))) [lo, hi] = [Number(m[1]), Number(m[2]) + 0.99];
+      else if (m = /^(\d+)( years?)?$/.exec(k)) [lo, hi] = [Number(m[1]), Number(m[1]) + 0.99];
+      if (lo === void 0 || hi === void 0) continue;
+      if (years2 >= lo && years2 <= hi) fits.push([o, hi - lo]);
+    }
+    fits.sort((a, b) => a[1] - b[1]);
+    return fits[0]?.[0];
+  }
+  var SKILLS = [
+    [/\bselenium\b/, "selenium"],
+    [/\bplaywright\b/, "playwright"],
+    [/\b(javascript|typescript|js|ts)\b/, "jsts"],
+    [/\bjava\b/, "java"],
+    [/\bpython\b/, "python"],
+    [/\b(jmeter|performance|load)\b/, "perf"],
+    [/\bapi\b|\bapis\b|\brest\b/, "api"],
+    [/\bsql\b|\bdatabase\b/, "sql"],
+    [/\bci ?cd\b|\bjenkins\b|\bpipelines?\b/, "cicd"],
+    [/\bmanual\b/, "manual"],
+    [/\b(ai|gen ai|genai|llm)\b/, "ai"],
+    [/\b(automation|automated|sdet)\b/, "automation"],
+    [/\b(qa|quality|testing|tester|test)\b/, "qa"]
+  ];
+  var YEAR_WORDS = new Set(
+    "how many years long have has had you your of experience exp do does did in with as a an the and or total overall relevant professional hands on handson writing write maintaining maintain building build built designing working work worked using use used doing test tests testing tester automation automated automating software qa quality assurance engineering engineer engineers sdet strategy strategies framework frameworks scripts script production paid job role roles career industry field level selenium playwright java javascript typescript js ts python jmeter performance load api apis rest sql database databases ci cd jenkins pipeline pipelines manual ai gen genai llm web ui end to e2e e integration regression functional".split(" ")
+  );
+  function years(q, f) {
+    const k = n(q.label);
+    if (!/\b(how many years|years of|how long have you|number of years|years experience)\b/.test(k) && !/^(years of experience|experience in years|experience years)$/.test(k)) return void 0;
+    if (!f.years) return void 0;
+    if (k.split(" ").some((w) => w && !YEAR_WORDS.has(w) && !/^\d+$/.test(w))) return void 0;
+    const skill = SKILLS.find(([re]) => re.test(k))?.[1] ?? "qa";
+    const y = f.years[skill];
+    if (y === void 0) return void 0;
+    if (q.options?.length) {
+      const o = yearBand(q.options, y);
+      return o ? { kind: "value", value: o, source: "facts" } : void 0;
+    }
+    return { kind: "value", value: String(y), source: "facts" };
+  }
+  var LANGS = ["english", "turkish", "spanish", "french", "german", "portuguese", "italian", "russian", "ukrainian", "polish", "dutch", "arabic", "hindi", "chinese", "mandarin", "cantonese", "japanese", "korean", "vietnamese", "hebrew", "greek"];
+  var HOME = /\b(raleigh|durham|cary|chapel hill|research triangle|triangle area|north carolina|nc)\b/;
+  var PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in|area)\b/;
+  var FACT_RULES = [
+    // legal history (one employer asked eleven of these): all No when she said so
+    [
+      /\b(convicted|felony|misdemeanor|fugitive|indictment|court order|restraining|dishonorabl\w*|mental (defective|institution)|unlawful user|addicted|debarred|excluded by the oig|illegally or unlawfully)\b/,
+      (q, f) => f.legalAllNo ? yn(q, false) : void 0
+    ],
+    [/\badmitted to the (united states|u s) under a nonimmigrant visa\b/, (q) => yn(q, false)],
+    // US citizen (profile)
+    // SMS before consent boxes
+    [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => f.sms === void 0 ? void 0 : yn(q, f.sms)],
+    [/\bhow did you (first |initially )?(hear|learn|find out|find)\b|\bwhere did you (first )?(hear|find|learn|see)\b|^(job |referral )?source$|^how did you hear/, (q, f) => {
+      if (!f.heardFrom) return void 0;
+      const want = {
+        LinkedIn: [/^linked ?in$/, /\blinked ?in\b/],
+        "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /\bwebsite\b/],
+        "Job board": [/^indeed\b/, /\bindeed\b/, /\bjob (site|board|search)\b/]
+      };
+      if (!q.options?.length) return { kind: "value", value: f.heardFrom, source: "facts" };
+      const o = chooseOption(q.options, [...want[f.heardFrom], ...Object.values(want).flat(), /^other\b/]);
+      return o ? { kind: "value", value: o, source: "facts" } : void 0;
+    }],
+    // background check / drug test
+    [/\bbackground (check|screen\w*|investigation)\b|\breference checks?\b|\bcheck of (their|your) background\b/, (q, f) => f.backgroundCheck === void 0 ? void 0 : yn(q, f.backgroundCheck)],
+    [/\bdrug (test\w*|screen\w*)\b/, (q, f) => f.drugTest === void 0 ? void 0 : yn(q, f.drugTest)],
+    // security clearance
+    [/\bclassified environment\b/, (q, f) => f.clearanceEligible === void 0 ? void 0 : q.options?.length ? val(q, "0", [/^0$/, /^none$/, /^0 years?$/]) : { kind: "value", value: "0", source: "facts" }],
+    [/\bclearance\b/, (q, f) => {
+      const k = n(q.label);
+      const opts = q.options ?? [];
+      if (/\b(do you (currently )?(hold|have)|active|current(ly)? hold|what level)\b/.test(k) && !/\beligib|obtain\b/.test(k))
+        return opts.length ? val(q, "None", [/^none$/, /^no active clearance$/, /\bno (active )?clearance\b/, /^no$/]) : { kind: "value", value: "None", source: "facts" };
+      if (!f.clearanceEligible || f.clearanceEligible === "ask") return void 0;
+      const yes = f.clearanceEligible === "yes";
+      if (opts.length) {
+        const o = chooseOption(opts, yes ? [/\bi am eligible\b/, /^yes\b(?!.*\bhold\b)/] : [/\bineligible\b/, /^no\b/]);
+        return o ? { kind: "value", value: o, source: "facts" } : void 0;
+      }
+      return yn(q, yes);
+    }],
+    // non-compete and other agreements that restrict her
+    [
+      /\bnon ?compet\w*|\brestrictive covenants?\b|\bnon ?solicit\w*|\bpost employment restrictions\b|\b(agreements?|obligations?|commitments?|covenants?)\b.*\b(restrict|imped|interfer|preclud|limit|prohibit)\w*|\bbound by any agreements?\b/,
+      (q, f) => f.nonCompete === void 0 ? void 0 : yn(q, f.nonCompete)
+    ],
+    // worked for this company before
+    [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
+      const k = n(q.label);
+      const co = n(c.job.company).split(" ").filter((w) => w.length > 2 && !/^(inc|llc|ltd|corp|the|company|group|technologies|services)$/.test(w))[0];
+      const aboutThem = co && new RegExp(`\\b${co}\\b`).test(k) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
+      if (!aboutThem || /\bhave you (ever )?(previously )?(applied|interviewed)\b|\breferr|\brelat(ed|ive)|\bfamily\b/.test(k)) return void 0;
+      if (f.otherEmployers === void 0) return void 0;
+      const mine = [...f.resumeEmployers ?? [], ...f.otherEmployers].map((e) => n(e));
+      if (mine.some((e) => e && (n(c.job.company).includes(e) || e.includes(n(c.job.company))))) return void 0;
+      if (/\bcontractor\b/.test(k) && q.options?.length) return val(q, "No", [/^no$/]);
+      return yn(q, false);
+    }],
+    [/\b(relat(ed|ive|ives)|family|spouses?|in ?laws?|close personal relationships?)\b.*\b(work\w*|employ\w*|employees?|staff)\b/, (q, f) => {
+      if (f.relativesAtCompanies !== "no") return void 0;
+      if (!q.options?.length && q.type !== "checkbox" && /\b(name|specify|list)\b/.test(n(q.label))) return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "no relatives there (facts)" };
+      return yn(q, false);
+    }],
+    [/\breferr(ed|al)\b/, (q, f) => {
+      if (f.referred !== "no") return void 0;
+      if (!q.options?.length && q.type !== "checkbox" && /\b(name|who)\b/.test(n(q.label))) return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
+      return yn(q, false);
+    }],
+    [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => f.militaryOrGov5y === void 0 ? void 0 : yn(q, f.militaryOrGov5y)],
+    [/\binterview\b.*\brecord\w*|\brecord\w*\b.*\binterview\b/, (q, f) => f.interviewRecording === void 0 ? void 0 : yn(q, f.interviewRecording)],
+    // relocation assistance (the relocation rule in answers.ts leaves these out)
+    [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) => tri(q, f.relocationAssistance)],
+    [/\btravel\b/, (q, f) => {
+      if (f.travelPercent === void 0 || q.options?.some((o) => /%/.test(o))) return void 0;
+      const p = /(\d{1,3})\s*%/.exec(q.label);
+      return yn(q, f.travelPercent > 0 && (!p || Number(p[1]) <= f.travelPercent));
+    }],
+    // employment type
+    [/\bw ?2\b/, (q, f) => f.employment ? yn(q, f.employment.some((e) => e === "fulltime" || e === "contract-w2")) : void 0],
+    [/\bc2c\b|\bcorp to corp\b/, (q, f) => f.employment ? yn(q, f.employment.includes("c2c")) : void 0],
+    [/\b1099\b|\bindependent contractor\b|\bindividual contractor\b/, (q, f) => {
+      if (!f.employment) return void 0;
+      if (q.options?.length) return val(q, "Individual contractor", f.employment.includes("1099") ? [/\bindividual\b/, /\bindependent\b/] : [/^no$/]);
+      return yn(q, f.employment.includes("1099"));
+    }],
+    [/\b(expected|desired|target) (hourly )?rate\b|\bhourly rate\b|\brate in usd\b/, (q, f) => f.hourlyRate ? { kind: "value", value: q.type === "number" ? String(f.hourlyRate) : `$${f.hourlyRate} per hour`, source: "facts" } : void 0],
+    [/\b(current|previous|last|present) (base )?(salary|compensation|pay)\b/, (q, f) => {
+      if (!f.currentSalary) return void 0;
+      const digits = f.currentSalary.replace(/[^0-9]/g, "");
+      return q.type === "number" ? digits ? { kind: "value", value: digits, source: "facts" } : void 0 : q.options?.length ? void 0 : { kind: "value", value: f.currentSalary, source: "facts" };
+    }],
+    [/^county$|\bcounty of residence\b|\b(what|which) county\b|^county - address/, (q, f) => val(q, f.county, f.county ? [new RegExp(`^${n(f.county)}$`), new RegExp(`^${n(f.county).replace(/ county$/, "")}( county)?$`)] : void 0)],
+    // EEO extras
+    [/\bpronouns?\b/, (q, f) => q.options?.length ? (() => {
+      const o = chooseOption(q.options, f.pronouns ? [/^she ?her$/, /\bshe ?her\b/] : DECLINE);
+      return o ? { kind: "value", value: o, source: "facts" } : void 0;
+    })() : f.pronouns ? { kind: "value", value: f.pronouns, source: "facts" } : void 0],
+    [/\bsexual orientation\b/, (q, f) => q.options?.length ? (() => {
+      const o = chooseOption(q.options, f.orientation ? [new RegExp(`^${n(f.orientation)}$`), /^straight\b/] : DECLINE);
+      return o ? { kind: "value", value: o, source: "facts" } : void 0;
+    })() : void 0],
+    // languages
+    [/\benglish\b.*\b(proficien\w*|level|fluen\w*)|\b(proficien\w*|level|fluen\w*)\b.*\benglish\b/, (q, f) => val(q, f.english, f.english ? [new RegExp(`^${n(f.english)}`), new RegExp(`\\b${n(f.english)}\\b`)] : void 0)],
+    [/\b(languages?)\b.*\b(speak|fluent\w*|fluently)\b|\bwhat languages\b/, (q, f) => f.languages?.length && !q.options?.length ? { kind: "value", value: f.languages.join(", "), source: "facts" } : void 0],
+    [new RegExp(`\\b(proficien\\w*|fluen\\w*|speak)\\b.*\\b(${LANGS.join("|")})\\b`), (q, f) => {
+      if (!f.languages?.length || q.options?.length && !chooseOption(q.options, YES)) return void 0;
+      const asked = LANGS.filter((l) => new RegExp(`\\b${l}\\b`).test(n(q.label)) && l !== "english");
+      if (!asked.length) return void 0;
+      const mine = f.languages.map((l) => n(l));
+      return yn(q, asked.some((l) => mine.includes(l)));
+    }],
+    [/\b(what|which) ai (tools?|development tools?|assistants?)\b|\bai tools? (do|have) you (use|used)\b/, (q, f) => f.aiTools && !/\bhow do you validate\b|\bhave you also\b|\band (what|how|why)\b|\bexample/.test(n(q.label)) ? { kind: "value", value: f.aiTools, source: "facts" } : void 0],
+    // education
+    [/^(highest )?(degree|level of education|education level|highest qualification( held)?|degree obtained( in progress)?|highest degree( earned| obtained)?)$/, (q, f) => {
+      const d = f.degree;
+      if (!d?.level) return void 0;
+      if (!q.options?.length) return { kind: "value", value: d.level, source: "facts" };
+      const bachelor = /bachelor/i.test(d.level);
+      const want = bachelor ? [/^bachelor s( degree)?$/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
+      const o = chooseOption(q.options, want);
+      return o ? { kind: "value", value: o, source: "facts" } : void 0;
+    }],
+    [/^(school|school name|university|college|institution|school or university|name of (school|university|institution))$/, (q, f) => val(q, f.degree?.school, f.degree?.school ? [new RegExp(`^${n(f.degree.school)}$`), new RegExp(`\\b${n(f.degree.school).split(" ")[0]}\\b`)] : void 0)],
+    [/^(discipline|major|field of study|area of study|area of study major|course of study|degree field)$/, (q, f) => val(q, f.degree?.field)],
+    [/\bgraduation (year|date)\b|\byear of graduation\b|^(year )?graduated$/, (q, f) => val(q, f.degree?.year)],
+    [/^school location\b|\bschool (city|country)\b/, (q, f) => val(q, f.degree?.city)],
+    [/^did you graduate$/, (q, f) => f.degree?.level ? yn(q, true) : void 0],
+    [/^school type$/, (q, f) => f.degree?.level && q.options?.length ? val(q, "University", [/^universit/, /^(college|university)$/, /^college$/]) : void 0],
+    [/\b(hold|have)\b.*\bbachelor s?( degree)?\b/, (q, f) => {
+      const d = f.degree;
+      if (!d?.usEquivalent || !d.level) return void 0;
+      if (/\brelevant|related|computer|engineering\b/.test(n(q.label)) && !/\b(comput|software|information|engineer)/i.test(d.field ?? "")) return void 0;
+      return yn(q, true);
+    }],
+    // years per skill (options are year bands)
+    [/./, (q, f) => years(q, f)],
+    // her industries, team lead, accessibility, mobile: only plain "do you have / have you" yes-no questions
+    [/^(do you have|have you|are you)\b.*\b(fintech|finance|financial|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
+      if (!f.industries || q.type === "text" || q.type === "textarea") return void 0;
+      const k = n(q.label);
+      const has = (re) => f.industries.some((i) => re.test(i));
+      const asked = [];
+      if (/\b(fintech|finance|financial|banking)\b/.test(k)) asked.push(has(/fintech/));
+      if (/\binsurance\b/.test(k)) asked.push(has(/insurance/));
+      if (/\bhealth ?care\b|\bhealthcare\b/.test(k) && !/\bmedical device|samd\b/.test(k)) asked.push(has(/health/));
+      if (/\bsaas\b|\bsoftware as a service\b/.test(k)) asked.push(has(/saas/));
+      if (/\bstart ?up\b|\bearly stage\b/.test(k)) asked.push(has(/startup/));
+      if (/\bmedical device\b|\bsamd\b/.test(k)) asked.push(has(/samd/));
+      return asked.length ? yn(q, asked.some(Boolean)) : void 0;
+    }],
+    [/\b(led|lead|leading|directed|directing|managed|managing)\b.*\b(testers|test team|qa team|team of|qa engineers|other testers)\b/, (q, f) => !f.ledTeams || q.options?.some((o) => !/^(yes|no)\b/i.test(o)) ? void 0 : yn(q, f.ledTeams === "lead")],
+    [/^(do you have|have you)\b.*\b(wcag|section 508|accessibility)\b/, (q, f) => f.accessibility === void 0 || /\b(remediat\w*|fixing)\b/.test(n(q.label)) ? void 0 : yn(q, f.accessibility)],
+    [/^(do you have|have you)\b.*\bmobile (app )?test\w*\b/, (q, f) => f.mobile ? yn(q, f.mobile !== "none") : void 0],
+    // offices in another place: hybrid / onsite (Raleigh-area questions are yes)
+    [PLACE_Q, (q, f) => {
+      const k = n(q.label);
+      if (/\b(united states|u s|usa|us|america)\b/.test(k) && !/\b(office|hybrid|onsite|on site|commut)\b/.test(k)) return void 0;
+      if (/^(which|what|where|how|in which|in what)\b/.test(k)) return void 0;
+      const home = HOME.test(k);
+      const reloc = q.options?.length ? chooseOption(q.options, [/\bwilling to relocate\b/, /\bwill relocate\b/, /\brelocat\w*\b(?!.*\bnot\b)/]) : null;
+      const livesQ = /^(are you|do you)( currently)? (local|located|based|live|living|reside|residing)\b/.test(k) || /\bcurrently (local|located|based|living|residing)\b/.test(k);
+      if (livesQ && !home && reloc && /\bhybrid|commut|office\b/.test(k)) {
+        const v2 = /\bhybrid\b/.test(k) ? f.hybridElsewhere : f.onsiteElsewhere;
+        return v2 === "yes" ? { kind: "value", value: reloc, source: "facts" } : void 0;
+      }
+      if (livesQ && !/\b(willing|if required)\b/.test(k)) return q.options?.length && !chooseOption(q.options, home ? YES : NO) ? void 0 : yn(q, home);
+      if (home) return yn(q, true);
+      const v = /\bhybrid\b/.test(k) && !/\b5 days\b|\bfive days\b/.test(k) ? f.hybridElsewhere : f.onsiteElsewhere;
+      if (!v || v === "ask") return void 0;
+      if (v === "yes" && reloc) return { kind: "value", value: reloc, source: "facts" };
+      if (q.options?.length) {
+        const o = chooseOption(q.options, v === "yes" ? YES : [/\bnot (able|willing)\b/, /^no\b/]);
+        return o && !(v === "yes" && /\b(local|live|living|located|reside|based)\b/.test(n(o))) ? { kind: "value", value: o, source: "facts" } : void 0;
+      }
+      return yn(q, v === "yes");
+    }],
+    // "information is true" / privacy / terms consent boxes
+    [/\b(certify|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
+      if (!f.attest || /\b(marked|safe sender|sender addresses)\b/.test(n(q.label))) return void 0;
+      if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
+      if (q.options?.length) {
+        const o = chooseOption(q.options, [/^(yes|i agree|agree|i confirm|confirm|acknowledge|i acknowledge|accept|i accept|i certify)\b/]);
+        return o ? { kind: "value", value: o, source: "facts" } : void 0;
+      }
+      return void 0;
+    }]
+  ];
+  function factAnswer(q, c) {
+    const f = c.answers.facts;
+    if (!f || !Object.keys(f).length) return void 0;
+    const k = n(q.label);
+    for (const [re, fn] of FACT_RULES) {
+      if (!re.test(k)) continue;
+      const a = fn(q, f, c);
+      if (a) return a;
+    }
+    return void 0;
+  }
+  function factValue(f, id) {
+    let v = f;
+    for (const p of id.split(".")) v = v && typeof v === "object" ? v[p] : void 0;
+    if (v === void 0 || v === null || v === "") return void 0;
+    return Array.isArray(v) ? v.join(", ") || "(none)" : typeof v === "object" ? void 0 : String(v);
+  }
+
   // engine/forms/answers.ts
   function questionKey(label) {
     return label.toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
   }
-  var n = (s) => questionKey(s);
+  var n2 = (s) => questionKey(s);
   var STOP = /* @__PURE__ */ new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
   var words = (k) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
   function similarKey(key, keys) {
@@ -67,13 +346,13 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   function chooseOption(options, want) {
     if (!options?.length) return null;
     for (const re of want) {
-      const hits = [...new Set(options.filter((o) => re.test(n(o))))];
+      const hits = [...new Set(options.filter((o) => re.test(n2(o))))];
       if (hits.length === 1) return hits[0];
     }
     return null;
   }
   function matchOption(options, text) {
-    const norm2 = (x) => n(x).replace(/\bunited states?( of america)?\b|\bu s a?\b|\busa\b/g, "us");
+    const norm2 = (x) => n2(x).replace(/\bunited states?( of america)?\b|\bu s a?\b|\busa\b/g, "us");
     const t = norm2(text);
     const exact = options.find((o) => norm2(o) === t);
     if (exact) return exact;
@@ -93,11 +372,11 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const name = STATE_NAMES[c.profile.person.state.toUpperCase()];
     return [new RegExp(`^${st}$`), ...name ? [new RegExp(`^${name}$`), new RegExp(`^${name}\\b`)] : []];
   };
-  var YES = [/^yes\b/, /^y$/, /^true$/];
-  var NO = [/^no\b/, /^n$/, /^false$/];
+  var YES2 = [/^yes\b/, /^y$/, /^true$/];
+  var NO2 = [/^no\b/, /^n$/, /^false$/];
   function yesNo(q, yes, source, text) {
     if (q.options?.length) {
-      const o = chooseOption(q.options, yes ? YES : NO);
+      const o = chooseOption(q.options, yes ? YES2 : NO2);
       return o ? { kind: "value", value: o, source } : { kind: "ask", reason: "options do not match yes/no" };
     }
     if (q.type === "checkbox") return yes ? { kind: "value", value: "true", source } : { kind: "skip", reason: "unchecked" };
@@ -113,7 +392,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // honesty: questions about automated / AI applicants are never answered by the system
     [/^/, (q) => asksAboutAutomation(q.label) ? { kind: "manual", reason: "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)" } : NEXT],
     // files
-    [/(resume|curriculum vitae)|\bcv\b/, (q) => q.type === "file" || /attach|upload/.test(n(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" }],
+    [/(resume|curriculum vitae)|\bcv\b/, (q) => q.type === "file" || /attach|upload/.test(n2(q.label)) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" }],
     [/\bcover letter\b/, (q) => q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" }],
     // identity
     [/^(legal )?first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
@@ -161,7 +440,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // and she would need sponsorship there (a "Yes" here would be untrue; found on an automatic send 2026-12-13)
     [
       /^(?!.*\b(united states|u s a?|usa|us|america|american)\b).*\b(canada|canadian|united kingdom|uk|britain|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel)\b/,
-      (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n(q.label)) ? yesNo(q, true, "fixed") : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed") : NEXT
+      (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n2(q.label)) ? yesNo(q, true, "fixed") : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n2(q.label)) ? yesNo(q, false, "fixed") : NEXT
     ],
     [/\b(require|need)\b.*\b(sponsor|visa|immigration (support|assistance|help))|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
     [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized, "fixed")],
@@ -179,6 +458,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   ];
   function salary(q, c) {
     const s = c.answers.salary;
+    if (/\bmonth(ly)?\b|\bper month\b/.test(n2(q.label))) return { kind: "ask", reason: "monthly pay" };
     const pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
     if (pay) {
       const mid = midpoint(pay);
@@ -218,6 +498,14 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       break;
     }
     if (ruled && ruled.kind !== "ask") return ruled;
+    const fact = factAnswer(q, c);
+    if (fact) return fact;
+    const mapped = c.answers.factMap?.[key];
+    if (mapped && factValue(c.answers.facts, mapped.fact) === mapped.from) {
+      if (!q.options?.length) return { kind: "value", value: mapped.answer, source: "facts (matched)" };
+      const o = matchOption(q.options, mapped.answer);
+      if (o) return { kind: "value", value: o, source: "facts (matched)" };
+    }
     const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
     if (learned !== void 0 && !neverLearn(q.label)) {
       if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };

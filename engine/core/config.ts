@@ -103,6 +103,11 @@ export const AnswersSchema = z.object({
   }),
   /** Learned answers: normalized question text -> answer. Filled from her Slack replies. */
   learned: z.record(z.string(), z.string()).default({}),
+  /** Her one-time fact sheet (engine/forms/facts.ts Facts): degree, clearance, background check, years per skill... */
+  facts: z.record(z.string(), z.unknown()).optional(),
+  /** New wordings the model matched to one of her facts (engine/forms/factmap.ts): question key -> fact + answer.
+   *  "from" is the fact's value at that time: when she changes the fact, the entry no longer applies. */
+  factMap: z.record(z.string(), z.object({ fact: z.string(), answer: z.string(), from: z.string() })).default({}),
 });
 export type Answers = z.infer<typeof AnswersSchema>;
 
