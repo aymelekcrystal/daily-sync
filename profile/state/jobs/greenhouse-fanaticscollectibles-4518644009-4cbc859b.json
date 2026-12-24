@@ -703,6 +703,14 @@
     "required": false,
     "answer": "I am not a protected veteran",
     "standard": true
+   },
+   {
+    "n": 22,
+    "label": "If you collect trading cards, please tell us what you collect. Feel free to share a favorite card, set, player, or what you enjoy most about the hobby.",
+    "type": "textarea",
+    "required": false,
+    "answer": "I don't have a trading card collection to describe, and I'd rather say that plainly than make up a favorite card. What draws me to the hobby is how much of it depends on trust and timing, because a collector needs to believe that what they see, buy, or bid on is accurate in the moment. That is the part of Fanatics Collectibles I find most interesting, especially the live streams and time-sensitive interactions in Fanatics Live and Collect. In my own work I focus on making releases dependable, using Playwright, API validation, and CI/CD checks that catch problems before customers do. I'd be glad to learn the hobby from the collectors on the team and to protect the experience they care about.",
+    "drafted": true
    }
   ]
  },
