@@ -9,6 +9,8 @@
   // what a page says after a real send ("thank you for your interest" is left out: job postings say it too)
   const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
+  // a button that only opens the form (Zoho Recruit)
+  const OPEN_RE = /^i['’]m interested$/i;
   const NEXT_RE = /\b(next|continue|save|back|previous|review|upload|search|add|apply for this|start)\b/i;
   // never filled from saved answers and never saved (the engine's own rule, bundled into read.js)
   const NEVER = { test: (l) => (typeof self.__dsNeverLearn === "function" ? self.__dsNeverLearn(l) : /password|social security|\bssn\b|date of birth|passport|\bdate\b|salary|website|linkedin|github/i.test(l)) };
@@ -194,11 +196,23 @@
   // a radio/checkbox, or a Yes/No button (Ashby) that is pressed
   function on(x) { return !!x && (x.checked || x.getAttribute("aria-pressed") === "true"); }
 
+  // Zoho's own dropdown (lyte-dropdown): what it shows on its button is the chosen value, "-None-" means nothing
+  function lyte(e) { return e.closest("lyte-dropdown") || (e.querySelector && e.querySelector("lyte-dropdown")); }
+  function lyteValue(e) {
+    const b = lyte(e).querySelector("lyte-drop-button");
+    const t = ((b && b.innerText) || "").trim();
+    return /^-?\s*(none|select)?\s*-?$/i.test(t) ? "" : t;
+  }
+
   function isEmpty(f) {
     const e = el(f.key);
     if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => on(el(k)));
     if (!e) return false;
     if (f.type === "file") return !(e.files && e.files.length);
+    // Zoho puts a title list (Mr./Ms., "-None-") or a country code beside a box and gives it the box's own label:
+    // that list is not a question of its own
+    if (f.combobox && (state.fields || []).some((x) => x !== f && !x.combobox && !x.optionKeys && x.type !== "file" && key(x.label) === key(f.label))) return false;
+    if (f.combobox && lyte(e)) return !lyteValue(e);
     if (f.combobox) {
       const box = e.closest('[class*="control"]') || e.parentElement;
       const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
@@ -213,6 +227,7 @@
     const e = el(f.key);
     if (f.optionKeys) return Object.entries(f.optionKeys).filter(([, k]) => on(el(k))).map(([t]) => t).join(", ");
     if (!e || f.type === "file") return "";
+    if (f.combobox && lyte(e)) return lyteValue(e);
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
     if (e.tagName === "SELECT") { const o = e.options[e.selectedIndex]; return o && !/^(select|choose|please|--)/i.test(o.text.trim()) ? o.text.trim() : ""; }
     if (f.type === "checkbox") return "";
@@ -224,6 +239,11 @@
     for (let i = 0; i < 20; i++) {
       fields = self.__dsRead();
       if (fields.length >= 2) break;
+      // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
+      if (i === 2 && state.job && !state.opened && window.top === window) {
+        const b = [...document.querySelectorAll("button, a, [role=button], input[type=button]")].filter(visible).find((x) => OPEN_RE.test((x.innerText || x.value || "").trim()));
+        if (b) { state.opened = true; b.click(); }
+      }
       await sleep(1000);
     }
     state.fields = fields;

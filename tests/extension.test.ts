@@ -162,6 +162,19 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 45000);
 
+  it("presses Zoho's \"I'm interested\" once to open the form, then fills it (2026-12-24)", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "zoho_recruit:9", company: "Acme", title: "QA", url: "https://example.com/q", items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Email", answer: "c@example.com" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-zoho") + "#ds=" + encodeURIComponent("zoho_recruit:9"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (document.getElementById("em") as HTMLInputElement).value !== "", undefined, { timeout: 20000 });
+    const w = await page.evaluate(() => ({ opens: (window as unknown as { __opens?: number }).__opens, fn: (document.getElementById("fn") as HTMLInputElement).value }));
+    expect(w).toEqual({ opens: 1, fn: "Crystal" });
+    await page.close();
+  }, 30000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };
