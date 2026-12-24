@@ -15,6 +15,9 @@ const AUTOMATION = [
   new RegExp(String.raw`\b${APP}\b.*\b${AI}\b`),
   /\b(written|completed|filled( out)?|generated|prepared|submitted|assisted) (by|with|using) (an? )?(ai|human|person|tool|bot|chat ?gpt|software)\b/,
   /\bare you (a )?(real )?(human|person)\b/,
+  // seen on waiting forms 2026-12-24: "Are you applying via an automated script or spoofing?", "To confirm you are a human applicant, select..."
+  /\b(automated scripts?|spoofing)\b/,
+  /\b(confirm|prove|verify) (that )?you are (a )?(real )?(human|person)\b/,
 ];
 
 export function asksAboutAutomation(label: string): boolean {

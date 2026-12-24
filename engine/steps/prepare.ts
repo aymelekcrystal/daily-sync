@@ -14,6 +14,7 @@ import { adapterFor, formTarget, hasForm, isClosed, openForm } from "../forms/ad
 import { answerFor } from "../forms/answers.js";
 import { fillAll, readFields, type PageField } from "../forms/dom.js";
 import { draftAnswers, isDraftable, loadExamples, type StyleExample } from "../forms/draft.js";
+import { mapToFacts } from "../forms/factmap.js";
 import type { Llm } from "../llm/llm.js";
 import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
 import { extractText } from "../tailor/pdfcheck.js";
@@ -47,6 +48,23 @@ function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date)
     } else items.push({ n, type, label: f.label, required: f.required, need: a.reason });
   }
   return { items, manual };
+}
+
+/** Questions still open that the model matches to one of her facts (factmap.ts): answered in place. */
+async function answerFromFacts(llm: Llm, cfg: Config, rec: JobRecord, items: ReviewItem[], now: Date): Promise<number> {
+  if (!cfg.answers.facts) return 0;
+  const open = items.filter((i) => i.answer === undefined && i.type !== "file" && !i.drafted);
+  const qs = open.map((i) => rec.form?.questions.find((x) => x.label === i.label) ?? ({ key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required } as Question));
+  if (!qs.length) return 0;
+  await mapToFacts(llm, cfg, qs);
+  let n = 0;
+  open.forEach((i, k) => {
+    const a = answerFor(qs[k]!, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
+    if (a.kind !== "value") return;
+    Object.assign(i, { answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, need: undefined });
+    n++;
+  });
+  return n;
 }
 
 /** Open-ended questions still empty: drafted by Claude from the posting and her resume, marked as drafts. */
@@ -159,7 +177,11 @@ export async function prepareStep(cfg: Config, store: JobStore, opts: PrepareOpt
             // a real application asks at least who she is: without a name or email box we are looking at
             // something else (a search box, a newsletter form, a first step), never "ready to send"
             if (!r.manual && !qs.some((q) => q.type === "email" || /\b(e-?mail|name)\b/i.test(q.label))) r.manual = "the form looked incomplete";
-            if (opts.llm && !r.manual) await draftOpen(opts.llm, r.items, rec, resumeText, examples);
+            if (opts.llm && !r.manual) {
+              rec.form = { ...base, questions: qs, items: r.items };
+              await answerFromFacts(opts.llm, cfg, rec, r.items, now);
+              await draftOpen(opts.llm, r.items, rec, resumeText, examples);
+            }
             // required cover letter: written by Claude from the tailored resume (rules section 10), shown in Slack
             let coverPath: string | undefined;
             const cl = r.items.find((i) => i.answer === undefined && /cover letter/i.test(i.need ?? ""));
@@ -238,6 +260,7 @@ export async function redraftStep(cfg: Config, store: JobStore, llm: Llm, onChan
         answered = true;
       }
     }
+    if (await answerFromFacts(llm, cfg, rec, items, new Date())) answered = true;
     if (answered) {
       store.save(rec);
       await onChange(rec.id);
