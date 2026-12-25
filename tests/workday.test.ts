@@ -112,6 +112,21 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     await page.close();
   }, 120000);
 
+  it("a page she went back to is left as she has it: her own choice stays, Next is not pressed by itself", async () => {
+    const page = await open(""); // her own page (Düzelt): fills and goes on to Review
+    await page.waitForFunction(() => (window as unknown as W).__wd.pages.includes("review"), undefined, { timeout: 90000 });
+    await page.waitForTimeout(1500);
+    await page.click("[data-automation-id=pageFooterBackButton]");
+    // she picks "Yes" by hand right away, before the page is read again
+    await page.click("#q--a2");
+    await page.click("ul.pop li:has-text('Yes')");
+    await page.waitForTimeout(8000);
+    const r = await page.evaluate(() => ({ last: (window as unknown as W).__wd.pages.at(-1), a2: document.getElementById("q--a2")?.textContent }));
+    expect(r.last).toBe("questions");
+    expect(r.a2).toBe("Yes");
+    await page.close();
+  }, 150000);
+
   it("on the sign-in screen it asks her to sign in once and goes on by itself after that", async () => {
     const page = await open("&send=1&auto=1", "?signedin=0");
     await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });
