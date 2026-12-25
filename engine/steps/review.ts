@@ -24,7 +24,7 @@ import { experienceScore } from "../pick/years.js";
 import { herSkip, tasteFrom } from "../pick/taste.js";
 import { backgroundOf, candidateOf, FIT_NOTE, judged, judgeFit } from "../pick/fit.js";
 import type { Llm } from "../llm/llm.js";
-import { shotPath } from "./prepare.js";
+import { questionFor, shotPath } from "./prepare.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
 export function reviewJob(rec: JobRecord): ReviewJob {
@@ -99,7 +99,7 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
       let f = fixes.get(item.n);
       if (f === undefined || f === item.answer) continue;
       // a field with fixed options: her words must map to one of them, or we ask her to pick
-      const q = rec.form?.questions.find((x) => x.label === item.label);
+      const q = questionFor(rec, item);
       if (q?.options?.length) {
         const o = matchOption(q.options, f);
         if (!o) {

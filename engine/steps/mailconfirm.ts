@@ -8,6 +8,9 @@ import { join } from "node:path";
 import { log } from "../core/log.js";
 import type { Mail } from "../mail/watch.js";
 
+const RECEIVED_STRICT = /\b(thank(s| you) for (applying|your application|submitting)|application\b.{0,60}\b(has been|was|is) (received|submitted)|application (has been )?received|(we|we've|we have) (successfully )?received your (application|resume|submission)|successfully (submitted|applied))\b/i;
+const NOT_RECEIVED = /\b(not (yet )?(complete|completed|finished|submitted)|incomplete|(finish|complete|continue|resume) your application|account (was|has been|is) (created|set up)|verify your (email|account)|confirm your email)\b/i;
+
 export interface Waiting { id: string; company: string; title: string; state?: string }
 
 const plain = (s: string) => ` ${s.toLowerCase().replace(/&amp;/g, "&").replace(/[^a-z0-9]+/g, " ").trim()} `;
@@ -60,14 +63,34 @@ export function pressedAt(stateDir: string): Map<string, number> {
 }
 export const pressedIds = (stateDir: string) => new Set(pressedAt(stateDir).keys());
 
+/** Press notes plus "sent" files of her browser that no run has recorded yet: all of them mean "never press again". */
+export function pressedOrSent(stateDir: string): Set<string> {
+  const ids = pressedIds(stateDir);
+  for (const sub of ["inbox", join("inbox", "answers"), join("inbox", "failed")]) {
+    const d = join(stateDir, sub);
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d).filter((x) => x.endsWith(".json"))) {
+      try {
+        const m = JSON.parse(readFileSync(join(d, f), "utf8")) as { job?: string; sent?: boolean };
+        if (m.sent === true && typeof m.job === "string" && m.job) ids.add(m.job);
+      } catch { /* not readable: nothing to learn from it */ }
+    }
+  }
+  return ids;
+}
+
 /** Writes one "sent" inbox file per confirmed posting; the next run records it like any other send. */
 export function confirmByMail(stateDir: string, received: Mail[], all: Waiting[]): string[] {
   const pressed = pressedAt(stateDir);
-  let left = all.filter((w) => ["posted", "manual"].includes(w.state ?? "posted") && pressed.has(w.id));
+  let left = all.filter((w) => ["posted", "manual", "skipped", "unsure"].includes(w.state ?? "posted") && pressed.has(w.id));
   // only records that could have produced a mail count as "her other application there": sent or pressed ones
   const rel = all.filter((w) => w.state === "submitted" || pressed.has(w.id));
   const out: string[] = [];
   for (const m of received) {
+    // "thank you for your interest ... your application is not complete yet" and "your account was created" are not
+    // a company saying it received the application
+    const body = `${m.subject} ${m.text.slice(0, 3000)}`;
+    if (!RECEIVED_STRICT.test(body) || NOT_RECEIVED.test(body)) continue;
     // a mail from before the press is about something else (an earlier application at the same company)
     const id = confirmedBy(m, left.filter((w) => m.date.getTime() >= pressed.get(w.id)! - 5 * 60 * 1000), all, rel);
     if (!id) continue;

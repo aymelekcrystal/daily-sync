@@ -22,7 +22,7 @@ import { ClaudeCli } from "./llm/claude-cli.js";
 import type { Llm } from "./llm/llm.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
-import { closedChecker, draftRequestsStep, prepareStep, redraftStep } from "./steps/prepare.js";
+import { closedChecker, draftRequestsStep, prepareStep, redraftStep, refreshItems } from "./steps/prepare.js";
 import { actionStep, closeReview, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
@@ -89,6 +89,17 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await safe("move old", () => moveOldStep(cfg, store, slack));
       await safe("one per company", () => onePerCompanyStep(cfg, store, slack));
       await safe("fit review", () => fitReviewStep(cfg, store, slack, claude(cfg))); // waiting reviews never judged for fit (once each)
+      // answers prepared before a rule was fixed are worked out again in every run (they used to wait for a hand-started redraft)
+      await safe("refresh answers", async () => {
+        let n = 0;
+        for (const rec of store.inState("posted", "manual")) {
+          if (!rec.form?.items.length || !refreshItems(cfg, rec, new Date())) continue;
+          store.save(rec);
+          n++;
+          if (n <= 40) await refreshMessage(store, slack, rec.id).catch(() => {});
+        }
+        if (n) log.info("answers refreshed with today's rules", { jobs: n });
+      });
       await persist("poll");
       await submitStep(cfg, store, { slack, persist });
       await persist("submit");

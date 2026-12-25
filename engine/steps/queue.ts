@@ -134,7 +134,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     ...cfg.answers.learned,
   };
   const out = join(cfg.profileDir, "state", "queue.json");
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: cfg.answers } }, null, 1) + "\n");
+  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");
   return jobs.length;
 }
 

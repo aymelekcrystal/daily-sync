@@ -8,7 +8,7 @@
  */
 import { chromium, type Browser, type Page } from "playwright-core";
 import { join } from "node:path";
-import { pressedIds } from "./mailconfirm.js";
+import { pressedOrSent } from "./mailconfirm.js";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
@@ -93,7 +93,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
     await tell(d, rec, ":warning: I am not sure this application went through (the run stopped while sending). Please check your email or the site; I will not send it again.");
   }
   // never a second press where her browser already pressed (its press notes are in the state files)
-  const pressedBefore = pressedIds(join(cfg.profileDir, "state"));
+  const pressedBefore = pressedOrSent(join(cfg.profileDir, "state"));
   for (const rec of store.inState("approved").filter((r) => pressedBefore.has(r.id))) store.move(rec, "manual", "Submit was already pressed in your browser: check your email for a confirmation");
   const jobs = store.inState("approved");
   if (!jobs.length) return out;
@@ -173,7 +173,18 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           continue;
         }
         store.move(rec, "submitting");
-        await d.persist(`submitting ${rec.id}`); // throws if the state cannot be pushed: nothing is clicked
+        try {
+          await d.persist(`submitting ${rec.id}`); // throws if the state cannot be pushed: nothing is clicked
+        } catch (e) {
+          // nothing was clicked: the record must not stay "submitting" (the next run would call it "maybe sent")
+          store.move(rec, "manual", "the records could not be saved before the click: nothing was sent, send it from your browser");
+          throw e;
+        }
+        // the push pulled in what her browser did meanwhile: a send or a press for this posting ends it here
+        if (pressedOrSent(join(cfg.profileDir, "state")).has(rec.id)) {
+          store.move(rec, "manual", "Submit was already pressed in your browser: check your email for a confirmation");
+          continue;
+        }
         const before = await page.locator("body").innerText().catch(() => "");
         await btn.click({ timeout: 10000 });
         const res = await confirmed(page, before);
