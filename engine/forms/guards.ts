@@ -21,6 +21,14 @@ const AUTOMATION = [
   /\b(did not|didn t|do not|will not|agree not to|not to|without( the)?( use of)?) (use|using|used|rely on)?\b.*\b(automation|automated|auto ?fill\w*|extensions?|bots?|generative ai|gen ai|ai tools?|ai|chat ?gpt|llms?)\b/,
   /\b(my|our|their) own (original )?work\b|\boriginal work\b|\bnot (written|generated|produced|created) (by|with|using)\b/,
   /\b(confirm|prove|verify) (that )?you are (a )?(real )?(human|person)\b/,
+  // who or what filled in the application (fifth review, 2026-12-25): "personally completed", "answers are my own",
+  // "submitting manually", "not used any software ... on my behalf", "I typed these responses myself", "I am a human"
+  new RegExp(String.raw`\b(automation|automated|auto ?fill\w*|browser extensions?|plug ?ins?|third ?party( services?| tools?| software| apps?)?|copilot|language models?|generative|chat ?gpt|llms?|software|tools?|bots?|someone else|anyone else|another person)\b.*\b(this application|to apply|(your|this|my) (application|submission)|this form|on (your|my) behalf|(these|my) (answers|responses))\b`),
+  new RegExp(String.raw`\b(this application|(your|this|my) (application|submission)|this form)\b.*\b(automation|automated|auto ?fill\w*|browser extensions?|plug ?ins?|third ?party|copilot|language models?|generative|chat ?gpt|llms?|bots?|someone else|anyone else|another person)\b`),
+  /\bpersonally (fill\w*|complet\w*|wr[io]t\w*|typed|submitt\w*|prepared|answered)\b|\b(answers|responses) (are|were) (all )?(my|your) own\b|\btyped\b.*\b(myself|yourself)\b/,
+  /\bmanually\b.*\b(appl\w*|submit\w*|form)\b|\b(appl\w*|submit\w*|form)\b.*\b(manually|by hand)\b/,
+  /\bi am (a )?(human|real person|the person applying)\b|\bthe person applying\b/,
+  /\bif you are an? (ai|bot|llm|robot|machine|(large )?language model)\b|\b(type|include|write|enter) the word\b/,
 ];
 
 // "a bot", "an AI agent", "a robot" ask about the applicant only when the question is not about her work with them
@@ -35,8 +43,18 @@ export function asksAboutAutomation(label: string): boolean {
 }
 
 // a picture code (CAPTCHA) is new on every page: one saved from a Zoho form would be typed into the next (2026-12-24)
-const NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition|https?|\blinks?\b|\bstart\b|\bavailab\w*|notice period|\b(with|for|at|by|join) us\b|\bour (company|team|organization)\b|\b(applied|worked|been employed|interviewed) (for|at|with|by|here)\b|\bbefore\b|\bwhich (location|position|role|office|team|job)\b|\b(location|position|role|office) (are you|you are) applying\b|\boffice (do you )?prefer|\bprefer\w* (office|location)\b|\brecruiter\b/i;
+const NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\b(desired|expected|target|bill|billing|pay|day|daily|contract) rate\b|\brate (expectation|requirement)s?\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition|https?|\blinks?\b|\bstart\b|\bavailab\w*|notice period|\b(with|for|at|by|join) us\b|\bour (company|team|organization)\b|\b(applied|worked|been employed|interviewed) (for|at|with|by|here)\b|\bbefore\b|\bwhich (location|position|role|office|team|job)\b|\b(location|position|role|office) (are you|you are) applying\b|\boffice (do you )?prefer|\bprefer\w* (office|location)\b|\brecruiter\b/i;
+
+// private topics and pay, whatever the wording (fifth review B38: these were learned into the public repository)
+const PRIVATE = /\b(wages?|ctc|ote|income|bonus\w*|guilty|no contest|probation|parole|dui|dwi|disciplin\w*|drug tests?|code sent|security questions?|maiden name|gender|sex|race|ethnic\w*|hispanic|latin[oax]|veteran|origin|nationality|citizen\w*|immigration|visa|birth\w*|over \d+|dependents?|allerg\w*|vaccin\w*|accommodat\w*|height|weight|affiliation|union|credit|address|emergency|references?|smok\w*|person of colou?r|identify as|alien|registration|sexual|orientation|pronouns?|religio\w*|disabilit\w*|medical|health|criminal|convict\w*|felony|arrest\w*|marital|pregnan\w*|age)\b/i;
+// what may be learned at all: her skills and work set-up, the same for every employer (an allow-list, not a deny-list)
+const LEARN_OK = /\b(years?|experience\w*|knowledge|understanding|familiar\w*|proficien\w*|skills?|expertise|tools?|frameworks?|languages?|technolog\w*|platforms?|devices?|laptop|computer|operating systems?|os|rate|rating|level|comfortable|willing|able to|ability|worked with|used|using|use|tested|testing|automation|qa|certifications?|fundamentals|configuration|setup|environments?|git|aws|api|degree|major|field of study|school|university|college|job title|title|city|state|shifts?|schedule|hours|prefer\w*)\b/i;
+
+/** Secrets, pay, links, per-company texts, private topics and the automation question: never kept or reused. */
+export function unsafeToKeep(label: string): boolean {
+  return PRIVATE.test(norm(label)) || NEVER.test(label) || asksAboutAutomation(label);
+}
 
 export function neverLearn(label: string): boolean {
-  return NEVER.test(label) || asksAboutAutomation(label);
+  return !LEARN_OK.test(norm(label)) || unsafeToKeep(label);
 }

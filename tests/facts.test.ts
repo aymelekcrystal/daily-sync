@@ -252,7 +252,8 @@ describe("fourth review of 2026-12-25", () => {
       expect(answerFor(q(l, yn), ctx()).kind).not.toBe("value");
   });
   it("places, education, background check and agreements", () => {
-    expect(val(answerFor(q("Relocation is not offered. Do you currently live in the Denver area?", yn), ctx()))).toBe("No");
+    // since the gate (fifth review): a "not" sentence before the question leaves it to her
+    expect(val(answerFor(q("Relocation is not offered. Do you currently live in the Denver area?", yn), ctx()))).toBe("ask");
     expect(val(answerFor(t("Address (including apartment or unit if any)"), ctx()))).toBe(cfg.profile.person.street);
     expect(answerFor(t("Date you can complete a background check"), ctx()).kind).not.toBe("value");
     expect(answerFor(t("If you select Yes, please tell us more about the non-compete."), ctx()).kind).not.toBe("value");
