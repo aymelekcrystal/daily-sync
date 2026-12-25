@@ -91,7 +91,7 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
     if (m.ts === rootTs || m.user !== owner || !m.text) continue;
     for (const line of m.text.split("\n")) {
       // "2: answer", "2) answer", "2. answer", "2 - answer"; not "2-3 weeks" or "3.5 years", which are answers themselves
-      const r = /^\s*(\d{1,3})\s*(?:[:)]\s*|\.\s+|\s-\s+|-\s+)(?!\d+\s*(?:weeks?|months?|years?|days?|hours?|k\b|%))(.+?)\s*$/.exec(line);
+      const r = /^\s*(\d{1,3})\s*(?:[:)]\s*|\.\s+|\s-\s+|-\s+)(?!\d+\s*(?:weeks?|months?|years?|days?|hours?|hafta|g[uü]n|ay|y[ıi]l|saat|k\b|%))(?!\d{2}\b)(?!(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december)\b)(.+?)\s*$/i.exec(line);
       if (r) out.set(Number(r[1]), r[2]!.replace(/^["“]|["”]$/g, ""));
     }
   }

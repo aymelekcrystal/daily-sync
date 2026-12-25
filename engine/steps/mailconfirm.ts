@@ -100,7 +100,7 @@ export function confirmByMail(stateDir: string, received: Mail[], all: Waiting[]
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, `${at.replace(/[:.]/g, "-")}-${id.replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60)}.json`), JSON.stringify({ job: id, url: "", submittedAt: at, sent: true, auto: true, answers: [] }, null, 1) + "\n");
     out.push(id);
-    log.info("confirmed by mail", { id, subject: m.subject.slice(0, 80) });
+    log.info("confirmed by mail", { id });
   }
   return out;
 }
