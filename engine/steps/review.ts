@@ -54,9 +54,14 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
   for (const rec of store.inState("prepared")) {
     const rj = reviewJob(rec);
     const shot = shotPath(cfg.root, rec.id);
+    // a message that is gone (deleted, channel changed) is posted anew instead of stopping every later record
+    let gone = false;
     if (rec.slack) {
+      try { await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, reviewBlocks(rj, rec.id)); }
+      catch (e) { if (/message_not_found|channel_not_found|cant_update_message/.test(String(e))) { gone = true; rec.slack = undefined; } else { log.warn("review update failed", { id: rec.id, error: String(e).slice(0, 120) }); continue; } }
+    }
+    if (rec.slack && !gone) {
       // a waiting review whose form was read again (recheck): same message and thread, new text and screenshot
-      await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, reviewBlocks(rj, rec.id));
       if (existsSync(shot)) await slack.upload(rec.slack.channel, rec.slack.ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The form, read again and filled (not sent yet)");
       store.move(rec, "posted", "review updated");
       n++;

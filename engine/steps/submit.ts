@@ -94,7 +94,16 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
   }
   // never a second press where her browser already pressed (its press notes are in the state files)
   const pressedBefore = pressedOrSent(join(cfg.profileDir, "state"));
-  for (const rec of store.inState("approved").filter((r) => pressedBefore.has(r.id))) store.move(rec, "manual", "Submit was already pressed in your browser: check your email for a confirmation");
+  // (it ends as "maybe sent", with no Düzelt offered: a card saying "not sent yet, press Submit" invited a second send)
+  const pressedOut = async (rec: JobRecord) => {
+    if (rec.state === "approved") store.move(rec, "submitting", "Submit was already pressed in her browser");
+    store.move(rec, "unsure", "Submit was already pressed in her browser: not sent again");
+    unsure(rec);
+    ledger.save();
+    out.unsure++;
+    await tell(d, rec, ":warning: Submit was already pressed for this one in your browser. I did not send it again: please check your email for a confirmation.");
+  };
+  for (const rec of store.inState("approved").filter((r) => pressedBefore.has(r.id))) await pressedOut(rec);
   const jobs = store.inState("approved");
   if (!jobs.length) return out;
   let browser: Browser | undefined;
@@ -104,6 +113,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
       const form = rec.form!;
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
+      let clicked = false;
       try {
         const o = await openForm(page, form.url);
         if (!o.reached) {
@@ -153,7 +163,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           const e = await fillField(page, { field: f, value: it.answer });
           if (e) fail(it, e);
         }
-        if (skippedOptional.length) log.warn("optional boxes left empty", { id: rec.id, fields: skippedOptional.join("; ").slice(0, 300) });
+        if (skippedOptional.length) log.warn("optional boxes left empty", { id: rec.id, count: skippedOptional.length, items: skippedOptional.map((x) => x.split(" ")[0]).join(",") }); // item numbers only: the log can be public, a reason can quote her answer
         // what the page really shows: a required box that looks filled in our notes but is empty on the page stops it too
         const required = fields.filter((f) => f.required);
         for (const key of await emptyFields(page, required).catch(() => [] as string[])) {
@@ -183,10 +193,11 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         }
         // the push pulled in what her browser did meanwhile: a send or a press for this posting ends it here
         if (pressedOrSent(join(cfg.profileDir, "state")).has(rec.id)) {
-          store.move(rec, "manual", "Submit was already pressed in your browser: check your email for a confirmation");
+          await pressedOut(rec);
           continue;
         }
         const before = await page.locator("body").innerText().catch(() => "");
+        clicked = true;
         await btn.click({ timeout: 10000 });
         const res = await confirmed(page, before);
         if (res === "robot") {
@@ -214,6 +225,15 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           await page.screenshot({ path: join(cfg.root, ".tmp", "shots", `${rec.id.replace(/[^\w.-]+/g, "_")}.after-submit.png`), fullPage: true }).catch(() => {});
           await tell(d, rec, ":warning: I clicked submit but no confirmation appeared. It may have gone through; please check your email. I will not send it again.");
         }
+      } catch (e) {
+        // one posting's page failing must not stop the others (it used to end the whole step, in every run)
+        log.error("submit failed for one record", { id: rec.id, error: String(e).slice(0, 200) });
+        // (a state push that failed before the click is the whole run's fault and keeps its own handling)
+        if (!clicked && rec.state !== "approved") throw e;
+        try {
+          if (rec.state === "submitting") { store.move(rec, "unsure", "the run failed while sending"); unsure(rec); ledger.save(); out.unsure++; await tell(d, rec, ":warning: I am not sure this application went through (something failed while sending). Please check your email or the site; I will not send it again."); }
+          else if (rec.state === "approved") { store.move(rec, "manual", "the page failed at submit"); await tell(d, rec, ":raised_hand: Not sent: the page failed for me this time. Press *Düzelt* on the message above to open it filled in your Chrome."); }
+        } catch { /* the record stays as it is */ }
       } finally {
         await ctx.close();
         // the review message shows what happened (and loses Gönder when it did not go)

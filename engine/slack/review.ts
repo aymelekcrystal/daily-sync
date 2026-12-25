@@ -84,6 +84,10 @@ export function decision(msg: SlackMessage | undefined, owner: string): Decision
   return "waiting";
 }
 
+/** What she typed, not Slack's wire form: "&amp;" is "&", "<https://x|x>" is the address or its shown text. */
+export const plainSlack = (t: string): string =>
+  t.replace(/<mailto:([^|>]+)(?:\|[^>]*)?>/g, "$1").replace(/<(https?:\/\/[^|>]+)(?:\|[^>]*)?>/g, "$1").replace(/<[#@!][^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
 /** "3: answer" lines from her thread replies, oldest first, so a later reply wins. */
 export function corrections(replies: SlackMessage[], owner: string, rootTs: string): Map<number, string> {
   const out = new Map<number, string>();
@@ -91,8 +95,9 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
     if (m.ts === rootTs || m.user !== owner || !m.text) continue;
     for (const line of m.text.split("\n")) {
       // "2: answer", "2) answer", "2. answer", "2 - answer"; not "2-3 weeks" or "3.5 years", which are answers themselves
-      const r = /^\s*(\d{1,3})\s*(?:[:)]\s*|\.\s+|\s-\s+|-\s+)(?!\d+\s*(?:weeks?|months?|years?|days?|hours?|hafta|g[uü]n|ay|y[ıi]l|saat|k\b|%))(?!\d{2}\b)(?!(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december)\b)(.+?)\s*$/i.exec(line);
-      if (r) out.set(Number(r[1]), r[2]!.replace(/^["“]|["”]$/g, ""));
+      // (after a colon the number is plainly an answer: "2:5 years"; only a clock time "9:30" is not)
+      const r = /^\s*(\d{1,3})\s*(?:[:)]\s*(?!\d{2}\b)|(?:\.\s+|\s-\s+|-\s+)(?!\d+\s*(?:weeks?|months?|years?|days?|hours?|hafta|g[uü]n|ay|y[ıi]l|saat|k\b|%)))(?!(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december)\b)(.+?)\s*$/i.exec(line);
+      if (r) out.set(Number(r[1]), plainSlack(r[2]!).replace(/^["“]|["”]$/g, "").trim());
     }
   }
   return out;
