@@ -6,7 +6,7 @@ import type { Answers, Profile } from "../core/config.js";
 import type { FeedJob, Question } from "../core/types.js";
 import { addDays } from "../core/time.js";
 import { fmtMoney, midpoint, parsePay } from "./salary.js";
-import { asksAboutAutomation, neverLearn } from "./guards.js";
+import { asksAboutAutomation, neverLearn, unsafeToKeep } from "./guards.js";
 import { factAnswer, factValue, type Facts } from "./facts.js";
 import { gateFail, type GateOpts } from "./gate.js";
 
@@ -156,7 +156,7 @@ const RULES: Rule[] = [
   [/\baddress\b.*\b(street|city)\b.*\b(zip|postal)\b/, (q, c) => (c.profile.person.street && c.profile.person.zip && !q.options?.length ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT)],
   [/^(?!.*\b(street|city|including|service|government|usps|mail)\b)(\S+ ){0,5}\S*\b(zip|postal|zipcode|postcode)\b(\S* ?){0,5}$/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
   // a whole mailing address in one box: street, city, state and zip
-  [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => (q.options?.length ? NEXT : (c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT))],
+  [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => (q.options?.length || (c.answers.facts as Facts | undefined)?.address ? NEXT : (c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT))],
   [/^address including\b/, (q, c) => (c.profile.person.street && !q.options?.length ? { kind: "value", value: c.profile.person.street, source: "profile" } : NEXT)],
   [/^(?!.*\b(tests?|testing|suites?|including|if any)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
   [/^(home |street |mailing |residential )?address$|\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
@@ -171,7 +171,9 @@ const RULES: Rule[] = [
   // an employment-history section (Paylocity): pay and dates of a past job, not hers to give from her pay wishes
   [/^(starting|ending|start|end|final) (salary|pay|wage)$|^reason for leaving$/, () => ({ kind: "skip", reason: "employment history box" })],
   [/^(start|end) date$/, (q, c) => (c.job.ats === "paylocity" ? { kind: "skip", reason: "employment history box" } : NEXT)],
-  [/^(?!.*\b(systems?|payroll|software|platforms?|modules?|applications?|tested|testing|benefits administration)\b).*(\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b)/, (q, c) => salary(q, c), { allow: ["not", "other"] }],
+  [/^(?!.*\b(systems?|payroll|software|platforms?|modules?|applications?|tested|testing|benefits administration)\b).*(\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b)/, (q, c) =>
+    // two topics in one box ("current base salary and desired salary", "... and your notice period?"): hers (sixth review B18)
+    /\b(current|present|last|previous)( base)? (salary|pay|compensation)\b.*\b(desired|expected|expectation)|\bnotice period\b|\bcontractor\b|\bfull employment\b|\bemployment type\b/.test(n(q.label)) ? { kind: "ask", reason: "two questions in one box" } : salary(q, c), { allow: ["not", "other"] }],
   // not the start date of a past job ("Start date at your current employer", a bare "Start Date" in a history block)
   [/^(?!start date$)(?!.*\b(end date|graduat\w*|education|degree|school|year|month|current|previous|prior|former|past|employer|history)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "number" ? { kind: "value", value: String(c.answers.startDate.daysFromToday), source: "fixed" }
@@ -376,7 +378,28 @@ function band(q: Question, amount: number): Answer | null {
 
 /** Her fixed rules come first (honesty, links, pay, start date, EEO, ...); a learned answer only fills what the
  *  rules leave open, so an answer saved on one form can never override them. */
+const YES_NO = /^(yes|no|y|n|true|false)[.!]?$/i;
+const YES_NO_Q = /^(are|do|does|did|have|has|had|is|was|were|will|would|can|could|should|may|might|shall|must|i (have|am|agree|consent|confirm|certify|understand|acknowledge))\b/;
+
+/**
+ * The answer fits the box (sixth review B5, B6, B19): a date box takes a full date, a number box a number, and a
+ * text or date box takes "Yes"/"No" only when the question is a yes/no question ("When does it expire?" never gets "No").
+ */
+export function fitsBox(q: Question, value: string | string[]): boolean {
+  if (Array.isArray(value)) return true;
+  const v = String(value).trim();
+  if (q.type === "date") return /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/.test(v);
+  if (q.type === "number") return /^-?\d+(\.\d+)?$/.test(v.replace(/[$,]/g, ""));
+  if ((q.type === "text" || q.type === "textarea" || !q.type) && !q.options?.length && YES_NO.test(v)) return q.label.split(/[.?!:]\s+/).some((x) => YES_NO_Q.test(n(x)));
+  return true;
+}
+
 export function answerFor(q: Question, c: AnswerContext): Answer {
+  const a = answerRaw(q, c);
+  return a.kind === "value" && !fitsBox(q, a.value) ? { kind: "ask", reason: `"${String(a.value)}" does not fit this box` } : a;
+}
+
+function answerRaw(q: Question, c: AnswerContext): Answer {
   // one date asked in three small boxes ("... - month", "... - day", "... - year"): answer the date, give the part
   const part = / - (month|day|year|mm|dd|yyyy)$/i.exec(q.label);
   if (part) {
@@ -402,6 +425,8 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
   if (hashed && /[a-z]/i.test(hashed[1]!)) return answerFor({ ...q, label: hashed[1]! }, c);
   const key = questionKey(q.label);
   let ruled: Answer | undefined;
+  // a rule that refused (the gate, or a work-permission rule that cannot tell) is not handed to looser rules below
+  let held = false;
   for (const [re, f, g] of RULES) {
     if (!re.test(key)) continue;
     const a = f(q, c);
@@ -410,6 +435,7 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
     // fail closed: a wording the rule was not written for leaves the box to her (gate.ts)
     const why = a.kind === "value" ? gateFail(q.label, re, "", g, c.job.company) : undefined;
     if (why) ruled = { kind: "ask", reason: `not sure what it asks (${why})` };
+    held = ruled.kind === "ask" && (!!why || /\b(authori[sz]\w*|eligib\w*|sponsor\w*|visa|work permit|right to work|citizen\w*|country)\b/.test(key));
     break;
   }
   // a tick box takes only a tick: never a salary or a phone number
@@ -421,10 +447,12 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
   }
   if (ruled && ruled.kind !== "ask") return ruled;
   // her fact sheet, then wordings the model matched to one of her facts (only while that fact is unchanged)
-  const fact = factAnswer(q, c);
+  const fact = factAnswer(q, c, true, held);
   if (fact) return fact;
+  if (held) return ruled!;
   const mapped = c.answers.factMap?.[key];
-  if (mapped && factValue(c.answers.facts as Facts | undefined, mapped.fact) === mapped.from) {
+  // a model match passes the same guard as a learned answer (sixth review S1)
+  if (mapped && !unsafeToKeep(q.label) && factValue(c.answers.facts as Facts | undefined, mapped.fact) === mapped.from) {
     if (!q.options?.length) return { kind: "value", value: mapped.answer, source: "facts (matched)" };
     const o = matchOption(q.options, mapped.answer);
     if (o) return { kind: "value", value: o, source: "facts (matched)" };
