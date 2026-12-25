@@ -349,7 +349,8 @@
     "type": "radio",
     "label": "Are you located in the US?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 11,

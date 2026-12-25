@@ -464,7 +464,6 @@
     "type": "checkbox",
     "label": "By providing your phone number you agree to receive informational text messages from Seek Now. Seek Now will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
     "required": false,
-    "answer": "(919) 635-5077",
     "standard": false
    },
    {
@@ -472,7 +471,7 @@
     "type": "radio",
     "label": "Are you legally allowed to work in the United States without sponsorship?",
     "required": true,
-    "answer": "No",
+    "answer": "Yes",
     "standard": false
    },
    {

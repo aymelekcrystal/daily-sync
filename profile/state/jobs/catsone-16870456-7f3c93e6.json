@@ -501,7 +501,7 @@
     "type": "text",
     "label": "Hourly Rate or Yearly Salary Expectations",
     "required": true,
-    "answer": "$95,000 - $115,000",
+    "answer": "$95,000 - $115,000 per year",
     "standard": false
    },
    {
@@ -532,7 +532,7 @@
     "type": "text",
     "label": "Visa Status (H-1/GC/Citizen)",
     "required": false,
-    "answer": "Yes",
+    "answer": "US Citizen",
     "standard": false
    },
    {
@@ -548,7 +548,6 @@
     "type": "text",
     "label": "Work Phone",
     "required": false,
-    "answer": "(919) 635-5077",
     "standard": false
    },
    {

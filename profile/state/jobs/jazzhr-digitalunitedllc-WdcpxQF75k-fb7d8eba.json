@@ -284,7 +284,8 @@
     "type": "select",
     "label": "What's your citizenship / employment eligibility?",
     "required": true,
-    "need": "options do not match yes/no"
+    "answer": "I am a U.S. Citizen/Permanent Resident",
+    "standard": false
    },
    {
     "n": 11,

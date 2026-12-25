@@ -986,8 +986,8 @@
     "type": "select",
     "label": "First Name",
     "required": true,
-    "answer": "Crystal",
-    "standard": false
+    "standard": false,
+    "need": "no option matches \"Crystal\""
    },
    {
     "n": 3,
@@ -1010,7 +1010,7 @@
     "type": "select",
     "label": "Mobile",
     "required": true,
-    "answer": "(919) 635-5077",
+    "answer": "United States +1",
     "standard": false
    },
    {
@@ -1034,7 +1034,7 @@
     "type": "select",
     "label": "Phone",
     "required": true,
-    "answer": "(919) 635-5077",
+    "answer": "United States +1",
     "standard": false
    },
    {
@@ -1050,15 +1050,16 @@
     "type": "select",
     "label": "Are you the age of 18 or above?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 11,
     "type": "text",
     "label": "Requested Salary/Hrly (W2)",
     "required": true,
-    "answer": "$95,000 - $115,000",
-    "standard": false
+    "standard": false,
+    "need": "hourly pay"
    },
    {
     "n": 12,

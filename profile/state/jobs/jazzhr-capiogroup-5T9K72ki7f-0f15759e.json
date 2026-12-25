@@ -356,7 +356,8 @@
     "type": "select",
     "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 13,

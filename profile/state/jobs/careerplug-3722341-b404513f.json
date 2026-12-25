@@ -501,7 +501,7 @@
     "type": "text",
     "label": "City",
     "required": false,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -517,7 +517,8 @@
     "type": "textarea",
     "label": "What is your expected rate in USD? Please include whether it's hourly, monthly, or per project.",
     "required": true,
-    "need": "new question"
+    "answer": "$95,000 - $115,000 per year",
+    "standard": false
    },
    {
     "n": 9,
@@ -538,7 +539,8 @@
     "type": "select",
     "label": "Can you work at least 3 to 4 hours a day overlapping with U.S. Eastern business hours?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 12,

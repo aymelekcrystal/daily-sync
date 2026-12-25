@@ -649,7 +649,8 @@
     "type": "select",
     "label": "Are you able to work in the United States?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 15,

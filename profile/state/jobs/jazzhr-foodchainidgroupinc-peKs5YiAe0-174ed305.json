@@ -245,7 +245,8 @@
     "type": "select",
     "label": "What country do you currently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "USA",
+    "standard": false
    },
    {
     "n": 11,

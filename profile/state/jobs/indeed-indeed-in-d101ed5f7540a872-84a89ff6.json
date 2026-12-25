@@ -256,7 +256,7 @@
     "type": "text",
     "label": "City",
     "required": true,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -311,7 +311,7 @@
     "type": "radio",
     "label": "Are you currently authorized to work in the United States without the need for visa sponsorship now or in the future?",
     "required": true,
-    "answer": "No",
+    "answer": "Yes",
     "standard": false
    }
   ],

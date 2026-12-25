@@ -979,7 +979,6 @@
     "type": "number",
     "label": "Start date year",
     "required": false,
-    "answer": "Within 2 weeks",
     "standard": false
    },
    {
@@ -1046,7 +1045,8 @@
     "type": "select",
     "label": "What state do you currently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "North Carolina",
+    "standard": false
    },
    {
     "n": 21,

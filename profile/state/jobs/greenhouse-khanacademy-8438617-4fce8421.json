@@ -735,7 +735,6 @@
     "type": "textarea",
     "label": "If you answered 'Yes' to the sponsorship question above, please provide additional details.",
     "required": false,
-    "answer": "No",
     "standard": false
    },
    {
@@ -757,8 +756,8 @@
     "type": "select",
     "label": "How many years have you worked in quality assurance for consumer mobile apps?",
     "required": true,
-    "answer": "(919) 635-5077",
-    "standard": false
+    "standard": false,
+    "need": "new question"
    },
    {
     "n": 16,

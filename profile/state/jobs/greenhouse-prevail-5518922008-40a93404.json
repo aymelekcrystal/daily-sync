@@ -660,7 +660,7 @@
     "type": "select",
     "label": "Are you eligible to work in the United States without sponsorship (a US citizen or Permanent Resident)?",
     "required": true,
-    "answer": "No",
+    "answer": "Yes",
     "standard": false
    },
    {
@@ -718,14 +718,16 @@
     "type": "select",
     "label": "This is a remote position open only to candidates based in the United States. Do you currently live in the U.S.?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 17,
     "type": "text",
     "label": "What state do you currently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "NC",
+    "standard": false
    },
    {
     "n": 18,
@@ -740,7 +742,6 @@
     "type": "select",
     "label": "How would you describe your gender identity?",
     "required": false,
-    "answer": "Woman",
     "standard": true
    },
    {
