@@ -14,7 +14,8 @@ const TITLE_SYNONYMS: [RegExp, string][] = [
 
 export function normTitle(t: string): string {
   let s = t.toLowerCase().replace(/\(.*?\)/g, " ");
-  s = s.replace(/[–—-]\s*(remote|hybrid|onsite|us|usa|united states)\b.*$/g, " ");
+  // "- Remote", "- US (East Coast)", "- United States only": a place. "- US Payments Platform" is another role.
+  s = s.replace(/[–—-]\s*(remote|hybrid|onsite|us|usa|united states)\b(?!\s+[a-z]+\s+(platform|team|products?|payments|market|sales|operations|engineering))[^–—-]*$/g, " ");
   s = s.replace(/[^a-z0-9 ]+/g, " ");
   for (const [re, to] of TITLE_SYNONYMS) s = s.replace(re, to);
   return s.replace(/\s+/g, " ").trim();

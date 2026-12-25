@@ -243,9 +243,14 @@ export function readInPage(): PageField[] {
     if (inner && !el.closest("lyte-dropdown") && !el.querySelector("lyte-dropdown")) continue;
     const wrapped = el.tagName === "INPUT" && !!el.parentElement?.closest("[role=combobox]") && !el.closest("lyte-dropdown");
     let label = labelOf(el);
-    if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label)) {
+    // a file box with no words of its own ("Upload", "Attach", nothing) is named by what stands around it. One that
+    // names another paper ("Unofficial transcript", "Portfolio") keeps its name: the form's word "Resume" further up
+    // made every file box a resume box, and her resume went into all of them.
+    const bare = /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|a|your|here|or|to|drag|and|no|chosen)[\s*:.,()/-]*)*$/i.test(label);
+    if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label) && bare) {
       let p = el.parentElement;
       for (let i = 0; p && i < 5; i++, p = p.parentElement) {
+        if (Array.from(p.querySelectorAll('input[type="file"]')).some((x) => x !== el)) break; // a block shared with another file box says nothing about this one
         const m = /(r[eé]sum[eé]\s*\/\s*cv|r[eé]sum[eé]|curriculum vitae|\bcv\b|cover letter)/i.exec(p.textContent ?? "");
         if (m) {
           label = m[1]!.normalize("NFD").replace(/[\u0300-\u036f]/g, "") + (/[*✱]/.test(p.textContent ?? "") && /\b(required)\b|[*✱]/.test(label + (p.querySelector("label")?.textContent ?? "")) ? " *" : "");
@@ -277,7 +282,22 @@ export function readInPage(): PageField[] {
     const shared = sharedQuestion(first);
     const label = (shared && txt(document.getElementById(shared.slice(3)))) || groupLabel(first);
     const optionKeys: Record<string, string> = {};
-    for (const x of g) optionKeys[labelOf(x) || x.value] = tag(x);
+    // choices written as plain text beside the buttons ("( ) Yes ( ) No" under one label): each button then reads as
+    // the question itself, so take the text right after the button, else its value
+    const after = (x: HTMLInputElement): string => {
+      for (let n = x.nextSibling; n; n = n.nextSibling) {
+        if (n.nodeType === 3) { const v = clean(n.textContent); if (v) return v; continue; }
+        if (n.nodeType !== 1) continue;
+        const e = n as HTMLElement;
+        if (e.tagName === "BR") continue;
+        if (e.matches("input,select,textarea") || e.querySelector("input,select,textarea")) return "";
+        return clean(e.textContent);
+      }
+      return "";
+    };
+    const names = g.map((x) => strip(labelOf(x)));
+    const same = new Set(names).size < g.length || names.some((n) => !!n && n === strip(label));
+    g.forEach((x, i) => { optionKeys[(same ? after(x) || x.value : names[i] || x.value) || `option ${i + 1}`] = tag(x); });
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });
   }
   // a country-code picker in front of the phone box, labelled only "Search" / "Select" (Rippling)

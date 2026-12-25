@@ -234,4 +234,25 @@ describe("prepared answers follow fixed rules (2026-12-25)", () => {
     expect(refreshItems(cfg, rec, new Date("2026-12-25T12:00:00Z"))).toBe(1);
     expect(rec.form!.items.map((i) => i.answer)).toEqual(["Yes", "Nights", "Because ..."]);
   });
+  it("review 2026-12-25 (3rd): two boxes with the same words keep their own answers, and a box the preview could not fill is answered again", async () => {
+    const { refreshItems, questionFor } = await import("../engine/steps/prepare.js");
+    const auth = "Are you legally authorized to work in the United States without current or future sponsorship?";
+    const rec = {
+      job, form: {
+        questions: [
+          { key: "a", label: "Country", type: "select", required: true, options: ["United States +1", "Canada +1"] },
+          { key: "b", label: "Country", type: "select", required: true, options: ["Afghanistan", "United States"] },
+          { key: "c", label: auth, type: "select", required: true, options: ["Yes", "No"] },
+        ],
+        items: [
+          { n: 1, type: "select", label: "Country", required: true, answer: "United States +1" },
+          { n: 2, type: "select", label: "Country", required: true, answer: "United States +1" },
+          { n: 3, type: "select", label: auth, required: true, answer: "No", fillFailed: true },
+        ],
+      },
+    } as unknown as Parameters<typeof refreshItems>[1];
+    expect(questionFor(rec, rec.form!.items[1]!)!.key).toBe("b");
+    refreshItems(cfg, rec, new Date("2026-12-25T12:00:00Z"));
+    expect(rec.form!.items.map((i) => i.answer)).toEqual(["United States +1", "United States", "Yes"]);
+  });
 });
