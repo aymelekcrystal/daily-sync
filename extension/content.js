@@ -19,7 +19,7 @@
     const fresh = sentences.filter((x) => phrases(x).some((y) => !had.has(y)));
     if (!fresh.length) return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text);
     if (/couldn['’]t process your request/i.test(text)) return false;
-    return fresh.some((x) => !REFUSED_RE.test(x) && !/\b(are you sure|once (your|the) application|before (you|your)|will be|if you|when you)\b/i.test(x));
+    return fresh.some((x) => !REFUSED_RE.test(x) && !/\b(are you sure|once (your|the) application|before (you|your)|will be|if you|when you|to make sure|make sure|so that|in order to|to ensure)\b/i.test(x));
   };
   // a password box by what it is, whatever it is called ("Passcode", "Confirm"): never filled, read, learned or recorded
   const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || /password/i.test(e.getAttribute("autocomplete") || "")); };
@@ -97,12 +97,11 @@
     // /qa-engineer-ii). A posting's own number or code (in the path or as ?gh_jid=...) must be in this address too:
     // two postings that differ only after "?" are different postings, and the site's front page is none of them.
     const path = (j) => { try { const u = new URL(j.url); return (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { return ""; } };
-    const href = safeHref();
     const fit = data.jobs.filter((j) => {
       const p = path(j), t = jobToken(j.url);
       if (!p) return false;
-      if (p === here || here.startsWith(p + "/")) return !t || href.includes(t);
-      return p.startsWith(here + "/") && !!t && href.includes(t); // the posting's page above its form
+      if (p === here || here.startsWith(p + "/")) return !t || hasToken(t);
+      return p.startsWith(here + "/") && !!t && hasToken(t); // the posting's page above its form
     });
     fit.sort((a, b) => (path(b) === here) - (path(a) === here) || path(b).length - path(a).length);
     // two that fit equally well: no telling which one this page is
@@ -112,6 +111,8 @@
   // this page's address without the "#..." part: the #ds tag names the posting itself and survives a redirect, so
   // it proves nothing about where the link really led
   const safeHref = () => { const a = location.host + location.pathname + location.search; try { return decodeURIComponent(a).toLowerCase(); } catch { return a.toLowerCase(); } };
+  // the posting's number or code as a whole part of the address: /jobs/1234 is not /jobs/12345
+  const hasToken = (t) => !!t && new RegExp("(^|[^a-z0-9])" + String(t).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(safeHref());
   // the part of a posting's address that is its own: an id in the query, else the last path part with a number in it
   function jobToken(url) {
     try {
@@ -127,10 +128,10 @@
   function onPosting() {
     const j = state.job;
     if (!j) return false;
-    if (window.top !== window) return true; // a frame: the page around it answered for the tab
+    if (window.top !== window) return state.frameOk !== false; // a frame: the page around it answers for the tab, and is asked again and again
     if (samePosting(j.url)) return true;
     const t = jobToken(j.url);
-    return !!t && safeHref().includes(t);
+    return hasToken(t);
   }
 
   // the posting's own path (first segments, without /application or /apply): another posting on the same site is not it
@@ -141,7 +142,7 @@
       // a posting with a number or code of its own is that posting only where the address holds it (Paylocity's
       // /Recruiting/Jobs/Apply/111 and /222 share every other part)
       const t = jobToken(url);
-      if (t) return safeHref().includes(t);
+      if (t) return hasToken(t);
       const seg = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean);
       const here = location.pathname.split("/").filter(Boolean);
       if (seg.length && seg.every((s, i) => here[i] === s)) return true;
@@ -478,7 +479,14 @@
       return true;
     }
     if (f.type === "checkbox") { if (/^(true|yes)$/i.test(String(v)) && !e.checked) e.click(); return true; }
-    if ((e.value || "").trim()) return true; // never overwrite what is already there
+    // what is already there stays, unless it is only a piece the page put in by itself ("+1" in the phone box, the
+    // first name in "Full name"): a box she changed or this code filled is never overwritten
+    if ((e.value || "").trim()) {
+      const flat = (t) => norm(String(t)).replace(/[^a-z0-9]+/g, "");
+      const h = flat(e.value), w = flat(v);
+      const piece = !!w && h !== w && h.length < w.length && w.includes(h) && !(h.length >= 20 && w.startsWith(h));
+      if (!piece || touched(f) || key(f.label) in state.filled) return true;
+    }
     let text = String(v);
     // a box that wants a date ("MM/DD/YYYY") gets a date in that shape or nothing; a number box gets the number
     const ph = (e.getAttribute("placeholder") || "").trim();
@@ -639,6 +647,13 @@
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
     const nb = !empty.length && state.job && window.top === window && (isWorkday() || flowPage()) ? stepButton() : null;
     if (nb && state.autoSend) {
+      const pre = presetChoices();
+      if (pre.length) {
+        state.autoSend = false;
+        panel(`<b>Not sent yet:</b> the page chose these by itself and I have no answer for them:<br>${pre.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Check them and go on yourself.`);
+        if (isAuto()) return autoDone(false, `${pre.length} required choice(s) the page set by itself, with no answer of hers: ${pre.slice(0, 6).map((f) => f.label.slice(0, 40)).join("; ")}`);
+        return;
+      }
       // a box on this page that holds something else than her answer is gone from sight on the last page: looked at here
       const bad = wrongBoxes();
       if (bad.length) {
@@ -789,11 +804,15 @@
       } else {
         const w = flat(want), h = flat(has);
         const digits = (t) => String(t).replace(/\D/g, "");
-        ok = w === h || h.includes(w) || w.includes(h) || (digits(want).length >= 7 && digits(has).endsWith(digits(want).slice(-10))) || h.startsWith(flat(want.split(",")[0]));
+        ok = (!!h && (w === h || h.includes(w) || (h.length >= 20 && w.startsWith(h)))) || (digits(want).length >= 7 && digits(has).endsWith(digits(want).slice(-10))) || h.startsWith(flat(want.split(",")[0]));
       }
       if (!ok) bad.push({ l: f.label.slice(0, 60), has: has.slice(0, 40) });
     }
     return bad;
+  }
+  // a choice the page set by itself (a list without an empty line, a ticked radio) with no answer of hers
+  function presetChoices() {
+    return self.__dsRead().filter((f) => f.required && (f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox) && !isEmpty(f) && !(key(f.label) in state.filled) && !known(f) && !touched(f) && !SECRET.test(f.label));
   }
   async function stopAll(why) {
     await send({ type: "store:set", key: "halt", value: { id: state.job && state.job.id, why, at: new Date().toISOString() } });
@@ -834,7 +853,7 @@
       if (!stop.ok || stop.data) { panel("Automatic sending is stopped until a fault is looked at. I did not press Submit."); autoDone(false, "automatic sending is stopped: " + String((stop.data && stop.data.why) || "the stop mark could not be read").slice(0, 120)); return; }
       // a choice the page set by itself (a list without an empty line, a ticked radio) with no answer of hers is not
       // an answer: such a required question is left to her
-      const preset = self.__dsRead().filter((f) => f.required && (f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox) && !isEmpty(f) && !(key(f.label) in state.filled) && !known(f) && !SECRET.test(f.label));
+      const preset = presetChoices();
       if (preset.length) {
         autoDone(false, `${preset.length} required choice(s) the page set by itself, with no answer of hers: ${preset.slice(0, 6).map((f) => f.label.slice(0, 40)).join("; ")}`);
         panel(`<b>Not sent yet:</b> the page chose these by itself and I have no answer for them:<br>${preset.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Check them and press Submit.`);
@@ -859,6 +878,14 @@
     {
       const stop2 = await send({ type: "store:get", key: "halt" });
       if (!stop2.ok || stop2.data) { autoDone(false, "automatic sending is stopped"); return; }
+      // a question the page added during the wait, with a choice of its own
+      const pre2 = presetChoices();
+      if (pre2.length) { panel(`<b>Not sent yet:</b> the page chose these by itself and I have no answer for them:<br>${pre2.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}`); autoDone(false, `${pre2.length} required choice(s) the page set by itself, with no answer of hers: ${pre2.slice(0, 6).map((f) => f.label.slice(0, 40)).join("; ")}`); return; }
+      // S4: the page must be the application itself (her name or email asked), not a posting with a search box and "Apply Now"
+      if (!state.steps) {
+        const fs = self.__dsRead();
+        if (!fs.some((f) => /\b(name|e-?mail)\b/i.test(f.label))) { panel("This page does not look like the application form (no name or email box). I did not press Submit."); autoDone(false, "not the application form: no name or email box on the page"); return; }
+      }
       const bad2 = wrongBoxes();
       if (bad2.length) { const text = `${bad2.length} box(es) hold something else than her answer: ${bad2.slice(0, 5).map((x) => `${x.l} = "${x.has}"`).join("; ")}`; if (isAuto()) await stopAll(text); autoDone(false, "stopped before Submit: " + text); return; }
     }
@@ -891,7 +918,11 @@
     panel("Everything is filled. <b>Sending...</b>");
     state.beforeText = document.body.innerText || "";
     if (isAuto()) await send({ type: "auto:clicked" }); // before the click: a page that leaves at once would drop it
-    btn.click();
+    state.ownPress = true;
+    // the site may have drawn the button anew while the checks ran: press the one that is on the page now
+    const live = btn.isConnected ? btn : submitButton();
+    if (!live) { autoDone(false, "the Submit button went away before the press"); return; }
+    live.click();
   }
 
   // the page's Submit: a button (or a link styled as one, JazzHR's "SUBMIT APPLICATION") that says so first; a plain
@@ -902,11 +933,18 @@
     const all = [...document.querySelectorAll('button, input[type="submit"], [role="button"], a[id*="submit" i], a.btn, a.button, a[class*="submit" i]')].filter(visible)
       .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }));
     // the form's own button, the last one in it; a button in the page header says "Apply" too and only scrolls
-    const inForm = (b) => { const f = b.closest("form"); return !!f && f.querySelectorAll("[data-aa-key]").length >= 2; };
+    // the application's own form: the one with the resume box, else the one with the most boxes. A contact form in the
+    // page footer has boxes and a "Send" too, and "Other open roles ... Apply" stands below many forms.
+    const forms = [...document.querySelectorAll("form")].map((f) => ({ f, n: f.querySelectorAll("[data-aa-key]").length, file: !!f.querySelector('input[type="file"]') })).filter((x) => x.n >= 2);
+    forms.sort((a, b) => Number(b.file) - Number(a.file) || b.n - a.n);
+    const home = forms[0] ? forms[0].f : null;
     const words = all.filter(({ b, t }) => SUBMIT_RE.test(t) && !inBanner(b));
-    const own = words.filter(({ b }) => inForm(b));
-    const after = words.filter(({ b }) => { const k = document.querySelector("[data-aa-key]"); return !!k && !!(k.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); });
-    const said = own[own.length - 1] || after[after.length - 1] || words[words.length - 1];
+    const own = home ? words.filter(({ b }) => b.closest("form") === home) : [];
+    // no form around the boxes (or its button stands outside it): the first such button after the last box
+    const keyed = [...document.querySelectorAll("[data-aa-key]")].filter((k) => !home || home.contains(k));
+    const lastBox = keyed[keyed.length - 1];
+    const below = lastBox ? words.filter(({ b }) => !!(lastBox.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && (!b.closest("form") || b.closest("form") === home)) : [];
+    const said = own[own.length - 1] || below[0] || (!lastBox && words.length === 1 ? words[0] : null);
     if (said) return said.b;
     // without the words: only the submit button of the form that holds the boxes, and never one that verifies, signs
     // in or searches (a search form's icon button in the page header was pressed; "Verify email" too)
@@ -1073,6 +1111,9 @@
     n.textContent = text;
   }
 
+  // a sign-in or account form: a password box she can see in the same form (a hidden sign-in dialog elsewhere in
+  // the page is not one, and must not make a real Submit go unseen)
+  const pwNear = (b) => { const f = (b && b.closest && b.closest("form")) || null; return !!f && [...f.querySelectorAll('input[type="password"]')].some(visible); };
   // Submit pressed: remember what she typed (and, once the page confirms, that it was sent)
   function watchSubmit() {
     if (state.watching) return;
@@ -1088,7 +1129,7 @@
         // sender must not press again where the page never said "thank you" (CareerPlug, Workable 2026-12-24)
         // only the application's own Submit counts ("Log in", "Verify", "Search" are submit buttons too)
         // the form's own Submit only: an "Apply" button in the page header that scrolls to the form is not a send
-        const real = b === submitButton() && !(b.disabled || b.getAttribute("aria-disabled") === "true") && !document.querySelector('input[type="password"]') && onPosting();
+        const real = state.ownPress || (b === submitButton() && !(b.disabled || b.getAttribute("aria-disabled") === "true") && !pwNear(b) && onPosting());
         if (!real) return;
         try { if (ev.isTrusted && state.job && state.fields.length >= 2 && !self.__dsRead().some((f) => f.required && isEmpty(f))) send({ type: "claim", id: state.job.id, own: true }); } catch { /* never in the way */ }
         markPending();
@@ -1099,7 +1140,8 @@
     document.addEventListener("submit", (ev) => {
       const t = ((ev.submitter && (ev.submitter.innerText || ev.submitter.value)) || "").trim();
       if (ev.submitter && NEXT_RE.test(t) && !SUBMIT_RE.test(t)) return;
-      if (document.querySelector('input[type="password"]') || !onPosting() || (ev.submitter && !SUBMIT_RE.test(t) && ev.submitter !== submitButton())) return;
+      if (state.ownPress) { markPending(); onSubmit(); return; }
+      if (pwNear(ev.target) || !onPosting() || (ev.submitter && !SUBMIT_RE.test(t) && ev.submitter !== submitButton())) return;
       state.beforeText = state.beforeText || document.body.innerText || "";
       markPending();
       onSubmit();
@@ -1211,6 +1253,12 @@
       if ((state.again || 0) !== presses) { presses = state.again; i = 0; said = phrases(state.beforeText || ""); markPending(); } // she pressed again: a fresh minute
       const text = document.body.innerText || "";
       sent = confirms(text, said);
+      if (sent) {
+        // "enter the code below to make sure your application is received", with the form still asking: not sent yet
+        let asking = false;
+        try { asking = !!submitButton() && self.__dsRead().some((f) => f.required && isEmpty(f)); } catch { /* not readable */ }
+        if (asking) sent = false;
+      }
       // what she typed is saved after 15 s whatever the page does later
       if (!sent && i === 14 && answers.length && !saved) { saved = true; const w = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent: false, auto: false, answers } }); panel(w.ok ? `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).` : `Could not save: ${esc(w.error)}`); }
       if (!sent && robotCheck()) {
@@ -1245,6 +1293,34 @@
     if (au.ok && au.data) { try { sessionStorage.setItem("ds-auto", "1"); if (au.data.probe && !au.data.clicked) sessionStorage.setItem("ds-probe", "1"); } catch { /* private mode */ } }
     // embedded forms (iframes) belong to the job the top page found; "" clears what an earlier page in this tab set
     if (window.top === window) send({ type: "tabjob", id: state.job && onPosting() ? state.job.id + (state.autoSend ? "\n1" : "") : "" });
+    // a site that swaps postings without loading a new page (and frames its form): the tab's note must follow the
+    // address, or the next posting's form is filled and sent as this one
+    if (window.top === window && !state.urlWatch) {
+      state.urlWatch = true;
+      let last = safeHref();
+      setInterval(() => {
+        const now = safeHref();
+        if (now === last) return;
+        last = now;
+        if (state.job && !onPosting()) {
+          state.autoSend = false;
+          try { sessionStorage.removeItem("ds-send"); sessionStorage.removeItem("ds-job"); } catch { /* private mode */ }
+          send({ type: "tabjob", id: "" });
+          state.job = null;
+          panel("This page is another posting now. I stopped filling.");
+        }
+      }, 1000);
+    }
+    if (window.top !== window && !state.frameWatch) {
+      state.frameWatch = true;
+      setInterval(async () => {
+        if (!state.job) return;
+        const t = await send({ type: "tabjob?" });
+        if (!t.ok) return;
+        state.frameOk = !!t.data && String(t.data).split("\n")[0] === state.job.id;
+        if (!state.frameOk) state.autoSend = false;
+      }, 2000);
+    }
     if (window.top !== window && !state.job) {
       await sleep(1500); // let the top page write this page's job first (never trust what an earlier page left)
       for (let i = 0; i < 5 && !state.job; i++) {
