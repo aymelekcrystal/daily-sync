@@ -27,3 +27,14 @@ chrome.storage.local.get(null).then((all) => {
   const rows = Object.entries(all).filter(([k]) => k.startsWith("u:fill:")).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at)));
   $("fills").textContent = rows.map(([k, r]) => `${r.at} · ${k.slice(7)}${r.auto ? " · automatic" : ""}\n` + r.boxes.map((x) => `   ${x.l}: ${x.v}`).join("\n")).join("\n\n") || "Nothing yet.";
 });
+
+// the shared account password (Workday): kept only in this Chrome
+chrome.storage.local.get("acctPass").then((c) => { $("acctmsg").textContent = c.acctPass ? "A password is saved." : "No password saved yet."; });
+$("saveacct").onclick = async () => {
+  const v = $("acct").value;
+  // an empty save removes the password: no account is opened or signed in to any more
+  if (!v) { await chrome.storage.local.remove("acctPass"); await chrome.storage.local.set({ acctPassAt: Date.now() }); $("acctmsg").textContent = "Password removed."; return; }
+  await chrome.storage.local.set({ acctPass: v, acctPassAt: Date.now() });
+  $("acct").value = "";
+  $("acctmsg").textContent = "Saved. It stays only in this Chrome.";
+};

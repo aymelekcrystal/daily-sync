@@ -2,7 +2,12 @@
 <!-- A small stand-in for a Workday application (structure as read from real Workday pages, December 2026):
      posting page -> Apply -> "Autofill with Resume" / "Apply Manually" -> sign-in once -> resume page -> My Information
      -> Application Questions -> Review (Submit). Pages change without loading a new document, like Workday's own app.
-     ?signedin=0 shows the sign-in screen first. -->
+     ?signedin=0 shows the sign-in screen first; &pwtext=1 draws the password boxes as text boxes, &silent=1 gives no
+     answer to a sign-in press, &rules=1 answers Create Account with a password-rule error beside a static
+     "We will send a verification email" hint, &createfirst=1 opens Create Account first (with a Sign In link),
+     &flicker=1 answers a sign-in press with a 5-second loading screen (step bar kept) and then the form again with an
+     error, &late=1 gives the password-rule error 6 seconds late, &unverified=1 answers a sign-in with "not been verified".
+     A sign-in with the password Shared!Pass9 goes in. -->
 <html><head><meta charset="utf-8"><title>Workday test</title>
 <style>body{font:14px sans-serif} button{margin:4px} li[role=option]{padding:2px} .err{color:#b00}</style></head>
 <body>
@@ -12,7 +17,9 @@ const A = (id) => `data-automation-id="${id}"`;
 const steps = ["My Information", "Application Questions", "Review"];
 let signedIn = !/signedin=0/.test(location.search);
 let page = "posting";
-window.__wd = { submitted: false, pages: [] };
+window.__wd = { submitted: false, pages: [], presses: 0 };
+const PW = /pwtext=1/.test(location.search) ? "text" : "password";
+const HINT = /rules=1/.test(location.search) ? `<p>We will send a verification email to this address.</p>` : "";
 const app = document.getElementById("app");
 
 function progress(cur) {
@@ -30,6 +37,17 @@ function render() {
   }
   if (page === "signin") {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<div ${A("signInContent")}><button ${A("GoogleSignInButton")}>Sign in with Google</button><button ${A("SignInWithEmailButton")}>Sign in with email</button></div></div>`;
+    return;
+  }
+  if (page === "emailsignin") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h2>Sign In</h2><label>Email Address<input type="text" ${A("email")}></label><label>Password<input type="${PW}" ${A("password")}></label>
+      <div style="position:relative;display:inline-block"><button ${A("signInSubmitButton")}>Sign In</button><div ${A("click_filter")} style="position:absolute;inset:0"></div></div><button ${A("createAccountLink")}>Create Account</button><div id="msg"></div></div>`;
+    return;
+  }
+  if (page === "create") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h2>Create Account</h2><label>Email Address<input type="text" ${A("email")}></label><label>Password<input type="${PW}" ${A("password")}></label>
+      <label>Verify New Password<input type="${PW}" ${A("verifyPassword")}></label>${HINT}<label><input type="checkbox" ${A("createAccountCheckbox")}> I agree</label>
+      <div style="position:relative;display:inline-block"><button ${A("createAccountSubmitButton")}>Create Account</button><div ${A("click_filter")} style="position:absolute;inset:0"></div></div><button ${A("signInLink")}>Sign In</button><div id="msg"></div></div>`;
     return;
   }
   if (page === "resume") {
@@ -78,6 +96,31 @@ document.addEventListener("click", (ev) => {
     const m = document.createElement("div");
     m.innerHTML = `<div role="dialog"><button ${A("autofillWithResume")}>Autofill with Resume</button><button ${A("applyManually")}>Apply Manually</button><button ${A("useMyLastApplication")}>Use My Last Application</button></div>`;
     document.body.appendChild(m);
+    return;
+  }
+  if (t.closest("[data-automation-id=SignInWithEmailButton]")) { page = /createfirst=1/.test(location.search) ? "create" : "emailsignin"; render(); return; }
+  if (t.closest("[data-automation-id=signInLink]")) { page = "emailsignin"; render(); return; }
+  if (t.closest("[data-automation-id=createAccountLink]")) { page = "create"; render(); return; }
+  if (t.closest("[data-automation-id=click_filter]") && page === "emailsignin") {
+    window.__wd.presses++;
+    if (/silent=1/.test(location.search)) return;
+    const pw = document.querySelector("[data-automation-id=password]").value;
+    if (/flicker=1/.test(location.search)) {
+      app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<div>Loading...</div></div>`;
+      setTimeout(() => { render(); document.getElementById("msg").innerHTML = `<div ${A("errorMessage")}>The credentials you entered do not match our records</div>`; }, 5000);
+      return;
+    }
+    if (/unverified=1/.test(location.search)) { setTimeout(() => { document.getElementById("msg").innerHTML = `<div role="alert">Your account has not been verified. Check your email.</div>`; }, 300); return; }
+    if (pw === "Shared!Pass9") { window.__wd.signedInAs = pw; setTimeout(() => window.__signIn(), 300); return; }
+    setTimeout(() => { document.getElementById("msg").innerHTML = `<div role="alert" ${A("errorMessage")}>Invalid username or password.</div>`; }, 300);
+    return;
+  }
+  if (t.closest("[data-automation-id=click_filter]") && page === "create") {
+    window.__wd.presses++;
+    if (HINT) { setTimeout(() => { document.getElementById("msg").innerHTML = `<div ${A("errorMessage")}>Password must contain a special character</div>`; }, /late=1/.test(location.search) ? 6000 : 300); return; }
+    const v = (id) => document.querySelector(`[data-automation-id=${id}]`);
+    window.__wd.account = { email: v("email").value, pw: v("password").value, same: v("password").value === v("verifyPassword").value, terms: v("createAccountCheckbox").checked };
+    if (window.__wd.account.same && window.__wd.account.terms && v("email").value) setTimeout(() => window.__signIn(), 300);
     return;
   }
   if (t.closest("[data-automation-id=autofillWithResume]")) { t.closest("[role=dialog]").remove(); try { history.pushState(null, "", location.pathname + location.search + "/apply/autofillWithResume" + location.hash); } catch { /* file pages may not change their path */ } page = signedIn ? "resume" : "signin"; render(); return; }
