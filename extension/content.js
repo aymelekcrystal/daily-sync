@@ -5,9 +5,13 @@
   window.__dsLoaded = true;
 
   const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
-  const SUBMIT_RE = /^\s*(submit( application)?|apply( now)?|send( application)?|complete application|finish)\s*$/i;
+  const SUBMIT_RE = /^\s*(submit( (my|your|the))?( job)?( application)?|apply( now)?|send( (my|your))?( application)?|complete application|finish)\s*$/i;
   // what a page says after a real send ("thank you for your interest" is left out: job postings say it too)
-  const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied|sent)|your application (is|has been) (on its way|sent)/i;
+  const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied)|application[^.!?]{0,60}successfully sent|successfully sent your application|your application (is|has been) (on its way|sent)/i;
+  // the confirmation phrases a text holds; a page confirms a send only with one it did not show before the press (a
+  // posting can say "once your application is received", and the real thank-you page then says something else)
+  const phrases = (t) => [...new Set((String(t || "").match(new RegExp(CONFIRM_RE.source, "gi")) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ")))];
+  const confirms = (text, before) => { const had = new Set(before || []); return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text); };
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
   // a button that only opens the form (Zoho Recruit)
   // wording that contains the confirmation words but says the opposite
@@ -78,7 +82,11 @@
       }
     }
     const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
-    return data.jobs.find((j) => { try { const u = new URL(j.url); const p = (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); return p === here || here.startsWith(p) || p.startsWith(here + "/"); } catch { return false; } }) || null;
+    // by address: the same path or one below it, never a longer name that only starts alike (/qa-engineer is not
+    // /qa-engineer-ii); the longest path that fits wins
+    const path = (j) => { try { const u = new URL(j.url); return (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { return ""; } };
+    const fit = data.jobs.filter((j) => { const p = path(j); return !!p && (p === here || here.startsWith(p + "/") || p.startsWith(here + "/")); });
+    return fit.sort((a, b) => (path(b) === here) - (path(a) === here) || path(b).length - path(a).length)[0] || null;
   }
 
   // the posting's own path (first segments, without /application or /apply): another posting on the same site is not it
@@ -103,11 +111,23 @@
     // different questions both got the first one's text)
     const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label));
     const nth = Math.max(0, twins.findIndex((x) => x.key === f.key));
+    // a second box with the same words as her address, phone, dates or pay belongs to something else (a former
+    // employer's address, a job's start date and salary in an employment history): never hers
+    if (nth > 0 && /address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b/i.test(f.label)) return undefined;
+    let item;
     if (job) {
       const its = job.items.filter((i) => key(i.label) === key(f.label));
       const it = its.length > 1 || nth > 0 ? its[nth] : its[0];
-      if (it && it.answer != null && !/^tailored resume|^cover letter written/.test(it.answer)) return it.answer;
+      if (it && it.answer != null && !/^tailored resume|^cover letter written/.test(it.answer)) item = it.answer;
     }
+    // A prepared answer is a copy of what the rules said on the day it was prepared; the rules as they are now win
+    // for everything but written text (a rule corrected later otherwise never reaches a waiting application)
+    if (item != null && f.type !== "textarea" && nth === 0) {
+      const now = rules(f);
+      if (now === LEAVE) return undefined;
+      if (now != null && now !== "") return now;
+    }
+    if (item != null) return item;
     // Workday's own lists first: the engine's phone rule would put her number into "Phone Device Type"
     const wd = isWorkday() && f.combobox ? WD_LISTS.find(([re]) => re.test(f.label)) : null;
     if (wd) return wd[1];
@@ -135,7 +155,7 @@
     if (typeof self.__dsAnswer !== "function" || !ctx) return undefined;
     try {
       const q = { key: f.key, label: f.label, type: f.type, required: f.required, options: f.options };
-      const a = self.__dsAnswer(q, { profile: ctx.profile, answers: ctx.answers, job: { salary: (state.job && state.job.salary) || "" }, now: new Date() });
+      const a = self.__dsAnswer(q, { profile: ctx.profile, answers: ctx.answers, job: { salary: (state.job && state.job.salary) || "", company: (state.job && state.job.company) || "", title: (state.job && state.job.title) || "" }, now: new Date() });
       if (!a) return undefined;
       if (a.kind === "manual" || (a.kind === "skip" && a.reason !== "optional, not in her answers")) return LEAVE;
       if (a.kind !== "value") return undefined;
@@ -492,6 +512,7 @@
 
   // one fill at a time: a new page, a wipe and her Fill press can all ask for one
   async function fill() {
+    state.t0 = state.t0 || Date.now();
     if (state.filling) return;
     state.filling = true;
     try { return await fillNow(); } finally { state.filling = false; }
@@ -535,7 +556,13 @@
       if (window.top !== window) return;
       // opened by the extension itself: say so now instead of leaving the tab open until it times out (a form inside
       // a frame is filled there and cannot answer for this page, so that case waits)
-      if (isAuto() && state.job && !document.querySelector("iframe")) return autoDone(false, why("the form did not open on this page"));
+      if (isAuto() && state.job && !document.querySelector("iframe")) {
+        // after a press this is the page that follows it, not a form that failed to open
+        const pressed = await send({ type: "store:get", key: "sent:" + state.job.id });
+        if (pressed.ok && pressed.data) return;
+        if (!pressed.ok) return;
+        return autoDone(false, why("the form did not open on this page"));
+      }
       return panel(document.querySelector("iframe") ? "If the form is inside the page frame it is being filled there. Otherwise press Apply on the page, then <b>Fill</b>." : "No form on this page yet. Press Apply on the page, then <b>Fill</b>.");
     }
     fields = fields.filter((f) => !f.virtual);
@@ -714,6 +741,9 @@
     // once per job in this Chrome (every Slack click opens a new tab, so a tab-only flag is not enough)
     const flag = "sent:" + state.job.id;
     const before = await send({ type: "store:get", key: flag });
+    // no answer from the extension's own store: nothing is pressed (a failed read is not "never pressed")
+    if (!before.ok) { panel("The extension could not check whether this was sent before. I did not press Submit."); autoDone(false, "could not read the sent mark"); return; }
+    if (state.job.pressed) { panel("Submit was already pressed for this job (seen in the records). I did not press it again: check your email."); autoDone(false, "Submit was already pressed once for this job"); return; }
     if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); autoDone(false, "Submit was already pressed once for this job"); return; }
     if (isAuto() && robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
     // a page that finishes loading late can wipe what was just filled (seen in background tabs 2026-12-14: name and
@@ -736,27 +766,38 @@
     if (again.length) return autoSubmit(again);
     const btn = submitButton();
     if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); autoDone(false, "Submit button not found"); return; }
-    if (isAuto()) {
+    {
       const stop = await send({ type: "store:get", key: "halt" });
-      if (stop.ok && stop.data) { panel("Automatic sending is stopped until a fault is looked at. I did not press Submit."); autoDone(false, "automatic sending is stopped: " + String(stop.data.why || "").slice(0, 120)); return; }
+      if (!stop.ok || stop.data) { panel("Automatic sending is stopped until a fault is looked at. I did not press Submit."); autoDone(false, "automatic sending is stopped: " + String((stop.data && stop.data.why) || "the stop mark could not be read").slice(0, 120)); return; }
+      // a choice the page set by itself (a list without an empty line, a ticked radio) with no answer of hers is not
+      // an answer: such a required question is left to her
+      const preset = self.__dsRead().filter((f) => f.required && (f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox) && !isEmpty(f) && !(key(f.label) in state.filled) && !known(f) && !SECRET.test(f.label));
+      if (preset.length) {
+        autoDone(false, `${preset.length} required choice(s) the page set by itself, with no answer of hers: ${preset.slice(0, 6).map((f) => f.label.slice(0, 40)).join("; ")}`);
+        panel(`<b>Not sent yet:</b> the page chose these by itself and I have no answer for them:<br>${preset.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}<br>Check them and press Submit.`);
+        return;
+      }
       const bad = wrongBoxes();
       if (bad.length) {
         const text = `${bad.length} box(es) hold something else than her answer: ${bad.slice(0, 5).map((x) => `${x.l} = "${x.has}"`).join("; ")}`;
-        await stopAll(text);
-        panel(`<b>Not sent.</b> ${esc(text)}. Automatic sending has stopped itself.`);
+        if (isAuto()) await stopAll(text);
+        panel(`<b>Not sent.</b> ${esc(text)}.` + (isAuto() ? " Automatic sending has stopped itself." : " Check these boxes and press Submit yourself."));
         autoDone(false, "stopped before Submit: " + text);
         return;
       }
+      // a question the page adds late must be there before the press: not sooner than 12 s after the first fill
+      const waited = Date.now() - (state.t0 || Date.now());
+      if (isAuto() && waited < 12000) { await sleep(12000 - waited); const late = self.__dsRead().filter((f) => f.required && isEmpty(f)); if (late.length) return autoSubmit(late); }
     }
     // only one page of a posting may press: the background checks and sets the flag in one step (two pages that both
     // read "not pressed yet" a moment apart pressed twice). An older background without it: read again, then set.
     const c = await send({ type: "claim", id: state.job.id });
-    let granted = c.ok && c.data ? !!c.data.granted : null;
-    if (granted === null) {
+    let granted = c.ok && c.data ? !!c.data.granted : false;
+    if (!c.ok && c.error === "unknown") {
       const now = await send({ type: "store:get", key: flag });
-      granted = !(now.ok && now.data);
-      if (granted) await send({ type: "store:set", key: flag, value: new Date().toISOString() });
-    }
+      const set = now.ok && !now.data ? await send({ type: "store:set", key: flag, value: new Date().toISOString() }) : { ok: false };
+      granted = !!set.ok;
+    } else if (!c.ok) { panel("The extension could not note the press. I did not press Submit."); autoDone(false, "could not write the sent mark"); return; }
     if (!granted) {
       // two pages of one posting both got as far as the press: the second one is refused here, and that it happened
       // at all is a fault to look at before anything else is sent
@@ -778,7 +819,10 @@
       .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }));
     const said = all.find(({ b, t }) => SUBMIT_RE.test(t) && !inBanner(b));
     if (said) return said.b;
-    return all.find(({ b, t }) => b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t) && !CONSENT.test(t) && !inBanner(b))?.b;
+    // without the words: only the submit button of the form that holds the boxes, and never one that verifies, signs
+    // in or searches (a search form's icon button in the page header was pressed; "Verify email" too)
+    const OTHER = /verif|sign.?in|log.?in|search|subscribe|register|create|sign.?up|code|upload|attach|filter|find/i;
+    return all.find(({ b, t }) => b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t) && !CONSENT.test(t) && !OTHER.test(t) && !inBanner(b) && !!b.closest("form") && b.closest("form").querySelectorAll("[data-aa-key]").length >= 2)?.b;
   }
 
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -926,6 +970,9 @@
       // the form's own send button: its words say so, or a real submit button that is not "Next" / "Save"
       if (SUBMIT_RE.test(t) || (b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t))) {
         state.beforeText = document.body.innerText || "";
+        // her own press on a complete form counts as the one press of this posting, confirmed or not: the automatic
+        // sender must not press again where the page never said "thank you" (CareerPlug, Workable 2026-12-24)
+        try { if (ev.isTrusted && state.job && state.fields.length >= 2 && !self.__dsRead().some((f) => f.required && isEmpty(f))) send({ type: "claim", id: state.job.id, own: true }); } catch { /* never in the way */ }
         markPending();
         onSubmit();
       }
@@ -964,7 +1011,7 @@
   // the next page (same site, same tab) finishes the report
   function markPending() {
     if (!state.job) return;
-    const p = { job: state.job.id, at: Date.now(), url: location.href };
+    const p = { job: state.job.id, at: Date.now(), url: location.href, framed: window.top !== window, said: phrases(state.beforeText || document.body.innerText || "") };
     try { sessionStorage.setItem("ds-pending", JSON.stringify({ ...p, hops: 0 })); } catch { /* private mode */ }
     send({ type: "pending:set", body: p }); // the thank-you page may be on another site: the background keeps it by tab
   }
@@ -985,14 +1032,21 @@
     return p || (r.ok && r.data) || null;
   }
   async function checkPending() {
-    if (window.top !== window) return;
     const p = await pendingHere();
     if (!p) return;
+    // a frame may confirm only when the press was made in a frame of this tab (the form sat in it); the page that
+    // holds the application's boxes and a Submit button is still the form, whatever its text says
+    if (window.top !== window && !p.framed) return;
+    const au = await send({ type: "auto?" });
+    const auto = isAuto() || !!(au.ok && au.data);
     for (let i = 0; i < 10; i++) {
-      if (CONFIRM_RE.test(document.body.innerText || "") && !REFUSED_RE.test(document.body.innerText || "")) {
+      const text = document.body.innerText || "";
+      let form = false;
+      try { form = typeof self.__dsRead === "function" && self.__dsRead().length >= 2 && !!submitButton(); } catch { /* not readable */ }
+      if (!form && confirms(text, p.said)) {
+        const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, auto, answers: [] } });
         clearPending();
-        const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, auto: isAuto(), answers: [] } });
-        if (r.ok) autoDone(true);
+        if (r.ok && auto) send({ type: "auto:done", sent: true, why: "" });
         if (window.top === window) { state.job = state.job || { id: p.job, company: "" }; panel(r.ok ? "Sent. Saved as applied." : `Could not save: ${esc(r.error)}`); }
         return;
       }
@@ -1029,7 +1083,7 @@
     for (const a of answers) state.saved[a.key] = a.value;
     const startUrl = location.href;
     // sent only when the page now says so and did not say it before the click (a posting can contain such words)
-    const said = CONFIRM_RE.test(state.beforeText || "");
+    const said = phrases(state.beforeText || "");
     let sent = false;
     let told = false;
     let extra = 0;
@@ -1040,7 +1094,7 @@
     for (let i = 0; i < limit && !sent; i++) {
       await sleep(1000);
       const text = document.body.innerText || "";
-      sent = !said && CONFIRM_RE.test(text) && !REFUSED_RE.test(text);
+      sent = confirms(text, said);
       // what she typed is saved after 15 s whatever the page does later
       if (!sent && i === 14 && answers.length && !saved) { saved = true; const w = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent: false, auto: false, answers } }); panel(w.ok ? `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).` : `Could not save: ${esc(w.error)}`); }
       if (!sent && robotCheck()) {
