@@ -1,0 +1,54 @@
+/**
+ * The fifth whole-program review (2026-12-25, audit-2026-12-25/review5-full-findings.md B1-B39, X5-X10): every
+ * wording a rule answered wrongly. Each must now come out right or be left to her ("empty"); "manual" = the job
+ * goes to her (automation / authorship questions). These labels are kept out of the gate's vocabulary on purpose.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { loadConfig } from "../engine/core/config.js";
+import type { Question } from "../engine/core/types.js";
+import { answerFor } from "../engine/forms/answers.js";
+import type { Facts } from "../engine/forms/facts.js";
+import { neverLearn } from "../engine/forms/guards.js";
+import { root } from "./helpers.js";
+
+interface Example { id: string; label: string; ok: string[]; type?: Question["type"]; options?: string[] | null; facts?: "none" | Partial<Facts>; job?: Record<string, string> }
+const EXAMPLES = JSON.parse(readFileSync(join(root, "tests/fixtures/gate-examples.json"), "utf8")) as Example[];
+
+// sample sheet for the tests (not her answers)
+const FACTS: Facts = {
+  degree: { level: "Bachelor's", field: "Computer Engineering", school: "Sample University", year: "2010", city: "Ankara, Turkey", usEquivalent: true },
+  clearanceEligible: "yes", backgroundCheck: true, drugTest: true, legalAllNo: true, nonCompete: false, otherEmployers: [], resumeEmployers: ["Teladoc", "Allstate"],
+  relativesAtCompanies: "no", referred: "no", militaryOrGov5y: false, attest: true, hybridElsewhere: "yes", onsiteElsewhere: "no", relocationAssistance: "no", travelPercent: 25,
+  employment: ["fulltime", "contract-w2"], hourlyRate: 55, county: "Wake County", sms: true, heardFrom: "LinkedIn", interviewRecording: true, english: "Native", languages: ["English", "Turkish"],
+  industries: ["fintech", "healthcare"], ledTeams: "mentor", accessibility: false, mobile: "both", years: { qa: 7, automation: 7, selenium: 7, playwright: 5 },
+};
+const cfg = loadConfig(root);
+const job = { id: "g:a:1", ats: "greenhouse", board: "a", title: "QA", company: "Acme Corp", location: "", url: "u", posted: "", first_seen: "", salary: "", kind: "ok", why: "", ai: false, via: "direct", direct_link: false, stale: false };
+
+function run(e: Example) {
+  const facts = e.facts === "none" ? undefined : ({ ...FACTS, ...(e.facts ?? {}) } as Record<string, unknown>);
+  const q: Question = { key: "k", label: e.label, type: e.type ?? "select", required: true, ...(e.options === null ? {} : { options: e.options ?? (e.type && e.type !== "select" && e.type !== "radio" ? undefined : ["Yes", "No"]) }) };
+  if (!q.options) delete q.options;
+  const a = answerFor(q, { profile: cfg.profile, answers: { ...cfg.answers, facts, factMap: {}, learned: {} }, job: { ...job, ...(e.job ?? {}) }, now: new Date("2026-12-25T12:00:00Z") });
+  return a.kind === "value" ? String(a.value) : a.kind === "manual" ? "manual" : a.kind === "file" ? "file" : "empty";
+}
+
+describe("fifth review: rules answer only what they were written for", () => {
+  for (const e of EXAMPLES) it(`${e.id}: ${e.label.slice(0, 90)}`, () => expect(e.ok).toContain(run(e)));
+});
+
+describe("fifth review B38/B39: only harmless topics are learned into the repository", () => {
+  const PRIVATE = ["Desired hourly wage", "Expected CTC", "Have you ever pled guilty or no contest to a crime?", "Enter the code sent to your email", "Race/Ethnicity",
+    "Are you over 40?", "Year of birth", "What is your mother's maiden name?", "Do you have any allergies?", "Alien registration number", "Emergency contact phone",
+    "Target OTE", "Desired annual income", "Bonus expectations", "Are you on probation or parole?", "Have you faced disciplinary action?", "Have you had a DUI?",
+    "Have you failed a drug test?", "Security question answer", "Gender", "Race", "Ethnicity", "Veteran status", "Are you Hispanic/Latino?", "Sex", "I identify as",
+    "Are you a person of color?", "National origin", "Nationality", "Country of citizenship", "What is your immigration status?", "Visa type", "Citizenship status",
+    "Number of dependents", "Do you smoke?", "Are you vaccinated?", "Do you need a reasonable accommodation?", "Height", "Weight", "Birth year",
+    "Tribal affiliation", "Political affiliation", "Union membership", "Credit score", "Street address", "Reference phone number",
+    "Are you using any automation to apply?", "Did you personally fill out this application?"];
+  for (const l of PRIVATE) it(`never learned: ${l}`, () => expect(neverLearn(l)).toBe(true));
+  for (const l of ["How many years of experience do you have with Cypress?", "Rate your experience with Postman", "What type of device are you using?", "Understanding of Git"])
+    it(`learned: ${l}`, () => expect(neverLearn(l)).toBe(false));
+});

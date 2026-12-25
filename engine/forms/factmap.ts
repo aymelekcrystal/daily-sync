@@ -16,7 +16,7 @@ import { json, type Llm } from "../llm/llm.js";
 import { matchOption, questionKey } from "./answers.js";
 import { isDraftable } from "./draftable.js";
 import { factLines, factValue, type Facts } from "./facts.js";
-import { asksAboutAutomation, neverLearn } from "./guards.js";
+import { asksAboutAutomation, unsafeToKeep } from "./guards.js";
 
 export interface FactMatch {
   fact: string;
@@ -27,7 +27,7 @@ export interface FactMatch {
 /** Questions worth asking the model about: short factual ones, not essays, links, pay or the automation question. */
 export function mappable(q: Pick<Question, "label" | "type" | "options">): boolean {
   if (q.type === "file" || q.type === "textarea") return false;
-  if (asksAboutAutomation(q.label) || neverLearn(q.label) || isDraftable({ label: q.label, type: q.type })) return false;
+  if (asksAboutAutomation(q.label) || unsafeToKeep(q.label) || isDraftable({ label: q.label, type: q.type })) return false;
   return q.label.length >= 4 && q.label.length <= 400;
 }
 
