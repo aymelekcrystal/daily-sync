@@ -951,7 +951,24 @@
     try { await submitted(); } finally { state.submitting = false; }
   }
 
+  // What stands in every box at the moment Submit is pressed, kept in this Chrome only (never sent to GitHub): a
+  // wrong answer can then be found afterwards. No passwords or the like, no file contents.
+  function record() {
+    if (!state.job) return;
+    try {
+      const boxes = [];
+      for (const f of self.__dsRead()) {
+        if (SECRET.test(f.label)) continue;
+        const e = el(f.key);
+        const v = f.type === "file" ? [...((e && e.files) || [])].map((x) => x.name).join(", ") : f.type === "checkbox" && !f.optionKeys ? (on(e) ? "ticked" : "") : valueOf(f);
+        boxes.push({ l: f.label.slice(0, 160), t: f.type, v: String(v || "").slice(0, 400) });
+      }
+      if (boxes.length) send({ type: "store:set", key: "fill:" + state.job.id, value: { at: new Date().toISOString(), url: location.href.split("#")[0].slice(0, 300), auto: isAuto(), boxes } });
+    } catch { /* never in the way of the send */ }
+  }
+
   async function submitted() {
+    record();
     const answers = typedAnswers(); // what she typed or changed and was not saved while typing yet
     if (answers.length) remember(answers);
     for (const a of answers) state.saved[a.key] = a.value;

@@ -68,6 +68,9 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(inbox.sent).toBe(false);
     expect(inbox.answers.map((a) => a.value)).toEqual(expect.arrayContaining(["I like the product.", "9195551234"]));
     expect(inbox.answers.map((a) => a.value)).not.toContain("Crystal"); // ours, unchanged
+    // every box as it stood at Submit is kept in this browser's own store
+    const rec = await page.evaluate(() => (window as unknown as { __store: Record<string, { boxes: { l: string; v: string }[] }> }).__store["fill:greenhouse:acme:1"]);
+    expect(rec!.boxes.map((x) => x.v)).toEqual(expect.arrayContaining(["Crystal", "9195551234", "I like the product."]));
     await page.close();
   }, 40000);
 
