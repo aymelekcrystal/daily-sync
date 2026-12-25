@@ -62,13 +62,13 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
     }
     const ts = await slack.post(s.applications, `${rj.title} · ${rj.company}`, undefined, reviewBlocks(rj, rec.id));
     rec.slack = { channel: s.applications, ts };
-    if (rec.tailor?.pdfPath) {
-      const bytes = readFileSync(join(cfg.root, rec.tailor.pdfPath));
-      await slack.upload(s.applications, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, bytes, `Resume for ${rec.job.company}`);
-    }
-    if (rec.form?.coverPath) await slack.upload(s.applications, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
-    if (existsSync(shot)) await slack.upload(s.applications, ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)");
+    // posted is posted: the record says so before any file is added (an upload that failed left the record
+    // "prepared" without its message, and the next run posted a second review)
     store.move(rec, "posted");
+    const up = async (name: string, bytes: Buffer, note: string) => { try { await slack.upload(s.applications, ts, name, bytes, note); } catch (e) { log.warn("review file not uploaded", { id: rec.id, file: name, error: (e as Error).message.slice(0, 120) }); } };
+    if (rec.tailor?.pdfPath) await up(`${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`);
+    if (rec.form?.coverPath) await up(rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
+    if (existsSync(shot)) await up(`form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)");
     n++;
   }
   log.info("post step", { posted: n });
@@ -242,13 +242,16 @@ export async function moveOldStep(cfg: Config, store: JobStore, slack: Slack, no
       log.warn("old reviews channel not reachable (is the bot invited?)", { error: String(e).slice(0, 120) });
       break;
     }
-    if (rec.tailor?.pdfPath && existsSync(join(cfg.root, rec.tailor.pdfPath)))
-      await slack.upload(s.old, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`);
-    if (rec.form?.coverPath && existsSync(join(cfg.root, rec.form.coverPath)))
-      await slack.upload(s.old, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
-    await slack.removeThread(rec.slack.channel, rec.slack.ts).catch(() => {});
+    // the record points at the new message before anything else can fail (a failed upload left the old pointer and
+    // the next run moved the review a second time)
+    const was = rec.slack;
     rec.slack = { channel: s.old, ts };
     store.save(rec);
+    await slack.removeThread(was.channel, was.ts).catch(() => {});
+    if (rec.tailor?.pdfPath && existsSync(join(cfg.root, rec.tailor.pdfPath)))
+      await slack.upload(s.old, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`).catch(() => {});
+    if (rec.form?.coverPath && existsSync(join(cfg.root, rec.form.coverPath)))
+      await slack.upload(s.old, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job").catch(() => {});
     n++;
   }
   if (n) log.info("moved to old reviews", { jobs: n });
@@ -464,7 +467,8 @@ export async function fitReviewStep(cfg: Config, store: JobStore, slack: Slack, 
   const now = o.now ?? new Date();
   const s = slackCfg(cfg);
   if (!llm) return { judged: 0, closed: 0 };
-  const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied), ...store.inState("picked")].filter((r) => !judged(r)).slice(0, o.max ?? 200);
+  const pressedOnes = pressedIds(join(cfg.profileDir, "state"));
+  const waiting = [...store.inState("posted", "manual").filter((r) => r.slack && !r.slack.applied && !pressedOnes.has(r.id)), ...store.inState("picked")].filter((r) => !judged(r)).slice(0, o.max ?? 200);
   if (!waiting.length) return { judged: 0, closed: 0 };
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
   const { verdicts, errors } = await judgeFit(llm, background, tasteFrom(store.all()), waiting.map((r) => candidateOf(r.job, r.description)), "write", now, { twice: true });

@@ -14,11 +14,14 @@ const ext = (f: string) => readFileSync(join(import.meta.dirname, "..", "extensi
 const stub = (queue: unknown) => `
   window.__inbox = []; window.__msgs = []; window.__store = {};
   window.chrome = { runtime: { onMessage: { addListener() {} }, sendMessage(msg, cb) { setTimeout(() => {
-    if (msg.type === "queue") cb({ ok: true, data: ${JSON.stringify(queue)} });
+    if (msg.type === "queue") cb({ ok: true, data: (() => { const q = ${JSON.stringify(queue)}; const m = /[#&]ds=([^&]+)/.exec(location.hash); let id = m ? decodeURIComponent(m[1]) : ""; try { if (id) sessionStorage.setItem("__bg_id", id); else id = sessionStorage.getItem("__bg_id") || ""; } catch {} for (const j of q.jobs || []) if (j.id === id && !j.keepUrl) j.url = location.href.split("#")[0]; return q; })() });
     else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
     else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
     else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
     else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
+    else if (msg.type === "pending:set") { try { sessionStorage.setItem("__bg_pend", JSON.stringify({ ...msg.body, hops: 0 })); } catch {} cb({ ok: true }); }
+    else if (msg.type === "pending:clear") { try { sessionStorage.removeItem("__bg_pend"); } catch {} cb({ ok: true }); }
+    else if (msg.type === "pending?") { let p = null; try { p = JSON.parse(sessionStorage.getItem("__bg_pend") || "null"); } catch {} if (p && (Date.now() - p.at > 300000 || p.hops >= 2)) p = null; if (p) { try { sessionStorage.setItem("__bg_pend", JSON.stringify({ ...p, hops: p.hops + 1 })); } catch {} } cb({ ok: true, data: p }); }
     else if (msg.type === "claim") { const k = "sent:" + msg.id; const granted = !window.__store[k]; if (granted) window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted } }); }
     else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
   }, 5); } } };`;
@@ -114,12 +117,28 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     }
   }, 90000);
 
+  it("review 2026-12-25: a talent-community page is never sent, even for a posting marked complete", async () => {
+    const q = { ...queue, jobs: [{ id: "x:acme:2", company: "Acme", title: "QA", url: "https://x.com/2", full: true, auto: true, items: [] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(q));
+    await page.goto(fixture.replace("form-workday", "form-talent") + "?robot=solved#ds=" + encodeURIComponent("x:acme:2") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });
+    const w = await page.evaluate(() => ({ clicks: (window as unknown as { __clicks?: number }).__clicks || 0, done: (window as unknown as { __msgs: { type: string; sent?: boolean; why?: string }[] }).__msgs.find((m) => m.type === "auto:done") }));
+    expect(w.clicks).toBe(0);
+    expect(w.done).toMatchObject({ sent: false });
+    await page.close();
+  }, 60000);
+
   it("a robot box that is already passed, or the invisible kind, does not stop a send that may go out", async () => {
     for (const search of ["?robot=solved", "?robot=invisible"]) {
       const q = { ...queue, jobs: [{ id: "x:acme:2", company: "Acme", title: "QA", url: "https://x.com/2", full: true, items: [] }] };
       const page = await browser.newPage();
       await page.addInitScript(stub(q));
       await page.goto(fixture.replace("form-workday", "form-talent") + search + "#ds=" + encodeURIComponent("x:acme:2") + "&send=1&auto=1");
+      // this test is about the robot box: the page is an application here (a talent-community page is never sent)
+      await page.evaluate(() => { document.querySelector("h2")!.textContent = "Apply for QA Engineer"; });
       await page.addScriptTag({ content: ext("read.js") });
       await page.addScriptTag({ content: ext("content.js") });
       await page.waitForFunction(() => (window as unknown as { __clicks: number }).__clicks > 0, undefined, { timeout: 40000 });

@@ -63,8 +63,8 @@ describe("ledger", () => {
   it("same company + same title is a duplicate", () => {
     expect(l.check(job({ id: "x:acme:9", url: "u9", title: "Senior QA Engineer" }))).toBe("duplicate");
   });
-  it("same company, level differs only: uncertain (skipped)", () => {
-    expect(l.check(job({ id: "x:acme:9", url: "u9", title: "QA Engineer" }))).toBe("uncertain");
+  it("same company, another level of the role is another role (her rule of 2026-12-23: several per company)", () => {
+    expect(l.check(job({ id: "x:acme:9", url: "u9", title: "QA Engineer" }))).toBe("new");
   });
   it("same company, other role is allowed", () => {
     expect(l.check(job({ id: "x:acme:9", url: "u9", title: "SDET, Payments" }))).toBe("new");

@@ -65,7 +65,8 @@ export function requirementsText(jd: string): string {
   const start = lines.findIndex((l) => l.trim().length < 90 && REQ_HEAD.test(l));
   const from = start >= 0 ? lines.slice(start) : lines;
   const end = from.findIndex((l, i) => i > 0 && l.trim().length < 90 && END_HEAD.test(l));
-  return (end > 0 ? from.slice(0, end) : from).filter((l) => !HIRING_LINE.test(l)).join("\n");
+  // sentence by sentence: a posting written as one long line lost everything to one "candidates" in it
+  return (end > 0 ? from.slice(0, end) : from).map((l) => l.split(/(?<=[.!?;])\s+/).filter((x) => !HIRING_LINE.test(x)).join(" ")).filter((l) => l.trim()).join("\n");
 }
 
 /** Bullets that may be used for this posting, per job of the base resume (same order as base.jobs). */
@@ -167,6 +168,9 @@ export function settlePicks(pool: Pool, base: Resume, el: PoolBullet[][], jd: st
 const TOOLISH = (pool: Pool) =>
   [...pool.skills.slice(0, 3).flatMap((l) => l.split(",")), ...Object.values(pool.extraSkills).flat()].map((x) => x.trim()).filter((x) => x && !/^(CI\/CD|REST API|BDD|SQL)$/i.test(x));
 
+// things a summary must never add by itself: a clearance, a certificate, a degree, a language, leading or training people
+const CLAIM_RE = /\b(clearance|certified|certifications?|fluent|bilingual|native speaker|degree|bachelor'?s?|master'?s|phd|manag(ed|es|ing) (a |the )?(qa |test )?teams?|trains? (teams?|staff|engineers)|award(s|ed)?|patents?)\b/i;
+
 /** Summary from the model if it keeps the hard rules, else her fixed one. Returns [summary, why fixed was used]. */
 export function settleSummary(pool: Pool, title: string, raw: unknown): [string, string] {
   const fixed = pool.summary.replace("{title}", title);
@@ -188,7 +192,9 @@ export function settleSummary(pool: Pool, title: string, raw: unknown): [string,
             ? "reads like a letter"
             : /\d/.test(v.replace("7+ years", ""))
               ? "has a number"
-              : "";
+              : CLAIM_RE.test(v)
+                ? "claims something her resume does not state"
+                : "";
   return why ? [fixed, why] : [v, ""];
 }
 
