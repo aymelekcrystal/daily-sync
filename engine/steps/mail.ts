@@ -116,7 +116,12 @@ export async function mailCleanStep(cfg: Config, mails: Mail[], slack: Slack, ju
   }
   writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
   writeFileSync(join(state, "interview-senders.json"), JSON.stringify([...new Set(keep.filter((m) => !m.spam && !sharedSender(m.from) && !bulkSender(m.from)).map((m) => addr(m.from)))]) + "\n");
-  writeFileSync(join(state, "interview-threads.json"), JSON.stringify([...new Set(keep.filter((m) => m.thread && !m.spam).map((m) => m.thread!))]) + "\n");
+  // remembered conversations stay; only those of the posts just deleted go
+  const threadsFile = join(state, "interview-threads.json");
+  let known: string[] = [];
+  try { known = JSON.parse(readFileSync(threadsFile, "utf8")) as string[]; } catch { /* none yet */ }
+  const gone = new Set(wrong.filter((m) => m.thread).map((m) => m.thread!));
+  writeFileSync(threadsFile, JSON.stringify([...new Set([...known.filter((t) => !gone.has(t)), ...keep.filter((m) => m.thread && !m.spam).map((m) => m.thread!)])]) + "\n");
   log.info("mail clean", { kept: keep.length, removed });
   return { kept: keep.length, removed };
 }

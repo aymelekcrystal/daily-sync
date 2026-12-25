@@ -89,6 +89,8 @@ export interface JobRecord {
   };
   /** removed: the review was deleted from Slack (closed posting, another profession, one per company). */
   slack?: { channel: string; ts: string; askedOpen?: boolean; applied?: boolean; removed?: boolean };
+  /** Slack time (seconds) of the last re-read of the form: thread replies older than this number the old questions. */
+  repliesAfter?: string;
   /** Last time a waiting review was checked for a closed posting (recheck step). */
   checkedAt?: string;
   answers?: Record<string, string>;

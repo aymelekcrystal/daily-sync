@@ -16,6 +16,7 @@ import type { JobStore } from "../core/store.js";
 import { questionKey } from "../forms/answers.js";
 import { neverLearn } from "../forms/guards.js";
 import { isFactTopic } from "../forms/facts.js";
+import { SENSITIVE } from "./private-topics.js";
 import { Ledger } from "../pick/ledger.js";
 import type { Slack } from "../slack/client.js";
 import { recordApplied } from "./applied.js";
@@ -194,7 +195,7 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
         const v = a.value.trim();
         if (!v || v.length > 500 || neverLearn(a.label) || perCompany(a.label) || /^(true|false|on)$/i.test(v)) continue;
         // a fact-sheet question: her answer stays on her PC (facts.json), never in this repository
-        if (isFactTopic(a.label, cfg)) continue;
+        if (isFactTopic(a.label, cfg) || SENSITIVE.test(a.label)) continue;
         learned[questionKey(a.label)] = v;
       }
       // a send counts in whatever state the record is: one that arrives while the posting is being re-read or
@@ -208,7 +209,13 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
           await recordApplied(cfg, slack, rec, m.auto ? "sent automatically (browser)" : "sent by you (browser)");
           store.save(rec);
         }
-      } else if (m.sent && !rec) log.warn("sent from a page that is not one of the prepared jobs: not in the ledger", { url: m.url.replace(/[?#].*$/, "").slice(0, 120) });
+      } else if (m.sent && !rec) {
+        // sent from a page that is not one of the prepared jobs: the ledger still learns of it by its address, so the
+        // same posting is not picked and sent again later
+        const url = m.url.replace(/#.*$/, "");
+        if (/^https?:\/\//.test(url) && !ledger.entries.some((e) => e.url === url)) ledger.add({ company: "", title: "", url, appliedAt: m.submittedAt, source: "manual" });
+        log.warn("sent from a page that is not one of the prepared jobs: kept in the ledger by its address", { url: url.replace(/\?.*$/, "").slice(0, 120) });
+      }
       n++;
     } catch (e) {
       bad = true;
