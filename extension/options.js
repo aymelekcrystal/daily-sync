@@ -22,3 +22,8 @@ chrome.storage.local.get(["auto", "autoLog"]).then((c) => {
   $("autolog").innerHTML = (c.autoLog || []).slice(0, 10).map((x) => `${esc(new Date(x.at).toLocaleString())} · ${esc(x.id)} · ${esc(x.text)}`).join("<br>");
 });
 $("auto").onchange = () => chrome.storage.local.set({ auto: $("auto").checked });
+// what stood in each box when Submit was pressed (written by the page code, kept only here)
+chrome.storage.local.get(null).then((all) => {
+  const rows = Object.entries(all).filter(([k]) => k.startsWith("u:fill:")).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at)));
+  $("fills").textContent = rows.map(([k, r]) => `${r.at} · ${k.slice(7)}${r.auto ? " · automatic" : ""}\n` + r.boxes.map((x) => `   ${x.l}: ${x.v}`).join("\n")).join("\n\n") || "Nothing yet.";
+});
