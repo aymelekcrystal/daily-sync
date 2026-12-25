@@ -91,13 +91,22 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
   const learned: Record<string, string> = {};
   for (const rec of store.inState("posted")) {
     if (!rec.slack) continue;
-    const msg = await slack.message(rec.slack.channel, rec.slack.ts);
+    // one review that Slack cannot give (deleted, rate limited) is skipped: the others are still handled
+    let msg: Awaited<ReturnType<Slack["message"]>>;
+    let thread: Awaited<ReturnType<Slack["replies"]>>;
+    try {
+      msg = await slack.message(rec.slack.channel, rec.slack.ts);
+      thread = await slack.replies(rec.slack.channel, rec.slack.ts);
+    } catch (e) {
+      log.warn("review could not be read from Slack", { id: rec.id, error: String(e).slice(0, 200) });
+      continue;
+    }
     const d = decision(msg, s.owner);
     if (msg?.reactions?.length) log.info("reactions", { id: rec.id, seen: msg.reactions.map((r) => `${r.name}${r.users.includes(s.owner) ? "(her)" : `(${r.users.length} other)`}`).join(" "), d });
     else if (!msg) log.warn("review message not found", { id: rec.id });
     // replies written before the form was read again number the old questions: they are not applied to the new ones
     const after = Number(rec.repliesAfter ?? 0);
-    const fixes = corrections((await slack.replies(rec.slack.channel, rec.slack.ts)).filter((m) => Number(m.ts) > after), s.owner, rec.slack.ts);
+    const fixes = corrections(thread.filter((m) => Number(m.ts) > after), s.owner, rec.slack.ts);
     const company = (rec.job.company ?? "").trim().toLowerCase();
     // apply her corrections to the drafted answers (and remember answers to questions we had to ask)
     for (const item of rec.form?.items ?? []) {

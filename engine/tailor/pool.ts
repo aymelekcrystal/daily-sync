@@ -169,7 +169,7 @@ const TOOLISH = (pool: Pool) =>
   [...pool.skills.slice(0, 3).flatMap((l) => l.split(",")), ...Object.values(pool.extraSkills).flat()].map((x) => x.trim()).filter((x) => x && !/^(CI\/CD|REST API|BDD|SQL)$/i.test(x));
 
 // things a summary must never add by itself: a clearance, a certificate, a degree, a language, leading or training people
-const CLAIM_RE = /\b(clearance|certified|certifications?|fluent|bilingual|native speaker|degree|bachelor'?s?|master'?s|phd|manag(ed|es|ing) (a |the )?(qa |test )?teams?|trains? (teams?|staff|engineers)|award(s|ed)?|patents?)\b/i;
+const CLAIM_RE = /\b(clearance|certified|certifications?|credentials?|istqb|pmp|csm|\b(led|leads?|leading|headed|supervis\w+|mentor\w*) (a |the |an? )?(\w+ ){0,3}(testers?|engineers?|teams?|groups?|staff)|fluent|bilingual|native speaker|degree|bachelor'?s?|master'?s|phd|manag(ed|es|ing) (a |the )?(qa |test )?teams?|trains? (teams?|staff|engineers)|award(s|ed)?|patents?)\b/i;
 
 /** Summary from the model if it keeps the hard rules, else her fixed one. Returns [summary, why fixed was used]. */
 export function settleSummary(pool: Pool, title: string, raw: unknown): [string, string] {
@@ -179,7 +179,11 @@ export function settleSummary(pool: Pool, title: string, raw: unknown): [string,
   v = v.replace(/^.*?\bwith 7\+ years/i, `${title} with 7+ years`);
   const sentences = v.split(/(?<=\.)\s+/).filter(Boolean).length;
   const words = v.split(/\s+/).length;
-  const tool = TOOLISH(pool).find((t) => names(v, t));
+  // any proper name inside a sentence is a tool, product or company the summary added by itself (her own tools are
+  // named in the skills lines, never here): only the title's own words and a few plain abbreviations may stand
+  const plain = new Set([...title.split(/[^A-Za-z0-9+#]+/), "QA", "API", "APIs", "UI", "UX", "CI", "CD", "SDLC", "STLC", "Agile", "I", "SQL", "REST", "BDD", "E2E"].map((x) => x.toLowerCase()));
+  const proper = v.replace(`${title} with 7+ years`, "").split(/(?<=\.)\s+/).flatMap((sn) => sn.split(/\s+/).slice(1)).flatMap((w) => w.split(/[/,()]+/)).map((w) => w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9+#]+$/g, "")).find((w) => /^[A-Z]/.test(w) && !plain.has(w.toLowerCase()));
+  const tool = TOOLISH(pool).find((t) => names(v, t)) ?? proper;
   const why = !v.startsWith(`${title} with 7+ years`)
     ? "does not open with the title"
     : sentences < 2 || sentences > 4
