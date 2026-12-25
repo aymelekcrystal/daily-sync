@@ -106,7 +106,8 @@ export function readInPage(): PageField[] {
           // another question's box stands between that label and this box, and this box has plain text of its own
           // right before it: the label is the other question's ("Are you 18?" [list] <p>Felony?</p> [list])
           const mine = (c: HTMLElement) => c === el || ((c as HTMLInputElement).type === "radio" || (c as HTMLInputElement).type === "checkbox") && !!(c as HTMLInputElement).name && (c as HTMLInputElement).name === (el as HTMLInputElement).name;
-          const between = Array.from(p.querySelectorAll<HTMLElement>("input:not([type=hidden]),select,textarea,[role=combobox]")).some((c) => !mine(c) && !el.contains(c) && !c.contains(el) &&
+          const shown = (c: HTMLElement) => !!(c.offsetParent || c.getClientRects().length);
+          const between = Array.from(p.querySelectorAll<HTMLElement>("input:not([type=hidden]),select,textarea,[role=combobox]")).some((c) => !mine(c) && !el.contains(c) && !c.contains(el) && shown(c) &&
             !!(cand.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
           // (the same when the label is tied to another box by its "for")
           const forId = cand.tagName === "LABEL" ? (cand as HTMLLabelElement).htmlFor : "";
@@ -116,6 +117,9 @@ export function readInPage(): PageField[] {
           if ((between || others) && first) {
             const own = precedingText(el);
             if (own && own !== t) return own;
+            // no words of its own: a follow-up box ("If no, please explain", "Other") is not the neighbour's question.
+            // It is named by its own hint or name, never answered as that question.
+            return "";
           }
           return t;
         }

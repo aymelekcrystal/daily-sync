@@ -154,8 +154,36 @@
 
   // order: this job's prepared answer, then the engine's rules (her fixed answers win over anything learned),
   // then saved answers. A rule that says "leave it" (optional link, automation question) stops here.
+  function noteFilled(f) { state.filled[key(f.label)] = valueOf(f); state.put = state.put || {}; state.put[f.key] = 1; }
+  // A box under a heading about somebody or something else (a reference, an emergency contact, a row of a work or
+  // school history) is never hers to answer from her own details: "First Name" there is the reference's name.
+  const OTHERS = /\b(references?|referees?|emergency contact|next of kin|work experience|employment history|work history|professional experience|previous employ\w*|past employ\w*|education(al)?( history| background)?|my experience|certifications?|languages?)\b/i;
+  function foreignSection(f) {
+    const e = el(f.key) || (f.optionKeys && el(Object.values(f.optionKeys)[0]));
+    if (!e) return false;
+    if (e.closest('[data-automation-id^="workExperience"], [data-automation-id^="education"], [data-automation-id^="language"], [data-automation-id^="certification"]')) return true;
+    let last = null;
+    for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6, legend, [role="heading"]')) {
+      if (h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) last = h; else if (!h.contains(e)) break;
+    }
+    const t = last ? (last.innerText || last.textContent || "").trim() : "";
+    if (!t || t.length >= 60 || !OTHERS.test(t) || key(t) === key(f.label)) return false;
+    // the heading's own block (a section wrapped in a box of its own) ...
+    let a = last.parentElement;
+    while (a && !a.contains(e)) a = a.parentElement;
+    const sb = submitButton();
+    if (a && a.tagName !== "FORM" && a !== document.body && !(sb && a.contains(sb))) return true;
+    // ... or, where the form is one flat run of boxes, the boxes after it that ask for a person, a place or a date
+    return /name|e-?mail|phone|address|city|state|country|company|employer|organi[sz]ation|title|position|location|date|school|university|degree|major|relationship/i.test(f.label);
+  }
+  // a box inside a row of a work or school history (Workday's "My Experience": workExperience-1, education-1): that
+  // row is a past job or school, never her own name, town or employer; Workday fills it from the resume
+  const HISTORY_ROW = '[data-automation-id^="workExperience-"], [data-automation-id^="education-"]';
+  const inHistory = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && !!e.closest(HISTORY_ROW); };
   function answerFor(f) {
+    if (inHistory(f)) return undefined;
     const job = state.job;
+    if (foreignSection(f)) return undefined;
     // the n-th box with one question text gets the n-th prepared answer (two "If yes, please explain" boxes under
     // different questions both got the first one's text)
     const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label));
@@ -163,7 +191,7 @@
     // a second box with the same words as her address, phone, dates or pay belongs to something else (a former
     // employer's address, a job's start date and salary in an employment history): never hers
     // (nor an employment or school history's rows: every "Employer" / "Location" box got her current employer and town)
-    if (nth > 0 && /address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b|employer|company|organi[sz]ation|location|title|position|role|school|university|college|degree|major|field of study|supervisor|manager|description|responsibilit/i.test(f.label)) return undefined;
+    if (nth > 0 && /name|e-?mail|address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b|employer|company|organi[sz]ation|location|title|position|role|school|university|college|degree|major|field of study|supervisor|manager|description|responsibilit/i.test(f.label)) return undefined;
     // a question about automated or AI-written applications is never answered here, whatever was prepared for it
     // (a written box and a second box of one text skipped the rules below)
     if (rules(f) === LEAVE && (f.type === "textarea" || nth > 0)) return undefined;
@@ -643,7 +671,8 @@
   async function fillOne(f) {
     const e = el(f.key);
     // a choice she made herself (a click on an option, a list she changed) is never put back
-    if (f.type !== "file" && (f.optionKeys || f.combobox || (e && e.tagName === "SELECT") || f.type === "checkbox") && touched(f)) return true;
+    // (nor a box she emptied or retyped by hand)
+    if (f.type !== "file" && touched(f)) return true;
     if (f.type === "file") {
       if (!e || !state.job || (e.files && e.files.length)) return false;
       if (/cover/i.test(f.label)) return state.job.cover ? attach(e, state.job.cover, state.job.cover.split("/").pop()) : false;
@@ -804,6 +833,13 @@
     // "press Submit" reaches every frame of the page: only the application form itself may act on it, never a
     // newsletter or contact form that happens to sit in another frame
     const hasForm = fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label));
+    if (window.top === window && state.job && onPosting()) { state.formAt = hasForm ? "t" : "f"; send({ type: "tabjob", id: state.job.id + "\n" + (state.autoSend ? "1" : "") + "\n" + state.formAt }); }
+    // a frame is the application only when it asks for the resume or is an application site's own page: a help
+    // widget or a newsletter box of another site gets nothing of hers
+    if (window.top !== window && !fields.some((f) => /resume|\bcv\b|curriculum/i.test(f.label)) && !/icims|greenhouse|lever\.co|ashbyhq|workable|smartrecruiters|jobvite|bamboohr|comeet|recruitee|teamtailor|breezy|applytojob|myworkday|oraclecloud|taleo|paylocity|ultipro|ukg|adp\.com|rippling|personio|pinpointhq|freshteam|zohorecruit|careers-page|jazzhr|paycom|dayforce|successfactors|eightfold|phenom/i.test(location.hostname)) {
+      state.job = null; state.autoSend = false;
+      return;
+    }
     if (window.top !== window && state.autoSend && !hasForm) state.autoSend = false;
     // the same for a top page that only frames the application (its own search or contact form is not it)
     const framed = window.top === window && !hasForm && [...document.querySelectorAll("iframe")].some((x) => { const r = x.getBoundingClientRect(); return r.width > 300 && r.height > 200 && !/recaptcha|hcaptcha|cloudflare|googletagmanager|doubleclick|youtube|youtu\.be|vimeo|wistia|loom\.com|google\.com\/maps|maps\.google|spotify|twitter|facebook|linkedin/i.test(x.src || ""); });
@@ -840,6 +876,8 @@
         if (!pressed.ok) return;
         return autoDone(false, why("the form did not open on this page"));
       }
+      if (state.confirmed) return;
+      if (window.top === window && state.job && onPosting()) { state.formAt = "f"; send({ type: "tabjob", id: state.job.id + "\n" + (state.autoSend ? "1" : "") + "\n" + "f" }); }
       return panel(document.querySelector("iframe") ? "If the form is inside the page frame it is being filled there. Otherwise press Apply on the page, then <b>Fill</b>." : "No form on this page yet. Press Apply on the page, then <b>Fill</b>.");
     }
     fields = fields.filter((f) => !f.virtual);
@@ -856,7 +894,7 @@
     let done = 0;
     for (const f of fields) {
       state.tried[f.key + f.label] = true; // only what this pass really tried: boxes that appear meanwhile are new
-      try { if (await fillOne(f)) { done++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
+      try { if (await fillOne(f)) { done++; noteFilled(f); } } catch { /* skip field */ }
     }
     await sleep(500);
     fields = self.__dsRead();
@@ -927,7 +965,7 @@
     const look = async () => {
       const gone = window.top === window && state.panel && !state.panel.host.isConnected;
       if (gone) state.panel = null;
-      const wiped = self.__dsRead().some((f) => state.filled[key(f.label)] && f.type !== "file" && isEmpty(f));
+      const wiped = self.__dsRead().some((f) => state.filled[key(f.label)] && f.type !== "file" && isEmpty(f) && !touched(f));
       if ((gone || wiped) && runs < 2) { runs++; await fill(); }
     };
     for (const ms of [3000, 8000, 15000]) setTimeout(() => { look().catch(() => { /* next look */ }); }, ms);
@@ -966,7 +1004,7 @@
       let n = 0;
       for (const f of self.__dsRead()) {
         if (!got.includes(f.label) || !isEmpty(f)) continue;
-        try { if (await fillOne(f)) { n++; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip */ }
+        try { if (await fillOne(f)) { n++; noteFilled(f); } } catch { /* skip */ }
       }
       note(`Filled ${n} drafted answer(s). Read them and change anything you like; your version is saved and used as an example next time.`);
       return;
@@ -979,7 +1017,9 @@
   function isProbe() { try { return sessionStorage.getItem("ds-probe") === "1"; } catch { return false; } }
   // what is left for her, after the helper's own reason for leaving this posting to her (account, picture code...)
   function why(t) { return (state.job && state.job.manual ? String(state.job.manual).slice(0, 80) + " | " : "") + t; }
-  function autoDone(sent, why) { if (isAuto()) send({ type: "auto:done", sent, why: why || "" }); }
+  // what stands in a box stays in this Chrome: the note that goes to the helper's files names the boxes only
+  const noValues = (t) => String(t || "").replace(/ = "[^"]*"/g, "");
+  function autoDone(sent, why) { if (isAuto()) send({ type: "auto:done", sent, why: noValues(why) }); }
 
   // "try every waiting one" on a page that is left to her: say what is still empty, never press Submit. A page that
   // finishes loading late wipes what was filled (careers-page.com), so the empty boxes are filled again, twice at most,
@@ -988,7 +1028,7 @@
     for (let i = 0; i < 2 && empty.length; i++) {
       await sleep(3000);
       state.fields = self.__dsRead();
-      for (const f of state.fields) { try { if (await fillOne(f)) state.filled[key(f.label)] = valueOf(f); } catch { /* skip field */ } }
+      for (const f of state.fields) { try { if (await fillOne(f)) noteFilled(f); } catch { /* skip field */ } }
       await sleep(500);
       empty = self.__dsRead().filter((f) => f.required && isEmpty(f));
     }
@@ -1035,7 +1075,15 @@
   function presetChoices() {
     const fs = self.__dsRead();
     const unfit = fs.filter((f) => { const e = el(f.key); return !!e && e.tagName === "SELECT" && !!state.unfit && f.key in state.unfit && e.value === state.unfit[f.key] && !noChoice(e) && !touched(f); });
-    return [...fs.filter((f) => f.required && (f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox) && !isEmpty(f) && !(key(f.label) in state.filled) && !known(f) && !touched(f) && !SECRET.test(f.label)), ...unfit.filter((f) => !f.required || known(f))];
+    // (by the box, not by its words: a second "Country" list in an employer row is not the one that was filled)
+    const put = state.put || {};
+    const mine = (f) => !!put[f.key] || (!!f.optionKeys && Object.values(f.optionKeys).some((k) => put[k]));
+    const choice = (f) => f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox;
+    // Positive only: whatever stands in a box at Submit was put there by this code or by her. A value of the page's
+    // own (a remembered phone, a row filled from the resume, a default) in a box with no answer of hers is not sent.
+    const alien = fs.filter((f) => !isEmpty(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) ? f.required : f.type !== "checkbox" && !foreignSection(f) && !inHistory(f)) && !known(f));
+    // (a history row the site filled from her resume is her own data and is left as it is)
+    return [...new Set([...alien, ...unfit.filter((f) => !f.required || known(f))])];
   }
   async function stopAll(why) {
     await send({ type: "store:set", key: "halt", value: { id: state.job && state.job.id, why, at: new Date().toISOString() } });
@@ -1054,8 +1102,11 @@
     // a box this code cannot read (inside a component of its own, or a rich-text editor) may be a required question
     {
       const sb0 = submitButton();
-      const home0 = sb0 && sb0.closest("form");
-      const blind = !!home0 && [...home0.querySelectorAll("*")].some((x) => (x.shadowRoot && x.shadowRoot.querySelector("input:not([type=hidden]),select,textarea,[role=combobox]")) || (x.getAttribute("contenteditable") != null && x.getAttribute("contenteditable") !== "false" && visible(x)));
+      const home0 = (sb0 && sb0.closest("form")) || document.body;
+      const editorFrame = (x) => { if (x.tagName !== "IFRAME") return false; try { const d = x.contentDocument; return !!d && !!d.body && (d.designMode === "on" || d.body.isContentEditable); } catch { return false; } };
+      // a required control the reader did not list (hidden behind a widget of its own) that is still empty
+      const unread = (x) => /^(INPUT|SELECT|TEXTAREA)$/.test(x.tagName) && x.type !== "hidden" && (x.required || x.getAttribute("aria-required") === "true") && !x.getAttribute("data-aa-key") && !x.disabled && !String(x.value || "").trim() && !(x.type === "radio" || x.type === "checkbox");
+      const blind = [...home0.querySelectorAll("*")].some((x) => (x.shadowRoot && !(state.panel && x === state.panel.host) && x.shadowRoot.querySelector("input:not([type=hidden]),select,textarea,[role=combobox]")) || (x.getAttribute("contenteditable") != null && x.getAttribute("contenteditable") !== "false" && visible(x)) || editorFrame(x) || unread(x));
       if (blind) { panel("This form has a box I cannot read (a built-in editor or component). I did not press Submit: check it and send it yourself."); autoDone(false, "a box on this form cannot be read (editor or component): left to her"); return; }
     }
     // a page that finishes loading late can wipe what was just filled (seen in background tabs 2026-12-14: name and
@@ -1063,7 +1114,7 @@
     if (empty.length && (state.refills = (state.refills || 0) + 1) <= 2) {
       await sleep(3000);
       state.fields = self.__dsRead();
-      for (const f of state.fields) { try { if (await fillOne(f)) state.filled[key(f.label)] = valueOf(f); } catch { /* skip field */ } }
+      for (const f of state.fields) { try { if (await fillOne(f)) noteFilled(f); } catch { /* skip field */ } }
       await sleep(500);
       state.autoSend = true;
       return autoSubmit(self.__dsRead().filter((f) => f.required && isEmpty(f)));
@@ -1235,7 +1286,7 @@
         for (const f of fields) {
           if (state.tried[f.key + f.label]) continue;
           state.tried[f.key + f.label] = true;
-          try { if (await fillOne(f)) { any = true; state.filled[key(f.label)] = valueOf(f); } } catch { /* skip field */ }
+          try { if (await fillOne(f)) { any = true; noteFilled(f); } } catch { /* skip field */ }
         }
         if (any) { await sleep(300); showLeft(self.__dsRead()); }
       }, 1500);
@@ -1255,7 +1306,7 @@
     document.addEventListener(type, (ev) => {
       if (!ev.isTrusted) return;
       const opt = type === "click" && ev.target && ev.target.closest && !!ev.target.closest(OPTION);
-      const tick = type === "click" && ev.target && ev.target.matches && ev.target.matches('input[type="radio"], input[type="checkbox"]');
+      const tick = type === "click" && ev.target && ev.target.closest && !!ev.target.closest('input[type="radio"], input[type="checkbox"], [role="radio"], [role="checkbox"], [role="switch"], button[aria-pressed], button[aria-checked]');
       const lab0 = type === "click" && ev.target && ev.target.closest && ev.target.closest("label");
       if (type === "click" && !opt && !tick && !lab0) return;
       const k = keyOf(ev.target) || (opt ? lastKey : "");
@@ -1423,6 +1474,11 @@
       let from = "";
       try { from = new URL(p.url).hostname; } catch { /* no address kept */ }
       if (from && site(from) !== site(location.hostname)) { clearPending(); return; }
+      // ... and only that posting's own page, or the page that the press itself led to: the thank-you page of
+      // another posting she applied to in the same tab is not this one's
+      const at = (u) => { try { const x = new URL(u); return x.origin + x.pathname.replace(/\/+$/, ""); } catch { return ""; } };
+      const led = !!document.referrer && at(document.referrer) === at(p.url);
+      if (!(samePosting(p.url) || at(location.href) === at(p.url) || led)) return;
     }
     // a frame may confirm only when the press was made in a frame of this tab (the form sat in it); the page that
     // holds the application's boxes and a Submit button is still the form, whatever its text says
@@ -1437,6 +1493,7 @@
         const r = await send({ type: "inbox", body: { job: p.job, url: p.url, submittedAt: new Date().toISOString(), sent: true, auto, answers: [] } });
         clearPending();
         if (r.ok && auto) send({ type: "auto:done", sent: true, why: "" });
+        state.confirmed = true;
         if (window.top === window) { state.job = state.job || { id: p.job, company: "" }; panel(r.ok ? "Sent. Saved as applied." : `Could not save: ${esc(r.error)}`); }
         return;
       }
@@ -1530,7 +1587,9 @@
     const au = await send({ type: "auto?" });
     if (au.ok && au.data) { try { sessionStorage.setItem("ds-auto", "1"); if (au.data.probe && !au.data.clicked) sessionStorage.setItem("ds-probe", "1"); } catch { /* private mode */ } }
     // embedded forms (iframes) belong to the job the top page found; "" clears what an earlier page in this tab set
-    if (window.top === window) send({ type: "tabjob", id: state.job && onPosting() ? state.job.id + (state.autoSend ? "\n1" : "") : "" });
+    // third part: where the form is. "?" not known yet, "t" in this page itself (no frame may take the job),
+    // "f" not in this page (the application's own frame may take it)
+    if (window.top === window) send({ type: "tabjob", id: state.job && onPosting() ? state.job.id + "\n" + (state.autoSend ? "1" : "") + "\n" + (state.formAt || "?") : "" });
     // a site that swaps postings without loading a new page (and frames its form): the tab's note must follow the
     // address, or the next posting's form is filled and sent as this one
     if (window.top === window && !state.urlWatch) {
@@ -1555,30 +1614,43 @@
         if (!state.job) return;
         const t = await send({ type: "tabjob?" });
         if (!t.ok) return;
-        state.frameOk = !!t.data && String(t.data).split("\n")[0] === state.job.id;
+        state.frameOk = !!t.data && String(t.data).split("\n")[0] === state.job.id && String(t.data).split("\n")[2] !== "t";
+        if (!state.frameOk && String(t.data || "").split("\n")[2] === "t") state.job = null;
         if (!state.frameOk) state.autoSend = false;
       }, 2000);
     }
     if (window.top !== window && !state.job) {
       await sleep(1500); // let the top page write this page's job first (never trust what an earlier page left)
-      for (let i = 0; i < 5 && !state.job; i++) {
+      // a frame takes the tab's posting only once the page around it has said that the form is not its own
+      for (let i = 0; i < 30 && !state.job; i++) {
         const t = await send({ type: "tabjob?" });
         if (t.ok && t.data) {
-          const [id, go] = String(t.data).split("\n");
-          state.job = r.data.jobs.find((j) => j.id === id) || null;
-          if (go === "1" && state.job) state.autoSend = true;
+          const [id, go, where] = String(t.data).split("\n");
+          if (where === "t") break;
+          if (where === "f") {
+            state.job = r.data.jobs.find((j) => j.id === id) || null;
+            if (go === "1" && state.job) state.autoSend = true;
+            if (!state.job) break;
+          }
         }
         if (!state.job) await sleep(1000);
       }
     }
+    if (state.confirmed && !force) return; // this page is the thank-you page of a send: nothing to fill, the panel says "Sent"
+    // a tagged link that the site led to another posting: that posting does not get this one's answers and resume
+    if (state.job && window.top === window && !force && /[#&]ds=/.test(location.hash) && !onPosting()) {
+      panel("This link led to a different page than the posting it was made for. I did not fill it. If it is the right form, press <b>Fill</b>.");
+      autoDone(false, "the link led to another page than this posting");
+      return;
+    }
     if (state.job || force) {
-      if (window.top === window) panel(state.job ? "Filling..." : "Filling from your saved answers...");
+      if (window.top === window && !state.confirmed) panel(state.job ? "Filling..." : "Filling from your saved answers...");
       fill();
     }
   }
 
   window.__dsFillNow = () => start(true); // toolbar button (the page code may run as a user script: no onMessage there)
   if (chrome.runtime.onMessage) chrome.runtime.onMessage.addListener((m) => { if (m.type === "fill-now") start(true); });
-  checkPending();
-  start(false);
+  // the thank-you page of a send is looked at first: it must not be filled or have its "Sent" note overwritten
+  checkPending().catch(() => { /* no pending press */ }).then(() => start(false));
 })();

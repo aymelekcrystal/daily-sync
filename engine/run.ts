@@ -342,7 +342,8 @@ async function main(): Promise<void> {
       }
       // a send from her Chrome (inbox) or a change in Slack (thread replies, reactions): no new jobs, no Claude
       await processInbox(cfg, store, sl);
-      await pollStep(cfg, store, sl);
+      await persist("inbox"); // what her Chrome sent is saved before anything else can fail ("Applied" was posted twice)
+      try { await pollStep(cfg, store, sl); } catch (e) { log.error("poll step failed", { error: String(e).slice(0, 300) }); process.exitCode = 1; }
       await persist("poll");
       await submitStep(cfg, store, { slack: sl, persist });
       writeQueue(cfg, store);

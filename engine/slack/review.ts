@@ -90,7 +90,8 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
   for (const m of replies) {
     if (m.ts === rootTs || m.user !== owner || !m.text) continue;
     for (const line of m.text.split("\n")) {
-      const r = /^\s*(\d{1,3})\s*[:.)-]\s*(.+?)\s*$/.exec(line);
+      // "2: answer", "2) answer", "2. answer", "2 - answer"; not "2-3 weeks" or "3.5 years", which are answers themselves
+      const r = /^\s*(\d{1,3})\s*(?:[:)]\s*|\.\s+|\s-\s+|-\s+)(?!\d+\s*(?:weeks?|months?|years?|days?|hours?|k\b|%))(.+?)\s*$/.exec(line);
       if (r) out.set(Number(r[1]), r[2]!.replace(/^["“]|["”]$/g, ""));
     }
   }
