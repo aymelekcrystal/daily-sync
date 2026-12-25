@@ -66,6 +66,23 @@ export function questionFor(rec: JobRecord, i: ReviewItem): Question | undefined
   return qs[Math.max(0, same.indexOf(i))] ?? qs[qs.length - 1];
 }
 
+/**
+ * Every waiting record's prepared answers follow today's rules before anything reads them (a send, her browser's
+ * queue). An approved record that lost a required answer goes back to her instead of being sent with a blank.
+ */
+export function refreshWaiting(cfg: Config, store: { inState: (...s: JobRecord["state"][]) => JobRecord[]; save: (r: JobRecord) => void; move: (r: JobRecord, s: JobRecord["state"], note: string) => void }, now = new Date()): number {
+  let n = 0;
+  for (const rec of store.inState("posted", "manual", "approved")) {
+    if (!rec.form?.items.length || !refreshItems(cfg, rec, now)) continue;
+    n++;
+    if (rec.state === "approved" && rec.form.items.some((i) => i.required && i.type !== "file" && (i.answer === undefined || i.answer === ""))) {
+      try { store.move(rec, "posted", "an answer changed with today's rules: back to her before sending"); continue; } catch { /* kept as it is and saved below */ }
+    }
+    store.save(rec);
+  }
+  return n;
+}
+
 export function refreshItems(cfg: Config, rec: JobRecord, now: Date): number {
   let changed = 0;
   for (const i of rec.form?.items ?? []) {

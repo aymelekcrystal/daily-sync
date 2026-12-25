@@ -22,7 +22,7 @@ import { ClaudeCli } from "./llm/claude-cli.js";
 import type { Llm } from "./llm/llm.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
-import { closedChecker, draftRequestsStep, prepareStep, redraftStep, refreshItems } from "./steps/prepare.js";
+import { closedChecker, draftRequestsStep, prepareStep, redraftStep, refreshItems, refreshWaiting } from "./steps/prepare.js";
 import { actionStep, closeReview, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
 import { checkStep } from "./steps/check.js";
 import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
@@ -94,9 +94,11 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       // answers prepared before a rule was fixed are worked out again in every run (they used to wait for a hand-started redraft)
       await safe("refresh answers", async () => {
         let n = 0;
-        for (const rec of store.inState("posted", "manual")) {
+        for (const rec of store.inState("posted", "manual", "approved")) {
           if (!rec.form?.items.length || !refreshItems(cfg, rec, new Date())) continue;
-          store.save(rec);
+          if (rec.state === "approved" && rec.form.items.some((i) => i.required && i.type !== "file" && (i.answer === undefined || i.answer === ""))) {
+            store.move(rec, "posted", "an answer changed with today's rules: back to her before sending");
+          } else store.save(rec);
           n++;
           if (n <= 40) await refreshMessage(store, slack, rec.id).catch(() => {});
         }
@@ -342,7 +344,9 @@ async function main(): Promise<void> {
       }
       // a send from her Chrome (inbox) or a change in Slack (thread replies, reactions): no new jobs, no Claude
       await processInbox(cfg, store, sl);
-      await persist("inbox"); // what her Chrome sent is saved before anything else can fail ("Applied" was posted twice)
+      await persist("inbox");
+      // answers prepared before a rule was fixed are never sent or handed to her browser as they were
+      try { const n = refreshWaiting(cfg, store); if (n) log.info("answers refreshed with today's rules", { jobs: n }); } catch (e) { log.warn("refresh failed", { error: String(e).slice(0, 200) }); } // what her Chrome sent is saved before anything else can fail ("Applied" was posted twice)
       try { await pollStep(cfg, store, sl); } catch (e) { log.error("poll step failed", { error: String(e).slice(0, 300) }); process.exitCode = 1; }
       await persist("poll");
       await submitStep(cfg, store, { slack: sl, persist });

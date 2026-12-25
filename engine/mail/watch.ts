@@ -42,7 +42,7 @@ const INVITE =
 const CALENDAR = /^\s*((updated )?invitation|accepted|declined|proposed new time|new event)\s*:|invitation from google calendar|\.ics\b/i;
 const INTERVIEW_SUBJECT = /\b(interview|phone screen|screening call|next steps?|availability|assessment|schedule (a|some) time|still interested)\b/i;
 // a clear no. "Unfortunately" alone is not one ("unfortunately that slot is taken, can you do Tuesday?")
-const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)|decided to pursue|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
+const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)[^.!?]{0,60}\b(more closely|closer|better|best)\b|decided to pursue (other|another|different|candidates)|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
 const SOFT_NO = /\bunfortunately\b/i;
 const RECEIVED = /\b(thank(s| you) for (applying|your application|your interest|submitting)|application\b.{0,60}\b(has been|was|is) (received|submitted)|application (has been )?received|we('ve| have) received your application|we received your application)\b/i;
 // newsletters, job alerts and social updates: never interview mail
@@ -85,6 +85,10 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   const said = `${m.subject}\n${m.text.slice(0, 6000).split(/(?<=[.!?])\s+|\n{2,}/).filter((x) => !CONDITIONAL.test(x)).join("\n")}`;
   const invite = INVITE.test(said);
   if (VERIFY.test(t) && !invite) return "verification";
+  // an invitation that also carries a "no" phrase is shown to her: missing one costs more than one extra message
+  if (invite && REJECTION.test(t) && /\b(schedule|available|availability|pick a time|select a time|phone screen|call|interview)\b/i.test(said) && !/\b(unfortunately|regret|not (to )?(move|moving|be moving) forward|other candidates)\b/i.test(t)) return "interview";
+  // a system mail that sets up an interview or a test is one, whatever sender or footer it has
+  if (/\b(schedule|select a time for|book|confirm) your (interview|phone screen|call)\b|\b(interview|assessment|next steps?)\b/i.test(m.subject) && invite && !REJECTION.test(t)) return "interview";
   if (BULK.test(m.from ?? "")) return "other";
   if (LIST_FOOTER.test(m.text) && LIST_MARK.test(m.text)) return "other"; // newsletters and job-board digests
   // a subject that says the interview is set is one, whatever lines ("Position:", "Location:") the body lists

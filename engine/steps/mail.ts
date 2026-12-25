@@ -112,7 +112,7 @@ export async function mailCleanStep(cfg: Config, mails: Mail[], slack: Slack, ju
       await slack.removeThread(channel, h.ts).catch((e) => log.warn("mail clean: could not delete", { error: String(e).slice(0, 100) }));
       removed++;
     }
-    log.info("mail clean: removed", { from: addr(m.from), subject: m.subject.slice(0, 80) });
+    log.info("mail clean: removed one"); // the log can be public: no sender, no subject
   }
   writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
   writeFileSync(join(state, "interview-senders.json"), JSON.stringify([...new Set(keep.filter((m) => !m.spam && !sharedSender(m.from) && !bulkSender(m.from)).map((m) => addr(m.from)))]) + "\n");

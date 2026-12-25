@@ -88,7 +88,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
   // another press, in whichever Chrome reads this file
   const stateDir = join(cfg.profileDir, "state");
   const pressed = pressedIds(stateDir);
-  for (const sub of ["inbox", join("inbox", "answers")]) {
+  for (const sub of ["inbox", join("inbox", "answers"), join("inbox", "failed")]) {
     const d = join(stateDir, sub);
     if (!existsSync(d)) continue;
     for (const f of readdirSync(d).filter((x) => x.endsWith(".json"))) {
@@ -132,7 +132,9 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     location: `${p.person.city}, ${p.person.state}`,
     linkedin: p.person.linkedin ?? "",
     "linkedin profile": p.person.linkedin ?? "",
-    ...cfg.answers.learned,
+    // a saved answer the rules refuse to learn today (pay, citizenship, sponsorship, address, private topics) is not
+    // handed to her browser either: the file still holds some from before
+    ...Object.fromEntries(Object.entries(cfg.answers.learned ?? {}).filter(([k]) => !neverLearn(k))),
   };
   const out = join(cfg.profileDir, "state", "queue.json");
   writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");

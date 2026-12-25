@@ -168,7 +168,13 @@ async function diskNewer() {
     const pending = Object.entries(ses).some(([k, v]) => k.startsWith("pend") && v && Date.now() - (v.at || 0) < 5 * 60 * 1000);
     const lining = !!lineup && Date.now() - (lineup.at || 0) < 30 * 60 * 1000;
     // (nor while a tab she sent with her own Gönder is filling, or a press was granted a moment ago)
-    const sending = Object.entries(ses).some(([k, v]) => /^tab\d+$/.test(k) && String(v || "").split("\n")[1] === "1");
+    // (a note left by a tab that is gone does not count, and is taken away)
+    let sending = false;
+    for (const [k, v] of Object.entries(ses)) {
+      if (!/^tab\d+$/.test(k) || String(v || "").split("\n")[1] !== "1") continue;
+      const alive = await chrome.tabs.get(Number(k.slice(3))).then(() => true).catch(() => false);
+      if (alive) sending = true; else await chrome.storage.session.remove(k).catch(() => {});
+    }
     const { lastClaim = 0 } = await chrome.storage.local.get("lastClaim");
     const pressed = Date.now() - lastClaim < 5 * 60 * 1000;
     if (!Object.keys(autoTabs).length && !Object.keys(leftTabs).length && !pending && !lining && !sending && !pressed) chrome.runtime.reload();
@@ -226,7 +232,7 @@ async function halted(sid) {
   if (!h) return false;
   // bound to the round that was running: the id read now, or the last one seen when the file cannot be read this
   // moment (a stop bound to "" was lifted by the very same round at the next tick)
-  if (h.sid === undefined) { h.sid = sid || lastSid; h.why = String(h.why || "").replace(/ = "[^"]*"/g, ""); await chrome.storage.local.set({ "u:halt": h }); await autoNote(h.id || "stop", "automatic sending stopped itself: " + String(h.why || "").slice(0, 300)).catch(() => {}); }
+  if (h.sid === undefined) { h.sid = sid || lastSid; h.why = String(h.why || "").replace(/ = \u27e6[^\u27e7]*\u27e7/g, ""); await chrome.storage.local.set({ "u:halt": h }); await autoNote(h.id || "stop", "automatic sending stopped itself: " + String(h.why || "").slice(0, 300)).catch(() => {}); }
   // lifted only by a new round id that is really there: a missing or unreadable sweep.json lifts nothing
   if (sid && h.sid !== sid) { await chrome.storage.local.remove("u:halt"); return false; }
   try { await chrome.action.setBadgeBackgroundColor({ color: "#b00020" }); await chrome.action.setBadgeText({ text: "!" }); } catch { /* no badge */ }
@@ -520,4 +526,4 @@ async function lineupSent(tabId, job) {
   if (!now || now.tab !== lu.tab || now.id) return;
   await lineupOpen(lu);
 }
-chrome.tabs.onRemoved.addListener((tabId) => { chrome.storage.local.get("lineup").then(({ lineup: lu }) => { if (lu && lu.tab === tabId) chrome.storage.local.set({ lineup: null }); }); });
+chrome.tabs.onRemoved.addListener((tabId) => { chrome.storage.session.remove("tab" + tabId).catch(() => {}); chrome.storage.local.get("lineup").then(({ lineup: lu }) => { if (lu && lu.tab === tabId) chrome.storage.local.set({ lineup: null }); }); });
