@@ -504,7 +504,8 @@ export function factAnswer(q: Question, c: AnswerContext): Answer | undefined {
 }
 
 /** A full sheet of made-up facts: only used to ask "would the fact sheet answer this question?". */
-const PROBE: Facts = {
+// built by a call marked pure, so the extension bundle (which never asks isFactTopic) drops it instead of carrying an unused constant
+const PROBE: Facts = /* @__PURE__ */ (() => ({
   degree: { level: "Bachelor's", field: "Science", school: "Probe University", year: "2000", city: "Probe", usEquivalent: true, relevant: true },
   clearanceEligible: "yes", backgroundCheck: true, drugTest: true, legalAllNo: true, nonCompete: false, otherEmployers: [], resumeEmployers: [],
   relativesAtCompanies: "no", referred: "no", militaryOrGov5y: false, attest: true, hybridElsewhere: "yes", onsiteElsewhere: "yes", relocationAssistance: "yes",
@@ -514,7 +515,7 @@ const PROBE: Facts = {
   years: Object.fromEntries([...SKILLS.map(([, k]) => k), "qa", "automation", "manual", "ai"].map((k) => [k, 5])), address: "Probe", tools: "Probe",
   testLanguages: "Probe", mainLanguage: "Probe", reasonLeaving: "Probe", topSkills: "Probe", countryFrom: "Probe", basicQuals: "yes", interviewedCompanies: [],
   did: DID.map(([, k]) => k),
-};
+}))();
 
 /**
  * Would her fact sheet answer this question? Such answers must never be learned into answers.yaml: that file is
