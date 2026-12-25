@@ -401,6 +401,8 @@ async function handle(msg, sender) {
     try { const u = new URL(sender.url || sender.origin || ""); host = u.hostname; secure = u.protocol === "https:"; } catch { /* no page */ }
     if (sender.frameId !== 0 || !secure || !/(^|\.)(myworkdayjobs\.com|myworkdaysite\.com)$/.test(host)) return { ok: true, data: null };
     const { acctPass = "", acctPassAt = 0 } = await chrome.storage.local.get(["acctPass", "acctPassAt"]);
+    // "account:saved": only whether and when she saved one (the page code checks its marks before it asks for it)
+    if (msg.which === "saved") return { ok: true, data: acctPass ? { at: acctPassAt } : null };
     // "at": when she saved it, so a company's failure from an older password no longer counts
     return { ok: true, data: acctPass ? { pw: acctPass, at: acctPassAt } : null };
   }

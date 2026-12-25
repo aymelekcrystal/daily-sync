@@ -31,7 +31,7 @@ type W = { __wd: { submitted: boolean; pages: string[]; presses: number; resume?
 
 run("Workday: every page of the application in her Chrome", { concurrent: true }, () => {
   let browser: Browser;
-  beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] }); }, 30000);
+  beforeAll(async () => { browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"], proxy: { server: "http://127.0.0.1:9" } }); /* nothing reaches a real site */ }, 30000);
   afterAll(async () => { await browser?.close(); });
 
   const cfg = loadConfig(root);
@@ -154,10 +154,12 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     { id: "workday:acme:JR1", url: "https://acme.wd5.myworkdayjobs.com/External/job/Remote/QA_JR1" },
     { id: "workday:beta:JR2", url: "https://wd1.myworkdaysite.com/recruiting/beta/External/job/QA_JR2" },
     { id: "workday:gamma:JR3", url: "https://wd1.myworkdaysite.com/recruiting/gamma/External/job/QA_JR3" },
+    { id: "workday:beta:JR4", url: "https://wd1.myworkdaysite.com/es/recruiting/beta/External/job/QA_JR4" },
   ];
-  const acctQueue = { ...queue, jobs: jobs.map((j) => ({ ...queue.jobs[0], ...j })) };
-  const acct = async (search: string, store: Record<string, unknown>, o: { pw?: string; job?: number; pwAt?: number; wait?: string } = {}): Promise<R> => {
-    const j = jobs[o.job ?? 0]!;
+  // keepUrl: the test background leaves the posting's own address (it would otherwise take the page's)
+  const acctQueue = { ...queue, jobs: jobs.map((j) => ({ ...queue.jobs[0], ...j, keepUrl: true })) };
+  const acct = async (search: string, store: Record<string, unknown>, o: { pw?: string; job?: number; pwAt?: number; wait?: string; at?: string } = {}): Promise<R> => {
+    const j = { ...jobs[o.job ?? 0]!, ...(o.at ? { url: o.at } : {}) };
     const page = await browser.newPage();
     await page.route(/myworkday(jobs|site)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/html", body: html }));
     await page.addInitScript(stub(acctQueue, o.pw ?? "Shared!Pass9", store, o.pwAt ?? 0));
@@ -228,6 +230,36 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     expect(r.store["acct:acme.wd5.myworkdayjobs.com"]).toBeFalsy();
     expect(r.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
   }, 90000);
+  // re-read of 2026-12-25
+  it("a loading screen that keeps the step bar is no sign-in (the wrong password is not pressed again)", async () => {
+    const r1 = await acct("&flicker=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
+    expect(r1.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    const r2 = await acct("&flicker=1", r1.store);
+    expect(r2.wd.presses).toBe(0);
+  }, 180000);
+  it("a verification hint that stood on the Create form before the press, and a late error, open no account", async () => {
+    const r = await acct("&rules=1&late=1", {});
+    expect(r.msgs.at(-1)!.why).toMatch(/password rules/);
+    expect(r.store["acct:acme.wd5.myworkdayjobs.com"]).toBeFalsy();
+  }, 90000);
+  it("'not been verified' after a sign-in keeps the try mark: Sign In is not pressed on every load", async () => {
+    const r1 = await acct("&unverified=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
+    expect(r1.msgs.at(-1)!.why).toMatch(/not verified yet/);
+    expect(r1.store["acct-try:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    const r2 = await acct("&unverified=1", r1.store);
+    expect(r2.wd.presses).toBe(0);
+  }, 180000);
+  it("a tagged link that lands on another company's Workday opens nothing there", async () => {
+    const r = await acct("", {}, { job: 0, at: "https://wd1.myworkdaysite.com/recruiting/delta/External/job/QA_JR1" });
+    expect(r.wd.presses).toBe(0);
+    expect(r.wd.account).toBeUndefined();
+    expect(Object.keys(r.store).filter((k) => k.startsWith("acct"))).toEqual([]);
+  }, 90000);
+  it("a language part like /es/ still finds the company on myworkdaysite.com", async () => {
+    const r = await acct("", {}, { job: 3, wait: SENT });
+    expect(r.store["acct:wd1.myworkdaysite.com/beta"]).toBeTruthy();
+    expect(r.store["acct:wd1.myworkdaysite.com"]).toBeUndefined();
+  }, 120000);
   it("the password is never typed into a box that shows it (not type=password)", async () => {
     const r = await acct("&pwtext=1", {});
     expect(r.typed).toBe(false);
