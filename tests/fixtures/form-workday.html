@@ -4,7 +4,9 @@
      -> Application Questions -> Review (Submit). Pages change without loading a new document, like Workday's own app.
      ?signedin=0 shows the sign-in screen first; &pwtext=1 draws the password boxes as text boxes, &silent=1 gives no
      answer to a sign-in press, &rules=1 answers Create Account with a password-rule error beside a static
-     "We will send a verification email" hint. -->
+     "We will send a verification email" hint, &createfirst=1 opens Create Account first (with a Sign In link),
+     &flicker=1 answers a sign-in press with a short loading screen and then the form again with an error.
+     A sign-in with the password Shared!Pass9 goes in. -->
 <html><head><meta charset="utf-8"><title>Workday test</title>
 <style>body{font:14px sans-serif} button{margin:4px} li[role=option]{padding:2px} .err{color:#b00}</style></head>
 <body>
@@ -44,7 +46,7 @@ function render() {
   if (page === "create") {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h2>Create Account</h2><label>Email Address<input type="text" ${A("email")}></label><label>Password<input type="${PW}" ${A("password")}></label>
       <label>Verify New Password<input type="${PW}" ${A("verifyPassword")}></label>${HINT}<label><input type="checkbox" ${A("createAccountCheckbox")}> I agree</label>
-      <div style="position:relative;display:inline-block"><button ${A("createAccountSubmitButton")}>Create Account</button><div ${A("click_filter")} style="position:absolute;inset:0"></div></div><div id="msg"></div></div>`;
+      <div style="position:relative;display:inline-block"><button ${A("createAccountSubmitButton")}>Create Account</button><div ${A("click_filter")} style="position:absolute;inset:0"></div></div><button ${A("signInLink")}>Sign In</button><div id="msg"></div></div>`;
     return;
   }
   if (page === "resume") {
@@ -95,11 +97,19 @@ document.addEventListener("click", (ev) => {
     document.body.appendChild(m);
     return;
   }
-  if (t.closest("[data-automation-id=SignInWithEmailButton]")) { page = "emailsignin"; render(); return; }
+  if (t.closest("[data-automation-id=SignInWithEmailButton]")) { page = /createfirst=1/.test(location.search) ? "create" : "emailsignin"; render(); return; }
+  if (t.closest("[data-automation-id=signInLink]")) { page = "emailsignin"; render(); return; }
   if (t.closest("[data-automation-id=createAccountLink]")) { page = "create"; render(); return; }
   if (t.closest("[data-automation-id=click_filter]") && page === "emailsignin") {
     window.__wd.presses++;
     if (/silent=1/.test(location.search)) return;
+    const pw = document.querySelector("[data-automation-id=password]").value;
+    if (/flicker=1/.test(location.search)) {
+      app.innerHTML = `<div>Loading...</div>`;
+      setTimeout(() => { render(); document.getElementById("msg").innerHTML = `<div ${A("errorMessage")}>The credentials you entered do not match our records</div>`; }, 1000);
+      return;
+    }
+    if (pw === "Shared!Pass9") { window.__wd.signedInAs = pw; setTimeout(() => window.__signIn(), 300); return; }
     setTimeout(() => { document.getElementById("msg").innerHTML = `<div role="alert" ${A("errorMessage")}>Invalid username or password.</div>`; }, 300);
     return;
   }

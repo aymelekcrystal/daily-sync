@@ -33,7 +33,7 @@ chrome.storage.local.get("acctPass").then((c) => { $("acctmsg").textContent = c.
 $("saveacct").onclick = async () => {
   const v = $("acct").value;
   if (!v) { $("acctmsg").textContent = "Type the password first."; return; }
-  await chrome.storage.local.set({ acctPass: v });
+  await chrome.storage.local.set({ acctPass: v, acctPassAt: Date.now() });
   $("acct").value = "";
   $("acctmsg").textContent = "Saved. It stays only in this Chrome.";
 };

@@ -400,8 +400,9 @@ async function handle(msg, sender) {
     // or a plain http page, gets nothing
     try { const u = new URL(sender.url || sender.origin || ""); host = u.hostname; secure = u.protocol === "https:"; } catch { /* no page */ }
     if (sender.frameId !== 0 || !secure || !/(^|\.)(myworkdayjobs\.com|myworkdaysite\.com)$/.test(host)) return { ok: true, data: null };
-    const { acctPass = "" } = await chrome.storage.local.get("acctPass");
-    return { ok: true, data: acctPass || null };
+    const { acctPass = "", acctPassAt = 0 } = await chrome.storage.local.get(["acctPass", "acctPassAt"]);
+    // "at": when she saved it, so a company's failure from an older password no longer counts
+    return { ok: true, data: acctPass ? { pw: acctPass, at: acctPassAt } : null };
   }
   if (msg.type === "store:get") return { ok: true, data: (await chrome.storage.local.get("u:" + msg.key))["u:" + msg.key] ?? null };
   if (msg.type === "store:set") { await chrome.storage.local.set({ ["u:" + msg.key]: msg.value }); return { ok: true }; }
