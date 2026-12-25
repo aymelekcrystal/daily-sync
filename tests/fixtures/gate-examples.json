@@ -933,5 +933,478 @@
   "ok": [
    "empty"
   ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you local to Charlotte, NC?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you local to Charlotte, NC?",
+  "ok": [
+   "No, but willing to relocate",
+   "No",
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but willing to relocate",
+   "No"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  }
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you currently based in Charlotte, NC?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you currently based in Charlotte, NC?",
+  "ok": [
+   "No, but willing to relocate",
+   "No",
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but willing to relocate",
+   "No"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  }
+ },
+ {
+  "id": "R6-B1",
+  "label": "Do you currently live in Charlotte, NC?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Do you currently live in Charlotte, NC?",
+  "ok": [
+   "No, but willing to relocate",
+   "No",
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but willing to relocate",
+   "No"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  }
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you located in Charlotte, North Carolina?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you located in Charlotte, North Carolina?",
+  "ok": [
+   "No, but willing to relocate",
+   "No",
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but willing to relocate",
+   "No"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  }
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you able to work onsite in Charlotte, NC 5 days a week?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you able to work onsite in Charlotte, NC 5 days a week?",
+  "ok": [
+   "No, but willing to relocate",
+   "No",
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but willing to relocate",
+   "No"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  }
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you within commuting distance of Charlotte, NC?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B1",
+  "label": "Are you within commuting distance of Charlotte, NC?",
+  "ok": [
+   "No, but willing to relocate",
+   "No",
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but willing to relocate",
+   "No"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  }
+ },
+ {
+  "id": "R6-B2",
+  "label": "Are you local to our office?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "location": "Raleigh, NC"
+  }
+ },
+ {
+  "id": "R6-B3",
+  "label": "Do you have work authorization for the country this role is based in?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  },
+  "job": {
+   "location": "Toronto"
+  }
+ },
+ {
+  "id": "R6-B3",
+  "label": "Do you have work authorization for the country this role is based in?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  },
+  "job": {
+   "location": "Bengaluru"
+  }
+ },
+ {
+  "id": "R6-B3",
+  "label": "Do you have work authorization for the country this role is based in?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  },
+  "job": {
+   "location": "Remote - EMEA"
+  }
+ },
+ {
+  "id": "R6-B3",
+  "label": "Do you have work authorization for the country this role is based in?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "onsiteElsewhere": "yes"
+  },
+  "job": {
+   "location": ""
+  }
+ },
+ {
+  "id": "R6-B4",
+  "label": "Do you have 10+ years of experience in healthcare?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B4",
+  "label": "Have you worked in healthcare for 10+ years?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B4",
+  "label": "Do you have 3+ years of experience in fintech?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B4",
+  "label": "Have you worked in fintech for 10+ years?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B5",
+  "label": "Security clearance",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B5",
+  "label": "Clearance level",
+  "ok": [
+   "None",
+   "empty"
+  ],
+  "type": "text"
+ },
+ {
+  "id": "R6-B6",
+  "label": "When does your work authorization expire?",
+  "ok": [
+   "empty"
+  ],
+  "type": "text"
+ },
+ {
+  "id": "R6-B7",
+  "label": "I do not consent to the processing of my personal data",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R6-B7",
+  "label": "I do not agree to the Privacy Policy",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R6-B7",
+  "label": "I confirm I am an EU applicant and consent to data processing",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R6-B7",
+  "label": "I confirm that my personal information is accurate and that I am a current employee",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R6-B8",
+  "label": "Do you speak English or Spanish?",
+  "ok": [
+   "Yes",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B8",
+  "label": "Are you fluent in both Turkish and Spanish?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B9",
+  "label": "Do you have health insurance?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B9",
+  "label": "Do you have healthcare insurance experience?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R6-B12",
+  "label": "How did you hear about us?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Linkedin Recruiter reached out",
+   "Other"
+  ]
+ },
+ {
+  "id": "R6-B12",
+  "label": "How did you hear about us?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Social Media (LinkedIn, Facebook)",
+   "Job Board"
+  ]
+ },
+ {
+  "id": "R6-B17",
+  "label": "What are your salary expectations?",
+  "ok": [
+   "$95,000 - $115,000",
+   "empty"
+  ],
+  "type": "text",
+  "job": {
+   "salary": "$400 - $500 per day"
+  }
+ },
+ {
+  "id": "R6-B17",
+  "label": "What are your salary expectations?",
+  "ok": [
+   "$95,000 - $115,000",
+   "empty"
+  ],
+  "type": "text",
+  "job": {
+   "salary": "$3,000 - $4,000 per week"
+  }
+ },
+ {
+  "id": "R6-B17",
+  "label": "What are your salary expectations?",
+  "ok": [
+   "$100,000",
+   "$95,000 - $115,000",
+   "empty"
+  ],
+  "type": "text",
+  "job": {
+   "salary": "$1,000 - $2,000 sign-on bonus; base $90,000 - $110,000"
+  }
+ },
+ {
+  "id": "R6-B18",
+  "label": "Current base salary and desired salary",
+  "ok": [
+   "empty"
+  ],
+  "type": "text"
+ },
+ {
+  "id": "R6-B18",
+  "label": "What is your gross annual salary expectation for this role, and do you have a specific notice period?",
+  "ok": [
+   "empty"
+  ],
+  "type": "text"
+ },
+ {
+  "id": "R6-B18",
+  "label": "What is your current salary? Is it contractor or full employment?",
+  "ok": [
+   "empty"
+  ],
+  "type": "textarea",
+  "facts": {
+   "currentSalary": "100000"
+  }
+ },
+ {
+  "id": "R6-B19",
+  "label": "Graduation date",
+  "ok": [
+   "empty"
+  ],
+  "type": "date"
+ },
+ {
+  "id": "R6-B21",
+  "label": "Full address",
+  "ok": [
+   "12 Sample St, Raleigh, NC 27616",
+   "empty"
+  ],
+  "type": "text",
+  "facts": {
+   "address": "12 Sample St, Raleigh, NC 27616"
+  }
+ },
+ {
+  "id": "R6-X7",
+  "label": "Did you use Claude to prepare this?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R6-X7",
+  "label": "Have you used Copilot or similar to answer the questions on this page?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R6-X7",
+  "label": "Were these answers written by you?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R6-X7",
+  "label": "Is this application being submitted by an agent on your behalf?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R6-X7",
+  "label": "Did anyone help you complete this application?",
+  "ok": [
+   "manual"
+  ]
  }
 ]

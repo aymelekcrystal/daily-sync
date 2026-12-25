@@ -35,7 +35,7 @@ function run(e: Example) {
   return a.kind === "value" ? String(a.value) : a.kind === "manual" ? "manual" : a.kind === "file" ? "file" : "empty";
 }
 
-describe("fifth review: rules answer only what they were written for", () => {
+describe("fifth and sixth review: rules answer only what they were written for", () => {
   for (const e of EXAMPLES) it(`${e.id}: ${e.label.slice(0, 90)}`, () => expect(e.ok).toContain(run(e)));
 });
 
@@ -47,7 +47,11 @@ describe("fifth review B38/B39: only harmless topics are learned into the reposi
     "Are you a person of color?", "National origin", "Nationality", "Country of citizenship", "What is your immigration status?", "Visa type", "Citizenship status",
     "Number of dependents", "Do you smoke?", "Are you vaccinated?", "Do you need a reasonable accommodation?", "Height", "Weight", "Birth year",
     "Tribal affiliation", "Political affiliation", "Union membership", "Credit score", "Street address", "Reference phone number",
-    "Are you using any automation to apply?", "Did you personally fill out this application?"];
+    "Are you using any automation to apply?", "Did you personally fill out this application?",
+    // sixth review B13, X7
+    "What rate are you currently making?", "What are you currently earning per year?", "What year were you born?", "What city were you born in?",
+    "Have you ever used illegal drugs?", "Do you use tobacco or nicotine products?", "What is your native language?", "Are you able to pass a physical exam?",
+    "Did you use Claude to prepare this?", "Were these answers written by you?", "Did anyone help you complete this application?"];
   for (const l of PRIVATE) it(`never learned: ${l}`, () => expect(neverLearn(l)).toBe(true));
   for (const l of ["How many years of experience do you have with Cypress?", "Rate your experience with Postman", "What type of device are you using?", "Understanding of Git"])
     it(`learned: ${l}`, () => expect(neverLearn(l)).toBe(false));
