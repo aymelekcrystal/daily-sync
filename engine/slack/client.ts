@@ -22,13 +22,19 @@ export class Slack {
 
   private async call<T>(method: string, body: Record<string, unknown>, form = false): Promise<T> {
     for (let attempt = 0; attempt < 3; attempt++) {
+      // a passing network error ("fetch failed") is tried again like a rate limit: one of them aborted a whole run
       const r = await fetch(this.base + method, {
         method: "POST",
         headers: form
           ? { Authorization: `Bearer ${this.token}`, "Content-Type": "application/x-www-form-urlencoded" }
           : { Authorization: `Bearer ${this.token}`, "Content-Type": "application/json; charset=utf-8" },
         body: form ? new URLSearchParams(Object.entries(body).map(([k, v]) => [k, String(v)])).toString() : JSON.stringify(body),
-      });
+      }).catch((e: unknown) => { if (attempt === 2) throw e; return null; });
+      if (!r || r.status >= 500) {
+        if (r && attempt === 2) throw new Error(`slack ${method}: HTTP ${r.status}`);
+        await new Promise((res) => setTimeout(res, 2000 * (attempt + 1)));
+        continue;
+      }
       if (r.status === 429) {
         await new Promise((res) => setTimeout(res, (Number(r.headers.get("retry-after")) || 2) * 1000));
         continue;

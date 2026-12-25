@@ -19,12 +19,15 @@ const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
     onMessage: { addListener() {} },
     sendMessage(msg, cb) {
       setTimeout(() => {
-        if (msg.type === "queue") cb({ ok: true, data: ${JSON.stringify(queue)} });
+        if (msg.type === "queue") cb({ ok: true, data: (() => { const q = ${JSON.stringify(queue)}; const m = /[#&]ds=([^&]+)/.exec(location.hash); let id = m ? decodeURIComponent(m[1]) : ""; try { if (id) sessionStorage.setItem("__bg_id", id); else id = sessionStorage.getItem("__bg_id") || ""; } catch {} for (const j of q.jobs || []) if (j.id === id && !j.keepUrl) j.url = location.href.split("#")[0]; return q; })() });
         else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
         else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
         else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
         else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
-        else if (msg.type === "claim") { const k = "sent:" + msg.id; const granted = !window.__store[k]; if (granted) window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted } }); }
+        else if (msg.type === "pending:set") { try { sessionStorage.setItem("__bg_pend", JSON.stringify({ ...msg.body, hops: 0 })); } catch {} cb({ ok: true }); }
+    else if (msg.type === "pending:clear") { try { sessionStorage.removeItem("__bg_pend"); } catch {} cb({ ok: true }); }
+    else if (msg.type === "pending?") { let p = null; try { p = JSON.parse(sessionStorage.getItem("__bg_pend") || "null"); } catch {} if (p && (Date.now() - p.at > 300000 || p.hops >= 2)) p = null; if (p) { try { sessionStorage.setItem("__bg_pend", JSON.stringify({ ...p, hops: p.hops + 1 })); } catch {} } cb({ ok: true, data: p }); }
+    else if (msg.type === "claim") { const k = "sent:" + msg.id; const granted = !window.__store[k]; if (granted) window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted } }); }
         else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
       }, 5);
     } } };`;

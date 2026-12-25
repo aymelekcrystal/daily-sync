@@ -42,7 +42,7 @@ const INVITE =
 const CALENDAR = /^\s*((updated )?invitation|accepted|declined|proposed new time|new event)\s*:|invitation from google calendar|\.ics\b/i;
 const INTERVIEW_SUBJECT = /\b(interview|phone screen|screening call|next steps?|availability|assessment|schedule (a|some) time|still interested)\b/i;
 // a clear no. "Unfortunately" alone is not one ("unfortunately that slot is taken, can you do Tuesday?")
-const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|other candidates|candidates whose (background|experience|qualifications|skills)|decided to pursue|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
+const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)|decided to pursue|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
 const SOFT_NO = /\bunfortunately\b/i;
 const RECEIVED = /\b(thank(s| you) for (applying|your application|your interest|submitting)|application\b.{0,60}\b(has been|was|is) (received|submitted)|application (has been )?received|we('ve| have) received your application|we received your application)\b/i;
 // newsletters, job alerts and social updates: never interview mail
@@ -87,6 +87,8 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   if (VERIFY.test(t) && !invite) return "verification";
   if (BULK.test(m.from ?? "")) return "other";
   if (LIST_FOOTER.test(m.text) && LIST_MARK.test(m.text)) return "other"; // newsletters and job-board digests
+  // a subject that says the interview is set is one, whatever lines ("Position:", "Location:") the body lists
+  if (/\binterview (confirmation|confirmed|scheduled|invitation|invite|details|reminder)\b/i.test(m.subject) && !REJECTION.test(t)) return "interview";
   if (REJECTION.test(t)) return "rejection";
   const hers = /\b(your (application|candidacy)|you applied|you('ve| have) applied|your interest in)\b/i.test(t);
   if (!hers && (PITCH.test(m.subject) || (t.match(PITCH_BODY) ?? []).length >= 3)) return "other";

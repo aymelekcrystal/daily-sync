@@ -33,7 +33,6 @@ export class Ledger {
     const rid = reqIdOf(job.id) ?? reqIdOf(job.url);
     const c = normCompany(job.company);
     const t = normTitle(job.title);
-    const core = stripLevel(t);
     let verdict: DupVerdict = "new";
     for (const e of [...this.entries, ...extra]) {
       if (e.id && e.id === job.id) return "duplicate";
@@ -45,17 +44,28 @@ export class Ledger {
       if (e.id && e.url && idTail(e.id) === idTail(job.id) && host(e.url) && host(e.url) === host(job.url)) return "duplicate";
       if (normCompany(e.company) !== c || !c) continue;
       if (!e.title) {
-        verdict = "uncertain"; // she applied to this company but the role is unknown
+        // she applied to this company but the role is unknown: it may be this one only while that is recent (an
+        // entry of months ago is not a posting that is new today). Her rule since 2026-12-23: the same company
+        // again is fine, so an old entry without a role blocks nothing.
+        const at = Date.parse(e.appliedAt ?? "");
+        if (Number.isFinite(at) && Date.now() - at < 60 * 86400000) verdict = "uncertain";
         continue;
       }
       const et = normTitle(e.title);
       if (et === t) return "duplicate";
-      if (stripLevel(et) === core) verdict = "uncertain";
+      // the same role named with or without "remote" / a country is probably the same posting; another level of it
+      // (senior, lead, II) is another role, and she may apply to several roles of one company
+      if (stripPlace(et) === stripPlace(t)) verdict = "uncertain";
     }
     return verdict;
   }
 }
 
+function stripPlace(t: string): string {
+  return t.replace(/\b(remote|hybrid|us|usa|united states)\b/g, " ").replace(/\s+/g, " ").trim();
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function stripLevel(t: string): string {
   return t.replace(/\b(senior|junior|lead|staff|principal|1|2|3|4|remote|hybrid|us|usa)\b/g, " ").replace(/\s+/g, " ").trim();
 }
