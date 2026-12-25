@@ -154,7 +154,12 @@
 
   // order: this job's prepared answer, then the engine's rules (her fixed answers win over anything learned),
   // then saved answers. A rule that says "leave it" (optional link, automation question) stops here.
+  // a box inside a row of a work or school history (Workday's "My Experience": workExperience-1, education-1): that
+  // row is a past job or school, never her own name, town or employer; Workday fills it from the resume
+  const HISTORY_ROW = '[data-automation-id^="workExperience-"], [data-automation-id^="education-"]';
+  const inHistory = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && !!e.closest(HISTORY_ROW); };
   function answerFor(f) {
+    if (inHistory(f)) return undefined;
     const job = state.job;
     // the n-th box with one question text gets the n-th prepared answer (two "If yes, please explain" boxes under
     // different questions both got the first one's text)

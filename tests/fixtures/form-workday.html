@@ -8,7 +8,8 @@
      &flicker=1 answers a sign-in press with a 5-second loading screen (step bar kept) and then the form again with an
      error, &late=1 gives the password-rule error 6 seconds late, &unverified=1 answers a sign-in with "not been verified".
      A sign-in with the password Shared!Pass9 goes in. &study=1 adds an optional "Field of Study" search prompt whose
-     options do not hold her answer. -->
+     options do not hold her answer. &exp=1 adds two Work Experience rows (the first filled from the resume, the second
+     empty) and an Education row to the questions page. -->
 <html><head><meta charset="utf-8"><title>Workday test</title>
 <style>body{font:14px sans-serif} button{margin:4px} li[role=option]{padding:2px} .err{color:#b00}</style></head>
 <body>
@@ -79,6 +80,11 @@ function render() {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(2)}<h3>Application Questions</h3>
       ${listButton("a1", "Are you legally authorized to work in the United States?", ["Yes", "No"])}
       ${listButton("a2", "Will you now or in the future require sponsorship for employment visa status?", ["Yes", "No"])}
+      ${/exp=1/.test(location.search) ? [1, 2].map((n) => `<div role="group" aria-labelledby="we${n}" ${A("workExperience-" + n)}><h4 id="we${n}">Work Experience ${n}</h4>
+        <label>Job Title<input type="text" ${A("jobTitle")} id="we${n}-title" value="${n === 1 ? "QA Analyst" : ""}"></label>
+        <label>Company<input type="text" ${A("company")} id="we${n}-company" value="${n === 1 ? "Oldco LLC" : ""}"></label>
+        <label>Location<input type="text" ${A("location")} id="we${n}-location" value="${n === 1 ? "Durham, NC" : ""}"></label></div>`).join("")
+        + `<div role="group" ${A("education-1")}><h4>Education 1</h4><label>School or University<input type="text" ${A("school")} id="ed1-school"></label><label>Field of Study<input type="text" id="ed1-field"></label></div>` : ""}
       <div id="errs"></div>
       <div><button ${A("bottom-navigation-next-button")}>Save and Continue</button></div></div>`;
     return;
