@@ -290,6 +290,28 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 60000);
 
+  it("a box that holds something else than her answer: no Submit, and automatic sending stops itself", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "x:7", company: "Acme", title: "QA", url: "https://example.com/p", auto: true, full: true, items: [
+      { n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Gender", answer: "Female" }, { n: 3, label: "Country", answer: "Canada" },
+      { n: 4, label: "Notice period", answer: "Immediately" }, { n: 5, label: "Years of QA experience", answer: "2-4" }, { n: 6, label: "Degree", answer: "Bachelor" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.addInitScript(() => {
+      try { sessionStorage.setItem("ds-auto", "1"); } catch { /* no storage */ }
+      addEventListener("click", (e) => { if ((e.target as HTMLElement).matches?.("button[type=submit]")) { e.preventDefault(); (window as unknown as { __clicks: number }).__clicks = ((window as unknown as { __clicks?: number }).__clicks || 0) + 1; } }, true);
+      // the page puts another choice into a list a moment after it was filled
+      addEventListener("change", (e) => { const t = e.target as HTMLSelectElement; if (t.id === "g" && t.value === "Female") setTimeout(() => { t.value = "Non-binary"; }, 300); }, true);
+    });
+    await page.goto(page0.replace("form-basic", "form-pick") + "#ds=" + encodeURIComponent("x:7") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => !!(window as unknown as { __store: Record<string, unknown> }).__store.halt, undefined, { timeout: 40000 });
+    const w = await page.evaluate(() => ({ halt: (window as unknown as { __store: Record<string, { why: string }> }).__store.halt!.why, clicks: (window as unknown as { __clicks?: number }).__clicks || 0 }));
+    expect(w.clicks).toBe(0);
+    expect(w.halt).toContain("Gender");
+    await page.close();
+  }, 60000);
+
   it("automatic sending finds JazzHR's link-styled Submit and never presses a cookie banner button (2026-12-13)", async () => {
     const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "jazzhr:acme:3", company: "Acme", title: "QA", url: "https://example.com/z", resume: "r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Resume", type: "file", required: true, answer: "tailored resume (PDF below)" }] }] };

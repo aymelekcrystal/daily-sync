@@ -194,11 +194,26 @@ const locked = (fn) => (autoLock = autoLock.then(fn, fn));
 // disk for her, like facts.json) starts one round over the whole waiting list. Each posting opens once: where the
 // helper allows a send ("full") Submit is pressed if her answers fill every required box; every other page is only
 // filled and read ("probe"), and its tab is closed. What is left for her goes to the "needs you" list.
-async function sweepId() {
+// The file may also say how far a round goes, so that sending can be widened in small checked steps:
+//   ids   only these postings        limit  open at most this many for sending        probe  fill and read only
+async function sweepFile() {
   try {
     const r = await fetch(chrome.runtime.getURL("sweep.json"), { cache: "no-store" });
-    return r.ok ? String((await r.json()).id || "") : "";
-  } catch { return ""; }
+    const j = r.ok ? await r.json() : {};
+    return { id: String(j.id || ""), ids: Array.isArray(j.ids) ? j.ids.map(String) : null, limit: Number(j.limit) > 0 ? Number(j.limit) : 0, probe: !!j.probe };
+  } catch { return { id: "", ids: null, limit: 0, probe: false }; }
+}
+
+// The stop: a page that found a box holding something else than her answer just before Submit, or a second press
+// for one posting, writes "halt" (page code, store:set). Nothing more is opened or sent by itself while the round
+// that was running is still the one in sweep.json; a new round id (written after the fault is fixed) lifts it.
+async function halted(sid) {
+  const h = (await chrome.storage.local.get("u:halt"))["u:halt"];
+  if (!h) return false;
+  if (h.sid === undefined) { h.sid = sid; await chrome.storage.local.set({ "u:halt": h }); await autoNote(h.id || "stop", "automatic sending stopped itself: " + String(h.why || "").slice(0, 300)).catch(() => {}); }
+  if (h.sid !== sid) { await chrome.storage.local.remove("u:halt"); return false; }
+  try { await chrome.action.setBadgeBackgroundColor({ color: "#b00020" }); await chrome.action.setBadgeText({ text: "!" }); } catch { /* no badge */ }
+  return true;
 }
 
 // ---- "needs you": what could not be finished, with the one thing left for her; a count on the toolbar icon ----
@@ -232,29 +247,35 @@ async function autoTickNow() {
   const { auto, autoTried = {} } = await chrome.storage.local.get(["auto", "autoTried"]);
   let q;
   try { q = await queue(true); } catch { return; }
-  if (!auto && !q.autoOn) return; // her checkbox, or switched on from the helper's settings (queue.json autoOn)
+  const sw = await sweepFile();
+  const sid = sw.id;
+  if (await halted(sid)) return;
+  // her checkbox, or switched on from the helper's settings (queue.json autoOn); a round in sweep.json runs without
+  // either, so that sending can be held off (autoOn false) and still be tried in small steps
+  const standing = !!auto || !!q.autoOn;
+  if (!standing && !sid) return;
   for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
-  const sid = await sweepId();
   let { sweep = { id: "", done: {} } } = await chrome.storage.local.get("sweep");
-  if (sid && sweep.id !== sid) sweep = { id: sid, done: {} };
+  if (sid && sweep.id !== sid) sweep = { id: sid, done: {}, sends: 0 };
   const busy = new Set(Object.values(autoTabs).map((t) => t.host));
   for (const job of q.jobs || []) {
     if (Object.keys(autoTabs).length >= AUTO_MAX) break;
     if (!job.go) continue;
-    const inSweep = !!sid && !sweep.done[job.id];
-    if (!(job.auto && !autoTried[job.id]) && !inSweep) continue;
+    const inSweep = !!sid && !sweep.done[job.id] && (!sw.ids || sw.ids.includes(job.id));
+    if (!(standing && job.auto && !autoTried[job.id]) && !inSweep) continue;
+    const send = !(inSweep && sw.probe) && (!!job.auto || !!job.full || !!job.chrome); // chrome: left to her only because the cloud could not get in
+    if (inSweep && send && sw.limit && (sweep.sends || 0) >= sw.limit) continue; // this step's share is used up
     const host = hostOf(job.go);
     if (busy.has(host)) continue;
     // Submit is pressed at most once per posting: not again after an earlier try or her own Gönder
     const pressed = !!autoTried[job.id] || !!(await chrome.storage.local.get("u:sent:" + job.id))["u:sent:" + job.id];
     if (inSweep) { sweep.done[job.id] = 1; await chrome.storage.local.set({ sweep }); }
     if (pressed) continue;
-    const send = !!job.auto || !!job.full || !!job.chrome; // chrome: left to her only because the cloud could not get in
-    if (send) { autoTried[job.id] = Date.now(); await chrome.storage.local.set({ autoTried }); }
+    if (send) { autoTried[job.id] = Date.now(); if (inSweep) sweep.sends = (sweep.sends || 0) + 1; await chrome.storage.local.set({ autoTried, sweep }); }
     const tabId = await autoOpen(job.go + (job.go.includes("#") ? "&" : "#") + (send ? "send=1&auto=1" : "auto=1&probe=1"), Object.keys(autoTabs).length);
     if (tabId == null) { // nothing opened: not a try
       if (send) { delete autoTried[job.id]; await chrome.storage.local.set({ autoTried }); }
-      if (inSweep) { delete sweep.done[job.id]; await chrome.storage.local.set({ sweep }); }
+      if (inSweep) { delete sweep.done[job.id]; if (send) sweep.sends = Math.max(0, (sweep.sends || 0) - 1); await chrome.storage.local.set({ sweep }); }
       break;
     }
     autoTabs[tabId] = { id: job.id, host, at: Date.now(), probe: !send, company: job.company, title: job.title, go: job.go };

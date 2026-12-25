@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { root } from "./helpers.js";
 
 // the extension's background file, run against a stand-in for Chrome
-function load(jobs: object[], sweep = "", net = { putFails: false }) {
+function load(jobs: object[], sweep: string | object = "", net = { putFails: false }, autoOn = true) {
   const mem = { local: {} as Record<string, unknown>, session: {} as Record<string, unknown> };
   const area = (s: Record<string, unknown>) => ({
     get: async (k: string | string[]) => Object.fromEntries((Array.isArray(k) ? k : [k]).filter((x) => x in s).map((x) => [x, structuredClone(s[x])])),
@@ -25,9 +25,9 @@ function load(jobs: object[], sweep = "", net = { putFails: false }) {
     action: { onClicked: ev(), setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {} },
   };
   const fetch = async (u: string, o?: { method?: string }) => u.startsWith("ext://")
-    ? { ok: u.endsWith("sweep.json") && !!sweep, json: async () => ({ id: sweep }) }
+    ? { ok: u.endsWith("sweep.json") && !!sweep, json: async () => (typeof sweep === "string" ? { id: sweep } : sweep) }
     : (o?.method === "PUT" && net.putFails) ? { ok: false, status: 409, json: async () => ({}), text: async () => "conflict" }
-    : { ok: true, json: async () => (u.includes("queue.json") ? { autoOn: true, jobs } : {}) };
+    : { ok: true, json: async () => (u.includes("queue.json") ? { autoOn, jobs } : {}) };
   const ctx = vm.createContext({ chrome, fetch, URL, Date, Promise, setTimeout, btoa, unescape, encodeURIComponent, console, structuredClone });
   vm.runInContext(readFileSync(join(root, "extension/background.js"), "utf8") + "\nglobalThis.t = { autoTick, autoReport, handle };", ctx);
   return { t: (ctx as { t: { autoTick(): Promise<void>; autoReport(m: object, s: object): Promise<void>; handle(m: object, s: object): Promise<{ ok: boolean; data?: unknown }> } }).t, opened, closed, mem, net };
@@ -80,6 +80,35 @@ describe("automatic sending: several at once", () => {
     await t.autoTick();
     expect(opened).toHaveLength(3); // nothing opens twice in the same round
     expect(Object.keys((mem.local.sweep as { done: object }).done).sort()).toEqual(["a1", "g1", "w1"]);
+  });
+
+  it("a round in small steps: only the named postings, only so many sends, and nothing by itself while sending is held", async () => {
+    const jobs = [j("a1", "jobs.ashbyhq.com"), j("w1", "apply.workable.com"), j("g1", "boards.greenhouse.io"), j("l1", "jobs.lever.co")];
+    const held = load(jobs, "", { putFails: false }, false);
+    await held.t.autoTick();
+    expect(held.opened).toHaveLength(0);
+    const look = load(jobs, { id: "s1", ids: ["a1", "g1"], probe: true }, { putFails: false }, false);
+    await look.t.autoTick();
+    expect(look.opened.map((o) => o.url.replace(/^.*ds=/, ""))).toEqual(["a1&auto=1&probe=1", "g1&auto=1&probe=1"]);
+    const few = load(jobs, { id: "s2", limit: 2 }, { putFails: false }, false);
+    await few.t.autoTick();
+    await few.t.autoReport({ type: "auto:done", sent: true }, { tab: { id: 1 } });
+    await few.t.autoTick();
+    expect(few.opened.map((o) => o.url.replace(/^.*ds=/, ""))).toEqual(["a1&send=1&auto=1", "w1&send=1&auto=1"]);
+  });
+
+  it("the stop a page raised holds every send until a new round id is written", async () => {
+    const jobs = [j("a1", "jobs.ashbyhq.com"), j("w1", "apply.workable.com")];
+    const { t, opened, mem } = load(jobs, "s2");
+    mem.local["u:halt"] = { id: "x1", why: "1 box(es) hold something else than her answer", at: "2026-12-25T23:00:00Z" };
+    await t.autoTick();
+    expect(opened).toHaveLength(0);
+    expect((mem.local["u:halt"] as { sid: string }).sid).toBe("s2");
+    const next = load(jobs, "s3");
+    next.mem.local["u:halt"] = { id: "x1", why: "w", at: "t", sid: "s2" };
+    await next.t.autoTick();
+    expect(next.opened).toHaveLength(2);
+    expect(next.mem.local["u:halt"]).toBeUndefined();
   });
 
   it("try every waiting one never presses Submit again where it was pressed before", async () => {

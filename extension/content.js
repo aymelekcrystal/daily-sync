@@ -483,6 +483,8 @@
     // what is left, for whoever checks the page: the question, its kind, and whether an answer exists but did not go
     // in (never the answer itself)
     try { document.documentElement.setAttribute("data-ds-left", JSON.stringify(empty.map((f) => ({ l: f.label.slice(0, 60), t: kindOf(f), known: known(f) })))); } catch { /* page forbids it */ }
+    // and the boxes that hold something else than her answer (the same look that stops an automatic send)
+    try { document.documentElement.setAttribute("data-ds-wrong", JSON.stringify(wrongBoxes())); } catch { /* page forbids it */ }
     const left = empty.length ? `<div style="margin-top:6px"><b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + esc(f.label)).join("<br>")}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
     panel((done == null ? "" : `Filled ${done} of ${fields.length}.`) + left);
     return empty;
@@ -671,6 +673,42 @@
   }
 
   // Gönder: everything required is filled -> press the page's Submit (only once per job and tab)
+  // The last look before an automatic press: a box for which an answer exists must hold that answer. One that holds
+  // something else is a fault of this code or of the page; then nothing is sent, and automatic sending stops itself
+  // everywhere until the fault is looked at (her worry, 2026-12-25: a round must not send dozens of wrong answers).
+  function wrongBoxes() {
+    const flat = (t) => norm(String(t)).replace(/[^a-z0-9]+/g, "");
+    const bad = [];
+    const fields = self.__dsRead();
+    state.fields = fields;
+    for (const f of fields) {
+      if (f.type === "file" || SECRET.test(f.label) || (f.type === "checkbox" && !f.optionKeys)) continue;
+      let want;
+      try { want = answerFor(f); } catch { continue; }
+      if (want == null || want === "") continue;
+      want = String(want);
+      const has = valueOf(f);
+      if (!has) continue; // an empty box is the other check's business
+      let ok;
+      if (f.optionKeys || f.options || f.combobox || f.type === "select" || f.type === "radio") {
+        const all = (f.options || (f.optionKeys ? Object.keys(f.optionKeys) : [])).map((t) => ({ t }));
+        const wants = f.optionKeys && f.type !== "radio" ? [want, ...want.split(/\s*,\s*/)] : [want];
+        const fits = (h) => wants.some((w) => { const p = all.length ? pick(all, w) : pick([{ t: h }], w) || pickPlace([{ t: h }], w); return !!p && norm(p.t) === norm(h); }) || wants.some((w) => flat(w) === flat(h));
+        ok = (f.optionKeys && f.type !== "radio" ? has.split(/\s*,\s+(?=\S)/) : [has]).every((h) => fits(h) || (f.optionKeys && Object.keys(f.optionKeys).some((k) => norm(k) === norm(has)) && fits(has)));
+        if (!ok && f.combobox && !all.length) ok = !!pickPlace([{ t: has }], want) || flat(has).startsWith(flat(want.split(",")[0]));
+      } else {
+        const w = flat(want), h = flat(has);
+        const digits = (t) => String(t).replace(/\D/g, "");
+        ok = w === h || h.includes(w) || w.includes(h) || (digits(want).length >= 7 && digits(has).endsWith(digits(want).slice(-10))) || h.startsWith(flat(want.split(",")[0]));
+      }
+      if (!ok) bad.push({ l: f.label.slice(0, 60), has: has.slice(0, 40) });
+    }
+    return bad;
+  }
+  async function stopAll(why) {
+    await send({ type: "store:set", key: "halt", value: { id: state.job && state.job.id, why, at: new Date().toISOString() } });
+  }
+
   async function autoSubmit(empty) {
     state.autoSend = false;
     // once per job in this Chrome (every Slack click opens a new tab, so a tab-only flag is not enough)
@@ -698,6 +736,18 @@
     if (again.length) return autoSubmit(again);
     const btn = submitButton();
     if (!btn) { panel("Everything is filled, but I could not find the Submit button. Press it yourself."); autoDone(false, "Submit button not found"); return; }
+    if (isAuto()) {
+      const stop = await send({ type: "store:get", key: "halt" });
+      if (stop.ok && stop.data) { panel("Automatic sending is stopped until a fault is looked at. I did not press Submit."); autoDone(false, "automatic sending is stopped: " + String(stop.data.why || "").slice(0, 120)); return; }
+      const bad = wrongBoxes();
+      if (bad.length) {
+        const text = `${bad.length} box(es) hold something else than her answer: ${bad.slice(0, 5).map((x) => `${x.l} = "${x.has}"`).join("; ")}`;
+        await stopAll(text);
+        panel(`<b>Not sent.</b> ${esc(text)}. Automatic sending has stopped itself.`);
+        autoDone(false, "stopped before Submit: " + text);
+        return;
+      }
+    }
     // only one page of a posting may press: the background checks and sets the flag in one step (two pages that both
     // read "not pressed yet" a moment apart pressed twice). An older background without it: read again, then set.
     const c = await send({ type: "claim", id: state.job.id });
@@ -707,7 +757,12 @@
       granted = !(now.ok && now.data);
       if (granted) await send({ type: "store:set", key: flag, value: new Date().toISOString() });
     }
-    if (!granted) { panel("Submit was already pressed for this job in another page. I did not press it again."); autoDone(false, "Submit was already pressed once for this job"); return; }
+    if (!granted) {
+      // two pages of one posting both got as far as the press: the second one is refused here, and that it happened
+      // at all is a fault to look at before anything else is sent
+      if (isAuto()) await stopAll("a second page tried to press Submit for " + state.job.id);
+      panel("Submit was already pressed for this job in another page. I did not press it again."); autoDone(false, "Submit was already pressed once for this job"); return;
+    }
     panel("Everything is filled. <b>Sending...</b>");
     state.beforeText = document.body.innerText || "";
     if (isAuto()) await send({ type: "auto:clicked" }); // before the click: a page that leaves at once would drop it
