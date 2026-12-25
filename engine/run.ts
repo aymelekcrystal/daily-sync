@@ -37,7 +37,12 @@ const dryRun = args.includes("--dry-run");
 const step = args.find((a) => !a.startsWith("--")) ?? "help";
 
 /** Commit + push the state; after merging another workflow's push, the extension queue is rebuilt from the jobs. */
-const statePersist = (cfg: Config, store: JobStore) => gitPersist(cfg.root, () => writeQueue(cfg, store));
+// queue.json is what her browser sends from: it is rewritten before every push, so a posting that was just approved,
+// is being sent or was sent by the cloud is never still offered there as "waiting"
+const statePersist = (cfg: Config, store: JobStore) => {
+  const push = gitPersist(cfg.root, () => writeQueue(cfg, store));
+  return (message: string) => { try { writeQueue(cfg, store); } catch { /* the push itself still goes */ } return push(message); };
+};
 
 const gmailCreds = () =>
   process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD ? { user: process.env.GMAIL_USER.trim(), pass: process.env.GMAIL_APP_PASSWORD.replace(/\s+/g, "") } : undefined;

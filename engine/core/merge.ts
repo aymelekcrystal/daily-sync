@@ -38,6 +38,9 @@ export function mergeState(path: string, upstream: string, ours: string): string
     const st = (v: unknown) => (v as { state?: string })?.state;
     if (st(a) === "submitted" && st(b) !== "submitted") return out(a);
     if (st(b) === "submitted") return ours;
+    // nor "maybe sent", "being sent" or her own skip: the side further along wins before history length counts
+    const rank = (v: unknown) => ["unsure", "submitting"].indexOf(st(v) ?? "") >= 0 ? 2 : st(v) === "skipped" ? 1 : 0;
+    if (rank(a) !== rank(b)) return rank(a) > rank(b) ? out(a) : ours;
     return hist(a) > hist(b) ? out(a) : ours;
   }
   return ours;

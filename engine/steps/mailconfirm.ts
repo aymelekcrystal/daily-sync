@@ -20,7 +20,10 @@ const company = (s: string) => plain(s).replace(/ (inc|llc|ltd|corp|corporation|
  */
 export function confirmedBy(m: Pick<Mail, "from" | "subject" | "text">, pressed: Waiting[], all: Waiting[] = pressed, sentOrPressed: Waiting[] = all): string | null {
   const text = plain(`${m.from} ${m.subject} ${m.text.slice(0, 2000)}`);
-  const of = (list: Waiting[]) => list.filter((w) => { const c = company(w.company); return c.trim().length >= 4 && text.includes(c); });
+  // a name of one word ("System", "Quince") is also an everyday word of such mails ("our applicant tracking system"):
+  // it counts only in the sender or the subject, a longer name anywhere
+  const head = plain(`${m.from} ${m.subject}`);
+  const of = (list: Waiting[]) => list.filter((w) => { const c = company(w.company); return c.trim().length >= 4 && (c.trim().includes(" ") ? text : head).includes(c); });
   const same = of(pressed);
   if (!same.length) return null;
   const plus = (list: Waiting[]) => of([...list, ...pressed.filter((p) => !list.some((a) => a.id === p.id))]);

@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pressedIds } from "./mailconfirm.js";
 import { parseDocument } from "yaml";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
@@ -119,7 +120,10 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
       out.skipped++;
     } else if (d === "approved") {
       const rj = reviewJob(rec);
-      if (rj.manual) {
+      if (pressedIds(join(cfg.profileDir, "state")).has(rec.id)) {
+        // Submit was already pressed for it in her browser (no confirmation seen): the cloud never presses a second time
+        store.move(rec, "manual", "Submit was already pressed in your browser: check your email for a confirmation");
+      } else if (rj.manual) {
         store.move(rec, "manual", rj.manual);
       } else if (readyToSubmit(rj, new Map())) {
         store.move(rec, "approved");

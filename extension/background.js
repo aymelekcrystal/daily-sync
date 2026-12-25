@@ -54,19 +54,23 @@ async function file(path) {
 
 // A confirmed send whose write to GitHub fails (network, conflict) is kept here and written at the next tick: the
 // application went out, so its record must not depend on one request.
+// One at a time, and what was written is taken out one by one: a send queued while a flush was running was
+// overwritten by the flush's own list and lost (review 2026-12-25).
+let outLock = Promise.resolve();
+const outLocked = (fn) => (outLock = outLock.then(fn, fn));
+const outKey = (m) => `${m.job}|${m.submittedAt}`;
 async function outboxFlush() {
   const { outbox = [] } = await chrome.storage.local.get("outbox");
-  if (!outbox.length) return;
-  const left = [];
-  for (const m of outbox) { try { await inbox(m); } catch { left.push(m); } }
-  await chrome.storage.local.set({ outbox: left });
+  for (const m of outbox) {
+    let ok = false;
+    try { await inbox(m); ok = true; } catch { /* stays for the next tick */ }
+    if (ok) await outLocked(async () => { const cur = (await chrome.storage.local.get("outbox")).outbox || []; await chrome.storage.local.set({ outbox: cur.filter((x) => outKey(x) !== outKey(m)) }); });
+  }
 }
 async function inboxSafe(msg) {
   try { return await inbox(msg); } catch (e) {
     if (!msg || !msg.sent) throw e;
-    const { outbox = [] } = await chrome.storage.local.get("outbox");
-    outbox.push(msg);
-    await chrome.storage.local.set({ outbox: outbox.slice(-50) });
+    await outLocked(async () => { const { outbox = [] } = await chrome.storage.local.get("outbox"); outbox.push(msg); await chrome.storage.local.set({ outbox: outbox.slice(-200) }); });
     return "queued";
   }
 }
@@ -211,7 +215,8 @@ async function halted(sid) {
   const h = (await chrome.storage.local.get("u:halt"))["u:halt"];
   if (!h) return false;
   if (h.sid === undefined) { h.sid = sid; await chrome.storage.local.set({ "u:halt": h }); await autoNote(h.id || "stop", "automatic sending stopped itself: " + String(h.why || "").slice(0, 300)).catch(() => {}); }
-  if (h.sid !== sid) { await chrome.storage.local.remove("u:halt"); return false; }
+  // lifted only by a new round id that is really there: a missing or unreadable sweep.json lifts nothing
+  if (sid && h.sid !== sid) { await chrome.storage.local.remove("u:halt"); return false; }
   try { await chrome.action.setBadgeBackgroundColor({ color: "#b00020" }); await chrome.action.setBadgeText({ text: "!" }); } catch { /* no badge */ }
   return true;
 }
@@ -227,8 +232,15 @@ async function needsSet(id, entry) {
 
 // one at a time through the lock: two ticks side by side would open the same posting twice
 const autoTick = () => locked(autoTickNow);
+async function fillsPrune() {
+  const all = await chrome.storage.local.get(null);
+  const rows = Object.entries(all).filter(([k]) => k.startsWith("u:fill:")).sort((a, b) => String(b[1] && b[1].at).localeCompare(String(a[1] && a[1].at)));
+  const old = rows.slice(300).map(([k]) => k);
+  for (const k of old) await chrome.storage.local.remove(k);
+}
 async function autoTickNow() {
   await outboxFlush().catch(() => {});
+  if (Math.random() < 0.02) await fillsPrune().catch(() => {});
   const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
   for (const [tabId, cur] of Object.entries(autoTabs)) {
     // the window is gone (she closed it, or Chrome was restarted): its place is free and the try is written down
@@ -252,7 +264,9 @@ async function autoTickNow() {
   if (await halted(sid)) return;
   // her checkbox, or switched on from the helper's settings (queue.json autoOn); a round in sweep.json runs without
   // either, so that sending can be held off (autoOn false) and still be tried in small steps
-  const standing = !!auto || !!q.autoOn;
+  // while a round is named in sweep.json only that round sends: its ids, limit and probe would otherwise be undone by
+  // the standing sender one tick later
+  const standing = (!!auto || !!q.autoOn) && !sid;
   if (!standing && !sid) return;
   for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
   let { sweep = { id: "", done: {} } } = await chrome.storage.local.get("sweep");
@@ -260,7 +274,7 @@ async function autoTickNow() {
   const busy = new Set(Object.values(autoTabs).map((t) => t.host));
   for (const job of q.jobs || []) {
     if (Object.keys(autoTabs).length >= AUTO_MAX) break;
-    if (!job.go) continue;
+    if (!job.go || job.pressed) continue; // pressed: the records show a press for it, here or in another Chrome
     const inSweep = !!sid && !sweep.done[job.id] && (!sw.ids || sw.ids.includes(job.id));
     if (!(standing && job.auto && !autoTried[job.id]) && !inSweep) continue;
     const send = !(inSweep && sw.probe) && (!!job.auto || !!job.full || !!job.chrome); // chrome: left to her only because the cloud could not get in
@@ -302,6 +316,8 @@ async function autoReportNow(msg, sender) {
   const cur = sender.tab && autoTabs[sender.tab.id];
   if (!cur) return;
   if (msg.type === "auto:clicked") { autoTabs[sender.tab.id] = { ...cur, clicked: true, at: Date.now() }; await chrome.storage.local.set({ autoTabs }); return; }
+  // after the press only "sent" is a result: a page that follows it and shows no form says nothing about the send
+  if (cur.clicked && !msg.sent) return;
   delete autoTabs[sender.tab.id];
   await chrome.storage.local.set({ autoTabs });
   const text = msg.sent ? "sent" : `not sent: ${String(msg.why || "").slice(0, 300)}`;
@@ -321,7 +337,17 @@ async function autoLogUpload() {
   await gh(`contents/profile/state/autolog/${new Date().toISOString().replace(/[:.]/g, "-")}-log.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "extension: automatic sending log", content, branch: "main" }) });
 }
 chrome.runtime.onInstalled.addListener(() => { autoLogUpload().catch(() => {}); ensure().catch(() => {}); chrome.alarms.create("update", { periodInMinutes: 30 }); chrome.alarms.create("auto", { periodInMinutes: 1 }); });
-chrome.runtime.onStartup.addListener(() => { ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 1 }); });
+async function startupClear() {
+  const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
+  for (const cur of Object.values(autoTabs)) {
+    const text = cur.clicked ? "Submit pressed, no confirmation seen: Chrome was closed" : "Chrome was closed before a result";
+    await autoNote(cur.id, text).catch(() => {});
+    await needsSet(cur.id, { company: cur.company, title: cur.title, go: cur.go, why: text, at: new Date().toISOString() }).catch(() => {});
+  }
+  await chrome.storage.local.set({ autoTabs: {}, leftTabs: {} });
+}
+// after a restart Chrome numbers its tabs anew: an entry kept from before would point at one of her own tabs
+chrome.runtime.onStartup.addListener(() => { locked(startupClear).catch(() => {}); ensure().catch(() => {}); chrome.alarms.create("auto", { periodInMinutes: 1 }); });
 chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === "update") { diskNewer(); ensure().catch(() => {}); }
   if (a.name === "auto") autoTick().catch(() => {});
@@ -361,7 +387,7 @@ async function handle(msg, sender) {
     if (!p) return { ok: true, data: null };
     // only the first two pages after the press, within 5 minutes: a later page that lists old applications is not it
     if (Date.now() - p.at > 5 * 60 * 1000 || p.hops >= 2) { await chrome.storage.session.remove(k); return { ok: true, data: null }; }
-    await chrome.storage.session.set({ [k]: { ...p, hops: p.hops + 1 } });
+    if (!sender.frameId) await chrome.storage.session.set({ [k]: { ...p, hops: p.hops + 1 } }); // frames of one page are one page
     return { ok: true, data: p };
   }
   if (msg.type === "fill-tab") { await fillTab(msg.tabId); return { ok: true }; }

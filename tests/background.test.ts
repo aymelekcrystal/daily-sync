@@ -111,6 +111,31 @@ describe("automatic sending: several at once", () => {
     expect(next.mem.local["u:halt"]).toBeUndefined();
   });
 
+  it("review 2026-12-25: a pressed posting is never opened, a round holds the standing sender, a lost sweep.json lifts no stop", async () => {
+    const pressed = load([{ ...j("a1", "jobs.ashbyhq.com"), pressed: true }, j("w1", "apply.workable.com")]);
+    await pressed.t.autoTick();
+    expect(pressed.opened.map((o) => /ds=(\w+)/.exec(o.url)![1])).toEqual(["w1"]);
+    const round = load([j("a1", "jobs.ashbyhq.com"), j("w1", "apply.workable.com")], { id: "s1", ids: ["a1"], probe: true });
+    await round.t.autoTick();
+    await round.t.autoReport({ type: "auto:done", sent: false, why: "x" }, { tab: { id: 1 } });
+    await round.t.autoTick();
+    expect(round.opened.map((o) => o.url.replace(/^.*ds=/, ""))).toEqual(["a1&auto=1&probe=1"]);
+    const stop = load([j("a1", "jobs.ashbyhq.com")], "");
+    stop.mem.local["u:halt"] = { id: "x", why: "w", at: "t", sid: "s1" };
+    await stop.t.autoTick();
+    expect(stop.opened).toHaveLength(0);
+    expect(stop.mem.local["u:halt"]).toBeTruthy();
+  });
+
+  it("review 2026-12-25: after the press a 'not sent' from the following page is no result", async () => {
+    const { t, closed, mem } = load([j("a1", "jobs.ashbyhq.com")]);
+    await t.autoTick();
+    await t.autoReport({ type: "auto:clicked" }, { tab: { id: 1 } });
+    await t.autoReport({ type: "auto:done", sent: false, why: "the form did not open on this page" }, { tab: { id: 1 } });
+    expect(closed).toEqual([]);
+    expect(Object.keys(mem.local.autoTabs as object)).toEqual(["1"]);
+  });
+
   it("try every waiting one never presses Submit again where it was pressed before", async () => {
     const { t, opened, mem } = load([{ ...j("a1", "jobs.ashbyhq.com", false), full: true }], "round-1");
     mem.local["u:sent:a1"] = "2026-12-24T21:00:00Z";
