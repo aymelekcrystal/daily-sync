@@ -8,7 +8,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
 
   // engine/forms/salary.ts
   var NUM = String.raw`\$\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([kK])?`;
-  var RANGE = new RegExp(`${NUM}\\s*(?:-|\u2013|\u2014|to)\\s*${NUM}(?:\\s*(?:/|per)\\s*(hour|hr|year|yr|annum))?`, "i");
+  var RANGE = new RegExp(`${NUM}\\s*(?:-|\u2013|\u2014|to)\\s*${NUM}(?:\\s*(?:/|per|a)\\s*(hour|hr|year|yr|annum|month|mo))?`, "i");
   function toNum(n3, k) {
     const v = parseFloat(n3.replace(/,/g, ""));
     return k ? v * 1e3 : v;
@@ -17,9 +17,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     if (!text) return null;
     const m = RANGE.exec(text);
     if (!m) return null;
-    const min = toNum(m[1], m[2]), max = toNum(m[3], m[4] ?? m[2]);
+    let min = toNum(m[1], m[2] ?? (m[4] && parseFloat(m[1].replace(/,/g, "")) < 1e3 ? m[4] : void 0)), max = toNum(m[3], m[4] ?? m[2]);
     if (!(min > 0) || max < min) return null;
     const unitWord = (m[5] ?? "").toLowerCase();
+    if (/^mo/.test(unitWord)) [min, max] = [min * 12, max * 12];
     const unit = /hour|hr/.test(unitWord) || max < 1e3 ? "hour" : "year";
     return { min, max, unit };
   }
@@ -34,7 +35,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   var AI = String.raw`(ai|a i|artificial intelligence|chat ?gpt|gpt|llms?|large language models?|generative ai|gen ai|genai)`;
   var APP = String.raw`(applications?|resumes?|cvs?|cover letters?|this form|submissions?|(your|these|the|my) (answers|responses))`;
   var AUTOMATION = [
-    /\b(automated applicant|ai agent|bot|automated (tool|tools|system|software|service)(?! (tests?|testing|test suites?|qa|checks?)\b)|auto ?apply|autofill(ed)? (tool|service)|robot)\b/,
+    /\b(automated applicant|automated (tool|tools|system|software|service)(?! (tests?|testing|test suites?|qa|checks?)\b)|auto ?apply|autofill(ed)? (tool|service)|robot)\b/,
     new RegExp(String.raw`\b${AI}\b.*\b${APP}\b`),
     new RegExp(String.raw`\b${APP}\b.*\b${AI}\b`),
     /\b(written|completed|filled( out)?|generated|prepared|submitted|assisted) (by|with|using) (an? )?(ai|human|person|tool|bot|chat ?gpt|software)\b/,
@@ -43,11 +44,14 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     /\b(automated scripts?|spoofing)\b/,
     /\b(confirm|prove|verify) (that )?you are (a )?(real )?(human|person)\b/
   ];
+  var AGENT = /\b(ai agent|bot|robot)\b/;
+  var WORK_WITH = /\b(worked|work|built|build|develop\w*|test\w*|platforms?|frameworks?|experience|responsibilit\w*|projects?|products?|automation|evaluat\w*)\b/;
   function asksAboutAutomation(label) {
-    const k = norm(label);
+    const k = norm(label).replace(/\b(ai|a i|llm|gen ai|genai|generative ai) (powered|based|driven|enabled|native|backed|first) (applications?|apps?|products?|systems?|features?)\b/g, "ai products");
+    if (AGENT.test(k) && !WORK_WITH.test(k)) return true;
     return AUTOMATION.some((re) => re.test(k));
   }
-  var NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition/i;
+  var NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition|https?|\blinks?\b|\bstart\b|\bavailab\w*|notice period|\b(with|for|at|by|join) us\b|\bour (company|team|organization)\b|\b(applied|worked|been employed|interviewed) (for|at|with|by|here)\b|\bbefore\b/i;
   function neverLearn(label) {
     return NEVER.test(label) || asksAboutAutomation(label);
   }
@@ -124,8 +128,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   }
   var LANGS = ["english", "turkish", "spanish", "french", "german", "portuguese", "italian", "russian", "ukrainian", "polish", "dutch", "arabic", "hindi", "chinese", "mandarin", "cantonese", "japanese", "korean", "vietnamese", "hebrew", "greek"];
   var HOME = /\b(raleigh|durham|cary|chapel hill|research triangle|triangle area|north carolina|nc)\b/;
-  var ABROAD = /\b(london|uk|united kingdom|england|toronto|vancouver|montreal|canada|dublin|ireland|berlin|munich|germany|amsterdam|netherlands|paris|france|madrid|spain|lisbon|warsaw|poland|bangalore|bengaluru|hyderabad|pune|india|singapore|sydney|melbourne|australia|tel aviv|israel|mexico city|sao paulo|tokyo|manila|krakow)\b/;
-  var PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in|area)\b/;
+  var ABROAD = /\b(china|mainland|russia|beijing|shanghai|moscow|london|uk|united kingdom|england|toronto|vancouver|montreal|canada|dublin|ireland|berlin|munich|germany|amsterdam|netherlands|paris|france|madrid|spain|lisbon|warsaw|poland|bangalore|bengaluru|hyderabad|pune|india|singapore|sydney|melbourne|australia|tel aviv|israel|mexico city|sao paulo|tokyo|manila|krakow)\b/;
+  var PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in)\b|\b(?!(your|my|the|this|that|an?|any|of|focus|expertise|technical|functional|subject|key|following|problem|same|each|every|one|which|what)\b)\w+ area\b/;
   var DID = [
     [/\b(design\w*|build\w*|built|implement\w*|architect\w*|lead\w*|maintain\w*)\b.*\b(test )?automation frameworks?\b|\bautomated test frameworks?\b|\btest automation frameworks?\b/, "frameworks"],
     [/\btest strateg\w*\b/, "strategy"],
@@ -162,7 +166,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // SMS before consent boxes
     [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => f.sms === void 0 ? void 0 : yn(q, f.sms)],
     [/\bhow did you (first |initially )?(hear|learn|find out|find)\b|\bwhere did you (first )?(hear|find|learn|see)\b|^(job |referral )?source$|^how did you hear/, (q, f) => {
-      if (!f.heardFrom) return void 0;
+      if (!f.heardFrom || /\b(cause|bug|issue|problem|root|defect|flaky|error|failure)\b/.test(n(q.label))) return void 0;
       const want = {
         LinkedIn: [/^linked ?in$/, /\blinked ?in\b/],
         "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /^(our |company )?web ?site$/],
@@ -193,7 +197,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // non-compete and other agreements that restrict her
     [
       /\bnon ?compet\w*|\brestrictive covenants?\b|\bnon ?solicit\w*|\bpost employment restrictions\b|\b(agreements?|obligations?|commitments?|covenants?)\b.*\b(restrict|imped|interfer|preclud|limit|prohibit)\w*|\bbound by any agreements?\b/,
-      (q, f) => f.nonCompete === void 0 ? void 0 : yn(q, f.nonCompete)
+      // a question that also names confidentiality / NDA agreements: she may have one, so it is hers to answer
+      (q, f) => f.nonCompete === void 0 || /\b(confidentiality|non ?disclosure|nda|proprietary information)\b/.test(n(q.label)) ? void 0 : yn(q, f.nonCompete)
     ],
     // worked for this company before
     [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
@@ -202,6 +207,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
       const aboutThem = co && new RegExp(`\\b${co}\\b`).test(k) || initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
       if (!aboutThem || /\bhave you (ever )?(previously )?(applied|interviewed)\b|\breferr|\brelat(ed|ive)|\bfamily\b/.test(k)) return void 0;
+      if (q.type === "textarea" || /\bworked with\b/.test(k) && !/\bworked with us\b/.test(k)) return void 0;
       if (f.otherEmployers === void 0) return void 0;
       const mine = [...f.resumeEmployers ?? [], ...f.otherEmployers].map((e) => n(e));
       if (mine.some((e) => e && (n(c.job.company).includes(e) || e.includes(n(c.job.company))))) return void 0;
@@ -219,20 +225,22 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
         return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
       return yn(q, false);
     }],
-    [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => f.militaryOrGov5y === void 0 ? void 0 : yn(q, f.militaryOrGov5y)],
+    [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => f.militaryOrGov5y === void 0 || /\b(spouse|family member|dependent|support\w*|missions?|allied)\b/.test(n(q.label)) ? void 0 : yn(q, f.militaryOrGov5y)],
     [/\binterview\b.*\brecord\w*|\brecord\w*\b.*\binterview\b/, (q, f) => f.interviewRecording === void 0 ? void 0 : yn(q, f.interviewRecording)],
     // relocation assistance (the relocation rule in answers.ts leaves these out)
     [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) => tri(q, f.relocationAssistance) ?? (f.prefersRelocationHelp && /\b(need|require)\b/.test(n(q.label)) ? yn(q, false) : void 0)],
     [/\btravel\b/, (q, f) => {
       if (f.travelPercent === void 0 || q.options?.some((o) => /%/.test(o))) return void 0;
+      if (!q.options?.length && q.type !== "checkbox" && (/%|\bpercent\w*\b|\bhow much\b/.test(q.label.toLowerCase()) && !/(\d{1,3})\s*%/.test(q.label))) return { kind: "value", value: `Up to ${f.travelPercent}%`, source: "facts" };
+      if (q.type === "textarea") return void 0;
       const p = /(\d{1,3})\s*%/.exec(q.label);
       return yn(q, f.travelPercent > 0 && (!p || Number(p[1]) <= f.travelPercent));
     }],
     // employment type
-    [/\bw ?2\b/, (q, f) => f.employment ? yn(q, f.employment.some((e) => e === "fulltime" || e === "contract-w2")) : void 0],
-    [/\bc2c\b|\bcorp to corp\b/, (q, f) => f.employment ? yn(q, f.employment.includes("c2c")) : void 0],
+    [/^(?!.*\b(1099|c2c|corp to corp)\b)(?=.*\bw ?2\b)/, (q, f) => q.type === "textarea" ? void 0 : f.employment ? yn(q, f.employment.some((e) => e === "fulltime" || e === "contract-w2")) : void 0],
+    [/\bc2c\b|\bcorp to corp\b/, (q, f) => q.type === "textarea" || /\brate\b/.test(n(q.label)) ? void 0 : f.employment ? yn(q, f.employment.includes("c2c")) : void 0],
     [/\b1099\b|\bindependent contractor\b|\bindividual contractor\b/, (q, f) => {
-      if (!f.employment) return void 0;
+      if (!f.employment || q.type === "textarea" || /\brate\b/.test(n(q.label)) && !q.options?.length) return void 0;
       if (q.options?.length) return val(q, "Individual contractor", [/\bindividual\b/, /\bindependent\b/, /\bmyself\b/]);
       return yn(q, f.employment.includes("1099"));
     }],
@@ -264,12 +272,12 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     }],
     [/\b(what|which) ai (tools?|development tools?|assistants?)\b|\bai tools? (do|have) you (use|used)\b/, (q, f) => f.aiTools && !/\bhow do you validate\b|\bhave you also\b|\band (what|how|why)\b|\bexample/.test(n(q.label)) ? { kind: "value", value: f.aiTools, source: "facts" } : void 0],
     // education
-    [/^(highest )?(degree|level of education|education level|highest qualification( held)?|degree obtained( in progress)?|highest degree( earned| obtained)?)$/, (q, f) => {
+    [/^(highest )?(degree|level of education|education level|highest qualification( held)?|degree obtained( in progress)?|highest degree( earned| obtained)?)$|^highest (level of )?education( achieved| completed| level)?$|^(what is|what s) (the |your )?highest (level of )?(education|degree)( (level|you have))?( (completed|obtained|achieved|earned))?$/, (q, f) => {
       const d = f.degree;
       if (!d?.level) return void 0;
       if (!q.options?.length) return { kind: "value", value: d.level, source: "facts" };
       const bachelor = /bachelor/i.test(d.level);
-      const want = bachelor ? [/^bachelor s( degree)?$/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
+      const want = bachelor ? [/^bachelor s( degree)?$/, /^bachelor s\b/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
       const o = chooseOption(q.options, want);
       return o ? { kind: "value", value: o, source: "facts" } : void 0;
     }],
@@ -288,7 +296,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // years per skill (options are year bands)
     [/./, (q, f) => years(q, f)],
     // her industries, team lead, accessibility, mobile: only plain "do you have / have you" yes-no questions
-    [/^(do you have|have you|are you)\b.*\b(fintech|finance|financial|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
+    [/^(do you have|have you|are you)\b(?!.*\b(tax|accounting|calculations?|spreadsheets?|excel|regulations?|reconciliation)\b).*\b(fintech|finance|financial (services|industry|sector|institutions?|products?)|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
       if (!f.industries || q.type === "text" || q.type === "textarea") return void 0;
       const k = n(q.label);
       const has = (re) => f.industries.some((i) => re.test(i));
@@ -431,9 +439,9 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       return yn(q, v === "yes");
     }],
     // "information is true" / privacy / terms consent boxes
-    [/\b(certif\w*|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
+    [/\b((i |hereby |you )certify|certify that|certifying|certification of|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
       if (!f.attest || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (job |)(opportunities|openings|roles|positions|vacancies)|retain\w*|retention|for up to \d+ (months|years)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return void 0;
-      if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return void 0;
+      if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\b(whether (or not )?you|(any|your|of|have|has|prior|previous) experience|you (currently )?(reside|live)|residing|located in|outside (of )?(the|mainland))\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return void 0;
       if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
       if (q.options?.length) {
         const o = chooseOption(q.options, [/^(yes|i agree|agree|i confirm|confirm|acknowledge|i acknowledge|accept|i accept|i certify)\b/]);
@@ -553,23 +561,26 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^(what is your )?current (location|city (and )?state)$/, (q, c) => q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" }],
     [/^are you (currently )?(located|based) in the (us|u s|usa|united states)$/, (q) => yesNo(q, true, "profile")],
     // the employer she named herself once (saved answer "current or most recent employer")
-    [/^(current )?(company|employer)( name)?$|^current (company|employer)$/, (_q, c) => {
+    [/^(current )?(company|employer)( name)?$|^current (company|employer)( name)?$|^current or most recent (company|employer)$|\bname of your current (company|employer)\b/, (_q, c) => {
       const v = c.answers.learned["current or most recent employer"];
       return v ? { kind: "value", value: v, source: "learned" } : NEXT;
     }],
     [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" }],
     [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
-    [/^phone country( code)?$|^country code$/, (q) => !q.options?.length ? { kind: "value", value: "+1", source: "profile" } : choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
+    [/^(phone|mobile)( number)? country( code)?$|^country (calling )?code$|^select country calling code\b/, (q) => !q.options?.length ? { kind: "value", value: "+1", source: "profile" } : choice(q, "United States (+1)", [/^united states\b.*\b1$|^1 united states$/, /^1 us\b/, /^(us|usa)\b.*\b1$/, /^1$/, /^united states( of america)?$/, /^us$/], "profile")],
     [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
     // a whole address asked in one box ("current address including street, city, state, ZIP and country")
     [/^(current )?location\b.*\b(city|state|zip( code)?)\b/, (q, c) => q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" }],
     [/\baddress\b.*\b(street|city)\b.*\b(zip|postal)\b/, (q, c) => c.profile.person.street && c.profile.person.zip && !q.options?.length ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT],
     [/^(?!.*\b(street|city|including|service|government|usps|mail)\b)(\S+ ){0,5}\S*\b(zip|postal|zipcode|postcode)\b(\S* ?){0,5}$/, (q, c) => c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" }],
-    [/\b(address (line )?2|apartment|apt|suite|unit)\b/, () => ({ kind: "skip", reason: "no second address line" })],
+    // a whole mailing address in one box: street, city, state and zip
+    [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => q.options?.length ? NEXT : c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT],
+    [/^(?!.*\b(tests?|testing|suites?)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
     [/\b(street|address line|mailing address)\b/, (q, c) => c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" }],
     // links (her rule: LinkedIn only when required; no GitHub/portfolio)
     [/\blinkedin\b/, (q, c) => q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" }],
-    [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" }],
+    // a link box (not "have you used GitHub Actions?")
+    [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => q.options?.length || q.type === "checkbox" || q.type === "radio" || /\bgithub actions\b/.test(n2(q.label)) ? NEXT : q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" }],
     // fixed answers
     [/\b(current|previous|last) (salary|compensation|pay)\b/, () => ({ kind: "ask", reason: "current salary" })],
     // the unit of her pay, not an amount ("Desired Salary Type": Hourly / Yearly)
@@ -591,7 +602,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/\brestrictions?\b.*\b(right|authori[sz]ation|eligib\w*|ability) to work\b|\bwork (authori[sz]ation )?restrictions?\b/, (q, c) => yesNo(q, !c.answers.workAuthorization.authorized, "fixed")],
     [/\b(require|need)\b.*\b(sponsor|visa|immigration (support|assistance|help))|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
     // a status asked in a text box ("Visa Status (H-1/GC/Citizen)"): her status, not "Yes"
-    [/^(current |your )?(visa|immigration|citizenship|work authori[sz]ation|residency) status\b(?!.*\b(require|need|sponsor\w*|expire\w*|expiration)\b)/, (q) => q.options?.length ? NEXT : { kind: "value", value: "US Citizen", source: "profile" }],
+    [/^(?!.*\b(require|need|sponsor\w*|expire\w*|expiration)\b).*\b(visa|immigration|citizenship|work authori[sz]ation|residency) status\b/, (q) => q.options?.length ? NEXT : { kind: "value", value: "US Citizen", source: "profile" }],
     // status pickers asked as a sentence ("What is your current immigration status in the United States? (Select ...)")
     [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => q.options?.length ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : NEXT],
     // export control questions: the option that says she is a US citizen; "would you meet the requirements" is yes
@@ -603,6 +614,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     }],
     [/\bdo you (currently )?(live|reside) in the (united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
     [/^(are you )?(a )?legal (resident|residence)\b.*\b(united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
+    // "is your country of citizenship or residence one of: North Korea, Syria, Iran, Cuba": no (US citizen in Raleigh)
+    [/\b(citizen\w*|national|resident|residency)\b.*\b(north korea|syria|iran|cuba|crimea|donetsk|luhansk|belarus)\b/, (q) => q.options?.length && !chooseOption(q.options, NO2) ? chooseOption(q.options, [/^none\b/, /\bnot applicable\b/]) ? choice(q, "None", [/^none\b/, /\bnot applicable\b/], "profile") : NEXT : yesNo(q, false, "profile")],
+    // "confirm that you reside and will work outside Mainland China and Russia": yes
+    [/\b(reside|located|live|based|work\w*)\b.*\boutside\b.*\b(china|russia|mainland)\b/, (q) => yesNo(q, true, "profile")],
     // "have you ever renounced / lost your US citizenship": no
     [/\b(renounc|revok|relinquish|forfeit)\w*\b.*\bcitizenship\b|\bcitizenship\b.*\b(renounc|revok|relinquish)\w*/, (q) => yesNo(q, false, "profile")],
     // citizen of another country, dual citizenship, "related to a citizen employee": not her plain US citizenship
@@ -617,7 +632,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
     [/^(are you|do you) (currently )?(located|based|living|live|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
     [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => relocation(q, c)],
-    [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b/, (q) => yesNo(q, true, "fixed")],
+    [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b|\b(18|eighteen) or (older|over|above)\b|\b18\+/, (q) => yesNo(q, true, "fixed")],
     // EEO (her own answers)
     [/^(?!.*\b(pronoun|identity|orientation)).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
     [/\bhispanic\b|\blatino\b/, (q, c) => c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo")],
@@ -669,6 +684,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const hourly = /\b(hourly|hrly|per hour|an hour)\b/.test(k);
     const yearly = /\b(yearly|annual\w*|per year)\b/.test(k);
     if (/\b(day rate|daily|per day)\b/.test(k)) return { kind: "ask", reason: "day rate" };
+    if (/\b(minimum|lowest|least)\b/.test(k) && !hourly && !/\bmonth/.test(k) && !q.options?.length) return { kind: "value", value: q.type === "number" ? String(s.rangeMin) : fmtMoney(s.rangeMin), source: "fixed" };
     if (hourly && yearly || /\binclude (whether|the unit)\b|\bper project\b|\bhourly monthly\b/.test(k)) {
       if (q.options?.length) return chooseOption(q.options, [/^year(ly)?$/, /^annual(ly)?$/]) ? choice(q, "Yearly", [/^year(ly)?$/, /^annual(ly)?$/], "fixed") : { kind: "ask", reason: "pay in more than one unit" };
       if (q.type === "number") return { kind: "value", value: String(s.single), source: "fixed" };
@@ -716,6 +732,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     }
     const grouped = /^(city|state|province|country|county|zip( code)?|postal code) - address( line)?( \d)?$/i.exec(q.label.trim());
     if (grouped) return answerFor({ ...q, label: grouped[1] }, c);
+    const under = /^(location|address|home address|current address|mailing address|residence) - (city|state|province|country|county|zip( code)?|postal code|street( address)?)$/i.exec(q.label.trim());
+    if (under) return answerFor({ ...q, label: under[2] }, c);
+    const hashed = /^(.*\S)\s+[0-9a-f]{8}$/.exec(q.label.trim());
+    if (hashed && /[a-z]/i.test(hashed[1])) return answerFor({ ...q, label: hashed[1] }, c);
     const key = questionKey(q.label);
     let ruled;
     for (const [re, f] of RULES) {
@@ -725,6 +745,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       ruled = a;
       break;
     }
+    if (ruled?.kind === "value" && q.type === "checkbox" && !/^(true|false)$/.test(String(ruled.value))) ruled = { kind: "ask", reason: "a tick box" };
     if (ruled?.kind === "value" && q.options?.length && q.type !== "checkbox") {
       const vals = Array.isArray(ruled.value) ? ruled.value : [ruled.value];
       if (!vals.every((v) => q.options.some((o) => n2(o) === n2(v)))) ruled = { kind: "ask", reason: `no option matches "${vals.join(", ")}"` };
@@ -740,8 +761,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     }
     const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
     if (learned !== void 0 && !neverLearn(q.label)) {
-      if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
-      const o = matchOption(q.options, learned);
+      if (!q.options?.length && (q.type !== "checkbox" || /^(true|false)$/.test(learned))) return { kind: "value", value: learned, source: "learned" };
+      const o = q.options?.length ? matchOption(q.options, learned) : null;
       if (o) return { kind: "value", value: o, source: "learned" };
     }
     if (ruled) return ruled;
