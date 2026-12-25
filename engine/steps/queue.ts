@@ -7,6 +7,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pressedIds } from "./mailconfirm.js";
 import { z } from "zod";
 import { addExamples, isDraftable } from "../forms/draft.js";
 import type { Config } from "../core/config.js";
@@ -81,6 +82,17 @@ export function writeQueue(cfg: Config, store: JobStore): number {
   // so a new posting never waits behind one that has been open for weeks
   const fresh = (r: JobRecord) => Date.parse(r.job.posted || r.job.first_seen || "") || 0;
   const order = (a: JobRecord, b: JobRecord) => Number(a.job.kind === "move") - Number(b.job.kind === "move") || fresh(b) - fresh(a);
+  // Submit was pressed for these (her browser's press notes, or a "sent" file not yet recorded): never offered for
+  // another press, in whichever Chrome reads this file
+  const stateDir = join(cfg.profileDir, "state");
+  const pressed = pressedIds(stateDir);
+  for (const sub of ["inbox", join("inbox", "answers")]) {
+    const d = join(stateDir, sub);
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d).filter((x) => x.endsWith(".json"))) {
+      try { const m = JSON.parse(readFileSync(join(d, f), "utf8")) as { job?: string; sent?: boolean }; if (m.sent && m.job) pressed.add(m.job); } catch { /* not ours */ }
+    }
+  }
   const jobs = store.inState("posted", "approved", "manual").sort(order).map((r) => ({
     id: r.id,
     state: r.state,
@@ -92,11 +104,12 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     cover: r.form?.coverPath,
     // the extension may send this one by itself (only when she switched that on): the form is complete without any
     // drafted text, nothing is left for her, and the resume passed its checks
-    auto: autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
+    pressed: pressed.has(r.id) || undefined,
+    auto: !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
     // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
-    full: autoBase(r, p.limits.autoMaxProblems),
+    full: !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
     // left to her only because the cloud could not get in: her Chrome may send it when every required box is filled
-    chrome: chromeOk(r, p.limits.autoMaxProblems),
+    chrome: !pressed.has(r.id) && chromeOk(r, p.limits.autoMaxProblems),
     // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
     manual: r.form?.manual,
     go: fixUrl(r.form?.url ?? r.job.url, r.id),
@@ -159,8 +172,12 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
     ...(existsSync(ans) ? readdirSync(ans).filter((x) => x.endsWith(".json")).map((x) => ({ f: x, path: join(ans, x) })) : []),
   ].sort((a, b) => a.f.localeCompare(b.f));
   for (const { f, path } of files) {
+    let bad = false;
     try {
-      const m = Inbox.parse(JSON.parse(readFileSync(path, "utf8")));
+      const raw = JSON.parse(readFileSync(path, "utf8")) as { answers?: unknown };
+      // one odd answer (a number, a missing label) must not cost the record of a send: such answers are dropped
+      if (Array.isArray(raw.answers)) raw.answers = raw.answers.filter((a) => a && typeof (a as { label?: unknown }).label === "string" && typeof (a as { value?: unknown }).value === "string");
+      const m = Inbox.parse(raw);
       const times: Record<string, number> = {};
       for (const a of m.answers) times[questionKey(a.label)] = (times[questionKey(a.label)] ?? 0) + 1;
       // written questions (her rewrite of a draft, or her own essay): kept as voice examples for future drafts
@@ -191,9 +208,11 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
       } else if (m.sent && !rec) log.warn("sent from a page that is not one of the prepared jobs: not in the ledger", { url: m.url.replace(/[?#].*$/, "").slice(0, 120) });
       n++;
     } catch (e) {
+      bad = true;
       log.warn("inbox file skipped", { file: f, error: (e as Error).message.slice(0, 100) });
     }
-    renameSync(path, join(done, f));
+    // a file that could not be read stays out of "done" (which is cleaned up): it can be looked at and handled again
+    if (bad) { mkdirSync(join(dir, "failed"), { recursive: true }); renameSync(path, join(dir, "failed", f)); } else renameSync(path, join(done, f));
   }
   if (n) {
     ledger.save();

@@ -24,6 +24,7 @@ const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
         else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
         else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
         else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
+        else if (msg.type === "claim") { const k = "sent:" + msg.id; const granted = !window.__store[k]; if (granted) window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted } }); }
         else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
       }, 5);
     } } };`;
@@ -309,6 +310,24 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     const w = await page.evaluate(() => ({ halt: (window as unknown as { __store: Record<string, { why: string }> }).__store.halt!.why, clicks: (window as unknown as { __clicks?: number }).__clicks || 0 }));
     expect(w.clicks).toBe(0);
     expect(w.halt).toContain("Gender");
+    await page.close();
+  }, 60000);
+
+  it("review 2026-12-25: a choice the page set by itself, with no answer of hers, is not sent", async () => {
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "x:6", company: "Acme", title: "QA", url: "https://example.com/p", auto: true, full: true, items: [
+      { n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Gender", answer: "Female" }, { n: 3, label: "Country", answer: "Canada" },
+      { n: 4, label: "Notice period", answer: "Immediately" }, { n: 6, label: "Degree", answer: "Bachelor" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.addInitScript(() => { try { sessionStorage.setItem("ds-auto", "1"); } catch { /* none */ } addEventListener("click", (e) => { if ((e.target as HTMLElement).matches?.("button[type=submit]")) { e.preventDefault(); (window as unknown as { __clicks: number }).__clicks = ((window as unknown as { __clicks?: number }).__clicks || 0) + 1; } }, true); });
+    await page.goto(page0.replace("form-basic", "form-pick") + "#ds=" + encodeURIComponent("x:6") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });
+    const w = await page.evaluate(() => ({ done: (window as unknown as { __msgs: { type: string; sent?: boolean; why?: string }[] }).__msgs.find((m) => m.type === "auto:done"), clicks: (window as unknown as { __clicks?: number }).__clicks || 0, halt: (window as unknown as { __store: Record<string, unknown> }).__store.halt }));
+    expect(w.clicks).toBe(0);
+    expect(w.done).toMatchObject({ sent: false, why: expect.stringContaining("Years of QA experience") });
+    expect(w.halt).toBeUndefined();
     await page.close();
   }, 60000);
 
