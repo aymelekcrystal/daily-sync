@@ -256,3 +256,10 @@ describe("prepared answers follow fixed rules (2026-12-25)", () => {
     expect(rec.form!.items.map((i) => i.answer)).toEqual(["United States +1", "United States", "Yes"]);
   });
 });
+
+describe("posting pay in other shapes (2026-12-25)", () => {
+  it("reads a k on the second number and monthly ranges", () => {
+    expect(parsePay("$60 - $80k")).toEqual({ min: 60000, max: 80000, unit: "year" });
+    expect(parsePay("$8,000 - $10,000 per month")).toEqual({ min: 96000, max: 120000, unit: "year" });
+  });
+});

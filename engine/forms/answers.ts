@@ -143,20 +143,24 @@ const RULES: Rule[] = [
   [/^(what is your )?current (location|city (and )?state)$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^are you (currently )?(located|based) in the (us|u s|usa|united states)$/, (q) => yesNo(q, true, "profile")],
   // the employer she named herself once (saved answer "current or most recent employer")
-  [/^(current )?(company|employer)( name)?$|^current (company|employer)$/, (_q, c) => { const v = c.answers.learned["current or most recent employer"]; return v ? { kind: "value", value: v, source: "learned" } : NEXT; }],
+  [/^(current )?(company|employer)( name)?$|^current (company|employer)( name)?$|^current or most recent (company|employer)$|\bname of your current (company|employer)\b/, (_q, c) => { const v = c.answers.learned["current or most recent employer"]; return v ? { kind: "value", value: v, source: "learned" } : NEXT; }],
   [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
-  [/^phone country( code)?$|^country code$/, (q) => !q.options?.length ? { kind: "value", value: "+1", source: "profile" } : choice(q, "United States (+1)", [/^united states\b.*\+?1\b|^\+1\b.*united states/, /^(us|usa)\b.*\+1|^\+1$/, /^united states( of america)?$/], "profile")],
+  [/^(phone|mobile)( number)? country( code)?$|^country (calling )?code$|^select country calling code\b/, (q) => !q.options?.length ? { kind: "value", value: "+1", source: "profile" }
+    : choice(q, "United States (+1)", [/^united states\b.*\b1$|^1 united states$/, /^1 us\b/, /^(us|usa)\b.*\b1$/, /^1$/, /^united states( of america)?$/, /^us$/], "profile")],
   [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
   // a whole address asked in one box ("current address including street, city, state, ZIP and country")
   [/^(current )?location\b.*\b(city|state|zip( code)?)\b/, (q, c) => (q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" })],
   [/\baddress\b.*\b(street|city)\b.*\b(zip|postal)\b/, (q, c) => (c.profile.person.street && c.profile.person.zip && !q.options?.length ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT)],
   [/^(?!.*\b(street|city|including|service|government|usps|mail)\b)(\S+ ){0,5}\S*\b(zip|postal|zipcode|postcode)\b(\S* ?){0,5}$/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
-  [/\b(address (line )?2|apartment|apt|suite|unit)\b/, () => ({ kind: "skip", reason: "no second address line" })],
+  // a whole mailing address in one box: street, city, state and zip
+  [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => (q.options?.length ? NEXT : (c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT))],
+  [/^(?!.*\b(tests?|testing|suites?)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
   [/\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)
   [/\blinkedin\b/, (q, c) => (q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" })],
-  [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
+  // a link box (not "have you used GitHub Actions?")
+  [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => q.options?.length || q.type === "checkbox" || q.type === "radio" || /\bgithub actions\b/.test(n(q.label)) ? NEXT : (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
   // fixed answers
   [/\b(current|previous|last) (salary|compensation|pay)\b/, () => ({ kind: "ask", reason: "current salary" })],
   // the unit of her pay, not an amount ("Desired Salary Type": Hourly / Yearly)
@@ -181,7 +185,7 @@ const RULES: Rule[] = [
   [/\brestrictions?\b.*\b(right|authori[sz]ation|eligib\w*|ability) to work\b|\bwork (authori[sz]ation )?restrictions?\b/, (q, c) => yesNo(q, !c.answers.workAuthorization.authorized, "fixed")],
   [/\b(require|need)\b.*\b(sponsor|visa|immigration (support|assistance|help))|\bsponsorship\b/, (q, c) => yesNo(q, c.answers.workAuthorization.needsSponsorship, "fixed")],
   // a status asked in a text box ("Visa Status (H-1/GC/Citizen)"): her status, not "Yes"
-  [/^(current |your )?(visa|immigration|citizenship|work authori[sz]ation|residency) status\b(?!.*\b(require|need|sponsor\w*|expire\w*|expiration)\b)/, (q) => (q.options?.length ? NEXT : { kind: "value", value: "US Citizen", source: "profile" })],
+  [/^(?!.*\b(require|need|sponsor\w*|expire\w*|expiration)\b).*\b(visa|immigration|citizenship|work authori[sz]ation|residency) status\b/, (q) => (q.options?.length ? NEXT : { kind: "value", value: "US Citizen", source: "profile" })],
   // status pickers asked as a sentence ("What is your current immigration status in the United States? (Select ...)")
   [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => (q.options?.length ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : NEXT)],
   // export control questions: the option that says she is a US citizen; "would you meet the requirements" is yes
@@ -194,6 +198,11 @@ const RULES: Rule[] = [
   }],
   [/\bdo you (currently )?(live|reside) in the (united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
   [/^(are you )?(a )?legal (resident|residence)\b.*\b(united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
+  // "is your country of citizenship or residence one of: North Korea, Syria, Iran, Cuba": no (US citizen in Raleigh)
+  [/\b(citizen\w*|national|resident|residency)\b.*\b(north korea|syria|iran|cuba|crimea|donetsk|luhansk|belarus)\b/, (q) =>
+    q.options?.length && !chooseOption(q.options, NO) ? (chooseOption(q.options, [/^none\b/, /\bnot applicable\b/]) ? choice(q, "None", [/^none\b/, /\bnot applicable\b/], "profile") : NEXT) : yesNo(q, false, "profile")],
+  // "confirm that you reside and will work outside Mainland China and Russia": yes
+  [/\b(reside|located|live|based|work\w*)\b.*\boutside\b.*\b(china|russia|mainland)\b/, (q) => yesNo(q, true, "profile")],
   // "have you ever renounced / lost your US citizenship": no
   [/\b(renounc|revok|relinquish|forfeit)\w*\b.*\bcitizenship\b|\bcitizenship\b.*\b(renounc|revok|relinquish)\w*/, (q) => yesNo(q, false, "profile")],
   // citizen of another country, dual citizenship, "related to a citizen employee": not her plain US citizenship
@@ -208,7 +217,7 @@ const RULES: Rule[] = [
   [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
   [/^(are you|do you) (currently )?(located|based|living|live|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
   [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => relocation(q, c)],
-  [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b/, (q) => yesNo(q, true, "fixed")],
+  [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b|\b(18|eighteen) or (older|over|above)\b|\b18\+/, (q) => yesNo(q, true, "fixed")],
   // EEO (her own answers)
   [/^(?!.*\b(pronoun|identity|orientation)).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
   [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo"))],
@@ -273,6 +282,8 @@ function salary(q: Question, c: AnswerContext): Answer {
   const hourly = /\b(hourly|hrly|per hour|an hour)\b/.test(k);
   const yearly = /\b(yearly|annual\w*|per year)\b/.test(k);
   if (/\b(day rate|daily|per day)\b/.test(k)) return { kind: "ask", reason: "day rate" };
+  // "minimum salary expectation": the bottom of her range, one number
+  if (/\b(minimum|lowest|least)\b/.test(k) && !hourly && !/\bmonth/.test(k) && !q.options?.length) return { kind: "value", value: q.type === "number" ? String(s.rangeMin) : fmtMoney(s.rangeMin), source: "fixed" };
   if ((hourly && yearly) || /\binclude (whether|the unit)\b|\bper project\b|\bhourly monthly\b/.test(k)) {
     // "Desired Pay Range (Hourly/Annual Salary)": her yearly figure, said as yearly
     if (q.options?.length) return chooseOption(q.options, [/^year(ly)?$/, /^annual(ly)?$/]) ? choice(q, "Yearly", [/^year(ly)?$/, /^annual(ly)?$/], "fixed") : { kind: "ask", reason: "pay in more than one unit" };
@@ -330,6 +341,12 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
   // a form that groups its address boxes under one heading reads as "City - Address line 2": the box is the city
   const grouped = /^(city|state|province|country|county|zip( code)?|postal code) - address( line)?( \d)?$/i.exec(q.label.trim());
   if (grouped) return answerFor({ ...q, label: grouped[1]! }, c);
+  // "Location - City", "Address - ZIP": the part after the heading
+  const under = /^(location|address|home address|current address|mailing address|residence) - (city|state|province|country|county|zip( code)?|postal code|street( address)?)$/i.exec(q.label.trim());
+  if (under) return answerFor({ ...q, label: under[2]! }, c);
+  // a label with a form's hash after it ("Have you been employed by Upstart before? 6faf413d")
+  const hashed = /^(.*\S)\s+[0-9a-f]{8}$/.exec(q.label.trim());
+  if (hashed && /[a-z]/i.test(hashed[1]!)) return answerFor({ ...q, label: hashed[1]! }, c);
   const key = questionKey(q.label);
   let ruled: Answer | undefined;
   for (const [re, f] of RULES) {
@@ -339,6 +356,8 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
     ruled = a;
     break;
   }
+  // a tick box takes only a tick: never a salary or a phone number
+  if (ruled?.kind === "value" && q.type === "checkbox" && !/^(true|false)$/.test(String(ruled.value))) ruled = { kind: "ask", reason: "a tick box" };
   // a value typed into a list must be one of its options (a title list "Mr./Ms." labelled "First Name")
   if (ruled?.kind === "value" && q.options?.length && q.type !== "checkbox") {
     const vals = Array.isArray(ruled.value) ? ruled.value : [ruled.value];
@@ -356,8 +375,8 @@ export function answerFor(q: Question, c: AnswerContext): Answer {
   }
   const learned = c.answers.learned[key] ?? c.answers.learned[similarKey(key, Object.keys(c.answers.learned)) ?? ""];
   if (learned !== undefined && !neverLearn(q.label)) {
-    if (!q.options?.length) return { kind: "value", value: learned, source: "learned" };
-    const o = matchOption(q.options, learned);
+    if (!q.options?.length && (q.type !== "checkbox" || /^(true|false)$/.test(learned))) return { kind: "value", value: learned, source: "learned" };
+    const o = q.options?.length ? matchOption(q.options, learned) : null;
     if (o) return { kind: "value", value: o, source: "learned" };
   }
   if (ruled) return ruled;
