@@ -167,7 +167,11 @@ async function diskNewer() {
     const ses = await chrome.storage.session.get(null).catch(() => ({}));
     const pending = Object.entries(ses).some(([k, v]) => k.startsWith("pend") && v && Date.now() - (v.at || 0) < 5 * 60 * 1000);
     const lining = !!lineup && Date.now() - (lineup.at || 0) < 30 * 60 * 1000;
-    if (!Object.keys(autoTabs).length && !Object.keys(leftTabs).length && !pending && !lining) chrome.runtime.reload();
+    // (nor while a tab she sent with her own Gönder is filling, or a press was granted a moment ago)
+    const sending = Object.entries(ses).some(([k, v]) => /^tab\d+$/.test(k) && String(v || "").split("\n")[1] === "1");
+    const { lastClaim = 0 } = await chrome.storage.local.get("lastClaim");
+    const pressed = Date.now() - lastClaim < 5 * 60 * 1000;
+    if (!Object.keys(autoTabs).length && !Object.keys(leftTabs).length && !pending && !lining && !sending && !pressed) chrome.runtime.reload();
   } catch { /* keep running */ }
 }
 
@@ -216,9 +220,13 @@ async function sweepFile() {
 // for one posting, writes "halt" (page code, store:set). Nothing more is opened or sent by itself while the round
 // that was running is still the one in sweep.json; a new round id (written after the fault is fixed) lifts it.
 async function halted(sid) {
+  const { lastSid = "" } = await chrome.storage.local.get("lastSid");
+  if (sid && sid !== lastSid) await chrome.storage.local.set({ lastSid: sid });
   const h = (await chrome.storage.local.get("u:halt"))["u:halt"];
   if (!h) return false;
-  if (h.sid === undefined) { h.sid = sid; await chrome.storage.local.set({ "u:halt": h }); await autoNote(h.id || "stop", "automatic sending stopped itself: " + String(h.why || "").slice(0, 300)).catch(() => {}); }
+  // bound to the round that was running: the id read now, or the last one seen when the file cannot be read this
+  // moment (a stop bound to "" was lifted by the very same round at the next tick)
+  if (h.sid === undefined) { h.sid = sid || lastSid; h.why = String(h.why || "").replace(/ = "[^"]*"/g, ""); await chrome.storage.local.set({ "u:halt": h }); await autoNote(h.id || "stop", "automatic sending stopped itself: " + String(h.why || "").slice(0, 300)).catch(() => {}); }
   // lifted only by a new round id that is really there: a missing or unreadable sweep.json lifts nothing
   if (sid && h.sid !== sid) { await chrome.storage.local.remove("u:halt"); return false; }
   try { await chrome.action.setBadgeBackgroundColor({ color: "#b00020" }); await chrome.action.setBadgeText({ text: "!" }); } catch { /* no badge */ }
@@ -391,7 +399,7 @@ async function handle(msg, sender) {
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
   if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); if (msg.body && msg.body.sent) lineupSent(sender.tab && sender.tab.id, msg.body.job).catch(() => {}); return { ok: true, data: r }; }
   if (msg.type === "lineup") return { ok: true, data: await lineup(msg.act) };
-  if (msg.type === "claim") { const r = await claim(msg.id); if (r.granted) pressNote(msg.id).catch(() => {}); return { ok: true, data: r }; }
+  if (msg.type === "claim") { const r = await claim(msg.id); if (r.granted) { await chrome.storage.local.set({ lastClaim: Date.now() }); pressNote(msg.id).catch(() => {}); } return { ok: true, data: r }; }
   // is this tab one the automatic sender opened? (the page asks: its own note does not survive a move to another site or frame)
   if (msg.type === "auto?") { const { autoTabs = {} } = await chrome.storage.local.get("autoTabs"); const t = sender.tab && autoTabs[sender.tab.id]; return { ok: true, data: t ? { probe: !!t.probe, clicked: !!t.clicked } : null }; }
   // Submit was pressed in this tab: the next page of the tab (also on another site) may show the confirmation
