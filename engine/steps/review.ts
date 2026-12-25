@@ -113,6 +113,7 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
       if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !neverLearn(item.label) && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
       item.answer = f;
       item.need = undefined;
+      item.byHer = true;
     }
     if (d === "skipped") {
       store.move(rec, "skipped", "skipped by her");

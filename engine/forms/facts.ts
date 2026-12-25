@@ -100,7 +100,7 @@ const val = (q: Question, v: string | undefined, want?: RegExp[]): Answer | unde
 
 /** The option whose year band holds `years` ("Less than 1 year", "3-4 years", "5+", "More than 10 years", "None"). */
 export function yearBand(options: string[], years: number): string | undefined {
-  const fits: [string, number][] = [];
+  const fits: [string, number, number][] = [];
   for (const o of options) {
     const k = n(o);
     let lo: number | undefined, hi: number | undefined;
@@ -112,9 +112,10 @@ export function yearBand(options: string[], years: number): string | undefined {
     else if ((m = /\b(\d+)\s*(?:-|to)\s*(\d+)\b/.exec(o.replace(/–/g, "-")))) [lo, hi] = [Number(m[1]), Number(m[2]) + 0.99];
     else if ((m = /^(\d+)( years?)?$/.exec(k))) [lo, hi] = [Number(m[1]), Number(m[1]) + 0.99];
     if (lo === undefined || hi === undefined) continue;
-    if (years >= lo && years <= hi) fits.push([o, hi - lo]);
+    if (years >= lo && years <= hi) fits.push([o, hi - lo, lo]);
   }
-  fits.sort((a, b) => a[1] - b[1]);
+  // narrowest band first; among open bands ("1+", "5+", "7+") the highest floor she meets
+  fits.sort((a, b) => a[1] - b[1] || b[2] - a[2]);
   return fits[0]?.[0];
 }
 
@@ -163,6 +164,7 @@ const LANGS = ["english", "turkish", "spanish", "french", "german", "portuguese"
 
 /** A place in the question that is hers (Raleigh / NC / the Triangle): then a "can you come to our office" is yes. */
 const HOME = /\b(raleigh|durham|cary|chapel hill|research triangle|triangle area|north carolina|nc)\b/;
+const ABROAD = /\b(london|uk|united kingdom|england|toronto|vancouver|montreal|canada|dublin|ireland|berlin|munich|germany|amsterdam|netherlands|paris|france|madrid|spain|lisbon|warsaw|poland|bangalore|bengaluru|hyderabad|pune|india|singapore|sydney|melbourne|australia|tel aviv|israel|mexico city|sao paulo|tokyo|manila|krakow)\b/;
 const PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in|area)\b/;
 
 type FactRule = [RegExp, (q: Question, f: Facts, c: AnswerContext) => Answer | undefined];
@@ -205,11 +207,12 @@ const FACT_RULES: FactRule[] = [
     if (!f.heardFrom) return undefined;
     const want: Record<string, RegExp[]> = {
       LinkedIn: [/^linked ?in$/, /\blinked ?in\b/],
-      "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /\bwebsite\b/],
+      "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /^(our |company )?web ?site$/],
       "Job board": [/^indeed\b/, /\bindeed\b/, /\bjob (site|board|search)\b/],
     };
     if (!q.options?.length) return { kind: "value", value: f.heardFrom, source: "facts" };
-    const o = chooseOption(q.options, [...want[f.heardFrom]!, ...Object.values(want).flat(), /^other\b/]);
+    // only the source she named: a list without it (LinkedIn, "Ad on Website", ...) waits for her
+    const o = chooseOption(q.options, want[f.heardFrom] ?? []);
     return o ? { kind: "value", value: o, source: "facts" } : undefined;
   }],
   // background check / drug test
@@ -443,7 +446,11 @@ const FACT_RULES: FactRule[] = [
     if (/\b(united states|u s|usa|us|america)\b/.test(k) && !/\b(office|hybrid|onsite|on site|commut)\b/.test(k)) return undefined;
     if (/^(which|what|where|how|in which|in what)\b/.test(k)) return undefined; // asks for a place, not yes/no
     const home = HOME.test(k);
-    const reloc = q.options?.length ? chooseOption(q.options, [/\bwilling to relocate\b/, /\bwill relocate\b/, /\brelocat\w*\b(?!.*\bnot\b)/]) : null;
+    // an office abroad: her work permission is the US one, so it is hers to answer
+    if (ABROAD.test(k) || /\b(accommodat\w*|interview\w*)\b/.test(k)) return undefined;
+    // "able to commute to our Dallas office" while she would move for it: the answer depends on that move, hers to give
+    if (!home && /\bcommut\w*\b/.test(k) && !/\b(relocat\w*|local|located|based|live|living|reside)\b/.test(k) && !(q.options ?? []).some((o) => /\brelocat/.test(n(o))) && (/\bhybrid\b/.test(k) ? f.hybridElsewhere : f.onsiteElsewhere) === "yes") return undefined;
+    const reloc = q.options?.length ? chooseOption(q.options.filter((o) => !/\b(own expense|my own cost|at my expense)\b/.test(n(o))), [/\bwilling to relocate\b/, /\bwill relocate\b/, /\brelocat\w*\b(?!.*\bnot\b)/]) : null;
     // "Are you (currently) local to / based in <place>?", "currently local and commutable": where she lives now
     const livesQ = /^(are you|do you)( currently)? (local|located|based|live|living|reside|residing)\b/.test(k) || /\bcurrently (local|located|based|living|residing)\b/.test(k);
     if (livesQ && !home && reloc && (/\bhybrid|commut|office\b/.test(k))) {
@@ -464,7 +471,7 @@ const FACT_RULES: FactRule[] = [
   }],
   // "information is true" / privacy / terms consent boxes
   [/\b(certif\w*|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
-    if (!f.attest || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (opportunities|openings|roles)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return undefined;
+    if (!f.attest || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (job |)(opportunities|openings|roles|positions|vacancies)|retain\w*|retention|for up to \d+ (months|years)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return undefined;
     if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return undefined;
     if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
     if (q.options?.length) {
