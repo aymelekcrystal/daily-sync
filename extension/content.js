@@ -269,8 +269,8 @@
   const tap = (x) => { for (const t of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) x.dispatchEvent(new (t.startsWith("pointer") && typeof PointerEvent === "function" ? PointerEvent : MouseEvent)(t, { bubbles: true, cancelable: true, button: 0, view: window })); };
   const openOptions = () => [...document.querySelectorAll(OPTION)].filter(visible);
 
-  async function fillCombo(e, v) {
-    if (e.matches(WD_PROMPT)) return wdPrompt(e, v);
+  async function fillCombo(e, v, label = "") {
+    if (e.matches(WD_PROMPT)) return wdPrompt(e, v, label);
     if (plainList(e)) {
       if (plainValue(e)) return true; // never overwrite what is already there
       const before = new Set(openOptions()); // another list's options still on the page are not this list's
@@ -332,19 +332,24 @@
   // Workday's "How did you hear about us?": a list of groups (Job Boards, Social Media...) whose entries open on a
   // click; typing does not search. The company's own site first (where job-radar finds postings), then near choices,
   // then the chosen group's first entry.
+  const WD_SOURCE_Q = /how did you (hear|find|learn)|where did you (hear|find|learn|see)|^source\b|referral source|how were you referred/i;
   const WD_SOURCE = ["company website", "career site", "careers website", "careers page", "website", "job board", "internet", "online", "linkedin", "other"];
+  const wdChosenText = (e) => { const c = e.closest(WD("multiSelectContainer")) || e.closest('[data-automation-id^="formField"]'); return c ? [...c.querySelectorAll(`${WD("selectedItemList")} li, ${WD("selectedItem")}`)].map((x) => x.innerText.replace(/\s+/g, " ").trim()).filter(Boolean).join(", ") : ""; };
   const wdChosen = (e) => { const c = e.closest(WD("multiSelectContainer")) || e.closest('[data-automation-id^="formField"]'); return !!c && c.querySelectorAll(`${WD("selectedItemList")} li, ${WD("selectedItem")}`).length > 0; };
-  async function wdPrompt(e, v) {
+  // Only the source question gets the near choices and a group's first entry; any other prompt ("Field of Study",
+  // "School") takes her answer or nothing.
+  async function wdPrompt(e, v, label = "") {
     if (wdChosen(e)) return true;
+    const source = WD_SOURCE_Q.test(label);
     const opts = () => [...document.querySelectorAll(WD("promptOption"))].filter(visible).map((o) => ({ o, t: o.innerText }));
-    const want = [String(v || ""), ...WD_SOURCE].filter(Boolean);
+    const want = [String(v || ""), ...(source ? WD_SOURCE : [])].filter(Boolean);
     const choose = (list) => { for (const w of want) { const h = pick(list, w); if (h) return h; } return null; };
     tap(e);
     for (let level = 0; level < 3 && !wdChosen(e); level++) {
       let list = [];
       for (let i = 0; i < 12 && !list.length; i++) { await sleep(250); list = opts(); }
       if (!list.length) break;
-      const h = choose(list) || (level > 0 ? list[0] : null);
+      const h = choose(list) || (source && level > 0 ? list[0] : null);
       if (!h) break;
       tap(h.o.closest('[role="option"]') || h.o);
       await sleep(700);
@@ -664,7 +669,7 @@
       return any;
     }
     if (!e) return false;
-    if (f.combobox) return fillCombo(e, String(v));
+    if (f.combobox) return fillCombo(e, String(v), f.label);
     if (e.tagName === "SELECT") {
       const o = pick([...e.options].map((o) => ({ o, t: o.text })), String(v));
       // no option fits her answer: whatever the list shows by itself is not her answer (a list without an empty
@@ -740,6 +745,8 @@
     if (f.optionKeys) return Object.entries(f.optionKeys).filter(([, k]) => on(el(k))).map(([t]) => t).join(", ");
     if (!e || f.type === "file") return "";
     if (f.combobox && lyte(e)) return lyteValue(e);
+    // a Workday search prompt: what stands in its list of chosen items (so the last look before a press checks it)
+    if (f.combobox && e.matches(WD_PROMPT)) return wdChosenText(e);
     if (f.combobox && plainList(e)) return plainValue(e);
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
     if (e.tagName === "SELECT") return noChoice(e) || unfit(f, e) ? "" : e.options[e.selectedIndex].text.trim();
@@ -991,6 +998,8 @@
       let want;
       try { want = answerFor(f); } catch { continue; }
       if (want == null || want === "") continue;
+      // Workday's "How did you hear": a near choice (Job Boards > Indeed) is chosen on purpose when hers is not offered
+      if (f.combobox && WD_SOURCE_Q.test(f.label) && el(f.key) && el(f.key).matches(WD_PROMPT)) continue;
       want = String(want);
       const has = valueOf(f);
       if (!has) continue; // an empty box is the other check's business

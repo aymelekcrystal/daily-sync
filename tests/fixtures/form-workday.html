@@ -7,7 +7,8 @@
      "We will send a verification email" hint, &createfirst=1 opens Create Account first (with a Sign In link),
      &flicker=1 answers a sign-in press with a 5-second loading screen (step bar kept) and then the form again with an
      error, &late=1 gives the password-rule error 6 seconds late, &unverified=1 answers a sign-in with "not been verified".
-     A sign-in with the password Shared!Pass9 goes in. -->
+     A sign-in with the password Shared!Pass9 goes in. &study=1 adds an optional "Field of Study" search prompt whose
+     options do not hold her answer. -->
 <html><head><meta charset="utf-8"><title>Workday test</title>
 <style>body{font:14px sans-serif} button{margin:4px} li[role=option]{padding:2px} .err{color:#b00}</style></head>
 <body>
@@ -61,6 +62,8 @@ function render() {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(1)}<h3>My Information</h3>
       <div ${A("formField-source")}><label for="source--source"><span>How Did You Hear About Us?<abbr aria-hidden="true">*</abbr></span></label>
         <div tabindex="-1" ${A("multiSelectContainer")}><div ${A("multiselectInputContainer")}><input placeholder="Search" aria-required="true" autocomplete="off" data-uxi-widget-type="selectinput" id="source--source"><ul role="listbox" ${A("selectedItemList")}></ul></div></div></div>
+      ${/study=1/.test(location.search) ? `<div ${A("formField-fieldOfStudy")}><label for="study--study"><span>Field of Study</span></label>
+        <div tabindex="-1" ${A("multiSelectContainer")}><div ${A("multiselectInputContainer")}><input placeholder="Search" autocomplete="off" data-uxi-widget-type="selectinput" id="study--study"><ul role="listbox" ${A("selectedItemList")}></ul></div></div></div>` : ""}
       <div ${A("formField-candidateIsPreviousWorker")}><fieldset><legend><label><span>Have you ever worked for Acme?<abbr aria-hidden="true">*</abbr></span></label></legend>
         <div aria-required="true"><div><input id="pw1" name="candidateIsPreviousWorker" type="radio" value="true"><label for="pw1">Yes</label></div><div><input id="pw2" name="candidateIsPreviousWorker" type="radio" value="false"><label for="pw2">No</label></div></div></fieldset></div>
       <div ${A("formField-country")}><label for="country--country"><span>Country<abbr aria-hidden="true">*</abbr></span></label><div><button aria-haspopup="listbox" type="button" aria-label="Select One Required" name="country" id="country--country" data-options="Canada|United States of America|Mexico">Select One</button><input type="text"><span></span></div></div>
@@ -137,7 +140,7 @@ document.addEventListener("click", (ev) => {
   const opt = t.closest("ul.pop li[role=option]");
   if (opt && opt.getAttribute("aria-disabled") !== "true") { const ul = opt.closest("ul"); ul.__for.textContent = opt.innerText.trim(); ul.remove(); return; }
   const src = t.closest("[data-uxi-widget-type=selectinput]");
-  if (src) { showPrompt(["Job Boards", "Social Media", "Other"], true); return; }
+  if (src) { window.__promptFor = src; showPrompt(src.id === "study--study" ? ["Accounting", "Computer Engineering", "Other"] : ["Job Boards", "Social Media", "Other"], src.id !== "study--study"); return; }
   const po = t.closest("[data-automation-id=menuItem]");
   if (po) {
     const name = po.innerText.trim();
@@ -146,13 +149,13 @@ document.addEventListener("click", (ev) => {
     if (pop.dataset.top === "1" && name === "Job Boards") return showPrompt(["Indeed", "LinkedIn", "Dice"], false);
     if (pop.dataset.top === "1" && name === "Social Media") return showPrompt(["Facebook", "Instagram"], false);
     const li = document.createElement("li"); li.textContent = name; li.setAttribute("data-automation-id", "selectedItem");
-    document.querySelector("[data-automation-id=selectedItemList]").appendChild(li);
+    (window.__promptFor || document).closest("[data-automation-id=multiSelectContainer]").querySelector("[data-automation-id=selectedItemList]").appendChild(li);
     return;
   }
   const nb = t.closest("[data-automation-id=bottom-navigation-next-button]");
   if (nb) {
     const errs = document.getElementById("errs");
-    const missing = [...document.querySelectorAll("[aria-required=true]")].filter((x) => (x.tagName === "INPUT" && x.type !== "radio" && !x.value && !x.matches("[data-uxi-widget-type=selectinput]")) || (x.matches("[data-uxi-widget-type=selectinput]") && !document.querySelector("[data-automation-id=selectedItemList] li")) || (x.tagName === "DIV" && !x.querySelector("input:checked")));
+    const missing = [...document.querySelectorAll("[aria-required=true]")].filter((x) => (x.tagName === "INPUT" && x.type !== "radio" && !x.value && !x.matches("[data-uxi-widget-type=selectinput]")) || (x.matches("[data-uxi-widget-type=selectinput]") && !x.closest("[data-automation-id=multiSelectContainer]").querySelector("[data-automation-id=selectedItemList] li")) || (x.tagName === "DIV" && !x.querySelector("input:checked")));
     const lists = [...document.querySelectorAll("button[aria-haspopup=listbox]")].filter((b) => b.textContent === "Select One");
     if (missing.length || lists.length) { if (errs) errs.innerHTML = `<div role="alert" ${A("errorMessage")}>Errors Found: ${missing.length + lists.length} required fields</div>`; return; }
     setTimeout(() => { page = { resume: "info", info: "questions", questions: "review", review: "done" }[page]; if (page === "done") window.__wd.submitted = true; render(); }, 400);
