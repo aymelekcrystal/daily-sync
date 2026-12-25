@@ -126,7 +126,7 @@ describe("more dry run wordings", () => {
     expect(answerFor(q("Which state do you currently reside in?", { options: ["Texas", "Ohio"] }), ctx()).kind).toBe("ask");
   });
   it("reads grouped address boxes as what they are (2026-12-23)", () => {
-    expect(val(answerFor(q("City - Address line 2"), ctx()))).toBe("Raleigh, NC");
+    expect(val(answerFor(q("City - Address line 2"), ctx()))).toBe("Raleigh");
     expect(val(answerFor(q("Zip Code - Address line 2"), ctx()))).toBe(cfg.profile.person.zip);
     expect(val(answerFor(q("Country - Address line 2"), ctx()))).toBe("United States");
     expect(answerFor(q("County - Address line 2"), ctx()).kind).toBe("ask");
@@ -214,5 +214,24 @@ describe("audit of 2026-12-24: wordings that were answered the wrong way round",
     expect(answerFor(q("What are your gender pronouns?", { type: "select", options: ["She/Her", "He/Him"] }), ctx()).kind).not.toBe("value");
     expect(val(answerFor(q("Phone country code", { type: "select", options: ["United States (+1)", "Canada (+1)"] }), ctx()))).toBe("United States (+1)");
     expect(val(answerFor(q("Phone Country Code"), ctx()))).toBe("+1");
+  });
+});
+
+describe("prepared answers follow fixed rules (2026-12-25)", () => {
+  it("replaces a stale rule answer, keeps hers and the drafts", async () => {
+    const { refreshItems } = await import("../engine/steps/prepare.js");
+    const label = "Are you legally authorized to work in the United States without current or future sponsorship?";
+    const rec = {
+      job, form: {
+        questions: [{ key: "a", label, type: "select", required: true, options: ["Yes", "No"] }, { key: "b", label: "Shift?", type: "text", required: true }, { key: "c", label: "Why us?", type: "textarea", required: true }],
+        items: [
+          { n: 1, type: "select", label, required: true, answer: "No" },
+          { n: 2, type: "text", label: "Shift?", required: true, answer: "Nights", byHer: true },
+          { n: 3, type: "textarea", label: "Why us?", required: true, answer: "Because ...", drafted: true },
+        ],
+      },
+    } as unknown as Parameters<typeof refreshItems>[1];
+    expect(refreshItems(cfg, rec, new Date("2026-12-25T12:00:00Z"))).toBe(1);
+    expect(rec.form!.items.map((i) => i.answer)).toEqual(["Yes", "Nights", "Because ..."]);
   });
 });

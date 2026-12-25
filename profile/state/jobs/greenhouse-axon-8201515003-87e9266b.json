@@ -737,7 +737,8 @@
     "type": "select",
     "label": "Can you provide verification of both your identity and authorization to work in the United States, to the extent required by law?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 12,
@@ -752,7 +753,8 @@
     "type": "select",
     "label": "Based on the below information, would you meet the requirements for a deemed export license in order to access EAR - controlled technology?",
     "required": true,
-    "need": "new question"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 14,
@@ -843,7 +845,7 @@
     "type": "select",
     "label": "Have you ever renounced your United States citizenship?",
     "required": true,
-    "answer": "Yes",
+    "answer": "No",
     "standard": false
    },
    {
@@ -851,7 +853,8 @@
     "type": "text",
     "label": "What city do you currently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "Raleigh",
+    "standard": false
    },
    {
     "n": 28,
@@ -889,7 +892,8 @@
     "type": "select",
     "label": "Please identify your race",
     "required": true,
-    "need": "required, not filled"
+    "answer": "White",
+    "standard": true
    }
   ]
  },

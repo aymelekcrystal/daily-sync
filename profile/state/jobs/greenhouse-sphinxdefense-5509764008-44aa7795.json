@@ -574,28 +574,31 @@
     "type": "select",
     "label": "Are you authorized to work lawfully in the United States?",
     "required": true,
-    "need": "options do not match yes/no"
+    "answer": "Yes, and I will not require sponsorship for employment visa status now or in the future.",
+    "standard": false
    },
    {
     "n": 10,
     "type": "select",
     "label": "This position requires access to information and technology that is subject to U.S. export controls. Your responses to the questions below will be used solely to determine your eligibility under U.S. law to receive information and materials subject to U.S. export controls.",
     "required": true,
-    "need": "new question"
+    "answer": "A United States citizen or national.",
+    "standard": false
    },
    {
     "n": 11,
     "type": "text",
     "label": "Current city & state",
     "required": true,
-    "need": "new question"
+    "answer": "Raleigh, NC",
+    "standard": false
    },
    {
     "n": 12,
     "type": "select",
     "label": "Are you currently located in or near Colorado Springs, CO? If not, are you willing to relocate to Colorado Springs, CO?",
     "required": true,
-    "answer": "Yes, I live in or near Colorado Springs, CO.",
+    "answer": "No, but I'm willing to relocate to Colorado Springs, CO.",
     "standard": false
    },
    {

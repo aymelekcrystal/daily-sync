@@ -22,6 +22,8 @@ export interface ReviewItem {
   fillFailed?: boolean;
   /** Her last reply that matched none of the options (asked once to pick). */
   askedPick?: string;
+  /** She typed this answer herself (a reply in the thread): rule changes never replace it. */
+  byHer?: boolean;
   /** Written by Claude for an open-ended question: shown as a draft for her to check. */
   drafted?: boolean;
   /** Why it needs her (new question, do-it-yourself reason). */

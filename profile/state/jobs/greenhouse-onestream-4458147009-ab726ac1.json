@@ -1051,7 +1051,7 @@
     "type": "text",
     "label": "City",
     "required": true,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -1075,7 +1075,7 @@
     "type": "select",
     "label": "Country",
     "required": true,
-    "answer": "United States",
+    "answer": "United States +1",
     "standard": false
    },
    {

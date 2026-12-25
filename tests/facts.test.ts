@@ -117,3 +117,53 @@ describe("second round (2026-12-24 evening)", () => {
     expect(answerFor(q("Do you have the required license/certification required to perform this position?"), c2()).kind).toBe("ask");
   });
 });
+
+describe("review of 2026-12-25: wrong answers seen on waiting forms", () => {
+  const yn = { options: ["Yes", "No"] };
+  const t = (label: string, extra: Partial<Question> = {}) => q(label, { type: "text", options: undefined, ...extra });
+  it("sponsorship, citizenship, status and relocation", () => {
+    expect(val(answerFor(q("Are you legally authorized to work in the United States without current or future sponsorship or transfer of sponsorship?", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Have you ever renounced your United States citizenship?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(t("Visa Status (H-1/GC/Citizen)"), ctx()))).toBe("US Citizen");
+    const springs = ["Yes, I live in or near Colorado Springs, CO.", "No, but I'm willing to relocate to Colorado Springs, CO.", "No, and I'm not willing to relocate."];
+    expect(val(answerFor(q("Are you currently located in or near Colorado Springs, CO? If not, are you willing to relocate to Colorado Springs, CO?", { options: springs }), ctx()))).toBe(springs[1]);
+    const boston = ["I live in the Boston area and can commute to the office on a hybrid schedule", "I live outside the Boston area and will relocate at my own expense before starting", "I need a fully remote role"];
+    expect(answerFor(q("This role is hybrid in our Boston office. Which statement best describes your situation?", { options: boston }), ctx()).kind).toBe("ask");
+    expect(val(answerFor(t("If yes, what type of sponsorship (i.e. H1B, TN, etc)?", { required: false }), ctx()))).toBe("skip");
+    expect(val(answerFor(t("If yes, please specify name and relationship"), ctx()))).toBe("N/A");
+  });
+  it("her phone only in a phone box", () => {
+    expect(val(answerFor(t("Mobile Number"), ctx()))).toBe(cfg.profile.person.phone.display);
+    expect(answerFor(t("Describe a mobile app you tested on both Android and iOS.", { type: "textarea" }), ctx()).kind).not.toBe("value");
+    expect(answerFor(t("Company Phone Number", { required: false }), ctx()).kind).toBe("skip");
+    expect(answerFor(t("Work Phone", { required: false }), ctx()).kind).toBe("skip");
+    expect(val(answerFor(q("Mobile", { options: ["United States +1", "United Kingdom +44", "Canada +1"] }), ctx()))).toBe("United States +1");
+    expect(val(answerFor(t("Our interview process typically consists of phone, Zoom, and/or in-person interviews. Are there any accommodations you would like to request at this time?"), ctx()))).toBe("No");
+    expect(answerFor(q("First Name", { options: ["-None-", "Mr.", "Mrs.", "Ms."] }), ctx()).kind).toBe("ask");
+  });
+  it("addresses, dates and an employment-history section", () => {
+    const pay = { ...ctx(), job: { ...job, ats: "paylocity" } };
+    expect(answerFor(t("Starting Salary", { required: false }), pay).kind).toBe("skip");
+    expect(answerFor(t("Start Date", { required: false }), pay).kind).toBe("skip");
+    expect(val(answerFor(t("Start Date & End Date (or Expected Graduation)", { required: false }), ctx()))).toBe("skip");
+    expect(val(answerFor(t("Provide your current address (including street, city, state, ZIP, and country)."), ctx()))).toContain(`${cfg.profile.person.zip}, United States`);
+    expect(val(answerFor(t("Location (city, state or zip code)"), ctx()))).toBe("Raleigh, NC");
+    expect(val(answerFor(t("City"), ctx()))).toBe("Raleigh");
+    expect(val(answerFor(q("Notice Period", { options: ["Immediately", "10 days", "20 days", "30 days"] }), ctx()))).toBe("20 days");
+    expect(val(answerFor(q("Soonest start date - Month", { options: ["Month", "January", "February"] }), ctx()))).toBe("January");
+  });
+  it("pay in the unit asked, year bands, how she heard, consent and offices", () => {
+    expect(val(answerFor(t("What is your expected rate in USD? Please include whether it's hourly, monthly, or per project.", { type: "textarea" }), ctx()))).toBe("$95,000 - $115,000 per year");
+    expect(val(answerFor(t("Requested Salary/Hrly (W2)"), ctx()))).toBe("$55 per hour");
+    expect(answerFor(t("Expected Salary / Day Rate"), ctx()).kind).toBe("ask");
+    expect(val(answerFor(q("Years of Experience", { options: ["No experience", "1+ year", "5+ year", "7+ year", "8+ year"] }), ctx()))).toBe("7+ year");
+    expect(answerFor(q("How did you hear about us?", { options: ["Ad on Website", "Indeed", "Other"] }), ctx()).kind).toBe("ask");
+    expect(answerFor(t("I consent to Acme retaining my personal information for consideration for future job opportunities for up to 24 months.", { type: "checkbox", required: false }), ctx()).kind).toBe("skip");
+    expect(answerFor(q("Are you open to working in person in our London office 2-3 times a week?", { ...yn, required: false }), ctx()).kind).toBe("skip");
+  });
+  it("test-automation experience is not an automated-applicant question", () => {
+    expect(answerFor(q("Do you have at least 5 years of hands-on experience designing, developing, and maintaining automated software tests?", yn), ctx()).kind).not.toBe("manual");
+    expect(answerFor(q("Are you a person of transgender experience?", { options: ["I CHOOSE NOT TO DISCLOSE", "NO", "YES"] }), ctx()).kind).not.toBe("manual");
+    expect(answerFor(q("Are you applying via an automated tool?", yn), ctx()).kind).toBe("manual");
+  });
+});

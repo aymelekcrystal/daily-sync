@@ -977,7 +977,6 @@
     "type": "select",
     "label": "Start date month",
     "required": false,
-    "answer": "Within 2 weeks",
     "standard": false
    },
    {
@@ -985,7 +984,6 @@
     "type": "number",
     "label": "Start date year",
     "required": false,
-    "answer": "Within 2 weeks",
     "standard": false
    },
    {
@@ -993,7 +991,8 @@
     "type": "text",
     "label": "What is your preferred first name?",
     "required": true,
-    "need": "new question"
+    "answer": "Crystal",
+    "standard": false
    },
    {
     "n": 11,
@@ -1024,14 +1023,16 @@
     "type": "text",
     "label": "What city do you currently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "Raleigh",
+    "standard": false
    },
    {
     "n": 15,
     "type": "select",
     "label": "What state and country do you currently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "USA-NC",
+    "standard": false
    },
    {
     "n": 16,

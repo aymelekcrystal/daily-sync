@@ -734,8 +734,8 @@
     "type": "select",
     "label": "Gender Identity",
     "required": true,
-    "answer": "Female",
-    "standard": true
+    "standard": true,
+    "need": "new question"
    },
    {
     "n": 19,
@@ -772,7 +772,8 @@
     "type": "select",
     "label": "Are you a protected veteran?",
     "required": true,
-    "need": "no option matches \"I am not a protected veteran\""
+    "answer": "I do not fall into one of the above categories of “protected veteran”",
+    "standard": true
    },
    {
     "n": 24,

@@ -50,6 +50,35 @@ function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date)
   return { items, manual };
 }
 
+/**
+ * Prepared answers again with today's rules: an item prepared before a rule was fixed keeps the old answer
+ * otherwise (seen 2026-12-25: "authorized ... without sponsorship" still "No" on six waiting forms). Her own
+ * replies and Claude's drafts are kept; an answer the rules no longer give goes back to her. Returns the count.
+ */
+export function refreshItems(cfg: Config, rec: JobRecord, now: Date): number {
+  let changed = 0;
+  for (const i of rec.form?.items ?? []) {
+    if (i.byHer || i.drafted || i.type === "file" || i.fillFailed) continue;
+    // same label and type: a Zoho title list and the name box beside it share "First Name"
+    const q = rec.form?.questions.find((x) => x.label === i.label && (!i.type || x.type === i.type)) ?? { key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required };
+    const a = answerFor(q, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
+    if (a.kind === "file") continue;
+    if (a.kind === "value") {
+      const v = Array.isArray(a.value) ? a.value.join(", ") : a.value;
+      if (v === i.answer) continue;
+      // a date worked out from today moves every day: replaced only once it is a week behind
+      if (i.answer !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(v) && /^\d{4}-\d{2}-\d{2}$/.test(i.answer) && Date.parse(v) - Date.parse(i.answer) < 7 * 864e5) continue;
+      Object.assign(i, { answer: v, need: undefined, standard: a.source === "eeo" || /salary|posting midpoint/.test(a.source) });
+      changed++;
+    } else if (i.answer !== undefined) {
+      // the rules no longer answer it (a question they used to get wrong): hers to answer, or left empty
+      Object.assign(i, { answer: undefined, need: a.kind === "skip" ? undefined : a.reason });
+      changed++;
+    }
+  }
+  return changed;
+}
+
 /** Questions still open that the model matches to one of her facts (factmap.ts): answered in place. */
 async function answerFromFacts(llm: Llm, cfg: Config, rec: JobRecord, items: ReviewItem[], now: Date): Promise<number> {
   if (!cfg.answers.facts) return 0;
@@ -249,17 +278,8 @@ export async function redraftStep(cfg: Config, store: JobStore, llm: Llm, onChan
   let n = 0;
   for (const rec of store.inState("posted", "manual")) {
     const items = rec.form?.items ?? [];
-    // answers added to the rules or learned since the job was prepared (e.g. "over the age of 18")
-    let answered = false;
-    for (const i of items) {
-      if (i.answer !== undefined || i.type === "file") continue;
-      const q = rec.form?.questions.find((x) => x.label === i.label) ?? { key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required };
-      const a = answerFor(q, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now: new Date() });
-      if (a.kind === "value") {
-        Object.assign(i, { answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, need: undefined });
-        answered = true;
-      }
-    }
+    // answers added or corrected in the rules since the job was prepared (e.g. "over the age of 18")
+    let answered = refreshItems(cfg, rec, new Date()) > 0;
     if (await answerFromFacts(llm, cfg, rec, items, new Date())) answered = true;
     if (answered) {
       store.save(rec);

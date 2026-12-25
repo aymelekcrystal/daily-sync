@@ -261,7 +261,7 @@
     "type": "text",
     "label": "City",
     "required": true,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -284,7 +284,8 @@
     "type": "text",
     "label": "Desired Pay",
     "required": true,
-    "need": "new question"
+    "answer": "$95,000 - $115,000",
+    "standard": false
    },
    {
     "n": 10,

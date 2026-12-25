@@ -357,7 +357,7 @@
     "type": "select",
     "label": "Desired Salary Type",
     "required": true,
-    "answer": "$95,000 - $115,000",
+    "answer": "Yearly",
     "standard": false
    },
    {
@@ -380,7 +380,8 @@
     "type": "text",
     "label": "Country",
     "required": true,
-    "need": "required, not filled"
+    "answer": "United States",
+    "standard": false
    },
    {
     "n": 17,
@@ -394,35 +395,40 @@
     "type": "text",
     "label": "State",
     "required": true,
-    "need": "required, not filled"
+    "answer": "NC",
+    "standard": false
    },
    {
     "n": 19,
     "type": "text",
     "label": "Zip Code - ZIP",
     "required": true,
-    "need": "required, not filled"
+    "answer": "27616",
+    "standard": false
    },
    {
     "n": 20,
     "type": "text",
     "label": "City",
     "required": true,
-    "need": "required, not filled"
+    "answer": "Raleigh",
+    "standard": false
    },
    {
     "n": 21,
     "type": "text",
     "label": "Country - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "United States",
+    "standard": false
    },
    {
     "n": 22,
     "type": "text",
     "label": "City - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "Raleigh",
+    "standard": false
    },
    {
     "n": 23,
@@ -436,14 +442,16 @@
     "type": "text",
     "label": "State - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "NC",
+    "standard": false
    },
    {
     "n": 25,
     "type": "text",
     "label": "Zip Code - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "27616",
+    "standard": false
    }
   ]
  },

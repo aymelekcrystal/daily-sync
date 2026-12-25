@@ -287,7 +287,8 @@
     "type": "radio",
     "label": "Will you now, or in the future, require sponsorship?",
     "required": true,
-    "need": "required, not filled"
+    "answer": "No",
+    "standard": false
    }
   ]
  },

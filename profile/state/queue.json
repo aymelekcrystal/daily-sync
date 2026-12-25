@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:38:56.075Z",
+ "updated": "2026-12-25T13:42:51.997Z",
  "autoOn": false,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -977,7 +977,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 13,
@@ -1011,7 +1011,7 @@
      "label": "Desired Salary Type",
      "type": "select",
      "required": false,
-     "answer": "$75,000"
+     "answer": "Yearly"
     },
     {
      "n": 18,
@@ -1024,14 +1024,14 @@
      "n": 19,
      "label": "Company Name",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 20,
      "label": "Company Phone Number",
      "type": "text",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     },
     {
      "n": 21,
@@ -1052,7 +1052,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 24,
@@ -1078,22 +1078,19 @@
      "n": 27,
      "label": "Start Date",
      "type": "text",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": false
     },
     {
      "n": 28,
      "label": "Starting Salary",
      "type": "text",
-     "required": false,
-     "answer": "$75,000"
+     "required": false
     },
     {
      "n": 29,
      "label": "Ending Salary",
      "type": "text",
-     "required": false,
-     "answer": "$75,000"
+     "required": false
     },
     {
      "n": 30,
@@ -1105,13 +1102,15 @@
      "n": 31,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 32,
      "label": "City - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 33,
@@ -1123,13 +1122,15 @@
      "n": 34,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 35,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -1245,7 +1246,7 @@
      "label": "Are you eligible to work in the United States without sponsorship (a US citizen or Permanent Resident)?",
      "type": "select",
      "required": true,
-     "answer": "No"
+     "answer": "Yes"
     },
     {
      "n": 9,
@@ -1294,13 +1295,15 @@
      "n": 16,
      "label": "This is a remote position open only to candidates based in the United States. Do you currently live in the U.S.?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 17,
      "label": "What state do you currently reside in?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 18,
@@ -1313,8 +1316,7 @@
      "n": 19,
      "label": "How would you describe your gender identity?",
      "type": "select",
-     "required": false,
-     "answer": "Woman"
+     "required": false
     },
     {
      "n": 20,
@@ -1376,7 +1378,7 @@
    "url": "https://brightvisiontechnologies.applytojob.com/apply/6ORBbIJZ59/AI-Quality-Assurance-Engineer?source=INDE&~",
    "salary": "$115,000 – $165,000",
    "resume": "profile/state/pdf/indeed_indeed_in-2209dbbff1e9128f/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "full": true,
    "chrome": false,
    "go": "https://brightvisiontechnologies.applytojob.com/apply/6ORBbIJZ59/AI-Quality-Assurance-Engineer?source=INDE&~#ds=indeed%3Aindeed%3Ain-2209dbbff1e9128f",
@@ -1448,7 +1450,8 @@
      "n": 10,
      "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "US Citizen"
     },
     {
      "n": 11,
@@ -1542,7 +1545,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -1633,7 +1636,8 @@
      "n": 10,
      "label": "Are you located in the US?",
      "type": "radio",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 11,
@@ -1727,7 +1731,7 @@
      "label": "Location (city, state or zip code)",
      "type": "text",
      "required": false,
-     "answer": "27616"
+     "answer": "Raleigh, NC"
     },
     {
      "n": 4,
@@ -1790,7 +1794,8 @@
      "n": 4,
      "label": "Name and Surname",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Crystal Aymelek"
     },
     {
      "n": 5,
@@ -1949,7 +1954,8 @@
      "n": 12,
      "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 13,
@@ -2087,7 +2093,8 @@
      "n": 10,
      "label": "What country do you currently reside in?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "USA"
     },
     {
      "n": 11,
@@ -2319,7 +2326,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 13,
@@ -2353,7 +2360,7 @@
      "label": "Desired Salary Type",
      "type": "select",
      "required": false,
-     "answer": "$95,000 - $115,000"
+     "answer": "Yearly"
     },
     {
      "n": 18,
@@ -2372,19 +2379,22 @@
      "n": 20,
      "label": "Zip Code - ZIP",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 21,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 22,
      "label": "City - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 23,
@@ -2396,13 +2406,15 @@
      "n": 24,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 25,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -2605,8 +2617,7 @@
      "n": 14,
      "label": "If yes, what type of sponsorship (i.e. H1B, TN, etc)?",
      "type": "text",
-     "required": false,
-     "answer": "No"
+     "required": false
     }
    ]
   },
@@ -2663,7 +2674,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -2751,7 +2762,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -2777,8 +2788,7 @@
      "n": 10,
      "label": "Yor experience is mobile e2e automation (+manual) for iOS and Android?",
      "type": "radio",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     },
     {
      "n": 11,
@@ -2844,7 +2854,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -2870,7 +2880,8 @@
      "n": 10,
      "label": "Desired Pay",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "$133,000"
     },
     {
      "n": 11,
@@ -3368,8 +3379,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": false,
-     "answer": "Crystal"
+     "required": false
     },
     {
      "n": 3,
@@ -3390,7 +3400,7 @@
      "label": "Mobile",
      "type": "select",
      "required": false,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 6,
@@ -3522,7 +3532,8 @@
      "n": 10,
      "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "US Citizen"
     },
     {
      "n": 11,
@@ -3654,7 +3665,8 @@
      "n": 14,
      "label": "Are you able to work in the United States?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 15,
@@ -3814,15 +3826,14 @@
      "n": 11,
      "label": "By providing your phone number you agree to receive informational text messages from Seek Now. Seek Now will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
      "type": "checkbox",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     },
     {
      "n": 12,
      "label": "Are you legally allowed to work in the United States without sponsorship?",
      "type": "radio",
      "required": true,
-     "answer": "No"
+     "answer": "Yes"
     },
     {
      "n": 13,
@@ -3924,7 +3935,7 @@
      "label": "Location - ZIP",
      "type": "text",
      "required": false,
-     "answer": "27616"
+     "answer": "Raleigh, NC"
     },
     {
      "n": 7,
@@ -3944,7 +3955,8 @@
      "n": 9,
      "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "US Citizen"
     },
     {
      "n": 10,
@@ -3979,8 +3991,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -4008,7 +4019,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 7,
@@ -4155,7 +4166,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -4208,7 +4219,7 @@
      "label": "Are you currently authorized to work in the United States without the need for visa sponsorship now or in the future?",
      "type": "radio",
      "required": true,
-     "answer": "No"
+     "answer": "Yes"
     }
    ]
   },
@@ -4359,8 +4370,7 @@
      "n": 15,
      "label": "Describe a mobile app you tested on both Android and iOS. Which tools did you use (Appium, UIAutomator, Espresso, XCUITest), and what was the hardest mobile-specific problem you solved?",
      "type": "textarea",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 16,
@@ -4488,7 +4498,8 @@
      "n": 12,
      "label": "Will you now, or in the future, require sponsorship?",
      "type": "radio",
-     "required": true
+     "required": true,
+     "answer": "No"
     }
    ]
   },
@@ -4532,8 +4543,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -4561,7 +4571,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 7,
@@ -4666,7 +4676,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -4686,7 +4696,8 @@
      "n": 9,
      "label": "Desired Pay",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "$95,000 - $115,000"
     },
     {
      "n": 10,
@@ -5042,13 +5053,15 @@
      "n": 8,
      "label": "Town",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 9,
      "label": "Postcode",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 10,
@@ -5076,7 +5089,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 14,
@@ -5089,7 +5102,8 @@
      "n": 15,
      "label": "Zipcode",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 16,
@@ -5141,19 +5155,22 @@
      "n": 23,
      "label": "Street Address",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Old Coach Road"
     },
     {
      "n": 24,
      "label": "City - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 25,
      "label": "Zipcode - ZIP",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -5254,7 +5271,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -5267,7 +5284,8 @@
      "n": 8,
      "label": "What is your expected rate in USD? Please include whether it's hourly, monthly, or per project.",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "$95,000 - $115,000 per year"
     },
     {
      "n": 9,
@@ -5285,7 +5303,8 @@
      "n": 11,
      "label": "Can you work at least 3 to 4 hours a day overlapping with U.S. Eastern business hours?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 12,
@@ -5325,7 +5344,7 @@
    "url": "https://ats.rippling.com/whisker-labs-careers/jobs/d5b38c31-c112-45ee-bfb2-575ccd767928/apply?jobBoardSlug=whisker-labs-careers&jobId=d5b38c31-c112-45ee-bfb2-575ccd767928&step=application",
    "salary": "",
    "resume": "profile/state/pdf/rippling_whisker-labs-careers_d5b38c31-c112-45ee-bfb2-575ccd767928/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "full": true,
    "chrome": false,
    "go": "https://ats.rippling.com/whisker-labs-careers/jobs/d5b38c31-c112-45ee-bfb2-575ccd767928/apply?jobBoardSlug=whisker-labs-careers&jobId=d5b38c31-c112-45ee-bfb2-575ccd767928&step=application#ds=rippling%3Awhisker-labs-careers%3Ad5b38c31-c112-45ee-bfb2-575ccd767928",
@@ -5362,8 +5381,7 @@
      "n": 5,
      "label": "Phone country code",
      "type": "select",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 6,
@@ -5471,8 +5489,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -5500,7 +5517,7 @@
      "label": "Mobile",
      "type": "select",
      "required": false,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 7,
@@ -5592,7 +5609,7 @@
      "label": "Mobile",
      "type": "select",
      "required": false,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 6,
@@ -5638,7 +5655,7 @@
    "url": "https://ats.rippling.com/janus/jobs/9483e8fb-da8e-41f7-a404-c4c0f411a81a/apply?jobBoardSlug=janus&jobId=9483e8fb-da8e-41f7-a404-c4c0f411a81a&step=application",
    "salary": "",
    "resume": "profile/state/pdf/rippling_janus_9483e8fb-da8e-41f7-a404-c4c0f411a81a/Crystal_Aymelek_Resume.pdf",
-   "auto": true,
+   "auto": false,
    "full": true,
    "chrome": false,
    "go": "https://ats.rippling.com/janus/jobs/9483e8fb-da8e-41f7-a404-c4c0f411a81a/apply?jobBoardSlug=janus&jobId=9483e8fb-da8e-41f7-a404-c4c0f411a81a&step=application#ds=rippling%3Ajanus%3A9483e8fb-da8e-41f7-a404-c4c0f411a81a",
@@ -5675,8 +5692,7 @@
      "n": 5,
      "label": "Phone country code",
      "type": "select",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 6,
@@ -5814,8 +5830,7 @@
      "n": 12,
      "label": "If you answered 'Yes' to the sponsorship question above, please provide additional details.",
      "type": "textarea",
-     "required": false,
-     "answer": "No"
+     "required": false
     },
     {
      "n": 13,
@@ -5833,8 +5848,7 @@
      "n": 15,
      "label": "How many years have you worked in quality assurance for consumer mobile apps?",
      "type": "select",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 16,
@@ -5938,8 +5952,7 @@
      "n": 8,
      "label": "Phone Number",
      "type": "radio",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     }
    ]
   },
@@ -5983,8 +5996,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -6005,7 +6017,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 6,
@@ -6026,7 +6038,7 @@
      "label": "Phone",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 9,
@@ -6039,14 +6051,14 @@
      "n": 10,
      "label": "Are you the age of 18 or above?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 11,
      "label": "Requested Salary/Hrly (W2)",
      "type": "text",
-     "required": true,
-     "answer": "$95,000 - $115,000"
+     "required": true
     },
     {
      "n": 12,
@@ -6115,8 +6127,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -6144,7 +6155,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 7,
@@ -6170,7 +6181,8 @@
      "n": 10,
      "label": "Current Employer",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 11,
@@ -6286,8 +6298,7 @@
      "n": 6,
      "label": "By providing your phone number you agree to receive informational text messages from Urrly. Urrly will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
      "type": "checkbox",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     }
    ]
   },
@@ -6315,7 +6326,8 @@
      "n": 2,
      "label": "Your Email",
      "type": "email",
-     "required": true
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
     },
     {
      "n": 3,
@@ -6761,7 +6773,8 @@
      "n": 10,
      "label": "What's your citizenship / employment eligibility?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "I am a U.S. Citizen/Permanent Resident"
     },
     {
      "n": 11,
@@ -7206,21 +7219,20 @@
      "n": 8,
      "label": "Start date month",
      "type": "select",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": false
     },
     {
      "n": 9,
      "label": "Start date year",
      "type": "number",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": false
     },
     {
      "n": 10,
      "label": "What is your preferred first name?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Crystal"
     },
     {
      "n": 11,
@@ -7247,13 +7259,15 @@
      "n": 14,
      "label": "What city do you currently reside in?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 15,
      "label": "What state and country do you currently reside in?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "USA-NC"
     },
     {
      "n": 16,
@@ -7439,8 +7453,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -7468,7 +7481,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 7,
@@ -7547,7 +7560,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 6,
@@ -7600,14 +7613,14 @@
      "label": "What is your expected salary for a monthly contract in dollars?",
      "type": "textarea",
      "required": true,
-     "answer": "$95,000 - $115,000"
+     "answer": "$8,750"
     },
     {
      "n": 14,
      "label": "What is your availability to start? Consider the deadline after passing the selection process.",
      "type": "select",
      "required": true,
-     "answer": "Within 2 weeks"
+     "answer": "In 15 days"
     },
     {
      "n": 15,
@@ -7643,8 +7656,7 @@
      "n": 20,
      "label": "What is your experience testing native mobile applications?",
      "type": "select",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 21,
@@ -7714,8 +7726,7 @@
      "n": 5,
      "label": "Phone number country",
      "type": "select",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     },
     {
      "n": 6,
@@ -7894,8 +7905,7 @@
      "n": 17,
      "label": "Please provide three professional references who are not related to you. (full name, designation, phone number, email, and relationship to you.)",
      "type": "textarea",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 18,
@@ -8119,7 +8129,7 @@
    "url": "https://jobs.ashbyhq.com/Vultr/b86215dc-54b8-4917-8b8c-3c09343dd4c5/application",
    "salary": "$75,000 – $100,000",
    "resume": "profile/state/pdf/ashby_vultr_b86215dc-54b8-4917-8b8c-3c09343dd4c5/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "full": true,
    "chrome": false,
    "go": "https://jobs.ashbyhq.com/Vultr/b86215dc-54b8-4917-8b8c-3c09343dd4c5/application#ds=ashby%3Avultr%3Ab86215dc-54b8-4917-8b8c-3c09343dd4c5",
@@ -8177,7 +8187,8 @@
      "n": 8,
      "label": "Which U.S. State are you located in?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 9,
@@ -8242,7 +8253,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -8360,7 +8371,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 6,
@@ -8374,7 +8385,7 @@
      "label": "Notice Period",
      "type": "select",
      "required": true,
-     "answer": "Within 2 weeks"
+     "answer": "15 days"
     },
     {
      "n": 8,
@@ -8424,8 +8435,7 @@
      "n": 15,
      "label": "Which one you have strong experience mobile / web testing?",
      "type": "textarea",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 16,
@@ -8775,7 +8785,8 @@
      "n": 6,
      "label": "What is your monthly expected compensation? Please express it in USD.",
      "type": "number",
-     "required": true
+     "required": true,
+     "answer": "8750"
     },
     {
      "n": 7,
@@ -8888,8 +8899,7 @@
      "n": 2,
      "label": "First Name",
      "type": "select",
-     "required": true,
-     "answer": "Crystal"
+     "required": true
     },
     {
      "n": 3,
@@ -8917,7 +8927,7 @@
      "label": "Mobile",
      "type": "select",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "United States +1"
     },
     {
      "n": 7,
@@ -9087,8 +9097,7 @@
      "n": 9,
      "label": "By providing your phone number you agree to receive informational text messages from Zact Inc.. Zact Inc. will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
      "type": "checkbox",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     }
    ]
   },
@@ -9221,7 +9230,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 9,
@@ -9350,7 +9359,7 @@
      "label": "Are you legally authorized to work in the United States without sponsorship?",
      "type": "radio",
      "required": true,
-     "answer": "NO"
+     "answer": "YES"
     }
    ]
   },
@@ -9525,7 +9534,7 @@
      "label": "Hourly Rate or Yearly Salary Expectations",
      "type": "text",
      "required": true,
-     "answer": "$95,000 - $115,000"
+     "answer": "$95,000 - $115,000 per year"
     },
     {
      "n": 7,
@@ -9552,7 +9561,7 @@
      "label": "Visa Status (H-1/GC/Citizen)",
      "type": "text",
      "required": false,
-     "answer": "Yes"
+     "answer": "US Citizen"
     },
     {
      "n": 11,
@@ -9565,8 +9574,7 @@
      "n": 12,
      "label": "Work Phone",
      "type": "text",
-     "required": false,
-     "answer": "(919) 635-5077"
+     "required": false
     },
     {
      "n": 13,
@@ -9928,7 +9936,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 12,
@@ -9955,7 +9963,7 @@
      "label": "Desired Salary Type",
      "type": "select",
      "required": true,
-     "answer": "$95,000 - $115,000"
+     "answer": "Yearly"
     },
     {
      "n": 16,
@@ -9974,7 +9982,8 @@
      "n": 18,
      "label": "Company Name",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 19,
@@ -9995,7 +10004,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 22,
@@ -10021,8 +10030,7 @@
      "n": 25,
      "label": "Start Date",
      "type": "text",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": false
     },
     {
      "n": 26,
@@ -10040,7 +10048,8 @@
      "n": 28,
      "label": "Start Date - MM/DD/YYYY",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "01/08/2027"
     },
     {
      "n": 29,
@@ -10052,13 +10061,15 @@
      "n": 30,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 31,
      "label": "City - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 32,
@@ -10070,13 +10081,15 @@
      "n": 33,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 34,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -10180,7 +10193,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 14,
@@ -10214,7 +10227,7 @@
      "label": "Desired Salary Type",
      "type": "select",
      "required": true,
-     "answer": "$95,000 - $115,000"
+     "answer": "Yearly"
     },
     {
      "n": 19,
@@ -10233,13 +10246,15 @@
      "n": 21,
      "label": "Zip Code - ZIP",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 22,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 23,
@@ -10251,13 +10266,15 @@
      "n": 24,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 25,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -10547,7 +10564,8 @@
      "n": 12,
      "label": "Name",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Crystal Aymelek"
     },
     {
      "n": 13,
@@ -10656,7 +10674,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -10720,7 +10738,7 @@
      "label": "City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 7,
@@ -10838,7 +10856,8 @@
      "n": 10,
      "label": "U.S. Citizen",
      "type": "radio",
-     "required": true
+     "required": true,
+     "answer": "U.S. Citizen"
     },
     {
      "n": 11,
@@ -10949,7 +10968,7 @@
      "label": "Our interview process typically consists of phone, Zoom, and/or in-person interviews. Are there any accommodations you would like to request at this time?",
      "type": "text",
      "required": true,
-     "answer": "(919) 635-5077"
+     "answer": "No"
     },
     {
      "n": 12,
@@ -11142,26 +11161,29 @@
      "n": 9,
      "label": "Are you authorized to work lawfully in the United States?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes, and I will not require sponsorship for employment visa status now or in the future."
     },
     {
      "n": 10,
      "label": "This position requires access to information and technology that is subject to U.S. export controls. Your responses to the questions below will be used solely to determine your eligibility under U.S. law to receive information and materials subject to U.S. export controls.",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "A United States citizen or national."
     },
     {
      "n": 11,
      "label": "Current city & state",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh, NC"
     },
     {
      "n": 12,
      "label": "Are you currently located in or near Colorado Springs, CO? If not, are you willing to relocate to Colorado Springs, CO?",
      "type": "select",
      "required": true,
-     "answer": "Yes, I live in or near Colorado Springs, CO."
+     "answer": "No, but I'm willing to relocate to Colorado Springs, CO."
     },
     {
      "n": 13,
@@ -11455,7 +11477,7 @@
      "label": "Desired Salary Type",
      "type": "select",
      "required": true,
-     "answer": "$95,000 - $115,000"
+     "answer": "Yearly"
     },
     {
      "n": 14,
@@ -11474,7 +11496,8 @@
      "n": 16,
      "label": "Country",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 17,
@@ -11486,31 +11509,36 @@
      "n": 18,
      "label": "State",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 19,
      "label": "Zip Code - ZIP",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 20,
      "label": "City",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 21,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 22,
      "label": "City - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 23,
@@ -11522,13 +11550,15 @@
      "n": 24,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 25,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -11864,8 +11894,7 @@
      "n": 18,
      "label": "Gender Identity",
      "type": "select",
-     "required": true,
-     "answer": "Female"
+     "required": true
     },
     {
      "n": 19,
@@ -11897,7 +11926,8 @@
      "n": 23,
      "label": "Are you a protected veteran?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "I do not fall into one of the above categories of “protected veteran”"
     },
     {
      "n": 24,
@@ -12015,7 +12045,8 @@
      "n": 11,
      "label": "Will you now, or in the future, require immigration support for employment status?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "No"
     },
     {
      "n": 12,
@@ -12206,7 +12237,8 @@
      "n": 12,
      "label": "Which state do you permanently reside in?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "North Carolina"
     },
     {
      "n": 13,
@@ -12380,8 +12412,7 @@
      "n": 18,
      "label": "Gender Identity",
      "type": "select",
-     "required": true,
-     "answer": "Female"
+     "required": true
     },
     {
      "n": 19,
@@ -12413,7 +12444,8 @@
      "n": 23,
      "label": "Are you a protected veteran?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "I do not fall into one of the above categories of “protected veteran”"
     },
     {
      "n": 24,
@@ -12529,7 +12561,7 @@
      "label": "Are you legally authorized to work in the United States without current or future sponsorship or transfer of sponsorship?",
      "type": "select",
      "required": true,
-     "answer": "No"
+     "answer": "Yes"
     },
     {
      "n": 14,
@@ -12776,13 +12808,15 @@
      "n": 10,
      "label": "What is your current location?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh, NC"
     },
     {
      "n": 11,
      "label": "Which town or city are your currently based in?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 12,
@@ -12821,7 +12855,8 @@
      "n": 17,
      "label": "Your email address",
      "type": "email",
-     "required": true
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
     }
    ]
   },
@@ -12990,7 +13025,7 @@
      "label": "Are you currently authorized to work in the U.S on a full-time basis without restriction and without visa sponsorship of any kind?",
      "type": "select",
      "required": true,
-     "answer": "No"
+     "answer": "Yes"
     },
     {
      "n": 8,
@@ -13345,7 +13380,8 @@
      "n": 12,
      "label": "Many AFS positions require US citizenship. Please indicate your citizenship status so we can determine eligibility for specific roles.",
      "type": "select",
-     "required": false
+     "required": false,
+     "answer": "US citizen"
     },
     {
      "n": 13,
@@ -13401,8 +13437,7 @@
      "n": 21,
      "label": "Were you an employee of the U.S. Government (including U.S. Congress or military) or any state or local government within the past 10 years? This includes entities owned or controlled by the U.S. Federal Government, such as Amtrak, the United States Postal Service, and USAID (see list of exceptions below).",
      "type": "select",
-     "required": true,
-     "answer": "27616"
+     "required": true
     },
     {
      "n": 22,
@@ -13441,7 +13476,8 @@
      "n": 27,
      "label": "Please identify your race",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "White"
     }
    ]
   },
@@ -13554,7 +13590,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 13,
@@ -13587,7 +13623,8 @@
      "n": 17,
      "label": "Desired Salary Type",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yearly"
     },
     {
      "n": 18,
@@ -13606,7 +13643,8 @@
      "n": 20,
      "label": "Company Name",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 21,
@@ -13618,8 +13656,7 @@
      "n": 22,
      "label": "Company Phone Number",
      "type": "text",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 23,
@@ -13640,7 +13677,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 26,
@@ -13666,8 +13703,7 @@
      "n": 29,
      "label": "Start Date",
      "type": "text",
-     "required": true,
-     "answer": "Within 2 weeks"
+     "required": true
     },
     {
      "n": 30,
@@ -13685,15 +13721,13 @@
      "n": 32,
      "label": "Starting Salary",
      "type": "text",
-     "required": false,
-     "answer": "$95,000 - $115,000"
+     "required": false
     },
     {
      "n": 33,
      "label": "Ending Salary",
      "type": "text",
-     "required": false,
-     "answer": "$95,000 - $115,000"
+     "required": false
     },
     {
      "n": 34,
@@ -13731,7 +13765,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 40,
@@ -13756,7 +13790,8 @@
      "n": 43,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 44,
@@ -13768,13 +13803,15 @@
      "n": 45,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 46,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -13837,8 +13874,7 @@
      "n": 7,
      "label": "Expected Salary / Day Rate",
      "type": "text",
-     "required": true,
-     "answer": "$95,000 - $115,000"
+     "required": true
     }
    ]
   },
@@ -13944,7 +13980,8 @@
      "n": 11,
      "label": "Can you provide verification of both your identity and authorization to work in the United States, to the extent required by law?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 12,
@@ -13957,7 +13994,8 @@
      "n": 13,
      "label": "Based on the below information, would you meet the requirements for a deemed export license in order to access EAR - controlled technology?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 14,
@@ -14036,13 +14074,14 @@
      "label": "Have you ever renounced your United States citizenship?",
      "type": "select",
      "required": true,
-     "answer": "Yes"
+     "answer": "No"
     },
     {
      "n": 27,
      "label": "What city do you currently reside in?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 28,
@@ -14075,7 +14114,8 @@
      "n": 32,
      "label": "Please identify your race",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "White"
     }
    ]
   },
@@ -14164,8 +14204,7 @@
      "n": 11,
      "label": "Start date year",
      "type": "number",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": false
     },
     {
      "n": 12,
@@ -14222,7 +14261,8 @@
      "n": 20,
      "label": "What state do you currently reside in?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "North Carolina"
     },
     {
      "n": 21,
@@ -14550,7 +14590,7 @@
      "label": "Must be legally authorized to work in the United States without employer sponsorship, now or in the future.",
      "type": "radio",
      "required": true,
-     "answer": "NO"
+     "answer": "YES"
     }
    ]
   },
@@ -14743,7 +14783,8 @@
      "n": 9,
      "label": "Current Company",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 10,
@@ -14861,7 +14902,8 @@
      "n": 9,
      "label": "Current Company",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 10,
@@ -14985,7 +15027,8 @@
      "n": 10,
      "label": "Which state do you currently reside in?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "North Carolina"
     },
     {
      "n": 11,
@@ -15160,7 +15203,8 @@
      "n": 7,
      "label": "Current company",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Teladoc Health"
     },
     {
      "n": 8,
@@ -15173,7 +15217,8 @@
      "n": 9,
      "label": "In what City, State do you currently reside?",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh, NC"
     },
     {
      "n": 10,
@@ -15256,13 +15301,14 @@
      "label": "Provide your current address (including street, city, state, ZIP, and country).",
      "type": "text",
      "required": true,
-     "answer": "27616"
+     "answer": "Old Coach Road, Raleigh, NC 27616, United States"
     },
     {
      "n": 8,
      "label": "Please select your current state of residence.",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 9,
@@ -15286,8 +15332,7 @@
      "n": 12,
      "label": "Start Date & End Date (or Expected Graduation)",
      "type": "text",
-     "required": false,
-     "answer": "Within 2 weeks"
+     "required": false
     },
     {
      "n": 13,
@@ -15408,7 +15453,7 @@
      "label": "City",
      "type": "text",
      "required": true,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 11,
@@ -15429,7 +15474,7 @@
      "label": "Country",
      "type": "select",
      "required": true,
-     "answer": "United States"
+     "answer": "United States +1"
     },
     {
      "n": 14,

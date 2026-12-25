@@ -297,7 +297,8 @@
     "type": "number",
     "label": "What is your monthly expected compensation? Please express it in USD.",
     "required": true,
-    "need": "hourly posting, number field"
+    "answer": "8750",
+    "standard": false
    },
    {
     "n": 7,
