@@ -17,6 +17,7 @@ const stub = (queue: unknown, pw: string | null = null, store: Record<string, un
     if (msg.type === "queue") cb({ ok: true, data: (() => { const q = ${JSON.stringify(queue)}; const m = /[#&]ds=([^&]+)/.exec(location.hash); let id = m ? decodeURIComponent(m[1]) : ""; try { if (id) sessionStorage.setItem("__bg_id", id); else id = sessionStorage.getItem("__bg_id") || ""; } catch {} for (const j of q.jobs || []) if (j.id === id && !j.keepUrl) j.url = location.href.split("#")[0]; return q; })() });
     else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
     else if (msg.type === "account:creds") cb({ ok: true, data: ${JSON.stringify(pw ? { pw, at: pwAt } : null)} });
+    else if (msg.type === "account:lock") { const k = "acct-busy:" + msg.key; if (msg.release) { window.__store[k] = ""; cb({ ok: true, data: { granted: true } }); } else if (window.__store[k] && Date.now() - Date.parse(window.__store[k]) < 180000) cb({ ok: true, data: { granted: false } }); else { window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted: true } }); } }
     else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
     else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
     else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
@@ -177,23 +178,23 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     const r = await acct("", {}, { wait: SENT });
     expect(r.wd.account).toEqual({ email: cfg.profile.person.email, pw: "Shared!Pass9", same: true, terms: true });
     expect(r.wd.pages).toEqual(["posting", "signin", "emailsignin", "create", "resume", "info", "questions", "review", "done"]);
-    expect(r.store["acct:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
-    expect(r.store["acct-try:acme.wd5.myworkdayjobs.com"]).toBe("");
+    expect(r.store["acct:acme.myworkdayjobs.com"]).toBeTruthy();
+    expect(r.store["acct-try:acme.myworkdayjobs.com"]).toBe("");
   }, 120000);
   it("a wrong shared password is tried once per company, never again by itself (her account must not get locked)", async () => {
-    const r1 = await acct("", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" }, { pw: "Wrong!Pass9" });
+    const r1 = await acct("", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z" }, { pw: "Wrong!Pass9" });
     expect(r1.msgs.at(-1)!.why).toMatch(/did not let me in/);
-    expect(r1.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    expect(r1.store["acct-fail:acme.myworkdayjobs.com"]).toBeTruthy();
     expect(r1.typed).toBe(false); // not left typed in the form
     const r2 = await acct("", r1.store, { pw: "Wrong!Pass9" });
     expect(r2.msgs.at(-1)!.why).toMatch(/did not work on this company's Workday site before/);
     expect(r2.wd.pages).not.toContain("emailsignin");
   }, 180000);
   it("a password saved again after a failure is tried once more (she may have fixed it)", async () => {
-    const store = { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z", "acct-fail:acme.wd5.myworkdayjobs.com": "2026-12-25T01:00:00Z", "acct-try:acme.wd5.myworkdayjobs.com": "2026-12-25T01:00:00Z" };
+    const store = { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z", "acct-fail:acme.myworkdayjobs.com": "2026-12-25T01:00:00Z", "acct-try:acme.myworkdayjobs.com": "2026-12-25T01:00:00Z" };
     const r = await acct("", store, { pwAt: Date.parse("2026-12-25T02:00:00Z"), wait: SENT });
     expect(r.wd.signedInAs).toBe("Shared!Pass9");
-    expect(r.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBe("");
+    expect(r.store["acct-fail:acme.myworkdayjobs.com"]).toBe("");
   }, 120000);
   it("on myworkdaysite.com each company in the path has its own marks", async () => {
     const r1 = await acct("", { "acct:wd1.myworkdaysite.com/beta": "2026-12-25T00:00:00Z" }, { pw: "Wrong!Pass9", job: 1 });
@@ -206,46 +207,46 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
   }, 180000);
   // second and third whole-program reviews, 2026-12-25
   it("a sign-in press that got no answer is never pressed again on the next load", async () => {
-    const r1 = await acct("&silent=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
+    const r1 = await acct("&silent=1", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
     expect(r1.wd.presses).toBe(1);
-    expect(r1.store["acct-try:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    expect(r1.store["acct-try:acme.myworkdayjobs.com"]).toBeTruthy();
     const r2 = await acct("&silent=1", r1.store);
     expect(r2.wd.presses).toBe(0);
     expect(r2.msgs.at(-1)!.why).toMatch(/tried the shared password/);
   }, 180000);
   it("a form that disappears for a loading screen and comes back with an error is no sign-in", async () => {
-    const r = await acct("&flicker=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
+    const r = await acct("&flicker=1", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
     expect(r.msgs.at(-1)!.why).toMatch(/did not let me in/);
-    expect(r.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    expect(r.store["acct-fail:acme.myworkdayjobs.com"]).toBeTruthy();
     expect(r.wd.submitted).toBe(false);
   }, 90000);
   it("with an account recorded, a page that opens on Create Account goes to Sign In first", async () => {
-    const r = await acct("&createfirst=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" }, { wait: SENT });
+    const r = await acct("&createfirst=1", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z" }, { wait: SENT });
     expect(r.wd.signedInAs).toBe("Shared!Pass9");
     expect(r.wd.account).toBeUndefined(); // no second account
   }, 120000);
   it("a password-rule error beside a static verification hint is a failure, not an opened account", async () => {
     const r = await acct("&rules=1", {});
     expect(r.msgs.at(-1)!.why).toMatch(/password rules/);
-    expect(r.store["acct:acme.wd5.myworkdayjobs.com"]).toBeFalsy();
-    expect(r.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    expect(r.store["acct:acme.myworkdayjobs.com"]).toBeFalsy();
+    expect(r.store["acct-fail:acme.myworkdayjobs.com"]).toBeTruthy();
   }, 90000);
   // re-read of 2026-12-25
   it("a loading screen that keeps the step bar is no sign-in (the wrong password is not pressed again)", async () => {
-    const r1 = await acct("&flicker=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
-    expect(r1.store["acct-fail:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    const r1 = await acct("&flicker=1", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
+    expect(r1.store["acct-fail:acme.myworkdayjobs.com"]).toBeTruthy();
     const r2 = await acct("&flicker=1", r1.store);
     expect(r2.wd.presses).toBe(0);
   }, 180000);
   it("a verification hint that stood on the Create form before the press, and a late error, open no account", async () => {
     const r = await acct("&rules=1&late=1", {});
     expect(r.msgs.at(-1)!.why).toMatch(/password rules/);
-    expect(r.store["acct:acme.wd5.myworkdayjobs.com"]).toBeFalsy();
+    expect(r.store["acct:acme.myworkdayjobs.com"]).toBeFalsy();
   }, 90000);
   it("'not been verified' after a sign-in keeps the try mark: Sign In is not pressed on every load", async () => {
-    const r1 = await acct("&unverified=1", { "acct:acme.wd5.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
+    const r1 = await acct("&unverified=1", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z" });
     expect(r1.msgs.at(-1)!.why).toMatch(/not verified yet/);
-    expect(r1.store["acct-try:acme.wd5.myworkdayjobs.com"]).toBeTruthy();
+    expect(r1.store["acct-try:acme.myworkdayjobs.com"]).toBeTruthy();
     const r2 = await acct("&unverified=1", r1.store);
     expect(r2.wd.presses).toBe(0);
   }, 180000);
@@ -260,6 +261,30 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     expect(r.store["acct:wd1.myworkdaysite.com/beta"]).toBeTruthy();
     expect(r.store["acct:wd1.myworkdaysite.com"]).toBeUndefined();
   }, 120000);
+  // second re-read of 2026-12-25
+  it("another tab holding the company's lock: nothing is read or pressed here", async () => {
+    const r = await acct("", { "acct:acme.myworkdayjobs.com": "2026-12-25T00:00:00Z", "acct-busy:acme.myworkdayjobs.com": new Date().toISOString() });
+    expect(r.wd.presses).toBe(0);
+    expect(r.msgs.at(-1)!.why).toMatch(/another tab/);
+  }, 90000);
+  it("her own sign-in lifts the try mark but keeps the shared password's failure", async () => {
+    const store = { "acct-fail:acme.myworkdayjobs.com": "2026-12-25T01:00:00Z", "acct-try:acme.myworkdayjobs.com": "2026-12-25T01:00:00Z" };
+    const page = await browser.newPage();
+    await page.route(/myworkday(jobs|site)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/html", body: html }));
+    await page.addInitScript(stub(acctQueue, "Shared!Pass9", store));
+    await page.goto(jobs[0]!.url + "#ds=" + encodeURIComponent(jobs[0]!.id) + "&send=1&auto=1"); // signed in already
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as { __store: Record<string, string> }).__store["acct-try:acme.myworkdayjobs.com"] === "", undefined, { timeout: 60000 });
+    const st = await page.evaluate(() => (window as unknown as { __store: Record<string, string> }).__store);
+    expect(st["acct-fail:acme.myworkdayjobs.com"]).toBe("2026-12-25T01:00:00Z");
+    await page.close();
+  }, 90000);
+  it("on myworkdaysite.com another company's page with the same posting code opens no account", async () => {
+    const r = await acct("", {}, { job: 1, at: "https://wd1.myworkdaysite.com/recruiting/gamma/External/job/QA_JR2" });
+    expect(r.wd.presses).toBe(0);
+    expect(r.wd.account).toBeUndefined();
+  }, 90000);
   it("the password is never typed into a box that shows it (not type=password)", async () => {
     const r = await acct("&pwtext=1", {});
     expect(r.typed).toBe(false);

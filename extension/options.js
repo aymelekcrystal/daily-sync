@@ -32,7 +32,8 @@ chrome.storage.local.get(null).then((all) => {
 chrome.storage.local.get("acctPass").then((c) => { $("acctmsg").textContent = c.acctPass ? "A password is saved." : "No password saved yet."; });
 $("saveacct").onclick = async () => {
   const v = $("acct").value;
-  if (!v) { $("acctmsg").textContent = "Type the password first."; return; }
+  // an empty save removes the password: no account is opened or signed in to any more
+  if (!v) { await chrome.storage.local.remove("acctPass"); await chrome.storage.local.set({ acctPassAt: Date.now() }); $("acctmsg").textContent = "Password removed."; return; }
   await chrome.storage.local.set({ acctPass: v, acctPassAt: Date.now() });
   $("acct").value = "";
   $("acctmsg").textContent = "Saved. It stays only in this Chrome.";

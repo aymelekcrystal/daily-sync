@@ -353,6 +353,8 @@ chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === "auto") autoTick().catch(() => {});
 });
 
+// the queue that serialises Workday account locks (see "account:lock")
+let acctLockQ = Promise.resolve();
 async function handle(msg, sender) {
   // which job a tab is on (kept in session storage: the worker sleeps between messages)
   if (msg.type === "tabjob") { if (sender.tab) await chrome.storage.session.set({ ["tab" + sender.tab.id]: msg.id }); return { ok: true }; }
@@ -394,6 +396,19 @@ async function handle(msg, sender) {
   if (msg.type === "install") return { ok: true, data: await install() };
   // generic helpers so new page code (auto-updated) rarely needs a new background
   // the shared account password she typed in the settings: only for the account sites' own pages, never stored elsewhere
+  // one Workday account step per company at a time: test and take in one step (messages from two tabs interleave)
+  if (msg.type === "account:lock") {
+    const k = "u:acct-busy:" + String(msg.key || "");
+    const run = acctLockQ.then(async () => {
+      if (msg.release) { await chrome.storage.local.set({ [k]: "" }); return { granted: true }; }
+      const cur = (await chrome.storage.local.get(k))[k];
+      if (cur && Date.now() - Date.parse(cur) < 3 * 60 * 1000) return { granted: false };
+      await chrome.storage.local.set({ [k]: new Date().toISOString() });
+      return { granted: true };
+    });
+    acctLockQ = run.catch(() => null);
+    return { ok: true, data: await run };
+  }
   if (msg.type === "account:creds") {
     let host = "", secure = false;
     // the asking frame's own address, top frame only, https only: a frame of another site inside a Workday page,

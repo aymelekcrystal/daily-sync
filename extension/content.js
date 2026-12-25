@@ -395,7 +395,15 @@
   // ---- Workday: the posting page opens the application with Apply, then "Autofill with Resume" (Workday reads her
   // resume into the experience pages), and asks once per company for a sign-in
   // the posting's own Workday site: a tagged link that landed on another company's site opens nothing there
-  const jobHere = () => { try { return !!state.job && new URL(state.job.url).host === location.host && onPosting(); } catch { return false; } };
+  // (the same company: on myworkdaysite.com every company shares the host, so the company in the path must match too)
+  const jobHere = () => {
+    try {
+      if (!state.job || !onPosting()) return false;
+      if (!WD_HOST.test(location.hostname)) return new URL(state.job.url).host === location.host; // a company's own domain
+      const k = acctKey(state.job.url);
+      return !!k && k === acctKey();
+    } catch { return false; }
+  };
   async function wdOpen() {
     if (state.wdOpened || window.top !== window || !jobHere()) return false;
     const apply = document.querySelector(WD("adventureButton"));
@@ -430,12 +438,17 @@
   // (/recruiting/<company>/...), on myworkdayjobs.com each company has its own host
   const WD_HOST = /(^|\.)(myworkdayjobs\.com|myworkdaysite\.com)$/;
   // (/<language>/recruiting/<company>/...), on myworkdayjobs.com each company has its own host. null: not known
-  const acctKey = () => {
-    const h = location.hostname.toLowerCase();
-    if (!/(^|\.)myworkdaysite\.com$/.test(h)) return h;
-    const parts = location.pathname.split("/").filter(Boolean);
-    const i = parts.slice(0, 2).findIndex((x) => x.toLowerCase() === "recruiting");
-    return i >= 0 && parts[i + 1] ? `${h}/${decodeURIComponent(parts[i + 1]).toLowerCase()}` : null;
+  // On myworkdayjobs.com the company is the first part of the host (acme.wd5. and acme. are one company).
+  const acctKey = (href = location.href) => {
+    try {
+      const u = new URL(href);
+      const h = u.hostname.toLowerCase();
+      if (/(^|\.)myworkdayjobs\.com$/.test(h)) return `${h.split(".")[0]}.myworkdayjobs.com`;
+      if (!/(^|\.)myworkdaysite\.com$/.test(h)) return null;
+      const parts = u.pathname.split("/").filter(Boolean);
+      const i = parts.slice(0, 2).findIndex((x) => x.toLowerCase() === "recruiting");
+      return i >= 0 && parts[i + 1] ? `${h}/${decodeURIComponent(parts[i + 1]).toLowerCase()}` : null;
+    } catch { return null; }
   };
   // a mark of this company, or null; a failed read is "unknown" and stops the step (never "never tried")
   const acctMark = async (kind, key) => {
@@ -462,24 +475,24 @@
     const saved = await send({ type: "account:creds", which: "saved" });
     if (!saved || !saved.ok || !saved.data || !email) return { done: false, why: "sign in once on this company's Workday site (or type the shared password in the extension's settings once and I open the accounts)" };
     const savedAt = saved.data.at || 0;
+    // one account step per company at a time (automatic sending opens several tabs): the background tests and takes
+    // the lock in one step, before any mark is read
+    const lock = await send({ type: "account:lock", key });
+    if (!lock || !lock.ok || !lock.data || !lock.data.granted) return { done: false, why: "another tab is opening this company's Workday account: try again in a few minutes" };
     try {
       if (!stale(await acctMark("fail", key), savedAt)) return { done: false, why: "the shared password did not work on this company's Workday site before: sign in once yourself (or save a new password in the extension's settings)" };
       // one pressed attempt per company until one succeeds: a press whose answer was never read (page reload, tab
       // closed, no visible answer) counts too, so a wrong password is never pressed again and again (her account could lock)
       if (!stale(await acctMark("try", key), savedAt)) return { done: false, why: "I tried the shared password on this company's Workday site once and saw no sign-in: sign in once yourself" };
-      // one account step per company at a time (automatic sending opens several tabs)
-      const busy = await acctMark("busy", key);
-      if (busy && Date.now() - Date.parse(busy) < 3 * 60 * 1000) return { done: false, why: "another tab is opening this company's Workday account: try again in a few minutes" };
       const had = await send({ type: "store:get", key: "acct:" + key });
       if (!had || !had.ok) throw new Error("store");
       const c = await send({ type: "account:creds" });
       const pw = c && c.ok && c.data && c.data.pw;
       if (!pw) return { done: false, why: "sign in once on this company's Workday site (or type the shared password in the extension's settings once and I open the accounts)" };
-      await acctSet("busy", key, new Date().toISOString());
-      try { return await wdAccountNow(pw, email, key, !!had.data); } finally { await send({ type: "store:set", key: "acct-busy:" + key, value: "" }); }
+      return await wdAccountNow(pw, email, key, !!had.data);
     } catch {
       return { done: false, why: "I could not read or write the extension's own notes for this company: sign in once yourself" };
-    }
+    } finally { await send({ type: "account:lock", key, release: true }); }
   }
   async function wdAccountNow(pw, email, key, had) {
     const fail = async (why) => { await acctSet("fail", key, new Date().toISOString()); return { done: false, why }; };
@@ -570,6 +583,9 @@
     if (wdSignIn()) return false;
     const drop = document.querySelector(WD("file-upload-drop-zone"));
     if (drop && visible(drop)) return true;
+    if ([...document.querySelectorAll("input[type=password]")].some(visible)) return false;
+    const next = document.querySelector(WD("bottom-navigation-next-button"));
+    if (next && visible(next)) return true;
     const cur = document.querySelector(WD("progressBarActiveStep"));
     return !!cur && !!cur.previousElementSibling;
   }
@@ -584,8 +600,9 @@
     state.acctChecking = false;
     if (!wdProof()) return;
     state.acctCleared = true;
+    // she is in (maybe with her own password): another try may happen; a failed shared password stays failed
+    // until she saves a password again or a sign-in with it succeeds
     await send({ type: "store:set", key: "acct-try:" + key, value: "" });
-    await send({ type: "store:set", key: "acct-fail:" + key, value: "" });
   }
   function waitSignIn() {
     if (state.waitingSignIn) return;
