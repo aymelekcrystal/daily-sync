@@ -90,7 +90,7 @@ function render() {
     return;
   }
   if (page === "review") {
-    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(3)}<h3>Review</h3><p>Please review your application.</p><div><button ${A("bottom-navigation-next-button")}>Submit</button></div></div>`;
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(3)}<h3>Review</h3><p>Please review your application.</p><div><button ${A("pageFooterBackButton")}>Back</button><button ${A("bottom-navigation-next-button")}>Submit</button></div></div>`;
     return;
   }
   if (page === "done") app.innerHTML = `<h2>Application Submitted</h2><p>Thank you for applying. We have received your application.</p>`;
@@ -158,6 +158,8 @@ document.addEventListener("click", (ev) => {
     (window.__promptFor || document).closest("[data-automation-id=multiSelectContainer]").querySelector("[data-automation-id=selectedItemList]").appendChild(li);
     return;
   }
+  // Back: the earlier page is drawn again (new controls)
+  if (t.closest("[data-automation-id=pageFooterBackButton]")) { page = { review: "questions", questions: "info" }[page] || page; render(); return; }
   const nb = t.closest("[data-automation-id=bottom-navigation-next-button]");
   if (nb) {
     const errs = document.getElementById("errs");
