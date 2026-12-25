@@ -75,6 +75,20 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     await page.close();
   }, 120000);
 
+  it("a search prompt other than 'How did you hear' takes her answer or nothing (never a near or first choice)", async () => {
+    const q = { ...queue, jobs: [{ ...queue.jobs[0]!, items: [...queue.jobs[0]!.items, { n: 2, label: "Field of Study", answer: "Computer Science" }] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(q));
+    await page.goto(fixture + "?study=1#ds=" + encodeURIComponent("workday:acme:JR1"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => !!document.querySelector("#source--source") && !!document.querySelector("[data-automation-id=formField-source] [data-automation-id=selectedItem]"), undefined, { timeout: 90000 });
+    await page.waitForTimeout(4000);
+    const chosen = await page.evaluate(() => [...document.querySelectorAll("[data-automation-id=formField-fieldOfStudy] [data-automation-id=selectedItem]")].map((x) => x.textContent));
+    expect(chosen).toEqual([]);
+    await page.close();
+  }, 120000);
+
   it("on the sign-in screen it asks her to sign in once and goes on by itself after that", async () => {
     const page = await open("&send=1&auto=1", "?signedin=0");
     await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });
