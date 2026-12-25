@@ -59,6 +59,9 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     /\bif you are an? (ai|bot|llm|robot|machine|(large )?language model)\b|\b(type|include|write|enter) the word\b/,
     // sixth review X7: named assistants, agents and services next to this application or its answers
     new RegExp(String.raw`\b(claude|gemini|copilot|chat ?gpt|gpt\w*|bard|perplexity|grok|ai assistants?|chat ?bots?|ai agents?|an agent|third ?part\w*( services?| tools?| software| apps?)?|browser extensions?|yourself|someone else|anyone else|another person)\b.*\b(this application|(your|my) application|to apply|these answers|(your|my) (answers|responses)|this submission|this form|questions on this page|(prepare|prepared|write|wrote|written|complete|completed|fill|filled|answer|answered) (this|these|it))\b`),
+    // seventh review B13: a tool / AI / script within a few words of applying or answering, and "are you an AI"
+    /\b(tools?|ai|automation|bots?|assistants?|software|extensions?|scripts?|plugins?)\b(\s+\w+){0,4}\s+(apply|applying|answering|(this|your|the) application|(answer|answering) (this|these|the) questions?|fill(ing)?( in| out)? (this|the) (form|questionnaire|application)|this questionnaire|submit(ting)? (this|your))\b/,
+    /\bare you (an? )?(ai|bot|robot|machine|(ai |large )?language model|llm|human)\b/,
     /\b(written|prepared|completed|filled( out)?|answered|submitted|typed) by (you|yourself)\b|\bby yourself\b|\b(did|has|have) (anyone|someone|somebody) (else )?help\w*\b|\bmass apply\w*\b|\bapplication services?\b|\b(this application|(your|this|my) (application|submission)|this form)\b.*\b(on (your|my) behalf|agents?|assistants?|claude|gemini|copilot|chat ?bots?|someone|anyone|somebody)\b/
   ];
   var AGENT = /\b(ai agent|bot|robot)\b/;
@@ -78,13 +81,18 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     return !LEARN_OK.test(norm(label)) || unsafeToKeep(label);
   }
 
+  // engine/forms/yesno.ts
+  var QUALIFIER = String.raw`\b(but|with|if|only|except|unless|sponsor\w*|visa|expense|cost|own|not|require\w*|need\w*|pending|later|soon|after|once|willing|interested|open to|relocat\w*|however|depend\w*|partial\w*|some|limited|future)\b`;
+  var YES_OPTS = [/^(yes|y|true)$/, new RegExp(String.raw`^yes\b(?!.*${QUALIFIER})`)];
+  var NO_OPTS = [/^(no|n|false)$/, new RegExp(String.raw`^no\b(?!.*${QUALIFIER.replace("|not|", "|")})`)];
+
   // engine/forms/vocab.ts
   var VOCAB = {
     "26445440": "applying basis begin canada country employer employers employment full future hold if immediately job legal live located location offered permanent position posted proof province specified submit time unrestricted upon verification within",
     "61189511": "drawn",
-    "07d75463": "afs amtrak below congress controlled either employee enlisted entities exceptions five government includes including last local owned past personnel postal see served service serving united usaid while within working years",
+    "07d75463": "five government last local served within years",
     "0b78fc28": "ability background card clearance demonstrate dod eligibility employment green holder including maintain meet obtain pass position purposes requirement requires respond role security states united",
-    "0f5ab0d5": "ability activities affiliates agreements applying before bound but close company compete confidentiality contractual corp disclosure duties employer employment ever familial full inc includes independent limit months non obligations other part past perform personal position project relationships restrict solicitation sony subsidiaries temporary time vendor vmd zignaai",
+    "0f5ab0d5": "ability activities affiliates agreements applying before bound but close company compete confidentiality contractual corp disclosure duties employer employment ever familial full inc includes limit non obligations other part past perform personal position relationships restrict solicitation sony subsidiaries time vmd zignaai",
     "109efb97": "consists interview interviews like person phone process time typically zoom",
     "1d27fd3e": "province state",
     "1f03ec3e": "able alabama angeles annum approved arizona arrangement attendance aurora available bay boston boulder california carmel carolina charlotte chicago colorado comfortable comply confirmed connecticut ct days dc delaware designated distance downtown dss five fl florida following francisco ga georgia harrisburg hq ia if il illinois includes including indianapolis island jersey lawrenceville least location los louisiana ma maine maryland massachusetts md meet mi michigan middletown minnesota missouri mn mountain nc nevada new nh north ny nyc occastional oh ohio ok okay oklahoma once one open oregon pa part pennsylvania playa policy position primarily relocate remote report require requirement requires rhode ri role san sc schedule south state states tennessee texas three thursday time times tn travel tri tuesday two tx utah va view virginia vista washington wednesday week willing wisconsin within work working york",
@@ -99,7 +107,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     "41abacaa": "extent law states united work",
     "44a88de5": "automation similar tools",
     "46b41045": "ability accept active agreed agreement another applying aware between carry circumstances company containing contractual employer entity former hinder hiring impact job join offer other out person prior regarding relationships signed subject under work",
-    "4a461353": "full legal permanent residence",
+    "4a461353": "permanent residence",
     "4f3bec4a": "apartment if unit",
     "536c09e1": "agency applying behalf company qa",
     "5bdbb0c9": "card citizen cpt gc green h1b holder opt states united",
@@ -114,8 +122,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     "7bc28eb9": "years",
     "7d3c1ee1": "comfortable experience hands most professional testing",
     "7eeee7a2": "apply jobs resume",
-    "8570b3a4": "authorized employed employment future legal legally permit require right sponsorship status valid visa",
-    "872eb6ce": "blockchain building clinical company crypto data ehr experience five handle indsutry information last other patient prior professional regulated supporting systems technology testing worked workflows working years",
+    "8570b3a4": "authorized legally",
+    "872eb6ce": "blockchain building clinical crypto data ehr experience handle indsutry information other patient professional regulated supporting systems technology testing worked workflows working",
     "8a261f15": "assurance building co engineering hands internship job maintaining op paid part production professional relevant software strategy total writing written",
     "8aac02a2": "1b 1b1 active ahead applying authorization based begin c2c case company continue country cpt ead employ employer employment example future hire holders if includes job legally letter location longer maintain moment opt order permanent plan province re related residency role states status stem temporary term time tn training transfer type united usa work",
     "8b6bf9f7": "many worked years",
@@ -131,7 +139,6 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     "aa18929d": "accurately describes identify most",
     "aa84c937": "automated automation engineering exp experience focused includes including qa quality sdet software test testing tests writing",
     "b084f1dd": "location need role specified work",
-    "b0e87259": "ability advanced bilingual complex documents draft higher including independently intermediate interpret language legal level native professional review simplified terminology upper using written",
     "b1d0be27": "job perform",
     "b3d2db6b": "allowed america authorized basis canada citizen eligible employer full future kind legally need needing permanent requiring resident states time transfer united visa work",
     "b5d162b6": "home local number primary",
@@ -141,7 +148,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     "d2a9af4b": "code live write",
     "d3cceadf": "available below if link profile url urlplease",
     "d86e4e6e": "afs best describes determine eligibility many option positions require roles specific states united",
-    "d9561f6c": "abide above accordance accurate accurately administer affect again allow answered answers applicable applicant application arriving authorize authorized background behalf best bound california candidacy cause change changed checked checking clicking collect collected collecting collection communication company conditions conduct confidential consideration contained contract contractor copy correct create dates decision declaration defined delete demographic discharge disclosure discrepancies discretion dismissal disqualification document during emails employed employee employer employment eu event executive experience facts factual false falsification federal finally following forms further general given grounds herein hiring if included including intended interpret interview investigation job keep knowledge law lead leads leaving listed manager maximum means misleading misrepresentation modify name nature necessary neither nor not offer omission omissions onboarding operations opportunities oral organization other otherwise page people permitted policies possessor prohibited provided purpose purposes qualifications questionnaire receipt receive received recruiter recruitment regulation regulations rejected relationship release reporting represent rescission researchers resign responses result resume review rules secure selecting specifically started stated statements storing subject supervisor surveys termination terms time titles true truthful truthfully understood unlawful unless used user verification way withdrawn without writing written",
+    "d9561f6c": "above accordance accurate affect allow answers applicant application authorize background best candidacy checking collected collecting collection company conditions consideration contractor correct dates declaration demographic disclosure discrepancies dismissal disqualification during employed employment eu experience facts factual false falsification federal following forms general given grounds if included including interview job knowledge law lead leads listed misleading misrepresentation name not offer omission omissions onboarding page provided purposes qualifications recruitment regulation rejected release reporting rescission researchers responses result resume selecting stated statements storing subject surveys termination terms titles true truthful understood used user verification withdrawn",
     "dd8266ce": "desired",
     "dfb570d1": "latinx",
     "dfbe0d14": "after consider dd deadline desired forward hired if made mm move new offer passing position process projected selection soonest yyyy",
@@ -176,6 +183,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     ["depend", /\b(tied to|depend\w*|contingent|sponsored by|basis of|limited to|restricted to)\b/],
     ["other", /\b(other|another|foreign|second|dual|multiple|more than one|outside)\b/],
     ["spouse", /\b(spouse|husband|wife|dependents?|family members?|relatives?)\b/],
+    // a time window ("in the past 10 years", "last 24 months"): her facts have none, except where a rule says
+    ["time", /\b(last|past|previous|prior|within( the)?( last| past)?) (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|few|several)\b ?(\w+ )?(years?|months?|weeks?|yrs)\b/],
     ["employer", /\b(previous|current|former|past|prior|last|most recent|present)( or (previous|current|former|past|prior|last|most recent|present))? (employer|company|job|role|position|employment|organization)\b/]
   ];
   var PLACES = [
@@ -360,15 +369,15 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const id = ruleId(re, prefix);
     let i = cache.get(id);
     if (!i) {
-      const words2 = ruleWords(re);
-      i = { words: words2, turns: new Set(TURN.filter(([, t]) => t.test(words2)).map(([k]) => k)) };
+      const words = ruleWords(re);
+      i = { words, turns: new Set(TURN.filter(([, t]) => t.test(words)).map(([k]) => k)) };
       cache.set(id, i);
     }
     return { id, ...i };
   }
-  function named(w, words2) {
-    if (words2.includes(` ${w} `)) return true;
-    for (let j = w.length - 1; j >= 4; j--) if (words2.includes(` ${w.slice(0, j)} `)) return true;
+  function named(w, words) {
+    if (words.includes(` ${w} `)) return true;
+    for (let j = w.length - 1; j >= 4; j--) if (words.includes(` ${w.slice(0, j)} `)) return true;
     return false;
   }
   var PHRASES = /\b(n a )?if not applicable\b|\bif not\b(?! applicable)|\bnot applicable\b|\bif applicable\b|\b(including )?(but )?not limited to\b|\bif (you are )?not (currently )?(local|based|located|living)( (in|to|near))?\b|\bwithout (any )?restrictions?\b|\b(or )?(enter|type|write|put) n a if .*$/g;
@@ -401,8 +410,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
 
   // engine/forms/facts.ts
   var n = questionKey;
-  var YES = [/^yes\b/, /^y$/, /^true$/];
-  var NO = [/^no\b/, /^n$/, /^false$/];
+  var YES = YES_OPTS;
+  var NO = NO_OPTS;
   var DECLINE = [/\b(prefer not|don t wish|do not wish|choose not|decline|not to (say|disclose|answer)|rather not)\b/];
   function yn(q, yes) {
     if (q.options?.length) {
@@ -423,6 +432,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const fits = [];
     for (const o of options) {
       const k = n(o);
+      if (/\b(months?|mos?|weeks?|days?)\b/.test(k)) continue;
       let lo, hi;
       let m;
       if (/^(none|no experience|0)$/.test(k) || /^none\b/.test(k)) [lo, hi] = [0, 0];
@@ -475,7 +485,19 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   var HOME = { test: (k) => HOME_AREA.test(k) || /\b(north carolina|nc)\b/.test(k) && (/\bstates?\b/.test(k) || !/\b(?!(in|of|to|the|at|near|within|from|based|located|live|living|reside|residing|currently|state|states|area|our|an?|and|or|following|either)\b)[a-z]{3,} (nc|north carolina)\b/.test(k.replace(HOME_AREA, " "))) };
   var ABROAD = /\b(china|mainland|russia|beijing|shanghai|moscow|london|uk|united kingdom|england|toronto|vancouver|montreal|canada|dublin|ireland|berlin|munich|germany|amsterdam|netherlands|paris|france|madrid|spain|lisbon|warsaw|poland|bangalore|bengaluru|hyderabad|pune|india|singapore|sydney|melbourne|australia|tel aviv|israel|mexico city|sao paulo|tokyo|manila|krakow)\b/;
   var PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in)\b|\b(?!(your|my|the|this|that|an?|any|of|focus|expertise|technical|functional|subject|key|following|problem|same|each|every|one|which|what)\b)\w+ area\b/;
-  var CONSENT_OK = /\b(misrepresentation|falsification|false (statements|information)|omissions? of facts)\b|\bterms\b|\b(collect\w*|stor\w*|process\w*) (and \w+ )?(my|your) (responses|answers)\b|\b(information|answers|statements|responses|details)\b.*\b(true|accurate|correct|complete|truthful)\b|\b(true|accurate|correct|complete|truthful)\b.*\b(information|answers|statements)\b|\bprivacy (policy|notice|statement)\b|\bterms (of (use|service)|and conditions)\b|\b(process\w*|use|collect\w*|stor\w*|shar\w*) (of )?(my|your) (personal )?(information|data)\b|\bpersonal (information|data)\b|\bdata (protection|processing)\b|\bgdpr\b|\bauthorize (the )?investigation of (all )?statements\b|\bi will complete the eeo\b|^affirmation$|^acknowledge(ment)?$/;
+  var CONSENT_OK = /\b(misrepresentation|falsification|false (statements|information)|omissions? of facts)\b|\bterms\b|\b(collect\w*|stor\w*|process\w*) (and \w+ )?(my|your) (responses|answers)\b|\b(information|answers|statements|responses|details)\b.*\b(true|accurate|correct|complete|truthful)\b|\b(true|accurate|correct|complete|truthful)\b.*\b(information|answers|statements)\b|\bprivacy (policy|notice|statement)\b|\bterms (of (use|service)|and conditions of (use|this (site|website|portal))|and conditions)\b|\b(process\w*|use|collect\w*|stor\w*|shar\w*) (of )?(my|your) (personal )?(information|data)\b|\bpersonal (information|data)\b|\bdata (protection|processing)\b|\bgdpr\b|\bauthorize (the )?investigation of (all )?statements\b|\bi will complete the eeo\b|^affirmation$|^acknowledge(ment)?$/;
+  var CONSENT_BIND = /\bterms (and conditions )?of (employment|(the |this |your )?(employment|offer|contract))\b|\bemployment (contracts?|agreements?|at will)\b|\bat will\b|\bcontracts?\b|\bcontractor agreements?\b|\baccept (the|this|our) offer\b|\bagreements?\b|\bbound by\b|\barbitration\b|\bnon ?disclosure\b|\bnda\b|\bnon ?compet\w*|\bseverance\b/;
+  var TIME_NOW = /\b(currently|presently|right now|at present|these days|today)\b/;
+  var TIME_WINDOW = /\b(last|past|previous|prior|recent|within( the)?( last| past)?) (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|few|several)\b ?(\w+ )?(years?|months?|weeks?|days?|yrs)\b/;
+  var NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20 };
+  function withinFive(k) {
+    const m = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty) (years?|yrs|months?)\b/.exec(k);
+    if (m) {
+      const v = /^\d+$/.test(m[1]) ? Number(m[1]) : NUMW[m[1]];
+      return m[2].startsWith("month") ? v <= 60 : v <= 5;
+    }
+    return /\b(currently|presently|now|active duty|are you (a )?(member|serving))\b/.test(k);
+  }
   var CONSENT_NO = /\b(i|we|you)( hereby)? (do not|don t|decline|refuse|withdraw|object|will not|won t|no longer|disagree)\b|^(no|do not|don t|decline|disagree)\b|\bopt out\b/;
   var CONSENT_ABOUT_HER = /\b(i am|i m)( an?| the| currently| not| now)* (\w+ )?(applicant|employee|resident|citizen|member|veteran|student|contractor|located|based|living|over|under|eligible|authori[sz]ed|national)\b/;
   var DID = [
@@ -508,7 +530,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [
       /\b(convicted|felony|misdemeanor|fugitive|indictment|court order|restraining|dishonorabl\w*|mental (defective|institution)|unlawful user|addicted|debarred|excluded by the oig|illegally or unlawfully)\b/,
       (q, f) => f.legalAllNo ? yn(q, false) : void 0,
-      { allow: ["other", "not", "two"] }
+      { allow: ["other", "not", "two", "time"] }
     ],
     [/\badmitted to the (united states|u s) under a nonimmigrant visa\b/, (q) => yn(q, false)],
     // US citizen (profile)
@@ -555,6 +577,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // worked for this company before
     [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
       const k = n(q.label);
+      if (/\b(projects? (with|for)|clients?|on behalf of|at your current employer|vendors?|contractor for|through (an?|your) (agency|employer|vendor))\b/.test(k)) return void 0;
       const co = n(c.job.company).split(" ").filter((w) => w.length > 2 && !/^(inc|llc|ltd|corp|the|company|group|technologies|services)$/.test(w))[0];
       const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
       const aboutThem = co && new RegExp(`\\b${co}\\b`).test(k) || initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
@@ -565,7 +588,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       if (mine.some((e) => e && (n(c.job.company).includes(e) || e.includes(n(c.job.company))))) return void 0;
       if (/\bcontractor\b/.test(k) && q.options?.length) return val(q, "No", [/^no$/]);
       return yn(q, false);
-    }, { allow: ["employer", "other", "two", "if"] }],
+    }, { allow: ["employer", "other", "two", "if", "time"] }],
     [/\b(relat(ed|ive|ives)|family|spouses?|in ?laws?|close personal relationships?)\b.*\b(work\w*|employ\w*|employees?|staff)\b/, (q, f) => {
       if (f.relativesAtCompanies !== "no") return void 0;
       if (!q.options?.length && q.type !== "checkbox" && /\b(name|specify|list)\b/.test(n(q.label))) return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "no relatives there (facts)" };
@@ -577,7 +600,10 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
         return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
       return yn(q, false);
     }],
-    [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => f.militaryOrGov5y === void 0 || /\b(spouse|family member|dependent|support\w*|missions?|allied)\b/.test(n(q.label)) ? void 0 : yn(q, f.militaryOrGov5y)],
+    [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => (
+      // the fact covers the last five years: only a question about five years or less, or about now (seventh review B4)
+      f.militaryOrGov5y === void 0 || /\b(spouse|family member|dependent|support\w*|missions?|allied)\b/.test(n(q.label)) || !withinFive(n(q.label)) ? void 0 : yn(q, f.militaryOrGov5y)
+    ), { allow: ["time"] }],
     [/\binterview\b.*\brecord\w*|\brecord\w*\b.*\binterview\b/, (q, f) => f.interviewRecording === void 0 ? void 0 : yn(q, f.interviewRecording)],
     // relocation assistance (the relocation rule in answers.ts leaves these out)
     [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) => tri(q, f.relocationAssistance) ?? (f.prefersRelocationHelp && /\b(need|require)\b/.test(n(q.label)) ? yn(q, false) : void 0)],
@@ -631,8 +657,9 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       const asked = LANGS.filter((l) => new RegExp(`\\b${l}\\b`).test(k));
       if (!asked.length) return void 0;
       const mine = f.languages.map((l) => n(l));
-      if (asked.length > 1 && !/\bor\b/.test(k) && !/\b(and|both)\b/.test(k)) return void 0;
-      return yn(q, asked.length > 1 && !/\bor\b/.test(k) ? asked.every((l) => mine.includes(l)) : asked.some((l) => mine.includes(l)));
+      if (/\b(intermediate|advanced|beginner|native|level|or higher|or above|a1|a2|b1|b2|c1|c2|professional proficiency|or have)\b/.test(k)) return void 0;
+      const either = new RegExp(`\\b(${LANGS.join("|")}) or (${LANGS.join("|")})\\b`).test(k);
+      return yn(q, either ? asked.some((l) => mine.includes(l)) : asked.every((l) => mine.includes(l)));
     }],
     [/\b(what|which) ai (tools?|development tools?|assistants?)\b|\bai tools? (do|have) you (use|used)\b/, (q, f) => f.aiTools && !/\bhow do you validate\b|\bhave you also\b|\band (what|how|why)\b|\bexample/.test(n(q.label)) ? { kind: "value", value: f.aiTools, source: "facts" } : void 0],
     // education
@@ -663,7 +690,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^(do you have|have you|are you)\b(?!.*\b(tax|accounting|calculations?|spreadsheets?|excel|regulations?|reconciliation|standards?|interoperability|hl7|fhir|compliance|hipaa)\b).*\b(fintech|finance|financial (services|industry|sector|institutions?|products?)|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
       if (!f.industries || q.type === "text" || q.type === "textarea") return void 0;
       const k = n(q.label);
-      if (/\b\d+\s*\+?\s*(years?|yrs|months?)\b|\b(at least|more than|over|minimum of) \w+ (years?|yrs)\b/.test(k) || !/\b(experience\w*|worked|working|background|industry|domain|sector|space)\b/.test(k)) return void 0;
+      if (/\b\d+\s*\+?\s*(years?|yrs|months?)\b|\b(at least|more than|over|minimum of) \w+ (years?|yrs)\b/.test(k) || TIME_NOW.test(k) || TIME_WINDOW.test(k) || !/\b(experience\w*|worked|working|background|industry|domain|sector|space)\b/.test(k)) return void 0;
       const twoAll = !/\bor\b/.test(k);
       const has = (re) => f.industries.some((i) => re.test(i));
       const asked = [];
@@ -812,7 +839,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       if (!f.attest || /\b(salary|compensation|pay|range|rate|expectations?)\b/.test(n(q.label)) || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (job |)(opportunities|openings|roles|positions|vacancies)|retain\w*|retention|for up to \d+ (months|years)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return void 0;
       if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\b(whether (or not )?you|(any|your|of|have|has|prior|previous) experience|you (currently )?(reside|live)|residing|located in|outside (of )?(the|mainland))\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return void 0;
       if (!CONSENT_OK.test(n(q.label))) return void 0;
-      if (CONSENT_NO.test(n(q.label)) || CONSENT_ABOUT_HER.test(n(q.label))) return void 0;
+      if (CONSENT_NO.test(n(q.label)) || CONSENT_ABOUT_HER.test(n(q.label)) || CONSENT_BIND.test(n(q.label))) return void 0;
       if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
       if (q.options?.length) {
         const o = chooseOption(q.options, [/^(yes|i agree|agree|i confirm|confirm|acknowledge|i acknowledge|accept|i accept|i certify)\b/]);
@@ -842,18 +869,15 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
 
   // engine/forms/answers.ts
   function questionKey(label) {
-    return label.toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+    return label.toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/(^|[^a-z0-9])c\+\+/g, "$1 cpp ").replace(/(^|[^a-z0-9])([cf])#/g, "$1 $2sharp ").replace(/(^|[^a-z0-9])\.net\b/g, "$1 dotnet ").replace(/[^a-z0-9]+/g, " ").trim();
   }
   var n2 = (s) => questionKey(s);
-  var STOP2 = /* @__PURE__ */ new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
-  var words = (k) => new Set(k.split(" ").filter((w) => w && !STOP2.has(w)));
+  var FILLER = /* @__PURE__ */ new Set(["a", "an", "the", "you", "your", "do", "are", "is", "please", "what", "this", "have", "we", "us", "our", "be"]);
   function similarKey(key, keys) {
-    const a = words(key);
-    if (a.size < 2) return void 0;
-    return keys.find((k) => {
-      const b = words(k);
-      return b.size === a.size && [...a].every((w) => b.has(w));
-    });
+    const seq = (k) => k.split(" ").filter((w) => w && !FILLER.has(w)).join(" ");
+    const a = seq(key);
+    if (a.split(" ").length < 2) return void 0;
+    return keys.find((k) => seq(k) === a);
   }
   function chooseOption(options, want) {
     if (!options?.length) return null;
@@ -868,13 +892,13 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const t = norm3(text);
     const exact = options.find((o) => norm3(o) === t);
     if (exact) return exact;
-    const words2 = (x) => norm3(x).split(" ").filter((w) => w.length > 1 || w === "a");
-    const tw = new Set(words2(text));
-    const hits = options.filter((o) => words2(o).length && words2(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, ""))));
+    const words = (x) => norm3(x).split(" ").filter((w) => w.length > 1 || w === "a");
+    const tw = new Set(words(text));
+    const hits = options.filter((o) => words(o).length && words(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, ""))));
     if (hits.length === 1) return hits[0];
     if (hits.length > 1) {
-      const best = hits.sort((a, b) => words2(b).length - words2(a).length);
-      if (words2(best[0]).length > words2(best[1]).length) return best[0];
+      const best = hits.sort((a, b) => words(b).length - words(a).length);
+      if (words(best[0]).length > words(best[1]).length) return best[0];
     }
     return null;
   }
@@ -884,11 +908,9 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const name = STATE_NAMES[c.profile.person.state.toUpperCase()];
     return [new RegExp(`^${st}$`), ...name ? [new RegExp(`^${name}$`), new RegExp(`^${name}\\b`)] : []];
   };
-  var YES2 = [/^yes\b/, /^y$/, /^true$/];
-  var NO2 = [/^no\b/, /^n$/, /^false$/];
   function yesNo(q, yes, source, text) {
     if (q.options?.length) {
-      const o = chooseOption(q.options, yes ? YES2 : NO2);
+      const o = chooseOption(q.options, yes ? YES_OPTS : NO_OPTS);
       return o ? { kind: "value", value: o, source } : { kind: "ask", reason: "options do not match yes/no" };
     }
     if (q.type === "checkbox") return yes ? { kind: "value", value: "true", source } : { kind: "skip", reason: "unchecked" };
@@ -946,7 +968,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/\baddress\b.*\b(street|city)\b.*\b(zip|postal)\b/, (q, c) => c.profile.person.street && c.profile.person.zip && !q.options?.length ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT],
     [/^(?!.*\b(street|city|including|service|government|usps|mail)\b)(\S+ ){0,5}\S*\b(zip|postal|zipcode|postcode)\b(\S* ?){0,5}$/, (q, c) => c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" }],
     // a whole mailing address in one box: street, city, state and zip
-    [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => q.options?.length || c.answers.facts?.address ? NEXT : c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT],
+    [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => q.options?.length ? NEXT : c.answers.facts?.address ? { kind: "value", value: String(c.answers.facts.address), source: "facts" } : c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT],
     [/^address including\b/, (q, c) => c.profile.person.street && !q.options?.length ? { kind: "value", value: c.profile.person.street, source: "profile" } : NEXT],
     [/^(?!.*\b(tests?|testing|suites?|including|if any)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
     [/^(home |street |mailing |residential )?address$|\b(street|address line|mailing address)\b/, (q, c) => c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" }],
@@ -963,7 +985,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^(start|end) date$/, (q, c) => c.job.ats === "paylocity" ? { kind: "skip", reason: "employment history box" } : NEXT],
     [/^(?!.*\b(systems?|payroll|software|platforms?|modules?|applications?|tested|testing|benefits administration)\b).*(\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b)/, (q, c) => (
       // two topics in one box ("current base salary and desired salary", "... and your notice period?"): hers (sixth review B18)
-      /\b(current|present|last|previous)( base)? (salary|pay|compensation)\b.*\b(desired|expected|expectation)|\bnotice period\b|\bcontractor\b|\bfull employment\b|\bemployment type\b/.test(n2(q.label)) ? { kind: "ask", reason: "two questions in one box" } : salary(q, c)
+      /\b(current|present|last|previous)( base)? (salary|pay|compensation)\b.*\b(desired|expected|expectation)|\bnotice period\b|\bcontractor\b|\bfull employment\b|\bemployment type\b/.test(n2(q.label)) ? { kind: "ask", reason: "two questions in one box" } : /\b(k|thousands?|000s|lpa|lakhs?|lacs?|crores?)\b/.test(n2(q.label)) ? { kind: "ask", reason: "pay asked in thousands" } : salary(q, c)
     ), { allow: ["not", "other"] }],
     // not the start date of a past job ("Start date at your current employer", a bare "Start Date" in a history block)
     [/^(?!start date$)(?!.*\b(end date|graduat\w*|education|degree|school|year|month|current|previous|prior|former|past|employer|history)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) => q.type === "number" ? { kind: "value", value: String(c.answers.startDate.daysFromToday), source: "fixed" } : q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : /\bmm ?dd ?yyyy\b/.test(n2(q.label)) ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2/$3/$1"), source: "fixed" } : q.options?.length ? noticeOption(q, c.answers.startDate.daysFromToday) : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
@@ -996,7 +1018,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // status pickers asked as a sentence ("What is your current immigration status in the United States? (Select ...)")
     [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => q.options?.length ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : NEXT],
     // export control questions: the option that says she is a US citizen; "would you meet the requirements" is yes
-    [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => /\blicen[cs]e\b.*\b(required|needed|need|necessary)\b|\b(require|need)\w* an? (export )?licen[cs]e\b/.test(n2(q.label)) ? yesNo(q, false, "profile") : q.options?.length && !chooseOption(q.options, YES2) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : yesNo(q, true, "profile")],
+    [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => /\blicen[cs]e\b.*\b(required|needed|need|necessary)\b|\b(require|need)\w* an? (export )?licen[cs]e\b/.test(n2(q.label)) ? yesNo(q, false, "profile") : q.options?.length && !chooseOption(q.options, YES_OPTS) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : yesNo(q, true, "profile")],
     [/\bverification of (both )?(your )?(identity|authori[sz]ation)\b|\bverify (your )?(identity|employment eligibility)\b/, (q) => yesNo(q, true, "fixed")],
     [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|^(are you|will you be) (legally )?able to work (lawfully )?in the (united states|us|u s)\b/, (q, c) => {
       const o = q.options?.length && !c.answers.workAuthorization.needsSponsorship ? chooseOption(q.options, [/^yes\b(?=.*\b(not|no|without)\b.*\bsponsor)/]) : null;
@@ -1005,7 +1027,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/\bdo you (currently )?(live|reside) in the (united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
     [/^(are you )?(a )?legal (resident|residence)\b.*\b(united states|us|u s)\b/, (q) => yesNo(q, true, "profile")],
     // "is your country of citizenship or residence one of: North Korea, Syria, Iran, Cuba": no (US citizen in Raleigh)
-    [/\b(citizen\w*|national|resident|residency)\b.*\b(north korea|syria|iran|cuba|crimea|donetsk|luhansk|belarus)\b/, (q) => q.options?.length && !chooseOption(q.options, NO2) ? chooseOption(q.options, [/^none\b/, /\bnot applicable\b/]) ? choice(q, "None", [/^none\b/, /\bnot applicable\b/], "profile") : NEXT : yesNo(q, false, "profile")],
+    [/\b(citizen\w*|national|resident|residency)\b.*\b(north korea|syria|iran|cuba|crimea|donetsk|luhansk|belarus)\b/, (q) => q.options?.length && !chooseOption(q.options, NO_OPTS) ? chooseOption(q.options, [/^none\b/, /\bnot applicable\b/]) ? choice(q, "None", [/^none\b/, /\bnot applicable\b/], "profile") : NEXT : yesNo(q, false, "profile")],
     // "confirm that you reside and will work outside Mainland China and Russia": yes
     [/\b(reside|located|live|based|work\w*)\b.*\boutside\b.*\b(china|russia|mainland)\b/, (q) => yesNo(q, true, "profile")],
     // a country asked for: "Country of Citizenship", "Nationality"
@@ -1015,7 +1037,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // citizen of another country, dual citizenship, "related to a citizen employee": not her plain US citizenship
     [/\bnon (us|u s|united states|american) citizen\b|\bnot a (us|u s|united states) citizen\b/, (q) => yesNo(q, false, "fixed")],
     [/\bdual citizen\w*|\bcitizen of (a|any|another) country\b|\bcountry other than\b|\bother citizenships?\b|\b(canadian|mexican|british|indian|chinese|european|eu|uk|turkish) citizen\w*/, () => ({ kind: "ask", reason: "citizenship of another country" })],
-    [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => q.options?.length && !chooseOption(q.options, YES2) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed")],
+    [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => q.options?.length && !chooseOption(q.options, YES_OPTS) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed")],
     // one list of "USA-NC", "CAN-ON", ...: her state in her country
     [/^(what|which) state and country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => q.options?.length ? choice(q, `USA-${c.profile.person.state}`, [new RegExp(`^(usa|us) ${c.profile.person.state.toLowerCase()}$`), new RegExp(`\\b${c.profile.person.state.toLowerCase()}\\b.*\\b(usa|united states)\\b`)], "profile") : NEXT],
     [/^(what|which) country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$|^country of residence$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
@@ -1040,16 +1062,24 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   ];
   var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   function noticeOption(q, days) {
-    let best;
+    const ranges = [];
     for (const o of q.options ?? []) {
       const k = n2(o);
-      const m = /^(?:in |within )?(\d+|a|one)( \d+)? (day|days|week|weeks|month|months)\b/.exec(k);
-      const num = m ? /^\d+$/.test(m[1]) ? Number(m[1]) : 1 : 0;
-      const d = /^immediate/.test(k) ? 0 : m ? num * (m[3].startsWith("week") ? 7 : m[3].startsWith("month") ? 30 : 1) : void 0;
-      if (d === void 0 || d < days) continue;
-      if (!best || d < best[1]) best = [o, d];
+      if (/^immediate/.test(k)) {
+        ranges.push([o, 0, 0]);
+        continue;
+      }
+      const m = /^(?:in |within |up to |less than )?(\d+|a|one)(?: (?:to )?(\d+))? (day|days|week|weeks|month|months)\b/.exec(k);
+      if (!m) continue;
+      const u = m[3].startsWith("week") ? 7 : m[3].startsWith("month") ? 30 : 1;
+      const lo = /^\d+$/.test(m[1]) ? Number(m[1]) : 1;
+      ranges.push([o, m[2] ? lo * u : /^(up to|less than|within)/.test(k) ? 0 : lo * u, (m[2] ? Number(m[2]) : lo) * u]);
     }
-    return best ? { kind: "value", value: best[0], source: "fixed" } : { kind: "ask", reason: "no start option fits" };
+    const holds = ranges.filter(([, lo, hi]) => lo <= days && days <= hi);
+    if (holds.length === 1) return { kind: "value", value: holds[0][0], source: "fixed" };
+    if (holds.length > 1) return { kind: "ask", reason: "two start options fit" };
+    const later = ranges.filter(([, lo, hi]) => lo === hi && lo >= days).sort((a, b) => a[1] - b[1]);
+    return later[0] ? { kind: "value", value: later[0][0], source: "fixed" } : { kind: "ask", reason: "no start option fits" };
   }
   var FOREIGN = /\b(canada|canadian|united kingdom|uk|britain|england|scotland|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel|poland|spain|france|netherlands|portugal|romania|ukraine|argentina|colombia|costa rica|chile|peru|japan|china|south africa|nigeria|kenya|egypt|turkey|italy|sweden|norway|denmark|finland|switzerland|austria|belgium|czech republic|czechia|hungary|serbia|croatia|greece|bulgaria|estonia|latvia|lithuania|uae|united arab emirates|saudi arabia|qatar|pakistan|bangladesh|vietnam|thailand|malaysia|indonesia|south korea|korea|taiwan|hong kong)\b/;
   var US_STATE_NAMES = /\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)\b/;
@@ -1059,10 +1089,13 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const loc = (job.location ?? "").trim();
     const k = n2(loc);
     if (!k) return void 0;
-    if (/\b(united states|usa|u s a?|us)\b/.test(k)) return "us";
-    const k2 = k.replace(/\bnew mexico\b/g, " ");
+    if (/\(\s*\+\s*\d+\s*more\s*\)|\band \d+ more\b/i.test(loc) || loc.split(/;|\|| \/ /).length > 1) return void 0;
+    if (/\b(US|USA|U\.S\.A?\.?|United States|America)\b/.test(loc) || /\b(united states|usa)\b/.test(k)) return "us";
+    if (US_STATE_NAMES.test(k) || /\bnew england\b/.test(k)) return "us";
+    const code0 = /,\s*([A-Z]{2})\s*(?:\(|$|,)/.exec(loc)?.[1];
+    if (code0 && US_STATES.test(code0) && !AMBIGUOUS.has(code0)) return "us";
+    const k2 = k;
     if (FOREIGN.test(k2)) return "other";
-    if (k2 !== k || US_STATE_NAMES.test(k)) return "us";
     const code = US_STATES.exec(loc)?.[1];
     if (code && !AMBIGUOUS.has(code)) return "us";
     return void 0;
@@ -1084,7 +1117,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const ok = q.options.filter((o2) => !/\b(own expense|my own cost|at my expense|not|unable|unwilling)\b/.test(n2(o2)));
     const o = chooseOption(ok, [/\b(willing|open|happy|able|plan) to relocat\w*\b/, /\bwill relocat\w*\b/]);
     if (o) return { kind: "value", value: o, source: "fixed" };
-    const y = chooseOption(q.options, YES2);
+    const y = chooseOption(q.options, YES_OPTS);
     if (y && /\b(live|living|local|located|based|reside|residing|currently in)\b/.test(n2(y))) return { kind: "ask", reason: "relocation option says she lives there" };
     return yesNo(q, true, "fixed", c.answers.relocation);
   }
@@ -1110,7 +1143,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       return q.options?.length ? { kind: "ask", reason: "monthly pay band" } : { kind: "value", value: q.type === "number" ? String(m) : fmtMoney(m), source: "fixed" };
     }
     const inLabel = parsePay(q.label);
-    if (inLabel && q.options?.length && chooseOption(q.options, YES2) && /\b(align|aligns|acceptable|comfortable|meet|within|okay|ok|work for you)\b/.test(k)) {
+    if (inLabel && q.options?.length && chooseOption(q.options, YES_OPTS) && /\b(align|aligns|acceptable|comfortable|meet|within|okay|ok|work for you)\b/.test(k)) {
       if (inLabel.unit !== "year") return { kind: "ask", reason: "hourly range in the question" };
       return yesNo(q, s.rangeMin <= inLabel.max, "fixed");
     }
@@ -1221,4 +1254,6 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
   self.__dsAnswer = answerFor;
   self.__dsDraftable = isDraftable;
   self.__dsNeverLearn = neverLearn;
+  self.__dsKey = questionKey;
+  self.__dsSimilar = similarKey;
 })();

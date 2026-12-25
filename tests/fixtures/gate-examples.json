@@ -1406,5 +1406,348 @@
   "ok": [
    "manual"
   ]
+ },
+ {
+  "id": "R7-B1",
+  "label": "Are you legally authorized to work in the country where this job is located?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "location": "Poland (+1 more)"
+  },
+  "facts": "none"
+ },
+ {
+  "id": "R7-B1",
+  "label": "Are you legally authorized to work in the country where this job is located?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom (+2 more)"
+  },
+  "facts": "none"
+ },
+ {
+  "id": "R7-B1",
+  "label": "Are you legally authorized to work in the country where this job is located?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "location": "Help us grow, Remote"
+  },
+  "facts": "none"
+ },
+ {
+  "id": "R7-B1",
+  "label": "Are you legally authorized to work in the country where this job is located?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "New England (Remote)"
+  },
+  "facts": "none"
+ },
+ {
+  "id": "R7-B1",
+  "label": "Are you legally authorized to work in the country where this job is located?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "China Grove, NC"
+  },
+  "facts": "none"
+ },
+ {
+  "id": "R7-B2",
+  "label": "How many years of Selenium experience do you have?",
+  "ok": [
+   "5+ years",
+   "empty"
+  ],
+  "options": [
+   "0-6 months",
+   "6-12 months",
+   "1-3 years",
+   "3-5 years",
+   "5+ years"
+  ]
+ },
+ {
+  "id": "R7-B3",
+  "label": "Fluent Russian Language and Upper-Intermediate English or higher Required",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R7-B3",
+  "label": "Are you fluent in Spanish and English, or have professional proficiency?",
+  "ok": [
+   "No",
+   "empty"
+  ]
+ },
+ {
+  "id": "R7-B4",
+  "label": "Were you an employee of the U.S. Government within the past 10 years?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "militaryOrGov5y": false
+  }
+ },
+ {
+  "id": "R7-B4",
+  "label": "Have you served in the military?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "militaryOrGov5y": false
+  }
+ },
+ {
+  "id": "R7-B5",
+  "label": "At your current employer, are you currently working on a project with Accenture or have you worked on a project with Accenture in the past 24 months?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "otherEmployers": []
+  },
+  "job": {
+   "company": "Accenture Federal Services"
+  }
+ },
+ {
+  "id": "R7-B6",
+  "label": "Are you currently working in the fintech industry?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "industries": [
+    "fintech",
+    "healthcare",
+    "saas"
+   ]
+  }
+ },
+ {
+  "id": "R7-B6",
+  "label": "Are you currently working in banking?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "industries": [
+    "fintech",
+    "healthcare",
+    "saas"
+   ]
+  }
+ },
+ {
+  "id": "R7-B6",
+  "label": "Have you worked at a startup or SaaS company in the last five years?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "industries": [
+    "fintech",
+    "healthcare",
+    "saas"
+   ]
+  }
+ },
+ {
+  "id": "R7-B7",
+  "label": "I agree to the terms and conditions of employment",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R7-B7",
+  "label": "I agree to the terms of the employment contract",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R7-B7",
+  "label": "I agree to be bound by the terms of the confidential disclosure agreement",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R7-B7",
+  "label": "I agree to the terms of the contractor agreement",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R7-B7",
+  "label": "I understand and I agree to the terms of employment at will",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R7-B7",
+  "label": "Do you agree to the terms of the offer?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R7-B8",
+  "label": "Are you willing to relocate?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Yes, at my own expense",
+   "No"
+  ],
+  "facts": "none"
+ },
+ {
+  "id": "R7-B8",
+  "label": "Are you authorized to work in the US?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Yes, with sponsorship",
+   "No"
+  ],
+  "facts": "none"
+ },
+ {
+  "id": "R7-B9",
+  "label": "What is your notice period?",
+  "ok": [
+   "1-2 weeks",
+   "empty"
+  ],
+  "options": [
+   "1-2 weeks",
+   "3-4 weeks"
+  ],
+  "facts": "none"
+ },
+ {
+  "id": "R7-B9",
+  "label": "What is your notice period?",
+  "ok": [
+   "0-2 weeks",
+   "empty"
+  ],
+  "options": [
+   "0-2 weeks",
+   "2-4 weeks",
+   "1-2 months"
+  ],
+  "facts": "none"
+ },
+ {
+  "id": "R7-B10",
+  "label": "Expected salary in K",
+  "ok": [
+   "empty"
+  ],
+  "type": "number",
+  "facts": "none"
+ },
+ {
+  "id": "R7-B10",
+  "label": "Expected salary (in $K)",
+  "ok": [
+   "empty"
+  ],
+  "type": "text",
+  "facts": "none"
+ },
+ {
+  "id": "R7-B11",
+  "label": "Full Mailing Address",
+  "ok": [
+   "12 Sample St, Raleigh, NC 27616",
+   "empty"
+  ],
+  "type": "text",
+  "facts": {
+   "address": "12 Sample St, Raleigh, NC 27616"
+  }
+ },
+ {
+  "id": "R7-B11",
+  "label": "What is your legal mailing address?",
+  "ok": [
+   "12 Sample St, Raleigh, NC 27616",
+   "empty"
+  ],
+  "type": "text",
+  "facts": {
+   "address": "12 Sample St, Raleigh, NC 27616"
+  }
+ },
+ {
+  "id": "R7-B13",
+  "label": "Did you use AI tools when answering?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R7-B13",
+  "label": "Did you use any tools to help you apply?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R7-B13",
+  "label": "Did you use automation tools to fill in this questionnaire?",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R7-B13",
+  "label": "Describe any AI tools you used while applying",
+  "ok": [
+   "manual"
+  ]
+ },
+ {
+  "id": "R7-B13",
+  "label": "Are you an AI language model?",
+  "ok": [
+   "manual"
+  ]
  }
 ]

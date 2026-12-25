@@ -31,6 +31,9 @@ const AUTOMATION = [
   /\bif you are an? (ai|bot|llm|robot|machine|(large )?language model)\b|\b(type|include|write|enter) the word\b/,
   // sixth review X7: named assistants, agents and services next to this application or its answers
   new RegExp(String.raw`\b(claude|gemini|copilot|chat ?gpt|gpt\w*|bard|perplexity|grok|ai assistants?|chat ?bots?|ai agents?|an agent|third ?part\w*( services?| tools?| software| apps?)?|browser extensions?|yourself|someone else|anyone else|another person)\b.*\b(this application|(your|my) application|to apply|these answers|(your|my) (answers|responses)|this submission|this form|questions on this page|(prepare|prepared|write|wrote|written|complete|completed|fill|filled|answer|answered) (this|these|it))\b`),
+  // seventh review B13: a tool / AI / script within a few words of applying or answering, and "are you an AI"
+  /\b(tools?|ai|automation|bots?|assistants?|software|extensions?|scripts?|plugins?)\b(\s+\w+){0,4}\s+(apply|applying|answering|(this|your|the) application|(answer|answering) (this|these|the) questions?|fill(ing)?( in| out)? (this|the) (form|questionnaire|application)|this questionnaire|submit(ting)? (this|your))\b/,
+  /\bare you (an? )?(ai|bot|robot|machine|(ai |large )?language model|llm|human)\b/,
   /\b(written|prepared|completed|filled( out)?|answered|submitted|typed) by (you|yourself)\b|\bby yourself\b|\b(did|has|have) (anyone|someone|somebody) (else )?help\w*\b|\bmass apply\w*\b|\bapplication services?\b|\b(this application|(your|this|my) (application|submission)|this form)\b.*\b(on (your|my) behalf|agents?|assistants?|claude|gemini|copilot|chat ?bots?|someone|anyone|somebody)\b/,
 ];
 
