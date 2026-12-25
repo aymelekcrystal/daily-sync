@@ -29,24 +29,29 @@ export function questionKey(label: string): string {
   return label
     .toLowerCase()
     .replace(/\*|\(required\)|\(optional\)/g, " ")
+    // C++, C#, F#, .NET are other words than C, F, NET (seventh review X6: one saved answer served all of them)
+    .replace(/(^|[^a-z0-9])c\+\+/g, "$1 cpp ").replace(/(^|[^a-z0-9])([cf])#/g, "$1 $2sharp ").replace(/(^|[^a-z0-9])\.net\b/g, "$1 dotnet ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
 
 const n = (s: string) => questionKey(s);
 
-const STOP = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "of", "to", "in", "for", "with", "and", "or", "if", "please", "what", "this", "have", "we", "us", "our", "on", "at", "be"]);
-const words = (k: string) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
 
 /** A learned answer for the same question asked in other words: the same meaningful words, only filler words
  *  ("are you", "please", "the") differ. One different word ("Java" / "Python") is a different question. */
+// filler words only: "and", "or", "to", "than", "not", "without" change what is asked and are kept
+const FILLER = new Set(["a", "an", "the", "you", "your", "do", "are", "is", "please", "what", "this", "have", "we", "us", "our", "be"]);
+
+/**
+ * A saved answer for the same question with other filler words: the same meaningful words in the same order
+ * (seventh review B12: "manual to automation" vs "automation to manual", "Java and Python" vs "Java or Python").
+ */
 export function similarKey(key: string, keys: string[]): string | undefined {
-  const a = words(key);
-  if (a.size < 2) return undefined;
-  return keys.find((k) => {
-    const b = words(k);
-    return b.size === a.size && [...a].every((w) => b.has(w));
-  });
+  const seq = (k: string) => k.split(" ").filter((w) => w && !FILLER.has(w)).join(" ");
+  const a = seq(key);
+  if (a.split(" ").length < 2) return undefined;
+  return keys.find((k) => seq(k) === a);
 }
 
 /** Pick the option that means `want`; null when none clearly does (then we ask, never guess). */
@@ -87,8 +92,9 @@ const STATE_WANT = (c: AnswerContext): RegExp[] => {
   return [new RegExp(`^${st}$`), ...(name ? [new RegExp(`^${name}$`), new RegExp(`^${name}\\b`)] : [])];
 };
 
-const YES = [/^yes\b/, /^y$/, /^true$/];
-const NO = [/^no\b/, /^n$/, /^false$/];
+// a plain Yes / No option only: "Yes, with sponsorship", "Yes, at my own expense", "No, but ..." say more than yes or no
+// (seventh review B8); rules that know a qualifier pick that option themselves
+import { NO_OPTS as NO, YES_OPTS as YES } from "./yesno.js";
 
 function yesNo(q: Question, yes: boolean, source: string, text?: string): Answer {
   if (q.options?.length) {
@@ -156,7 +162,7 @@ const RULES: Rule[] = [
   [/\baddress\b.*\b(street|city)\b.*\b(zip|postal)\b/, (q, c) => (c.profile.person.street && c.profile.person.zip && !q.options?.length ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT)],
   [/^(?!.*\b(street|city|including|service|government|usps|mail)\b)(\S+ ){0,5}\S*\b(zip|postal|zipcode|postcode)\b(\S* ?){0,5}$/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
   // a whole mailing address in one box: street, city, state and zip
-  [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => (q.options?.length || (c.answers.facts as Facts | undefined)?.address ? NEXT : (c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT))],
+  [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => (q.options?.length ? NEXT : (c.answers.facts as Facts | undefined)?.address ? { kind: "value", value: String((c.answers.facts as Facts).address), source: "facts" } : (c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT))],
   [/^address including\b/, (q, c) => (c.profile.person.street && !q.options?.length ? { kind: "value", value: c.profile.person.street, source: "profile" } : NEXT)],
   [/^(?!.*\b(tests?|testing|suites?|including|if any)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
   [/^(home |street |mailing |residential )?address$|\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
@@ -173,7 +179,9 @@ const RULES: Rule[] = [
   [/^(start|end) date$/, (q, c) => (c.job.ats === "paylocity" ? { kind: "skip", reason: "employment history box" } : NEXT)],
   [/^(?!.*\b(systems?|payroll|software|platforms?|modules?|applications?|tested|testing|benefits administration)\b).*(\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b)/, (q, c) =>
     // two topics in one box ("current base salary and desired salary", "... and your notice period?"): hers (sixth review B18)
-    /\b(current|present|last|previous)( base)? (salary|pay|compensation)\b.*\b(desired|expected|expectation)|\bnotice period\b|\bcontractor\b|\bfull employment\b|\bemployment type\b/.test(n(q.label)) ? { kind: "ask", reason: "two questions in one box" } : salary(q, c), { allow: ["not", "other"] }],
+    /\b(current|present|last|previous)( base)? (salary|pay|compensation)\b.*\b(desired|expected|expectation)|\bnotice period\b|\bcontractor\b|\bfull employment\b|\bemployment type\b/.test(n(q.label)) ? { kind: "ask", reason: "two questions in one box" }
+      // thousands asked ("in K", "$K", "000s", "LPA"): the full figure would read a thousand times too big (seventh review B10)
+      : /\b(k|thousands?|000s|lpa|lakhs?|lacs?|crores?)\b/.test(n(q.label)) ? { kind: "ask", reason: "pay asked in thousands" } : salary(q, c), { allow: ["not", "other"] }],
   // not the start date of a past job ("Start date at your current employer", a bare "Start Date" in a history block)
   [/^(?!start date$)(?!.*\b(end date|graduat\w*|education|degree|school|year|month|current|previous|prior|former|past|employer|history)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "number" ? { kind: "value", value: String(c.answers.startDate.daysFromToday), source: "fixed" }
@@ -261,16 +269,23 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 
 /** Notice period / start lists ("Immediately", "15 days", "30 - 60 days"): the shortest that covers her days. */
 function noticeOption(q: Question, days: number): Answer {
-  let best: [string, number] | undefined;
+  // a range ("1-2 weeks", "0-2 weeks") holds her days when both ends are known; two that hold it are hers to pick
+  const ranges: [string, number, number][] = [];
   for (const o of q.options ?? []) {
     const k = n(o);
-    const m = /^(?:in |within )?(\d+|a|one)( \d+)? (day|days|week|weeks|month|months)\b/.exec(k);
-    const num = m ? (/^\d+$/.test(m[1]!) ? Number(m[1]) : 1) : 0;
-    const d = /^immediate/.test(k) ? 0 : m ? num * (m[3]!.startsWith("week") ? 7 : m[3]!.startsWith("month") ? 30 : 1) : undefined;
-    if (d === undefined || d < days) continue;
-    if (!best || d < best[1]) best = [o, d];
+    if (/^immediate/.test(k)) { ranges.push([o, 0, 0]); continue; }
+    const m = /^(?:in |within |up to |less than )?(\d+|a|one)(?: (?:to )?(\d+))? (day|days|week|weeks|month|months)\b/.exec(k);
+    if (!m) continue;
+    const u = m[3]!.startsWith("week") ? 7 : m[3]!.startsWith("month") ? 30 : 1;
+    const lo = /^\d+$/.test(m[1]!) ? Number(m[1]) : 1;
+    ranges.push([o, m[2] ? lo * u : /^(up to|less than|within)/.test(k) ? 0 : lo * u, (m[2] ? Number(m[2]) : lo) * u]);
   }
-  return best ? { kind: "value", value: best[0], source: "fixed" } : { kind: "ask", reason: "no start option fits" };
+  const holds = ranges.filter(([, lo, hi]) => lo <= days && days <= hi);
+  if (holds.length === 1) return { kind: "value", value: holds[0]![0], source: "fixed" };
+  if (holds.length > 1) return { kind: "ask", reason: "two start options fit" };
+  // single values only: the first one she can meet
+  const later = ranges.filter(([, lo, hi]) => lo === hi && lo >= days).sort((a, b) => a[1] - b[1]);
+  return later[0] ? { kind: "value", value: later[0][0], source: "fixed" } : { kind: "ask", reason: "no start option fits" };
 }
 
 const FOREIGN = /\b(canada|canadian|united kingdom|uk|britain|england|scotland|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel|poland|spain|france|netherlands|portugal|romania|ukraine|argentina|colombia|costa rica|chile|peru|japan|china|south africa|nigeria|kenya|egypt|turkey|italy|sweden|norway|denmark|finland|switzerland|austria|belgium|czech republic|czechia|hungary|serbia|croatia|greece|bulgaria|estonia|latvia|lithuania|uae|united arab emirates|saudi arabia|qatar|pakistan|bangladesh|vietnam|thailand|malaysia|indonesia|south korea|korea|taiwan|hong kong)\b/;
@@ -284,11 +299,16 @@ function jobCountry(job: AnswerContext["job"]): "us" | "other" | undefined {
   const loc = (job.location ?? "").trim();
   const k = n(loc);
   if (!k) return undefined;
-  if (/\b(united states|usa|u s a?|us)\b/.test(k)) return "us";
-  // "New Mexico" is a state, not Mexico
-  const k2 = k.replace(/\bnew mexico\b/g, " ");
+  // "Poland (+1 more)": the other places are not shown, one may be the US (seventh review B1)
+  if (/\(\s*\+\s*\d+\s*more\s*\)|\band \d+ more\b/i.test(loc) || loc.split(/;|\|| \/ /).length > 1) return undefined;
+  // "US" in capitals ("Help us grow, Remote" is no country)
+  if (/\b(US|USA|U\.S\.A?\.?|United States|America)\b/.test(loc) || /\b(united states|usa)\b/.test(k)) return "us";
+  // US places before foreign names: "New Mexico", "New England", "China Grove, NC"
+  if (US_STATE_NAMES.test(k) || /\bnew england\b/.test(k)) return "us";
+  const code0 = /,\s*([A-Z]{2})\s*(?:\(|$|,)/.exec(loc)?.[1];
+  if (code0 && US_STATES.test(code0) && !AMBIGUOUS.has(code0)) return "us";
+  const k2 = k;
   if (FOREIGN.test(k2)) return "other";
-  if (k2 !== k || US_STATE_NAMES.test(k)) return "us";
   // a two-letter code that is also a country's ("Berlin, DE", "Pune, IN"): not known
   const code = US_STATES.exec(loc)?.[1];
   if (code && !AMBIGUOUS.has(code)) return "us";

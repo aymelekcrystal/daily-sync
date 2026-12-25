@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadConfig } from "../engine/core/config.js";
 import type { Question } from "../engine/core/types.js";
-import { answerFor } from "../engine/forms/answers.js";
+import { answerFor, questionKey } from "../engine/forms/answers.js";
 import type { Facts } from "../engine/forms/facts.js";
 import { neverLearn } from "../engine/forms/guards.js";
 import { root } from "./helpers.js";
@@ -39,6 +39,23 @@ describe("fifth and sixth review: rules answer only what they were written for",
   for (const e of EXAMPLES) it(`${e.id}: ${e.label.slice(0, 90)}`, () => expect(e.ok).toContain(run(e)));
 });
 
+describe("seventh review B12, X6: a saved answer only for the same question", () => {
+  const ask = (label: string, learned: Record<string, string>) => {
+    const a = answerFor({ key: "k", label, type: "select", required: true, options: ["Yes", "No"] }, { profile: cfg.profile, answers: { ...cfg.answers, facts: undefined, factMap: {}, learned }, job, now: new Date("2026-12-25T12:00:00Z") });
+    return a.kind === "value" ? a.value : "empty";
+  };
+  it("word order and joiners count", () => {
+    expect(ask("Do you prefer automation testing to manual testing?", { "do you prefer manual testing to automation testing": "No" })).toBe("empty");
+    expect(ask("Do you have experience with Java or Python?", { "do you have experience with java and python": "Yes" })).toBe("empty");
+    expect(ask("Do you have experience with Java and Python?", { "do you have experience with java and python": "Yes" })).toBe("Yes");
+  });
+  it("C++, C# and .NET are not C and NET", () => {
+    expect(questionKey("Do you have professional experience with C++?")).not.toBe(questionKey("Do you have professional experience with C#?"));
+    expect(questionKey("Years of experience with .NET")).not.toBe(questionKey("Years of experience with NET"));
+    expect(ask("Do you have professional experience with C#?", { [questionKey("Do you have professional experience with C++?")]: "Yes" })).toBe("empty");
+  });
+});
+
 describe("fifth review B38/B39: only harmless topics are learned into the repository", () => {
   const PRIVATE = ["Desired hourly wage", "Expected CTC", "Have you ever pled guilty or no contest to a crime?", "Enter the code sent to your email", "Race/Ethnicity",
     "Are you over 40?", "Year of birth", "What is your mother's maiden name?", "Do you have any allergies?", "Alien registration number", "Emergency contact phone",
@@ -51,7 +68,9 @@ describe("fifth review B38/B39: only harmless topics are learned into the reposi
     // sixth review B13, X7
     "What rate are you currently making?", "What are you currently earning per year?", "What year were you born?", "What city were you born in?",
     "Have you ever used illegal drugs?", "Do you use tobacco or nicotine products?", "What is your native language?", "Are you able to pass a physical exam?",
-    "Did you use Claude to prepare this?", "Were these answers written by you?", "Did anyone help you complete this application?"];
+    "Did you use Claude to prepare this?", "Were these answers written by you?", "Did anyone help you complete this application?",
+    // seventh review B13
+    "Did you use AI tools when answering?", "Did you use any tools to help you apply?", "Did you use automation tools to fill in this questionnaire?", "Describe any AI tools you used while applying", "Are you an AI language model?"];
   for (const l of PRIVATE) it(`never learned: ${l}`, () => expect(neverLearn(l)).toBe(true));
   for (const l of ["How many years of experience do you have with Cypress?", "Rate your experience with Postman", "What type of device are you using?", "Understanding of Git"])
     it(`learned: ${l}`, () => expect(neverLearn(l)).toBe(false));

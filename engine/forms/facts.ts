@@ -10,6 +10,7 @@
 import type { Question } from "../core/types.js";
 import type { Answer, AnswerContext } from "./answers.js";
 import { chooseOption, questionKey } from "./answers.js";
+import { NO_OPTS, YES_OPTS } from "./yesno.js";
 import { gateFail, ruleWords, type GateOpts } from "./gate.js";
 
 export type YesNoAsk = "yes" | "no" | "ask";
@@ -79,8 +80,9 @@ export interface Facts {
 }
 
 const n = questionKey;
-const YES = [/^yes\b/, /^y$/, /^true$/];
-const NO = [/^no\b/, /^n$/, /^false$/];
+// the same plain yes / no options as the rules (a qualified "Yes, with sponsorship" is not yes)
+const YES = YES_OPTS;
+const NO = NO_OPTS;
 const DECLINE = [/\b(prefer not|don t wish|do not wish|choose not|decline|not to (say|disclose|answer)|rather not)\b/];
 
 function yn(q: Question, yes: boolean): Answer | undefined {
@@ -104,6 +106,8 @@ export function yearBand(options: string[], years: number): string | undefined {
   const fits: [string, number, number][] = [];
   for (const o of options) {
     const k = n(o);
+    // "0-6 months", "6-12 months": not a number of years (seventh review B2)
+    if (/\b(months?|mos?|weeks?|days?)\b/.test(k)) continue;
     let lo: number | undefined, hi: number | undefined;
     let m: RegExpExecArray | null;
     if (/^(none|no experience|0)$/.test(k) || /^none\b/.test(k)) [lo, hi] = [0, 0];
@@ -173,7 +177,20 @@ const ABROAD = /\b(china|mainland|russia|beijing|shanghai|moscow|london|uk|unite
 const PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in)\b|\b(?!(your|my|the|this|that|an?|any|of|focus|expertise|technical|functional|subject|key|following|problem|same|each|every|one|which|what)\b)\w+ area\b/;
 
 /** What the consent rule may confirm: her information is true, privacy, terms, use of her data. */
-const CONSENT_OK = /\b(misrepresentation|falsification|false (statements|information)|omissions? of facts)\b|\bterms\b|\b(collect\w*|stor\w*|process\w*) (and \w+ )?(my|your) (responses|answers)\b|\b(information|answers|statements|responses|details)\b.*\b(true|accurate|correct|complete|truthful)\b|\b(true|accurate|correct|complete|truthful)\b.*\b(information|answers|statements)\b|\bprivacy (policy|notice|statement)\b|\bterms (of (use|service)|and conditions)\b|\b(process\w*|use|collect\w*|stor\w*|shar\w*) (of )?(my|your) (personal )?(information|data)\b|\bpersonal (information|data)\b|\bdata (protection|processing)\b|\bgdpr\b|\bauthorize (the )?investigation of (all )?statements\b|\bi will complete the eeo\b|^affirmation$|^acknowledge(ment)?$/;
+const CONSENT_OK = /\b(misrepresentation|falsification|false (statements|information)|omissions? of facts)\b|\bterms\b|\b(collect\w*|stor\w*|process\w*) (and \w+ )?(my|your) (responses|answers)\b|\b(information|answers|statements|responses|details)\b.*\b(true|accurate|correct|complete|truthful)\b|\b(true|accurate|correct|complete|truthful)\b.*\b(information|answers|statements)\b|\bprivacy (policy|notice|statement)\b|\bterms (of (use|service)|and conditions of (use|this (site|website|portal))|and conditions)\b|\b(process\w*|use|collect\w*|stor\w*|shar\w*) (of )?(my|your) (personal )?(information|data)\b|\bpersonal (information|data)\b|\bdata (protection|processing)\b|\bgdpr\b|\bauthorize (the )?investigation of (all )?statements\b|\bi will complete the eeo\b|^affirmation$|^acknowledge(ment)?$/;
+
+// terms that bind her to a job or a contract are hers to accept (seventh review B7: "terms and conditions of employment")
+const CONSENT_BIND = /\bterms (and conditions )?of (employment|(the |this |your )?(employment|offer|contract))\b|\bemployment (contracts?|agreements?|at will)\b|\bat will\b|\bcontracts?\b|\bcontractor agreements?\b|\baccept (the|this|our) offer\b|\bagreements?\b|\bbound by\b|\barbitration\b|\bnon ?disclosure\b|\bnda\b|\bnon ?compet\w*|\bseverance\b/;
+/** "currently working in ...", "in the last five years": a time her sheet does not describe. */
+export const TIME_NOW = /\b(currently|presently|right now|at present|these days|today)\b/;
+export const TIME_WINDOW = /\b(last|past|previous|prior|recent|within( the)?( last| past)?) (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|few|several)\b ?(\w+ )?(years?|months?|weeks?|days?|yrs)\b/;
+const NUMW: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20 };
+/** A question about now or a window of five years or less (no window: unknown period, false). */
+function withinFive(k: string): boolean {
+  const m = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty) (years?|yrs|months?)\b/.exec(k);
+  if (m) { const v = /^\d+$/.test(m[1]!) ? Number(m[1]) : NUMW[m[1]!]!; return m[2]!.startsWith("month") ? v <= 60 : v <= 5; }
+  return /\b(currently|presently|now|active duty|are you (a )?(member|serving))\b/.test(k);
+}
 
 const CONSENT_NO = /\b(i|we|you)( hereby)? (do not|don t|decline|refuse|withdraw|object|will not|won t|no longer|disagree)\b|^(no|do not|don t|decline|disagree)\b|\bopt out\b/;
 const CONSENT_ABOUT_HER = /\b(i am|i m)( an?| the| currently| not| now)* (\w+ )?(applicant|employee|resident|citizen|member|veteran|student|contractor|located|based|living|over|under|eligible|authori[sz]ed|national)\b/;
@@ -210,7 +227,7 @@ const FACT_RULES: FactRule[] = [
   }, { off: true }],
   // legal history (one employer asked eleven of these): all No when she said so
   [/\b(convicted|felony|misdemeanor|fugitive|indictment|court order|restraining|dishonorabl\w*|mental (defective|institution)|unlawful user|addicted|debarred|excluded by the oig|illegally or unlawfully)\b/,
-    (q, f) => (f.legalAllNo ? yn(q, false) : undefined), { allow: ["other", "not", "two"] }],
+    (q, f) => (f.legalAllNo ? yn(q, false) : undefined), { allow: ["other", "not", "two", "time"] }],
   [/\badmitted to the (united states|u s) under a nonimmigrant visa\b/, (q) => yn(q, false)], // US citizen (profile)
   // SMS before consent boxes
   [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => (f.sms === undefined ? undefined : yn(q, f.sms))],
@@ -255,6 +272,8 @@ const FACT_RULES: FactRule[] = [
   // worked for this company before
   [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
     const k = n(q.label);
+    // a project for them as a client, or through another employer, is not on her sheet (seventh review B5)
+    if (/\b(projects? (with|for)|clients?|on behalf of|at your current employer|vendors?|contractor for|through (an?|your) (agency|employer|vendor))\b/.test(k)) return undefined;
     const co = n(c.job.company).split(" ").filter((w) => w.length > 2 && !/^(inc|llc|ltd|corp|the|company|group|technologies|services)$/.test(w))[0];
     const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
     const aboutThem = (co && new RegExp(`\\b${co}\\b`).test(k)) || (initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k)) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
@@ -266,7 +285,7 @@ const FACT_RULES: FactRule[] = [
     if (mine.some((e) => e && (n(c.job.company).includes(e) || e.includes(n(c.job.company))))) return undefined; // hers: she answers
     if (/\bcontractor\b/.test(k) && q.options?.length) return val(q, "No", [/^no$/]);
     return yn(q, false);
-  }, { allow: ["employer", "other", "two", "if"] }],
+  }, { allow: ["employer", "other", "two", "if", "time"] }],
   [/\b(relat(ed|ive|ives)|family|spouses?|in ?laws?|close personal relationships?)\b.*\b(work\w*|employ\w*|employees?|staff)\b/, (q, f) => {
     if (f.relativesAtCompanies !== "no") return undefined;
     if (!q.options?.length && q.type !== "checkbox" && /\b(name|specify|list)\b/.test(n(q.label))) return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "no relatives there (facts)" };
@@ -280,7 +299,8 @@ const FACT_RULES: FactRule[] = [
     return yn(q, false);
   }],
   [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) =>
-    f.militaryOrGov5y === undefined || /\b(spouse|family member|dependent|support\w*|missions?|allied)\b/.test(n(q.label)) ? undefined : yn(q, f.militaryOrGov5y)],
+    // the fact covers the last five years: only a question about five years or less, or about now (seventh review B4)
+    f.militaryOrGov5y === undefined || /\b(spouse|family member|dependent|support\w*|missions?|allied)\b/.test(n(q.label)) || !withinFive(n(q.label)) ? undefined : yn(q, f.militaryOrGov5y), { allow: ["time"] }],
   [/\binterview\b.*\brecord\w*|\brecord\w*\b.*\binterview\b/, (q, f) => (f.interviewRecording === undefined ? undefined : yn(q, f.interviewRecording))],
   // relocation assistance (the relocation rule in answers.ts leaves these out)
   [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) =>
@@ -330,8 +350,11 @@ const FACT_RULES: FactRule[] = [
     if (!asked.length) return undefined;
     const mine = f.languages.map((l) => n(l));
     // "English or Spanish": any of them; "both Turkish and Spanish": all of them (sixth review B8)
-    if (asked.length > 1 && !/\bor\b/.test(k) && !/\b(and|both)\b/.test(k)) return undefined;
-    return yn(q, asked.length > 1 && !/\bor\b/.test(k) ? asked.every((l) => mine.includes(l)) : asked.some((l) => mine.includes(l)));
+    // a level asked ("Upper-Intermediate English or higher", "or have professional proficiency"): hers (seventh review B3)
+    if (/\b(intermediate|advanced|beginner|native|level|or higher|or above|a1|a2|b1|b2|c1|c2|professional proficiency|or have)\b/.test(k)) return undefined;
+    // either-or only when "or" stands between two language names; otherwise every named language must be hers
+    const either = new RegExp(`\\b(${LANGS.join("|")}) or (${LANGS.join("|")})\\b`).test(k);
+    return yn(q, either ? asked.some((l) => mine.includes(l)) : asked.every((l) => mine.includes(l)));
   }],
   [/\b(what|which) ai (tools?|development tools?|assistants?)\b|\bai tools? (do|have) you (use|used)\b/, (q, f) =>
     f.aiTools && !/\bhow do you validate\b|\bhave you also\b|\band (what|how|why)\b|\bexample/.test(n(q.label)) ? { kind: "value", value: f.aiTools, source: "facts" } : undefined],
@@ -365,7 +388,7 @@ const FACT_RULES: FactRule[] = [
     if (!f.industries || q.type === "text" || q.type === "textarea") return undefined;
     const k = n(q.label);
     // past work in an industry only, no number of years asked ("10+ years in healthcare"), not "do you have health insurance"
-    if (/\b\d+\s*\+?\s*(years?|yrs|months?)\b|\b(at least|more than|over|minimum of) \w+ (years?|yrs)\b/.test(k) || !/\b(experience\w*|worked|working|background|industry|domain|sector|space)\b/.test(k)) return undefined;
+    if (/\b\d+\s*\+?\s*(years?|yrs|months?)\b|\b(at least|more than|over|minimum of) \w+ (years?|yrs)\b/.test(k) || TIME_NOW.test(k) || TIME_WINDOW.test(k) || !/\b(experience\w*|worked|working|background|industry|domain|sector|space)\b/.test(k)) return undefined;
     const twoAll = !/\bor\b/.test(k);
     const has = (re: RegExp) => f.industries!.some((i) => re.test(i));
     const asked: boolean[] = [];
@@ -518,7 +541,7 @@ const FACT_RULES: FactRule[] = [
     if (!CONSENT_OK.test(n(q.label))) return undefined;
     // a refusal ("I do not consent", "I decline") or a statement about her beside it ("and that I am a current employee",
     // "I confirm I am an EU applicant") is hers (sixth review B7)
-    if (CONSENT_NO.test(n(q.label)) || CONSENT_ABOUT_HER.test(n(q.label))) return undefined;
+    if (CONSENT_NO.test(n(q.label)) || CONSENT_ABOUT_HER.test(n(q.label)) || CONSENT_BIND.test(n(q.label))) return undefined;
     if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
     if (q.options?.length) {
       const o = chooseOption(q.options, [/^(yes|i agree|agree|i confirm|confirm|acknowledge|i acknowledge|accept|i accept|i certify)\b/]);

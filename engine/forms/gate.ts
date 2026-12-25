@@ -38,6 +38,8 @@ export const TURN: [string, RegExp][] = [
   ["depend", /\b(tied to|depend\w*|contingent|sponsored by|basis of|limited to|restricted to)\b/],
   ["other", /\b(other|another|foreign|second|dual|multiple|more than one|outside)\b/],
   ["spouse", /\b(spouse|husband|wife|dependents?|family members?|relatives?)\b/],
+  // a time window ("in the past 10 years", "last 24 months"): her facts have none, except where a rule says
+  ["time", /\b(last|past|previous|prior|within( the)?( last| past)?) (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|few|several)\b ?(\w+ )?(years?|months?|weeks?|yrs)\b/],
   ["employer", /\b(previous|current|former|past|prior|last|most recent|present)( or (previous|current|former|past|prior|last|most recent|present))? (employer|company|job|role|position|employment|organization)\b/],
 ];
 

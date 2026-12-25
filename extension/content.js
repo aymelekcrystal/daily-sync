@@ -49,7 +49,8 @@
     return r;
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const key = (l) => (l || "").toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  // the engine's own key (read.js): C++, C# and .NET stay apart from C and NET
+  const key = (l) => (self.__dsKey ? self.__dsKey(l || "") : (l || "").toLowerCase().replace(/\*|\(required\)|\(optional\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim());
   const words = (k) => new Set(k.split(" ").filter((w) => w && !STOP.has(w)));
   const norm = (t) => (t || "").replace(/\s+/g, " ").trim().toLowerCase();
   const el = (k) => document.querySelector(`[data-aa-key="${k}"]`);
@@ -59,6 +60,8 @@
 
   // the same question in other words: the same meaningful words, only filler words differ (like the engine)
   function similar(k, keys) {
+    // the engine's rule: same meaningful words in the same order ("Java or Python" is not "Java and Python")
+    if (self.__dsSimilar) return self.__dsSimilar(k, keys);
     const a = words(k);
     if (a.size < 2) return undefined;
     return keys.find((x) => { const b = words(x); return b.size === a.size && [...a].every((w) => b.has(w)); });
