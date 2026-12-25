@@ -19,6 +19,7 @@ const stub = (queue: unknown) => `
     else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
     else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
     else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
+    else if (msg.type === "claim") { const k = "sent:" + msg.id; const granted = !window.__store[k]; if (granted) window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted } }); }
     else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
   }, 5); } } };`;
 

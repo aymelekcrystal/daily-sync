@@ -8,6 +8,7 @@
  */
 import { chromium, type Browser, type Page } from "playwright-core";
 import { join } from "node:path";
+import { pressedIds } from "./mailconfirm.js";
 import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
@@ -91,6 +92,9 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
     out.unsure++;
     await tell(d, rec, ":warning: I am not sure this application went through (the run stopped while sending). Please check your email or the site; I will not send it again.");
   }
+  // never a second press where her browser already pressed (its press notes are in the state files)
+  const pressedBefore = pressedIds(join(cfg.profileDir, "state"));
+  for (const rec of store.inState("approved").filter((r) => pressedBefore.has(r.id))) store.move(rec, "manual", "Submit was already pressed in your browser: check your email for a confirmation");
   const jobs = store.inState("approved");
   if (!jobs.length) return out;
   let browser: Browser | undefined;
