@@ -89,6 +89,29 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     await page.close();
   }, 120000);
 
+  it("work and school history rows are left as Workday filled them (no stop, no home town as a job's location)", async () => {
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(fixture + "?exp=1#ds=" + encodeURIComponent("workday:acme:JR1") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done") || !!document.querySelector("#we1-location"), undefined, { timeout: 90000 });
+    await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 90000 });
+    const r = await page.evaluate(() => ({ msgs: (window as unknown as W).__msgs, wd: (window as unknown as W).__wd, store: (window as unknown as { __store: Record<string, unknown> }).__store }));
+    expect(r.wd.submitted).toBe(true);
+    expect(r.msgs.at(-1)).toMatchObject({ sent: true });
+    expect(Object.keys(r.store).filter((k) => /halt/.test(k))).toEqual([]);
+    await page.close();
+  }, 120000);
+  it("an empty history row gets none of her own details", async () => {
+    const page = await open("", "?exp=1");
+    await page.waitForFunction(() => (window as unknown as W).__wd.pages.includes("questions"), undefined, { timeout: 90000 });
+    await page.waitForTimeout(5000);
+    const v = await page.evaluate(() => ["we1-company", "we1-location", "we2-title", "we2-company", "we2-location", "ed1-school", "ed1-field"].map((id) => (document.getElementById(id) as HTMLInputElement | null)?.value));
+    expect(v).toEqual(["Oldco LLC", "Durham, NC", "", "", "", "", ""]);
+    await page.close();
+  }, 120000);
+
   it("on the sign-in screen it asks her to sign in once and goes on by itself after that", async () => {
     const page = await open("&send=1&auto=1", "?signedin=0");
     await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 40000 });

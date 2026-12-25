@@ -176,7 +176,12 @@
     // ... or, where the form is one flat run of boxes, the boxes after it that ask for a person, a place or a date
     return /name|e-?mail|phone|address|city|state|country|company|employer|organi[sz]ation|title|position|location|date|school|university|degree|major|relationship/i.test(f.label);
   }
+  // a box inside a row of a work or school history (Workday's "My Experience": workExperience-1, education-1): that
+  // row is a past job or school, never her own name, town or employer; Workday fills it from the resume
+  const HISTORY_ROW = '[data-automation-id^="workExperience-"], [data-automation-id^="education-"]';
+  const inHistory = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && !!e.closest(HISTORY_ROW); };
   function answerFor(f) {
+    if (inHistory(f)) return undefined;
     const job = state.job;
     if (foreignSection(f)) return undefined;
     // the n-th box with one question text gets the n-th prepared answer (two "If yes, please explain" boxes under
@@ -1076,7 +1081,8 @@
     const choice = (f) => f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox;
     // Positive only: whatever stands in a box at Submit was put there by this code or by her. A value of the page's
     // own (a remembered phone, a row filled from the resume, a default) in a box with no answer of hers is not sent.
-    const alien = fs.filter((f) => !isEmpty(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) ? f.required || foreignSection(f) : f.type !== "checkbox") && (!known(f) || foreignSection(f)));
+    const alien = fs.filter((f) => !isEmpty(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) ? f.required : f.type !== "checkbox" && !foreignSection(f) && !inHistory(f)) && !known(f));
+    // (a history row the site filled from her resume is her own data and is left as it is)
     return [...new Set([...alien, ...unfit.filter((f) => !f.required || known(f))])];
   }
   async function stopAll(why) {
