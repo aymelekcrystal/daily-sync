@@ -440,12 +440,16 @@
     const first = state.fields[0] && el(state.fields[0].key);
     return (state.stepAt != null && stepMark() !== state.stepAt) || (!!state.fields.length && (!first || !first.isConnected));
   }
+  // she pressed Back: the page showing is one this code already went past
+  const wentBack = () => !!state.passed && state.passed.has(stepMark());
   async function nextStep(btn) {
     state.steps = (state.steps || 0) + 1;
     if (state.steps > 15) return false;
     // Workday reads the resume after the upload: going on before that loses what it fills in on the next pages
     for (let i = 0; i < 40 && isWorkday() && document.querySelector(`${WD("file-upload-input-ref")}`) && !/successfully uploaded|upload successful/i.test(document.body.innerText || "") && document.querySelector('input[type="file"]')?.files?.length; i++) await sleep(500);
     state.stepAt = stepMark();
+    // the steps passed forward: a page she goes back to is one of these, and is left as she has it
+    (state.passed = state.passed || new Set()).add(state.stepAt);
     tap(btn);
     for (let i = 0; i < 40; i++) { await sleep(500); if (stepMoved()) break; }
     if (!stepMoved()) return false;
@@ -835,9 +839,11 @@
   }
 
   // one fill at a time: a new page, a wipe and her Fill press can all ask for one
-  async function fill() {
+  // asked: her own press of "Fill" in the panel (a page she went back to is filled only then)
+  async function fill(asked = false) {
     state.t0 = state.t0 || Date.now();
     if (state.filling) return;
+    if (!asked && state.job && (isWorkday() || state.steps) && wentBack()) { state.noStep = true; return; }
     state.filling = true;
     try { return await fillNow(); } finally { state.filling = false; }
   }
@@ -928,7 +934,8 @@
     state.fields = fields;
     const empty = showLeft(fields, done);
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
-    const nb = !empty.length && state.job && window.top === window && (isWorkday() || flowPage()) ? stepButton() : null;
+    // never by itself after she went back to an earlier step (she goes on herself from there)
+    const nb = !empty.length && state.job && window.top === window && !state.noStep && !wentBack() && (isWorkday() || flowPage()) ? stepButton() : null;
     if (nb && state.autoSend) {
       const pre = presetChoices();
       if (pre.length) {
@@ -1292,7 +1299,7 @@
       state.panel = root;
       const a = root.querySelector(".a");
       const mk = (label, fn) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; a.appendChild(b); };
-      mk("Fill", () => fill());
+      mk("Fill", () => fill(true));
       if (state.job && state.job.resume) mk("View resume", () => view(state.job.resume));
       if (state.job && state.job.cover) mk("View cover letter", () => view(state.job.cover));
       mk("Close", () => host.remove());
@@ -1322,6 +1329,8 @@
       if (t) return;
       t = setTimeout(async () => {
         t = null;
+        // a page she went back to (Back on Workday): left alone, no refill, no box filled, no step pressed by itself
+        if (state.job && (isWorkday() || state.steps) && wentBack()) { state.noStep = true; state.stepAt = stepMark(); state.fields = []; return; }
         // a new page of a form with several pages (she pressed Next herself): fill it whole; never after Submit
         if (state.job && (isWorkday() || state.steps) && state.fields.length && stepMoved() && !state.filling && !state.beforeText && (state.refillPages = (state.refillPages || 0) + 1) <= 20) { state.settled = false; state.tried = {}; fill(); return; }
         // every box not tried yet, whoever read (and numbered) it first: another reader of the page may have got
@@ -1344,9 +1353,13 @@
   // What she types is saved a few seconds later (not only on Submit), so it is never lost and is reused next time
   // which boxes she herself touched (real key presses and clicks only)
   const touchedKeys = new Set();
+  // and by element: a page drawn again has no numbers yet when she clicks it (the reader numbers it a little later)
+  const touchedEls = new WeakSet();
+  const CONTROL = 'input, select, textarea, [role="radio"], [role="checkbox"], [role="switch"], [role="combobox"], button[aria-pressed], button[aria-checked], button[aria-haspopup]';
   let lastKey = "";
   const keyOf = (t) => { const k = t && t.closest && t.closest("[data-aa-key]"); return k ? k.getAttribute("data-aa-key") : ""; };
-  document.addEventListener("focusin", (ev) => { const k = keyOf(ev.target); if (k) lastKey = k; }, true);
+  let lastEl = null;
+  document.addEventListener("focusin", (ev) => { const k = keyOf(ev.target); if (k) lastKey = k; const c = ev.target && ev.target.closest && ev.target.closest(CONTROL); if (c) lastEl = c; }, true);
   // only a real change counts: Tab passing through a box, or a click into it, leaves the page's own value there
   for (const type of ["input", "change", "click"]) {
     document.addEventListener(type, (ev) => {
@@ -1357,13 +1370,18 @@
       if (type === "click" && !opt && !tick && !lab0) return;
       const k = keyOf(ev.target) || (opt ? lastKey : "");
       if (k) touchedKeys.add(k);
+      const c = ev.target && ev.target.closest && ev.target.closest(CONTROL);
+      if (c) touchedEls.add(c);
+      if (opt && lastEl) touchedEls.add(lastEl);
       // a label or a styled box around a hidden radio / tick box
       const lab = ev.target && ev.target.closest && ev.target.closest("label");
       const inner = lab && (lab.control || lab.querySelector("input"));
       if (inner && inner.getAttribute && inner.getAttribute("data-aa-key")) touchedKeys.add(inner.getAttribute("data-aa-key"));
+      if (inner) touchedEls.add(inner);
     }, true);
   }
-  const touched = (f) => touchedKeys.has(f.key) || (!!f.optionKeys && Object.values(f.optionKeys).some((k) => touchedKeys.has(k)));
+  const byEl = (k) => { const e = k && el(k); return !!e && (touchedEls.has(e) || (!!e.closest && !!e.closest(CONTROL) && touchedEls.has(e.closest(CONTROL)))); };
+  const touched = (f) => touchedKeys.has(f.key) || byEl(f.key) || (!!f.optionKeys && Object.values(f.optionKeys).some((k) => touchedKeys.has(k) || byEl(k)));
 
   function watchTyping() {
     if (state.typing) return;
@@ -1692,7 +1710,7 @@
     }
     if (state.job || force) {
       if (window.top === window && !state.confirmed) panel(state.job ? "Filling..." : "Filling from your saved answers...");
-      fill();
+      fill(!!force);
     }
   }
 
