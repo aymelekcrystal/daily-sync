@@ -89,10 +89,18 @@ async function markSent(id, tabId) {
   await needsSet(id, null).catch(() => {});
 }
 // test-and-set in one step (through the same queue as the ticks): of two pages of one posting only one may press
-const claim = (id) => locked(async () => {
+const claim = (id, tabId, auto) => locked(async () => {
   const k = "u:sent:" + id;
   const at = (await chrome.storage.local.get(k))[k];
   if (at) return { granted: false, at };
+  // an automatic tab that the clean-up has just given up (5-minute limit) gets no claim: a mark without a press would
+  // keep the posting from ever being tried again. A tab that gets the claim is given fresh time for its press.
+  if (auto && tabId != null) {
+    const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
+    if (!autoTabs[tabId]) return { granted: false, gone: true };
+    autoTabs[tabId] = { ...autoTabs[tabId], at: Date.now() };
+    await chrome.storage.local.set({ autoTabs });
+  }
   await chrome.storage.local.set({ [k]: new Date().toISOString() });
   return { granted: true };
 });
@@ -405,8 +413,15 @@ async function handle(msg, sender) {
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
   if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); if (msg.body && msg.body.sent) lineupSent(sender.tab && sender.tab.id, msg.body.job).catch(() => {}); return { ok: true, data: r }; }
   if (msg.type === "lineup") return { ok: true, data: await lineup(msg.act) };
-  if (msg.type === "claim") { const r = await claim(msg.id); if (r.granted) { await chrome.storage.local.set({ lastClaim: Date.now() }); pressNote(msg.id).catch(() => {}); } return { ok: true, data: r }; }
+  if (msg.type === "claim") {
+const r = await claim(msg.id, sender.tab ? sender.tab.id : null, !!msg.auto); if (r.granted) { await chrome.storage.local.set({ lastClaim: Date.now() }); pressNote(msg.id).catch(() => {}); } return { ok: true, data: r }; }
   // is this tab one the automatic sender opened? (the page asks: its own note does not survive a move to another site or frame)
+  if (msg.type === "vouch?") {
+    // a tab this extension opened at the posting's own address (automatic sender or One by one)
+    const { autoTabs = {}, lineup: lu = null } = await chrome.storage.local.get(["autoTabs", "lineup"]);
+    const t = sender.tab && autoTabs[sender.tab.id];
+    return { ok: true, data: t ? t.id : lu && sender.tab && lu.tab === sender.tab.id ? lu.id : "" };
+  }
   if (msg.type === "auto?") { const { autoTabs = {} } = await chrome.storage.local.get("autoTabs"); const t = sender.tab && autoTabs[sender.tab.id]; return { ok: true, data: t ? { probe: !!t.probe, clicked: !!t.clicked } : null }; }
   // Submit was pressed in this tab: the next page of the tab (also on another site) may show the confirmation
   if (msg.type === "pending:set") { if (sender.tab) await chrome.storage.session.set({ ["pend" + sender.tab.id]: { ...msg.body, hops: 0 } }); return { ok: true }; }
@@ -494,8 +509,9 @@ async function lineupOpen(lu) {
   lineupDone[job.id] = Date.now();
   await chrome.storage.local.set({ lineupDone });
   // Submit is pressed by the page code only where her answers fill every required box and it may send by itself
-  const send = !!(job.auto || job.full || job.chrome);
-  const url = job.go + (job.go.includes("#") ? "&" : "#") + (send ? "send=1" : "");
+  // One by one never presses Submit by itself: automatic sending has its own switches, and with those off a posting
+  // goes out only on her own press. The page opens filled and she presses.
+  const url = job.go;
   let tab = null;
   if (lu && lu.tab) {
     const before = await Promise.resolve().then(() => chrome.tabs.get(lu.tab)).catch(() => null);

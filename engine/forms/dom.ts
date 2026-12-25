@@ -36,7 +36,17 @@ export function readInPage(): PageField[] {
     // parked far outside the page (a trap box a person never sees): not visible
     // (a list's own input is no trap: react-select parks the input of a list without search just off the left edge)
     const off = el.getAttribute("role") !== "combobox" && (r.right + window.scrollX < -50 || r.bottom + window.scrollY < -50);
-    return s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0) && !off;
+    if (!(s.display !== "none" && s.visibility !== "hidden" && (r.width > 0 || r.height > 0) && !off)) return false;
+    // a wrapper nobody can see (a trap for robots: opacity 0, or an absolute box of no size): its boxes are not asked
+    // of a person. (A box that is itself see-through is often a drawn tick or file box and stays.)
+    let a = el.parentElement;
+    for (let i = 0; a && a !== document.body && i < 6; i++, a = a.parentElement) {
+      const as = getComputedStyle(a);
+      if (parseFloat(as.opacity) === 0 && as.transitionDuration === "0s" && as.animationName === "none") return false;
+      if ((as.position === "absolute" || as.position === "fixed") && as.overflow !== "visible") { const ar = a.getBoundingClientRect(); if (ar.width === 0 && ar.height === 0) return false; }
+      if ((as.position === "absolute" || as.position === "fixed") && parseFloat(as.width) === 0 && parseFloat(as.height) === 0) return false;
+    }
+    return true;
   };
   const byIds = (ids: string | null) => clean((ids ?? "").split(/\s+/).map((id) => txt(document.getElementById(id))).join(" "));
   /** Text of a label that wraps its control, without the control, its options and its shown value. */
@@ -94,6 +104,40 @@ export function readInPage(): PageField[] {
   };
   /** Question text in a nearby container (custom question cards without label[for]). */
   const nearbyLabel = (el: HTMLElement): string => {
+    const LAB = 'label, legend, [class*="label"], [class*="question-title"], [class*="Label"], h3, h4';
+    const BOX = "input:not([type=hidden]),select,textarea,[role=combobox]";
+    const boxy = (c: HTMLElement) => !!(c.offsetParent || c.getClientRects().length);
+    const plain = !/^(radio|checkbox)$/.test((el as HTMLInputElement).type || "");
+    // a label that follows its box in a wrapper of their own (floating labels): that box's own label
+    const par = el.parentElement;
+    if (plain && par && par.querySelectorAll(BOX).length === 1) {
+      const ls = Array.from(par.querySelectorAll<HTMLElement>(LAB)).filter((c) => !c.contains(el) && !c.querySelector(BOX) && txt(c));
+      if (ls.length === 1 && !!(el.compareDocumentPosition(ls[0]!) & Node.DOCUMENT_POSITION_FOLLOWING) && !((ls[0] as HTMLLabelElement).htmlFor && (ls[0] as HTMLLabelElement).htmlFor !== el.id) && txt(ls[0]!).length < 200) return txt(ls[0]!);
+    }
+    // a row of labels above a row of boxes ("First name | Last name" over two boxes): paired by position. When the
+    // two rows do not have the same count the pairing is not certain and the box gets no label at all.
+    if (plain) {
+      let q = el.parentElement;
+      for (let i = 0; q && i < 4; i++, q = q.parentElement) {
+        const labs = Array.from(q.querySelectorAll<HTMLElement>(LAB)).filter((c) => !c.querySelector(BOX) && !(c as HTMLLabelElement).htmlFor && !c.closest("label")?.querySelector(BOX) && txt(c) && boxy(c));
+        if (!labs.length) continue;
+        const boxes = Array.from(q.querySelectorAll<HTMLElement>(BOX)).filter(boxy);
+        if (boxes.length > 8) break;
+        // a box with a label of its own ends the row: it is not one of the row's boxes
+        const ownLab = (c: HTMLElement) => !!(c.id && document.querySelector(`label[for="${CSS.escape(c.id)}"]`)) || !!c.closest("label") || !!c.getAttribute("aria-label") || !!c.getAttribute("aria-labelledby") || (c as HTMLInputElement).type === "file";
+        const items = [...labs.map((n) => ({ n, l: true })), ...boxes.map((n) => ({ n, l: n !== el && ownLab(n) }))].sort((x, y) => (x.n.compareDocumentPosition(y.n) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+        const at = items.findIndex((x) => x.n === el);
+        if (at < 0) break;
+        let b0 = at; while (b0 > 0 && !items[b0 - 1]!.l) b0--;
+        let b1 = at; while (b1 < items.length - 1 && !items[b1 + 1]!.l) b1++;
+        let l0 = b0; while (l0 > 0 && items[l0 - 1]!.l) l0--;
+        const nb = b1 - b0 + 1, nl = b0 - l0;
+        // (only a real row of labels: the same kind of element each; a heading followed by one label is not a row)
+        const row = items.slice(l0, b0).every((x) => x.n.tagName === items[l0]!.n.tagName);
+        if (nb >= 2 && nl >= 2 && row) return nb === nl ? txt(items[l0 + (at - b0)]!.n) : "";
+        break;
+      }
+    }
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
       // the closest question text before the field wins (Manatal: "I agree ..." box after "Full Name:")
@@ -170,8 +214,15 @@ export function readInPage(): PageField[] {
     const l = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null;
     if (l && (star(l.nextElementSibling) || star(l.previousElementSibling))) return true;
     if (el.closest('[role="radiogroup"],[role="group"]')?.getAttribute("aria-required") === "true") return true;
-    const w = el.closest<HTMLElement>('[class*="form-group"],[class*="form-field"],[class*="field-wrapper"],[class*="question"],[class*="form-row"]');
-    if (!w || !/(^|[\s_-])(is-)?required($|[\s_-])/i.test(typeof w.className === "string" ? w.className : "")) return false;
+    // a star drawn by the style sheet after or before the label
+    if (l) for (const ps of ["::after", "::before"]) { try { if (/[*✱]/.test(getComputedStyle(l, ps).content || "")) return true; } catch { /* no styles */ } }
+    // "required" said by a wrapper's class or data mark: the nearest wrapper that holds this one question
+    let w: HTMLElement | null = null;
+    let up = el.parentElement;
+    for (let i = 0; up && up !== document.body && up.tagName !== "FORM" && i < 4; i++, up = up.parentElement) {
+      if (/(^|[\s_-])(is-)?required($|[\s_-])/i.test(typeof up.className === "string" ? up.className : "") || up.hasAttribute("data-required") && up.getAttribute("data-required") !== "false") { w = up; break; }
+    }
+    if (!w) return false;
     const names = new Set(Array.from(w.querySelectorAll<HTMLInputElement>("input:not([type=hidden]),select,textarea")).map((x) => (x.type === "radio" || x.type === "checkbox") && x.name ? "g:" + x.name : x));
     return names.size <= 1;       // the wrapper of this one question, not of the whole form
   };
@@ -337,6 +388,13 @@ export function readInPage(): PageField[] {
     if (f.type === "select" && /^(search|select\W*|)$/i.test(f.label) && next && (next.type === "phone" || /phone/i.test(next.label))) f.label = "Phone country code";
     // the flag picker of a phone widget carries the phone box's own label (intl-tel-input): it is the country code
     else if (f.combobox && next && !next.combobox && f.label === next.label && (next.type === "phone" || /phone|mobile/i.test(next.label))) f.label = "Phone country code";
+  });
+  // one label "Name" over two boxes, the second named only by its hint ("Last"): two parts, never the whole name in the first
+  out.forEach((f, i) => {
+    const next = out[i + 1];
+    if (next && !f.optionKeys && !next.optionKeys && f.type !== "file" && /^(full |your |legal )?name\W*$/i.test(f.label.trim()) && /^(last|family)( name)?\W*$|^surname\W*$/i.test(next.label.trim())) {
+      f.label = "First name"; next.label = "Last name";
+    }
   });
   // several boxes with the same question text (an address block: street, city, state, ZIP all labelled "Address"):
   // name each part from its placeholder or field name, so answers are kept apart
