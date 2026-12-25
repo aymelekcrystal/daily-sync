@@ -205,3 +205,14 @@ describe("third review of 2026-12-25: rules that fired on the wrong questions", 
     expect(answerFor(t("are you looking for a 1099 or corp-to-corp opportunity? What rate are you looking for?", { type: "textarea" }), ctx()).kind).not.toBe("value");
   });
 });
+
+describe("fact-sheet questions are never learned (2026-12-25)", () => {
+  it("knows the fact-sheet topics without her facts", async () => {
+    const { isFactTopic } = await import("../engine/forms/facts.js");
+    const c = { profile: base.profile, answers: { ...base.answers, facts: undefined } };
+    expect(isFactTopic("What level of government security clearance do you currently hold?", c)).toBe(true);
+    expect(isFactTopic("What is the highest level of education you have completed?", c)).toBe(true);
+    expect(isFactTopic("How did you hear about us?", c)).toBe(true);
+    expect(isFactTopic("Which shift do you prefer?", c)).toBe(false);
+  });
+});

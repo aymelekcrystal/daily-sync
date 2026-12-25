@@ -503,6 +503,32 @@ export function factAnswer(q: Question, c: AnswerContext): Answer | undefined {
   return undefined;
 }
 
+/** A full sheet of made-up facts: only used to ask "would the fact sheet answer this question?". */
+const PROBE: Facts = {
+  degree: { level: "Bachelor's", field: "Science", school: "Probe University", year: "2000", city: "Probe", usEquivalent: true, relevant: true },
+  clearanceEligible: "yes", backgroundCheck: true, drugTest: true, legalAllNo: true, nonCompete: false, otherEmployers: [], resumeEmployers: [],
+  relativesAtCompanies: "no", referred: "no", militaryOrGov5y: false, attest: true, hybridElsewhere: "yes", onsiteElsewhere: "yes", relocationAssistance: "yes",
+  travelPercent: 50, employment: ["fulltime", "contract-w2", "1099", "c2c"], hourlyRate: 50, currentSalary: "1", county: "Probe County", sms: true,
+  heardFrom: "LinkedIn", interviewRecording: true, pronouns: "They/Them", orientation: "Decline", english: "Native", languages: ["English"], aiTools: "Probe",
+  industries: ["fintech", "insurance", "healthcare", "saas", "startup", "samd"], ledTeams: "lead", accessibility: true, mobile: "both",
+  years: Object.fromEntries([...SKILLS.map(([, k]) => k), "qa", "automation", "manual", "ai"].map((k) => [k, 5])), address: "Probe", tools: "Probe",
+  testLanguages: "Probe", mainLanguage: "Probe", reasonLeaving: "Probe", topSkills: "Probe", countryFrom: "Probe", basicQuals: "yes", interviewedCompanies: [],
+  did: DID.map(([, k]) => k),
+};
+
+/**
+ * Would her fact sheet answer this question? Such answers must never be learned into answers.yaml: that file is
+ * in the repository, the fact sheet stays on her PC (an answer filled from facts came back through the inbox, 2026-12-25).
+ */
+export function isFactTopic(label: string, c: Pick<AnswerContext, "profile" | "answers">): boolean {
+  const ctx = { ...c, answers: { ...c.answers, facts: PROBE as Record<string, unknown> }, job: { company: "Probe Company" } as AnswerContext["job"], now: new Date() };
+  const shapes: Question[] = [
+    { key: "p", label, type: "text", required: true },
+    { key: "p", label, type: "select", required: true, options: ["Yes", "No"] },
+  ];
+  return shapes.some((q) => factAnswer(q, ctx) !== undefined);
+}
+
 /** One-line list of her facts for the model mapping step (factmap.ts): id = value. */
 export function factLines(f: Facts): string[] {
   const out: string[] = [];
