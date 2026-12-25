@@ -23,7 +23,7 @@
   };
   // a password box by what it is, whatever it is called ("Passcode", "Confirm"): never filled, read, learned or recorded
   const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || /password/i.test(e.getAttribute("autocomplete") || "")); };
-  const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
+  const SECRET = /password|passcode|\bpin\b|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number|national id|\bid number\b|tax id|\bitin\b|bank|account number|routing|card number|\bcvv\b|security (answer|question)|maiden name|verification code|\d[- ]digit code|one[- ]time (code|password)|\botp\b|code (we|that we|you) (sent|emailed|texted|received)/i;
   // a button that only opens the form (Zoho Recruit)
   // wording that contains the confirmation words but says the opposite
   const REFUSED_RE = /(not|n't|could not|unable to|failed to|before (your|the) application (is|can be)) (be |been )?(successfully )?(submitted|received|sent|processed|complete)|couldn['’]t process your request/i;
@@ -162,7 +162,11 @@
     const nth = Math.max(0, twins.findIndex((x) => x.key === f.key));
     // a second box with the same words as her address, phone, dates or pay belongs to something else (a former
     // employer's address, a job's start date and salary in an employment history): never hers
-    if (nth > 0 && /address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b/i.test(f.label)) return undefined;
+    // (nor an employment or school history's rows: every "Employer" / "Location" box got her current employer and town)
+    if (nth > 0 && /address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b|employer|company|organi[sz]ation|location|title|position|role|school|university|college|degree|major|field of study|supervisor|manager|description|responsibilit/i.test(f.label)) return undefined;
+    // a question about automated or AI-written applications is never answered here, whatever was prepared for it
+    // (a written box and a second box of one text skipped the rules below)
+    if (rules(f) === LEAVE && (f.type === "textarea" || nth > 0)) return undefined;
     let item;
     if (job) {
       const its = job.items.filter((i) => key(i.label) === key(f.label));
@@ -258,7 +262,7 @@
   const plainList = (e) => !/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);
   const press = (x) => { for (const t of ["mousedown", "mouseup", "click"]) x.dispatchEvent(new MouseEvent(t, { bubbles: true })); };
   // what a list shows while nothing is chosen ("Select a state", "- Please Select -", "--", "-None-")
-  const PLACEHOLDER = /^[\s\-–—(\[]*(select|choose|please|pick|search|start typing|type)\b|^[\W_]*$|^[\s\-–—(\[]+none[\s\-–—)\]]+$/i;
+  const PLACEHOLDER = /^[\s\-–—(\[]*(select|choose|please|pick|search|start typing|type)\b|^[\W_]*$|^[\s\-–—(\[]+none[\s\-–—)\]]+$|^(nothing|none|not|no)\s+(selected|chosen|selection|option selected)\b|^(month|day|year|mm|dd|yyyy)$/i;
   function plainValue(e) {
     const t = (e.innerText || "").replace(/\s+/g, " ").trim();
     return PLACEHOLDER.test(t) || /^none$/i.test(t) ? "" : t;
@@ -638,6 +642,8 @@
 
   async function fillOne(f) {
     const e = el(f.key);
+    // a choice she made herself (a click on an option, a list she changed) is never put back
+    if (f.type !== "file" && (f.optionKeys || f.combobox || (e && e.tagName === "SELECT") || f.type === "checkbox") && touched(f)) return true;
     if (f.type === "file") {
       if (!e || !state.job || (e.files && e.files.length)) return false;
       if (/cover/i.test(f.label)) return state.job.cover ? attach(e, state.job.cover, state.job.cover.split("/").pop()) : false;
@@ -800,8 +806,13 @@
     const hasForm = fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label));
     if (window.top !== window && state.autoSend && !hasForm) state.autoSend = false;
     // the same for a top page that only frames the application (its own search or contact form is not it)
-    const framed = window.top === window && !hasForm && [...document.querySelectorAll("iframe")].some((x) => { const r = x.getBoundingClientRect(); return r.width > 300 && r.height > 200 && !/recaptcha|hcaptcha|cloudflare|googletagmanager|doubleclick/i.test(x.src || ""); });
-    if (framed && (state.autoSend || isProbe())) { state.framed = true; state.autoSend = false; }
+    const framed = window.top === window && !hasForm && [...document.querySelectorAll("iframe")].some((x) => { const r = x.getBoundingClientRect(); return r.width > 300 && r.height > 200 && !/recaptcha|hcaptcha|cloudflare|googletagmanager|doubleclick|youtube|youtu\.be|vimeo|wistia|loom\.com|google\.com\/maps|maps\.google|spotify|twitter|facebook|linkedin/i.test(x.src || ""); });
+    if (framed && (state.autoSend || isProbe())) {
+      state.framed = true; state.autoSend = false;
+      // the frame reports for itself when the application sits in it; if it is something else (a video), this tab
+      // would end without a word: say so after a while
+      if (isAuto() && !state.framedTimer) state.framedTimer = setTimeout(() => autoDone(false, "this page holds a frame and no resume box: nothing was sent from it (open it yourself)"), 100000);
+    }
     if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (state.job && wdSignIn()) {
@@ -1020,8 +1031,11 @@
     return bad;
   }
   // a choice the page set by itself (a list without an empty line, a ticked radio) with no answer of hers
+  // ... and a list, required or not, where no option fits her known answer and the page's own first option stands
   function presetChoices() {
-    return self.__dsRead().filter((f) => f.required && (f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox) && !isEmpty(f) && !(key(f.label) in state.filled) && !known(f) && !touched(f) && !SECRET.test(f.label));
+    const fs = self.__dsRead();
+    const unfit = fs.filter((f) => { const e = el(f.key); return !!e && e.tagName === "SELECT" && !!state.unfit && f.key in state.unfit && e.value === state.unfit[f.key] && !noChoice(e) && !touched(f); });
+    return [...fs.filter((f) => f.required && (f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox) && !isEmpty(f) && !(key(f.label) in state.filled) && !known(f) && !touched(f) && !SECRET.test(f.label)), ...unfit.filter((f) => !f.required || known(f))];
   }
   async function stopAll(why) {
     await send({ type: "store:set", key: "halt", value: { id: state.job && state.job.id, why, at: new Date().toISOString() } });
@@ -1037,6 +1051,13 @@
     if (state.job.pressed) { panel("Submit was already pressed for this job (seen in the records). I did not press it again: check your email."); autoDone(false, "Submit was already pressed once for this job"); return; }
     if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); autoDone(false, "Submit was already pressed once for this job"); return; }
     if (isAuto() && robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
+    // a box this code cannot read (inside a component of its own, or a rich-text editor) may be a required question
+    {
+      const sb0 = submitButton();
+      const home0 = sb0 && sb0.closest("form");
+      const blind = !!home0 && [...home0.querySelectorAll("*")].some((x) => (x.shadowRoot && x.shadowRoot.querySelector("input:not([type=hidden]),select,textarea,[role=combobox]")) || (x.getAttribute("contenteditable") != null && x.getAttribute("contenteditable") !== "false" && visible(x)));
+      if (blind) { panel("This form has a box I cannot read (a built-in editor or component). I did not press Submit: check it and send it yourself."); autoDone(false, "a box on this form cannot be read (editor or component): left to her"); return; }
+    }
     // a page that finishes loading late can wipe what was just filled (seen in background tabs 2026-12-14: name and
     // email came back empty): fill the empty boxes again, twice at most, before giving up
     if (empty.length && (state.refills = (state.refills || 0) + 1) <= 2) {
@@ -1395,6 +1416,14 @@
   async function checkPending() {
     const p = await pendingHere();
     if (!p) return;
+    // only a page of the site the press was made on can confirm it: a mailbox or another company's page opened in the
+    // same tab ("Thank you for applying to ...") is not this application's answer
+    if (window.top === window && !p.framed) {
+      const site = (h) => String(h || "").toLowerCase().split(".").slice(-2).join(".");
+      let from = "";
+      try { from = new URL(p.url).hostname; } catch { /* no address kept */ }
+      if (from && site(from) !== site(location.hostname)) { clearPending(); return; }
+    }
     // a frame may confirm only when the press was made in a frame of this tab (the form sat in it); the page that
     // holds the application's boxes and a Submit button is still the form, whatever its text says
     if (window.top !== window && !p.framed) return;

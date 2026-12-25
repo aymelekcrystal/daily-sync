@@ -21,8 +21,9 @@ on:
 permissions:
   contents: write
   actions: read # the minutes guard reads this month's runs
+# hand-started tool steps have their own group: a waiting slot run is never replaced by one of them
 concurrency:
-  group: run
+  group: run-${{ (inputs.step == 'run' || inputs.step == '' || inputs.step == null) && 'full' || 'tool' }}
   cancel-in-progress: false
 jobs:
   run:

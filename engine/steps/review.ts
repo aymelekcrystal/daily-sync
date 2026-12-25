@@ -17,6 +17,8 @@ import { matchOption, questionKey } from "../forms/answers.js";
 import type { Slack } from "../slack/client.js";
 import { isDraftable } from "../forms/draft.js";
 import { neverLearn } from "../forms/guards.js";
+import { isFactTopic } from "../forms/facts.js";
+import { SENSITIVE } from "./private-topics.js";
 import { Ledger } from "../pick/ledger.js";
 import { otherProfession } from "../pick/pick.js";
 import { normCompany } from "../pick/normalize.js";
@@ -93,7 +95,10 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
     const d = decision(msg, s.owner);
     if (msg?.reactions?.length) log.info("reactions", { id: rec.id, seen: msg.reactions.map((r) => `${r.name}${r.users.includes(s.owner) ? "(her)" : `(${r.users.length} other)`}`).join(" "), d });
     else if (!msg) log.warn("review message not found", { id: rec.id });
-    const fixes = corrections(await slack.replies(rec.slack.channel, rec.slack.ts), s.owner, rec.slack.ts);
+    // replies written before the form was read again number the old questions: they are not applied to the new ones
+    const after = Number(rec.repliesAfter ?? 0);
+    const fixes = corrections((await slack.replies(rec.slack.channel, rec.slack.ts)).filter((m) => Number(m.ts) > after), s.owner, rec.slack.ts);
+    const company = (rec.job.company ?? "").trim().toLowerCase();
     // apply her corrections to the drafted answers (and remember answers to questions we had to ask)
     for (const item of rec.form?.items ?? []) {
       let f = fixes.get(item.n);
@@ -111,7 +116,8 @@ export async function pollStep(cfg: Config, store: JobStore, slack: Slack): Prom
         }
         f = o;
       }
-      if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !neverLearn(item.label) && !/cover letter/i.test(item.need ?? "")) learned[questionKey(item.label)] = f;
+      if (item.answer === undefined && !isDraftable({ label: item.label, type: "textarea" }) && !neverLearn(item.label) && !/cover letter/i.test(item.need ?? "") &&
+        !isFactTopic(item.label, cfg) && !SENSITIVE.test(item.label) && !(company.length >= 4 && item.label.toLowerCase().includes(company))) learned[questionKey(item.label)] = f;
       item.answer = f;
       item.need = undefined;
       item.byHer = true;

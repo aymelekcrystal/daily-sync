@@ -178,7 +178,7 @@ export async function mailSince(o: ImapOptions, since: Date, max = 800): Promise
         const msg = await client.fetchOne(String(uid), { source: true, internalDate: true, threadId: true }, { uid: true });
         if (!msg || !msg.source) continue;
         const p = await simpleParser(msg.source);
-        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "", link: gmailLink(o.user, msg.threadId, p.messageId) });
+        out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "", thread: msg.threadId, link: gmailLink(o.user, msg.threadId, p.messageId) });
       }
     } finally {
       lock.release();

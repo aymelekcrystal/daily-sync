@@ -162,8 +162,12 @@ async function diskNewer() {
     const disk = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json();
     if (!disk.version || disk.version === chrome.runtime.getManifest().version) return;
     // never in the middle of a send: a reload cuts the open windows off from this code (their result would be lost)
-    const { autoTabs = {} } = await chrome.storage.local.get("autoTabs");
-    if (!Object.keys(autoTabs).length) chrome.runtime.reload();
+    // (nor while a press waits for its confirmation, a tab is left open for her, or she goes through them one by one)
+    const { autoTabs = {}, leftTabs = {}, lineup = null } = await chrome.storage.local.get(["autoTabs", "leftTabs", "lineup"]);
+    const ses = await chrome.storage.session.get(null).catch(() => ({}));
+    const pending = Object.entries(ses).some(([k, v]) => k.startsWith("pend") && v && Date.now() - (v.at || 0) < 5 * 60 * 1000);
+    const lining = !!lineup && Date.now() - (lineup.at || 0) < 30 * 60 * 1000;
+    if (!Object.keys(autoTabs).length && !Object.keys(leftTabs).length && !pending && !lining) chrome.runtime.reload();
   } catch { /* keep running */ }
 }
 
@@ -238,6 +242,15 @@ async function fillsPrune() {
   const old = rows.slice(300).map(([k]) => k);
   for (const k of old) await chrome.storage.local.remove(k);
 }
+// "needs you" entries of postings that left the queue, were pressed or were sent: off the list and the icon's count
+async function needsPrune(q) {
+  const { needs = {} } = await chrome.storage.local.get("needs");
+  const ids = Object.keys(needs);
+  if (!ids.length || !q || !Array.isArray(q.jobs) || !q.jobs.length) return;
+  const byId = Object.fromEntries(q.jobs.map((j) => [j.id, j]));
+  const sent = await chrome.storage.local.get(ids.map((id) => "u:sent:" + id));
+  for (const id of ids) if (!byId[id] || byId[id].pressed || sent["u:sent:" + id]) await needsSet(id, null);
+}
 async function autoTickNow() {
   await outboxFlush().catch(() => {});
   if (Math.random() < 0.02) await fillsPrune().catch(() => {});
@@ -259,6 +272,7 @@ async function autoTickNow() {
   const { auto, autoTried = {} } = await chrome.storage.local.get(["auto", "autoTried"]);
   let q;
   try { q = await queue(true); } catch { return; }
+  await needsPrune(q).catch(() => {});
   const sw = await sweepFile();
   const sid = sw.id;
   if (await halted(sid)) return;
@@ -454,7 +468,7 @@ async function lineupList() {
   const tried = Object.entries(needs).sort((a, b) => String(a[1].why).length - String(b[1].why).length).map(([id]) => id);
   const rest = (q.jobs || []).filter((j) => j.manual && !needs[j.id]).map((j) => j.id);
   // never one whose Submit was already pressed (by her or by this code): she could otherwise send it twice
-  const ids = [...tried, ...rest].filter((id) => !lineupDone[id] && byId[id] && byId[id].go);
+  const ids = [...tried, ...rest].filter((id) => !lineupDone[id] && byId[id] && byId[id].go && !byId[id].pressed);
   const pressed = await chrome.storage.local.get(ids.map((id) => "u:sent:" + id));
   return ids.filter((id) => !pressed["u:sent:" + id]).map((id) => byId[id]);
 }

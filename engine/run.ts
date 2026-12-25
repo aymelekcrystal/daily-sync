@@ -79,11 +79,13 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
   await minutes.syncFromGitHub();
   await waitForQuick();
   gitPull(cfg.root); // what a quick run pushed while this one was starting (never handle a send twice)
+  // each step on its own: an error in one (Slack, the feed, a push) must not stop the steps that follow
+  const safe = async (name: string, fn: () => Promise<unknown>): Promise<boolean> => {
+    try { await fn(); return true; } catch (e) { process.exitCode = 1; log.warn("step failed, the run goes on", { step: name, error: (e as Error).message.slice(0, 160) }); return false; }
+  };
   try {
     if (slack) {
-      await processInbox(cfg, store, slack); // what she sent herself from the browser
-      // each of these on its own: a Slack error in one must not stop the mail check and the picking that follow
-      const safe = async (name: string, fn: () => Promise<unknown>) => { try { await fn(); } catch (e) { log.warn("step failed, the run goes on", { step: name, error: (e as Error).message.slice(0, 160) }); } };
+      await safe("inbox", () => processInbox(cfg, store, slack)); // what she sent herself from the browser
       await safe("poll", () => pollStep(cfg, store, slack));
       await safe("expire", () => expireStep(cfg, store, slack));
       await safe("move old", () => moveOldStep(cfg, store, slack));
@@ -100,9 +102,9 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
         }
         if (n) log.info("answers refreshed with today's rules", { jobs: n });
       });
-      await persist("poll");
-      await submitStep(cfg, store, { slack, persist });
-      await persist("submit");
+      // a send is only tried when the state before it is safely pushed (a lost "approved" could be sent twice)
+      if (await safe("save after poll", () => persist("poll"))) await safe("submit", () => submitStep(cfg, store, { slack, persist }));
+      await safe("save after submit", () => persist("submit"));
     }
     const gmail = gmailCreds();
     if (slack && gmail) {
@@ -113,7 +115,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       } catch (e) {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
       }
-      await persist("mail");
+      await safe("save after mail", () => persist("mail"));
     }
     if (!slack) {
       log.warn("Slack is not set up yet: no new jobs are prepared (nothing could be reviewed)");
@@ -129,26 +131,21 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       log.info("this slot already had a run: no new jobs now");
       return;
     }
-    await pickStep(cfg, store, { dryRun: false, llm: claude(cfg) });
-    markSlot(join(cfg.profileDir, "state"));
-    await persist("pick");
+    // a failed pick (feed unreachable) leaves the slot open for a later run; what is already picked goes on
+    if (await safe("pick", () => pickStep(cfg, store, { dryRun: false, llm: claude(cfg) }))) markSlot(join(cfg.profileDir, "state"));
+    await safe("save after pick", () => persist("pick"));
     // one browser for "is this posting closed?": before a resume is written, and for older waiting reviews
     const cc = closedChecker();
-    try {
-      await tailorStep(cfg, store, claude(cfg), undefined, { isClosed: cc.check });
-    } catch (e) {
-      await cc.close();
-      throw e;
-    }
-    await persist("tailor");
-    await prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined, parallel: 6 });
-    await persist("prepare");
-    await postStep(cfg, store, slack);
-    await persist("post");
+    await safe("tailor", () => tailorStep(cfg, store, claude(cfg), undefined, { isClosed: cc.check }));
+    await safe("save after tailor", () => persist("tailor"));
+    await safe("prepare", () => prepareStep(cfg, store, { llm: process.env.CLAUDE_CODE_OAUTH_TOKEN ? claude(cfg) : undefined, parallel: 6 }));
+    await safe("save after prepare", () => persist("prepare"));
+    await safe("post", () => postStep(cfg, store, slack));
+    await safe("save after post", () => persist("post"));
     // waiting reviews still on an old rewritten resume get her fixed resume (one call each)
     if (needsRetailor(store).length) {
-      await retailorStep(cfg, store, claude(cfg), slack, { max: 200 });
-      await persist("retailor");
+      await safe("retailor", () => retailorStep(cfg, store, claude(cfg), slack, { max: 200 }));
+      await safe("save after retailor", () => persist("retailor"));
     }
     // waiting reviews, oldest first: postings that closed are deleted from Slack (a page load each, no Claude).
     // Her ask (2026-12-13): every waiting review once a day, in the night run (and in the first run of a day that
@@ -158,8 +155,8 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     const etHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date()));
     const sweep = etHour >= 20 || Date.now() - lastSweep > 20 * 3_600_000;
     try {
-      await recheckStep(cfg, store, slack, sweep ? { max: 200, everyDays: 0.5, reread: false, isClosed: cc.check, parallel: 8 } : { max: 15, everyDays: 2, reread: false, isClosed: cc.check });
-      if (sweep) writeFileSync(sweepFile, JSON.stringify({ at: new Date().toISOString() }) + "\n");
+      const done = await safe("recheck", () => recheckStep(cfg, store, slack, sweep ? { max: 200, everyDays: 0.5, reread: false, isClosed: cc.check, parallel: 8 } : { max: 15, everyDays: 2, reread: false, isClosed: cc.check }));
+      if (sweep && done) writeFileSync(sweepFile, JSON.stringify({ at: new Date().toISOString() }) + "\n");
     } finally {
       await cc.close();
     }
@@ -326,7 +323,8 @@ async function main(): Promise<void> {
         // mail this check could not place needs the model of a full run: the reading position stays, so that run
         // sees it again (what was posted here is remembered and not posted twice)
         if (!kinds.unsure) save();
-        await processInbox(cfg, store, sl); // a send the mail just confirmed is recorded in this run
+        // a send the mail just confirmed is written as an inbox file and recorded by the next inbox or full run: this
+        // run has its own group and leaves the inbox alone (two runs must never handle the same send)
         await persist("mail");
         break;
       }
@@ -360,7 +358,7 @@ async function main(): Promise<void> {
 }
 
 // exit explicitly: a handle left open (a browser, a socket) must never keep a finished run using Actions minutes
-main().then(() => process.exit(0)).catch((e: unknown) => {
+main().then(() => process.exit(Number(process.exitCode) || 0)).catch((e: unknown) => {
   log.error("run failed", { step, error: (e as Error).message.split("\n")[0]!.slice(0, 200) });
   process.exit(1);
 });

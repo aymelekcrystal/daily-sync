@@ -3,12 +3,34 @@
  * her Chrome, a draft run). When the push finds a conflicting change, the state files are merged here instead of
  * giving up (a failed push loses that run's records):
  *   - queue.json is derived: ours is kept and the caller writes it again from the merged jobs;
- *   - a job file: the version with the longer history (it moved further) wins;
+ *   - a job file: the version with the longer history (it moved further) wins; equally long ones are merged field by field;
  *   - lists (ledger, posted mail ids, senders, style examples): both sides' entries, no duplicates;
  *   - answers.yaml: ours, plus learned answers and fact matches only the other side has;
  *   - anything else: ours.
  */
 import { parseDocument } from "yaml";
+
+type Item = { n?: number; label?: string; answer?: unknown; byHer?: boolean; drafted?: boolean };
+type Rec = { form?: { items?: Item[] }; fit?: { at?: string }; slack?: { ts?: string }; checkedAt?: string; [k: string]: unknown };
+
+/** Two versions of a job file that moved equally far (a draft run and a full run): ours, plus what only the other
+ *  side has: her answers and drafts, a newer fit verdict, a newer Slack message, the later check time. */
+function mergeJob(up: Rec, ours: Rec): Rec {
+  const out: Rec = { ...up, ...ours };
+  if (up.form?.items && ours.form?.items && up.form.items.length === ours.form.items.length) {
+    out.form = { ...ours.form, items: ours.form.items.map((it, i) => {
+      const u = up.form!.items![i]!;
+      if (u.n !== it.n || u.label !== it.label) return it;
+      if (u.byHer && !it.byHer) return u;
+      if (u.answer !== undefined && it.answer === undefined) return u;
+      return it;
+    }) };
+  }
+  if (up.fit && (!ours.fit || (up.fit.at ?? "") > (ours.fit.at ?? ""))) out.fit = up.fit;
+  if (up.slack && (!ours.slack || Number(up.slack.ts ?? 0) > Number(ours.slack.ts ?? 0))) out.slack = up.slack;
+  if ((up.checkedAt ?? "") > (ours.checkedAt ?? "")) out.checkedAt = up.checkedAt;
+  return out;
+}
 
 export function mergeState(path: string, upstream: string, ours: string): string {
   if (/\/queue\.json$/.test(path)) return ours;
@@ -41,7 +63,8 @@ export function mergeState(path: string, upstream: string, ours: string): string
     // nor "maybe sent", "being sent" or her own skip: the side further along wins before history length counts
     const rank = (v: unknown) => ["unsure", "submitting"].indexOf(st(v) ?? "") >= 0 ? 2 : st(v) === "skipped" ? 1 : 0;
     if (rank(a) !== rank(b)) return rank(a) > rank(b) ? out(a) : ours;
-    return hist(a) > hist(b) ? out(a) : ours;
+    if (hist(a) !== hist(b)) return hist(a) > hist(b) ? out(a) : ours;
+    return out(mergeJob(a as Rec, b as Rec));
   }
   return ours;
 }

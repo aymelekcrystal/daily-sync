@@ -102,7 +102,23 @@ export function readInPage(): PageField[] {
         if (cand.contains(el) || cand.querySelector("input,select,textarea")) continue;
         if (cand.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) continue; // label must come before the field
         const t = txt(cand);
-        if (t && t.length < 400) return t;
+        if (t && t.length < 400) {
+          // another question's box stands between that label and this box, and this box has plain text of its own
+          // right before it: the label is the other question's ("Are you 18?" [list] <p>Felony?</p> [list])
+          const mine = (c: HTMLElement) => c === el || ((c as HTMLInputElement).type === "radio" || (c as HTMLInputElement).type === "checkbox") && !!(c as HTMLInputElement).name && (c as HTMLInputElement).name === (el as HTMLInputElement).name;
+          const between = Array.from(p.querySelectorAll<HTMLElement>("input:not([type=hidden]),select,textarea,[role=combobox]")).some((c) => !mine(c) && !el.contains(c) && !c.contains(el) &&
+            !!(cand.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
+          // (the same when the label is tied to another box by its "for")
+          const forId = cand.tagName === "LABEL" ? (cand as HTMLLabelElement).htmlFor : "";
+          const others = !!forId && forId !== el.id && !!document.getElementById(forId);
+          const i = el as HTMLInputElement;
+          const first = !((i.type === "radio" || i.type === "checkbox") && i.name) || document.querySelector(`input[name="${CSS.escape(i.name)}"]`) === el;
+          if ((between || others) && first) {
+            const own = precedingText(el);
+            if (own && own !== t) return own;
+          }
+          return t;
+        }
       }
       if (p.querySelectorAll("input:not([type=hidden]),select,textarea").length > 6) break; // reached the whole form
     }
@@ -144,8 +160,19 @@ export function readInPage(): PageField[] {
     const l = (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) || el.closest('[class*="fieldEntry"],[class*="field-entry"]')?.querySelector("label");
     return !!l && /(^|[\s_-])required/i.test(l.className || "");
   };
+  // "required" marked beside the box instead of on it: a star next to the label, the question's wrapper, the group
+  const reqNear = (el: HTMLElement) => {
+    const star = (n: Element | null | undefined) => /^\s*[*✱]\s*$/.test(n?.textContent ?? "");
+    const l = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null;
+    if (l && (star(l.nextElementSibling) || star(l.previousElementSibling))) return true;
+    if (el.closest('[role="radiogroup"],[role="group"]')?.getAttribute("aria-required") === "true") return true;
+    const w = el.closest<HTMLElement>('[class*="form-group"],[class*="form-field"],[class*="field-wrapper"],[class*="question"],[class*="form-row"]');
+    if (!w || !/(^|[\s_-])(is-)?required($|[\s_-])/i.test(typeof w.className === "string" ? w.className : "")) return false;
+    const names = new Set(Array.from(w.querySelectorAll<HTMLInputElement>("input:not([type=hidden]),select,textarea")).map((x) => (x.type === "radio" || x.type === "checkbox") && x.name ? "g:" + x.name : x));
+    return names.size <= 1;       // the wrapper of this one question, not of the whole form
+  };
   const isReq = (el: HTMLElement, label: string) =>
-    (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /\brequired$/i.test(el.getAttribute("aria-label") ?? "") || /[*✱]|\(required\)/i.test(label) || /[a-z)]\s+Required$/.test(label) || reqClass(el);
+    reqNear(el) || (el as HTMLInputElement).required || el.getAttribute("aria-required") === "true" || /\brequired$/i.test(el.getAttribute("aria-label") ?? "") || /[*✱]|\(required\)/i.test(label) || /[a-z)]\s+Required$/.test(label) || reqClass(el);
   // A key stays with its box for the life of the page: numbering from f0 on every read gave a later step of a
   // multi-step form the keys of the hidden first step, so its boxes were never filled and counted as filled
   // (audit 2026-12-24). New boxes get the next number of a page-wide counter.
@@ -304,6 +331,8 @@ export function readInPage(): PageField[] {
   out.forEach((f, i) => {
     const next = out[i + 1];
     if (f.type === "select" && /^(search|select\W*|)$/i.test(f.label) && next && (next.type === "phone" || /phone/i.test(next.label))) f.label = "Phone country code";
+    // the flag picker of a phone widget carries the phone box's own label (intl-tel-input): it is the country code
+    else if (f.combobox && next && !next.combobox && f.label === next.label && (next.type === "phone" || /phone|mobile/i.test(next.label))) f.label = "Phone country code";
   });
   // several boxes with the same question text (an address block: street, city, state, ZIP all labelled "Address"):
   // name each part from its placeholder or field name, so answers are kept apart
