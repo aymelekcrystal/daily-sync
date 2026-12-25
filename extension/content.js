@@ -339,6 +339,87 @@
     return true;
   }
   const wdSignIn = () => isWorkday() && [WD("SignInWithEmailButton"), WD("signInContent"), WD("createAccountLink"), WD("signInSubmitButton"), WD("createAccountSubmitButton")].some((x) => { const b = document.querySelector(x); return b && visible(b); });
+  // a password box, whatever its label says ("Passwort", "Kennwort"): never filled from answers, learned or recorded
+  const isPw = (f) => { const e = f && f.key && el(f.key); return !!e && (e.type === "password" || /password|passwort|kennwort|mot de passe|contrase/i.test(e.getAttribute("autocomplete") + " " + e.name + " " + e.id + " " + (e.getAttribute("data-automation-id") || ""))); };
+  // her decision (2026-12-25): the extension opens the account itself, with her application email and the one shared
+  // password she typed once in the extension's settings (kept only in her Chrome). Never a Google/LinkedIn sign-in.
+  const wdPress = (id) => {
+    const b = [...document.querySelectorAll(WD(id))].find(visible);
+    if (!b) return false;
+    // Workday lays a transparent click catcher over some buttons: the press must land on it
+    const r = b.getBoundingClientRect();
+    const cover = b.parentElement && [...b.parentElement.children].find((x) => { if (x === b || !x.matches(WD("click_filter"))) return false; const c = x.getBoundingClientRect(); return c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top; });
+    tap(cover && visible(cover) ? cover : b);
+    return true;
+  };
+  const wdBox = (id) => [...document.querySelectorAll(`input${WD(id)}`)].find(visible);
+  async function wdWait(test, ms = 10000) { for (let t = 0; t < ms; t += 400) { if (test()) return true; await sleep(400); } return test(); }
+  async function wdAccount() {
+    // the top page only (the extension gives the password only to Workday's own top page)
+    if (state.accountTried || window.top !== window) return { done: false };
+    state.accountTried = true;
+    const c = await send({ type: "account:creds" });
+    const email = state.data && state.data.ctx && state.data.ctx.profile && state.data.ctx.profile.person && state.data.ctx.profile.person.email;
+    if (!c.ok || !c.data || !email) return { done: false, why: "sign in once on this company's Workday site (or type the shared password in the extension's settings once and I open the accounts)" };
+    const pw = c.data;
+    const host = location.hostname;
+    const failed = await send({ type: "store:get", key: "acct-fail:" + host });
+    if (failed.ok && failed.data) return { done: false, why: "the shared password did not work on this company's Workday site before: sign in once yourself" };
+    // one account step per company at a time (automatic sending opens several tabs)
+    const busy = await send({ type: "store:get", key: "acct-busy:" + host });
+    if (busy.ok && busy.data && Date.now() - Date.parse(busy.data) < 3 * 60 * 1000) return { done: false, why: "another tab is opening this company's Workday account: try again in a few minutes" };
+    await send({ type: "store:set", key: "acct-busy:" + host, value: new Date().toISOString() });
+    try { return await wdAccountNow(pw, email, host); } finally { await send({ type: "store:set", key: "acct-busy:" + host, value: "" }); }
+  }
+  async function wdAccountNow(pw, email, host) {
+    const fail = async (why) => { await send({ type: "store:set", key: "acct-fail:" + host, value: new Date().toISOString() }); return { done: false, why }; };
+    const had = await send({ type: "store:get", key: "acct:" + host });
+    if (wdPress("SignInWithEmailButton")) await wdWait(() => !!wdBox("password") || !!document.querySelector(WD("createAccountLink")));
+    // what Workday answered: its error / alert boxes, not hints that were on the page before the press
+    const text = () => [...document.querySelectorAll(`${WD("errorMessage")}, [role=alert], ${WD("errorBanner")}, ${WD("alertMessage")}`)].filter(visible).map((x) => x.innerText).join(" ").toLowerCase();
+    const verifyPage = () => /verify your (email|account)|verification (email|link)|not been verified|check your (email|inbox)/i.test(document.body.innerText || "");
+    const signIn = async () => {
+      const e = wdBox("email"), p = wdBox("password");
+      if (!e || !p) return false;
+      setNative(e, email); setNative(p, pw);
+      await sleep(300);
+      return wdPress("signInSubmitButton");
+    };
+    const create = async () => {
+      if (!wdBox("verifyPassword") && !wdPress("createAccountLink")) return false;
+      await wdWait(() => !!wdBox("verifyPassword"));
+      const e = wdBox("email"), p = wdBox("password"), v = wdBox("verifyPassword");
+      if (!e || !p || !v) return false;
+      setNative(e, email); setNative(p, pw); setNative(v, pw);
+      const terms = [...document.querySelectorAll(`input[type=checkbox]${WD("createAccountCheckbox")}`)].find((x) => !x.checked);
+      if (terms) tap(terms);
+      await sleep(300);
+      return wdPress("createAccountSubmitButton");
+    };
+    let pressed = had.ok && had.data ? await signIn() : await create();
+    if (!pressed) pressed = await signIn();
+    if (!pressed) return { done: false, why: "this Workday sign-in page looked different: sign in once yourself" };
+    await sleep(1500);
+    const out = await wdWait(() => !wdSignIn() || verifyPage() || /already (exists|in use|registered)|invalid|incorrect|wrong|password (must|requirement)|locked/.test(text()), 15000);
+    // 6. a "check your mail" page is no sign-in
+    if (verifyPage()) {
+      await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() });
+      return { done: false, why: "account opened: Workday sent a verification email; click its link, then open this application again" };
+    }
+    if (out && !wdSignIn()) { await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() }); return { done: true }; }
+    const t = text();
+    if (/already (exists|in use|registered)/.test(t)) {
+      await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() });
+      wdPress("signInLink");
+      await wdWait(() => !!wdBox("password") && !wdBox("verifyPassword"));
+      await signIn();
+      if (await wdWait(() => !wdSignIn(), 12000)) return { done: true };
+      return fail("an account with your email already exists on this company's Workday site with another password: sign in once yourself");
+    }
+    if (/password (must|requirement)/.test(t)) return fail("this company's Workday site does not accept the shared password (its password rules): sign in once yourself");
+    if (/invalid|incorrect|wrong|locked/.test(t)) return fail("Workday did not let me in with the shared password: sign in once yourself");
+    return { done: false, why: "Workday did not answer the sign-in in time: open this application again or sign in once yourself" };
+  }
   function waitSignIn() {
     if (state.waitingSignIn) return;
     state.waitingSignIn = true;
@@ -378,7 +459,7 @@
       if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
     }
-    if (SECRET.test(f.label)) return false;
+    if (SECRET.test(f.label) || isPw(f)) return false;
     const v = answerFor(f);
     if (v == null || v === "") return false;
     if (f.optionKeys) {
@@ -522,9 +603,12 @@
     if (fields.length >= 2 && !state.settled) { state.settled = true; await settle(); fields = self.__dsRead(); }
     state.fields = fields;
     if (state.job && wdSignIn()) {
-      waitSignIn();
-      panel("This company's Workday site asks you to sign in once (<b>Sign in with Google</b> is quickest, or Create Account with your application email). After that I fill every page.");
-      return autoDone(false, why("sign in once on this company's Workday site, then everything else is filled"));
+      panel("Signing in to this company's Workday site with your application email...");
+      const acc = await wdAccount();
+      waitSignIn(); // once the sign-in screen is gone, every page is filled
+      if (acc.done) return;
+      panel(`This company's Workday site needs you once: ${esc(acc.why || "sign in")}. After that I fill every page.`);
+      return autoDone(false, why(acc.why || "sign in once on this company's Workday site, then everything else is filled"));
     }
     // a page with a single box is a real step (Workday's "Autofill with Resume", Oracle's email page), and the last page
     // of a form with several pages may have none (Review, with only Submit)
@@ -887,7 +971,7 @@
   function typedAnswers() {
     const out = [];
     for (const f of self.__dsRead()) {
-      if (f.type === "file" || SECRET.test(f.label)) continue; // the engine decides what is learned
+      if (f.type === "file" || SECRET.test(f.label) || isPw(f)) continue; // the engine decides what is learned
       const v = valueOf(f);
       if (!v || v.length > 1500) continue;
       const k = key(f.label);
@@ -1013,7 +1097,7 @@
     try {
       const boxes = [];
       for (const f of self.__dsRead()) {
-        if (SECRET.test(f.label)) continue;
+        if (SECRET.test(f.label) || isPw(f)) continue;
         const e = el(f.key);
         const v = f.type === "file" ? [...((e && e.files) || [])].map((x) => x.name).join(", ") : f.type === "checkbox" && !f.optionKeys ? (on(e) ? "ticked" : "") : valueOf(f);
         boxes.push({ l: f.label.slice(0, 160), t: f.type, v: String(v || "").slice(0, 400) });

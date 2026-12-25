@@ -11,18 +11,19 @@ const fixture = "file://" + join(import.meta.dirname, "fixtures", "form-workday.
 const ext = (f: string) => readFileSync(join(import.meta.dirname, "..", "extension", f), "utf8");
 
 // the extension's page script with a fake chrome.runtime (as in extension.test.ts)
-const stub = (queue: unknown) => `
-  window.__inbox = []; window.__msgs = []; window.__store = {};
+const stub = (queue: unknown, pw: string | null = null, store: Record<string, unknown> = {}) => `
+  window.__inbox = []; window.__msgs = []; window.__store = ${JSON.stringify(store)};
   window.chrome = { runtime: { onMessage: { addListener() {} }, sendMessage(msg, cb) { setTimeout(() => {
     if (msg.type === "queue") cb({ ok: true, data: ${JSON.stringify(queue)} });
     else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
+    else if (msg.type === "account:creds") cb({ ok: true, data: ${JSON.stringify(pw)} });
     else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
     else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
     else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
     else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
   }, 5); } } };`;
 
-type W = { __wd: { submitted: boolean; pages: string[]; resume?: string }; __msgs: { type: string; sent?: boolean; why?: string }[]; __inbox: { sent: boolean; job: string }[] };
+type W = { __wd: { submitted: boolean; pages: string[]; resume?: string; account?: { email: string; pw: string; same: boolean; terms: boolean } }; __msgs: { type: string; sent?: boolean; why?: string }[]; __inbox: { sent: boolean; job: string }[] };
 
 run("Workday: every page of the application in her Chrome", { concurrent: true }, () => {
   let browser: Browser;
@@ -125,4 +126,40 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
       await page.close();
     }
   }, 90000);
+
+  it("with the shared password saved, it opens the Workday account itself (her email, terms ticked) and sends", async () => {
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue, "Shared!Pass9"));
+    await page.goto(fixture + "?signedin=0#ds=" + encodeURIComponent("workday:acme:JR1") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as W).__wd.submitted, undefined, { timeout: 90000 });
+    const w = await page.evaluate(() => ({ wd: (window as unknown as W).__wd, msgs: (window as unknown as W).__msgs }));
+    expect(w.wd.account).toEqual({ email: cfg.profile.person.email, pw: "Shared!Pass9", same: true, terms: true });
+    expect(w.wd.pages).toEqual(["posting", "signin", "emailsignin", "create", "resume", "info", "questions", "review", "done"]);
+    await page.close();
+  }, 120000);
+
+  it("a wrong shared password is tried once per company, never again by itself (her account must not get locked)", async () => {
+    const run1 = await browser.newPage();
+    await run1.addInitScript(stub(queue, "Wrong!Pass9", { "acct:": "2026-12-25T00:00:00Z" })); // an account exists here
+    await run1.goto(fixture + "?signedin=0#ds=" + encodeURIComponent("workday:acme:JR1") + "&send=1&auto=1");
+    await run1.addScriptTag({ content: ext("read.js") });
+    await run1.addScriptTag({ content: ext("content.js") });
+    await run1.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 60000 });
+    const r = await run1.evaluate(() => ({ msgs: (window as unknown as W).__msgs, store: (window as unknown as { __store: Record<string, string> }).__store }));
+    expect(r.msgs.at(-1)!.why).toMatch(/did not let me in/);
+    expect(r.store["acct-fail:"]).toBeTruthy();
+    await run1.close();
+    const run2 = await browser.newPage();
+    await run2.addInitScript(stub(queue, "Wrong!Pass9", r.store));
+    await run2.goto(fixture + "?signedin=0#ds=" + encodeURIComponent("workday:acme:JR1") + "&send=1&auto=1");
+    await run2.addScriptTag({ content: ext("read.js") });
+    await run2.addScriptTag({ content: ext("content.js") });
+    await run2.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 60000 });
+    const w = await run2.evaluate(() => ({ msgs: (window as unknown as W).__msgs, pages: (window as unknown as W).__wd.pages }));
+    expect(w.msgs.at(-1)!.why).toMatch(/did not work on this company's Workday site before/);
+    expect(w.pages).not.toContain("emailsignin");
+    await run2.close();
+  }, 150000);
 });

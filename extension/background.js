@@ -367,6 +367,15 @@ async function handle(msg, sender) {
   if (msg.type === "fill-tab") { await fillTab(msg.tabId); return { ok: true }; }
   if (msg.type === "install") return { ok: true, data: await install() };
   // generic helpers so new page code (auto-updated) rarely needs a new background
+  // the shared account password she typed in the settings: only for the account sites' own pages, never stored elsewhere
+  if (msg.type === "account:creds") {
+    let host = "";
+    // the asking frame's own address, top frame only: a frame of another site inside a Workday page gets nothing
+    try { host = new URL(sender.url || sender.origin || "").hostname; } catch { /* no page */ }
+    if (sender.frameId !== 0 || !/(^|\.)(myworkdayjobs\.com|myworkdaysite\.com)$/.test(host)) return { ok: true, data: null };
+    const { acctPass = "" } = await chrome.storage.local.get("acctPass");
+    return { ok: true, data: acctPass || null };
+  }
   if (msg.type === "store:get") return { ok: true, data: (await chrome.storage.local.get("u:" + msg.key))["u:" + msg.key] ?? null };
   if (msg.type === "store:set") { await chrome.storage.local.set({ ["u:" + msg.key]: msg.value }); return { ok: true }; }
   if (msg.type === "gh") { const r = await gh(msg.path, msg.opts || {}, !!msg.raw); return { ok: true, data: msg.raw ? await r.text() : r }; }

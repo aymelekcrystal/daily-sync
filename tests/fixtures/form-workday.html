@@ -32,6 +32,17 @@ function render() {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<div ${A("signInContent")}><button ${A("GoogleSignInButton")}>Sign in with Google</button><button ${A("SignInWithEmailButton")}>Sign in with email</button></div></div>`;
     return;
   }
+  if (page === "emailsignin") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h2>Sign In</h2><label>Email Address<input type="text" ${A("email")}></label><label>Password<input type="password" ${A("password")}></label>
+      <div style="position:relative;display:inline-block"><button ${A("signInSubmitButton")}>Sign In</button><div ${A("click_filter")} style="position:absolute;inset:0"></div></div><button ${A("createAccountLink")}>Create Account</button><div id="msg"></div></div>`;
+    return;
+  }
+  if (page === "create") {
+    app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h2>Create Account</h2><label>Email Address<input type="text" ${A("email")}></label><label>Password<input type="password" ${A("password")}></label>
+      <label>Verify New Password<input type="password" ${A("verifyPassword")}></label><label><input type="checkbox" ${A("createAccountCheckbox")}> I agree</label>
+      <div style="position:relative;display:inline-block"><button ${A("createAccountSubmitButton")}>Create Account</button><div ${A("click_filter")} style="position:absolute;inset:0"></div></div><div id="msg"></div></div>`;
+    return;
+  }
   if (page === "resume") {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h3>Autofill with Resume</h3><div>Upload either DOC, DOCX, HTML, PDF, or TXT file types (5MB max)</div>
       <div ${A("file-upload-drop-zone")}><input type="file" ${A("file-upload-input-ref")} style="position:absolute;width:1px;height:1px;opacity:0"><button ${A("select-files")}>Select file</button></div><div id="up"></div>
@@ -78,6 +89,18 @@ document.addEventListener("click", (ev) => {
     const m = document.createElement("div");
     m.innerHTML = `<div role="dialog"><button ${A("autofillWithResume")}>Autofill with Resume</button><button ${A("applyManually")}>Apply Manually</button><button ${A("useMyLastApplication")}>Use My Last Application</button></div>`;
     document.body.appendChild(m);
+    return;
+  }
+  if (t.closest("[data-automation-id=SignInWithEmailButton]")) { page = "emailsignin"; render(); return; }
+  if (t.closest("[data-automation-id=createAccountLink]")) { page = "create"; render(); return; }
+  if (t.closest("[data-automation-id=click_filter]") && page === "emailsignin") {
+    setTimeout(() => { document.getElementById("msg").innerHTML = `<div role="alert" ${A("errorMessage")}>Invalid username or password.</div>`; }, 300);
+    return;
+  }
+  if (t.closest("[data-automation-id=click_filter]") && page === "create") {
+    const v = (id) => document.querySelector(`[data-automation-id=${id}]`);
+    window.__wd.account = { email: v("email").value, pw: v("password").value, same: v("password").value === v("verifyPassword").value, terms: v("createAccountCheckbox").checked };
+    if (window.__wd.account.same && window.__wd.account.terms && v("email").value) setTimeout(() => window.__signIn(), 300);
     return;
   }
   if (t.closest("[data-automation-id=autofillWithResume]")) { t.closest("[role=dialog]").remove(); try { history.pushState(null, "", location.pathname + location.search + "/apply/autofillWithResume" + location.hash); } catch { /* file pages may not change their path */ } page = signedIn ? "resume" : "signin"; render(); return; }
