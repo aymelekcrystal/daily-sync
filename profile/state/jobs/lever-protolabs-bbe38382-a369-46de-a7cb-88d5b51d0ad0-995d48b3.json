@@ -402,7 +402,8 @@
     "type": "radio",
     "label": "U.S. Citizen",
     "required": true,
-    "need": "options do not match yes/no"
+    "answer": "U.S. Citizen",
+    "standard": false
    },
    {
     "n": 11,

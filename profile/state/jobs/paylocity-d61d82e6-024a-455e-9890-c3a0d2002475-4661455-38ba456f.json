@@ -832,7 +832,7 @@
     "type": "text",
     "label": "City",
     "required": true,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -872,7 +872,8 @@
     "type": "select",
     "label": "Desired Salary Type",
     "required": true,
-    "need": "no salary band fits"
+    "answer": "Yearly",
+    "standard": false
    },
    {
     "n": 18,
@@ -894,7 +895,8 @@
     "type": "text",
     "label": "Company Name",
     "required": true,
-    "need": "new question"
+    "answer": "Teladoc Health",
+    "standard": false
    },
    {
     "n": 21,
@@ -908,8 +910,8 @@
     "type": "text",
     "label": "Company Phone Number",
     "required": true,
-    "answer": "(919) 635-5077",
-    "standard": false
+    "standard": false,
+    "need": "new question"
    },
    {
     "n": 23,
@@ -932,7 +934,7 @@
     "type": "text",
     "label": "City",
     "required": true,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -963,7 +965,6 @@
     "type": "text",
     "label": "Start Date",
     "required": true,
-    "answer": "Within 2 weeks",
     "standard": false
    },
    {
@@ -985,7 +986,6 @@
     "type": "text",
     "label": "Starting Salary",
     "required": false,
-    "answer": "$95,000 - $115,000",
     "standard": false
    },
    {
@@ -993,7 +993,6 @@
     "type": "text",
     "label": "Ending Salary",
     "required": false,
-    "answer": "$95,000 - $115,000",
     "standard": false
    },
    {
@@ -1038,7 +1037,7 @@
     "type": "text",
     "label": "City",
     "required": true,
-    "answer": "Raleigh, NC",
+    "answer": "Raleigh",
     "standard": false
    },
    {
@@ -1069,7 +1068,8 @@
     "type": "text",
     "label": "Country - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "United States",
+    "standard": false
    },
    {
     "n": 44,
@@ -1083,14 +1083,16 @@
     "type": "text",
     "label": "State - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "NC",
+    "standard": false
    },
    {
     "n": 46,
     "type": "text",
     "label": "Zip Code - Address line 2",
     "required": true,
-    "need": "required, not filled"
+    "answer": "27616",
+    "standard": false
    }
   ]
  },

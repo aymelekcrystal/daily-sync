@@ -212,8 +212,8 @@
     "type": "text",
     "label": "Expected Salary / Day Rate",
     "required": true,
-    "answer": "$95,000 - $115,000",
-    "standard": false
+    "standard": false,
+    "need": "day rate"
    }
   ]
  },

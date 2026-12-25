@@ -10,11 +10,11 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const AI = String.raw`(ai|a i|artificial intelligence|chat ?gpt|gpt|llms?|large language models?|generative ai|gen ai|genai)`;
 const APP = String.raw`(applications?|resumes?|cvs?|cover letters?|this form|submissions?|(your|these|the|my) (answers|responses))`;
 const AUTOMATION = [
-  /\b(automated applicant|ai agent|bot|automated (tool|tools|system|software|service)|auto ?apply|autofill(ed)? (tool|service)|robot)\b/,
+  /\b(automated applicant|ai agent|bot|automated (tool|tools|system|software|service)(?! (tests?|testing|test suites?|qa|checks?)\b)|auto ?apply|autofill(ed)? (tool|service)|robot)\b/,
   new RegExp(String.raw`\b${AI}\b.*\b${APP}\b`),
   new RegExp(String.raw`\b${APP}\b.*\b${AI}\b`),
   /\b(written|completed|filled( out)?|generated|prepared|submitted|assisted) (by|with|using) (an? )?(ai|human|person|tool|bot|chat ?gpt|software)\b/,
-  /\bare you (a )?(real )?(human|person)\b/,
+  /\bare you (a )?(real )?(human|person)\b(?! of\b)/,
   // seen on waiting forms 2026-12-24: "Are you applying via an automated script or spoofing?", "To confirm you are a human applicant, select..."
   /\b(automated scripts?|spoofing)\b/,
   /\b(confirm|prove|verify) (that )?you are (a )?(real )?(human|person)\b/,

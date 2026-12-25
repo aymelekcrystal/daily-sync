@@ -662,7 +662,8 @@
     "type": "select",
     "label": "Which state do you permanently reside in?",
     "required": true,
-    "need": "new question"
+    "answer": "North Carolina",
+    "standard": false
    },
    {
     "n": 13,

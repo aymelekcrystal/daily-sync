@@ -82,11 +82,13 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
   try {
     if (slack) {
       await processInbox(cfg, store, slack); // what she sent herself from the browser
-      await pollStep(cfg, store, slack);
-      await expireStep(cfg, store, slack);
-      await moveOldStep(cfg, store, slack);
-      await onePerCompanyStep(cfg, store, slack);
-      await fitReviewStep(cfg, store, slack, claude(cfg)); // waiting reviews never judged for fit (once each)
+      // each of these on its own: a Slack error in one must not stop the mail check and the picking that follow
+      const safe = async (name: string, fn: () => Promise<unknown>) => { try { await fn(); } catch (e) { log.warn("step failed, the run goes on", { step: name, error: (e as Error).message.slice(0, 160) }); } };
+      await safe("poll", () => pollStep(cfg, store, slack));
+      await safe("expire", () => expireStep(cfg, store, slack));
+      await safe("move old", () => moveOldStep(cfg, store, slack));
+      await safe("one per company", () => onePerCompanyStep(cfg, store, slack));
+      await safe("fit review", () => fitReviewStep(cfg, store, slack, claude(cfg))); // waiting reviews never judged for fit (once each)
       await persist("poll");
       await submitStep(cfg, store, { slack, persist });
       await persist("submit");
@@ -95,8 +97,8 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     if (slack && gmail) {
       try {
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
-        save();
+        const kinds = await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
+        if (!kinds.unsure) save(); // mail left unjudged (over the cap, no model) is read again next time
       } catch (e) {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
       }
@@ -309,8 +311,10 @@ async function main(): Promise<void> {
         const gmail = gmailCreds();
         if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        await mailStep(cfg, mails, sl, false, undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
-        save();
+        const kinds = await mailStep(cfg, mails, sl, false, undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
+        // mail this check could not place needs the model of a full run: the reading position stays, so that run
+        // sees it again (what was posted here is remembered and not posted twice)
+        if (!kinds.unsure) save();
         await processInbox(cfg, store, sl); // a send the mail just confirmed is recorded in this run
         await persist("mail");
         break;

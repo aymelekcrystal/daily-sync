@@ -115,6 +115,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         const qs = fields.map(({ key, label, type, required, options }) => ({ key, label, type, required, options }));
         if (fieldsHash(qs) !== form.fieldsHash) {
           store.move(rec, "posted", "form changed since approval");
+          store.move(rec, "tailored", "the form is read again"); // the prepare step reads the new questions; her old yes does not count for them
           rec.form = { ...form, fieldsHash: "" };
           store.save(rec);
           await tell(d, rec, ":arrows_counterclockwise: The form changed since you approved it, so I did not send it. I will prepare it again with the new questions.");
@@ -179,7 +180,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         if (res === "robot") {
           rec.result = { confirmation: "none", note: "The site showed a robot check (pick the pictures) when I pressed Submit, so it did not go." };
           store.move(rec, "manual", "robot check after submit");
-          await page.screenshot({ path: join(cfg.root, `${rec.tailor?.pdfPath ?? rec.id}.after-submit.png`), fullPage: true }).catch(() => {});
+          await page.screenshot({ path: join(cfg.root, ".tmp", "shots", `${rec.id.replace(/[^\w.-]+/g, "_")}.after-submit.png`), fullPage: true }).catch(() => {});
           await tell(d, rec, ":raised_hand: Not sent: the site showed a robot check when I pressed Submit. Press *Düzelt* on the message above: it opens filled in your Chrome; press Submit there.");
           continue;
         }
@@ -198,7 +199,7 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
           unsure(rec);
           ledger.save();
           out.unsure++;
-          await page.screenshot({ path: join(cfg.root, `${rec.tailor?.pdfPath ?? rec.id}.after-submit.png`), fullPage: true }).catch(() => {});
+          await page.screenshot({ path: join(cfg.root, ".tmp", "shots", `${rec.id.replace(/[^\w.-]+/g, "_")}.after-submit.png`), fullPage: true }).catch(() => {});
           await tell(d, rec, ":warning: I clicked submit but no confirmation appeared. It may have gone through; please check your email. I will not send it again.");
         }
       } finally {

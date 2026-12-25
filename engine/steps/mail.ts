@@ -33,28 +33,38 @@ export async function mailStep(cfg: Config, mails: Mail[], slack?: Slack, list =
   const threadsFile = join(state, "interview-threads.json");
   const threads = readSet(threadsFile);
   let judged = 0;
+  // mail the model already judged as "not a step forward": not asked about again when the same mail is read once more
+  const judgedFile = join(state, "mail-judged.json");
+  const notForward = readSet(judgedFile);
+  const mid = (m: Mail) => `${m.thread ?? ""}:${m.uid}:${m.date.getTime()}`;
   const kinds: Record<string, number> = {};
   const got: Mail[] = [];
   const save = () => {
     writeFileSync(sendersFile, JSON.stringify([...senders].filter(Boolean)) + "\n");
     writeFileSync(postedFile, JSON.stringify([...posted]) + "\n");
     writeFileSync(threadsFile, JSON.stringify([...threads].slice(-500)) + "\n");
+    writeFileSync(judgedFile, JSON.stringify([...notForward].slice(-2000)) + "\n");
   };
   for (const m of mails.sort((a, b) => a.date.getTime() - b.date.getTime())) {
     let k: MailKind = classify(m);
     // later mail in a conversation that held an invitation, or from a person who invited her: shown too
     if ((k === "other" || k === "received" || k === "maybe") && !m.spam && !bulkSender(m.from) && ((m.thread && threads.has(m.thread)) || senders.has(addr(m.from)))) k = "interview";
     if ((k === "maybe" || (k === "other" && maybePersonal(m))) && !m.spam && !bulkSender(m.from)) {
-      if (judge && judged < maxJudged) {
+      if (notForward.has(mid(m))) kinds.notForward = (kinds.notForward ?? 0) + 1;
+      else if (judge && judged < maxJudged) {
         judged++;
-        // her rule (2026-12-13): only mail that moves an application forward; a model error shows nothing
-        if (await judge(m).catch(() => false)) k = "interview";
-        else kinds.notForward = (kinds.notForward ?? 0) + 1;
+        // her rule (2026-12-13): only mail that moves an application forward; a model error shows nothing now and
+        // the mail is asked about again next time
+        const v = await judge(m).then((x) => (x ? "yes" : "no"), () => "error");
+        if (v === "yes") k = "interview";
+        else if (v === "no") { notForward.add(mid(m)); kinds.notForward = (kinds.notForward ?? 0) + 1; }
+        else kinds.unsure = (kinds.unsure ?? 0) + 1;
       } else kinds.unsure = (kinds.unsure ?? 0) + 1;
     }
     if (k === "maybe") k = "other";
     kinds[k] = (kinds[k] ?? 0) + 1;
-    if (list) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)} | ${m.from.replace(/\s+/g, " ").slice(0, 60)} | ${m.subject.slice(0, 100)}`);
+    // the run log can be public: the kind and the day, never who wrote or what about
+    if (list) console.log(`mail ${k.padEnd(12)} ${m.date.toISOString().slice(0, 10)}`);
     if (k === "received" && !m.spam) got.push(m);
     if (k !== "interview") continue;
     if (!m.spam && !sharedSender(m.from)) senders.add(addr(m.from));

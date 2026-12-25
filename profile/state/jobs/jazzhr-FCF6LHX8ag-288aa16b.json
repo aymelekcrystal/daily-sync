@@ -219,7 +219,7 @@
     "type": "text",
     "label": "Location - ZIP",
     "required": false,
-    "answer": "27616",
+    "answer": "Raleigh, NC",
     "standard": false
    },
    {
@@ -242,7 +242,8 @@
     "type": "select",
     "label": "What is your current immigration status in the United States? (Select the option that best describes your status.)",
     "required": true,
-    "need": "new question"
+    "answer": "US Citizen",
+    "standard": false
    },
    {
     "n": 10,

@@ -12,9 +12,18 @@ export interface Feed {
 }
 
 async function getText(url: string): Promise<string> {
-  const r = await fetch(url, { headers: { "user-agent": "daily-sync" } });
-  if (!r.ok) throw new Error(`GET ${url} -> HTTP ${r.status}`);
-  return r.text();
+  // a passing 503 from the file host failed a whole slot run (2026-12-24): three tries, a little apart
+  let last = "";
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(url, { headers: { "user-agent": "daily-sync" } });
+      if (r.ok) return await r.text();
+      last = `HTTP ${r.status}`;
+      if (r.status < 500 && r.status !== 429) break;
+    } catch (e) { last = (e as Error).message.slice(0, 80); }
+    await new Promise((ok) => setTimeout(ok, 4000 * (i + 1)));
+  }
+  throw new Error(`GET ${url} -> ${last}`);
 }
 
 /** Parse job-radar's jobs.json + desc.json. Postings that do not fit the schema are counted, not fatal. */

@@ -59,7 +59,9 @@ run("submit step", () => {
     const { cfg, store } = setup("different");
     const r = await submitStep(cfg, store, { persist: async () => { throw new Error("must not be called"); } });
     expect(r.submitted).toBe(0);
-    expect(store.inState("posted")).toHaveLength(1);
+    // back for preparing: the new questions are read and shown to her again (it used to stay "posted" with an empty
+    // form mark, so every later approval ended here again)
+    expect(store.inState("tailored")).toHaveLength(1);
   }, 60000);
   it("a required box it cannot fill stops it and names the box; nothing is clicked", async () => {
     const { cfg, store } = setup(fieldsHash(QS));

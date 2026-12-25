@@ -63,7 +63,7 @@ export const pressedIds = (stateDir: string) => new Set(pressedAt(stateDir).keys
 /** Writes one "sent" inbox file per confirmed posting; the next run records it like any other send. */
 export function confirmByMail(stateDir: string, received: Mail[], all: Waiting[]): string[] {
   const pressed = pressedAt(stateDir);
-  let left = all.filter((w) => (w.state ?? "posted") === "posted" && pressed.has(w.id));
+  let left = all.filter((w) => ["posted", "manual"].includes(w.state ?? "posted") && pressed.has(w.id));
   // only records that could have produced a mail count as "her other application there": sent or pressed ones
   const rel = all.filter((w) => w.state === "submitted" || pressed.has(w.id));
   const out: string[] = [];

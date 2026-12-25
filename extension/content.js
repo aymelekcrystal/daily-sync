@@ -12,6 +12,8 @@
   // posting can say "once your application is received", and the real thank-you page then says something else)
   const phrases = (t) => [...new Set((String(t || "").match(new RegExp(CONFIRM_RE.source, "gi")) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ")))];
   const confirms = (text, before) => { const had = new Set(before || []); return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text); };
+  // a password box by what it is, whatever it is called ("Passcode", "Confirm"): never filled, read, learned or recorded
+  const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || /password/i.test(e.getAttribute("autocomplete") || "")); };
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
   // a button that only opens the form (Zoho Recruit)
   // wording that contains the confirmation words but says the opposite
@@ -83,10 +85,41 @@
     }
     const here = (location.host + location.pathname).replace(/\/+$/, "").toLowerCase();
     // by address: the same path or one below it, never a longer name that only starts alike (/qa-engineer is not
-    // /qa-engineer-ii); the longest path that fits wins
+    // /qa-engineer-ii). A posting's own number or code (in the path or as ?gh_jid=...) must be in this address too:
+    // two postings that differ only after "?" are different postings, and the site's front page is none of them.
     const path = (j) => { try { const u = new URL(j.url); return (u.host + u.pathname).replace(/\/+$/, "").toLowerCase(); } catch { return ""; } };
-    const fit = data.jobs.filter((j) => { const p = path(j); return !!p && (p === here || here.startsWith(p + "/") || p.startsWith(here + "/")); });
-    return fit.sort((a, b) => (path(b) === here) - (path(a) === here) || path(b).length - path(a).length)[0] || null;
+    const href = safeHref();
+    const fit = data.jobs.filter((j) => {
+      const p = path(j), t = jobToken(j.url);
+      if (!p) return false;
+      if (p === here || here.startsWith(p + "/")) return !t || href.includes(t);
+      return p.startsWith(here + "/") && !!t && href.includes(t); // the posting's page above its form
+    });
+    fit.sort((a, b) => (path(b) === here) - (path(a) === here) || path(b).length - path(a).length);
+    // two that fit equally well: no telling which one this page is
+    if (fit[1] && path(fit[1]) === path(fit[0]) && jobToken(fit[1].url) === jobToken(fit[0].url)) return null;
+    return fit[0] || null;
+  }
+  const safeHref = () => { try { return decodeURIComponent(location.href).toLowerCase(); } catch { return location.href.toLowerCase(); } };
+  // the part of a posting's address that is its own: an id in the query, else the last path part with a number in it
+  function jobToken(url) {
+    try {
+      const u = new URL(url);
+      for (const [k, v] of u.searchParams) if (/^(gh_jid|jid|job|jobid|job_id|id|token|req|reqid|req_id|pid|career_job_req_id|jobreqid)$/i.test(k) && /^[\w-]{3,}$/.test(v)) return v.toLowerCase();
+      const segs = u.pathname.split("/").filter(Boolean).filter((x) => !/^(apply|application|applications|new|form|thanks)$/i.test(x));
+      const last = (segs[segs.length - 1] || "").toLowerCase();
+      return last.length >= 4 && /\d/.test(last) ? decodeURIComponent(last) : "";
+    } catch { return ""; }
+  }
+  // Is this page still that posting? A link that lands on the company's job list, another posting or another site
+  // (closed postings do that) must not get this posting's answers, and never its Submit.
+  function onPosting() {
+    const j = state.job;
+    if (!j) return false;
+    if (window.top !== window) return true; // a frame: the page around it answered for the tab
+    if (samePosting(j.url)) return true;
+    const t = jobToken(j.url);
+    return !!t && safeHref().includes(t);
   }
 
   // the posting's own path (first segments, without /application or /apply): another posting on the same site is not it
@@ -490,7 +523,9 @@
       // Ashby's optional "Autofill from resume" box: a file there re-reads the form and the required Resume box stays
       // empty (automatic send 2026-12-13), so only the required box gets it
       if (!f.required && files.some((x) => x !== f && x.required && /resume|cv/i.test(x.label))) return false;
-      const unlabeled = !/resume|cv|cover/i.test(f.label) && files.length === 1; // "Upload", "Attachment"...
+      // "Upload", "Attachment", no words at all: the one file box of a form is the resume's. A box that names another
+      // paper ("Unofficial transcript", "Portfolio", "Certification") is not.
+      const unlabeled = files.length === 1 && /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|a|your|here|or|to|drag|and)[\s*:.,()/-]*)*$/i.test(f.label);
       if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
     }
@@ -621,7 +656,7 @@
       // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
       if (i === 1 && state.job && isWorkday() && (await wdOpen())) continue;
       if (wdSignIn()) break;
-      if (i === 2 && state.job && !state.opened && window.top === window) {
+      if (i === 2 && state.job && !state.opened && window.top === window && onPosting()) {
         const b = [...document.querySelectorAll("button, a, [role=button], input[type=button]")].filter(visible).find((x) => OPEN_RE.test((x.innerText || x.value || "").trim()));
         if (b) { state.opened = true; b.click(); }
       }
@@ -808,7 +843,7 @@
     const fields = self.__dsRead();
     state.fields = fields;
     for (const f of fields) {
-      if (f.type === "file" || SECRET.test(f.label) || (f.type === "checkbox" && !f.optionKeys)) continue;
+      if (f.type === "file" || SECRET.test(f.label) || pwBox(f) || (f.type === "checkbox" && !f.optionKeys)) continue;
       let want;
       try { want = answerFor(f); } catch { continue; }
       if (want == null || want === "") continue;
@@ -890,6 +925,14 @@
     }
     // only one page of a posting may press: the background checks and sets the flag in one step (two pages that both
     // read "not pressed yet" a moment apart pressed twice). An older background without it: read again, then set.
+    if (!onPosting()) { panel("This page is not this posting any more (the link led somewhere else). I did not press Submit."); autoDone(false, "the link led to another page: not this posting's address"); return; }
+    if (NOT_APP_RE.test(pageIs())) { panel("This page is not an application for this posting (closed, or a talent community form). I did not press Submit."); autoDone(false, "not an application page: " + pageIs().slice(0, 80)); return; }
+    {
+      const stop2 = await send({ type: "store:get", key: "halt" });
+      if (!stop2.ok || stop2.data) { autoDone(false, "automatic sending is stopped"); return; }
+      const bad2 = wrongBoxes();
+      if (bad2.length) { const text = `${bad2.length} box(es) hold something else than her answer: ${bad2.slice(0, 5).map((x) => `${x.l} = "${x.has}"`).join("; ")}`; if (isAuto()) await stopAll(text); autoDone(false, "stopped before Submit: " + text); return; }
+    }
     const c = await send({ type: "claim", id: state.job.id });
     let granted = c.ok && c.data ? !!c.data.granted : false;
     if (!c.ok && c.error === "unknown") {
@@ -916,7 +959,12 @@
     const inBanner = (b) => !!b.closest('[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [id*="onetrust" i], [aria-label*="cookie" i]');
     const all = [...document.querySelectorAll('button, input[type="submit"], [role="button"], a[id*="submit" i], a.btn, a.button, a[class*="submit" i]')].filter(visible)
       .map((b) => ({ b, t: (b.innerText || b.value || b.getAttribute("aria-label") || "").trim() }));
-    const said = all.find(({ b, t }) => SUBMIT_RE.test(t) && !inBanner(b));
+    // the form's own button, the last one in it; a button in the page header says "Apply" too and only scrolls
+    const inForm = (b) => { const f = b.closest("form"); return !!f && f.querySelectorAll("[data-aa-key]").length >= 2; };
+    const words = all.filter(({ b, t }) => SUBMIT_RE.test(t) && !inBanner(b));
+    const own = words.filter(({ b }) => inForm(b));
+    const after = words.filter(({ b }) => { const k = document.querySelector("[data-aa-key]"); return !!k && !!(k.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); });
+    const said = own[own.length - 1] || after[after.length - 1] || words[words.length - 1];
     if (said) return said.b;
     // without the words: only the submit button of the form that holds the boxes, and never one that verifies, signs
     // in or searches (a search form's icon button in the page header was pressed; "Verify email" too)
@@ -987,6 +1035,24 @@
   }
 
   // What she types is saved a few seconds later (not only on Submit), so it is never lost and is reused next time
+  // which boxes she herself touched (real key presses and clicks only)
+  const touchedKeys = new Set();
+  let lastKey = "";
+  const keyOf = (t) => { const k = t && t.closest && t.closest("[data-aa-key]"); return k ? k.getAttribute("data-aa-key") : ""; };
+  document.addEventListener("focusin", (ev) => { const k = keyOf(ev.target); if (k) lastKey = k; }, true);
+  for (const type of ["input", "change", "click", "keydown"]) {
+    document.addEventListener(type, (ev) => {
+      if (!ev.isTrusted) return;
+      const k = keyOf(ev.target) || (type === "click" && ev.target && ev.target.closest && ev.target.closest(OPTION) ? lastKey : "");
+      if (k) touchedKeys.add(k);
+      // a label or a styled box around a hidden radio / tick box
+      const lab = ev.target && ev.target.closest && ev.target.closest("label");
+      const inner = lab && (lab.control || lab.querySelector("input"));
+      if (inner && inner.getAttribute && inner.getAttribute("data-aa-key")) touchedKeys.add(inner.getAttribute("data-aa-key"));
+    }, true);
+  }
+  const touched = (f) => touchedKeys.has(f.key) || (!!f.optionKeys && Object.values(f.optionKeys).some((k) => touchedKeys.has(k)));
+
   function watchTyping() {
     if (state.typing) return;
     state.typing = true;
@@ -1030,7 +1096,9 @@
   function typedAnswers() {
     const out = [];
     for (const f of self.__dsRead()) {
-      if (f.type === "file" || SECRET.test(f.label) || isPw(f)) continue; // the engine decides what is learned
+      if (f.type === "file" || SECRET.test(f.label) || pwBox(f)) continue; // the engine decides what is learned
+      // only what she herself typed or chose: a value the page put there (a list without an empty line) is not hers
+      if (!touched(f)) continue;
       const v = valueOf(f);
       if (!v || v.length > 1500) continue;
       const k = key(f.label);
@@ -1071,6 +1139,9 @@
         state.beforeText = document.body.innerText || "";
         // her own press on a complete form counts as the one press of this posting, confirmed or not: the automatic
         // sender must not press again where the page never said "thank you" (CareerPlug, Workable 2026-12-24)
+        // only the application's own Submit counts ("Log in", "Verify", "Search" are submit buttons too)
+        const real = (SUBMIT_RE.test(t) || b === submitButton()) && !document.querySelector('input[type="password"]') && onPosting();
+        if (!real) return;
         try { if (ev.isTrusted && state.job && state.fields.length >= 2 && !self.__dsRead().some((f) => f.required && isEmpty(f))) send({ type: "claim", id: state.job.id, own: true }); } catch { /* never in the way */ }
         markPending();
         onSubmit();
@@ -1080,6 +1151,7 @@
     document.addEventListener("submit", (ev) => {
       const t = ((ev.submitter && (ev.submitter.innerText || ev.submitter.value)) || "").trim();
       if (ev.submitter && NEXT_RE.test(t) && !SUBMIT_RE.test(t)) return;
+      if (document.querySelector('input[type="password"]') || !onPosting() || (ev.submitter && !SUBMIT_RE.test(t) && ev.submitter !== submitButton())) return;
       state.beforeText = state.beforeText || document.body.innerText || "";
       markPending();
       onSubmit();
@@ -1108,27 +1180,18 @@
 
   // many sites load a new "thank you" page after Submit, which stops this script before it can report:
   // the next page (same site, same tab) finishes the report
+  // Submit was pressed in this tab: kept by the background per tab, never in the page's own storage (a page shares
+  // that storage and could write "a send is pending" itself)
   function markPending() {
     if (!state.job) return;
-    const p = { job: state.job.id, at: Date.now(), url: location.href, framed: window.top !== window, said: phrases(state.beforeText || document.body.innerText || "") };
-    try { sessionStorage.setItem("ds-pending", JSON.stringify({ ...p, hops: 0 })); } catch { /* private mode */ }
-    send({ type: "pending:set", body: p }); // the thank-you page may be on another site: the background keeps it by tab
+    send({ type: "pending:set", body: { job: state.job.id, at: Date.now(), url: location.href, framed: window.top !== window, said: phrases(state.beforeText || document.body.innerText || "") } });
   }
-  function clearPending() {
-    try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ }
-    send({ type: "pending:clear" });
-  }
+  function clearPending() { send({ type: "pending:clear" }); }
   // Only the first two pages after the press, within 5 minutes, can confirm it: a later page of the site that lists
   // old applications ("Application received") is not a confirmation of this one.
   async function pendingHere() {
-    let p = null;
-    try { p = JSON.parse(sessionStorage.getItem("ds-pending") || "null"); } catch { /* none */ }
-    if (p) {
-      if (Date.now() - p.at > 5 * 60 * 1000 || (p.hops || 0) >= 2) { try { sessionStorage.removeItem("ds-pending"); } catch { /* private mode */ } p = null; }
-      else { try { sessionStorage.setItem("ds-pending", JSON.stringify({ ...p, hops: (p.hops || 0) + 1 })); } catch { /* private mode */ } }
-    }
     const r = await send({ type: "pending?" });
-    return p || (r.ok && r.data) || null;
+    return (r.ok && r.data) || null;
   }
   async function checkPending() {
     const p = await pendingHere();
@@ -1166,7 +1229,7 @@
     try {
       const boxes = [];
       for (const f of self.__dsRead()) {
-        if (SECRET.test(f.label) || isPw(f)) continue;
+        if (SECRET.test(f.label) || pwBox(f)) continue;
         const e = el(f.key);
         const v = f.type === "file" ? [...((e && e.files) || [])].map((x) => x.name).join(", ") : f.type === "checkbox" && !f.optionKeys ? (on(e) ? "ticked" : "") : valueOf(f);
         boxes.push({ l: f.label.slice(0, 160), t: f.type, v: String(v || "").slice(0, 400) });
@@ -1210,8 +1273,8 @@
       return;
     }
     state.learnSent = sent;
-    if (sent) clearPending();
     const r = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent, auto: sent && isAuto(), answers: saved ? [] : answers } });
+    if (sent) clearPending();
     if (sent && r.ok) autoDone(true);
     panel(r.ok ? (sent ? "Sent. Saved as applied" + (answers.length ? ` and learned ${answers.length} new answer(s).` : ".") : `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).`) : `Could not save: ${esc(r.error)}`);
   }
@@ -1227,7 +1290,7 @@
     const au = await send({ type: "auto?" });
     if (au.ok && au.data) { try { sessionStorage.setItem("ds-auto", "1"); if (au.data.probe && !au.data.clicked) sessionStorage.setItem("ds-probe", "1"); } catch { /* private mode */ } }
     // embedded forms (iframes) belong to the job the top page found; "" clears what an earlier page in this tab set
-    if (window.top === window) send({ type: "tabjob", id: state.job ? state.job.id + (state.autoSend ? "\n1" : "") : "" });
+    if (window.top === window) send({ type: "tabjob", id: state.job && onPosting() ? state.job.id + (state.autoSend ? "\n1" : "") : "" });
     if (window.top !== window && !state.job) {
       await sleep(1500); // let the top page write this page's job first (never trust what an earlier page left)
       for (let i = 0; i < 5 && !state.job; i++) {

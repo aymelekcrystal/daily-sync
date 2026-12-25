@@ -628,7 +628,7 @@
     "type": "select",
     "label": "Mobile",
     "required": true,
-    "answer": "(919) 635-5077",
+    "answer": "United States +1",
     "standard": false
    },
    {
@@ -688,7 +688,7 @@
     "type": "textarea",
     "label": "What is your expected salary for a monthly contract in dollars?",
     "required": true,
-    "answer": "$95,000 - $115,000",
+    "answer": "$8,750",
     "standard": false
    },
    {
@@ -696,7 +696,7 @@
     "type": "select",
     "label": "What is your availability to start? Consider the deadline after passing the selection process.",
     "required": true,
-    "answer": "Within 2 weeks",
+    "answer": "In 15 days",
     "standard": false
    },
    {
@@ -739,8 +739,8 @@
     "type": "select",
     "label": "What is your experience testing native mobile applications?",
     "required": true,
-    "answer": "(919) 635-5077",
-    "standard": false
+    "standard": false,
+    "need": "new question"
    },
    {
     "n": 21,

@@ -4,7 +4,7 @@ import type { Config } from "../core/config.js";
 import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import { etDate } from "../core/time.js";
-import type { FeedJob, LedgerEntry } from "../core/types.js";
+import type { FeedJob, JobRecord, LedgerEntry } from "../core/types.js";
 import { experienceScore } from "../pick/years.js";
 import { loadAppliedEnc, loadFeed } from "../pick/feed.js";
 import { Ledger } from "../pick/ledger.js";
@@ -43,7 +43,9 @@ export function companyCountsFor(store: JobStore, applied: LedgerEntry[], days: 
 
 function pickedToday(store: JobStore, now = new Date()): number {
   const today = etDate(now);
-  return store.all().filter((r) => r.history[0] && etDate(new Date(r.history[0].at)) === today).length;
+  // a posting the fit check dropped the moment it was taken has used none of the day's share
+  const dropped = (r: JobRecord) => r.state === "skipped" && !r.slack && /does not fit|looks like jobs you skipped/.test(r.history[r.history.length - 1]?.note ?? "");
+  return store.all().filter((r) => r.history[0] && etDate(new Date(r.history[0].at)) === today && !dropped(r)).length;
 }
 
 export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions): Promise<number> {
@@ -56,6 +58,13 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   } catch (e) {
     if (!o.dryRun) throw e; // never pick blind for real
     log.warn("applied list not read (dry run continues)", { reason: (e as Error).message.slice(0, 80) });
+  }
+  // a posting that failed only because job-radar had no text for it yet gets its text and goes back in line
+  if (!o.dryRun) {
+    for (const r of store.inState("failed")) {
+      const text = feed.desc[r.id] ?? "";
+      if (/posting has no description/.test(r.history[r.history.length - 1]?.note ?? "") && text.trim().length >= 300) { r.description = text; store.move(r, "picked", "the posting's text is there now"); }
+    }
   }
   const cap = Math.min(profile.limits.dailyCap, o.capOverride ?? Infinity);
   // never pick more than two runs can tailor: a long waiting list only means stale resumes for closed postings

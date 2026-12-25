@@ -385,7 +385,7 @@
     "type": "text",
     "label": "Provide your current address (including street, city, state, ZIP, and country).",
     "required": true,
-    "answer": "27616",
+    "answer": "Old Coach Road, Raleigh, NC 27616, United States",
     "standard": false
    },
    {
@@ -393,7 +393,8 @@
     "type": "select",
     "label": "Please select your current state of residence.",
     "required": true,
-    "need": "new question"
+    "answer": "NC",
+    "standard": false
    },
    {
     "n": 9,
@@ -421,7 +422,6 @@
     "type": "text",
     "label": "Start Date & End Date (or Expected Graduation)",
     "required": false,
-    "answer": "Within 2 weeks",
     "standard": false
    },
    {

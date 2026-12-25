@@ -293,14 +293,16 @@
     "type": "text",
     "label": "What is your current location?",
     "required": true,
-    "need": "new question"
+    "answer": "Raleigh, NC",
+    "standard": false
    },
    {
     "n": 11,
     "type": "text",
     "label": "Which town or city are your currently based in?",
     "required": true,
-    "need": "new question"
+    "answer": "Raleigh",
+    "standard": false
    },
    {
     "n": 12,
@@ -345,7 +347,8 @@
     "type": "email",
     "label": "Your email address",
     "required": true,
-    "need": "new question"
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
    }
   ],
   "coverPath": "profile/state/pdf/greenhouse_equilend_5310814007/Crystal_Aymelek_Equilend_Cover_Letter.pdf"
