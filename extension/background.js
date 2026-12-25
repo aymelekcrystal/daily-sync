@@ -395,10 +395,11 @@ async function handle(msg, sender) {
   // generic helpers so new page code (auto-updated) rarely needs a new background
   // the shared account password she typed in the settings: only for the account sites' own pages, never stored elsewhere
   if (msg.type === "account:creds") {
-    let host = "";
-    // the asking frame's own address, top frame only: a frame of another site inside a Workday page gets nothing
-    try { host = new URL(sender.url || sender.origin || "").hostname; } catch { /* no page */ }
-    if (sender.frameId !== 0 || !/(^|\.)(myworkdayjobs\.com|myworkdaysite\.com)$/.test(host)) return { ok: true, data: null };
+    let host = "", secure = false;
+    // the asking frame's own address, top frame only, https only: a frame of another site inside a Workday page,
+    // or a plain http page, gets nothing
+    try { const u = new URL(sender.url || sender.origin || ""); host = u.hostname; secure = u.protocol === "https:"; } catch { /* no page */ }
+    if (sender.frameId !== 0 || !secure || !/(^|\.)(myworkdayjobs\.com|myworkdaysite\.com)$/.test(host)) return { ok: true, data: null };
     const { acctPass = "" } = await chrome.storage.local.get("acctPass");
     return { ok: true, data: acctPass || null };
   }

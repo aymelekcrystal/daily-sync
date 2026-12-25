@@ -24,7 +24,7 @@ const stub = (queue: unknown, pw: string | null = null, store: Record<string, un
     else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
   }, 5); } } };`;
 
-type W = { __wd: { submitted: boolean; pages: string[]; resume?: string; account?: { email: string; pw: string; same: boolean; terms: boolean } }; __msgs: { type: string; sent?: boolean; why?: string }[]; __inbox: { sent: boolean; job: string }[] };
+type W = { __wd: { submitted: boolean; pages: string[]; presses: number; resume?: string; account?: { email: string; pw: string; same: boolean; terms: boolean } }; __msgs: { type: string; sent?: boolean; why?: string }[]; __inbox: { sent: boolean; job: string }[] };
 
 run("Workday: every page of the application in her Chrome", { concurrent: true }, () => {
   let browser: Browser;
@@ -163,4 +163,37 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     expect(w.pages).not.toContain("emailsignin");
     await run2.close();
   }, 150000);
+
+  // second whole-program review, 2026-12-25: a press with no answer, a static hint, a text box called "password"
+  const acct = async (search: string, store: Record<string, unknown>) => {
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue, "Shared!Pass9", store));
+    await page.goto(fixture + "?signedin=0" + search + "#ds=" + encodeURIComponent("workday:acme:JR1") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 60000 });
+    const r = await page.evaluate(() => ({ msgs: (window as unknown as W).__msgs, wd: (window as unknown as W).__wd, store: (window as unknown as { __store: Record<string, string> }).__store,
+      typed: [...document.querySelectorAll("input")].some((x) => x.value === "Shared!Pass9") }));
+    await page.close();
+    return r;
+  };
+  it("a sign-in press that got no answer is never pressed again on the next load", async () => {
+    const r1 = await acct("&silent=1", { "acct:": "2026-12-25T00:00:00Z" });
+    expect(r1.wd.presses).toBe(1);
+    expect(r1.store["acct-try:"]).toBeTruthy();
+    const r2 = await acct("&silent=1", r1.store);
+    expect(r2.wd.presses).toBe(0);
+    expect(r2.msgs.at(-1)!.why).toMatch(/tried the shared password/);
+  }, 180000);
+  it("a password-rule error beside a static verification hint is a failure, not an opened account", async () => {
+    const r = await acct("&rules=1", {});
+    expect(r.msgs.at(-1)!.why).toMatch(/password rules/);
+    expect(r.store["acct:"]).toBeFalsy();
+    expect(r.store["acct-fail:"]).toBeTruthy();
+  }, 90000);
+  it("the password is never typed into a box that shows it (not type=password)", async () => {
+    const r = await acct("&pwtext=1", {});
+    expect(r.typed).toBe(false);
+    expect(r.wd.presses).toBe(0);
+  }, 90000);
 });

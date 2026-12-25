@@ -372,7 +372,8 @@
     tap(cover && visible(cover) ? cover : b);
     return true;
   };
-  const wdBox = (id) => [...document.querySelectorAll(`input${WD(id)}`)].find(visible);
+  // a password goes only into a real password box (type=password), never into a text box that shows it
+  const wdBox = (id) => [...document.querySelectorAll(/password/i.test(id) ? `input[type=password]${WD(id)}` : `input${WD(id)}`)].find(visible);
   async function wdWait(test, ms = 10000) { for (let t = 0; t < ms; t += 400) { if (test()) return true; await sleep(400); } return test(); }
   async function wdAccount() {
     // the top page only (the extension gives the password only to Workday's own top page)
@@ -388,6 +389,10 @@
     // one account step per company at a time (automatic sending opens several tabs)
     const busy = await send({ type: "store:get", key: "acct-busy:" + host });
     if (busy.ok && busy.data && Date.now() - Date.parse(busy.data) < 3 * 60 * 1000) return { done: false, why: "another tab is opening this company's Workday account: try again in a few minutes" };
+    // one pressed attempt per company until one succeeds: a press whose answer was never read (page reload, no
+    // visible answer) counts too, so a wrong password is never pressed again and again (her account could lock)
+    const tried = await send({ type: "store:get", key: "acct-try:" + host });
+    if (tried.ok && tried.data) return { done: false, why: "I tried the shared password on this company's Workday site once and saw no sign-in: sign in once yourself" };
     await send({ type: "store:set", key: "acct-busy:" + host, value: new Date().toISOString() });
     try { return await wdAccountNow(pw, email, host); } finally { await send({ type: "store:set", key: "acct-busy:" + host, value: "" }); }
   }
@@ -397,12 +402,20 @@
     if (wdPress("SignInWithEmailButton")) await wdWait(() => !!wdBox("password") || !!document.querySelector(WD("createAccountLink")));
     // what Workday answered: its error / alert boxes, not hints that were on the page before the press
     const text = () => [...document.querySelectorAll(`${WD("errorMessage")}, [role=alert], ${WD("errorBanner")}, ${WD("alertMessage")}`)].filter(visible).map((x) => x.innerText).join(" ").toLowerCase();
-    const verifyPage = () => /verify your (email|account)|verification (email|link)|not been verified|check your (email|inbox)/i.test(document.body.innerText || "");
+    const VERIFY_RE = /verify your (email|account)|verification (email|link)|not been verified|check your (email|inbox)/i;
+    const verifyBefore = VERIFY_RE.test(document.body.innerText || "");
+    // a "check your mail" text that was already on the page before the press (a hint under the form) is no answer
+    const verifyPage = () => !verifyBefore && VERIFY_RE.test(document.body.innerText || "");
+    const ERR_RE = /already (exists|in use|registered)|invalid|incorrect|wrong|do not match|does not match|password (must|requirement)|must contain|locked/;
+    const succeeded = async () => { await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() }); await send({ type: "store:set", key: "acct-try:" + host, value: "" }); };
+    const pressing = () => send({ type: "store:set", key: "acct-try:" + host, value: new Date().toISOString() });
     const signIn = async () => {
       const e = wdBox("email"), p = wdBox("password");
       if (!e || !p) return false;
       setNative(e, email); setNative(p, pw);
       await sleep(300);
+      if (!document.querySelector(WD("signInSubmitButton"))) return false;
+      await pressing();
       return wdPress("signInSubmitButton");
     };
     const create = async () => {
@@ -414,30 +427,32 @@
       const terms = [...document.querySelectorAll(`input[type=checkbox]${WD("createAccountCheckbox")}`)].find((x) => !x.checked);
       if (terms) tap(terms);
       await sleep(300);
+      if (!document.querySelector(WD("createAccountSubmitButton"))) return false;
+      await pressing();
       return wdPress("createAccountSubmitButton");
     };
     let pressed = had.ok && had.data ? await signIn() : await create();
     if (!pressed) pressed = await signIn();
     if (!pressed) return { done: false, why: "this Workday sign-in page looked different: sign in once yourself" };
     await sleep(1500);
-    const out = await wdWait(() => !wdSignIn() || verifyPage() || /already (exists|in use|registered)|invalid|incorrect|wrong|password (must|requirement)|locked/.test(text()), 15000);
-    // 6. a "check your mail" page is no sign-in
-    if (verifyPage()) {
-      await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() });
-      return { done: false, why: "account opened: Workday sent a verification email; click its link, then open this application again" };
-    }
-    if (out && !wdSignIn()) { await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() }); return { done: true }; }
+    await wdWait(() => !wdSignIn() || verifyPage() || ERR_RE.test(text()), 15000);
+    // Workday's own error boxes come first: a verification hint beside an error is no account
     const t = text();
     if (/already (exists|in use|registered)/.test(t)) {
       await send({ type: "store:set", key: "acct:" + host, value: new Date().toISOString() });
       wdPress("signInLink");
       await wdWait(() => !!wdBox("password") && !wdBox("verifyPassword"));
-      await signIn();
-      if (await wdWait(() => !wdSignIn(), 12000)) return { done: true };
+      if (await signIn() && await wdWait(() => !wdSignIn(), 12000) && !ERR_RE.test(text())) { await succeeded(); return { done: true }; }
       return fail("an account with your email already exists on this company's Workday site with another password: sign in once yourself");
     }
-    if (/password (must|requirement)/.test(t)) return fail("this company's Workday site does not accept the shared password (its password rules): sign in once yourself");
-    if (/invalid|incorrect|wrong|locked/.test(t)) return fail("Workday did not let me in with the shared password: sign in once yourself");
+    if (/password (must|requirement)|must contain/.test(t)) return fail("this company's Workday site does not accept the shared password (its password rules): sign in once yourself");
+    if (/invalid|incorrect|wrong|do not match|does not match|locked/.test(t)) return fail("Workday did not let me in with the shared password: sign in once yourself");
+    // a "check your mail" page is no sign-in
+    if (verifyPage()) {
+      await succeeded();
+      return { done: false, why: "account opened: Workday sent a verification email; click its link, then open this application again" };
+    }
+    if (!wdSignIn()) { await succeeded(); return { done: true }; }
     return { done: false, why: "Workday did not answer the sign-in in time: open this application again or sign in once yourself" };
   }
   function waitSignIn() {
