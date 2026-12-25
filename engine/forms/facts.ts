@@ -216,7 +216,7 @@ const FACT_RULES: FactRule[] = [
     return o ? { kind: "value", value: o, source: "facts" } : undefined;
   }],
   // background check / drug test
-  [/\bbackground (check|screen\w*|investigation)\b|\breference checks?\b|\bcheck of (their|your) background\b/, (q, f) => (f.backgroundCheck === undefined ? undefined : yn(q, f.backgroundCheck))],
+  [/\bbackground (check|screen\w*|investigation)\b|\breference checks?\b|\bcheck of (their|your) background\b/, (q, f) => (f.backgroundCheck === undefined || (!q.options?.length && q.type !== "checkbox" && /\b(date|when can|how soon|explain|describe)\b/.test(n(q.label))) || q.type === "textarea" ? undefined : yn(q, f.backgroundCheck))],
   [/\bdrug (test\w*|screen\w*)\b/, (q, f) => (f.drugTest === undefined ? undefined : yn(q, f.drugTest))],
   // security clearance
   [/\bclassified environment\b/, (q, f) => (f.clearanceEligible === undefined ? undefined : q.options?.length ? val(q, "0", [/^0$/, /^none$/, /^0 years?$/]) : { kind: "value", value: "0", source: "facts" })],
@@ -237,7 +237,7 @@ const FACT_RULES: FactRule[] = [
   // non-compete and other agreements that restrict her
   [/\bnon ?compet\w*|\brestrictive covenants?\b|\bnon ?solicit\w*|\bpost employment restrictions\b|\b(agreements?|obligations?|commitments?|covenants?)\b.*\b(restrict|imped|interfer|preclud|limit|prohibit)\w*|\bbound by any agreements?\b/,
     // a question that also names confidentiality / NDA agreements: she may have one, so it is hers to answer
-    (q, f) => (f.nonCompete === undefined || /\b(confidentiality|non ?disclosure|nda|proprietary information)\b/.test(n(q.label)) ? undefined : yn(q, f.nonCompete))],
+    (q, f) => (f.nonCompete === undefined || q.type === "textarea" || /\b(confidentiality|non ?disclosure|nda|proprietary information|dod|ethics|government|tell us|explain|describe|details|if (you (select|selected|answered) )?yes)\b/.test(n(q.label)) ? undefined : yn(q, f.nonCompete))],
   // worked for this company before
   [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
     const k = n(q.label);
@@ -290,7 +290,7 @@ const FACT_RULES: FactRule[] = [
   }],
   [/\b(expected|desired|target) (hourly )?rate\b|\bhourly rate\b|\brate in usd\b/, (q, f) =>
     f.hourlyRate ? { kind: "value", value: q.type === "number" ? String(f.hourlyRate) : `$${f.hourlyRate} per hour`, source: "facts" } : undefined],
-  [/\b(current|previous|last|present) (base )?(salary|compensation|pay)\b/, (q, f) => {
+  [/\b(current|previous|prior|last|most recent|present)\b( \w+){0,2} (salary|compensation|pay|wage)\b(?!.*\b(expect\w*|desired|range|requirement)\b)/, (q, f) => {
     if (!f.currentSalary) return undefined;
     const digits = f.currentSalary.replace(/[^0-9]/g, "");
     return q.type === "number" ? (digits ? { kind: "value", value: digits, source: "facts" } : undefined) : q.options?.length ? undefined : { kind: "value", value: f.currentSalary, source: "facts" };
@@ -323,8 +323,8 @@ const FACT_RULES: FactRule[] = [
   }],
   [/^(school|school name|university|college|institution|school or university|name of (school|university|institution))$/, (q, f) =>
     val(q, f.degree?.school, f.degree?.school ? [new RegExp(`^${n(f.degree.school)}$`), new RegExp(`\\b${n(f.degree.school).split(" ")[0]}\\b`), /^other\b/] : undefined)],
-  [/^(discipline|major|field of study|area of study|area of study major|course of study|degree field)$/, (q, f) => val(q, f.degree?.field)],
-  [/\bgraduation (year|date)\b|\byear of graduation\b|^(year )?graduated$/, (q, f) => val(q, f.degree?.year)],
+  [/^(discipline|major|field of study|area of study|area of study major|course of study|degree field)$/, (q, f) => val(q, f.degree?.field, f.degree?.field ? [new RegExp(`^${n(f.degree.field)}$`)] : undefined)],
+  [/\bgraduation (year|date)\b|\byear of graduation\b|^(year )?graduated$/, (q, f) => (q.type === "textarea" || /\b(history|school|degree|institution)\b/.test(n(q.label)) ? undefined : val(q, f.degree?.year))],
   [/^school location\b|\bschool (city|country)\b/, (q, f) => val(q, f.degree?.city)],
   [/^did you graduate$/, (q, f) => (f.degree?.level ? yn(q, true) : undefined)],
   [/^school type$/, (q, f) => (f.degree?.level && q.options?.length ? val(q, "University", [/^universit/, /^(college|university)$/, /\buniversit/, /^college$/]) : undefined)],
@@ -337,7 +337,7 @@ const FACT_RULES: FactRule[] = [
   // years per skill (options are year bands)
   [/./, (q, f) => years(q, f)],
   // her industries, team lead, accessibility, mobile: only plain "do you have / have you" yes-no questions
-  [/^(do you have|have you|are you)\b(?!.*\b(tax|accounting|calculations?|spreadsheets?|excel|regulations?|reconciliation)\b).*\b(fintech|finance|financial (services|industry|sector|institutions?|products?)|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
+  [/^(do you have|have you|are you)\b(?!.*\b(tax|accounting|calculations?|spreadsheets?|excel|regulations?|reconciliation|standards?|interoperability|hl7|fhir|compliance|hipaa)\b).*\b(fintech|finance|financial (services|industry|sector|institutions?|products?)|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
     if (!f.industries || q.type === "text" || q.type === "textarea") return undefined;
     const k = n(q.label);
     const has = (re: RegExp) => f.industries!.some((i) => re.test(i));
@@ -359,7 +359,7 @@ const FACT_RULES: FactRule[] = [
   }],
   [/\b(led|lead|leading|directed|directing|managed|managing)\b.*\b(testers|test team|qa team|team of|qa engineers|other testers)\b/, (q, f) =>
     !f.ledTeams || q.options?.some((o) => !/^(yes|no)\b/i.test(o)) ? undefined : yn(q, f.ledTeams === "lead")],
-  [/^(do you have|have you)\b.*\b(wcag|section 508|accessibility)\b/, (q, f) => (f.accessibility === undefined || /\b(remediat\w*|fixing)\b/.test(n(q.label)) ? undefined : yn(q, f.accessibility))],
+  [/^(do you have|have you)\b.*\b(wcag|section 508|accessibility)\b/, (q, f) => (f.accessibility === undefined || q.type === "textarea" || q.type === "text" || q.label.includes(",") || /\b(remediat\w*|fixing)\b/.test(n(q.label)) ? undefined : yn(q, f.accessibility))],
   [/^(do you have|have you)\b.*\bmobile (app )?test\w*\b/, (q, f) => (f.mobile ? yn(q, f.mobile !== "none") : undefined)],
   // her full address (the profile street has no house number)
   [/^(your )?(physical|legal|home|mailing|residential|permanent|current) address$|^what is your (physical|home|legal|mailing|current) address$|^full address$/, (q, f) => (f.address && !q.options?.length ? { kind: "value", value: f.address, source: "facts" } : undefined)],
@@ -460,7 +460,7 @@ const FACT_RULES: FactRule[] = [
     if (!home && /\bcommut\w*\b/.test(k) && !/\b(relocat\w*|local|located|based|live|living|reside)\b/.test(k) && !(q.options ?? []).some((o) => /\brelocat/.test(n(o))) && (/\bhybrid\b/.test(k) ? f.hybridElsewhere : f.onsiteElsewhere) === "yes") return undefined;
     const reloc = q.options?.length ? chooseOption(q.options.filter((o) => !/\b(own expense|my own cost|at my expense)\b/.test(n(o))), [/\bwilling to relocate\b/, /\bwill relocate\b/, /\brelocat\w*\b(?!.*\bnot\b)/]) : null;
     // "Are you (currently) local to / based in <place>?", "currently local and commutable": where she lives now
-    const livesQ = /^(are you|do you)( currently)? (local|located|based|live|living|reside|residing)\b/.test(k) || /\bcurrently (local|located|based|living|residing)\b/.test(k);
+    const livesQ = /^(are you|do you)( currently)? (local|located|based|live|living|reside|residing)\b/.test(k) || /\bcurrently (local|located|based|living|residing)\b/.test(k) || /\b(are|do) you (currently )?(live|reside|located|based)\b/.test(k);
     if (livesQ && !home && reloc && (/\bhybrid|commut|office\b/.test(k))) {
       const v = /\bhybrid\b/.test(k) ? f.hybridElsewhere : f.onsiteElsewhere;
       return v === "yes" ? { kind: "value", value: reloc, source: "facts" } : undefined;
@@ -479,7 +479,7 @@ const FACT_RULES: FactRule[] = [
   }],
   // "information is true" / privacy / terms consent boxes
   [/\b((i |hereby |you )certify|certify that|certifying|certification of|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
-    if (!f.attest || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (job |)(opportunities|openings|roles|positions|vacancies)|retain\w*|retention|for up to \d+ (months|years)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return undefined;
+    if (!f.attest || /\b(salary|compensation|pay|range|rate|expectations?)\b/.test(n(q.label)) || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (job |)(opportunities|openings|roles|positions|vacancies)|retain\w*|retention|for up to \d+ (months|years)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return undefined;
     if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\b(whether (or not )?you|(any|your|of|have|has|prior|previous) experience|you (currently )?(reside|live)|residing|located in|outside (of )?(the|mainland))\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return undefined;
     if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
     if (q.options?.length) {

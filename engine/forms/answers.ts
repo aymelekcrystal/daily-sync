@@ -155,30 +155,44 @@ const RULES: Rule[] = [
   [/^(?!.*\b(street|city|including|service|government|usps|mail)\b)(\S+ ){0,5}\S*\b(zip|postal|zipcode|postcode)\b(\S* ?){0,5}$/, (q, c) => (c.profile.person.zip ? { kind: "value", value: c.profile.person.zip, source: "profile" } : q.required ? { kind: "ask", reason: "zip code" } : { kind: "skip", reason: "optional" })],
   // a whole mailing address in one box: street, city, state and zip
   [/\b(full|complete|legal) (mailing |home |residential |street )?address\b/, (q, c) => (q.options?.length ? NEXT : (c.profile.person.street && c.profile.person.zip ? { kind: "value", value: `${c.profile.person.street}, ${c.profile.person.city}, ${c.profile.person.state} ${c.profile.person.zip}, United States`, source: "profile" } : NEXT))],
-  [/^(?!.*\b(tests?|testing|suites?)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
+  [/^address including\b/, (q, c) => (c.profile.person.street && !q.options?.length ? { kind: "value", value: c.profile.person.street, source: "profile" } : NEXT)],
+  [/^(?!.*\b(tests?|testing|suites?|including|if any)\b)(\S+ ){0,4}\S*\b(address (line )?2|apartment|apt|suite|unit)\b(\S* ?){0,3}$/, () => ({ kind: "skip", reason: "no second address line" })],
   [/\b(street|address line|mailing address)\b/, (q, c) => (c.profile.person.street ? { kind: "value", value: c.profile.person.street, source: "profile" } : q.required ? { kind: "ask", reason: "street address" } : { kind: "skip", reason: "optional" })],
   // links (her rule: LinkedIn only when required; no GitHub/portfolio)
   [/\blinkedin\b/, (q, c) => (q.required && c.profile.person.linkedin ? { kind: "value", value: c.profile.person.linkedin, source: "profile" } : { kind: "skip", reason: "LinkedIn only when required" })],
   // a link box (not "have you used GitHub Actions?")
   [/\b(github|portfolio|personal (website|site)|website|blog)\b/, (q) => q.options?.length || q.type === "checkbox" || q.type === "radio" || /\bgithub actions\b/.test(n(q.label)) ? NEXT : (q.required ? { kind: "manual", reason: "required GitHub/portfolio link" } : { kind: "skip", reason: "optional link" })],
   // fixed answers
-  [/\b(current|previous|last) (salary|compensation|pay)\b/, () => ({ kind: "ask", reason: "current salary" })],
+  [/\b(current|previous|prior|last|most recent|present)\b( \w+){0,2} (salary|compensation|pay|wage)\b(?!.*\b(expect\w*|desired|range|requirement)\b)/, () => ({ kind: "ask", reason: "current salary" })],
   // the unit of her pay, not an amount ("Desired Salary Type": Hourly / Yearly)
   [/\b(salary|pay|compensation) (type|basis|frequency|period)\b/, (q) => (q.options?.length ? choice(q, "Yearly", [/^year(ly)?$/, /^annual(ly)?$/, /\b(year|annual)/], "fixed") : { kind: "value", value: "Yearly", source: "fixed" })],
   // an employment-history section (Paylocity): pay and dates of a past job, not hers to give from her pay wishes
   [/^(starting|ending|start|end|final) (salary|pay|wage)$|^reason for leaving$/, () => ({ kind: "skip", reason: "employment history box" })],
   [/^(start|end) date$/, (q, c) => (c.job.ats === "paylocity" ? { kind: "skip", reason: "employment history box" } : NEXT)],
-  [/\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b/, (q, c) => salary(q, c)],
+  [/^(?!.*\b(systems?|payroll|software|platforms?|modules?|applications?|tested|testing|benefits administration)\b).*(\b(salary|compensation)\b|\b(pay|rate)\b.*\b(expect|requirement|desired|range|target)|\b(desired|expected|target) (pay|rate)\b)/, (q, c) => salary(q, c)],
   [/^(?!.*\b(end date|graduat\w*|education|degree|school|year|month)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" }
       : /\bmm ?dd ?yyyy\b/.test(n(q.label)) ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2/$3/$1"), source: "fixed" }
       : q.options?.length ? noticeOption(q, c.answers.startDate.daysFromToday) : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
   // work permission for another country only (her authorization is the US one): "authorized to work in Canada?" is No
   // and she would need sponsorship there (a "Yes" here would be untrue; found on an automatic send 2026-12-13)
-  [/^(?!.*\b(united states|u s a?|usa|us|america|american)\b).*\b(canada|canadian|united kingdom|uk|britain|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel)\b/,
+  [/^(?!.*\b(united states|u s a?|usa|us|america|american)\b).*\b(canada|canadian|united kingdom|uk|britain|england|scotland|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel|poland|spain|france|netherlands|portugal|romania|ukraine|argentina|colombia|costa rica|chile|peru|japan|china|south africa|nigeria|kenya|egypt|turkey|italy|sweden|norway|denmark|finland|switzerland|austria|belgium|czech republic|czechia|hungary|serbia|croatia|greece|bulgaria|estonia|latvia|lithuania|uae|united arab emirates|saudi arabia|qatar|pakistan|bangladesh|vietnam|thailand|malaysia|indonesia|south korea|korea|taiwan|hong kong)\b/,
     (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n(q.label)) ? yesNo(q, true, "fixed")
       : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed")
       : NEXT],
+  // "the country where this position is located": the posting's country decides (a German posting is not hers)
+  [/\bcountry (where|in which) (this |the )?(job|position|role|opportunity)( is)? (is )?(located|based)\b|\bcountry (for which|in which|where) you are applying\b|\b(country|location) (this|the) (role|job|position) is (based|located) in\b|\bwork in that country\b/, (q, c) => {
+    const where = jobCountry(c.job);
+    if (where === undefined) return { kind: "ask", reason: "which country the job is in" };
+    const us = where === "us";
+    if (/\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n(q.label))) return yesNo(q, us ? c.answers.workAuthorization.needsSponsorship : true, "fixed");
+    return yesNo(q, us ? c.answers.workAuthorization.authorized : false, "fixed");
+  }],
+  // a negated question ("confirm you do NOT require sponsorship", "any reason you would NOT be authorized"): turned round
+  [/\b(do not|don t|will not|won t|not) (currently |now or in the future )?(require|need)\b.*\b(sponsor\w*|visa)\b/, (q, c) => yesNo(q, !c.answers.workAuthorization.needsSponsorship, "fixed")],
+  [/\b(not|unable to) (be )?(legally )?(authori[sz]ed|eligible|able) to work\b/, (q, c) => yesNo(q, !c.answers.workAuthorization.authorized, "fixed")],
+  // her authorization has no end date and is not a temporary visa
+  [/\bwork authori[sz]ation\b.*\bexpir\w*|\bexpir\w*\b.*\bwork authori[sz]ation\b|\btemporary (visa|work (permit|authori[sz]ation)|status)\b|\bnon ?immigrant\b/, (q) => yesNo(q, false, "profile")],
   // "authorized to work ... WITHOUT sponsorship" asks for her authorization (yes), not for a need; "restrictions on
   // your right to work" is no (an audit of 2026-12-24 found both answered the wrong way round)
   [/\bwithout\b(?: \w+){0,6}? sponsor\w*/, (q, c) => yesNo(q, c.answers.workAuthorization.authorized && !c.answers.workAuthorization.needsSponsorship, "fixed")],
@@ -203,12 +217,15 @@ const RULES: Rule[] = [
     q.options?.length && !chooseOption(q.options, NO) ? (chooseOption(q.options, [/^none\b/, /\bnot applicable\b/]) ? choice(q, "None", [/^none\b/, /\bnot applicable\b/], "profile") : NEXT) : yesNo(q, false, "profile")],
   // "confirm that you reside and will work outside Mainland China and Russia": yes
   [/\b(reside|located|live|based|work\w*)\b.*\boutside\b.*\b(china|russia|mainland)\b/, (q) => yesNo(q, true, "profile")],
+  // a country asked for: "Country of Citizenship", "Nationality"
+  [/^(country|countries) of (citizenship|nationality)\b|^(citizenship|nationality)( country)?$|^(what is your )?(country of )?(citizenship|nationality)$/, (q, c) =>
+    choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/, /^american$/], "profile")],
   // "have you ever renounced / lost your US citizenship": no
   [/\b(renounc|revok|relinquish|forfeit)\w*\b.*\bcitizenship\b|\bcitizenship\b.*\b(renounc|revok|relinquish)\w*/, (q) => yesNo(q, false, "profile")],
   // citizen of another country, dual citizenship, "related to a citizen employee": not her plain US citizenship
   [/\bnon (us|u s|united states|american) citizen\b|\bnot a (us|u s|united states) citizen\b/, (q) => yesNo(q, false, "fixed")],
   [/\bdual citizen\w*|\bcitizen of (a|any|another) country\b|\bcountry other than\b|\bother citizenships?\b|\b(canadian|mexican|british|indian|chinese|european|eu|uk|turkish) citizen\w*/, () => ({ kind: "ask", reason: "citizenship of another country" })],
-  [/\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed"))],
+  [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed"))],
   // one list of "USA-NC", "CAN-ON", ...: her state in her country
   [/^(what|which) state and country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? choice(q, `USA-${c.profile.person.state}`, [new RegExp(`^(usa|us) ${c.profile.person.state.toLowerCase()}$`), new RegExp(`\\b${c.profile.person.state.toLowerCase()}\\b.*\\b(usa|united states)\\b`)], "profile") : NEXT)],
   [/^(what|which) country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$|^country of residence$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
@@ -216,12 +233,13 @@ const RULES: Rule[] = [
   [/\b(overlap\w*|work)\b.*\b(u s |us )?eastern (business )?(hours|time)\b|\beastern (time|hours)\b.*\boverlap/, (q) => yesNo(q, true, "profile")],
   [/^do you (currently )?reside (full time )?in the (united states|us|u s)$|^can you work (in this role )?from (within )?the (united states|us|u s)$/, (q) => yesNo(q, true, "profile")],
   [/^(are you|do you) (currently )?(located|based|living|live|reside) in\b(?!.*\b(only|outside)\b).*\b(united states|u s|usa)\b/, (q) => yesNo(q, true, "profile")],
-  [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b).*\brelocat/, (q, c) => relocation(q, c)],
+  [/^(?!.*\b(time|when|how long|estimated|assistance|package|where|which)\b)(?!.*\brelocation (is )?not (offered|provided|available|supported)\b)(?!.*\bdo you (currently )?(live|reside)\b).*\brelocat/, (q, c) => relocation(q, c)],
+  [/\b(under|younger than|below) (the age of )?(18|eighteen)\b/, (q) => yesNo(q, false, "fixed")],
   [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b|\b(18|eighteen) or (older|over|above)\b|\b18\+/, (q) => yesNo(q, true, "fixed")],
   // EEO (her own answers)
-  [/^(?!.*\b(pronoun|identity|orientation)).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
+  [/^(?!.*\b(pronoun\w*|\w*pronouns?\w*|identity|orientation|inclusive|design|product|equity|bias|testing|tested|users?)\b).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
   [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo"))],
-  [/\brace\b|\bethnicity\b/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white\b/], "eeo")],
+  [/^(?!.*\b(race conditions?|test\w*|races)\b).*(\brace\b|\bethnicity\b)/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white\b/], "eeo")],
   [/\bveteran\b/, (q, c) => choice(q, c.answers.eeo.veteran, [/not a protected veteran/, /\bnot a veteran\b/, /\bdo not fall into\b/, /^no\b/, /^i am not\b/], "eeo")],
   // "can you perform the essential functions ... with or without reasonable accommodation": yes, not the EEO answer
   [/\bessential (functions|duties)\b|\bwith or without (a )?reasonable accommodation\b/, (q) => yesNo(q, true, "fixed")],
@@ -229,7 +247,7 @@ const RULES: Rule[] = [
   [/\baccommodations?\b.*\b(request|need|require)\w*\b|\b(request|need|require)\w*\b.*\baccommodations?\b/, (q, c) =>
     !/^no\b/i.test(c.answers.eeo.disability) && !/\bdo not have\b/i.test(c.answers.eeo.disability) ? NEXT
       : q.options?.length || q.type === "checkbox" ? yesNo(q, false, "eeo") : q.required ? { kind: "value", value: "No", source: "eeo" } : { kind: "skip", reason: "no accommodation needed" }],
-  [/\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b/, /^no\b/], "eeo")],
+  [/^(?!.*\b(test\w*|users?|accessib\w*|products?|design\w*|build\w*|applications?|insurance|benefits)\b).*\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b/, /^no\b/], "eeo")],
 ];
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -248,6 +266,19 @@ function noticeOption(q: Question, days: number): Answer {
   return best ? { kind: "value", value: best[0], source: "fixed" } : { kind: "ask", reason: "no start option fits" };
 }
 
+const FOREIGN = /\b(canada|canadian|united kingdom|uk|britain|england|scotland|european union|eu|europe|australia|new zealand|ireland|india|germany|mexico|brazil|philippines|singapore|israel|poland|spain|france|netherlands|portugal|romania|ukraine|argentina|colombia|costa rica|chile|peru|japan|china|south africa|nigeria|kenya|egypt|turkey|italy|sweden|norway|denmark|finland|switzerland|austria|belgium|czech republic|czechia|hungary|serbia|croatia|greece|bulgaria|estonia|latvia|lithuania|uae|united arab emirates|saudi arabia|qatar|pakistan|bangladesh|vietnam|thailand|malaysia|indonesia|south korea|korea|taiwan|hong kong)\b/;
+const US_STATES = /\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b/;
+
+/** The posting's country from its location text: "us", "other", or undefined when it does not say. */
+function jobCountry(job: AnswerContext["job"]): "us" | "other" | undefined {
+  const loc = (job.location ?? "").trim();
+  const k = n(loc);
+  if (!k) return undefined;
+  if (/\b(united states|usa|u s a?|us)\b/.test(k) || US_STATES.test(loc)) return "us";
+  if (FOREIGN.test(k)) return "other";
+  return undefined;
+}
+
 /** Her phone number only in a box that asks for it (not an essay about mobile testing, not a work or company phone). */
 function phone(q: Question, c: AnswerContext): Answer {
   const k = n(q.label);
@@ -260,7 +291,7 @@ function phone(q: Question, c: AnswerContext): Answer {
     return NEXT;
   }
   if (q.type === "textarea" || q.type === "checkbox" || q.type === "radio") return NEXT;
-  if (/\b(work|company|office|business|employer|reference|references|manager|supervisor|emergency)\b/.test(k) || k.split(" ").length > 6) return NEXT;
+  if (/\b(work|company|office|business|employer|reference|references|manager|supervisor|emergency|time|when|screen|interview|testing|experience|apps?|devices?)\b/.test(k) || k.split(" ").length > 6) return NEXT;
   return { kind: "value", value: q.type === "phone" ? c.profile.person.phone.digits : c.profile.person.phone.display, source: "profile" };
 }
 
@@ -300,7 +331,15 @@ function salary(q: Question, c: AnswerContext): Answer {
     const m = Math.round(s.single / 12 / 50) * 50;
     return q.options?.length ? { kind: "ask", reason: "monthly pay band" } : { kind: "value", value: q.type === "number" ? String(m) : fmtMoney(m), source: "fixed" };
   }
-  const pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
+  // "the range is $90k-$110k: does it align with your expectations?" yes when her range reaches into it
+  const inLabel = parsePay(q.label);
+  if (inLabel && q.options?.length && chooseOption(q.options, YES) && /\b(align|aligns|acceptable|comfortable|meet|within|okay|ok|work for you)\b/.test(k)) {
+    if (inLabel.unit !== "year") return { kind: "ask", reason: "hourly range in the question" };
+    return yesNo(q, s.rangeMin <= inLabel.max, "fixed");
+  }
+  let pay = s.usePostingMidpoint ? parsePay(c.job.salary) : null;
+  // a yearly question takes her yearly figures, not the posting's hourly midpoint
+  if (pay && pay.unit === "hour" && yearly) pay = null;
   if (pay) {
     const mid = midpoint(pay);
     if (q.options?.length) return band(q, mid) ?? { kind: "ask", reason: "no salary band fits the posting midpoint" };
