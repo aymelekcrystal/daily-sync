@@ -15,6 +15,7 @@ import { log } from "../core/log.js";
 import type { JobStore } from "../core/store.js";
 import { questionKey } from "../forms/answers.js";
 import { neverLearn } from "../forms/guards.js";
+import { isFactTopic } from "../forms/facts.js";
 import { Ledger } from "../pick/ledger.js";
 import type { Slack } from "../slack/client.js";
 import { recordApplied } from "./applied.js";
@@ -133,7 +134,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     ...cfg.answers.learned,
   };
   const out = join(cfg.profileDir, "state", "queue.json");
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: cfg.answers } }, null, 1) + "\n");
+  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");
   return jobs.length;
 }
 
@@ -192,6 +193,8 @@ export async function processInbox(cfg: Config, store: JobStore, slack?: Slack):
         if ((times[questionKey(a.label)] ?? 0) > 1) continue; // one question text for several boxes: ambiguous
         const v = a.value.trim();
         if (!v || v.length > 500 || neverLearn(a.label) || perCompany(a.label) || /^(true|false|on)$/i.test(v)) continue;
+        // a fact-sheet question: her answer stays on her PC (facts.json), never in this repository
+        if (isFactTopic(a.label, cfg)) continue;
         learned[questionKey(a.label)] = v;
       }
       // a send counts in whatever state the record is: one that arrives while the posting is being re-read or

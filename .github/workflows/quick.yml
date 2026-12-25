@@ -22,7 +22,8 @@ permissions:
 # lost); mail checks have their own group (a mail check only reads mail, so it must never replace a waiting inbox
 # run, nor be replaced by one); the inbox group keeps sends one at a time (a later queued run handles every file).
 concurrency:
-  group: quick-${{ inputs.job && github.run_id || inputs.act == 'mail' && 'mail' || 'inbox' }}
+  # the mail check reads the inbox too: it shares one group with the inbox runs, so one send is never handled twice at once
+  group: quick-${{ inputs.job && github.run_id || 'inbox' }}
   cancel-in-progress: false
 jobs:
   quick:

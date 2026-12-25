@@ -167,3 +167,52 @@ describe("review of 2026-12-25: wrong answers seen on waiting forms", () => {
     expect(answerFor(q("Are you applying via an automated tool?", yn), ctx()).kind).toBe("manual");
   });
 });
+
+describe("third review of 2026-12-25: rules that fired on the wrong questions", () => {
+  const yn = { options: ["Yes", "No"] };
+  const t = (label: string, extra: Partial<Question> = {}) => q(label, { type: "text", options: undefined, ...extra });
+  it("experience questions are not addresses, links or automation questions", () => {
+    expect(answerFor(t("Describe one test suite you built or contributed to.", { type: "textarea" }), ctx()).kind).not.toBe("skip");
+    expect(answerFor(q("Have you built or operated automated test suites that run in a CI/CD pipeline (for example GitHub Actions, Jenkins)?", yn), ctx()).kind).not.toBe("manual");
+    expect(answerFor(q("Have you built automated evaluation frameworks, test suites, or validation tools for AI-powered applications?", yn), ctx()).kind).not.toBe("manual");
+    expect(answerFor(t("Briefly name the AI agent or bot platform you worked in most recently.", { type: "textarea" }), ctx()).kind).not.toBe("manual");
+    expect(answerFor(q("Are you a bot?", yn), ctx()).kind).toBe("manual");
+    expect(answerFor(t("Tell us about a bug you tracked down. How did you find the cause?", { type: "textarea" }), ctx()).kind).not.toBe("value");
+    expect(answerFor(t("Have you worked with Playwright before? If so, tell us about it.", { type: "textarea" }), ctx()).kind).not.toBe("value");
+  });
+  it("citizenship lists, places abroad, agreements and consent", () => {
+    expect(val(answerFor(q("Is your most recent country of citizenship or permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(q("Please confirm that you currently reside outside Mainland China and Russia, and will perform all project-related work from outside Mainland China and Russia", yn), ctx()))).toBe("Yes");
+    expect(answerFor(q("Are you comfortable evaluating AI-generated content within your area of expertise?", yn), ctx()).kind).not.toBe("value");
+    expect(answerFor(q("Have you entered into a non-disclosure or non-compete agreement of any kind?", yn), ctx()).kind).toBe("ask");
+    expect(answerFor(q("Certified Internal Auditor (CIA)", { type: "checkbox", options: undefined, required: false }), ctx()).kind).not.toBe("value");
+    expect(answerFor(q("Could you please confirm whether you have any experience working directly for the U.S. Government?", yn), ctx()).kind).not.toBe("value");
+    expect(val(answerFor(q("I have read and agree to User Experience Researchers' Terms and Conditions and Privacy Policy.", { type: "checkbox", options: undefined }), ctx()))).toBe("true");
+    expect(answerFor(q("Do you have experience researching Mainland China tax regulations or financial policies?", yn), ctx()).kind).not.toBe("value");
+  });
+  it("boxes that were left empty or got the wrong kind of value", () => {
+    expect(val(answerFor(t("Have you been employed by Acme before? 6faf413d"), ctx()))).toBe("No");
+    expect(val(answerFor(t("Location - State"), ctx()))).toBe(cfg.profile.person.state);
+    expect(val(answerFor(t("Location - ZIP"), ctx()))).toBe(cfg.profile.person.zip);
+    expect(val(answerFor(t("Full Mailing Address"), ctx()))).toContain(cfg.profile.person.zip);
+    expect(val(answerFor(t("Minimum Salary: Please enter your minimum salary expectation (in USD per year)"), ctx()))).toBe("$95,000");
+    expect(val(answerFor(q("Are you 18 or older?", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("What is the highest level of education you have completed?", { options: ["High School Diploma", "Associate's Degree", "Bachelor's Degree", "Master's Degree"] }), ctx()))).toBe("Bachelor's Degree");
+    expect(val(answerFor(q("Phone country code", { options: ["+380 UA - Ukraine", "+1 US - United States", "+598 UY - Uruguay"] }), ctx()))).toBe("+1 US - United States");
+    expect(val(answerFor(t("What % of travel are you open to?"), ctx()))).toBe("Up to 25%");
+    expect(val(answerFor(t("What is your current work authorization status in the United States? (U.S. Citizen, Green Card Holder, H1B)", { type: "textarea" }), ctx()))).toBe("US Citizen");
+    expect(answerFor(q("Compensation & Benefits", { type: "checkbox", options: undefined, required: true }), ctx()).kind).not.toBe("value");
+    expect(answerFor(t("are you looking for a 1099 or corp-to-corp opportunity? What rate are you looking for?", { type: "textarea" }), ctx()).kind).not.toBe("value");
+  });
+});
+
+describe("fact-sheet questions are never learned (2026-12-25)", () => {
+  it("knows the fact-sheet topics without her facts", async () => {
+    const { isFactTopic } = await import("../engine/forms/facts.js");
+    const c = { profile: base.profile, answers: { ...base.answers, facts: undefined } };
+    expect(isFactTopic("What level of government security clearance do you currently hold?", c)).toBe(true);
+    expect(isFactTopic("What is the highest level of education you have completed?", c)).toBe(true);
+    expect(isFactTopic("How did you hear about us?", c)).toBe(true);
+    expect(isFactTopic("Which shift do you prefer?", c)).toBe(false);
+  });
+});

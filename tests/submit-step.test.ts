@@ -50,10 +50,11 @@ run("submit step", () => {
   it("a failed push means nothing is clicked", async () => {
     const { cfg, store } = setup(fieldsHash(QS));
     await expect(submitStep(cfg, store, { persist: async () => { throw new Error("push failed"); } })).rejects.toThrow(/push failed/);
-    // the next run finds it in submitting and marks it unsure, never retries
+    // nothing was clicked, so it is not "maybe sent": it goes to her as a posting to send herself, and is never retried
     const r = await submitStep(cfg, store, { persist: async () => {} });
-    expect(r.unsure).toBe(1);
-    expect(store.inState("unsure")).toHaveLength(1);
+    expect(r.unsure).toBe(0);
+    expect(r.submitted).toBe(0);
+    expect(store.inState("manual")).toHaveLength(1);
   }, 60000);
   it("a changed form goes back to her, nothing sent", async () => {
     const { cfg, store } = setup("different");

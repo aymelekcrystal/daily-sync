@@ -55,12 +55,23 @@ function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date)
  * otherwise (seen 2026-12-25: "authorized ... without sponsorship" still "No" on six waiting forms). Her own
  * replies and Claude's drafts are kept; an answer the rules no longer give goes back to her. Returns the count.
  */
+/**
+ * The form question an item stands for. Two boxes can carry the same words (a phone-code list and the country list
+ * are both "Country"): the first item is the first such question, the second the second. Looking up by words alone
+ * gave the second box the first one's answer ("United States +1" in the country list, 2026-12-25).
+ */
+export function questionFor(rec: JobRecord, i: ReviewItem): Question | undefined {
+  const same = (rec.form?.items ?? []).filter((x) => x.label === i.label && (x.type ?? "") === (i.type ?? ""));
+  const qs = (rec.form?.questions ?? []).filter((x) => x.label === i.label && (!i.type || x.type === i.type));
+  return qs[Math.max(0, same.indexOf(i))] ?? qs[qs.length - 1];
+}
+
 export function refreshItems(cfg: Config, rec: JobRecord, now: Date): number {
   let changed = 0;
   for (const i of rec.form?.items ?? []) {
-    if (i.byHer || i.drafted || i.type === "file" || i.fillFailed) continue;
-    // same label and type: a Zoho title list and the name box beside it share "First Name"
-    const q = rec.form?.questions.find((x) => x.label === i.label && (!i.type || x.type === i.type)) ?? { key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required };
+    // a box the preview could not fill is answered again too: its old answer still goes to her browser
+    if (i.byHer || i.drafted || i.type === "file") continue;
+    const q = questionFor(rec, i) ?? { key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required };
     const a = answerFor(q, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
     if (a.kind === "file") continue;
     if (a.kind === "value") {
@@ -83,7 +94,7 @@ export function refreshItems(cfg: Config, rec: JobRecord, now: Date): number {
 async function answerFromFacts(llm: Llm, cfg: Config, rec: JobRecord, items: ReviewItem[], now: Date): Promise<number> {
   if (!cfg.answers.facts) return 0;
   const open = items.filter((i) => i.answer === undefined && i.type !== "file" && !i.drafted);
-  const qs = open.map((i) => rec.form?.questions.find((x) => x.label === i.label) ?? ({ key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required } as Question));
+  const qs = open.map((i) => questionFor(rec, i) ?? ({ key: `n${i.n}`, label: i.label, type: (i.type ?? "text") as Question["type"], required: i.required } as Question));
   if (!qs.length) return 0;
   await mapToFacts(llm, cfg, qs);
   let n = 0;
@@ -118,9 +129,17 @@ export const shotPath = (root: string, id: string) => join(root, ".tmp", "shots"
 
 /** Fill the form like it would be sent (never submits) and take a full-page screenshot for her review. */
 async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[], resume: string | undefined, out: string, cover?: string): Promise<number> {
-  const byLabel = new Map(items.map((i) => [i.label, i]));
+  // the n-th box with these words gets the n-th item with these words (two "Country" boxes are two questions)
+  const byField = new Map<string, ReviewItem>();
+  const used: Record<string, number> = {};
+  for (const f of fields) {
+    const same = items.filter((i) => i.label === f.label);
+    const k = (used[f.label] = (used[f.label] ?? -1) + 1);
+    const it = same[k] ?? same[same.length - 1];
+    if (it) byField.set(f.key, it);
+  }
   const r = await fillAll(page, fields, (f) => {
-    const it = byLabel.get(f.label);
+    const it = byField.get(f.key);
     if (!it) return undefined;
     if (f.type === "file") return resume && it.answer?.startsWith("tailored resume") ? { file: resume } : cover && it.answer?.startsWith("cover letter") ? { file: cover } : undefined;
     return it.answer !== undefined ? { value: it.answer } : undefined;
@@ -128,12 +147,12 @@ async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[]
   // the page itself decides: a required box that is still empty is never "ready", whatever we meant to type
   let n = items.reduce((m, i) => Math.max(m, i.n), 0);
   for (const f of r.empty) {
-    const it = byLabel.get(f.label);
+    const it = byField.get(f.key);
     if (it && it.answer !== undefined) Object.assign(it, { fillFailed: true });
     else if (!it) {
       const added: ReviewItem = { n: ++n, type: f.type, label: f.label, required: true, need: "required, not filled" };
       items.push(added);
-      byLabel.set(f.label, added);
+      byField.set(f.key, added);
     }
   }
   mkdirSync(join(out, ".."), { recursive: true });

@@ -164,8 +164,8 @@ const LANGS = ["english", "turkish", "spanish", "french", "german", "portuguese"
 
 /** A place in the question that is hers (Raleigh / NC / the Triangle): then a "can you come to our office" is yes. */
 const HOME = /\b(raleigh|durham|cary|chapel hill|research triangle|triangle area|north carolina|nc)\b/;
-const ABROAD = /\b(london|uk|united kingdom|england|toronto|vancouver|montreal|canada|dublin|ireland|berlin|munich|germany|amsterdam|netherlands|paris|france|madrid|spain|lisbon|warsaw|poland|bangalore|bengaluru|hyderabad|pune|india|singapore|sydney|melbourne|australia|tel aviv|israel|mexico city|sao paulo|tokyo|manila|krakow)\b/;
-const PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in|area)\b/;
+const ABROAD = /\b(china|mainland|russia|beijing|shanghai|moscow|london|uk|united kingdom|england|toronto|vancouver|montreal|canada|dublin|ireland|berlin|munich|germany|amsterdam|netherlands|paris|france|madrid|spain|lisbon|warsaw|poland|bangalore|bengaluru|hyderabad|pune|india|singapore|sydney|melbourne|australia|tel aviv|israel|mexico city|sao paulo|tokyo|manila|krakow)\b/;
+const PLACE_Q = /\b(office|onsite|on site|in person|in office|hybrid|commut\w*|local to|located in|based in|live in|living in|reside in)\b|\b(?!(your|my|the|this|that|an?|any|of|focus|expertise|technical|functional|subject|key|following|problem|same|each|every|one|which|what)\b)\w+ area\b/;
 
 type FactRule = [RegExp, (q: Question, f: Facts, c: AnswerContext) => Answer | undefined];
 
@@ -204,7 +204,7 @@ const FACT_RULES: FactRule[] = [
   // SMS before consent boxes
   [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => (f.sms === undefined ? undefined : yn(q, f.sms))],
   [/\bhow did you (first |initially )?(hear|learn|find out|find)\b|\bwhere did you (first )?(hear|find|learn|see)\b|^(job |referral )?source$|^how did you hear/, (q, f) => {
-    if (!f.heardFrom) return undefined;
+    if (!f.heardFrom || /\b(cause|bug|issue|problem|root|defect|flaky|error|failure)\b/.test(n(q.label))) return undefined;
     const want: Record<string, RegExp[]> = {
       LinkedIn: [/^linked ?in$/, /\blinked ?in\b/],
       "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /^(our |company )?web ?site$/],
@@ -236,7 +236,8 @@ const FACT_RULES: FactRule[] = [
   }],
   // non-compete and other agreements that restrict her
   [/\bnon ?compet\w*|\brestrictive covenants?\b|\bnon ?solicit\w*|\bpost employment restrictions\b|\b(agreements?|obligations?|commitments?|covenants?)\b.*\b(restrict|imped|interfer|preclud|limit|prohibit)\w*|\bbound by any agreements?\b/,
-    (q, f) => (f.nonCompete === undefined ? undefined : yn(q, f.nonCompete))],
+    // a question that also names confidentiality / NDA agreements: she may have one, so it is hers to answer
+    (q, f) => (f.nonCompete === undefined || /\b(confidentiality|non ?disclosure|nda|proprietary information)\b/.test(n(q.label)) ? undefined : yn(q, f.nonCompete))],
   // worked for this company before
   [/\b(worked|work|been employed|employed|been an employee)\b.*\b(for|at|by|with)\b|\b(previous|former|current) .*\bemployee\b|\bunder a different name\b|\bas a contractor\b/, (q, f, c) => {
     const k = n(q.label);
@@ -244,6 +245,8 @@ const FACT_RULES: FactRule[] = [
     const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
     const aboutThem = (co && new RegExp(`\\b${co}\\b`).test(k)) || (initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k)) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
     if (!aboutThem || /\bhave you (ever )?(previously )?(applied|interviewed)\b|\breferr|\brelat(ed|ive)|\bfamily\b/.test(k)) return undefined;
+    // an essay, or "have you worked with Playwright before": not about working for them
+    if (q.type === "textarea" || (/\bworked with\b/.test(k) && !/\bworked with us\b/.test(k))) return undefined;
     if (f.otherEmployers === undefined) return undefined;
     const mine = [...(f.resumeEmployers ?? []), ...f.otherEmployers].map((e) => n(e));
     if (mine.some((e) => e && (n(c.job.company).includes(e) || e.includes(n(c.job.company))))) return undefined; // hers: she answers
@@ -262,21 +265,25 @@ const FACT_RULES: FactRule[] = [
       return q.required ? { kind: "value", value: "N/A", source: "facts" } : { kind: "skip", reason: "not referred (facts)" };
     return yn(q, false);
   }],
-  [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) => (f.militaryOrGov5y === undefined ? undefined : yn(q, f.militaryOrGov5y))],
+  [/\b(armed forces|reserves|national guard|military)\b|\bemployed by any (u s |us )?(federal|state)\b/, (q, f) =>
+    f.militaryOrGov5y === undefined || /\b(spouse|family member|dependent|support\w*|missions?|allied)\b/.test(n(q.label)) ? undefined : yn(q, f.militaryOrGov5y)],
   [/\binterview\b.*\brecord\w*|\brecord\w*\b.*\binterview\b/, (q, f) => (f.interviewRecording === undefined ? undefined : yn(q, f.interviewRecording))],
   // relocation assistance (the relocation rule in answers.ts leaves these out)
   [/\brelocation (assistance|package|support|help|benefits?)\b/, (q, f) =>
     tri(q, f.relocationAssistance) ?? (f.prefersRelocationHelp && /\b(need|require)\b/.test(n(q.label)) ? yn(q, false) : undefined)],
   [/\btravel\b/, (q, f) => {
     if (f.travelPercent === undefined || q.options?.some((o) => /%/.test(o))) return undefined;
+    // "What % of travel are you open to?": the percent, not yes
+    if (!q.options?.length && q.type !== "checkbox" && (/%|\bpercent\w*\b|\bhow much\b/.test(q.label.toLowerCase()) && !/(\d{1,3})\s*%/.test(q.label))) return { kind: "value", value: `Up to ${f.travelPercent}%`, source: "facts" };
+    if (q.type === "textarea") return undefined;
     const p = /(\d{1,3})\s*%/.exec(q.label);
     return yn(q, f.travelPercent > 0 && (!p || Number(p[1]) <= f.travelPercent));
   }],
   // employment type
-  [/\bw ?2\b/, (q, f) => (f.employment ? yn(q, f.employment.some((e) => e === "fulltime" || e === "contract-w2")) : undefined)],
-  [/\bc2c\b|\bcorp to corp\b/, (q, f) => (f.employment ? yn(q, f.employment.includes("c2c")) : undefined)],
+  [/^(?!.*\b(1099|c2c|corp to corp)\b)(?=.*\bw ?2\b)/, (q, f) => (q.type === "textarea" ? undefined : f.employment ? yn(q, f.employment.some((e) => e === "fulltime" || e === "contract-w2")) : undefined)],
+  [/\bc2c\b|\bcorp to corp\b/, (q, f) => (q.type === "textarea" || /\brate\b/.test(n(q.label)) ? undefined : f.employment ? yn(q, f.employment.includes("c2c")) : undefined)],
   [/\b1099\b|\bindependent contractor\b|\bindividual contractor\b/, (q, f) => {
-    if (!f.employment) return undefined;
+    if (!f.employment || q.type === "textarea" || (/\brate\b/.test(n(q.label)) && !q.options?.length)) return undefined;
     // "as an individual or on behalf of an agency": she is an individual either way
     if (q.options?.length) return val(q, "Individual contractor", [/\bindividual\b/, /\bindependent\b/, /\bmyself\b/]);
     return yn(q, f.employment.includes("1099"));
@@ -305,12 +312,12 @@ const FACT_RULES: FactRule[] = [
   [/\b(what|which) ai (tools?|development tools?|assistants?)\b|\bai tools? (do|have) you (use|used)\b/, (q, f) =>
     f.aiTools && !/\bhow do you validate\b|\bhave you also\b|\band (what|how|why)\b|\bexample/.test(n(q.label)) ? { kind: "value", value: f.aiTools, source: "facts" } : undefined],
   // education
-  [/^(highest )?(degree|level of education|education level|highest qualification( held)?|degree obtained( in progress)?|highest degree( earned| obtained)?)$/, (q, f) => {
+  [/^(highest )?(degree|level of education|education level|highest qualification( held)?|degree obtained( in progress)?|highest degree( earned| obtained)?)$|^highest (level of )?education( achieved| completed| level)?$|^(what is|what s) (the |your )?highest (level of )?(education|degree)( (level|you have))?( (completed|obtained|achieved|earned))?$/, (q, f) => {
     const d = f.degree;
     if (!d?.level) return undefined;
     if (!q.options?.length) return { kind: "value", value: d.level, source: "facts" };
     const bachelor = /bachelor/i.test(d.level);
-    const want = bachelor ? [/^bachelor s( degree)?$/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
+    const want = bachelor ? [/^bachelor s( degree)?$/, /^bachelor s\b/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
     const o = chooseOption(q.options, want);
     return o ? { kind: "value", value: o, source: "facts" } : undefined;
   }],
@@ -330,12 +337,13 @@ const FACT_RULES: FactRule[] = [
   // years per skill (options are year bands)
   [/./, (q, f) => years(q, f)],
   // her industries, team lead, accessibility, mobile: only plain "do you have / have you" yes-no questions
-  [/^(do you have|have you|are you)\b.*\b(fintech|finance|financial|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
+  [/^(do you have|have you|are you)\b(?!.*\b(tax|accounting|calculations?|spreadsheets?|excel|regulations?|reconciliation)\b).*\b(fintech|finance|financial (services|industry|sector|institutions?|products?)|banking|insurance|health ?care|healthcare|saas|software as a service|start ?up|early stage|medical device|samd)\b/, (q, f) => {
     if (!f.industries || q.type === "text" || q.type === "textarea") return undefined;
     const k = n(q.label);
     const has = (re: RegExp) => f.industries!.some((i) => re.test(i));
     const asked: boolean[] = [];
     if (/\b(fintech|finance|financial|banking)\b/.test(k)) asked.push(has(/fintech/));
+    // asked.length 0 when only an unrelated word matched
     if (/\binsurance\b/.test(k)) asked.push(has(/insurance/));
     if (/\bhealth ?care\b|\bhealthcare\b/.test(k) && !/\bmedical device|samd\b/.test(k)) asked.push(has(/health/));
     if (/\bsaas\b|\bsoftware as a service\b/.test(k)) asked.push(has(/saas/));
@@ -470,9 +478,9 @@ const FACT_RULES: FactRule[] = [
     return yn(q, v === "yes");
   }],
   // "information is true" / privacy / terms consent boxes
-  [/\b(certif\w*|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
+  [/\b((i |hereby |you )certify|certify that|certifying|certification of|confirm|declare|attest|affirm\w*|acknowledg\w*|i agree|agree to|consent to|i consent|i have read|i understand that|i will complete the eeo)\b|\b(process\w*|use) (of )?(my|your) personal (information|data)\b|\bdata protection\b|\bprivacy (policy|notice)\b|^affirmation$|^acknowledge(ment)?$/, (q, f) => {
     if (!f.attest || /\b(marketing|newsletters?|job alerts?|promotional|promotions|offers|updates about|future (job |)(opportunities|openings|roles|positions|vacancies)|retain\w*|retention|for up to \d+ (months|years)|talent (community|network|pool)|sms|text messages?)\b/.test(n(q.label))) return undefined;
-    if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return undefined;
+    if (!f.attest || /\b(marked|safe sender|sender addresses)\b|\b(whether (or not )?you|(any|your|of|have|has|prior|previous) experience|you (currently )?(reside|live)|residing|located in|outside (of )?(the|mainland))\b|\blicen[cs]e\b|^(do|does|are|have|can|will) you (have|hold|possess)\b/.test(n(q.label))) return undefined;
     if (q.type === "checkbox") return { kind: "value", value: "true", source: "facts" };
     if (q.options?.length) {
       const o = chooseOption(q.options, [/^(yes|i agree|agree|i confirm|confirm|acknowledge|i acknowledge|accept|i accept|i certify)\b/]);
@@ -493,6 +501,33 @@ export function factAnswer(q: Question, c: AnswerContext): Answer | undefined {
     if (a) return a;
   }
   return undefined;
+}
+
+/** A full sheet of made-up facts: only used to ask "would the fact sheet answer this question?". */
+// built by a call marked pure, so the extension bundle (which never asks isFactTopic) drops it instead of carrying an unused constant
+const PROBE: Facts = /* @__PURE__ */ (() => ({
+  degree: { level: "Bachelor's", field: "Science", school: "Probe University", year: "2000", city: "Probe", usEquivalent: true, relevant: true },
+  clearanceEligible: "yes", backgroundCheck: true, drugTest: true, legalAllNo: true, nonCompete: false, otherEmployers: [], resumeEmployers: [],
+  relativesAtCompanies: "no", referred: "no", militaryOrGov5y: false, attest: true, hybridElsewhere: "yes", onsiteElsewhere: "yes", relocationAssistance: "yes",
+  travelPercent: 50, employment: ["fulltime", "contract-w2", "1099", "c2c"], hourlyRate: 50, currentSalary: "1", county: "Probe County", sms: true,
+  heardFrom: "LinkedIn", interviewRecording: true, pronouns: "They/Them", orientation: "Decline", english: "Native", languages: ["English"], aiTools: "Probe",
+  industries: ["fintech", "insurance", "healthcare", "saas", "startup", "samd"], ledTeams: "lead", accessibility: true, mobile: "both",
+  years: Object.fromEntries([...SKILLS.map(([, k]) => k), "qa", "automation", "manual", "ai"].map((k) => [k, 5])), address: "Probe", tools: "Probe",
+  testLanguages: "Probe", mainLanguage: "Probe", reasonLeaving: "Probe", topSkills: "Probe", countryFrom: "Probe", basicQuals: "yes", interviewedCompanies: [],
+  did: DID.map(([, k]) => k),
+}))();
+
+/**
+ * Would her fact sheet answer this question? Such answers must never be learned into answers.yaml: that file is
+ * in the repository, the fact sheet stays on her PC (an answer filled from facts came back through the inbox, 2026-12-25).
+ */
+export function isFactTopic(label: string, c: Pick<AnswerContext, "profile" | "answers">): boolean {
+  const ctx = { ...c, answers: { ...c.answers, facts: PROBE as Record<string, unknown> }, job: { company: "Probe Company" } as AnswerContext["job"], now: new Date() };
+  const shapes: Question[] = [
+    { key: "p", label, type: "text", required: true },
+    { key: "p", label, type: "select", required: true, options: ["Yes", "No"] },
+  ];
+  return shapes.some((q) => factAnswer(q, ctx) !== undefined);
 }
 
 /** One-line list of her facts for the model mapping step (factmap.ts): id = value. */

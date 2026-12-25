@@ -10,6 +10,7 @@ import { loadAppliedEnc, loadFeed } from "../pick/feed.js";
 import { Ledger } from "../pick/ledger.js";
 import { normCompany } from "../pick/normalize.js";
 import { pick } from "../pick/pick.js";
+import { pressedOrSent } from "./mailconfirm.js";
 import { backgroundOf, candidateOf, FIT_NOTE, judgeFit } from "../pick/fit.js";
 import { tasteFrom } from "../pick/taste.js";
 import type { Llm } from "../llm/llm.js";
@@ -78,7 +79,8 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   // what the engine already took (waiting, skipped, sent): the same posting or role is never taken twice, even
   // when it comes back under another id (found by the company scan and again in a dataset, or one role per state)
   // (a posting that was dropped only because it had closed does not block the role if the company posts it again)
-  const taken: LedgerEntry[] = store.all().filter((r) => !(r.state === "skipped" && r.form?.closed)).map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
+  const pressedOnes = pressedOrSent(join(cfg.profileDir, "state")); // Submit was pressed: maybe applied, whatever became of the review
+  const taken: LedgerEntry[] = store.all().filter((r) => !(r.state === "skipped" && r.form?.closed) || pressedOnes.has(r.id)).map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, url: r.job.url, appliedAt: r.history[0]?.at ?? "", source: "autoapply" as const }));
   const titleExclude = profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
   const titleExcludeAlways = profile.feed.titleExcludeAlways.map((p) => new RegExp(p, "i"));
   // fit check (2026-12-14): three times as many candidates are taken (about half of a real sample did not fit), the model reads each posting's requirements against

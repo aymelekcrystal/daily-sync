@@ -11,7 +11,16 @@
   // the confirmation phrases a text holds; a page confirms a send only with one it did not show before the press (a
   // posting can say "once your application is received", and the real thank-you page then says something else)
   const phrases = (t) => [...new Set((String(t || "").match(new RegExp(CONFIRM_RE.source, "gi")) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ")))];
-  const confirms = (text, before) => { const had = new Set(before || []); return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text); };
+  // a refusal counts only in a sentence that holds the new confirmation words: "If you have not received a
+  // confirmation email, check your spam folder" under a real thank-you is no refusal
+  const confirms = (text, before) => {
+    const had = new Set(before || []);
+    const sentences = String(text || "").split(/(?<=[.!?])\s+|\n+/);
+    const fresh = sentences.filter((x) => phrases(x).some((y) => !had.has(y)));
+    if (!fresh.length) return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text);
+    if (/couldn['’]t process your request/i.test(text)) return false;
+    return fresh.some((x) => !REFUSED_RE.test(x) && !/\b(are you sure|once (your|the) application|before (you|your)|will be|if you|when you)\b/i.test(x));
+  };
   // a password box by what it is, whatever it is called ("Passcode", "Confirm"): never filled, read, learned or recorded
   const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || /password/i.test(e.getAttribute("autocomplete") || "")); };
   const SECRET = /password|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number/i;
@@ -100,7 +109,9 @@
     if (fit[1] && path(fit[1]) === path(fit[0]) && jobToken(fit[1].url) === jobToken(fit[0].url)) return null;
     return fit[0] || null;
   }
-  const safeHref = () => { try { return decodeURIComponent(location.href).toLowerCase(); } catch { return location.href.toLowerCase(); } };
+  // this page's address without the "#..." part: the #ds tag names the posting itself and survives a redirect, so
+  // it proves nothing about where the link really led
+  const safeHref = () => { const a = location.host + location.pathname + location.search; try { return decodeURIComponent(a).toLowerCase(); } catch { return a.toLowerCase(); } };
   // the part of a posting's address that is its own: an id in the query, else the last path part with a number in it
   function jobToken(url) {
     try {
@@ -127,9 +138,13 @@
     try {
       const u = new URL(url);
       if (u.host !== location.host) return false;
-      const seg = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean).slice(0, 3);
+      // a posting with a number or code of its own is that posting only where the address holds it (Paylocity's
+      // /Recruiting/Jobs/Apply/111 and /222 share every other part)
+      const t = jobToken(url);
+      if (t) return safeHref().includes(t);
+      const seg = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean);
       const here = location.pathname.split("/").filter(Boolean);
-      if (seg.every((s, i) => here[i] === s)) return true;
+      if (seg.length && seg.every((s, i) => here[i] === s)) return true;
       // Workday adds a language to the address on the way ("/en-US/..."): the posting's own name still says it
       const last = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean).pop() || "";
       return isWorkday() && last.length > 8 && here.includes(last);
@@ -548,7 +563,8 @@
   }
 
   async function attach(input, path, name) {
-    const r = await send({ type: "file", path });
+    let r = await send({ type: "file", path });
+    if (!r.ok) { await sleep(1500); r = await send({ type: "file", path }); }
     if (!r.ok) return false;
     const bin = atob(r.data);
     const bytes = new Uint8Array(bin.length);
@@ -576,7 +592,7 @@
       if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
     }
-    if (SECRET.test(f.label) || isPw(f)) return false;
+    if (SECRET.test(f.label) || pwBox(f) || isPw(f)) return false;
     const v = answerFor(f);
     if (v == null || v === "") return false;
     if (f.optionKeys) {
@@ -769,6 +785,18 @@
     const empty = showLeft(fields, done);
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
     const nb = !empty.length && state.job && window.top === window && (isWorkday() || flowPage()) ? stepButton() : null;
+    if (nb && state.autoSend) {
+      // a box on this page that holds something else than her answer is gone from sight on the last page: looked at here
+      const bad = wrongBoxes();
+      if (bad.length) {
+        const text = `${bad.length} box(es) hold something else than her answer: ${bad.slice(0, 5).map((x) => `${x.l} = "${x.has}"`).join("; ")}`;
+        if (isAuto()) await stopAll(text);
+        state.autoSend = false;
+        panel(`<b>Not sent.</b> ${esc(text)}.` + (isAuto() ? " Automatic sending has stopped itself." : " Check these boxes and go on yourself."));
+        if (isAuto()) return autoDone(false, "stopped before the next page: " + text);
+        return;
+      }
+    }
     if (nb) {
       panel(`Filled ${done} of ${fields.length}. Going to the next page...`);
       if (await nextStep(nb)) { await sleep(1500); return fillNow(); }
@@ -981,6 +1009,19 @@
       const bad2 = wrongBoxes();
       if (bad2.length) { const text = `${bad2.length} box(es) hold something else than her answer: ${bad2.slice(0, 5).map((x) => `${x.l} = "${x.has}"`).join("; ")}`; if (isAuto()) await stopAll(text); autoDone(false, "stopped before Submit: " + text); return; }
     }
+    // the resume must really be in its box (a failed download left it empty where the page did not call it required)
+    if (state.job.resume) {
+      const rb = self.__dsRead().filter((f) => f.type === "file" && /resume|cv/i.test(f.label));
+      const holds = (f) => { const e = el(f.key); return !!(e && e.files && e.files.length); };
+      if (rb.length && !rb.some(holds)) {
+        for (const f of rb) { try { if (await fillOne(f)) break; } catch { /* next */ } }
+        if (!rb.some(holds)) { panel("The resume could not be attached. I did not press Submit."); autoDone(false, "the resume could not be attached"); return; }
+      }
+    }
+    // a Submit that cannot be pressed yet (the site is still checking a box or an upload): wait, never spend the one press on it
+    const off = (b) => b.disabled || b.getAttribute("aria-disabled") === "true";
+    for (let i = 0; i < 10 && off(btn); i++) await sleep(1000);
+    if (off(btn)) { panel("The Submit button is switched off by the site. I did not press it: check the form."); autoDone(false, "Submit is disabled on the page"); return; }
     const c = await send({ type: "claim", id: state.job.id });
     let granted = c.ok && c.data ? !!c.data.granted : false;
     if (!c.ok && c.error === "unknown") {
@@ -1088,10 +1129,15 @@
   let lastKey = "";
   const keyOf = (t) => { const k = t && t.closest && t.closest("[data-aa-key]"); return k ? k.getAttribute("data-aa-key") : ""; };
   document.addEventListener("focusin", (ev) => { const k = keyOf(ev.target); if (k) lastKey = k; }, true);
-  for (const type of ["input", "change", "click", "keydown"]) {
+  // only a real change counts: Tab passing through a box, or a click into it, leaves the page's own value there
+  for (const type of ["input", "change", "click"]) {
     document.addEventListener(type, (ev) => {
       if (!ev.isTrusted) return;
-      const k = keyOf(ev.target) || (type === "click" && ev.target && ev.target.closest && ev.target.closest(OPTION) ? lastKey : "");
+      const opt = type === "click" && ev.target && ev.target.closest && !!ev.target.closest(OPTION);
+      const tick = type === "click" && ev.target && ev.target.matches && ev.target.matches('input[type="radio"], input[type="checkbox"]');
+      const lab0 = type === "click" && ev.target && ev.target.closest && ev.target.closest("label");
+      if (type === "click" && !opt && !tick && !lab0) return;
+      const k = keyOf(ev.target) || (opt ? lastKey : "");
       if (k) touchedKeys.add(k);
       // a label or a styled box around a hidden radio / tick box
       const lab = ev.target && ev.target.closest && ev.target.closest("label");
@@ -1188,7 +1234,8 @@
         // her own press on a complete form counts as the one press of this posting, confirmed or not: the automatic
         // sender must not press again where the page never said "thank you" (CareerPlug, Workable 2026-12-24)
         // only the application's own Submit counts ("Log in", "Verify", "Search" are submit buttons too)
-        const real = (SUBMIT_RE.test(t) || b === submitButton()) && !document.querySelector('input[type="password"]') && onPosting();
+        // the form's own Submit only: an "Apply" button in the page header that scrolls to the form is not a send
+        const real = b === submitButton() && !(b.disabled || b.getAttribute("aria-disabled") === "true") && !document.querySelector('input[type="password"]') && onPosting();
         if (!real) return;
         try { if (ev.isTrusted && state.job && state.fields.length >= 2 && !self.__dsRead().some((f) => f.required && isEmpty(f))) send({ type: "claim", id: state.job.id, own: true }); } catch { /* never in the way */ }
         markPending();
@@ -1265,8 +1312,12 @@
   }
 
   async function onSubmit() {
-    if (state.learnSent || state.submitting) return; // the click and the form's submit event both land here
+    if (state.learnSent) return;
+    // the click and the form's submit event both land here (a moment apart); a later press (she fixed an error and
+    // pressed again) starts the watch afresh instead of being dropped
+    if (state.submitting) { if (Date.now() - (state.pressAt || 0) > 3000) { state.pressAt = Date.now(); state.again = (state.again || 0) + 1; } return; }
     state.submitting = true;
+    state.pressAt = Date.now();
     try { await submitted(); } finally { state.submitting = false; }
   }
 
@@ -1293,7 +1344,7 @@
     for (const a of answers) state.saved[a.key] = a.value;
     const startUrl = location.href;
     // sent only when the page now says so and did not say it before the click (a posting can contain such words)
-    const said = phrases(state.beforeText || "");
+    let said = phrases(state.beforeText || "");
     let sent = false;
     let told = false;
     let extra = 0;
@@ -1301,8 +1352,10 @@
     // some sites take long to answer (CareerPlug 2026-12-24: the company's mail came, the page was never seen to
     // confirm in 15 s): an automatic window waits its whole time, her own press one minute
     const limit = isAuto() ? 270 : 60;
+    let presses = state.again || 0;
     for (let i = 0; i < limit && !sent; i++) {
       await sleep(1000);
+      if ((state.again || 0) !== presses) { presses = state.again; i = 0; said = phrases(state.beforeText || ""); markPending(); } // she pressed again: a fresh minute
       const text = document.body.innerText || "";
       sent = confirms(text, said);
       // what she typed is saved after 15 s whatever the page does later

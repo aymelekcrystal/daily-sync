@@ -112,10 +112,18 @@ if (process.argv[1]?.endsWith("import-facts.ts")) {
   const facts = toFacts(JSON.parse(readFileSync(src, "utf8")) as Raw);
   if (process.argv.includes("--dry-run")) console.log(JSON.stringify(facts, null, 1));
   else {
-    const p = join(import.meta.dirname, "..", "profile", "answers.yaml");
-    const doc = parseDocument(readFileSync(p, "utf8"));
-    doc.set("facts", doc.createNode(facts));
-    writeFileSync(p, doc.toString());
-    console.log("facts written to", p);
+    // her private answers stay out of the repository: the default target is the git-ignored file her extension reads.
+    // Into profile/answers.yaml (and with it into every state push and queue.json) only when asked for by name.
+    if (process.argv.includes("--into-profile")) {
+      const p = join(import.meta.dirname, "..", "profile", "answers.yaml");
+      const doc = parseDocument(readFileSync(p, "utf8"));
+      doc.set("facts", doc.createNode(facts));
+      writeFileSync(p, doc.toString());
+      console.log("facts written to", p);
+    } else {
+      const p = join(import.meta.dirname, "..", "extension", "facts.json");
+      writeFileSync(p, JSON.stringify(facts, null, 1) + "\n");
+      console.log("facts written to", p);
+    }
   }
 }

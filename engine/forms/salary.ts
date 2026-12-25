@@ -9,7 +9,7 @@ export interface PostingPay {
 }
 
 const NUM = String.raw`\$\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([kK])?`;
-const RANGE = new RegExp(`${NUM}\\s*(?:-|–|—|to)\\s*${NUM}(?:\\s*(?:/|per)\\s*(hour|hr|year|yr|annum))?`, "i");
+const RANGE = new RegExp(`${NUM}\\s*(?:-|–|—|to)\\s*${NUM}(?:\\s*(?:/|per|a)\\s*(hour|hr|year|yr|annum|month|mo))?`, "i");
 
 function toNum(n: string, k?: string): number {
   const v = parseFloat(n.replace(/,/g, ""));
@@ -20,10 +20,13 @@ export function parsePay(text: string | null | undefined): PostingPay | null {
   if (!text) return null;
   const m = RANGE.exec(text);
   if (!m) return null;
-  const min = toNum(m[1]!, m[2]),
+  // "$60 - $80k": the k of the second number is also the first's
+  let min = toNum(m[1]!, m[2] ?? (m[4] && parseFloat(m[1]!.replace(/,/g, "")) < 1000 ? m[4] : undefined)),
     max = toNum(m[3]!, m[4] ?? m[2]);
   if (!(min > 0) || max < min) return null;
   const unitWord = (m[5] ?? "").toLowerCase();
+  // a monthly range is yearly pay twelve times over
+  if (/^mo/.test(unitWord)) [min, max] = [min * 12, max * 12];
   const unit = /hour|hr/.test(unitWord) || max < 1000 ? "hour" : "year";
   return { min, max, unit };
 }

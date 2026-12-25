@@ -32,6 +32,15 @@ describe("a company's confirmation mail settles a send the page never confirmed 
     expect(readdirSync(join(state, "inbox", "answers")).length).toBe(1);
   });
 
+  it("review 2026-12-25 (3rd): 'finish your application' and 'account created' mails confirm nothing", () => {
+    const state = mkdtempSync(join(tmpdir(), "ds-mc-"));
+    mkdirSync(join(state, "autolog"));
+    writeFileSync(join(state, "autolog", "a.json"), JSON.stringify({ at: "2026-12-24T21:19:00Z", job: "careerplug:1", text: "Submit pressed, no confirmation seen: the tab was left open for you" }));
+    const unfinished = mail("notifications@careerplug.com", "Finish your application at Stealth Solutions, Inc.", "Thank you for your interest in Stealth Solutions, Inc. Your application is not complete yet.");
+    const account = mail("notifications@careerplug.com", "Welcome to Stealth Solutions, Inc. careers", "Thank you for your interest. Your candidate account was created.");
+    expect(confirmByMail(state, [unfinished, account], waiting)).toEqual([]);
+  });
+
   it("a mail from before the press, or about her other application at that company, confirms nothing", () => {
     const state = mkdtempSync(join(tmpdir(), "ds-mc-"));
     mkdirSync(join(state, "autolog"));
