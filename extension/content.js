@@ -652,8 +652,9 @@
     const drop = document.querySelector(WD("file-upload-drop-zone"));
     if (drop && visible(drop)) return true;
     if ([...document.querySelectorAll("input[type=password]")].some(visible)) return false;
-    const next = document.querySelector(WD("bottom-navigation-next-button"));
-    if (next && visible(next)) return true;
+    // Workday's own Next button, by either of its names
+    const next = [...document.querySelectorAll(`${WD("bottom-navigation-next-button")}, ${WD("pageFooterNextButton")}`)].find(visible);
+    if (next) return true;
     const cur = document.querySelector(WD("progressBarActiveStep"));
     return !!cur && !!cur.previousElementSibling;
   }
@@ -1115,7 +1116,7 @@
     const choice = (f) => f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox;
     // Positive only: whatever stands in a box at Submit was put there by this code or by her. A value of the page's
     // own (a remembered phone, a row filled from the resume, a default) in a box with no answer of hers is not sent.
-    const alien = fs.filter((f) => !isEmpty(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) || f.type === "checkbox" ? true : !foreignSection(f) && !inHistory(f)) && !known(f));
+    const alien = fs.filter((f) => !isEmpty(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) || f.type === "checkbox" ? !inHistory(f) : !foreignSection(f) && !inHistory(f)) && !known(f));
     // (a history row the site filled from her resume is her own data and is left as it is)
     return [...new Set([...alien, ...unfit.filter((f) => !f.required || known(f))])];
   }
