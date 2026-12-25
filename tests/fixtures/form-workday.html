@@ -9,7 +9,8 @@
      error, &late=1 gives the password-rule error 6 seconds late, &unverified=1 answers a sign-in with "not been verified".
      A sign-in with the password Shared!Pass9 goes in. &study=1 adds an optional "Field of Study" search prompt whose
      options do not hold her answer. &exp=1 adds two Work Experience rows (the first filled from the resume, the second
-     empty) and an Education row to the questions page. -->
+     empty, the first with "I currently work here" ticked) and an Education row with a Degree chosen to the questions
+     page. &oldbtn=1 draws the resume page with the older pageFooterNextButton and no drop-zone mark. -->
 <html><head><meta charset="utf-8"><title>Workday test</title>
 <style>body{font:14px sans-serif} button{margin:4px} li[role=option]{padding:2px} .err{color:#b00}</style></head>
 <body>
@@ -54,8 +55,8 @@ function render() {
   }
   if (page === "resume") {
     app.innerHTML = `<div ${A("applyFlowPage")}>${progress(0)}<h3>Autofill with Resume</h3><div>Upload either DOC, DOCX, HTML, PDF, or TXT file types (5MB max)</div>
-      <div ${A("file-upload-drop-zone")}><input type="file" ${A("file-upload-input-ref")} style="position:absolute;width:1px;height:1px;opacity:0"><button ${A("select-files")}>Select file</button></div><div id="up"></div>
-      <div><button ${A("bottom-navigation-next-button")}>Continue</button></div></div>`;
+      <div ${/oldbtn=1/.test(location.search) ? "" : A("file-upload-drop-zone")}><input type="file" ${A("file-upload-input-ref")} style="position:absolute;width:1px;height:1px;opacity:0"><button ${A("select-files")}>Select file</button></div><div id="up"></div>
+      <div><button ${A(/oldbtn=1/.test(location.search) ? "pageFooterNextButton" : "bottom-navigation-next-button")}>Continue</button></div></div>`;
     document.querySelector("input[type=file]").addEventListener("change", () => setTimeout(() => { document.getElementById("up").textContent = "Successfully Uploaded!"; window.__wd.resume = document.querySelector("input[type=file]").files[0]?.name; }, 600));
     return;
   }
@@ -83,8 +84,10 @@ function render() {
       ${/exp=1/.test(location.search) ? [1, 2].map((n) => `<div role="group" aria-labelledby="we${n}" ${A("workExperience-" + n)}><h4 id="we${n}">Work Experience ${n}</h4>
         <label>Job Title<input type="text" ${A("jobTitle")} id="we${n}-title" value="${n === 1 ? "QA Analyst" : ""}"></label>
         <label>Company<input type="text" ${A("company")} id="we${n}-company" value="${n === 1 ? "Oldco LLC" : ""}"></label>
-        <label>Location<input type="text" ${A("location")} id="we${n}-location" value="${n === 1 ? "Durham, NC" : ""}"></label></div>`).join("")
-        + `<div role="group" ${A("education-1")}><h4>Education 1</h4><label>School or University<input type="text" ${A("school")} id="ed1-school"></label><label>Field of Study<input type="text" id="ed1-field"></label></div>` : ""}
+        <label>Location<input type="text" ${A("location")} id="we${n}-location" value="${n === 1 ? "Durham, NC" : ""}"></label>
+        <label><input type="checkbox" ${A("currentlyWorkHere")} id="we${n}-current" ${n === 1 ? "checked" : ""}> I currently work here</label></div>`).join("")
+        + `<div role="group" ${A("education-1")}><h4>Education 1</h4><label>School or University<input type="text" ${A("school")} id="ed1-school"></label><label>Field of Study<input type="text" id="ed1-field"></label>
+        <label>Degree<select id="ed1-degree" required><option value="">Select One</option><option selected>Bachelor's Degree</option><option>Master's Degree</option></select></label></div>` : ""}
       <div id="errs"></div>
       <div><button ${A("bottom-navigation-next-button")}>Save and Continue</button></div></div>`;
     return;
@@ -160,7 +163,7 @@ document.addEventListener("click", (ev) => {
   }
   // Back: the earlier page is drawn again (new controls)
   if (t.closest("[data-automation-id=pageFooterBackButton]")) { page = { review: "questions", questions: "info" }[page] || page; render(); return; }
-  const nb = t.closest("[data-automation-id=bottom-navigation-next-button]");
+  const nb = t.closest("[data-automation-id=bottom-navigation-next-button], [data-automation-id=pageFooterNextButton]");
   if (nb) {
     const errs = document.getElementById("errs");
     const missing = [...document.querySelectorAll("[aria-required=true]")].filter((x) => (x.tagName === "INPUT" && x.type !== "radio" && !x.value && !x.matches("[data-uxi-widget-type=selectinput]")) || (x.matches("[data-uxi-widget-type=selectinput]") && !x.closest("[data-automation-id=multiSelectContainer]").querySelector("[data-automation-id=selectedItemList] li")) || (x.tagName === "DIV" && !x.querySelector("input:checked")));

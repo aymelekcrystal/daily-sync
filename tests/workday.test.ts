@@ -302,6 +302,11 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     const r2 = await acct("&unverified=1", r1.store);
     expect(r2.wd.presses).toBe(0);
   }, 180000);
+  it("a sign-in whose first page has the older pageFooterNextButton is recognised", async () => {
+    const r = await acct("&oldbtn=1", {}, { wait: SENT });
+    expect(r.store["acct:acme.myworkdayjobs.com"]).toBeTruthy();
+    expect(r.store["acct-try:acme.myworkdayjobs.com"]).toBe("");
+  }, 120000);
   it("a tagged link that lands on another company's Workday opens nothing there", async () => {
     const r = await acct("", {}, { job: 0, at: "https://wd1.myworkdaysite.com/recruiting/delta/External/job/QA_JR1" });
     expect(r.wd.presses).toBe(0);
