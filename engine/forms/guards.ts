@@ -17,6 +17,9 @@ const AUTOMATION = [
   /\bare you (a )?(real )?(human|person)\b(?! of\b)/,
   // seen on waiting forms 2026-12-24: "Are you applying via an automated script or spoofing?", "To confirm you are a human applicant, select..."
   /\b(automated scripts?|spoofing)\b/,
+  // declarations that she did not use automation or AI ("I did not use any auto-fill extension", "my own original work")
+  /\b(did not|didn t|do not|will not|agree not to|not to|without( the)?( use of)?) (use|using|used|rely on)?\b.*\b(automation|automated|auto ?fill\w*|extensions?|bots?|generative ai|gen ai|ai tools?|ai|chat ?gpt|llms?)\b/,
+  /\b(my|our|their) own (original )?work\b|\boriginal work\b|\bnot (written|generated|produced|created) (by|with|using)\b/,
   /\b(confirm|prove|verify) (that )?you are (a )?(real )?(human|person)\b/,
 ];
 
@@ -32,7 +35,7 @@ export function asksAboutAutomation(label: string): boolean {
 }
 
 // a picture code (CAPTCHA) is new on every page: one saved from a Zoho form would be typed into the next (2026-12-24)
-const NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition|https?|\blinks?\b|\bstart\b|\bavailab\w*|notice period|\b(with|for|at|by|join) us\b|\bour (company|team|organization)\b|\b(applied|worked|been employed|interviewed) (for|at|with|by|here)\b|\bbefore\b/i;
+const NEVER = /password|captcha|(verification|security|confirmation) code|characters (shown|you see|in the (image|picture))|social security|\bssn\b|date of birth|\bdob\b|driver'?s? licen[cs]e|licen[cs]e number|passport|\bdate\b|salary|compensation|\bpay\b|hourly rate|\brate\b|website|portfolio|github|linkedin|\burl\b|why (do you|are you|us|this|join)|cover letter|tell us about|how did you (hear|find|learn)|where did you (hear|find|see)|referr|link to (this )?(job|posting|position)|(job|posting) (link|url)|requisition|https?|\blinks?\b|\bstart\b|\bavailab\w*|notice period|\b(with|for|at|by|join) us\b|\bour (company|team|organization)\b|\b(applied|worked|been employed|interviewed) (for|at|with|by|here)\b|\bbefore\b|\bwhich (location|position|role|office|team|job)\b|\b(location|position|role|office) (are you|you are) applying\b|\boffice (do you )?prefer|\bprefer\w* (office|location)\b|\brecruiter\b/i;
 
 export function neverLearn(label: string): boolean {
   return NEVER.test(label) || asksAboutAutomation(label);

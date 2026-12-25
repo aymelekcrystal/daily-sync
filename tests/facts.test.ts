@@ -216,3 +216,53 @@ describe("fact-sheet questions are never learned (2026-12-25)", () => {
     expect(isFactTopic("Which shift do you prefer?", c)).toBe(false);
   });
 });
+
+describe("fourth review of 2026-12-25", () => {
+  const yn = { options: ["Yes", "No"] };
+  const t = (label: string, extra: Partial<Question> = {}) => q(label, { type: "text", options: undefined, ...extra });
+  const at = (location: string) => ({ ...ctx(), job: { ...job, location } });
+  it("work authorization for the posting's country, negations, temporary status", () => {
+    expect(val(answerFor(q("Are you legally authorized to work in the country where this position is located?", yn), at("Hanover, Germany")))).toBe("No");
+    expect(val(answerFor(q("Are you legally authorized to work in the country where this position is located?", yn), at("Raleigh, NC")))).toBe("Yes");
+    expect(answerFor(q("Are you legally authorized to work in the country where this position is located?", yn), at("")).kind).toBe("ask");
+    expect(val(answerFor(q("Are you legally authorized to work in Poland?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(q("Please confirm you do not require visa sponsorship", yn), ctx()))).toBe("Yes");
+    expect(val(answerFor(q("Is there any reason you would not be authorized to work in the US?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(q("Does your work authorization have an expiration date?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(q("Are you under 18 years of age?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(t("Country of Citizenship"), ctx()))).toBe("United States");
+  });
+  it("declarations about automation and AI go to her", () => {
+    for (const l of ["I confirm that I did not use any automation or auto-fill extension to complete this application", "I agree not to use generative AI during the interview process", "I certify this is my own original work"])
+      expect(answerFor(q(l, { type: "checkbox", options: undefined }), ctx()).kind).toBe("manual");
+  });
+  it("pay: current salary is not the desired one, yearly question, a range in the question", () => {
+    const c0 = { ...ctx(), answers: { ...cfg.answers, facts: undefined } };
+    expect(answerFor(t("Most recent salary"), c0).kind).toBe("ask");
+    expect(answerFor(t("Last Drawn Salary"), c0).kind).toBe("ask");
+    expect(val(answerFor(t("What are your yearly salary expectations?"), { ...ctx(), job: { ...job, salary: "$55 - $70 / hour" } }))).toBe("$95,000 - $115,000");
+    expect(val(answerFor(q("The range for this role is $90k-$110k. Does this range align with your compensation expectations?", yn), ctx()))).toBe("Yes");
+  });
+  it("QA questions that contain an EEO or contact word", () => {
+    for (const l of ["How do you test for race conditions?", "Mobile testing experience", "Best time for a phone screen"]) expect(answerFor(t(l, { type: "textarea" }), ctx()).kind).not.toBe("value");
+    // the accessibility fact answers it (sample: false), never the EEO disability rule
+    const acc = answerFor(q("Do you have experience testing accessibility for users with disabilities?", yn), ctx());
+    expect(acc.kind === "value" && acc.source).toBe("facts");
+    for (const l of ["Have you built citizen-facing government applications?", "Have you tested payroll or compensation systems?", "Have you worked on gender-inclusive product design?"])
+      expect(answerFor(q(l, yn), ctx()).kind).not.toBe("value");
+  });
+  it("places, education, background check and agreements", () => {
+    expect(val(answerFor(q("Relocation is not offered. Do you currently live in the Denver area?", yn), ctx()))).toBe("No");
+    expect(val(answerFor(t("Address (including apartment or unit if any)"), ctx()))).toBe(cfg.profile.person.street);
+    expect(answerFor(t("Date you can complete a background check"), ctx()).kind).not.toBe("value");
+    expect(answerFor(t("If you select Yes, please tell us more about the non-compete."), ctx()).kind).not.toBe("value");
+    expect(answerFor(q("Do you have experience with healthcare interoperability standards such as HL7 or FHIR?", yn), ctx()).kind).not.toBe("value");
+    expect(answerFor(q("Discipline", { options: ["Business Computer Engineering", "Biology"] }), ctx()).kind).not.toBe("value");
+  });
+  it("never learns position, office or recruiter answers", async () => {
+    const { neverLearn } = await import("../engine/forms/guards.js");
+    expect(neverLearn("Which location are you applying for?")).toBe(true);
+    expect(neverLearn("Who is your recruiter?")).toBe(true);
+    expect(neverLearn("Which office do you prefer?")).toBe(true);
+  });
+});
