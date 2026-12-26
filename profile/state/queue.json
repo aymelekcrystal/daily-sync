@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:24:30.606Z",
+ "updated": "2026-12-26T02:27:21.038Z",
  "autoOn": false,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -3343,21 +3343,6 @@
    "chrome": true,
    "manual": "the site shows a bot check",
    "go": "https://jobs.smartrecruiters.com/oneclick-ui/company/Cricut/publication/2b59d8c1-4f6f-4c86-8937-db0ea03c7aed?dcr_ci=Cricut#ds=smartrecruiters%3Acricut%3A744000167018530",
-   "items": []
-  },
-  {
-   "id": "phenom:278028",
-   "state": "posted",
-   "company": "Duke Health",
-   "title": "Application Analyst - QA Analyst II",
-   "url": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II",
-   "salary": "",
-   "resume": "profile/state/pdf/phenom_278028/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "full": false,
-   "chrome": false,
-   "manual": "this site needs an account first",
-   "go": "https://careers.dukehealth.org/us/en/job/278028/Application-Analyst-QA-Analyst-II#ds=phenom%3A278028",
    "items": []
   },
   {
@@ -12957,131 +12942,6 @@
    ]
   },
   {
-   "id": "greenhouse:clinicalarchitecture:5321504007",
-   "state": "posted",
-   "company": "Clinical Architecture",
-   "title": "Software Test Lead",
-   "url": "https://job-boards.greenhouse.io/clinicalarchitecture/jobs/5321504007",
-   "salary": "",
-   "resume": "profile/state/pdf/greenhouse_clinicalarchitecture_5321504007/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "full": false,
-   "chrome": false,
-   "go": "https://job-boards.greenhouse.io/clinicalarchitecture/jobs/5321504007#ds=greenhouse%3Aclinicalarchitecture%3A5321504007",
-   "items": [
-    {
-     "n": 1,
-     "label": "First Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last Name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email",
-     "type": "text",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Country",
-     "type": "select",
-     "required": true,
-     "answer": "United States +1"
-    },
-    {
-     "n": 5,
-     "label": "Phone",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 6,
-     "label": "Resume/CV",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 7,
-     "label": "Are you local to the Indianapolis, IN area?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 8,
-     "label": "If you answered \"No\" above, are you willing to relocate?",
-     "type": "select",
-     "required": false
-    },
-    {
-     "n": 9,
-     "label": "Are you willing to work from our Carmel, IN office if required?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 10,
-     "label": "Please share your compensation requirements with us",
-     "type": "text",
-     "required": true,
-     "answer": "$95,000 - $115,000"
-    },
-    {
-     "n": 11,
-     "label": "Are you legally authorized to work in the United States?",
-     "type": "select",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 12,
-     "label": "Will you now or in the future require sponsorship to work within the United States (e.g., H-1B)? To help clarify, sponsorship may be needed in situations such as: you are currently working under temporary authorization (e.g., student or training-based work authorization), your current work authorization has an expiration date, you would need an employer to sponsor a visa now or at a later time to continue working in the U.S.",
-     "type": "select",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 13,
-     "label": "Do you have at least 5 years of working experience testing applications for usability, functionality, and performance?",
-     "type": "textarea",
-     "required": true,
-     "answer": "Yes. I have worked in software testing since May 2019, which is more than 7 years, across manual and automated work. At Pendo and Affirm I wrote and ran detailed functional, regression, and cross-browser test cases, and at Teladoc I still own QA from requirements through reporting. For performance, I built JMeter scenarios at Pendo to check application response under different user loads, and I have used JMeter at Teladoc for workflows and APIs. I also verify usability and functional behavior against user stories and specifications, and I check backend data with Oracle SQL, which matches what Clinical Architecture asks for in this role.",
-     "drafted": true
-    },
-    {
-     "n": 14,
-     "label": "Gender",
-     "type": "select",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 15,
-     "label": "Are you Hispanic/Latino?",
-     "type": "select",
-     "required": false,
-     "answer": "No"
-    },
-    {
-     "n": 16,
-     "label": "Veteran Status",
-     "type": "select",
-     "required": false,
-     "answer": "I am not a protected veteran"
-    }
-   ]
-  },
-  {
    "id": "ukg:recruiting2.ultipro.com|ARU1000ARUP|62cc791d-612e-42e6-909f-0de27efe2038:c38d3105-d53a-4076-8106-bdbb1a6c3f1b",
    "state": "posted",
    "company": "Aru1000Arup",
@@ -14118,135 +13978,6 @@
      "label": "Answer yes to attest that the answers to the above questions are factual and truthful.",
      "type": "select",
      "required": true
-    }
-   ]
-  },
-  {
-   "id": "greenhouse:equilend:5310814007",
-   "state": "posted",
-   "company": "Equilend",
-   "title": "Senior Quality Engineer",
-   "url": "https://equilend.com/careers/current-vacancies/senior-quality-engineer-5310814007?gh_jid=5310814007",
-   "salary": "$100,000 – $110,000",
-   "resume": "profile/state/pdf/greenhouse_equilend_5310814007/Crystal_Aymelek_Resume.pdf",
-   "cover": "profile/state/pdf/greenhouse_equilend_5310814007/Crystal_Aymelek_Equilend_Cover_Letter.pdf",
-   "auto": false,
-   "full": false,
-   "chrome": false,
-   "go": "https://equilend.com/careers/current-vacancies/senior-quality-engineer-5310814007?gh_jid=5310814007#ds=greenhouse%3Aequilend%3A5310814007",
-   "items": [
-    {
-     "n": 1,
-     "label": "First name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal"
-    },
-    {
-     "n": 2,
-     "label": "Last name",
-     "type": "text",
-     "required": true,
-     "answer": "Aymelek"
-    },
-    {
-     "n": 3,
-     "label": "Email address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 4,
-     "label": "Phone number",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 5,
-     "label": "CV / Resume (PDF, Doc, DocX)",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 6,
-     "label": "Or paste your CV / resume",
-     "type": "textarea",
-     "required": false
-    },
-    {
-     "n": 7,
-     "label": "Cover letter (optional)",
-     "type": "file",
-     "required": true,
-     "answer": "cover letter written for this job (PDF in the thread): The Senior Quality Engineer (SDET) role at Equilend stands out because it is automation-first and tied to a platform that financial institutions depend on to tr...",
-     "drafted": true
-    },
-    {
-     "n": 8,
-     "label": "Do you have experience using AI in the entire Software testing lifecycle from test case creation, automation to triaging.",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 9,
-     "label": "What is your experience level with Selenium, Playwright or similar automation tools?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 10,
-     "label": "What is your current location?",
-     "type": "text",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 11,
-     "label": "Which town or city are your currently based in?",
-     "type": "text",
-     "required": true,
-     "answer": "Raleigh"
-    },
-    {
-     "n": 12,
-     "label": "We have a hybrid work policy of 100 remote days per annum. Are you able to work in our New York office each week?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 13,
-     "label": "Please share you future base compensation expectations",
-     "type": "text",
-     "required": true,
-     "answer": "$105,000"
-    },
-    {
-     "n": 14,
-     "label": "Are you legally authorized or have a valid work permit, to be employed in the country for which you are applying?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 15,
-     "label": "Do you now, or will you in the future, require sponsorship for employment visa status in the country for which you are applying?",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 16,
-     "label": "I confirm that all information provided in my resume, including job titles, employment dates, and qualifications, is accurate and truthful. I understand that this information will be subject to verification during the onboarding background check process and that any discrepancies may affect my employment.",
-     "type": "select",
-     "required": true
-    },
-    {
-     "n": 17,
-     "label": "Your email address",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
     }
    ]
   },
@@ -16080,21 +15811,6 @@
      "answer": "No"
     }
    ]
-  },
-  {
-   "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:3651",
-   "state": "posted",
-   "company": "Verisk",
-   "title": "SDET II (Typescript and Playwright)",
-   "url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/3651",
-   "salary": "",
-   "resume": "profile/state/pdf/oracle_fa-ewmy-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_3651/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
-   "full": false,
-   "chrome": true,
-   "manual": "this site needs an account first",
-   "go": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/3651#ds=oracle%3Afa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com%7CCX_1%3A3651",
-   "items": []
   },
   {
    "id": "ashby:centerfield:4b10b054-b8ab-463f-8250-81393dfeb128",
