@@ -1,6 +1,6 @@
 {
  "id": "avature:79234",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "avature:79234",
   "ats": "avature",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:27.267Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -34,5 +39,38 @@
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/avature_79234/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T11",
+   "T1",
+   "T5",
+   "T4",
+   "T2",
+   "T3",
+   "A2",
+   "A1",
+   "A3",
+   "A4",
+   "P6",
+   "P8",
+   "P7",
+   "P1",
+   "F3",
+   "F5",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "Real time visualization tools using data from IT systems and shop floor control",
+    "Interface with multiple fulfillment sites to manage solution delivery without impacting production"
+   ]
+  }
  }
 }

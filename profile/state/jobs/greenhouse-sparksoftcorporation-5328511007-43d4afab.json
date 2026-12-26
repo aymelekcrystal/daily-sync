@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:sparksoftcorporation:5328511007",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:sparksoftcorporation:5328511007",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:26.494Z",
+   "note": "fixed resume, 1 model call, covers 92%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "SDET role; Public Trust and citizenship are fine, 5 years required",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_sparksoftcorporation_5328511007/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T2",
+   "T4",
+   "T5",
+   "T7",
+   "T6",
+   "A1",
+   "A2",
+   "A5",
+   "A3",
+   "A6",
+   "P3",
+   "P6",
+   "P1",
+   "P2",
+   "P7",
+   "F5",
+   "F3",
+   "F1"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "identify and document software and system hazards, review systems for adherence to safety standards, and confirm design mitigations"
+   ]
+  }
  }
 }

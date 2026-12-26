@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4449",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4449",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:54.790Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "SDET with Python, pytest and Jenkins; the Linux items are knowledge, not required hands-on experience.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_fa-extu-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_4449/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N6",
+   "T4",
+   "T1",
+   "T12",
+   "T3",
+   "A1",
+   "A4",
+   "A3",
+   "A7",
+   "A2",
+   "P1",
+   "P8",
+   "P9",
+   "P2",
+   "F5",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "safe deployment and rollback strategies",
+    "Linux fundamentals, Bash and scripting, performance tuning"
+   ]
+  }
  }
 }

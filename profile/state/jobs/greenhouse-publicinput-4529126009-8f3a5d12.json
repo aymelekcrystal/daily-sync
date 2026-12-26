@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:publicinput:4529126009",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:publicinput:4529126009",
   "ats": "greenhouse",
@@ -24,6 +24,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:23.154Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -31,5 +36,36 @@
   "why": "Software QA automation role in Raleigh using Playwright and Selenium.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_publicinput_4529126009/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N5",
+   "T1",
+   "T4",
+   "T5",
+   "T7",
+   "A6",
+   "A5",
+   "A3",
+   "A7",
+   "P1",
+   "P2",
+   "P10",
+   "P7",
+   "P11",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }

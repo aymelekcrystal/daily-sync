@@ -1,6 +1,6 @@
 {
  "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:93179",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:93179",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:27.905Z",
+   "note": "fixed resume, 1 model call, covers 86%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Principal QA automation with API/UI, AI tooling and CI/CD; 7+ years",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_edmn_fa_us2_oraclecloud_com_CX_xx_93179/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N4",
+   "N6",
+   "N7",
+   "T1",
+   "T5",
+   "T3",
+   "A4",
+   "A5",
+   "A3",
+   "A7",
+   "P8",
+   "P7",
+   "P9",
+   "P10",
+   "P1",
+   "F1",
+   "F5",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "build and extend reusable AI agents, skills and tool integrations",
+    "event driven architecture and message queue testing"
+   ]
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:mindgrub:8232231003",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:mindgrub:8232231003",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:25.472Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,37 @@
   "why": "Remote manual web and mobile QA, US citizen, Eastern hours.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_mindgrub_8232231003/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N5",
+   "T7",
+   "T6",
+   "T12",
+   "T1",
+   "A6",
+   "A7",
+   "A3",
+   "A2",
+   "P2",
+   "P11",
+   "P10",
+   "P1",
+   "P7",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Recommend product improvements and usability enhancements"
+   ]
+  }
  }
 }

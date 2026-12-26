@@ -1,6 +1,6 @@
 {
  "id": "paylocity:9900928c-281f-44fc-acbb-7eefed2c4e24:4754772",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:9900928c-281f-44fc-acbb-7eefed2c4e24:4754772",
   "ats": "paylocity",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:55.076Z",
+   "note": "fixed resume, 1 model call, covers 75%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Software QA automation and API testing, 5+ years required.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_9900928c-281f-44fc-acbb-7eefed2c4e24_4754772/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N6",
+   "N7",
+   "T1",
+   "T3",
+   "T4",
+   "T10",
+   "A2",
+   "A4",
+   "A3",
+   "A6",
+   "A8",
+   "P2",
+   "P1",
+   "P9",
+   "P10",
+   "P7",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "coverage": {
+   "pct": 75,
+   "missing": [
+    "compliance testing coverage against HIPAA, NIST and healthcare regulatory standards",
+    "partner with engineers on requirements review and unit and integration test coverage",
+    "test coverage for document management and OCR integrated workflows"
+   ]
+  }
  }
 }

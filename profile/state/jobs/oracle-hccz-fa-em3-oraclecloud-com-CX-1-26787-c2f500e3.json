@@ -1,6 +1,6 @@
 {
  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26787",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26787",
   "ats": "oracle",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:23:02.317Z",
+   "note": "fixed resume, 1 model call, covers 80%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "UI/API automation QE with Playwright, REST Assured and SQL; US hybrid.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_hccz_fa_em3_oraclecloud_com_CX_1_26787/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "N1",
+   "N2",
+   "N3",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A5",
+   "P8",
+   "P7",
+   "P6",
+   "P1",
+   "F3",
+   "F4",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 80,
+   "missing": [
+    "maintain test environments that mirror production",
+    "support and analyze production incidents using logs, monitoring tools, API traces and database queries",
+    "work with offshore or distributed teams"
+   ]
+  }
  }
 }
