@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { JobStore } from "../engine/core/store.js";
 import { AUTO_NOTE, autoOk, chromeOk, writeQueue } from "../engine/steps/queue.js";
 import { loadConfig } from "../engine/core/config.js";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { root } from "./helpers.js";
 
 const job = { id: "greenhouse:acme:1", ats: "greenhouse", board: "acme", title: "QA Engineer", company: "Acme", location: "Remote", url: "https://boards.greenhouse.io/acme/jobs/1", posted: "2026-12-08T00:00:00Z", first_seen: "", salary: "", kind: "ok", why: "", ai: false, via: "direct", direct_link: false, stale: false };
@@ -112,6 +112,14 @@ describe("automatic sending: switch and trial cap in queue.json", () => {
     store.save(first);
     writeQueue(cfg, store);
     expect(read().jobs.filter((j: { auto: boolean }) => j.auto)).toHaveLength(2);
+    // held: no job is offered for a send by itself, whatever switch or round asks (review 8)
+    expect(read().jobs.some((j: { full: boolean }) => j.full)).toBe(true);
+    mkdirSync(join(tmp, "profile/state"), { recursive: true });
+    writeFileSync(join(tmp, "profile/state/hold.json"), JSON.stringify({ hold: true }));
+    writeQueue(cfg, store);
+    expect(read().held).toBe(true);
+    expect(read().autoOn).toBe(false);
+    expect(read().jobs.filter((j: { auto: boolean; full: boolean; chrome: boolean }) => j.auto || j.full || j.chrome)).toHaveLength(0);
   });
 });
 

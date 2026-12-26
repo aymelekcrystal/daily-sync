@@ -6,6 +6,7 @@
  *     to a second application: a job found in "submitting" later is "unsure" and is never retried.
  *   - Done only with a confirmation page; otherwise "unsure" and she is told.
  */
+import { existsSync } from "node:fs";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { join } from "node:path";
 import { pressedOrSent } from "./mailconfirm.js";
@@ -92,6 +93,8 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
     out.unsure++;
     await tell(d, rec, ":warning: I am not sure this application went through (the run stopped while sending). Please check your email or the site; I will not send it again.");
   }
+  // held (profile/state/hold.json): nothing is sent from here either, her own approval waits until the hold is lifted
+  if (existsSync(join(cfg.profileDir, "state", "hold.json"))) return out;
   // never a second press where her browser already pressed (its press notes are in the state files)
   const pressedBefore = pressedOrSent(join(cfg.profileDir, "state"));
   // (it ends as "maybe sent", with no Düzelt offered: a card saying "not sent yet, press Submit" invited a second send)

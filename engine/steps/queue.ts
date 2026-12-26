@@ -95,6 +95,8 @@ export function writeQueue(cfg: Config, store: JobStore): number {
       try { const m = JSON.parse(readFileSync(join(d, f), "utf8")) as { job?: string; sent?: boolean }; if (m.sent && m.job) pressed.add(m.job); } catch { /* not ours */ }
     }
   }
+  // held: nothing is offered for a send by itself, whatever switch or round asks for it
+  const held = existsSync(join(cfg.profileDir, "state", "hold.json"));
   const jobs = store.inState("posted", "approved", "manual").sort(order).map((r) => ({
     id: r.id,
     state: r.state,
@@ -107,11 +109,11 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     // the extension may send this one by itself (only when she switched that on): the form is complete without any
     // drafted text, nothing is left for her, and the resume passed its checks
     pressed: pressed.has(r.id) || undefined,
-    auto: !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
+    auto: !held && !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
     // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
-    full: !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
+    full: !held && !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
     // left to her only because the cloud could not get in: her Chrome may send it when every required box is filled
-    chrome: !pressed.has(r.id) && chromeOk(r, p.limits.autoMaxProblems),
+    chrome: !held && !pressed.has(r.id) && chromeOk(r, p.limits.autoMaxProblems),
     // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
     manual: r.form?.manual,
     go: fixUrl(r.form?.url ?? r.job.url, r.id),
@@ -137,7 +139,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     ...Object.fromEntries(Object.entries(cfg.answers.learned ?? {}).filter(([k]) => !neverLearn(k))),
   };
   const out = join(cfg.profileDir, "state", "queue.json");
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");
+  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !held, held, resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");
   return jobs.length;
 }
 

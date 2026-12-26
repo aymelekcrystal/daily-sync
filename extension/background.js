@@ -302,7 +302,7 @@ async function autoTickNow() {
   // either, so that sending can be held off (autoOn false) and still be tried in small steps
   // while a round is named in sweep.json only that round sends: its ids, limit and probe would otherwise be undone by
   // the standing sender one tick later
-  const standing = (!!auto || !!q.autoOn) && !sid;
+  const standing = (!!auto || !!q.autoOn) && !sid && !q.held;   // held (profile/state/hold.json): nothing is sent, her own switch included
   if (!standing && !sid) return;
   for (const k of Object.keys(autoTried)) if (Date.now() - autoTried[k] > AUTO_RETRY_MS) delete autoTried[k];
   let { sweep = { id: "", done: {} } } = await chrome.storage.local.get("sweep");
@@ -313,7 +313,7 @@ async function autoTickNow() {
     if (!job.go || job.pressed) continue; // pressed: the records show a press for it, here or in another Chrome
     const inSweep = !!sid && !sweep.done[job.id] && (!sw.ids || sw.ids.includes(job.id));
     if (!(standing && job.auto && !autoTried[job.id]) && !inSweep) continue;
-    const send = !(inSweep && sw.probe) && (!!job.auto || !!job.full || !!job.chrome); // chrome: left to her only because the cloud could not get in
+    const send = !q.held && !(inSweep && sw.probe) && (!!job.auto || !!job.full || !!job.chrome); // chrome: left to her only because the cloud could not get in
     if (inSweep && send && sw.limit && (sweep.sends || 0) >= sw.limit) continue; // this step's share is used up
     const host = hostOf(job.go);
     if (busy.has(host)) continue;
