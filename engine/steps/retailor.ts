@@ -12,7 +12,7 @@ import type { JobStore } from "../core/store.js";
 import { RateLimited, type Llm } from "../llm/llm.js";
 import type { Slack } from "../slack/client.js";
 import { reviewBlocks } from "../slack/review.js";
-import { poolTailor } from "../tailor/pool.js";
+import { POOL_RULES, poolTailor } from "../tailor/pool.js";
 import { reviewJob } from "./review.js";
 import { headerFor, loadTailorAssets, pdfPathFor, type TailorAssets } from "./tailor.js";
 
@@ -28,7 +28,10 @@ export interface RetailorResult {
  * (code order and the fixed summary): they get the model's pick and summary, and the new PDF reaches Slack once.
  */
 export function needsRetailor(store: JobStore, withModel = true) {
-  return store.inState("posted").filter((r) => r.tailor && (r.tailor.mode !== "pool" || (withModel && r.tailor.noModel)) && r.description.trim());
+  // also a pool resume built under older rules (a posting's tool or number as her headline, a summary today's gate
+  // refuses), and also the ones she sends herself ("manual") or has approved: that PDF is what gets attached
+  const waiting = [...store.inState("posted"), ...store.inState("manual"), ...store.inState("approved")];
+  return waiting.filter((r) => r.tailor && (r.tailor.mode !== "pool" || (withModel && r.tailor.noModel) || (r.tailor.rules ?? 1) < POOL_RULES) && r.description.trim());
 }
 
 export async function retailorStep(
@@ -59,8 +62,8 @@ export async function retailorStep(
       const path = rec.tailor?.pdfPath ? join(cfg.root, rec.tailor.pdfPath) : pdfPathFor(cfg.profileDir, rec.id, cfg.profile.pdf.fileStem);
       mkdirSync(join(path, ".."), { recursive: true });
       writeFileSync(path, r.pdf);
-      rec.tailor = { pdfPath: path.slice(cfg.root.length + 1), fastPath: false, checksPassed: r.problems.length === 0, problems: r.problems, mode: "pool", ...(opts.noModel ? { noModel: true } : {}), picks: r.picks, coverage: r.coverage };
-      rec.history.push({ state: "posted", at: new Date().toISOString(), note: `resume rebuilt from her fixed resume${r.coverage ? `, covers ${r.coverage.pct}%` : ""}` });
+      rec.tailor = { pdfPath: path.slice(cfg.root.length + 1), fastPath: false, checksPassed: r.problems.length === 0, problems: r.problems, mode: "pool", rules: POOL_RULES, ...(opts.noModel ? { noModel: true } : {}), picks: r.picks, coverage: r.coverage };
+      rec.history.push({ state: rec.state, at: new Date().toISOString(), note: `resume rebuilt from her fixed resume${r.coverage ? `, covers ${r.coverage.pct}%` : ""}` });
       store.save(rec);
       if (slack && rec.slack && !rec.slack.removed) {
         const rj = reviewJob(rec);

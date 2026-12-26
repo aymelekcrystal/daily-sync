@@ -33,12 +33,22 @@ export function confirmedBy(m: Pick<Mail, "from" | "subject" | "text">, pressed:
   // a title the mail names decides, whichever of her records at that company carries it; the longest one counts
   // ("QA Tester" is also inside "Associate QA Tester")
   const named = plus(all).filter((w) => plain(w.title).trim() && text.includes(plain(w.title))).sort((a, b) => b.title.length - a.title.length);
+  // the mail names a longer role than the record's ("Senior QA Engineer" for the record "QA Engineer", whose sister
+  // record is stored as "Sr. QA Engineer" or "Senior QA Engineer (Remote)" and so is not found): another application
+  const LEVEL = /\b(senior|sr|junior|jr|lead|staff|associate|principal|manual|automation|mid|entry|chief|head|assistant|intern)\s*$/;
+  const MORE = /^\s*(i{1,3}|iv|[1-4]|lead|manager|architect|intern)\b/;
   if (named.length) {
+    const t = plain(named[0]!.title);
+    const bare = (() => { for (let i = text.indexOf(t); i >= 0; i = text.indexOf(t, i + 1)) if (!LEVEL.test(text.slice(0, i).trimEnd() + " ".repeat(0)) && !MORE.test(text.slice(i + t.length))) return true; return false; })();
+    if (!bare) return null;
     if (named[1] && named[1].title.length === named[0]!.title.length && named[1].title !== named[0]!.title) return null;
     const top = named.filter((w) => w.title === named[0]!.title);
     const hit = top.filter((w) => same.some((x) => x.id === w.id));
     return top.length === 1 && hit.length === 1 ? hit[0]!.id : null;
   }
+  // the mail names a role and it is none of her records' (one she applied to by hand): not this application's receipt
+  const role = /\bappl(?:ying|ied|ication)\s+(?:to|for)\s+(?:the|our|a|an)?\s*([^.!?\n]{3,80}?)\s+(?:position|role|opening|job|vacancy)\b/i.exec(`${m.subject}. ${m.text.slice(0, 2000)}`)?.[1];
+  if (role && plain(role).trim().split(" ").length <= 8 && !same.some((w) => plain(role).includes(plain(w.title)))) return null;
   // no title in the mail: clear only when this is her one application there that could have produced a mail
   return same.length === 1 && plus(sentOrPressed).length === 1 ? same[0]!.id : null;
 }

@@ -3,6 +3,7 @@
  * words, no greeting/closing in the text (the PDF adds them), plain ASCII, no numbers except "7+ years", written
  * from the tailored resume and the posting. The draft is shown in Slack before anything is sent.
  */
+import { CLAIM_RE, NUMBER_WORD } from "./pool.js";
 import { jsPDF } from "jspdf";
 import type { Llm } from "../llm/llm.js";
 
@@ -45,6 +46,10 @@ export function cleanCover(raw: string): string | null {
   const paras = t.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean);
   const words = paras.join(" ").split(/\s+/).length;
   if (paras.length < 3 || paras.length > 4 || words < 150 || words > 330) return null;
+  // her rules for the letter (rules.md 10): no numbers, and nothing her resume does not show: a percentage, a
+  // count, a certificate, a degree or a team she led is the model's own addition
+  const body = paras.join(" ");
+  if (/\d/.test(body.replace(/\b7\+/g, "")) || NUMBER_WORD.test(body) || CLAIM_RE.test(body)) return null;
   return paras.join("\n\n");
 }
 

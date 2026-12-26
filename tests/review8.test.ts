@@ -68,3 +68,80 @@ run("review 8: the cloud's own browser", () => {
     await page.close();
   }, 60000);
 });
+
+import { readFileSync } from "node:fs";
+import { roleTitle } from "../engine/tailor/text.js";
+import { parsePool, settleSummary, requirementsText } from "../engine/tailor/pool.js";
+import { cleanCover } from "../engine/tailor/cover.js";
+import { mergeState } from "../engine/core/merge.js";
+import { classify } from "../engine/mail/watch.js";
+import { confirmedBy } from "../engine/steps/mailconfirm.js";
+
+describe("review 8: her resume", () => {
+  it("the headline holds plain role words only", () => {
+    const t = (x: string) => roleTitle(x);
+    expect(t("C - Test Engineer")).toBe("Test Engineer");
+    expect(t("UFT Senior Test Automation Engineer")).toBe("Senior Test Automation Engineer");
+    expect(t("Sr. QA Tester- SOA")).toBe("Senior QA Tester");
+    expect(t("Evergreen Posting: Automated Test Engineer (SDET)")).toBe("Automated Test Engineer");
+    expect(t("Test Automation Engineer 6609947")).toBe("Test Automation Engineer");
+    expect(t("Software Development Engineer in Test Architect")).toBe("Software Development Engineer in Test");
+    expect(t("Senior Quality Assurance Analysts - Remote")).toBe("Senior Quality Assurance Analyst");
+    expect(t("QA Analyst/Business Analyst (Hybrid onsite)")).toBe("QA Analyst");
+    expect(t("Quality Assurance Engineer (Forward Deployed / Agentic AI) US/CAN REMOTE")).toBe("Quality Assurance Engineer");
+    // no plain testing role left: the caller uses her own headline
+    for (const x of ["Freelancer Quality Assurance Manager C# .NET (all genders)", "Playwright C# Tester with AI", "Sr Software Engineer - QA Automation", "AI Product Specialist"]) expect(t(x)).toBe("");
+  });
+  const pool = parsePool(readFileSync("profile/bullet_pool.yaml", "utf8"));
+  const ok = "QA Engineer with 7+ years of experience in test automation for web applications and APIs, covering UI, API and end to end testing. Builds maintainable test frameworks, writes regression tests in code and integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test strategy, defect tracking and reporting.";
+  it("the summary gate: short invented words and number words are refused, her own AI wording is not", () => {
+    expect(settleSummary(pool, "QA Engineer", ok)[1]).toBe("");
+    expect(settleSummary(pool, "QA Engineer", ok.replace("UI, API and end to end testing", "web, iOS and API testing"))[1]).not.toBe("");
+    expect(settleSummary(pool, "QA Engineer", ok.replace("including test strategy", "including ten years of test strategy"))[1]).toBe("has a number");
+    expect(settleSummary(pool, "QA Engineer", ok.replace("in code", "in go and php"))[1]).not.toBe("");
+    expect(settleSummary(pool, "QA Engineer", ok.replace("covering UI, API and end to end testing", "covering UI, API and AI testing"))[1]).toBe("");
+  });
+  it("a requirement that says 'preferred' is not the heading of the requirements", () => {
+    const jd = "About the job\nRequirements\n- Python and AWS experience is required.\n- Experience using AI-assisted tools in QA is preferred.\nBenefits\nHealth plan";
+    expect(requirementsText(jd)).toContain("Python");
+  });
+  it("a cover letter with a number or a claim her resume does not make is not used", () => {
+    const p = (w: number) => Array.from({ length: w }, (_, i) => `word${String.fromCharCode(97 + (i % 26))}`).join(" ");
+    expect(cleanCover([p(70), p(70), p(70)].join("\n\n"))).not.toBeNull();
+    expect(cleanCover([p(70) + " cut regression time by 60%", p(70), p(70)].join("\n\n"))).toBeNull();
+    expect(cleanCover([p(70) + " and I hold a master's degree", p(70), p(70)].join("\n\n"))).toBeNull();
+  });
+});
+
+describe("review 8: two runs writing one job file", () => {
+  const item = (n: number, extra = {}) => ({ n, label: "Q" + n, ...extra });
+  const rec = (state: string, hist: number, items: unknown[]) => JSON.stringify({ id: "a", state, history: Array.from({ length: hist }, (_, i) => ({ state: i === hist - 1 ? state : "posted", at: "2026-12-2" + i })), form: { items } });
+  it("her approval and her answer survive whichever side has the longer history", () => {
+    const up = rec("approved", 3, [item(1), item(2)]);
+    const ours = rec("posted", 3, [item(1), item(2)]);
+    expect(JSON.parse(mergeState("profile/state/jobs/a.json", up, ours)).state).toBe("approved");
+    const up2 = rec("posted", 5, [item(1), item(2)]);
+    const ours2 = rec("posted", 3, [item(1, { answer: "Yes", byHer: true }), item(2)]);
+    expect(JSON.parse(mergeState("profile/state/jobs/a.json", up2, ours2)).form.items[0]).toMatchObject({ answer: "Yes", byHer: true });
+  });
+});
+
+describe("review 8: her mail", () => {
+  const c = (subject: string, text: string, from = "Jane Roe <jane@acme.example>") => classify({ subject, text, from });
+  it("a plain no is not an invitation", () => {
+    for (const x of ["Unfortunately, we are unable to move forward with your application.", "We are not able to move you forward to the next stage.", "We have chosen not to advance you to the next round of interviews.", "At this time we can't move forward with your candidacy.", "We cannot move forward with your application at this time."]) expect(c("Your application", x)).toBe("rejection");
+  });
+  it("an invitation next to a no, or inside a thank-you, is shown", () => {
+    expect(c("Your application to Acme", "Hi, we decided not to move forward with the Senior QA role you applied to, but we would like to interview you for the QA Engineer II role instead. Are you available Thursday?")).toBe("interview");
+    expect(c("Acme", "Hi! Thanks for applying. I'd love to learn more about you - do you have 20 minutes this week for an intro call?")).toBe("interview");
+    expect(c("Acme application", "Our hiring process is quick: we would like to invite you to interview on Tuesday.")).toBe("interview");
+    expect(c("Re: QA Engineer", "Unfortunately I missed your call. Could you call me back at 2pm tomorrow?")).toBe("maybe");
+  });
+  it("a receipt for a longer role, or for a role she has no record of, settles nothing", () => {
+    const a = { id: "A", company: "Globex", title: "QA Engineer", state: "unsure" }, b = { id: "B", company: "Globex", title: "Sr. QA Engineer", state: "submitted" };
+    const m = (role: string) => ({ from: "Globex Careers <no-reply@globex.example>", subject: "Thank you for applying to Globex", text: `Hi, thank you for applying to the ${role} position at Globex. We have received your application.` });
+    expect(confirmedBy(m("Senior QA Engineer"), [a] as never, [a, b] as never)).toBeNull();
+    expect(confirmedBy(m("Senior SDET, Payments"), [a] as never, [a] as never)).toBeNull();
+    expect(confirmedBy(m("QA Engineer"), [a] as never, [a] as never)).toBe("A");
+  });
+});

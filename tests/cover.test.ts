@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { cleanCover, coverPdf, rulesSection10 } from "../engine/tailor/cover.js";
 import { extractText } from "../engine/tailor/pdfcheck.js";
 
-const para = (w: number) => Array.from({ length: w }, (_, i) => `word${i}`).join(" ");
+const para = (w: number) => Array.from({ length: w }, (_, i) => `word${String.fromCharCode(97 + (i % 26))}`).join(" ");
 
 describe("cover letter", () => {
   it("takes section 10 of her rules", () => {

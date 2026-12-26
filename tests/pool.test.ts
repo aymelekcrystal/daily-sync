@@ -184,7 +184,7 @@ describe("pool in the steps", () => {
     a.state = "posted";
     store.save(a);
     const b = store.create(job(2), JD);
-    b.tailor = { pdfPath: "profile/state/pdf/b/Crystal_Aymelek_Resume.pdf", fastPath: false, checksPassed: true, problems: [], mode: "pool" };
+    b.tailor = { pdfPath: "profile/state/pdf/b/Crystal_Aymelek_Resume.pdf", fastPath: false, checksPassed: true, problems: [], mode: "pool", rules: 2 };
     b.state = "posted";
     store.save(b);
     const r = await retailorStep(cfg, store, reply, undefined, { assets: assets(), noModel: true });

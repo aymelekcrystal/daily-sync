@@ -9,7 +9,7 @@ import { parse } from "yaml";
 import { json, RateLimited, type Llm } from "../llm/llm.js";
 import { log } from "../core/log.js";
 import { SUMRULE } from "./prompt-texts.js";
-import { atsSafe, cleanTitle, covers, fmtTitle, LETTER_RE, norm } from "./text.js";
+import { atsSafe, covers, LETTER_RE, norm, roleTitle } from "./text.js";
 import type { Learned, FinalResume } from "./session.js";
 import type { Resume } from "./resume.js";
 import { buildFittedPdf, pdfBytes, type Header } from "./pdf.js";
@@ -62,7 +62,10 @@ const HIRING_LINE = /\b(candidates?|applicants?|hiring process|recruit\w*|interv
  */
 export function requirementsText(jd: string): string {
   const lines = String(jd || "").split(/\r?\n/);
-  const start = lines.findIndex((l) => l.trim().length < 90 && REQ_HEAD.test(l));
+  // a heading, not a requirement that happens to say "preferred" ("Experience using AI tools is preferred." as the
+  // last bullet made everything above it, the real requirements, fall away): short, no bullet mark, no full stop
+  const head = (l: string) => { const t = l.trim(); return t.length < 90 && !/^[-*•·–▪◦‣●○]|^\d+[.)]\s/.test(t) && !/[.;!]$/.test(t) && t.split(/\s+/).length <= 8; };
+  const start = lines.findIndex((l) => head(l) && REQ_HEAD.test(l));
   const from = start >= 0 ? lines.slice(start) : lines;
   const end = from.findIndex((l, i) => i > 0 && l.trim().length < 90 && END_HEAD.test(l));
   // sentence by sentence: a posting written as one long line lost everything to one "candidates" in it
@@ -169,7 +172,7 @@ const TOOLISH = (pool: Pool) =>
   [...pool.skills.slice(0, 3).flatMap((l) => l.split(",")), ...Object.values(pool.extraSkills).flat()].map((x) => x.trim()).filter((x) => x && !/^(CI\/CD|REST API|BDD|SQL)$/i.test(x));
 
 // things a summary must never add by itself: a clearance, a certificate, a degree, a language, leading or training people
-const CLAIM_RE = /\b(clearance|certified|certifications?|credentials?|istqb|pmp|csm|\b(led|leads?|leading|headed|supervis\w+|mentor\w*) (a |the |an? )?(\w+ ){0,3}(testers?|engineers?|teams?|groups?|staff)|fluent|bilingual|native speaker|degree|bachelor'?s?|master'?s|phd|manag(ed|es|ing) (a |the )?(qa |test )?teams?|trains? (teams?|staff|engineers)|award(s|ed)?|patents?)\b/i;
+export const CLAIM_RE = /\b(clearance|certified|certifications?|credentials?|istqb|pmp|csm|\b(led|leads?|leading|headed|supervis\w+|mentor\w*) (a |the |an? )?(\w+ ){0,3}(testers?|engineers?|teams?|groups?|staff)|fluent|bilingual|native speaker|degree|bachelor'?s?|master'?s|phd|manag(ed|es|ing) (a |the )?(qa |test )?teams?|trains? (teams?|staff|engineers)|award(s|ed)?|patents?)\b/i;
 
 // plain words any summary may use; every other word of four letters or more must stand in her own approved text
 // (the pool's summary, bullets and skills) or in the title, so a field or a duty she never had cannot be added
@@ -190,12 +193,26 @@ const GLUE = new Set(("with years experience experienced across through includin
   "service services owner owners keep keeps keeping kept steady defect defects analysis early agile issue issues bugs find finds finding found identify " +
   "identifies identifying identified reduce reduces reducing reduced risk risks stable stability smooth confident confidence daily clean maintainable reusable " +
   "thorough thoroughly attention expertise knowledge understanding helping help helps helped making make makes made keeping turn turns turning into " +
-  "code coverage stories story acceptance criteria sprint sprints scrum cycles").split(/\s+/));
+  "code coverage stories story acceptance criteria sprint sprints scrum cycles " +
+  // plain words of the trade that state no tool, field of business or rank (measured on 210 stored model summaries:
+  // these alone sent most of them back to the fixed summary)
+  "define defines defining evaluate evaluates evaluating evaluation assess assesses assessing assessment assurance case cases cause causes root contribute contributes " +
+  "debug debugs debugging diagnose diagnoses document documents documenting documentation expand expands fix fixes handling handle handles investigate investigates " +
+  "prepare prepares preparing procedure procedures project projects readiness reproducible required resolution solution solutions structured testability tied time " +
+  "tool tools traceable translate translates triage triages troubleshoot troubleshoots unit verification verify verifies varied files logs configuration configurations " +
+  "interface interfaces modular login database databases").split(/\s+/));
+// small words of plain English (never a tool, a language or a count)
+const SHORT = new Set(("a an the and or of to in on for with as at by is are was be it its this that from who she her has have had not no all any via per up out so than then " +
+  "but can may will how what when where which while also both each such new own key well able high low top full part use used uses run runs ran set sets get gets day end " +
+  "ui api apis qa ci cd sql bdd e2e web app apps bug fix fast lead team work works way ways").split(/\s+/));
+// a count in words is a number too ("ten years of API testing")
+export const NUMBER_WORD = /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundreds?|thousands?|millions?|dozens?|double|triple|twice|half)\b/i;
 const stem = (w: string) => w.toLowerCase().replace(/(ing|ed|es|s|ion|ions|ly)$/i, "");
 export function unknownWord(pool: Pool, title: string, v: string): string | undefined {
   const own = [pool.summary, ...pool.skills, ...Object.values(pool.extraSkills).flat(), ...pool.bullets.filter((b) => b.approved !== false).map((b) => b.text), title].join(" ");
   const known = new Set(own.split(/[^A-Za-z+#]+/).filter(Boolean).flatMap((w) => [w.toLowerCase(), stem(w)]));
-  return v.split(/[^A-Za-z+#]+/).filter((w) => w.length >= 4).find((w) => !GLUE.has(w.toLowerCase()) && !GLUE.has(stem(w)) && !known.has(w.toLowerCase()) && !known.has(stem(w)));
+  // every word, short ones too ("iOS", "sap", "dbt", "go", "php" came through as three-letter words)
+  return v.split(/[^A-Za-z+#]+/).filter((w) => w.length >= 2).find((w) => !SHORT.has(w.toLowerCase()) && !GLUE.has(w.toLowerCase()) && !GLUE.has(stem(w)) && !known.has(w.toLowerCase()) && !known.has(stem(w)));
 }
 
 /** Summary from the model if it keeps the hard rules, else her fixed one. Returns [summary, why fixed was used]. */
@@ -208,7 +225,7 @@ export function settleSummary(pool: Pool, title: string, raw: unknown): [string,
   const words = v.split(/\s+/).length;
   // any proper name inside a sentence is a tool, product or company the summary added by itself (her own tools are
   // named in the skills lines, never here): only the title's own words and a few plain abbreviations may stand
-  const plain = new Set([...title.split(/[^A-Za-z0-9+#]+/), "QA", "API", "APIs", "UI", "UX", "CI", "CD", "SDLC", "STLC", "Agile", "I", "SQL", "REST", "BDD", "E2E"].map((x) => x.toLowerCase()));
+  const plain = new Set([...title.split(/[^A-Za-z0-9+#]+/), "QA", "API", "APIs", "UI", "UX", "CI", "CD", "SDLC", "STLC", "Agile", "I", "SQL", "REST", "BDD", "E2E", "AI", "AIs", ...pool.skills.slice(3).join(" ").split(/[^A-Za-z0-9+#]+/).filter((w) => /^[A-Z]{2,5}s?$/.test(w))].map((x) => x.toLowerCase()));
   const proper = v.replace(`${title} with 7+ years`, "").split(/(?<=\.)\s+/).flatMap((sn) => sn.split(/\s+/).slice(1)).flatMap((w) => w.split(/[/,()]+/)).map((w) => w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9+#]+$/g, "")).find((w) => /^[A-Z]/.test(w) && !plain.has(w.toLowerCase()));
   const tool = TOOLISH(pool).find((t) => names(v, t)) ?? proper;
   const why = !v.startsWith(`${title} with 7+ years`)
@@ -221,7 +238,7 @@ export function settleSummary(pool: Pool, title: string, raw: unknown): [string,
           ? `names ${tool}`
           : LETTER_RE.test(v)
             ? "reads like a letter"
-            : /\d/.test(v.replace("7+ years", ""))
+            : /\d/.test(v.replace("7+ years", "")) || NUMBER_WORD.test(v)
               ? "has a number"
               : CLAIM_RE.test(v)
                 ? "claims something her resume does not state"
@@ -275,9 +292,15 @@ export interface PoolResult {
   coverage?: Coverage;
 }
 
+/**
+ * The version of the rules a pool resume was built under (headline words, summary gate). A waiting resume from an
+ * older version is rebuilt before it can be sent: 2 = the headline holds plain role words only (2026-12-26).
+ */
+export const POOL_RULES = 2;
+
 export async function poolTailor(llm: Llm, inp: PoolInput): Promise<PoolResult> {
   const calls0 = llm.usage.calls;
-  const title = fmtTitle(cleanTitle(inp.title)) || "QA Automation Engineer";
+  const title = roleTitle(inp.title) || "QA Automation Engineer";
   const el = eligible(inp.pool, inp.base, inp.jd);
   let reply: { jobs?: unknown; summary?: unknown } | undefined;
   if (!inp.noModel)

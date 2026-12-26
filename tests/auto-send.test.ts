@@ -15,7 +15,7 @@ function rec(problems: string[], items: object[], extra: object = {}) {
   const store = new JobStore(join(mkdtempSync(join(tmpdir(), "aa-")), "state"));
   const r = store.create(job, "jd");
   r.state = "posted";
-  r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: !problems.length, problems };
+  r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: !problems.length, problems, mode: "pool", rules: 2 };
   r.form = { ats: "greenhouse", url: job.url, fieldsHash: "", questions: [], items: items as never, ...extra };
   r.fit = { ok: true, why: "software QA", at: "2026-12-14T00:00:00Z" };
   return r;
@@ -97,7 +97,7 @@ describe("automatic sending: switch and trial cap in queue.json", () => {
     for (let i = 0; i < 5; i++) {
       const r = store.create({ ...job, id: `greenhouse:acme:${i}`, url: `${job.url}${i}` }, "jd");
       for (const st of ["tailored", "prepared", "posted"] as const) store.move(r, st);
-      r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: true, problems: [] };
+      r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: true, problems: [], mode: "pool", rules: 2 };
       r.form = { ats: "greenhouse", url: `${job.url}${i}`, fieldsHash: "", questions: [], items: [item({})] as never };
       r.fit = { ok: true, why: "software QA", at: "" };
       store.save(r);

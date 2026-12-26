@@ -23,6 +23,7 @@ import { recordApplied } from "./applied.js";
 import { learnAnswers, reviewJob } from "./review.js";
 import { fixUrl, readyToSubmit } from "../slack/review.js";
 import type { JobRecord } from "../core/types.js";
+import { POOL_RULES } from "../tailor/pool.js";
 
 /** May her browser send this application without her? Nothing drafted by the model, nothing left open, resume checked. */
 export const AUTO_NOTE = "sent automatically (extension)";
@@ -103,6 +104,9 @@ export function writeQueue(cfg: Config, store: JobStore): number {
   }
   // held: nothing is offered for a send by itself, whatever switch or round asks for it
   const held = existsSync(join(cfg.profileDir, "state", "hold.json"));
+  // a resume built under older rules (a tool or a number from the posting's title as her headline) is not sent by
+  // itself: the next run rebuilds it first
+  const stale = (r: JobRecord) => !!r.tailor && (r.tailor.mode !== "pool" || (r.tailor.rules ?? 1) < POOL_RULES);
   const jobs = store.inState("posted", "approved", "manual").sort(order).map((r) => ({
     id: r.id,
     state: r.state,
@@ -115,11 +119,11 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     // the extension may send this one by itself (only when she switched that on): the form is complete without any
     // drafted text, nothing is left for her, and the resume passed its checks
     pressed: pressed.has(r.id) || undefined,
-    auto: !held && !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
+    auto: !held && !stale(r) && !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
     // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
-    full: !held && !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
+    full: !held && !stale(r) && !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
     // left to her only because the cloud could not get in: her Chrome may send it when every required box is filled
-    chrome: !held && !pressed.has(r.id) && !strayUrl(r.form?.url) && chromeOk(r, p.limits.autoMaxProblems),
+    chrome: !held && !stale(r) && !pressed.has(r.id) && !strayUrl(r.form?.url) && chromeOk(r, p.limits.autoMaxProblems),
     // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
     manual: r.form?.manual,
     go: fixUrl(formUrl(r), r.id),
