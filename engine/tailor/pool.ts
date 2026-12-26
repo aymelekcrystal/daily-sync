@@ -171,6 +171,33 @@ const TOOLISH = (pool: Pool) =>
 // things a summary must never add by itself: a clearance, a certificate, a degree, a language, leading or training people
 const CLAIM_RE = /\b(clearance|certified|certifications?|credentials?|istqb|pmp|csm|\b(led|leads?|leading|headed|supervis\w+|mentor\w*) (a |the |an? )?(\w+ ){0,3}(testers?|engineers?|teams?|groups?|staff)|fluent|bilingual|native speaker|degree|bachelor'?s?|master'?s|phd|manag(ed|es|ing) (a |the )?(qa |test )?teams?|trains? (teams?|staff|engineers)|award(s|ed)?|patents?)\b/i;
 
+// plain words any summary may use; every other word of four letters or more must stand in her own approved text
+// (the pool's summary, bullets and skills) or in the title, so a field or a duty she never had cannot be added
+const GLUE = new Set(("with years experience experienced across through including include includes focus focused focusing strong proven skilled adept background " +
+  "track record building build builds built delivering deliver delivers delivered ensuring ensure ensures driving drive drives improving improve improves improved " +
+  "designing design designs designed developing develop develops developed maintaining maintain maintains maintained creating create creates created executing execute " +
+  "executes executed writing write writes written working work works worked using uses used applying apply applies applied bringing bring brings brought " +
+  "supporting support supports supported collaborating collaborate collaborates collaborated partnering partner partners closely team teams cross functional " +
+  "quality software testing test tests tested tester automation automated manual engineer engineering engineers analyst specialist developer product products " +
+  "release releases reliable reliability scalable robust complex modern fast paced environment environments application applications system systems platform platforms " +
+  "feature features coverage process processes practice practices best approach approaches hands that this these those their them they which while where when " +
+  "from into over under both each also well able high highly early every within between before after than then have has having been being were will would " +
+  "user users customer customers business stakeholders requirements standards goals needs delivery cycle lifecycle pipeline pipelines framework frameworks suite suites " +
+  "functional regression integration performance exploratory mobile backend frontend front back data driven detail oriented comfortable known passionate committed " +
+  "effective effectively efficient efficiently consistently successfully end ends solid deep broad wide range variety level levels critical thinking problem solving " +
+  "communication skills ownership mindset results outcomes impact value plus more most " +
+  "catch catches catching caught ship ships shipping shipped layer layers clear clearly plan plans planning careful carefully close collaboration collaborative " +
+  "service services owner owners keep keeps keeping kept steady defect defects analysis early agile issue issues bugs find finds finding found identify " +
+  "identifies identifying identified reduce reduces reducing reduced risk risks stable stability smooth confident confidence daily clean maintainable reusable " +
+  "thorough thoroughly attention expertise knowledge understanding helping help helps helped making make makes made keeping turn turns turning into " +
+  "code coverage stories story acceptance criteria sprint sprints scrum cycles").split(/\s+/));
+const stem = (w: string) => w.toLowerCase().replace(/(ing|ed|es|s|ion|ions|ly)$/i, "");
+export function unknownWord(pool: Pool, title: string, v: string): string | undefined {
+  const own = [pool.summary, ...pool.skills, ...Object.values(pool.extraSkills).flat(), ...pool.bullets.filter((b) => b.approved !== false).map((b) => b.text), title].join(" ");
+  const known = new Set(own.split(/[^A-Za-z+#]+/).filter(Boolean).flatMap((w) => [w.toLowerCase(), stem(w)]));
+  return v.split(/[^A-Za-z+#]+/).filter((w) => w.length >= 4).find((w) => !GLUE.has(w.toLowerCase()) && !GLUE.has(stem(w)) && !known.has(w.toLowerCase()) && !known.has(stem(w)));
+}
+
 /** Summary from the model if it keeps the hard rules, else her fixed one. Returns [summary, why fixed was used]. */
 export function settleSummary(pool: Pool, title: string, raw: unknown): [string, string] {
   const fixed = pool.summary.replace("{title}", title);
@@ -198,6 +225,8 @@ export function settleSummary(pool: Pool, title: string, raw: unknown): [string,
               ? "has a number"
               : CLAIM_RE.test(v)
                 ? "claims something her resume does not state"
+                : unknownWord(pool, title, v)
+                  ? `uses a word her approved text does not have: ${unknownWord(pool, title, v)}`
                 : "";
   return why ? [fixed, why] : [v, ""];
 }

@@ -42,7 +42,7 @@ const INVITE =
 const CALENDAR = /^\s*((updated )?invitation|accepted|declined|proposed new time|new event)\s*:|invitation from google calendar|\.ics\b/i;
 const INTERVIEW_SUBJECT = /\b(interview|phone screen|screening call|next steps?|availability|assessment|schedule (a|some) time|still interested)\b/i;
 // a clear no. "Unfortunately" alone is not one ("unfortunately that slot is taken, can you do Tuesday?")
-const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)[^.!?]{0,60}\b(more closely|closer|better|best)\b|decided to pursue (other|another|different|candidates)|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
+const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)[^.!?]{0,60}\b(more closely|closer|better|best)\b|decided to pursue (other|another|different|candidates)|(not able|unable) to offer you|(role|position|requisition|opening) (has been|was|is being|is) (put )?on hold|closing the (requisition|role|position)|(go|gone|going|went) with (someone|another|a different)|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
 const SOFT_NO = /\bunfortunately\b/i;
 const RECEIVED = /\b(thank(s| you) for (applying|your application|your interest|submitting)|application\b.{0,60}\b(has been|was|is) (received|submitted)|application (has been )?received|we('ve| have) received your application|we received your application)\b/i;
 // newsletters, job alerts and social updates: never interview mail
@@ -89,6 +89,10 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   if (invite && REJECTION.test(t) && /\b(schedule|available|availability|pick a time|select a time|phone screen|call|interview)\b/i.test(said) && !/\b(unfortunately|regret|not (to )?(move|moving|be moving) forward|other candidates)\b/i.test(t)) return "interview";
   // a system mail that sets up an interview or a test is one, whatever sender or footer it has
   if (/\b(schedule|select a time for|book|confirm) your (interview|phone screen|call)\b|\b(interview|assessment|next steps?)\b/i.test(m.subject) && invite && !REJECTION.test(t)) return "interview";
+  // a recruiter's own message relayed by a job site, or a test platform's invitation, is not a digest
+  const relayed = /\b(inmail|hit-reply|messages-noreply|messaging-digest-noreply)\b|@([\w-]+\.)*(hackerrank\.com|codility\.com|codesignal\.com|testgorilla\.com|hirevue\.com|coderpad\.io|karat\.(com|io))\b/i.test(m.from ?? "");
+  const tested = /\binvited you to (take|attempt|complete|do) (a|an|the|your|our)?\s*([\w-]+\s+){0,3}(test|assessment|challenge|interview)\b/i.test(t);
+  if (relayed && (invite || tested) && !REJECTION.test(t)) return "interview";
   if (BULK.test(m.from ?? "")) return "other";
   if (LIST_FOOTER.test(m.text) && LIST_MARK.test(m.text)) return "other"; // newsletters and job-board digests
   // a subject that says the interview is set is one, whatever lines ("Position:", "Location:") the body lists
@@ -97,6 +101,8 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   const hers = /\b(your (application|candidacy)|you applied|you('ve| have) applied|your interest in)\b/i.test(t);
   if (!hers && (PITCH.test(m.subject) || (t.match(PITCH_BODY) ?? []).length >= 3)) return "other";
   if (invite) return "interview";
+  // "unfortunately" alone is no rejection when the mail asks her for a call or a time
+  if (SOFT_NO.test(t) && /\b((can|could) you (do|make|join|meet|hop)\b[^.?!]{0,40}\b(call|chat|meeting|zoom|interview|phone)|would you be (open|available|free)|are you (available|free|open)|(want|like|love) to (talk|speak|chat|meet) with you|what times? (work|suit)s?)\b/i.test(said)) return "interview";
   if (SOFT_NO.test(t)) return "rejection";
   if (RECEIVED.test(t) && !/\binterview\b/i.test(m.subject)) return "received";
   if (INTERVIEW_SUBJECT.test(m.subject)) return "interview";

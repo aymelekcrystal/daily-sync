@@ -63,7 +63,8 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.evaluate(() => { const d = document.createElement("div"); d.innerHTML = '<label for="li2">Middle Name</label><input id="li2" type="text">'; document.querySelector("form")!.appendChild(d); });
     await page.waitForFunction(() => (document.getElementById("li2") as HTMLInputElement).value === "Ece", undefined, { timeout: 8000 });
     // she types the missing answer and presses Submit: the answer is learned (not sent: no confirmation page)
-    await page.fill("#why", "I like the product.");
+    await page.click("#why");
+    await page.keyboard.type("I like the product."); // real key presses: only those count as hers
     await page.fill("#phone", "9195551234");
     await page.click("text=Submit application");
     await page.waitForFunction(() => (window as unknown as { __inbox: unknown[] }).__inbox.length > 0, undefined, { timeout: 20000 });

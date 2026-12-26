@@ -4,6 +4,9 @@
   if (window.__dsLoaded) return;
   window.__dsLoaded = true;
 
+  // the application systems' own hosts, by the end of the host name ("clever.com" is not lever.co)
+  const ATS_HOST = /(^|\.)(icims\.com|greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|smartrecruiters\.com|jobvite\.com|bamboohr\.com|comeet\.(co|com)|recruitee\.com|teamtailor\.com|breezy\.hr|applytojob\.com|myworkdayjobs\.com|myworkdaysite\.com|oraclecloud\.com|taleo\.net|paylocity\.com|ultipro\.com|ukg\.(com|net)|adp\.com|rippling\.com|personio\.(com|de)|pinpointhq\.com|freshteam\.com|zohorecruit\.(com|eu|in)|careers-page\.com|jazzhr\.com|jazz\.co|paycomonline\.net|paycom\.com|dayforcehcm\.com|successfactors\.(com|eu)|eightfold\.ai|phenompeople\.com|phenom\.com|careerplug\.com|isolvedhire\.com|applicantpro\.com|manatal\.com|gusto\.com|trinethire\.com|clearcompany\.com|avature\.net|csod\.com)$/i;
+  const noAcc = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
   const SUBMIT_RE = /^\s*(submit( (my|your|the))?( job)?( application)?|apply( now)?|send( (my|your))?( application)?|complete application|finish)\s*$/i;
   // what a page says after a real send ("thank you for your interest" is left out: job postings say it too)
@@ -19,7 +22,9 @@
     const fresh = sentences.filter((x) => phrases(x).some((y) => !had.has(y)));
     if (!fresh.length) return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text);
     if (/couldn['’]t process your request/i.test(text)) return false;
-    return fresh.some((x) => !REFUSED_RE.test(x) && !/\b(are you sure|once (your|the) application|before (you|your)|will be|if you|when you|to make sure|make sure|so that|in order to|to ensure)\b/i.test(x));
+    return fresh.some((x) => !REFUSED_RE.test(x) && !/\b(are you sure|once (your|the) application|before (you|your)|after (you|your)|until|will not|won['’]t|cannot|can['’]t|will be|if you|when you|to make sure|make sure|so that|in order to|to ensure)\b/i.test(x))
+      // a question box over the form ("Are you sure you want to submit?" with Cancel / Yes) is not the thank-you page
+      && ![...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog[open]')].some((d) => { const r = d.getBoundingClientRect(); return r.width > 0 && r.height > 0 && d.querySelectorAll("button, [role=button], input[type=button], input[type=submit]").length >= 2 && /are you sure|confirm|cancel/i.test(d.innerText || ""); });
   };
   // a password box by what it is, whatever it is called ("Passcode", "Confirm"): never filled, read, learned or recorded
   const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || /password/i.test(e.getAttribute("autocomplete") || "")); };
@@ -134,7 +139,13 @@
     if (window.top !== window) return state.frameOk !== false; // a frame: the page around it answers for the tab, and is asked again and again
     if (samePosting(j.url)) return true;
     const t = jobToken(j.url);
-    return hasToken(t);
+    if (!hasToken(t)) return false;
+    // another site: the posting's code in the address is no proof by itself (anyone can write such a link). It counts
+    // on an application system's own host, on the posting's own site, or in a tab this extension opened at the
+    // posting itself and the site led on from there
+    const reg = (h) => String(h || "").toLowerCase().split(".").slice(-2).join(".");
+    let home = ""; try { home = new URL(j.url).hostname; } catch { /* no address */ }
+    return ATS_HOST.test(location.hostname) || (!!home && reg(home) === reg(location.hostname)) || state.vouched === j.id;
   }
 
   // the posting's own path (first segments, without /application or /apply): another posting on the same site is not it
@@ -167,10 +178,14 @@
     if (e.closest('[data-automation-id^="workExperience"], [data-automation-id^="education"], [data-automation-id^="language"], [data-automation-id^="certification"]')) return true;
     let last = null;
     // a section's title is not always a heading element: a short bold or "title" line without a box of its own counts
-    const titles = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6, legend, [role="heading"], [class*="title" i], [class*="header" i], [class*="heading" i], strong, b, p[class*="group" i], div[class*="section" i] > span')]
+    const HEADY = 'h1, h2, h3, h4, h5, h6, legend, [role="heading"], [class*="title" i], [class*="header" i], [class*="heading" i], strong, b, p[class*="group" i], div[class*="section" i] > span';
+    const PERSON = /\b(references?|referees?|emergency contact|next of kin)\b/i;
+    // ... nor any marked element at all: a plain short line that names another person's section counts too
+    const titles = [...document.querySelectorAll(HEADY + ", div, p, span, td, th, li, dt")]
+      .filter((h) => h.matches(HEADY) || (h.childElementCount === 0 && PERSON.test(h.textContent || "")))
       .filter((h) => !h.closest("label") && !h.querySelector("input, select, textarea, [role=combobox], button") && !(state.panel && state.panel.host.contains(h)) && (h.textContent || "").trim().length > 2 && (h.textContent || "").trim().length < 60);
     for (const h of titles) {
-      if (h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) { if (/^H\d$|LEGEND/.test(h.tagName) || h.getAttribute("role") === "heading" || OTHERS.test(h.textContent || "") || !last || !OTHERS.test(last.textContent || "") || /title|header|heading/i.test(h.className || "")) last = h; }
+      if (h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) { if (/^H\d$|LEGEND/.test(h.tagName) || !h.matches(HEADY) || h.getAttribute("role") === "heading" || OTHERS.test(h.textContent || "") || !last || !OTHERS.test(last.textContent || "") || /title|header|heading/i.test(h.className || "")) last = h; }
       else if (!h.contains(e)) break;
     }
     const t = last ? (last.innerText || last.textContent || "").trim() : "";
@@ -195,6 +210,7 @@
     if (inHistory(f)) return undefined;
     const job = state.job;
     if (foreignSection(f)) return undefined;
+    const login = (x) => { let a = el(x.key); for (let i = 0; a && i < 4; i++) { a = a.parentElement; if (!a || a === document.body) break; if (a.querySelector('input[type="password"]')) return a.querySelectorAll("[data-aa-key]").length <= 3; if (a.tagName === "FORM") break; } return false; };
     // her name, e-mail, phone and employer are asked once: a later box of the same kind ("Name" after "Full name",
     // "Email address" after "Email") is about somebody else, whatever its heading looks like
     {
@@ -203,8 +219,11 @@
       const k0 = kind(f.label);
       if (k0) {
         const clash = (a, b) => a === b || (a === "name" && (b === "first" || b === "last")) || (b === "name" && (a === "first" || a === "last"));
+        // (a "Returning candidate? Log in" block above the form is not the application: its e-mail box does not count)
+        if (login(f)) return undefined;
         for (const x of state.fields || []) {
           if (x.key === f.key) break;
+          if (login(x)) continue;
           const kx = kind(x.label);
           if (kx && clash(k0, kx) && !(k0 !== kx && k0 !== "name" && kx !== "name")) return undefined;
         }
@@ -212,7 +231,7 @@
     }
     // the n-th box with one question text gets the n-th prepared answer (two "If yes, please explain" boxes under
     // different questions both got the first one's text)
-    const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label));
+    const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label) && !login(x));
     const nth = Math.max(0, twins.findIndex((x) => x.key === f.key));
     // a second box with the same words as her address, phone, dates or pay belongs to something else (a former
     // employer's address, a job's start date and salary in an employment history): never hers
@@ -433,9 +452,10 @@
   const stepMark = () => (document.querySelector(WD("progressBarActiveStep"))?.innerText || "") + "|" + location.pathname;
   // her name was asked on an earlier page of this application (also before a page load: sign-in, next step)
   // pages that collect a profile but are no application for this posting
-  const NOT_APP_RE = /talent (community|network)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|no longer (accepting|available)/i;
+  const NOT_APP_RE = /talent (community|network)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|(job|position|posting|role|opening)( you are looking for)? (has been|was|is) (closed|filled|removed)|no longer (accepting|available|open)/i;
   // only what the page says it is (title and headings): footers and side boxes ("Create a Job Alert") do not count
-  const pageIs = () => [document.title, ...[...document.querySelectorAll("h1, h2, [role=heading][aria-level='1'], [role=heading][aria-level='2']")].filter(visible).map((h) => h.innerText)].join(" | ");
+  // (and its notices: "Sorry, the position you are looking for has been filled" in an alert box above a general form)
+  const pageIs = () => [document.title, ...[...document.querySelectorAll("h1, h2, [role=heading][aria-level='1'], [role=heading][aria-level='2'], [role=alert], [role=status], [class*='alert' i], [class*='notice' i], [class*='banner' i], [class*='message' i]")].filter((h) => visible(h) && !(state.panel && state.panel.host.contains(h)) && !h.querySelector("input, select, textarea") && (h.innerText || "").length < 300).map((h) => h.innerText)].join(" | ");
   // the last page of a form with several pages: a button that says Submit (not any submit-type button), page settled
   const finalPage = () => { const b = submitButton(); return !!b && SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()); };
   // compared with the page this code filled last (stepAt is set after every fill), never with an older one
@@ -714,11 +734,11 @@
       const files = state.fields.filter((x) => x.type === "file");
       // Ashby's optional "Autofill from resume" box: a file there re-reads the form and the required Resume box stays
       // empty (automatic send 2026-12-13), so only the required box gets it
-      if (!f.required && files.some((x) => x !== f && x.required && /resume|cv/i.test(x.label))) return false;
+      if (!f.required && files.some((x) => x !== f && x.required && /resume|cv/i.test(noAcc(x.label)))) return false;
       // "Upload", "Attachment", no words at all: the one file box of a form is the resume's. A box that names another
       // paper ("Unofficial transcript", "Portfolio", "Certification") is not.
       const unlabeled = files.length === 1 && /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|a|your|here|or|to|drag|and)[\s*:.,()/-]*)*$/i.test(f.label);
-      if ((/resume|cv/i.test(f.label) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
+      if ((/resume|cv/i.test(noAcc(f.label)) || unlabeled) && state.job.resume) return attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
       return false;
     }
     if (SECRET.test(f.label) || pwBox(f) || isPw(f)) return false;
@@ -859,7 +879,9 @@
       // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
       if (i === 1 && state.job && isWorkday() && (await wdOpen())) continue;
       if (wdSignIn()) break;
-      if (i === 2 && state.job && !state.opened && window.top === window && onPosting()) {
+      // (only on an application system's own pages, where this button opens the form: on a job board "Quick Apply"
+      // can itself send with a profile the board keeps)
+      if (i === 2 && state.job && !state.opened && window.top === window && onPosting() && (ATS_HOST.test(location.hostname) || /^(zoho_recruit|bamboohr|paycom|smartrecruiters|breezy|jazzhr)\b/.test(state.job.id || ""))) {
         const b = [...document.querySelectorAll("button, a, [role=button], input[type=button]")].filter(visible).find((x) => OPEN_RE.test((x.innerText || x.value || "").trim()));
         if (b) { state.opened = true; b.click(); }
       }
@@ -869,11 +891,11 @@
     // emptied again, so wait until nothing on it has changed for a moment (at most 8 s), then read the form afresh.
     // "press Submit" reaches every frame of the page: only the application form itself may act on it, never a
     // newsletter or contact form that happens to sit in another frame
-    const hasForm = fields.some((f) => f.type === "file" || /resume|cv\b/i.test(f.label));
+    const hasForm = fields.some((f) => f.type === "file" || /resume|cv\b/i.test(noAcc(f.label)));
     if (window.top === window && state.job && onPosting()) { state.formAt = hasForm ? "t" : "f"; send({ type: "tabjob", id: state.job.id + "\n" + (state.autoSend || (state.sendAsked && !hasForm) ? "1" : "") + "\n" + state.formAt }); }
     // a frame is the application only when it asks for the resume or is an application site's own page: a help
     // widget or a newsletter box of another site gets nothing of hers
-    if (window.top !== window && !fields.some((f) => /resume|\bcv\b|curriculum/i.test(f.label)) && !/icims|greenhouse|lever\.co|ashbyhq|workable|smartrecruiters|jobvite|bamboohr|comeet|recruitee|teamtailor|breezy|applytojob|myworkday|oraclecloud|taleo|paylocity|ultipro|ukg|adp\.com|rippling|personio|pinpointhq|freshteam|zohorecruit|careers-page|jazzhr|paycom|dayforce|successfactors|eightfold|phenom/i.test(location.hostname)) {
+    if (window.top !== window && !fields.some((f) => /resume|\bcv\b|curriculum/i.test(noAcc(f.label))) && !ATS_HOST.test(location.hostname)) {
       state.job = null; state.autoSend = false;
       return;
     }
@@ -1119,7 +1141,8 @@
     const choice = (f) => f.optionKeys || f.type === "select" || f.type === "radio" || f.combobox;
     // Positive only: whatever stands in a box at Submit was put there by this code or by her. A value of the page's
     // own (a remembered phone, a row filled from the resume, a default) in a box with no answer of hers is not sent.
-    const alien = fs.filter((f) => !isEmpty(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) || f.type === "checkbox" ? !inHistory(f) : !foreignSection(f) && !inHistory(f)) && !known(f));
+    const chrome0 = (f) => { const e = el(f.key) || (f.optionKeys && el(Object.values(f.optionKeys)[0])); return !!e && !!e.closest("header, footer, nav, [role=banner], [role=navigation], [role=contentinfo]"); }; // a language picker is not a question
+    const alien = fs.filter((f) => !isEmpty(f) && !chrome0(f) && !mine(f) && !touched(f) && !SECRET.test(f.label) && f.type !== "file" && !((el(f.key) || {}).readOnly || (el(f.key) || {}).disabled) && (choice(f) || f.type === "checkbox" ? !inHistory(f) : !foreignSection(f) && !inHistory(f)) && !known(f));
     // (a history row the site filled from her resume is her own data and is left as it is)
     return [...new Set([...alien, ...unfit.filter((f) => !f.required || known(f))])];
   }
@@ -1136,7 +1159,7 @@
     if (!before.ok) { panel("The extension could not check whether this was sent before. I did not press Submit."); autoDone(false, "could not read the sent mark"); return; }
     if (state.job.pressed) { panel("Submit was already pressed for this job (seen in the records). I did not press it again: check your email."); autoDone(false, "Submit was already pressed once for this job"); return; }
     if (before.ok && before.data) { panel(`Gönder was already used for this job (${esc(String(before.data).slice(0, 16).replace("T", " "))}). I did not press Submit again: check your email for a confirmation.`); autoDone(false, "Submit was already pressed once for this job"); return; }
-    if (isAuto() && robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
+    if (robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
     // a box this code cannot read (inside a component of its own, or a rich-text editor) may be a required question
     {
       const sb0 = submitButton();
@@ -1159,7 +1182,23 @@
       const unread = (x) => native(x) && (holds(x) ? !(x.type === "radio" || x.type === "checkbox") || !visible(x) : (x.required || x.getAttribute("aria-required") === "true") && !(x.type === "radio" || x.type === "checkbox"))
         // a switch or drawn tick the reader does not know, standing "on"
         || (x.matches && x.matches('[role="switch"], [role="checkbox"], [role="slider"], [role="spinbutton"]') && !x.getAttribute("data-aa-key") && !nearKeyed(x, 1) && (x.getAttribute("aria-checked") === "true" || !!x.getAttribute("aria-valuenow")) && visible(x));
-      const blind = [...home0.querySelectorAll("*")].some((x) => (x.shadowRoot && !(state.panel && x === state.panel.host) && x.shadowRoot.querySelector("input:not([type=hidden]),select,textarea,[role=combobox]")) || (x.getAttribute("contenteditable") != null && x.getAttribute("contenteditable") !== "false" && visible(x)) || editorFrame(x) || unread(x));
+      // a question drawn without any form control: a made-up dropdown that keeps its value in a hidden box, a row of
+      // plain buttons, a component with a closed inside
+      const inside = (x) => { try { return (chrome.dom && chrome.dom.openOrClosedShadowRoot) ? chrome.dom.openOrClosedShadowRoot(x) : x.shadowRoot; } catch { return x.shadowRoot; } };
+      const drawn = (x) => {
+        if (state.panel && (x === state.panel.host || state.panel.host.contains(x))) return false;
+        if (x.tagName === "INPUT" && x.type === "hidden" && !x.value && !/csrf|token|captcha|utm|source|referr|honeypot|^_/i.test(x.name || x.id || "")) {
+          const w = x.parentElement;
+          return !!w && !w.querySelector("[data-aa-key]") && /dropdown|select|listbox|menu|picker/i.test(typeof w.className === "string" ? w.className : "") && visible(w);
+        }
+        if (/btn-group|button-group|toggle-group|segmented|choice-group/i.test(typeof x.className === "string" ? x.className : "") || x.getAttribute("role") === "group") {
+          const bs = [...x.querySelectorAll('button[type="button"], button:not([type]), [role="button"]')].filter(visible);
+          return bs.length >= 2 && bs.length <= 6 && !x.querySelector("[data-aa-key], input, select, textarea") && bs.every((b) => (b.innerText || "").trim().length < 30) && bs.some((b) => /^(yes|no|true|false)$/i.test((b.innerText || "").trim()));
+        }
+        if (x.tagName.includes("-") && !x.shadowRoot) { const r = inside(x); return !!r && !!r.querySelector("input:not([type=hidden]),select,textarea,[role=combobox],[role=listbox]") && visible(x); }
+        return false;
+      };
+      const blind = [...home0.querySelectorAll("*")].some((x) => drawn(x) || (x.shadowRoot && !(state.panel && x === state.panel.host) && x.shadowRoot.querySelector("input:not([type=hidden]),select,textarea,[role=combobox]")) || (x.getAttribute("contenteditable") != null && x.getAttribute("contenteditable") !== "false" && visible(x)) || editorFrame(x) || unread(x));
       if (blind) { panel("This form has a box I cannot read (a built-in editor or component). I did not press Submit: check it and send it yourself."); autoDone(false, "a box on this form cannot be read (editor or component): left to her"); return; }
     }
     // a page that finishes loading late can wipe what was just filled (seen in background tabs 2026-12-14: name and
@@ -1225,7 +1264,7 @@
     }
     // the resume must really be in its box (a failed download left it empty where the page did not call it required)
     if (state.job.resume) {
-      const rb = self.__dsRead().filter((f) => f.type === "file" && /resume|cv/i.test(f.label));
+      const rb = self.__dsRead().filter((f) => f.type === "file" && /resume|cv/i.test(noAcc(f.label)));
       const holds = (f) => { const e = el(f.key); return !!(e && e.files && e.files.length); };
       if (rb.length && !rb.some(holds)) {
         for (const f of rb) { try { if (await fillOne(f)) break; } catch { /* next */ } }
@@ -1236,7 +1275,7 @@
     const off = (b) => b.disabled || b.getAttribute("aria-disabled") === "true";
     for (let i = 0; i < 10 && off(btn); i++) await sleep(1000);
     if (off(btn)) { panel("The Submit button is switched off by the site. I did not press it: check the form."); autoDone(false, "Submit is disabled on the page"); return; }
-    const c = await send({ type: "claim", id: state.job.id });
+    const c = await send({ type: "claim", id: state.job.id, auto: isAuto() });
     let granted = c.ok && c.data ? !!c.data.granted : false;
     if (!c.ok && c.error === "unknown") {
       const now = await send({ type: "store:get", key: flag });
@@ -1282,7 +1321,11 @@
     const keyed = looseApp ? loose : [...document.querySelectorAll("[data-aa-key]")].filter((k) => !home || home.contains(k));
     const lastBox = keyed[keyed.length - 1];
     const below = lastBox ? words.filter(({ b }) => !!(lastBox.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && (!b.closest("form") || (!looseApp && b.closest("form") === home))) : [];
-    const said = own[own.length - 1] || below[0] || (!lastBox && words.length === 1 ? words[0] : null);
+    // the form's own single submit button comes before any worded button outside it ("Submit now" in the form, another
+    // posting's "Apply" below it); a link to another page is never the application's button
+    const subs = home ? all.filter(({ b, t }) => b.matches('button[type="submit"], input[type="submit"], button:not([type])') && b.closest("form") === home && !NEXT_RE.test(t) && !CONSENT.test(t) && !/verif|sign.?in|log.?in|search|subscribe|register|create|sign.?up|code|upload|attach|filter|find/i.test(t) && !inBanner(b)) : [];
+    const elsewhere = ({ b }) => { const a = b.closest("a[href]"); if (!a) return false; try { const u = new URL(a.href, location.href); return u.origin + u.pathname !== location.origin + location.pathname; } catch { return false; } };
+    const said = own[own.length - 1] || (subs.length === 1 ? subs[0] : null) || below.filter((x) => !elsewhere(x))[0] || (!lastBox && words.length === 1 && !elsewhere(words[0]) ? words[0] : null);
     if (said) return said.b;
     // without the words: only the submit button of the form that holds the boxes, and never one that verifies, signs
     // in or searches (a search form's icon button in the page header was pressed; "Verify email" too)
@@ -1365,9 +1408,16 @@
   let lastEl = null;
   document.addEventListener("focusin", (ev) => { const k = keyOf(ev.target); if (k) lastKey = k; const c = ev.target && ev.target.closest && ev.target.closest(CONTROL); if (c) lastEl = c; }, true);
   // only a real change counts: Tab passing through a box, or a click into it, leaves the page's own value there
+  // a page's own script click on a tick or radio is followed by trusted "input" and "change" events: those count
+  // only right after a real press of hers (mouse, finger or key)
+  let lastHand = 0;
+  const handEls = new WeakSet(); // a list she opened herself may be changed many seconds later
+  for (const type of ["pointerdown", "mousedown", "touchstart", "keydown"]) document.addEventListener(type, (ev) => { if (ev.isTrusted) { lastHand = Date.now(); if (ev.target && ev.target.tagName === "SELECT") handEls.add(ev.target); } }, true);
+  const touchedLabels = new Set();
   for (const type of ["input", "change", "click"]) {
     document.addEventListener(type, (ev) => {
       if (!ev.isTrusted) return;
+      if (Date.now() - lastHand > 3000 && !(ev.target && handEls.has(ev.target))) return;
       const opt = type === "click" && ev.target && ev.target.closest && !!ev.target.closest(OPTION);
       const tick = type === "click" && ev.target && ev.target.closest && !!ev.target.closest('input[type="radio"], input[type="checkbox"], [role="radio"], [role="checkbox"], [role="switch"], button[aria-pressed], button[aria-checked]');
       const lab0 = type === "click" && ev.target && ev.target.closest && ev.target.closest("label");
@@ -1382,10 +1432,16 @@
       const inner = lab && (lab.control || lab.querySelector("input"));
       if (inner && inner.getAttribute && inner.getAttribute("data-aa-key")) touchedKeys.add(inner.getAttribute("data-aa-key"));
       if (inner) touchedEls.add(inner);
+      // and by the question's words: a page that draws the question again gives it new boxes and new numbers
+      let ks = [k, inner && inner.getAttribute ? inner.getAttribute("data-aa-key") : ""].filter(Boolean);
+      let known = state.fields || [];
+      // (boxes drawn a moment ago have no number yet: read the page now, so this touch has its question's words)
+      if (!ks.length && (c || inner) && self.__dsRead) { try { known = self.__dsRead(); ks = [keyOf(ev.target), inner && inner.getAttribute ? inner.getAttribute("data-aa-key") : "", c && c.getAttribute ? c.getAttribute("data-aa-key") : ""].filter(Boolean); } catch { /* the reader is not ready */ } }
+      for (const f of known) if (ks.includes(f.key) || (f.optionKeys && Object.values(f.optionKeys).some((x) => ks.includes(x)))) touchedLabels.add(key(f.label));
     }, true);
   }
   const byEl = (k) => { const e = k && el(k); return !!e && (touchedEls.has(e) || (!!e.closest && !!e.closest(CONTROL) && touchedEls.has(e.closest(CONTROL)))); };
-  const touched = (f) => touchedKeys.has(f.key) || byEl(f.key) || (!!f.optionKeys && Object.values(f.optionKeys).some((k) => touchedKeys.has(k) || byEl(k)));
+  const touched = (f) => touchedKeys.has(f.key) || byEl(f.key) || (!!f.label && touchedLabels.has(key(f.label))) || (!!f.optionKeys && Object.values(f.optionKeys).some((k) => touchedKeys.has(k) || byEl(k)));
 
   function watchTyping() {
     if (state.typing) return;
@@ -1502,6 +1558,14 @@
     // a box she ticks counts only while it is not passed yet: its own hidden answer field (in the same widget) is
     // filled once it is; no answer field found = not passed
     const passed = (f, sel) => { let b = f.parentElement; for (let i = 0; b && i < 4; i++, b = b.parentElement) { const x = b.querySelector(sel); if (x) return !!(x.value || "").trim(); } return false; };
+    // a picture code, or another maker's check: any shown box or frame that says so
+    const KNOWN = /recaptcha|hcaptcha\.com|challenges\.cloudflare\.com/;
+    const typed = [...document.querySelectorAll("input:not([type=hidden]), textarea")].some((x) => visible(x) && !(state.panel && state.panel.host.contains(x))
+      && /captcha|security code|characters? (you see|shown|displayed|in the (picture|image|box))|text (in|from) the (picture|image)|code (shown|displayed|in the (picture|image))|not a robot/i.test(`${x.name || ""} ${x.id || ""} ${x.placeholder || ""} ${x.getAttribute("aria-label") || ""} ${(x.labels && x.labels[0] && x.labels[0].innerText) || ""}`));
+    const pic = [...document.querySelectorAll("img, canvas")].some((x) => visible(x) && /captcha/i.test(`${x.id || ""} ${typeof x.className === "string" ? x.className : ""} ${x.getAttribute("alt") || ""} ${x.getAttribute("src") || ""}`));
+    const other = [...document.querySelectorAll("iframe")].some((f) => shown(f) && !KNOWN.test(f.src || "") && /captcha|arkoselabs|funcaptcha|geetest|datadome|perimeterx|px-captcha|challenge|human/i.test(`${f.src || ""} ${f.title || ""} ${f.id || ""} ${typeof f.className === "string" ? f.className : ""}`));
+    const words = [...document.querySelectorAll("[class*='captcha' i], [id*='captcha' i], [class*='challenge' i]")].some((x) => visible(x) && !x.querySelector("iframe") && x.getBoundingClientRect().height > 30 && /verify (that )?you are (a )?human|not a robot|press and hold|slide to|select all (images|squares)/i.test(x.innerText || ""));
+    if (typed || pic || other || words) return true;
     return [...document.querySelectorAll("iframe")].some((f) => {
       const src = f.src || "";
       if (!shown(f) || /invisible/.test(src)) return false;
@@ -1523,7 +1587,7 @@
   // that storage and could write "a send is pending" itself)
   function markPending() {
     if (!state.job) return;
-    send({ type: "pending:set", body: { job: state.job.id, at: Date.now(), url: location.href, framed: window.top !== window, said: phrases(state.beforeText || document.body.innerText || "") } });
+    send({ type: "pending:set", body: { job: state.job.id, at: Date.now(), url: location.href, framed: window.top !== window, origin: location.hostname, said: phrases(state.beforeText || document.body.innerText || "") } });
   }
   function clearPending() { send({ type: "pending:clear" }); }
   // Only the first two pages after the press, within 5 minutes, can confirm it: a later page of the site that lists
@@ -1550,7 +1614,8 @@
     }
     // a frame may confirm only when the press was made in a frame of this tab (the form sat in it); the page that
     // holds the application's boxes and a Submit button is still the form, whatever its text says
-    if (window.top !== window && !p.framed) return;
+    // ... and only the frame that pressed, or its own site (an advert frame saying "thank you for applying" is not it)
+    if (window.top !== window && (!p.framed || (p.origin && String(p.origin).toLowerCase().split(".").slice(-2).join(".") !== location.hostname.toLowerCase().split(".").slice(-2).join(".")))) return;
     const au = await send({ type: "auto?" });
     const auto = isAuto() || !!(au.ok && au.data);
     for (let i = 0; i < 10; i++) {
@@ -1651,8 +1716,13 @@
     const local = await send({ type: "store:get", key: "bank" });
     if (local.ok && local.data) state.data.bank = { ...(state.data.bank || {}), ...local.data };
     state.job = findJob(r.data);
+    // a frame never names its own posting (any site could frame a page tagged #ds=...): it takes the tab's posting
+    // from the page around it, below
+    if (window.top !== window) { state.job = null; state.autoSend = false; }
     // a tab the automatic sender opened stays one on every site and frame it shows (this page's own note is per site)
     const au = await send({ type: "auto?" });
+    const vo = await send({ type: "vouch?" });
+    state.vouched = vo.ok && vo.data ? vo.data : "";
     if (au.ok && au.data) { try { sessionStorage.setItem("ds-auto", "1"); if (au.data.probe && !au.data.clicked) sessionStorage.setItem("ds-probe", "1"); } catch { /* private mode */ } }
     // embedded forms (iframes) belong to the job the top page found; "" clears what an earlier page in this tab set
     // third part: where the form is. "?" not known yet, "t" in this page itself (no frame may take the job),

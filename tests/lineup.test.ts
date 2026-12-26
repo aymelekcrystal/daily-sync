@@ -36,12 +36,12 @@ function load(jobs: object[], needs: Record<string, object> = {}) {
 const j = (id: string, o: object = {}) => ({ id, company: id.toUpperCase(), title: "QA", go: `https://x.com/${id}#ds=${id}`, ...o });
 
 describe("one by one: what is left for her, in one visible tab", () => {
-  it("opens the least work first, then the next after a confirmed send; Submit by itself only where allowed", async () => {
+  it("opens the least work first, then the next after a confirmed send; Submit is always her own press", async () => {
     const jobs = [j("zoho", { manual: "the form asks for the code in a picture" }), j("wd", { manual: "this site needs an account first", chrome: true }), j("gh", { full: true }), j("ok", {})];
     const { t, tabs, mem } = load(jobs, { gh: { why: "1 required box(es) empty: Notice period" }, zoho: { why: "the form asks for the code in a picture | 1 required box(es) empty: CAPTCHA" } });
     const first = await t.lineup("start");
     expect(first).toMatchObject({ company: "GH", left: 2 }); // gh (shortest reason), zoho, then wd (never tried)
-    expect(tabs[0]!.url).toBe("https://x.com/gh#ds=gh&send=1");
+    expect(tabs[0]!.url).toBe("https://x.com/gh#ds=gh"); // filled; Submit is her own press (review 7)
     await t.lineupSent(7, "other"); // a report about another posting changes nothing
     expect(tabs).toHaveLength(1);
     await t.lineupSent(7, "gh");
@@ -50,7 +50,7 @@ describe("one by one: what is left for her, in one visible tab", () => {
     expect(tabs).toHaveLength(2);
     const next = await t.lineup("next");
     expect(next).toMatchObject({ company: "WD", left: 0 });
-    expect(tabs[2]!.url).toBe("https://x.com/wd#ds=wd&send=1");
+    expect(tabs[2]!.url).toBe("https://x.com/wd#ds=wd");
     expect((await t.lineup("next")).left).toBe(0);
     expect(mem.lineup).toBeNull();
   });
