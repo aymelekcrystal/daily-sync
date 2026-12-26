@@ -393,6 +393,86 @@ chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === "auto") autoTick().catch(() => {});
 });
 
+// ---- a code a site mailed to her (page code: codeAsk) ----
+// Gmail's own feed of unread mail (sender, subject, first ~200 characters), read with the sign-in this Chrome already
+// has: no password, nothing opened, changed or sent, and no mail text leaves this file. A page gets one thing only:
+// the code, when the page is the site of the posting its tab is on, and the mail is from that site's system or that
+// company. The code is never stored or logged.
+const siteOf = (h) => { const p = String(h || "").toLowerCase().split("."); return p.slice(p.length > 2 && p.at(-1).length === 2 && p.at(-2).length <= 3 ? -3 : -2).join("."); };
+// the application systems many companies share, and the names their mail comes from besides their own
+const CODE_SYSTEMS = {
+  "oraclecloud.com": ["oracle.com"], "adp.com": [], "icims.com": [], "smartrecruiters.com": [], "myworkdayjobs.com": ["myworkday.com", "workday.com"], "myworkdaysite.com": ["myworkday.com", "workday.com"],
+  "taleo.net": ["oracle.com"], "successfactors.com": ["sap.com", "sapsf.com"], "ultipro.com": ["ukg.com"], "ukg.net": ["ukg.com", "ultipro.com"], "paylocity.com": [], "paycomonline.net": ["paycom.com"], "dayforcehcm.com": ["dayforce.com", "ceridian.com"],
+  "avature.net": [], "phenompeople.com": ["phenom.com"], "eightfold.ai": [], "clearcompany.com": [], "ashbyhq.com": [], "lever.co": [], "workable.com": [], "jobvite.com": [], "bamboohr.com": [], "rippling.com": [], "csod.com": ["cornerstoneondemand.com"], "breezy.hr": [], "zohorecruit.com": ["zoho.com"],
+};
+const PLAIN = new Set("inc llc ltd corp corporation company group the and for of technologies technology solutions services systems international global holdings health healthcare careers career jobs job talent team university bank software data digital labs consulting financial american national united first general resources human recruiting recruitment partners network security insurance management".split(" "));
+const companyWords = (c) => [...new Set(String(c || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !PLAIN.has(w)))];
+const unxml = (t) => String(t || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&");
+function feedMails(xml) {
+  const tag = (e, k) => unxml((new RegExp(`<${k}>([^<]*)</${k}>`).exec(e) || [])[1]);
+  return xml.split("<entry>").slice(1).map((e) => ({ id: tag(e, "id"), subject: tag(e, "title"), text: tag(e, "summary"), at: Date.parse(tag(e, "issued")) || 0, name: tag(e, "name"), from: tag(e, "email").toLowerCase() }));
+}
+// the number that follows the word "code" (a job number stands in many of these subjects)
+function codeIn(m, length) {
+  const size = length ? `{${length}}` : "{5,8}";
+  for (const t of [m.text, m.subject]) {
+    const near = new RegExp(`\\b(?:pass ?)?code\\b[^0-9]{0,90}?(?<![\\w-])(\\d${size})(?![\\w-])`, "i").exec(t) || new RegExp(`(?<![\\w-])(\\d${size}) is your [a-z -]{0,40}code\\b`, "i").exec(t);
+    if (near) return near[1];
+  }
+  return "";
+}
+const CODE_MAIL = /\b(pass ?code|(verification|confirmation|one[- ]time|identity|access) (pass ?)?code|confirm your identity|verify your identity|using (this|the) code|this code)\b/i;
+// her application Gmail among the accounts signed in here (/mail/u/0, /mail/u/1 ...); null: not signed in
+async function mailFeed(email) {
+  const { gmailAt = null } = await chrome.storage.session.get("gmailAt");
+  for (const n of [...new Set([gmailAt ?? 0, 0, 1, 2, 3, 4])]) {
+    let xml = "";
+    try { const r = await fetch(`https://mail.google.com/mail/u/${n}/feed/atom`, { credentials: "include", cache: "no-store" }); xml = r.ok ? await r.text() : ""; } catch { /* no such account */ }
+    const head = unxml((/<title>([^<]*)<\/title>/.exec(xml) || [])[1]).toLowerCase();
+    if (!xml.includes("<feed") || !head.split(/\s+/).includes(email)) continue;
+    if (gmailAt !== n) await chrome.storage.session.set({ gmailAt: n });
+    return feedMails(xml);
+  }
+  return null;
+}
+let codeQ = Promise.resolve();
+const mailCode = (msg, sender) => { const run = codeQ.then(() => mailCodeNow(msg, sender)); codeQ = run.catch(() => null); return run; }; // one after another: two tabs never get the same mail
+async function mailCodeNow(msg, sender) {
+  if (!sender.tab) return null;
+  const id = String((await chrome.storage.session.get("tab" + sender.tab.id))["tab" + sender.tab.id] || "").split("\n")[0];
+  const q = await queue(false);
+  const job = id && (q.jobs || []).find((j) => j.id === id);
+  let page, home;
+  try { page = new URL(sender.url || ""); home = new URL(job.url); } catch { return null; }
+  const site = siteOf(page.hostname), system = site in CODE_SYSTEMS;
+  // the posting's own host; or its site, where that is one company's; or an application system's frame in / page after it
+  const own = page.hostname === home.hostname || (!system && site === siteOf(home.hostname)) || (system && !(siteOf(home.hostname) in CODE_SYSTEMS));
+  if (page.protocol !== "https:" || !own) return null;
+  const email = String((((q.ctx || {}).profile || {}).person || {}).email || "").trim().toLowerCase();
+  if (!email) return null;
+  const mails = await mailFeed(email);
+  if (!mails) return { why: "Your application Gmail is not signed in in this Chrome." };
+  const { codeUsed = [] } = await chrome.storage.session.get("codeUsed");
+  const from = Math.max(Number(msg.since) || 0, Date.now() - 10 * 60 * 1000) - 45 * 1000; // (this computer's clock may be a little ahead)
+  const words = companyWords(job.company);
+  const domains = [site, ...(CODE_SYSTEMS[site] || [])];
+  const near = mails.filter((m) => m.at >= from && !codeUsed.includes(m.id) && CODE_MAIL.test(`${m.subject} ${m.text}`)).map((m) => {
+    const host = m.from.split("@")[1] || "";
+    const parts = siteOf(host).split(".")[0];
+    const said = `${m.name} ${m.subject}`.toLowerCase().split(/[^a-z0-9]+/);
+    return { ...m, system: domains.some((d) => host === d || host.endsWith("." + d)), named: words.some((w) => said.includes(w) || host.split(".").includes(w) || (w.length >= 4 && parts.includes(w))) };
+  }).filter((m) => m.system || m.named).sort((a, b) => b.at - a.at);
+  // the mail that names the company; else the only one from the site's system (two of them: no telling whose is whose)
+  const mail = near.find((m) => m.named) || (new Set(near.map((m) => m.from + m.name)).size === 1 ? near[0] : null);
+  if (!mail) return { code: "" };
+  const code = codeIn(mail, Number(msg.length) || 0);
+  if (!code) return { why: "The mail is there, but its code does not show in the preview." };
+  await chrome.storage.session.set({ codeUsed: [mail.id, ...codeUsed].slice(0, 50) });
+  // a tab of the automatic sender waited for the mail: fresh time for the rest of the form
+  await locked(async () => { const { autoTabs = {} } = await chrome.storage.local.get("autoTabs"); if (autoTabs[sender.tab.id]) { autoTabs[sender.tab.id].at = Date.now(); await chrome.storage.local.set({ autoTabs }); } });
+  return { code };
+}
+
 // the queue that serialises Workday account locks (see "account:lock")
 let acctLockQ = Promise.resolve();
 async function handle(msg, sender) {
@@ -428,6 +508,7 @@ async function handle(msg, sender) {
     return { ok: true, data: await queue(msg.force) };
   }
   if (msg.type === "auto:clicked" || msg.type === "auto:done") { await autoReport(msg, sender); return { ok: true }; }
+  if (msg.type === "mail:code") return { ok: true, data: await mailCode(msg, sender) };
   // the prepared resume or cover letter in a tab of the extension's own (view.html reads the path after "#")
   if (msg.type === "view") {
     if (!/^profile\/state\/pdf\/[^#?]+\.pdf$/.test(String(msg.path || ""))) return { ok: false, error: "not a prepared file" };
