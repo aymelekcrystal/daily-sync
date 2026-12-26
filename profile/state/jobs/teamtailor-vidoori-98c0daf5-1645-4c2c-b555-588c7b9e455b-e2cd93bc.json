@@ -1,6 +1,6 @@
 {
  "id": "teamtailor:vidoori:98c0daf5-1645-4c2c-b555-588c7b9e455b",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "teamtailor:vidoori:98c0daf5-1645-4c2c-b555-588c7b9e455b",
   "ats": "teamtailor",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T14:23:10.487Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T14:23:12.538Z",
+   "note": "10 questions"
   }
  ],
  "fit": {
@@ -71,5 +76,166 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "teamtailor",
+  "url": "https://vidoori.teamtailor.com/jobs/8750869-mid-level-software-development-engineer-in-test",
+  "fieldsHash": "6b46118a35fb4a87",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "What are your annual salary requirements for this position? Required",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "How many years of related experience would you say you have? Required",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Address",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f7",
+    "label": "Upload CV Required",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Are you a US citizen? Required",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Are you able to work in office, twice a week, in Hyattsville, Maryland? (Hybrid Position)",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Vidoori can use my phone number for recruiting-related communication via SMS.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "What are your annual salary requirements for this position? Required",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "How many years of related experience would you say you have? Required",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "file",
+    "label": "Upload CV Required",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 9,
+    "type": "radio",
+    "label": "Are you a US citizen? Required",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "radio",
+    "label": "Are you able to work in office, twice a week, in Hyattsville, Maryland? (Hybrid Position)",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  }
 }

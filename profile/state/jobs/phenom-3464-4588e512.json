@@ -1,6 +1,6 @@
 {
  "id": "phenom:3464",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:3464",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T14:22:48.340Z",
    "note": "fixed resume, 1 model call, covers 82%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T14:23:12.538Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "support user acceptance testing"
    ]
   }
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://careers.nttdata.com/global/en/job/3464/QA-Automation-Test-Engineer-REMOTE",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

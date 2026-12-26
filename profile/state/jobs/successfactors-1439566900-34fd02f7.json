@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1439566900",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:1439566900",
   "ats": "successfactors",
@@ -29,6 +29,11 @@
    "state": "tailored",
    "at": "2026-12-26T14:23:11.036Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T14:23:12.538Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -70,5 +75,13 @@
     "Spring Boot"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers-inc.nttdata.com/job/Plano-Senior-SDET-Engineer-%28Onsite%29-TX/1439566900/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
