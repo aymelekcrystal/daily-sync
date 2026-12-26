@@ -880,8 +880,8 @@
   }
   // her resume's name stands on the page: a site that takes the file away from its box (and draws an empty one) has it.
   // Without this the new empty box got the file again and again, and each reading wiped the lists (Rippling 2026-12-26)
-  function resumeShown() {
-    if (!state.resumeIn) return false;
+  function resumeShown() { return !!state.resumeIn && resumeNamed(); }
+  function resumeNamed() {
     const stem = String((state.data && state.data.resumeStem) || "Resume").slice(0, 10).toLowerCase();
     const t = (document.body.innerText || "").toLowerCase();
     return t.includes(stem) && /\.(pdf|docx?)\b/.test(t);
@@ -916,7 +916,17 @@
       // "Upload", "Attachment", no words at all: the one file box of a form is the resume's. A box that names another
       // paper ("Unofficial transcript", "Portfolio", "Certification") is not.
       const unlabeled = files.length === 1 && /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|a|your|here|or|to|drag|and)[\s*:.,()/-]*)*$/i.test(f.label);
-      if ((/resume|cv/i.test(noAcc(f.label)) || unlabeled) && state.job.resume) { if (resumeShown() || (state.attached || 0) >= 3) return false; state.attached = (state.attached || 0) + 1; const ok = await attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`); if (ok) state.resumeIn = true; return ok; }
+      if ((/resume|cv/i.test(noAcc(f.label)) || unlabeled) && state.job.resume) {
+        // a draft the site kept (ClearCompany) already lists a resume: a second one is not put beside it. One this tab
+        // attached and checked counts; an older one may be out of date, so she is told to take it off first
+        if (!state.resumeIn && resumeNamed()) {
+          let mine = ""; try { mine = sessionStorage.getItem("ds-cv") || ""; } catch { /* private mode */ }
+          if (mine === state.job.id) { state.resumeIn = true; state.resumeGood = state.resumeGood || "attached earlier"; state.oldCv = false; } else state.oldCv = true;
+          return false;
+        }
+        state.oldCv = false;
+        if (resumeShown() || (state.attached || 0) >= 3) return false; state.attached = (state.attached || 0) + 1; const ok = await attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`); if (ok) state.resumeIn = true; return ok;
+      }
       return false;
     }
     if (SECRET.test(f.label) || pwBox(f) || isPw(f)) return false;
@@ -961,6 +971,9 @@
       const flat = (t) => norm(String(t)).replace(/[^a-z0-9]+/g, "");
       const h = flat(e.value), w = flat(v);
       if (foreignPhone(f, e, v) && !touched(f)) { setNative(e, "+1" + String(v).replace(/\D/g, "").slice(-10)); await sleep(150); return !foreignPhone(f, e, v); }
+      // a site that read her resume writes the name she goes by into the box for the legal name: that is not her legal name
+      const by = flat((((state.data.ctx || {}).profile || {}).person || {}).firstName || "");
+      if (/\blegal\b/i.test(f.label) && /\bname\b/i.test(f.label) && by && h !== w && h.startsWith(by) && !w.startsWith(by) && !touched(f)) { setNative(e, String(v)); return true; }
       const piece = !!w && h !== w && h.length < w.length && w.includes(h) && !(h.length >= 20 && w.startsWith(h));
       if (!piece || touched(f) || key(f.label) in state.filled) {
         if (h !== w && !(state.put && state.put[f.key])) (state.kept = state.kept || {})[f.key] = 1;
@@ -1103,7 +1116,7 @@
     // a choice the page made by itself ("Barbados dollar", "Hourly") is not an answer: named here too, not only at a send
     const own = presetChoices().filter((f) => f.required && f.label.trim() && !empty.includes(f));
     const self1 = fields.filter((f) => ownWords(f) && isEmpty(f));
-    const more = (self1.length ? `<div style="margin-top:6px"><b>Write this yourself</b> (they ask for no AI):<br>${self1.map((f) => "• " + short(f.label)).join("<br>")}</div>` : "") + (noResume || state.resumeBad ? `<br>• <b>Your resume is not attached</b>${state.resumeBad ? ": the file is bad (" + esc(state.resumeBad) + ")" : ""}` : "") + (own.length ? `<div style="margin-top:6px"><b>Set by the page, please check:</b><br>${own.slice(0, 5).map((f) => "• " + short(f.label)).join("<br>")}</div>` : "");
+    const more = (self1.length ? `<div style="margin-top:6px"><b>Write this yourself</b> (they ask for no AI):<br>${self1.map((f) => "• " + short(f.label)).join("<br>")}</div>` : "") + (state.oldCv ? "<br>• <b>An older resume is on this form.</b> Remove it there, then press <b>Fill</b>: I attach the current one." : noResume || state.resumeBad ? `<br>• <b>Your resume is not attached</b>${state.resumeBad ? ": the file is bad (" + esc(state.resumeBad) + ")" : ""}` : "") + (own.length ? `<div style="margin-top:6px"><b>Set by the page, please check:</b><br>${own.slice(0, 5).map((f) => "• " + short(f.label)).join("<br>")}</div>` : "");
     try { document.documentElement.setAttribute("data-ds-check", JSON.stringify([...(noResume || state.resumeBad ? ["resume not attached" + (state.resumeBad ? ": " + state.resumeBad : "")] : []), ...self1.map((f) => "own words: " + f.label.slice(0, 60)), ...own.map((f) => f.label.slice(0, 60))])); } catch { /* page forbids it */ }
     const left = empty.length || more ? `<div style="margin-top:6px">${empty.length ? `<b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + short(f.label)).join("<br>")}` : ""}${more}</div>` : `<div style="margin-top:6px">${finalPage() || !nextPage() ? "All required boxes are filled. Check and press Submit." : "This page is filled. Press <b>" + esc(nextPage()) + "</b>: the next page is filled too."}</div>`;
     const cvNote = state.resumeGood && !noResume ? `<div style="margin-top:6px">Resume attached and checked: it has its text (${state.resumeGood}).</div>` : "";
@@ -1227,10 +1240,7 @@
     state.fields = fields;
     // choosing the country loads the list of states anew and takes her choice with it (ClearCompany): once more for a
     // list this pass had filled and that is empty again
-    for (const f of fields) {
-      if (f.type !== "select" || !put.has(f.label) || !isEmpty(f)) continue;
-      try { if (await fillOne(f)) noteFilled(f); } catch { /* skip field */ }
-    }
+    await refillLists(fields, put);
     const empty = showLeft(fields, done);
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
     // never by itself after she went back to an earlier step (she goes on herself from there)
@@ -1270,6 +1280,13 @@
     if (state.autoSend && state.job) autoSubmit(empty);
     else if (isProbe() && state.job && !state.framed) probeDone(empty);
     else { askDrafts(fields); guard(); }
+  }
+
+  async function refillLists(fields, put) {
+    for (const f of fields) {
+      if (f.type !== "select" || !put.has(f.label) || !isEmpty(f)) continue;
+      try { if (await fillOne(f)) noteFilled(f); } catch { /* skip field */ }
+    }
   }
 
   function settle(quiet = 1200, max = 8000) {
@@ -1705,12 +1722,13 @@
         const fields = self.__dsRead();
         state.fields = fields;
         let any = false;
+        const put = new Set();
         for (const f of fields) {
           if (state.tried[f.key + f.label]) continue;
           state.tried[f.key + f.label] = true;
-          try { if (await fillOne(f)) { any = true; noteFilled(f); } } catch { /* skip field */ }
+          try { if (await fillOne(f)) { any = true; put.add(f.label); noteFilled(f); } } catch { /* skip field */ }
         }
-        if (any) { await sleep(300); showLeft(self.__dsRead()); }
+        if (any) { await sleep(500); state.fields = self.__dsRead(); await refillLists(state.fields, put); showLeft(self.__dsRead()); }
       }, 1500);
     };
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
