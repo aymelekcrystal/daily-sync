@@ -9,6 +9,8 @@
 import type { SlackMessage } from "./client.js";
 
 export interface ReviewItem {
+  /** Which of the form's boxes with these words and this type the item was made from (0 = the first). */
+  at?: number;
   n: number;
   label: string;
   required: boolean;
@@ -74,6 +76,23 @@ export function reviewText(j: ReviewJob, footer = true): string {
   return lines.join("\n");
 }
 
+/**
+ * The box an item stands for among boxes with the same words and type. New items carry the box's place ("at"). An
+ * older item without it: where a twin box was skipped (fewer items than boxes), the item belongs to a box that is
+ * required like itself (an optional "LinkedIn Profile" above a required one took the required one's answer away).
+ */
+export function twinOf<Q extends { label: string; type: string; required: boolean }>(items: ReviewItem[], i: ReviewItem, boxes: Q[]): Q | undefined {
+  const same = items.filter((x) => x.label === i.label && (x.type ?? "") === (i.type ?? ""));
+  const qs = boxes.filter((x) => x.label === i.label && (!i.type || x.type === i.type));
+  if (i.at !== undefined || same.some((x) => x.at !== undefined)) return qs[i.at ?? 0];
+  if (same.length < qs.length) {
+    const alike = qs.filter((q) => q.required === i.required);
+    const mine = same.filter((x) => x.required === i.required);
+    if (alike.length === mine.length) return alike[mine.indexOf(i)];
+  }
+  return qs[Math.max(0, same.indexOf(i))] ?? qs[qs.length - 1];
+}
+
 export type Decision = "approved" | "skipped" | "waiting";
 
 /** Her reaction on the job message; ❌ wins over ✅ if both are there. */
@@ -93,11 +112,22 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
   const out = new Map<number, string>();
   for (const m of replies) {
     if (m.ts === rootTs || m.user !== owner || !m.text) continue;
-    for (const line of m.text.split("\n")) {
-      // "2: answer", "2) answer", "2. answer", "2 - answer"; not "2-3 weeks" or "3.5 years", which are answers themselves
-      // (after a colon the number is plainly an answer: "2:5 years"; only a clock time "9:30" is not)
+    // A numbered list inside one answer ("4: I do it in three steps:" / "1. Review" / "2. Plan" / "3. Automate") is
+    // part of that answer: its lines replaced First Name, Last Name and Email. Lines "1." "2." ... in order, right
+    // under a correction, written as a list ("1." or "1)", not "1:"), stay with the answer above them.
+    const lines = m.text.split("\n");
+    const num = (l: string): number | null => { const x = /^\s*(\d{1,3})\s*[.)]\s+\S/.exec(l); return x ? Number(x[1]) : null; };
+    let cur: number | null = null, next = 1;
+    for (let k = 0; k < lines.length; k++) {
+      const line = lines[k]!;
+      const n = num(line);
+      if (cur !== null && n === next && (n > 1 || lines.slice(k + 1).some((l) => num(l) === 2))) {
+        out.set(cur, (out.get(cur) ?? "") + "\n" + plainSlack(line).trim());
+        next++;
+        continue;
+      }
       const r = /^\s*(\d{1,3})\s*(?:[:)]\s*(?!\d{2}\b)|(?:\.\s+|\s-\s+|-\s+)(?!\d+\s*(?:weeks?|months?|years?|days?|hours?|hafta|g[uü]n|ay|y[ıi]l|saat|k\b|%)))(?!(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december)\b)(.+?)\s*$/i.exec(line);
-      if (r) out.set(Number(r[1]), plainSlack(r[2]!).replace(/^["“]|["”]$/g, "").trim());
+      if (r) { cur = Number(r[1]); next = 1; out.set(cur, plainSlack(r[2]!).replace(/^["“]|["”]$/g, "").trim()); }
     }
   }
   return out;

@@ -21,6 +21,7 @@ import { Ledger } from "../pick/ledger.js";
 import { recordApplied } from "./applied.js";
 import { showOutcome } from "./review.js";
 import type { Slack } from "../slack/client.js";
+import { twinOf } from "../slack/review.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const SUBMIT_RE = /^\s*(submit( application| my application)?|send application|apply( now)?|complete application)\s*$/i;
@@ -39,7 +40,8 @@ function matchFields(rec: JobRecord, fields: PageField[]): Map<number, PageField
   const out = new Map<number, PageField>();
   const used = new Set<string>();
   for (const it of rec.form?.items ?? []) {
-    const f = fields.find((x) => !used.has(x.key) && x.label === it.label && (!it.type || x.type === it.type));
+    const t = twinOf(rec.form?.items ?? [], it, fields);
+    const f = t && !used.has(t.key) ? t : undefined;
     if (f) {
       out.set(it.n, f);
       used.add(f.key);
@@ -78,6 +80,22 @@ export async function robotCheck(page: Page): Promise<boolean> {
 
 async function tell(d: SubmitDeps, rec: JobRecord, text: string): Promise<void> {
   if (d.slack && rec.slack) await d.slack.post(rec.slack.channel, text, rec.slack.ts).catch(() => {});
+}
+
+/** A robot check drawn on the page (a box of some size, not the invisible badge) whose answer is still empty. */
+export function robotBox(page: Page): Promise<boolean> {
+  // (as text: a function compiled by tsx carries helper names the page does not know)
+  return page.evaluate<boolean>(`(() => {
+    const big = (e) => { const r = e.getBoundingClientRect(); return r.width >= 200 && r.height >= 50; };
+    const solved = (name) => [...document.querySelectorAll('[name="' + name + '"]')].some((x) => !!x.value);
+    const frames = [...document.querySelectorAll("iframe")].filter((f) => big(f) && !f.closest(".grecaptcha-badge"));
+    const src = (re) => frames.some((f) => re.test(f.src || ""));
+    const box = (sel) => [...document.querySelectorAll(sel)].some((e) => e.getAttribute("data-size") !== "invisible" && big(e));
+    if ((src(/recaptcha\\/(api2|enterprise)\\/anchor/) || box(".g-recaptcha")) && !solved("g-recaptcha-response")) return true;
+    if ((src(/hcaptcha\\.com/) || box(".h-captcha")) && !solved("h-captcha-response")) return true;
+    if ((src(/challenges\\.cloudflare\\.com/) || box(".cf-turnstile")) && !solved("cf-turnstile-response")) return true;
+    return box(".frc-captcha") && !solved("frc-captcha-solution") && !solved("frc-captcha-response");
+  })()`);
 }
 
 export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): Promise<{ submitted: number; unsure: number }> {
@@ -184,6 +202,14 @@ export async function submitStep(cfg: Config, store: JobStore, d: SubmitDeps): P
         if (!(await btn.count())) {
           store.move(rec, "manual", "no submit button found");
           await tell(d, rec, ":raised_hand: Not sent: I could not find the submit button. Press *Düzelt* on the message above: everything is filled there, you only press Submit.");
+          continue;
+        }
+        // a robot check that is drawn on the form and not solved: the site refuses the press, and a press with no
+        // confirmation ends as "maybe sent", never offered again. Nothing is pressed; it goes to her.
+        if (await robotBox(page).catch((e: unknown) => { log.warn("robot check look failed", { error: String(e).slice(0, 200) }); return true; })) {
+          rec.result = { confirmation: "none", note: "The form shows a robot check." };
+          store.move(rec, "manual", "the form shows a robot check");
+          await tell(d, rec, ":raised_hand: Not sent: the form shows an \"I am not a robot\" check. Press *Düzelt* on the message above: everything is filled there, you tick the check and press Submit.");
           continue;
         }
         store.move(rec, "submitting");

@@ -19,7 +19,7 @@ import type { Llm } from "../llm/llm.js";
 import { coverPdf, draftCover, rulesSection10 } from "../tailor/cover.js";
 import { extractText } from "../tailor/pdfcheck.js";
 import { fieldsHash } from "../forms/hash.js";
-import type { ReviewItem } from "../slack/review.js";
+import { twinOf, type ReviewItem } from "../slack/review.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 
@@ -30,22 +30,26 @@ const CAPTCHA_FIELD = /captcha|(type|enter) (the )?(text|characters|code) (in|fr
 function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date): { items: ReviewItem[]; manual?: string } {
   const items: ReviewItem[] = [];
   let manual: string | undefined;
+  const seen: Record<string, number> = {};
   for (const f of fields) {
     const n = items.length + 1;
     const type = f.type;
+    // the box the item stands for: a skipped twin above it (an optional "LinkedIn Profile" over a required one) must
+    // not take its place when the item is looked up again
+    const at = (seen[f.label + "\n" + f.type] = (seen[f.label + "\n" + f.type] ?? -1) + 1);
     if (f.type === "text" && CAPTCHA_FIELD.test(f.label)) {
       manual ??= "the form asks for the code in a picture";
-      items.push({ n, type, label: f.label, required: true, need: "the code in the picture" });
+      items.push({ n, type, ...(at ? { at } : {}), label: f.label, required: true, need: "the code in the picture" });
       continue;
     }
     const a = answerFor(f, { profile: cfg.profile, answers: cfg.answers, job: rec.job, now });
     if (a.kind === "skip") continue;
-    if (a.kind === "value") items.push({ n, type, label: f.label, required: f.required, answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, standard: a.source === "eeo" || /salary|posting midpoint/.test(a.source) });
-    else if (a.kind === "file") items.push({ n, type, label: f.label, required: f.required, answer: a.file === "resume" ? "tailored resume (PDF below)" : undefined, need: a.file === "cover" ? "cover letter needed" : undefined });
+    if (a.kind === "value") items.push({ n, type, ...(at ? { at } : {}), label: f.label, required: f.required, answer: Array.isArray(a.value) ? a.value.join(", ") : a.value, standard: a.source === "eeo" || /salary|posting midpoint/.test(a.source) });
+    else if (a.kind === "file") items.push({ n, type, ...(at ? { at } : {}), label: f.label, required: f.required, answer: a.file === "resume" ? "tailored resume (PDF below)" : undefined, need: a.file === "cover" ? "cover letter needed" : undefined });
     else if (a.kind === "manual") {
       manual ??= a.reason;
-      items.push({ n, type, label: f.label, required: f.required, need: a.reason });
-    } else items.push({ n, type, label: f.label, required: f.required, need: a.reason });
+      items.push({ n, type, ...(at ? { at } : {}), label: f.label, required: f.required, need: a.reason });
+    } else items.push({ n, type, ...(at ? { at } : {}), label: f.label, required: f.required, need: a.reason });
   }
   return { items, manual };
 }
@@ -61,9 +65,7 @@ function reviewItems(fields: Question[], cfg: Config, rec: JobRecord, now: Date)
  * gave the second box the first one's answer ("United States +1" in the country list, 2026-12-25).
  */
 export function questionFor(rec: JobRecord, i: ReviewItem): Question | undefined {
-  const same = (rec.form?.items ?? []).filter((x) => x.label === i.label && (x.type ?? "") === (i.type ?? ""));
-  const qs = (rec.form?.questions ?? []).filter((x) => x.label === i.label && (!i.type || x.type === i.type));
-  return qs[Math.max(0, same.indexOf(i))] ?? qs[qs.length - 1];
+  return twinOf(rec.form?.items ?? [], i, rec.form?.questions ?? []);
 }
 
 /**
@@ -148,12 +150,9 @@ export const shotPath = (root: string, id: string) => join(root, ".tmp", "shots"
 async function fillAndShoot(page: Page, fields: PageField[], items: ReviewItem[], resume: string | undefined, out: string, cover?: string): Promise<number> {
   // the n-th box with these words gets the n-th item with these words (two "Country" boxes are two questions)
   const byField = new Map<string, ReviewItem>();
-  const used: Record<string, number> = {};
-  for (const f of fields) {
-    const same = items.filter((i) => i.label === f.label);
-    const k = (used[f.label] = (used[f.label] ?? -1) + 1);
-    const it = same[k] ?? same[same.length - 1];
-    if (it) byField.set(f.key, it);
+  for (const it of items) {
+    const f = twinOf(items, it, fields);
+    if (f && !byField.has(f.key)) byField.set(f.key, it);
   }
   const r = await fillAll(page, fields, (f) => {
     const it = byField.get(f.key);
