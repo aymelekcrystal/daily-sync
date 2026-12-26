@@ -88,19 +88,19 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
 
   // engine/forms/vocab.ts
   var VOCAB = {
-    "26445440": "applying basis begin canada country employer employers employment full future hold if immediately job legal live located location offered permanent position posted proof province specified submit time unrestricted upon verification within",
+    "26445440": "basis begin canada employer employers employment full future hold if immediately legal live offered permanent proof submit time unrestricted upon verification within",
     "61189511": "drawn",
     "07d75463": "five government last local served within years",
-    "0b78fc28": "ability background card clearance demonstrate dod eligibility employment green holder including maintain meet obtain pass position purposes requirement requires respond role security states united",
-    "0f5ab0d5": "ability activities affiliates agreements applying before bound but close company compete confidentiality contractual corp disclosure duties employer employment ever familial full inc includes limit non obligations other part past perform personal position relationships restrict solicitation sony subsidiaries time vmd zignaai",
+    "0b78fc28": "ability applicable background card clearance contract demonstrate dod eligibility employment federal government green holder including maintain meet obtain pass position purposes pursuant requirement requirements requires respond role security states united",
+    "0f5ab0d5": "ability activities affiliates agreements applying before bound but close company compete confidentiality contractual corp disclosure duties employer employment ever familial full inc includes limit non obligations other part past perform personal position relationships restrict solicitation subsidiaries time vmd zignaai",
     "109efb97": "consists interview interviews like person phone process time typically zoom",
     "1d27fd3e": "province state",
-    "1f03ec3e": "able alabama angeles annum approved arizona arrangement attendance aurora available bay boston boulder california carmel carolina charlotte chicago colorado comfortable comply confirmed connecticut ct days dc delaware designated distance downtown dss five fl florida following francisco ga georgia harrisburg hq ia if il illinois includes including indianapolis island jersey lawrenceville least location los louisiana ma maine maryland massachusetts md meet mi michigan middletown minnesota missouri mn mountain nc nevada new nh north ny nyc occastional oh ohio ok okay oklahoma once one open oregon pa part pennsylvania playa policy position primarily relocate remote report require requirement requires rhode ri role san sc schedule south state states tennessee texas three thursday time times tn travel tri tuesday two tx utah va view virginia vista washington wednesday week willing wisconsin within work working york",
+    "1f03ec3e": "2x able alabama angeles annum approved arizona arrangement attendance aurora available bay boston boulder california carmel carolina charlotte chicago colorado comfortable comply confirmed connecticut ct days dc delaware designated distance downtown dss five fl florida following francisco ga georgia harrisburg hq ia if il illinois includes including indianapolis island jersey lawrenceville least location los louisiana ma maine maryland massachusetts md meet mi michigan middletown minnesota missouri mn mountain nc nevada new nh north ny nyc occastional oh ohio ok okay oklahoma once one open oregon pa part pennsylvania playa policy position primarily raleigh relocate remote report require requirement requires rhode ri role san sc schedule south state states tennessee texas three thursday time times tn travel tri tuesday two tx utah va view virginia vista washington wednesday week willing wisconsin within work working york",
     "232d3845": "regard",
     "23f53215": "able boston business ma meet meetings needs occasional onboarding onsite open other person quarterly require requirement role team throughout willing year",
-    "264384f8": "applied area bay city co colorado francisco if local located near necessary needed open ready role same san springs willing",
+    "264384f8": "acknowledge applied area bay city co colorado francisco if local located louisiana near necessary needed open pineville position ready requires role same san springs willing",
     "2977525d": "countries country following most one permanent recent",
-    "29de230e": "across actions add ai api apis automated automation aws azure building built business case cd characterization ci circleci cloud codebases communicating comparable cover coverage creation cypress data defect designing developing devops docker entire environments example executing fhir frameworks functional gcp github gitlab hl7 identify implementing improvements including initiatives integrated integration issues jenkins kubernetes leading legacy lifecycle maintaining metrics mocking operated performance pipeline pipelines planning platforms playwright prioritize quality recurring refactoring regression release restful results risks run scripts security selenium similar software stakeholders standards strategies suites teams technical test testing tests tools triaging troubleshooting ui use using well within worked working",
+    "29de230e": "across actions add ai api apis automated automation aws azure bug building built business case cd characterization ci circleci cloud codebases communicating comparable cover coverage creation cypress data defect designing developing devops docker entire environments example executing fhir frameworks functional gcp github gitlab hl7 identify implementing improvements including initiatives integrated integration issues jenkins jira kubernetes leading legacy lifecycle maintained maintaining management metrics mocking operated performance pipeline pipelines planning platforms playwright prioritize project quality recurring refactoring regression release restful results risks run scripts security selenium similar software stakeholders standards strategies suites teams technical test testing tests tools tracking triaging troubleshooting ui use using well within worked working",
     "3644f669": "work",
     "38db1457": "name relationship",
     "3a714e87": "1b admitted alien based clarify continue date employer f1 future help later need needed nonimmigrant require situations sponsor sponsorship states student time tn training under united within",
@@ -117,19 +117,19 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     "69113b90": "active armed duty forces member protected states status united",
     "6f17306d": "spoken written",
     "70b11ddc": "states united",
-    "76fad80d": "active dod eligibility government hold if level maintain none not obtain personnel position requires security",
+    "76fad80d": "ability acceptable active details dod eligibility federal government hold if inactive level maintain none not obtain personnel position positions require requirement requires security",
     "7ba98b07": "chicago example il write",
     "7bc28eb9": "years",
     "7d3c1ee1": "comfortable experience hands most professional testing",
     "7eeee7a2": "apply jobs resume",
-    "8570b3a4": "authorized legally",
-    "872eb6ce": "blockchain building clinical crypto data ehr experience handle indsutry information other patient professional regulated supporting systems technology testing worked workflows working",
+    "872eb6ce": "blockchain building clinical crypto data ehr environment experience fast growth handle high indsutry information other paced patient professional regulated supporting systems technology testing worked workflows working",
     "8a261f15": "assurance building co engineering hands internship job maintaining op paid part production professional relevant software strategy total writing written",
-    "8aac02a2": "1b 1b1 active ahead applying authorization based begin c2c case company continue country cpt ead employ employer employment example future hire holders if includes job legally letter location longer maintain moment opt order permanent plan province re related residency role states status stem temporary term time tn training transfer type united usa work",
+    "8aac02a2": "1b 1b1 active ahead applying authorization based begin c2c card case company continue cpt ead employ employer employment ever example future green holders if includes legally letter longer maintain moment opt order permanent plan re related residency role states status stem temporary term through time tn training transfer type united usa work",
     "8b6bf9f7": "many worked years",
     "8cc74443": "110k 90k accept acknowledge agree align aligns amount annual base based benefits bonus browser cash commission consider contract currency dollars easy express forms freelance fund future gross hour hourly housing hrly include insurance make minimum month monthly new not note number offer opportunity other position posting project provident requested role roles social specific starting supported svgs total usd w2 year yearly",
     "8d914a80": "reason",
     "8ffdefa8": "comfortable w2 working",
+    "90ad2909": "authorized legally",
     "917d6c4d": "accurately describes identify most",
     "93ac6835": "after description job listed review",
     "a08798fb": "authorized employer legally pass require sponsorship work",
@@ -141,26 +141,26 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     "b084f1dd": "location need role specified work",
     "b1d0be27": "job perform",
     "b3d2db6b": "allowed america authorized basis canada citizen eligible employer full future kind legally need needing permanent requiring resident states time transfer united visa work",
-    "b5d162b6": "home local number primary",
+    "b5d162b6": "home local number primary secondary",
     "b768b100": "day least",
     "c2d383c6": "1320a 7b adjudicated against alien armed charge charged child code committed conditions controlled crime defined depressant discharged domestic drug element even ever fda federal federally force forces funded general government harassing identified if imprison imprisoned included including ineligible information instructions intimate issued judge justice magistrate marijuana martial member military more narcotic one other otherwise participate partner person probation programs protection received referred sentence shorter stalking state states stimulant subject substance threatening under uniform united usc use violation violence year",
     "c782ae3f": "perform project related",
     "d2a9af4b": "code live write",
-    "d3cceadf": "available below if link profile url urlplease",
+    "d3cceadf": "available below date ensure if interview link page part process profile reviewed talent team up url urlplease",
     "d86e4e6e": "afs best describes determine eligibility many option positions require roles specific states united",
     "d9561f6c": "above accordance accurate affect allow answers applicant application authorize background best candidacy checking collected collecting collection company conditions consideration contractor correct dates declaration demographic disclosure discrepancies dismissal disqualification during employed employment eu experience facts factual false falsification federal following forms general given grounds if included including interview job knowledge law lead leads listed misleading misrepresentation name not offer omission omissions onboarding page provided purposes qualifications recruitment regulation rejected release reporting rescission researchers responses result resume selecting stated statements storing subject surveys termination terms titles true truthful understood used user verification withdrawn",
     "dd8266ce": "desired",
     "dfb570d1": "latinx",
-    "dfbe0d14": "after consider dd deadline desired forward hired if made mm move new offer passing position process projected selection soonest yyyy",
+    "dfbe0d14": "after consider dd deadline desired forward hired ideal if made mm move new offer passing position process projected selection soonest yyyy",
     "e04f8e1e": "address correctly during free gender interview like personal prefer preferred process use",
     "e737f910": "computer engineering equivalent experience information related relevant science software technology",
     "ed562fc1": "audio comfortable consent consistent evaluation hiring includes internal process team use video",
     "f1824516": "access based below deemed determine eligibility following information law materials meet order position receive require requirements requires responses solely subject technology under used",
     "f1a985ee": "ever states united",
-    "f2563efa": "applying before event opening opportunity person position referred site",
-    "f784181b": "3rcj2dvv agree application apply ask com consent data during employment frequency future give help hiring https information informational job learn like mobile more note number opportunities opt out permission phone policy privacy process providing rates receive relation reply replying review send standard status stop time tinyurl updates use used varies view",
+    "f2563efa": "applying before event open opening opportunity person position referred site",
+    "f784181b": "3rcj2dvv agree application apply com consent data during frequency future give help hiring https informational job like mobile note number opt out permission pertain phone policy privacy process providing rates receive relation reply send standard status stop time tinyurl updates use varies view",
     "f7ac6df9": "able australia canada complete either ireland kingdom new present project remotely zealand",
-    "fb4ce44f": "acknowledge applicable applicants behalf company compliance consent either employment if laws make offer offered party performed receive role statement submitted third undergo understand vendor willing",
+    "fb4ce44f": "acknowledge applicable applicants behalf clearance company completion compliance consent criminal drug either employment if laws make offer offered party performed position receive requires role statement submit submitted successful test third undergo understand upon vendor willing",
     "fd3f390f": "activities auditory chronic click cognitive communication condition consider emotional hearing including information learning life limits major mental mobility more one other person physical seeing speaking status substantially visual"
   };
 
@@ -499,6 +499,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     return /\b(currently|presently|now|active duty|are you (a )?(member|serving))\b/.test(k);
   }
   var CONSENT_NO = /\b(i|we|you)( hereby)? (do not|don t|decline|refuse|withdraw|object|will not|won t|no longer|disagree)\b|^(no|do not|don t|decline|disagree)\b|\bopt out\b/;
+  var KIND_OF_BUSINESS = /^(software|consulting|robotics|health|healthcare|medical|technology|tech|systems?|solutions?|financial|finance|fintech|saas|startup|government|federal|defen[cs]e|staffing|insurance|media|gaming|game|energy|retail|ecommerce|e commerce|banking|bank|biotech|pharma\w*|telecom\w*|automotive|manufacturing|logistics|marketing|advertising|security|cybersecurity|cloud|data|ai|hardware|engineering|construction|education|edtech|legal|travel|hospitality|nonprofit|public|private|fortune|global|large|small|similar|competing|competitor|different|other|previous|tech\w*|it|us|u s|american|consumer|enterprise|b2b|b2c)$/;
   var CONSENT_ABOUT_HER = /\b(i am|i m)( an?| the| currently| not| now)* (\w+ )?(applicant|employee|resident|citizen|member|veteran|student|contractor|located|based|living|over|under|eligible|authori[sz]ed|national)\b/;
   var DID = [
     [/\b(design\w*|build\w*|built|implement\w*|architect\w*|lead\w*|maintain\w*)\b.*\b(test )?automation frameworks?\b|\bautomated test frameworks?\b|\btest automation frameworks?\b/, "frameworks"],
@@ -535,14 +536,22 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/\badmitted to the (united states|u s) under a nonimmigrant visa\b/, (q) => yn(q, false)],
     // US citizen (profile)
     // SMS before consent boxes
-    [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => f.sms === void 0 ? void 0 : yn(q, f.sms)],
+    // a box that asks the opposite ("Opt out of text messages", "Stop text messages") is hers (eighth review A5);
+    // the usual "reply STOP to opt out" / "you can opt out at any time" inside a consent text does not count
+    [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => {
+      if (f.sms === void 0) return void 0;
+      const k = n(q.label).replace(/\b(reply|text|send|msg|message)( the word)? stop\b[^.]*?\b(to )?(opt out|unsubscribe|cancel|end|stop)\b( at any time)?/g, " ").replace(/\bto (opt out|unsubscribe|cancel)\b[^.]*?\b(reply|text|send)( the word)? stop\b/g, " ").replace(/\b(you )?(can|may) (opt out|unsubscribe|cancel)( of [a-z ]+?)?( at any time)?\b/g, " ").replace(/\bopt out at any time\b/g, " ");
+      if (/\bopt(ing|ed)? ?out\b|\bstop\b|\bunsubscribe\w*\b|\bdo not\b|\bdon t\b|\bno longer\b|\bdecline\b|\bwithdraw\w*\b|\bunless\b/.test(k)) return void 0;
+      return yn(q, f.sms);
+    }],
     [/\bhow did you (first |initially )?(hear|learn|find out|find)\b|\bwhere did you (first )?(hear|find|learn|see)\b|^(job |referral )?source$|^how did you hear/, (q, f) => {
       if (!f.heardFrom || /\b(cause|bug|issue|problem|root|defect|flaky|error|failure)\b/.test(n(q.label))) return void 0;
       const want = {
         // LinkedIn alone, not "LinkedIn Recruiter reached out" or "Social Media (LinkedIn, Facebook)" (sixth review B12)
         LinkedIn: [/^linked ?in$/, /^linked ?in (job )?(posting|post|ad|board|jobs?)$/],
         "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /^(our |company )?web ?site$/],
-        "Job board": [/^indeed\b/, /\bindeed\b/, /\bjob (site|board|search)\b/]
+        // a job board in general, not Indeed by name (eighth review A9)
+        "Job board": [/^job (sites?|boards?)$/, /^(online )?job (sites?|boards?|search)\b/, /\b(another|other|online) (online )?job (sites?|boards?)\b/, /\bjob (sites?|boards?|search)\b/, /\bjob posting on a site\b/]
       };
       if (!q.options?.length) return { kind: "value", value: f.heardFrom, source: "facts" };
       const o = chooseOption(q.options, want[f.heardFrom] ?? []);
@@ -562,7 +571,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       if (!f.clearanceEligible || f.clearanceEligible === "ask") return void 0;
       const yes = f.clearanceEligible === "yes";
       if (opts.length) {
-        const o = chooseOption(opts, yes ? [/\bi am eligible\b/, /^yes\b(?!.*\bhold\b)/] : [/\bineligible\b/, /^no\b/]);
+        const o = chooseOption(opts, yes ? [/\bi am eligible\b(?!.*\b(but|not|only|if)\b)/, ...YES] : [/\bineligible\b/, ...NO]);
         return o ? { kind: "value", value: o, source: "facts" } : void 0;
       }
       return yn(q, yes);
@@ -580,7 +589,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       if (/\b(projects? (with|for)|clients?|on behalf of|at your current employer|vendors?|contractor for|through (an?|your) (agency|employer|vendor))\b/.test(k)) return void 0;
       const co = n(c.job.company).split(" ").filter((w) => w.length > 2 && !/^(inc|llc|ltd|corp|the|company|group|technologies|services)$/.test(w))[0];
       const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
-      const aboutThem = co && new RegExp(`\\b${co}\\b`).test(k) || initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
+      const aboutThem = co && new RegExp(`\\b${co}\\b`).test(k) || initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*)\b/.test(k) || !!co && new RegExp(`\\ban? ${co}( \\w+)? company\\b`).test(k) || /\ban? ([A-Z][\w&.-]*) company\b/.test(q.label) && !KIND_OF_BUSINESS.test(n(/\ban? ([A-Z][\w&.-]*) company\b/.exec(q.label)[1]));
       if (!aboutThem || /\bhave you (ever )?(previously )?(applied|interviewed)\b|\breferr|\brelat(ed|ive)|\bfamily\b/.test(k)) return void 0;
       if (q.type === "textarea" || /\bworked with\b/.test(k) && !/\bworked with us\b/.test(k)) return void 0;
       if (f.otherEmployers === void 0) return void 0;
@@ -668,7 +677,8 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       if (!d?.level) return void 0;
       if (!q.options?.length) return { kind: "value", value: d.level, source: "facts" };
       const bachelor = /bachelor/i.test(d.level);
-      const want = bachelor ? [/^bachelor s( degree)?$/, /^bachelor s\b/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
+      const DONE = String.raw`(?!.*\b(no degree|coursework|courses|incomplete|in progress|pursuing|currently|some|partial|enrolled|working towards?|candidate)\b)`;
+      const want = bachelor ? [/^bachelor s( degree)?$/, new RegExp(String.raw`^${DONE}bachelor s\b`), new RegExp(String.raw`^${DONE}(\w+ )?bachelor`), /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, new RegExp(String.raw`^${DONE}(\w+ )?master`), /^m ?s$/] : [new RegExp(String.raw`^${DONE}.*(doctor|phd)`)];
       const o = chooseOption(q.options, want);
       return o ? { kind: "value", value: o, source: "facts" } : void 0;
     }],
@@ -829,7 +839,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       if (!v || v === "ask") return void 0;
       if (v === "yes" && reloc) return { kind: "value", value: reloc, source: "facts" };
       if (q.options?.length) {
-        const o = chooseOption(q.options, v === "yes" ? YES : [/\bnot (able|willing)\b/, /^no\b/]);
+        const o = chooseOption(q.options, v === "yes" ? YES : [/^(i am )?not (able|willing)\b(?!.*\b(but|unless|if|only)\b)/, ...NO]);
         return o && !(v === "yes" && /\b(local|live|living|located|reside|based)\b/.test(n(o))) ? { kind: "value", value: o, source: "facts" } : void 0;
       }
       return yn(q, v === "yes");
@@ -894,7 +904,14 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     if (exact) return exact;
     const words = (x) => norm3(x).split(" ").filter((w) => w.length > 1 || w === "a");
     const tw = new Set(words(text));
-    const hits = options.filter((o) => words(o).length && words(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, ""))));
+    const TURN2 = /\b(but|not|no|yes|except|unless|only|if|maybe|depends?|partly|partially|some|later|soon|yet)\b/;
+    const one = (o) => {
+      const w = norm3(o);
+      if (!t.startsWith(w + " ")) return false;
+      const rest = t.slice(w.length + 1);
+      return !TURN2.test(rest) && !options.some((x) => x !== o && norm3(x) && new RegExp(`\\b${norm3(x)}\\b`).test(rest));
+    };
+    const hits = options.filter((o) => words(o).length && (words(o).length < 2 ? one(o) : words(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, "")))));
     if (hits.length === 1) return hits[0];
     if (hits.length > 1) {
       const best = hits.sort((a, b) => words(b).length - words(a).length);
@@ -908,6 +925,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const name = STATE_NAMES[c.profile.person.state.toUpperCase()];
     return [new RegExp(`^${st}$`), ...name ? [new RegExp(`^${name}$`), new RegExp(`^${name}\\b`)] : []];
   };
+  var CITIZEN_OPTS = [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(?!.*\b(non|not|spouse|requir\w*|sponsor\w*|pending|dual|of a|other)\b)(i am )?(an? )?(us|u s|united states) citizen\b/];
   function yesNo(q, yes, source, text) {
     if (q.options?.length) {
       const o = chooseOption(q.options, yes ? YES_OPTS : NO_OPTS);
@@ -938,7 +956,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/^(your )?(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
     [/\b(phone|mobile|cell|telephone)\b(?!.*\b(country|code|extension|ext|type|carrier)\b)(?<!\b(country|code) .*)/, (q, c) => phone(q, c)],
     // she is a US citizen (profile): status pickers get "US Citizen"
-    [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) => q.options?.length ? choice(q, "US Citizen", [/^(us|u s|united states) citizen$/, /\b(us|u s|united states) citizen\b/], "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
+    [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) => q.options?.length ? choice(q, "US Citizen", CITIZEN_OPTS, "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
     // legal questions about her current employment terms: only she knows (asked once, then learned)
     [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
     [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
@@ -996,7 +1014,9 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       (q) => /\b(require|need)\b.*\b(sponsor|visa)|\bsponsorship\b/.test(n2(q.label)) ? yesNo(q, true, "fixed") : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n2(q.label)) ? yesNo(q, false, "fixed") : NEXT
     ],
     // "the country where this position is located": the posting's country decides (a German posting is not hers)
-    [/\bcountry (where|in which) (this |the )?(job|position|role|opportunity)( is)? (is )?(located|based)\b|\bcountry (for which|in which|where) you are applying\b|\b(country|location) (this|the) (role|job|position) is (based|located) in\b|\bwork in that country\b/, (q, c) => {
+    // (eighth review A6: "country/province where this position is located", "country you are applying to", "your country
+    // of hire", "the Country specified for this position", "the location this job is posted", "the job location")
+    [/\bcountry( province)? (where|in which) (this |the )?(job|position|role|opportunity)( is)? (is )?(located|based|posted)\b|\bcountry( province)? (for which |in which |where |that )?you are applying\b|\b(country|location) (this|the) (role|job|position) is (based|located|posted)( in)?\b|\bwork in that country\b|\bcountry (specified|listed|named|selected) for (this|the) (job|position|role|opportunity)\b|\bcountry of (hire|employment|(this|the) (job|position|role))\b|\b(in|at) the job location\b|\blocation of (this|the) (job|position|role)\b/, (q, c) => {
       const where = jobCountry(c.job);
       if (where === void 0) return { kind: "ask", reason: "which country the job is in" };
       const us = where === "us";
@@ -1016,9 +1036,9 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // a status asked in a text box ("Visa Status (H-1/GC/Citizen)"): her status, not "Yes"
     [/^(?!.*\b(require|need|sponsor\w*|expire\w*|expiration)\b).*\b(visa|immigration|citizenship|work authori[sz]ation|residency) status\b/, (q) => q.options?.length ? NEXT : { kind: "value", value: "US Citizen", source: "profile" }],
     // status pickers asked as a sentence ("What is your current immigration status in the United States? (Select ...)")
-    [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => q.options?.length ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : NEXT],
+    [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => q.options?.length ? choice(q, "US Citizen", CITIZEN_OPTS, "profile") : NEXT],
     // export control questions: the option that says she is a US citizen; "would you meet the requirements" is yes
-    [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => /\blicen[cs]e\b.*\b(required|needed|need|necessary)\b|\b(require|need)\w* an? (export )?licen[cs]e\b/.test(n2(q.label)) ? yesNo(q, false, "profile") : q.options?.length && !chooseOption(q.options, YES_OPTS) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : yesNo(q, true, "profile")],
+    [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => /\blicen[cs]e\b.*\b(required|needed|need|necessary)\b|\b(require|need)\w* an? (export )?licen[cs]e\b/.test(n2(q.label)) ? yesNo(q, false, "profile") : q.options?.length && !chooseOption(q.options, YES_OPTS) ? choice(q, "US Citizen", CITIZEN_OPTS, "profile") : yesNo(q, true, "profile")],
     [/\bverification of (both )?(your )?(identity|authori[sz]ation)\b|\bverify (your )?(identity|employment eligibility)\b/, (q) => yesNo(q, true, "fixed")],
     [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|^(are you|will you be) (legally )?able to work (lawfully )?in the (united states|us|u s)\b/, (q, c) => {
       const o = q.options?.length && !c.answers.workAuthorization.needsSponsorship ? chooseOption(q.options, [/^yes\b(?=.*\b(not|no|without)\b.*\bsponsor)/]) : null;
@@ -1037,7 +1057,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     // citizen of another country, dual citizenship, "related to a citizen employee": not her plain US citizenship
     [/\bnon (us|u s|united states|american) citizen\b|\bnot a (us|u s|united states) citizen\b/, (q) => yesNo(q, false, "fixed")],
     [/\bdual citizen\w*|\bcitizen of (a|any|another) country\b|\bcountry other than\b|\bother citizenships?\b|\b(canadian|mexican|british|indian|chinese|european|eu|uk|turkish) citizen\w*/, () => ({ kind: "ask", reason: "citizenship of another country" })],
-    [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => q.options?.length && !chooseOption(q.options, YES_OPTS) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed")],
+    [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => q.options?.length && !chooseOption(q.options, YES_OPTS) ? choice(q, "US Citizen", CITIZEN_OPTS, "fixed") : yesNo(q, true, "fixed")],
     // one list of "USA-NC", "CAN-ON", ...: her state in her country
     [/^(what|which) state and country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => q.options?.length ? choice(q, `USA-${c.profile.person.state}`, [new RegExp(`^(usa|us) ${c.profile.person.state.toLowerCase()}$`), new RegExp(`\\b${c.profile.person.state.toLowerCase()}\\b.*\\b(usa|united states)\\b`)], "profile") : NEXT],
     [/^(what|which) country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$|^country of residence$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
@@ -1049,16 +1069,16 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     [/\b(under|younger than|below) (the age of )?(18|eighteen)\b/, (q) => yesNo(q, false, "fixed")],
     [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b|\b(18|eighteen) or (older|over|above)\b|\b18\+/, (q) => yesNo(q, true, "fixed")],
     // EEO (her own answers)
-    [/^(?!.*\b(pronoun\w*|\w*pronouns?\w*|identity|orientation|inclusive|design|product|equity|bias|testing|tested|users?)\b).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
-    [/\bhispanic\b|\blatino\b/, (q, c) => c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo")],
-    [/^(?!.*\b(race conditions?|test\w*|races)\b).*(\brace\b|\bethnicity\b)/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white\b/], "eeo")],
+    [/^(?!.*\b(pronoun\w*|\w*pronouns?\w*|identity|orientation|inclusive|design|product|equity|bias|testing|tested|users?)\b).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /^(?!.*\b(trans\w*|male to|to male|non ?binary|but|and|or)\b)(.* )?(female|woman)\b/], "eeo")],
+    [/\bhispanic\b|\blatino\b/, (q, c) => c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [...NO_OPTS, /^(i am )?not hispanic( or latin\w*)?$/], "eeo")],
+    [/^(?!.*\b(race conditions?|test\w*|races)\b).*(\brace\b|\bethnicity\b)/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white (not|non) hispanic( or latin\w*)?( origin)?$/, /^white\b(?!.*\b(hispanic|latin\w*|two|mixed|multi\w*|and|but)\b)/], "eeo")],
     // "I am not a veteran" before "not a protected veteran" ("I identify as a veteran, just not a protected veteran" is not hers)
-    [/\bveteran\b/, (q, c) => choice({ ...q, options: q.options?.filter((o) => !/\b(am|identify as) an? (us |u s )?(protected )?veteran\b/i.test(o)) }, c.answers.eeo.veteran, [/^i am not a veteran\b/, /\bnot a veteran\b/, /^(i am )?not a protected veteran/, /\bdo not fall into\b/, /^no\b/, /^i am not\b/], "eeo")],
+    [/\bveteran\b/, (q, c) => choice({ ...q, options: q.options?.filter((o) => !/\b(am|identify as) an? (us |u s )?(protected )?veteran\b/i.test(o)) }, c.answers.eeo.veteran, [/^i am not a veteran\b/, /\bnot a veteran\b/, /^(i am )?not a protected veteran/, /\bdo not fall into\b/, ...NO_OPTS], "eeo")],
     // "can you perform the essential functions ... with or without reasonable accommodation": yes, not the EEO answer
     [/\bessential (functions|duties)\b|\bwith or without (a )?reasonable accommodation\b/, (q) => yesNo(q, true, "fixed")],
     // "any accommodations you would like to request for the interviews?": none (her EEO answer: no disability)
     [/\baccommodations?\b.*\b(request|need|require)\w*\b|\b(request|need|require)\w*\b.*\baccommodations?\b/, (q, c) => !/^no\b/i.test(c.answers.eeo.disability) && !/\bdo not have\b/i.test(c.answers.eeo.disability) ? NEXT : q.options?.length || q.type === "checkbox" ? yesNo(q, false, "eeo") : q.required ? { kind: "value", value: "No", source: "eeo" } : { kind: "skip", reason: "no accommodation needed" }],
-    [/^(?!.*\b(test\w*|users?|accessib\w*|products?|design\w*|build\w*|applications?|insurance|benefits)\b).*\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b/, /^no\b/], "eeo"), { allow: ["other"] }]
+    [/^(?!.*\b(test\w*|users?|accessib\w*|products?|design\w*|build\w*|applications?|insurance|benefits)\b).*\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b(?!.*\b(but|had|past|history)\b)/, ...NO_OPTS], "eeo"), { allow: ["other"] }]
   ];
   var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   function noticeOption(q, days) {

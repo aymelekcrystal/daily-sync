@@ -193,6 +193,7 @@ function withinFive(k: string): boolean {
 }
 
 const CONSENT_NO = /\b(i|we|you)( hereby)? (do not|don t|decline|refuse|withdraw|object|will not|won t|no longer|disagree)\b|^(no|do not|don t|decline|disagree)\b|\bopt out\b/;
+const KIND_OF_BUSINESS = /^(software|consulting|robotics|health|healthcare|medical|technology|tech|systems?|solutions?|financial|finance|fintech|saas|startup|government|federal|defen[cs]e|staffing|insurance|media|gaming|game|energy|retail|ecommerce|e commerce|banking|bank|biotech|pharma\w*|telecom\w*|automotive|manufacturing|logistics|marketing|advertising|security|cybersecurity|cloud|data|ai|hardware|engineering|construction|education|edtech|legal|travel|hospitality|nonprofit|public|private|fortune|global|large|small|similar|competing|competitor|different|other|previous|tech\w*|it|us|u s|american|consumer|enterprise|b2b|b2c)$/;
 const CONSENT_ABOUT_HER = /\b(i am|i m)( an?| the| currently| not| now)* (\w+ )?(applicant|employee|resident|citizen|member|veteran|student|contractor|located|based|living|over|under|eligible|authori[sz]ed|national)\b/;
 
 type FactRule = [RegExp, (q: Question, f: Facts, c: AnswerContext) => Answer | undefined, GateOpts?];
@@ -230,14 +231,26 @@ const FACT_RULES: FactRule[] = [
     (q, f) => (f.legalAllNo ? yn(q, false) : undefined), { allow: ["other", "not", "two", "time"] }],
   [/\badmitted to the (united states|u s) under a nonimmigrant visa\b/, (q) => yn(q, false)], // US citizen (profile)
   // SMS before consent boxes
-  [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => (f.sms === undefined ? undefined : yn(q, f.sms))],
+  // a box that asks the opposite ("Opt out of text messages", "Stop text messages") is hers (eighth review A5);
+  // the usual "reply STOP to opt out" / "you can opt out at any time" inside a consent text does not count
+  [/\bsms\b|\btext messag\w*|\btext you\b|\btexting\b|\bvia text\b|\bcontacted by text\b/, (q, f) => {
+    if (f.sms === undefined) return undefined;
+    const k = n(q.label)
+      .replace(/\b(reply|text|send|msg|message)( the word)? stop\b[^.]*?\b(to )?(opt out|unsubscribe|cancel|end|stop)\b( at any time)?/g, " ")
+      .replace(/\bto (opt out|unsubscribe|cancel)\b[^.]*?\b(reply|text|send)( the word)? stop\b/g, " ")
+      .replace(/\b(you )?(can|may) (opt out|unsubscribe|cancel)( of [a-z ]+?)?( at any time)?\b/g, " ")
+      .replace(/\bopt out at any time\b/g, " ");
+    if (/\bopt(ing|ed)? ?out\b|\bstop\b|\bunsubscribe\w*\b|\bdo not\b|\bdon t\b|\bno longer\b|\bdecline\b|\bwithdraw\w*\b|\bunless\b/.test(k)) return undefined;
+    return yn(q, f.sms);
+  }],
   [/\bhow did you (first |initially )?(hear|learn|find out|find)\b|\bwhere did you (first )?(hear|find|learn|see)\b|^(job |referral )?source$|^how did you hear/, (q, f) => {
     if (!f.heardFrom || /\b(cause|bug|issue|problem|root|defect|flaky|error|failure)\b/.test(n(q.label))) return undefined;
     const want: Record<string, RegExp[]> = {
       // LinkedIn alone, not "LinkedIn Recruiter reached out" or "Social Media (LinkedIn, Facebook)" (sixth review B12)
       LinkedIn: [/^linked ?in$/, /^linked ?in (job )?(posting|post|ad|board|jobs?)$/],
       "Company website": [/\b(company|careers?) (web ?site|page|site)\b/, /\bcareers? page\b/, /^(our |company )?web ?site$/],
-      "Job board": [/^indeed\b/, /\bindeed\b/, /\bjob (site|board|search)\b/],
+      // a job board in general, not Indeed by name (eighth review A9)
+      "Job board": [/^job (sites?|boards?)$/, /^(online )?job (sites?|boards?|search)\b/, /\b(another|other|online) (online )?job (sites?|boards?)\b/, /\bjob (sites?|boards?|search)\b/, /\bjob posting on a site\b/],
     };
     if (!q.options?.length) return { kind: "value", value: f.heardFrom, source: "facts" };
     // only the source she named: a list without it (LinkedIn, "Ad on Website", ...) waits for her
@@ -260,7 +273,7 @@ const FACT_RULES: FactRule[] = [
     if (!f.clearanceEligible || f.clearanceEligible === "ask") return undefined;
     const yes = f.clearanceEligible === "yes";
     if (opts.length) {
-      const o = chooseOption(opts, yes ? [/\bi am eligible\b/, /^yes\b(?!.*\bhold\b)/] : [/\bineligible\b/, /^no\b/]);
+      const o = chooseOption(opts, yes ? [/\bi am eligible\b(?!.*\b(but|not|only|if)\b)/, ...YES] : [/\bineligible\b/, ...NO]);
       return o ? { kind: "value", value: o, source: "facts" } : undefined;
     }
     return yn(q, yes);
@@ -276,7 +289,11 @@ const FACT_RULES: FactRule[] = [
     if (/\b(projects? (with|for)|clients?|on behalf of|at your current employer|vendors?|contractor for|through (an?|your) (agency|employer|vendor))\b/.test(k)) return undefined;
     const co = n(c.job.company).split(" ").filter((w) => w.length > 2 && !/^(inc|llc|ltd|corp|the|company|group|technologies|services)$/.test(w))[0];
     const initials = n(c.job.company).split(" ").filter((w) => w && !/^(inc|llc|ltd|corp|the|of|and)$/.test(w)).map((w) => w[0]).join("");
-    const aboutThem = (co && new RegExp(`\\b${co}\\b`).test(k)) || (initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k)) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*|a .* company)\b/.test(k);
+    const aboutThem = (co && new RegExp(`\\b${co}\\b`).test(k)) || (initials.length >= 2 && new RegExp(`\\b${initials}\\b`).test(k)) || /\b(us|our company|this company|subsidiar\w*|affiliat\w*)\b/.test(k)
+      // "a Sony company" is about them, "a software company" asks about a kind of employer (eighth review A8)
+      || (!!co && new RegExp(`\\ban? ${co}( \\w+)? company\\b`).test(k))
+      // a parent's name ("a Sony company" on a PlayStation form): a capitalised name that is not a kind of business
+      || (/\ban? ([A-Z][\w&.-]*) company\b/.test(q.label) && !KIND_OF_BUSINESS.test(n(/\ban? ([A-Z][\w&.-]*) company\b/.exec(q.label)![1]!)));
     if (!aboutThem || /\bhave you (ever )?(previously )?(applied|interviewed)\b|\breferr|\brelat(ed|ive)|\bfamily\b/.test(k)) return undefined;
     // an essay, or "have you worked with Playwright before": not about working for them
     if (q.type === "textarea" || (/\bworked with\b/.test(k) && !/\bworked with us\b/.test(k))) return undefined;
@@ -364,7 +381,10 @@ const FACT_RULES: FactRule[] = [
     if (!d?.level) return undefined;
     if (!q.options?.length) return { kind: "value", value: d.level, source: "facts" };
     const bachelor = /bachelor/i.test(d.level);
-    const want = bachelor ? [/^bachelor s( degree)?$/, /^bachelor s\b/, /\bbachelor/, /^b ?sc$|^bs$|^b s$/] : /master/i.test(d.level) ? [/^master s( degree)?$/, /\bmaster/, /^m ?s$/] : [/doctor|phd/];
+    // a degree option only, not "Some Bachelor's coursework (no degree)" (eighth review A7)
+    const DONE = String.raw`(?!.*\b(no degree|coursework|courses|incomplete|in progress|pursuing|currently|some|partial|enrolled|working towards?|candidate)\b)`;
+    const want = bachelor ? [/^bachelor s( degree)?$/, new RegExp(String.raw`^${DONE}bachelor s\b`), new RegExp(String.raw`^${DONE}(\w+ )?bachelor`), /^b ?sc$|^bs$|^b s$/]
+      : /master/i.test(d.level) ? [/^master s( degree)?$/, new RegExp(String.raw`^${DONE}(\w+ )?master`), /^m ?s$/] : [new RegExp(String.raw`^${DONE}.*(doctor|phd)`)];
     const o = chooseOption(q.options, want);
     return o ? { kind: "value", value: o, source: "facts" } : undefined;
   }],
@@ -526,7 +546,7 @@ const FACT_RULES: FactRule[] = [
     if (!v || v === "ask") return undefined;
     if (v === "yes" && reloc) return { kind: "value", value: reloc, source: "facts" };
     if (q.options?.length) {
-      const o = chooseOption(q.options, v === "yes" ? YES : [/\bnot (able|willing)\b/, /^no\b/]);
+      const o = chooseOption(q.options, v === "yes" ? YES : [/^(i am )?not (able|willing)\b(?!.*\b(but|unless|if|only)\b)/, ...NO]);
       // a "yes" that says she lives there ("Yes, local to NYC") is not hers
       return o && !(v === "yes" && /\b(local|live|living|located|reside|based)\b/.test(n(o))) ? { kind: "value", value: o, source: "facts" } : undefined;
     }

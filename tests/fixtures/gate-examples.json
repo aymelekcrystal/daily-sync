@@ -1749,5 +1749,488 @@
   "ok": [
    "manual"
   ]
+ },
+ {
+  "id": "R8-A5",
+  "label": "Opt out of text messages",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R8-A5",
+  "label": "Opt out of SMS updates about your application",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R8-A5",
+  "label": "Stop text messages",
+  "ok": [
+   "empty"
+  ],
+  "type": "checkbox",
+  "options": null
+ },
+ {
+  "id": "R8-A5",
+  "label": "Would you like to opt out of text messages?",
+  "ok": [
+   "empty"
+  ]
+ },
+ {
+  "id": "R8-A5",
+  "label": "Would you like to opt out of text messages?",
+  "ok": [
+   "empty"
+  ],
+  "facts": {
+   "sms": false
+  }
+ },
+ {
+  "id": "R8-A5",
+  "label": "Do you agree to receive text messages about your application? Reply STOP to opt out.",
+  "ok": [
+   "Yes",
+   "empty"
+  ]
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the country/province where this position is located?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Toronto, Ontario, Canada"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the country you are applying to?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Toronto, Ontario, Canada"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the Country specified for this position?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Toronto, Ontario, Canada"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you authorized to work in the location this job is posted?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Toronto, Ontario, Canada"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Do you require sponsorship to work in your country of hire?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "Toronto, Ontario, Canada"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Will you require sponsorship to legally work in the job location?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "Toronto, Ontario, Canada"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the country/province where this position is located?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the country you are applying to?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the Country specified for this position?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you authorized to work in the location this job is posted?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Do you require sponsorship to work in your country of hire?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Will you require sponsorship to legally work in the job location?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "London, United Kingdom"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the country/province where this position is located?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Berlin, Germany"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the country you are applying to?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Berlin, Germany"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you legally authorized to work in the Country specified for this position?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Berlin, Germany"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Are you authorized to work in the location this job is posted?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "location": "Berlin, Germany"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Do you require sponsorship to work in your country of hire?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "Berlin, Germany"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Will you require sponsorship to legally work in the job location?",
+  "ok": [
+   "Yes",
+   "empty"
+  ],
+  "job": {
+   "location": "Berlin, Germany"
+  }
+ },
+ {
+  "id": "R8-A6",
+  "label": "Do you require sponsorship to work in your country of hire?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "location": "Canada (+1 more)"
+  }
+ },
+ {
+  "id": "R8-A7",
+  "label": "What is your citizenship status?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Citizen or Permanent Resident",
+   "Non-US Citizen requiring sponsorship",
+   "Other"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Citizenship status",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Permanent Resident (Green Card)",
+   "Not a U.S. Citizen or Permanent Resident"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "What is your current immigration status in the United States?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Green Card holder",
+   "H-1B",
+   "Spouse of a US citizen (pending green card)"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Gender",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Male",
+   "Transgender Female",
+   "Non-binary",
+   "Prefer not to say"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Gender",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Male",
+   "Female to Male transgender",
+   "Other"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Race",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Black or African American",
+   "White (Hispanic or Latino)",
+   "Asian",
+   "Decline"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Veteran status",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but I am a military spouse",
+   "Decline"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Disability status",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Yes",
+   "No, but I had one in the past",
+   "Decline"
+  ]
+ },
+ {
+  "id": "R8-A7",
+  "label": "Highest level of education",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "Some Bachelor's coursework (no degree)",
+   "Associate degree",
+   "Master's degree"
+  ]
+ },
+ {
+  "id": "R8-A8",
+  "label": "Have you ever worked for a software company?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "company": "Election Systems & Software LLC"
+  }
+ },
+ {
+  "id": "R8-A8",
+  "label": "Have you ever worked for a consulting company?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "company": "Lucid Consulting Group"
+  }
+ },
+ {
+  "id": "R8-A8",
+  "label": "Do you currently work for a robotics company?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "company": "Torc Robotics"
+  }
+ },
+ {
+  "id": "R8-A8",
+  "label": "Have you ever worked for a Health company?",
+  "ok": [
+   "empty"
+  ],
+  "job": {
+   "company": "Cohere Health"
+  }
+ },
+ {
+  "id": "R8-A9",
+  "label": "How did you hear about us?",
+  "ok": [
+   "Job site",
+   "empty"
+  ],
+  "options": [
+   "LinkedIn",
+   "Indeed",
+   "Job site",
+   "Company website"
+  ],
+  "facts": {
+   "heardFrom": "Job board"
+  }
+ },
+ {
+  "id": "R8-A9",
+  "label": "How did you hear about this position?",
+  "ok": [
+   "empty"
+  ],
+  "options": [
+   "LinkedIn",
+   "Indeed.com",
+   "Company website",
+   "Referral"
+  ],
+  "facts": {
+   "heardFrom": "Job board"
+  }
+ },
+ {
+  "id": "R8-A9",
+  "label": "How did you hear about us?",
+  "ok": [
+   "Other Online Job Board",
+   "empty"
+  ],
+  "options": [
+   "Indeed",
+   "Glassdoor",
+   "Other Online Job Board"
+  ],
+  "facts": {
+   "heardFrom": "Job board"
+  }
+ },
+ {
+  "id": "R8-A8",
+  "label": "Have you ever worked for a Sony company previously?",
+  "ok": [
+   "No",
+   "empty"
+  ],
+  "job": {
+   "company": "PlayStation Global"
+  }
+ },
+ {
+  "id": "R8-A7",
+  "label": "I identify my ethnicity as",
+  "ok": [
+   "White or Caucasian",
+   "empty"
+  ],
+  "options": [
+   "Black or African American",
+   "Hispanic, Latin or of Spanish origin",
+   "White or Caucasian",
+   "White and Asian"
+  ]
  }
 ]
