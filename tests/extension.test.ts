@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser } from "playwright-core";
 import { loadConfig } from "../engine/core/config.js";
-import { root } from "./helpers.js";
+import { root, TEST_PDF } from "./helpers.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const run = existsSync(CHROME) ? describe : describe.skip;
@@ -20,7 +20,7 @@ const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
     sendMessage(msg, cb) {
       setTimeout(() => {
         if (msg.type === "queue") cb({ ok: true, data: (() => { const q = ${JSON.stringify(queue)}; const m = /[#&]ds=([^&]+)/.exec(location.hash); let id = m ? decodeURIComponent(m[1]) : ""; try { if (id) sessionStorage.setItem("__bg_id", id); else id = sessionStorage.getItem("__bg_id") || ""; } catch {} for (const j of q.jobs || []) if (j.id === id && !j.keepUrl) j.url = location.href.split("#")[0]; return q; })() });
-        else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
+        else if (msg.type === "file") cb({ ok: true, data: btoa(window.__store.__pdf ?? ${JSON.stringify(TEST_PDF)}) });
         else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
         else if (msg.type === "store:get") cb({ ok: true, data: window.__store[msg.key] ?? null });
         else if (msg.type === "store:set") { window.__store[msg.key] = msg.value; cb({ ok: true }); }
@@ -28,6 +28,7 @@ const stub = (queue: unknown, store: Record<string, unknown> = {}) => `
     else if (msg.type === "pending:clear") { try { sessionStorage.removeItem("__bg_pend"); } catch {} cb({ ok: true }); }
     else if (msg.type === "pending?") { let p = null; try { p = JSON.parse(sessionStorage.getItem("__bg_pend") || "null"); } catch {} if (p && (Date.now() - p.at > 300000 || p.hops >= 2)) p = null; if (p) { try { sessionStorage.setItem("__bg_pend", JSON.stringify({ ...p, hops: p.hops + 1 })); } catch {} } cb({ ok: true, data: p }); }
     else if (msg.type === "claim") { const k = "sent:" + msg.id; const granted = !window.__store[k]; if (granted) window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted } }); }
+        else if (msg.type === "from?") cb({ ok: true, data: window.__store.__from ?? null });
         else { if (String(msg.type).startsWith("auto:")) window.__msgs.push(msg); cb({ ok: true, data: null }); }
       }, 5);
     } } };`;
@@ -99,7 +100,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
   }, 30000);
 
   it("Gönder (send=1): fills, presses Submit once, reports sent after the confirmation page", async () => {
-    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", resume: "profile/state/pdf/x/r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }] }] };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue));
@@ -114,7 +115,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
   }, 40000);
 
   it("Gönder never presses Submit again for a job already sent from another tab", async () => {
-    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", resume: "profile/state/pdf/x/r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }] }] };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue, { "u:sent:ashby:acme:2": "2026-12-09T20:00:00Z", "sent:ashby:acme:2": "2026-12-09T20:00:00Z" }));
@@ -127,7 +128,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
   }, 30000);
 
   it("automatic sending (auto=1): reports the click and the confirmed send to the extension, send does not start a run", async () => {
-    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y",
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", resume: "profile/state/pdf/x/r.pdf",
       items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }] }] };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue));
@@ -143,7 +144,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
   }, 40000);
 
   it("automatic sending never presses Submit with a required box empty: it reports why and stops", async () => {
-    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", items: [{ n: 1, label: "First Name", answer: "Crystal" }] }] };
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", resume: "profile/state/pdf/x/r.pdf", items: [{ n: 1, label: "First Name", answer: "Crystal" }] }] };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue));
     await page.goto(page0.replace("form-basic", "form-autosend") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1&auto=1");
@@ -157,7 +158,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.close();
   }, 40000);
   it("automatic sending fills again when a late-loading page wipes the boxes, then sends (2026-12-23)", async () => {
-    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Email", answer: "c@example.com" }] }] };
+    const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", resume: "profile/state/pdf/x/r.pdf", items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Email", answer: "c@example.com" }] }] };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue));
     await page.goto(page0.replace("form-basic", "form-late") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1&auto=1");
@@ -399,6 +400,106 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(w).toEqual({ tel: "+19195550123", flag: "Select country calling code: United States", uploads: 1, cl: 0, gen: "Female", why: "", ci: ["Raleigh", "Raleigh"], near: "Raleigh, NC", kb: "Day", av: expect.stringMatching(/^\d\d\/\d\d\/20\d\d$/) as string, check: ["own words: Tell us why you are interested in this role."], auth: "true", sp: "0",
       st1: "North Carolina", pay: "105000", cur: "US Dollar", per: "Yearly", heard: "Acme Career Site",
       left: ["Commuting distance", "Do you have references?"], wrong: [], sent: false });
+    await page.close();
+  }, 60000);
+
+  // ClearCompany (2026-12-26): the posting is on apply.clearcompany.com, its Apply opens <company>.clearcompany.com in a
+  // new tab without the tag, and the form there showed no resume
+  const CC = "05cb3a93-0ccd-c774-20e0-d6c7e860b88f";
+  const clear = async (from?: string) => {
+    const queue = {
+      resumeStem: "Ada_Test",
+      ctx: { profile: { person: { state: "NC", city: "Raleigh", country: "United States" } }, answers: { learned: {}, facts: {} } },
+      jobs: [{ id: "indeed:1", keepUrl: true, company: "Acme", title: "QA", url: `https://apply.clearcompany.com/acme?jobId=${CC}&source=JB`, resume: "profile/state/pdf/x/Ada_Test_Resume.pdf",
+        items: [{ n: 1, label: "Legal First Name", answer: "Ada" }] }],
+      bank: {},
+    };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue, from ? { __from: from } : {}));
+    await page.addInitScript({ content: `addEventListener("DOMContentLoaded", () => { ${ext("read.js")}\n${ext("content.js")} });` });
+    const form = `<!doctype html><h1>QA</h1><form><h4>Resume</h4><input type="file" id="cv" name="files[]"><label for="fn">Legal First Name *</label><input id="fn" required>
+      <label for="st">State or Province *</label><select id="st" required></select><label for="co">Country *</label><select id="co" required><option></option><option>UNITED STATES</option><option>CANADA</option></select><button type="button">Continue</button></form>
+      <script>const load = () => { st.innerHTML = "<option></option><option>Alabama</option><option>North Carolina</option>"; }; load(); co.addEventListener("change", () => setTimeout(load, 50));</script>`;
+    await page.route("https://*/**", (r) => {
+      const u = new URL(r.request().url());
+      if (u.hostname === "apply.clearcompany.com") return r.fulfill({ contentType: "text/html", body: `<!doctype html><h1>QA</h1><a target="_blank" href="https://acme.clearcompany.com/careers/jobs/${CC}/apply?source=JB">APPLY</a>` });
+      return r.fulfill({ contentType: "text/html", body: form });
+    });
+    const see = () => page.evaluate(() => ({ fn: (document.getElementById("fn") as HTMLInputElement).value, st: (document.getElementById("st") as HTMLSelectElement).value, cv: (document.getElementById("cv") as HTMLInputElement).files!.length,
+      panel: [...document.querySelectorAll("*")].map((e) => e.shadowRoot?.textContent ?? "").join(" ") }));
+    return { page, see };
+  };
+
+  it("Apply that opens another address in a new tab: the form opens in this tab with its posting, resume and answers", async () => {
+    const { page, see } = await clear();
+    await page.goto(`https://apply.clearcompany.com/acme?jobId=${CC}&source=JB#ds=${encodeURIComponent("indeed:1")}`);
+    await page.waitForURL(/acme\.clearcompany\.com/, { timeout: 20000 });
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
+    expect(await see()).toMatchObject({ fn: "Ada", st: "North Carolina", cv: 1, panel: expect.stringContaining("Press Continue") as string });
+    await page.close();
+  }, 60000);
+
+  it("the form opened by hand, without the tag: the posting's own code in the address finds the resume; another posting's does not", async () => {
+    const { page, see } = await clear();
+    await page.goto(`https://acme.clearcompany.com/careers/jobs/${CC}/apply/5d1e1453-6f4f-5901-6b32-47a53715bfea?source=JB`);
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
+    expect(await see()).toMatchObject({ fn: "Ada", cv: 1 });
+    await page.close();
+    const other = await clear();
+    await other.page.goto("https://acme.clearcompany.com/careers/jobs/11111111-0ccd-c774-20e0-d6c7e860b88f/apply");
+    await other.page.waitForTimeout(5000);
+    expect(await other.see()).toMatchObject({ fn: "", cv: 0 });
+    await other.page.close();
+  }, 60000);
+
+  it("a form reached from a posting whose code is not in the address: asks first, then fills on her press", async () => {
+    const { page, see } = await clear("indeed:1");
+    await page.goto("https://acme.clearcompany.com/form/9");
+    await page.waitForTimeout(5000);
+    expect(await see()).toMatchObject({ fn: "", cv: 0, panel: expect.stringContaining("its resume is ready") as string });
+    await page.evaluate(() => (window as unknown as { __dsFillNow: () => void }).__dsFillNow());
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
+    expect(await see()).toMatchObject({ fn: "Ada", cv: 1 });
+    await page.close();
+  }, 60000);
+
+  // Crystal, 2026-12-26: a resume must never go out empty or broken
+  it("never sends with a resume that is empty, cut off, blank or someone else's, nor with none at all", async () => {
+    const blank = "%PDF-1.3\nstream\n0 0 m\nendstream\n%%EOF";
+    const bad: [string, Record<string, unknown>, string][] = [
+      ["", {}, "not a PDF"], [TEST_PDF.slice(0, 1500), {}, "cut off"], [blank, {}, "no text"], [TEST_PDF.replace(/Aymelek/g, "Other"), {}, "name is not in it"], [TEST_PDF, { resume: undefined }, "no checked resume"],
+    ];
+    await Promise.all(bad.map(async ([pdf, over, why]) => {
+      const queue = { resumeStem: "Crystal_Aymelek", bank: {}, jobs: [{ id: "ashby:acme:2", company: "Acme", title: "QA", url: "https://example.com/y", resume: "profile/state/pdf/x/r.pdf",
+        items: [{ n: 1, label: "First Name", answer: "Crystal" }, { n: 2, label: "Are you at least 18 years old?", answer: "Yes" }], ...over }] };
+      const page = await browser.newPage();
+      await page.addInitScript(stub(queue, { __pdf: pdf }));
+      await page.goto(page0.replace("form-basic", "form-autosend") + "#ds=" + encodeURIComponent("ashby:acme:2") + "&send=1&auto=1");
+      await page.addScriptTag({ content: ext("read.js") });
+      await page.addScriptTag({ content: ext("content.js") });
+      await page.waitForFunction(() => (window as unknown as { __msgs: { type: string }[] }).__msgs.length > 0, undefined, { timeout: 40000 });
+      const w = await page.evaluate(() => ({ msg: (window as unknown as { __msgs: { sent?: boolean; why?: string }[] }).__msgs[0]!, clicks: (window as unknown as { __clicks?: number }).__clicks ?? 0, files: (document.getElementById("cv") as HTMLInputElement).files!.length, panel: [...document.querySelectorAll("*")].map((e) => e.shadowRoot?.textContent ?? "").join(" ") }));
+      expect(w, why).toMatchObject({ msg: { sent: false }, clicks: 0, files: 0 });
+      expect(w.msg.why + w.panel).toMatch(new RegExp(why + "|could not be attached|not attached"));
+      await page.close();
+    }));
+  }, 60000);
+
+  it("every waiting resume in the records passes the same check the browser makes", async () => {
+    const dir = join(root, "profile/state");
+    const jobs = (JSON.parse(readFileSync(join(dir, "queue.json"), "utf8")) as { jobs: { resume?: string }[] }).jobs.filter((j) => j.resume);
+    const src = ext("content.js");
+    const fn = src.slice(src.indexOf("async function pdfFault"), src.indexOf("async function attach("));
+    const page = await browser.newPage();
+    const pdfs = [...new Set(jobs.map((j) => j.resume!))].map((p) => [p, existsSync(join(root, p)) ? readFileSync(join(root, p)).toString("base64") : ""]);
+    const faults = await page.evaluate(async ([code, list]) => {
+      const state = { data: { resumeStem: "Crystal_Aymelek" } };
+      const check = new Function("state", code + "; return pdfFault;")(state) as (b: Uint8Array) => Promise<string>;
+      const out: string[] = [];
+      for (const [p, b] of list as string[][]) { const f = await check(Uint8Array.from(atob(b!), (c) => c.charCodeAt(0))); if (f) out.push(p + ": " + f); }
+      return out;
+    }, [fn, pdfs] as [string, string[][]]);
+    expect(faults).toEqual([]);
     await page.close();
   }, 60000);
 });

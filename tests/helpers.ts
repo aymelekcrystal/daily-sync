@@ -29,3 +29,6 @@ export class ScriptedLlm implements Llm {
     throw new Error("no scripted answer for prompt: " + prompt.slice(0, 80));
   }
 }
+
+/** A PDF as the engine makes it: text drawn on the page, with the names the tests use in it. */
+export const TEST_PDF = `%PDF-1.3\n1 0 obj\n<<>>\nstream\n${"(Crystal Aymelek Ada Test QA Automation Engineer with tests) Tj\n".repeat(30)}endstream\nendobj\n%%EOF`;

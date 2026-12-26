@@ -988,7 +988,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       return v ? { kind: "value", value: v, source: "learned" } : NEXT;
     }],
     [/^(in )?(what|which) city (and |or )?state (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => q.options?.length ? NEXT : { kind: "value", value: `${c.profile.person.city}, ${c.profile.person.state}`, source: "profile" }],
-    [/^state( province)?$|^province$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
+    [/^state( (or )?province( (or )?(territory|region))?)?$|^province$|^province or state$|^state or (territory|region)$|^(from )?which state will you be working( from)?$/, (q, c) => choice(q, c.profile.person.state, [new RegExp(`^${c.profile.person.state.toLowerCase()}$`), /^north carolina$/], "profile")],
     [/^(phone|mobile)( number)? country( code)?$|^country (calling )?code$|^select country calling code\b/, (q) => !q.options?.length ? { kind: "value", value: "+1", source: "profile" } : choice(q, "United States (+1)", [/^united states\b.*\b1$|^1 united states$/, /^1 us\b/, /^(us|usa)\b.*\b1$/, /^1$/, /^united states( of america)?$/, /^us$/], "profile")],
     [/^country$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
     // a whole address asked in one box ("current address including street, city, state, ZIP and country")

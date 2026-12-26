@@ -397,7 +397,21 @@ chrome.alarms.onAlarm.addListener((a) => {
 let acctLockQ = Promise.resolve();
 async function handle(msg, sender) {
   // which job a tab is on (kept in session storage: the worker sleeps between messages)
-  if (msg.type === "tabjob") { if (sender.tab) await chrome.storage.session.set({ ["tab" + sender.tab.id]: msg.id }); return { ok: true }; }
+  if (msg.type === "tabjob") {
+    if (sender.tab) {
+      const id = String(msg.id || "").split("\n")[0];
+      await chrome.storage.session.set({ ["tab" + sender.tab.id]: msg.id, ...(id ? { ["from" + sender.tab.id]: { id, at: Date.now() } } : {}) });
+    }
+    return { ok: true };
+  }
+  // the posting this tab, or the tab that opened it, was on in the last half hour (Apply that opens a new tab)
+  if (msg.type === "from?") {
+    if (!sender.tab) return { ok: true, data: null };
+    const ks = [sender.tab.id, sender.tab.openerTabId].filter((x) => x != null).map((x) => "from" + x);
+    const got = await chrome.storage.session.get(ks);
+    const f = ks.map((k) => got[k]).find((x) => x && Date.now() - x.at < 30 * 60 * 1000);
+    return { ok: true, data: f ? f.id : null };
+  }
   if (msg.type === "tabjob?") { const k = sender.tab ? "tab" + sender.tab.id : ""; const v = k ? (await chrome.storage.session.get(k))[k] : null; return { ok: true, data: v || null }; }
   if (msg.type === "queue") {
     // "Allow User Scripts" was just turned on (or the page code is missing): switch to the self-updating copy
@@ -414,6 +428,12 @@ async function handle(msg, sender) {
     return { ok: true, data: await queue(msg.force) };
   }
   if (msg.type === "auto:clicked" || msg.type === "auto:done") { await autoReport(msg, sender); return { ok: true }; }
+  // the prepared resume or cover letter in a tab of the extension's own (view.html reads the path after "#")
+  if (msg.type === "view") {
+    if (!/^profile\/state\/pdf\/[^#?]+\.pdf$/.test(String(msg.path || ""))) return { ok: false, error: "not a prepared file" };
+    await chrome.tabs.create({ url: chrome.runtime.getURL("view.html") + "#" + encodeURIComponent(msg.path), ...(sender.tab ? { openerTabId: sender.tab.id, index: sender.tab.index + 1 } : {}) });
+    return { ok: true };
+  }
   if (msg.type === "file") return { ok: true, data: await file(msg.path) };
   if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); if (msg.body && msg.body.sent) lineupSent(sender.tab && sender.tab.id, msg.body.job).catch(() => {}); return { ok: true, data: r }; }
   if (msg.type === "lineup") return { ok: true, data: await lineup(msg.act) };
