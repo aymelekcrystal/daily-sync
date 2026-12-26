@@ -1,6 +1,6 @@
 {
  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26787",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26787",
   "ats": "oracle",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T02:23:03.960Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:30.053Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251870.033009"
  }
 }

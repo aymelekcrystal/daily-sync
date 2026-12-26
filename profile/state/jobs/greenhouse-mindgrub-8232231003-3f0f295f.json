@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:mindgrub:8232231003",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:mindgrub:8232231003",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T02:23:03.960Z",
    "note": "17 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:27.137Z"
   }
  ],
  "fit": {
@@ -740,5 +744,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251867.114039"
  }
 }

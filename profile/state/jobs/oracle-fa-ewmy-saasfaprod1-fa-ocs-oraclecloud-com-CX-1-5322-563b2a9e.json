@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:5322",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:5322",
   "ats": "oracle",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T02:23:03.960Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:29.685Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251869.662439"
  }
 }

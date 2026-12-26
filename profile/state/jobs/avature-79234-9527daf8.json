@@ -1,6 +1,6 @@
 {
  "id": "avature:79234",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "avature:79234",
   "ats": "avature",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T02:23:03.960Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:26.937Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251866.913589"
  }
 }

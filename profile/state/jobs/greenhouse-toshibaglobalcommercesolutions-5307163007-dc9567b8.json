@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:toshibaglobalcommercesolutions:5307163007",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:toshibaglobalcommercesolutions:5307163007",
   "ats": "greenhouse",
@@ -34,6 +34,10 @@
    "state": "prepared",
    "at": "2026-12-26T02:23:03.960Z",
    "note": "27 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:28.463Z"
   }
  ],
  "fit": {
@@ -1102,5 +1106,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251868.440039"
  }
 }
