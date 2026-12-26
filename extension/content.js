@@ -31,7 +31,7 @@
       && ![...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog[open]')].some((d) => { const r = d.getBoundingClientRect(); return r.width > 0 && r.height > 0 && d.querySelectorAll("button, [role=button], input[type=button], input[type=submit]").length >= 2 && /are you sure|confirm|cancel/i.test(d.innerText || ""); });
   };
   // a password box by what it is, whatever it is called ("Passcode", "Confirm"): never filled, read, learned or recorded
-  const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || /password/i.test(e.getAttribute("autocomplete") || "")); };
+  const pwBox = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && (e.type === "password" || e.hasAttribute("data-ds-code") || /password/i.test(e.getAttribute("autocomplete") || "")); };
   const SECRET = /password|passcode|\bpin\b|social security|\bssn\b|date of birth|\bdob\b|passport|licen[cs]e number|national id|\bid number\b|tax id|\bitin\b|bank|account number|routing|card number|\bcvv\b|security (answer|question)|maiden name|verification code|\d[- ]digit code|one[- ]time (code|password)|\botp\b|code (we|that we|you) (sent|emailed|texted|received)/i;
   // a button that only opens the form (Zoho Recruit)
   // wording that contains the confirmation words but says the opposite
@@ -578,11 +578,13 @@
     // Workday reads the resume after the upload: going on before that loses what it fills in on the next pages
     for (let i = 0; i < 40 && isWorkday() && document.querySelector(`${WD("file-upload-input-ref")}`) && !/successfully uploaded|upload successful/i.test(document.body.innerText || "") && document.querySelector('input[type="file"]')?.files?.length; i++) await sleep(500);
     state.stepAt = stepMark();
+    state.stepPress = Date.now();
     // the steps passed forward: a page she goes back to is one of these, and is left as she has it
     (state.passed = state.passed || new Set()).add(state.stepAt);
     tap(btn);
-    for (let i = 0; i < 40; i++) { await sleep(500); if (stepMoved()) break; }
-    if (!stepMoved()) return false;
+    // (a page that asks for an emailed code over the same page is a new page too)
+    for (let i = 0; i < 40; i++) { await sleep(500); if (stepMoved() || codeAsk()) break; }
+    if (!stepMoved() && !codeAsk()) return false;
     await settle();
     state.settled = false;
     state.tried = {};
@@ -812,6 +814,112 @@
       state.waitingSignIn = false;
       state.settled = false;
       setTimeout(() => fill(), 2000);
+    }, 2000);
+  }
+
+  // ---- a code the site mails to her ("confirm your identity using the one-time pass code"): read from her own
+  // application Gmail, which is signed in in this Chrome, and typed on this page. The background does the reading and
+  // gives a code only to this posting's own site and only from a mail of that site or company ("mail:code").
+  // Two kinds stay with her: a code sent by text message, and a code that a site mails to check that she is a person
+  // (Greenhouse: "enter the 8-character code to confirm you're a human"): that is a robot check, never solved here.
+  const CODE_BOX = /one[-_ ]?time|\botp\b|pass[-_ ]?code|(verif\w*|confirm\w*|security|identity|access|auth\w*)[-_ ]*(pin|code|number|input)|\bpin[-_ ]?code|\d[- ]?digit (pin|code)/i;
+  const CODE_MAILED = /\b(sent|send|e-?mailed|mailed)\b[^]{0,160}(\be-?mail\b|\binbox\b|\S@\S)|\be-?mail\b[^]{0,120}\b(pass ?)?code\b|\bcode\b[^]{0,120}\be-?mail\b|check your (e-?mail|inbox)/i;
+  const CODE_HUMAN = /\b(human|robot|bots?|real person)\b/i;
+  const CODE_VERIFY = /^\s*((verify|confirm)( (my )?(code|e-?mail|identity|account|and continue))?|continue|next|submit (the )?code)\s*$/i;
+  const describe = (x) => [x.name, x.id, x.placeholder, x.getAttribute("aria-label"), x.getAttribute("autocomplete"), ...[...(x.labels || [])].map((l) => l.innerText)].join(" ");
+  // the page's code boxes (one box, or one box per character), or null
+  function codeAsk() {
+    const free = [...document.querySelectorAll("input")].filter((x) => /^(text|tel|number|password|)$/.test(x.getAttribute("type") || "") && !x.disabled && !x.readOnly && visible(x) && !(state.panel && state.panel.host.contains(x)));
+    let boxes = null, scope = null;
+    const ones = free.filter((x) => x.maxLength === 1);
+    if (ones.length >= 4) {
+      scope = ones[0].parentElement;
+      while (scope && scope !== document.body && ones.filter((x) => scope.contains(x)).length < 4) scope = scope.parentElement;
+      boxes = scope ? ones.filter((x) => scope.contains(x)) : [];
+      if (boxes.length < 4 || boxes.length > 8) return null;
+    } else {
+      const one = free.filter((x) => CODE_BOX.test(describe(x)) && !/picture|image|captcha|postal|\bzip\b|promo|referral|country/i.test(describe(x)));
+      if (one.length !== 1) return null;
+      boxes = one;
+      scope = one[0].parentElement;
+    }
+    // what the page says about it: the nearest part that holds more than the boxes' own labels
+    let text = "";
+    for (let p = scope; p; p = p.parentElement) { text = (p.innerText || "").trim(); scope = p; if (text.length > 1500 || p === document.body || CODE_MAILED.test(text)) break; }
+    text = text.slice(0, 3000);
+    const human = CODE_HUMAN.test(text) || /(^|\.)greenhouse\.io$/i.test(location.hostname) || /^security-input/i.test(boxes[0].id);
+    if (!human && !CODE_MAILED.test(text)) return null; // by text message, from an app, or no emailed code at all
+    // kept out of what is read, learned and recorded
+    for (const x of boxes) x.setAttribute("data-ds-code", "1");
+    return { boxes, scope, human };
+  }
+  const mailLink = (q) => {
+    const email = String((((state.data || {}).ctx || {}).profile || {}).person?.email || "");
+    return `https://mail.google.com/mail/?authuser=${encodeURIComponent(email)}#search/${encodeURIComponent(q)}`;
+  };
+  const CODE_LINK = (q) => ` <a href="${esc(mailLink(q))}" target="_blank" rel="noopener">Open the mail</a>`;
+  // one at a time; true once the page took the code
+  function codeStep() {
+    if (!state.codeRun) state.codeRun = codeNow().catch(() => false).finally(() => { state.codeRun = null; });
+    return state.codeRun;
+  }
+  async function codeNow() {
+    let ask = codeAsk();
+    if (!ask || state.codeLeft) return false;
+    const left = (html) => { state.codeLeft = true; panel(html); return false; }; // hers from here on: not tried again on this page
+    if (ask.human) return left("This site mailed you a code to check that you are a person. That check is yours: type the code from the mail, then press Submit." + CODE_LINK("security code newer_than:1h"));
+    if (ask.boxes.some((x) => x.value)) return left("Type the code from your mail; I go on after that." + CODE_LINK("code newer_than:1h"));
+    // not older than the press that asked for it (or a little before this page was first seen)
+    const since = state.stepPress && Date.now() - state.stepPress < 120000 ? state.stepPress : Date.now() - 90000;
+    panel("The site mailed a code. Waiting for it in your application Gmail...");
+    let got = null;
+    for (let i = 0; i < 45 && !got; i++) { // about 3 minutes
+      const r = await send({ type: "mail:code", length: ask.boxes.length > 1 ? ask.boxes.length : 0, since });
+      const d = r.ok && r.data;
+      if (!r.ok || !d) return left("I could not read your mail from here: type the code yourself; I go on after that." + CODE_LINK("code newer_than:1h"));
+      if (d.why) return left(`${esc(d.why)} Type the code yourself; I go on after that.` + CODE_LINK("code newer_than:1h"));
+      if (d.code) { got = d.code; break; }
+      await sleep(4000);
+      ask = codeAsk();
+      if (!ask) return true; // she did it herself meanwhile, or the page went on
+      if (ask.boxes.some((x) => x.value)) return left("Go on with the code you are typing; I continue after that.");
+    }
+    if (!got) return left("The code did not arrive in 3 minutes. Look in your mail (Spam too), or ask the site for a new one." + CODE_LINK("code newer_than:1h in:anywhere"));
+    if (!onPosting()) return false;
+    ask = codeAsk();
+    if (!ask || ask.human || ask.boxes.some((x) => x.value)) return !ask;
+    if (ask.boxes.length > 1) for (let i = 0; i < ask.boxes.length; i++) { ask.boxes[i].focus(); setNative(ask.boxes[i], got[i] || ""); await sleep(60); }
+    else { ask.boxes[0].focus(); setNative(ask.boxes[0], got); }
+    await sleep(1500); // many pages go on by themselves after the last character
+    ask = codeAsk();
+    if (ask) {
+      // the page's own Verify / Next, never its Submit: that one is pressed only where every other check was made
+      let b = null;
+      for (let p = ask.boxes[0].parentElement; p && !b; p = p.parentElement) b = [...p.querySelectorAll('button, input[type="submit"], input[type="button"], [role="button"]')].filter(visible).find((x) => CODE_VERIFY.test(x.innerText || x.value || x.getAttribute("aria-label") || ""));
+      if (!b) return left("I typed the code from your mail. Press the page's button to go on.");
+      for (let i = 0; i < 10 && (b.disabled || b.getAttribute("aria-disabled") === "true"); i++) await sleep(300);
+      tap(b);
+      for (let i = 0; i < 40 && codeAsk(); i++) await sleep(500);
+    }
+    if (codeAsk()) return left("The page did not take the code from your mail. Ask it for a new one and type it yourself; I go on after that." + CODE_LINK("code newer_than:1h"));
+    panel("Typed the code from your mail.");
+    return true;
+  }
+  // a code page can come at any moment (after her own Next, a sign-in, or Submit): looked for while the page is open
+  function watchCode() {
+    if (state.codeWatch) return;
+    state.codeWatch = true;
+    let was = false;
+    setInterval(async () => {
+      if (!state.job || !onPosting()) return;
+      const ask = codeAsk();
+      if (!ask) {
+        // the code page is gone: whatever comes after it is filled (not after Submit: that page is the answer to it)
+        if (was && !state.codeRun) { was = false; state.codeLeft = false; if (!state.beforeText && !state.confirmed && !state.filling) { state.settled = false; state.tried = {}; setTimeout(() => fill(true), 1000); } }
+        return;
+      }
+      was = true;
+      if (!state.codeRun && !state.codeLeft && !state.filling) codeStep();
     }, 2000);
   }
 
@@ -1080,7 +1188,7 @@
       if (fields.length >= 2 || (fields.length && flowPage()) || (state.steps && finalPage())) break;
       // Zoho Recruit shows the posting first and the form only after "I'm interested": press it once, it sends nothing
       if (i === 1 && state.job && isWorkday() && (await wdOpen())) continue;
-      if (wdSignIn()) break;
+      if (wdSignIn() || (state.job && codeAsk())) break;
       // (only on an application system's own pages, where this button opens the form: on a job board "Quick Apply"
       // can itself send with a profile the board keeps)
       if (i === 2 && state.job && !state.opened && window.top === window && onPosting() && (ATS_HOST.test(location.hostname) || /^(zoho_recruit|bamboohr|paycom|smartrecruiters|breezy|jazzhr)\b/.test(state.job.id || ""))) {
@@ -1125,6 +1233,11 @@
       if (acc.done) return;
       panel(`This company's Workday site needs you once: ${esc(acc.why || "sign in")}. After that I fill every page.`);
       return autoDone(false, why(acc.why || "sign in once on this company's Workday site, then everything else is filled"));
+    }
+    if (state.job && codeAsk() && onPosting()) {
+      if (await codeStep()) { await settle(); state.settled = false; state.tried = {}; return fillNow(); }
+      if (codeAsk()) return autoDone(false, why("the site mailed a code that is left to you: type it, then the rest is filled"));
+      return fillNow();
     }
     if (state.job && isWorkday()) wdSignedInSeen();
     // a page with a single box is a real step (Workday's "Autofill with Resume", Oracle's email page), and the last page
@@ -1773,6 +1886,7 @@
       const b = ev.target && ev.target.closest && ev.target.closest('button, input[type="submit"], [role="button"], a');
       if (!b) return;
       const t = (b.innerText || b.value || b.getAttribute("aria-label") || "").trim();
+      if (CODE_VERIFY.test(t) && codeAsk()) return; // takes an emailed code: a step, not the application's Submit
       // the form's own send button: its words say so, or a real submit button that is not "Next" / "Save"
       if (SUBMIT_RE.test(t) || (b.matches('button[type="submit"], input[type="submit"]') && !NEXT_RE.test(t))) {
         state.beforeText = document.body.innerText || "";
@@ -1943,7 +2057,9 @@
       }
       // what she typed is saved after 15 s whatever the page does later
       if (!sent && i === 14 && answers.length && !saved) { saved = true; const w = await send({ type: "inbox", body: { job: state.job ? state.job.id : "", url: startUrl, submittedAt: new Date().toISOString(), sent: false, auto: false, answers } }); panel(w.ok ? `Learned ${answers.length} answer(s). Not sent yet (no confirmation seen).` : `Could not save: ${esc(w.error)}`); }
-      if (!sent && robotCheck()) {
+      // the site wants a code from her mail before it takes the application: time for that, not a missing answer
+      if (!sent && codeAsk() && extra++ < 240) i = Math.min(i, 10);
+      else if (!sent && robotCheck()) {
         if (!told) { panel("The site wants a robot check: pick the pictures and press Verify. I will finish after that."); told = true; }
         if (extra++ < 180) i = Math.min(i, 10); // keep waiting (up to ~3 min) while she solves it
       }
@@ -2036,6 +2152,7 @@
       autoDone(false, "the link led to another page than this posting");
       return;
     }
+    if (state.job) watchCode();
     if (state.job || force) {
       if (window.top === window && !state.confirmed) panel(state.job ? "Filling..." : "Filling from your saved answers...");
       fill(!!force);
