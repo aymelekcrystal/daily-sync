@@ -1,0 +1,42 @@
+{
+ "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210804817",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210804817",
+  "ats": "oracle",
+  "board": "oracle/jpmc.fa.oraclecloud.com|CX_1001",
+  "title": "Lead Software Engineer - Agentic Data Quality Platform",
+  "company": "JPMorgan Chase",
+  "location": "Plano, TX, United States",
+  "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210804817",
+  "posted": "2026-12-09T00:00:00+00:00",
+  "first_seen": "2026-12-12T18:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Plano, TX, United States",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nWe have an opportunity to impact your career and provide an adventure where you can push the limits of what's possible.\nAs a Lead Software Engineer at JPMorganChase within the Asset & Wealth Management , you are an integral part of an agile team that works to enhance, build, and deliver trusted market-leading technology products in a secure, stable, and scalable way. As a core technical contributor, you are responsible for conducting critical technology solutions across multiple technical areas within various business functions in support of the firm’s business objectives.\nJob responsibilities:\n• Executes standard software solution, design, development, and technical troubleshooting\nWrites secure and high-quality code using the syntax of at least one programming language with limited guidance\n• Leverages enterprise-authorized AI coding assist tools within the work environment to improve code quality, delivery speed, and productivity (e.g., code generation/refactoring, unit test creation, documentation), while validating outputs through peer review, automated testing, and secure coding standards.\n• Designs, develops, codes, and troubleshoots with consideration of upstream and downstream systems and technical implications\n• Hands on design and development of agentic production data platform with full stack application ownership.\n• AI first mindset in developing code using Claude Code, building agents to make application/platform autonomous.\n• Develop AI skills, agents, MCP server in support of product capabilities to deliver business value\n• Applies knowledge of tools within the Software Development Life Cycle toolchain, including enterprise-authorized AI-assisted development and automation capabilities, to improve the value realized by automation\n• Applies technical troubleshooting to breakdown solutions and solve technical problems of basic complexity\n• Gathers, analyzes, and draws conclusions from large, diverse data sets to identify problems and contribute to decision-making in service of secure, stable application development\n• Learns and applies system processes, methodologies, and skills for the development of secure, stable code and systems\nRequired qualifications, capabilities, and skills:\n• Formal training or certification on software engineering concepts and 5+ years applied experience\n• Hands-on experience using enterprise-authorized AI-assisted software development tools within the work environment (e.g., for coding, testing, troubleshooting, or documentation) with demonstrated ability to critically evaluate and validate AI-generated outputs.\n• Understanding of responsible AI use in engineering workflows, including data sensitivity considerations, secure handling of inputs/outputs, and adherence to resiliency and security expectations.\n• Frontend: React or Angular with TypeScript.\n• Backend: Python, Java, or Kotlin with REST or GraphQL.\n• Data Engineering/Platform: Spark, Kafka, Airflow, Snowflake, and AWS.\n• Platform engineering: containers, CI/CD, observability, and controlled release practices.\n• Applied AI with LLMs: Claude Code, Agent, Skills, RAG, embeddings, prompt or configuration management, evaluation and guardrails, and agent tool or function calling\nPreferred qualifications, capabilities, and skills:\n• Preferred financial services or Wealth Management experience, data governance or data management domain expertise, and experience evaluating and enterprise-hardening open-source software\n• Bachelor’s degree required. Advanced degree is a plus",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T14:21:42.621Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T14:21:42.621Z",
+   "note": "does not fit your background: Software developer role, not QA or testing. (\"Hands on design and development of agentic p"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Software developer role, not QA or testing. (\"Hands on design and development of agentic production data platform with full stack application ownership.\")",
+  "at": "2026-12-26T14:21:42.621Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "greenhouse:ttcglobal:8952540002",
+ "state": "picked",
+ "job": {
+  "id": "greenhouse:ttcglobal:8952540002",
+  "ats": "greenhouse",
+  "board": "greenhouse/ttcglobal",
+  "title": "QA Engineer",
+  "company": "TTC Global",
+  "location": "United States (+1 more)",
+  "url": "https://job-boards.greenhouse.io/ttcglobal/jobs/8952540002",
+  "posted": "2026-11-19T21:29:21+00:00",
+  "first_seen": "2026-12-12T16:45:35+00:00",
+  "salary": "$60 – $75 / hour",
+  "kind": "move",
+  "why": "Relocation: office in United States (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About TTC Global\nSince 2004, TTC Global has helped high-profile organizations improve the quality of the software they depend on. We are an independent quality engineering and software testing consultancy operating across the US, Canada, the UK, India, Australia and New Zealand. Our work covers test automation, performance engineering, AI-First Quality Engineering and quality transformation for complex enterprise estates, with deep specialization in SAP, Oracle, Salesforce and Workday environments. Our US headquarters is in The Woodlands, Texas.\nPosition summary\nYou will test the data and user interfaces behind a large utility client's business applications. Most of your time will go to validating data across databases and Databricks pipelines with complex SQL, and to testing the web applications that sit on top of that data. You will work in a TTC Global QA team alongside the client's data engineers, developers and business analysts.\nResponsibilities\n• Plan, write and run test cases for web applications, covering functional, regression and end to end scenarios.\n• Validate data across source systems, databases and reporting layers, writing complex SQL to check accuracy, completeness and transformations.\n• Test data pipelines and notebooks in Databricks, including ingestion, transformation and output tables.\n• Compare UI results against back end data to confirm what users see matches what the systems hold.\n• Log, reproduce and track defects with clear evidence, and retest fixes.\n• Report test progress and data quality findings to the QA lead and client stakeholders.\n• Travel to client sites in Atlanta, Birmingham, Virginia or Chicago as needed.\nQualifications\n• At least [5] years of experience in software testing or quality assurance.\n• Strong experience in UI testing of web applications.\n• Strong experience in database testing, including writing complex SQL queries (joins, subqueries, aggregations, window functions).\n• Hands-on experience testing data in Databricks.\n• Familiarity with test management and defect tracking tools.\n• Experience in the energy or utilities industry is a plus.\n• Clear written and verbal communication.\n• Authorized to work in the United States.\n• Able to pass a background check.\nSchedule and location\nMonday to Friday, aligned to Eastern Time business hours. Hybrid, with on site work and travel to client locations in Atlanta, Birmingham, Virginia and Chicago as needed.\nEmployment type: 12-month Contract\nCompensation Range: $60 to $75 per hour for contract.\nIf your experience or qualifications are similar to our ideal of a successful candidate, please consider applying. Experience comes in many ways; skills may be transferred, but passion for your career can't be substituted. At TTC, we understand the importance of diversity and how much value it brings to the table. Diversity brings about creativity and new perspectives, which is why we encourage everyone to apply.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T14:21:42.621Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires hands-on Databricks testing, which she lacks. (\"Hands-on experience testing data in Databricks.\")",
+  "at": "2026-12-26T14:21:42.621Z",
+  "v": 2,
+  "unsure": true
+ }
+}
