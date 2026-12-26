@@ -45,12 +45,28 @@
   <div><label for="heard">How did you hear about us? *</label><div id="heard" role="combobox" aria-haspopup="listbox" aria-label="How did you hear about us? *" tabindex="0"><span>Select...</span></div>
     <div class="pop" data-for="heard" role="listbox"><div role="option">Friend</div><div role="option">Acme Career Site</div></div></div>
 
+  <!-- second look, the same evening -->
+  <!-- Akoya: a written question for her own words; her address asked again; an office list whose choices show on opening -->
+  <div><label for="why">Tell us why you are interested in this role.</label><p>Please write your response yourself, and don't rely on AI tools.</p><textarea id="why"></textarea></div>
+  <div><label for="ad1">Street Address *</label><input id="ad1" type="text" required></div>
+  <div><label for="ci1">City *</label><input id="ci1" type="text" required></div>
+  <div><label for="ad2">Street Address (1) *</label><input id="ad2" type="text" required></div>
+  <div><label for="ci2">City *</label><input id="ci2" type="text" required></div>
+  <div><div id="near" role="combobox" aria-haspopup="listbox" aria-label="Select which office is within commuting distance of your current home address *" aria-required="true" tabindex="0"><span>Select...</span></div>
+    <div class="pop" data-for="near" role="listbox"><div role="option">Boston, MA</div><div role="option">Raleigh, NC</div></div></div>
+  <!-- BambooHR: a list that opens on the keyboard only -->
+  <div><button type="button" id="kb" aria-haspopup="listbox" aria-expanded="false" aria-label="Preferred shift Select"><span>Select</span></button>
+    <div class="pop" data-for="kb" role="listbox"><div role="option">Day</div><div role="option">Night</div></div></div>
+  <!-- Paylocity: a date box fed with words -->
+  <div><label for="av">Available to Start *</label><input id="av" type="text" placeholder="MM/DD/YYYY" required></div>
+  <!-- Rippling: the upload is taken away from its box, read, and an empty box is drawn again -->
   <button type="submit">Submit Application</button>
 </form>
 <script>
 for (const p of document.querySelectorAll(".pop")) {
   const b = document.getElementById(p.dataset.for);
-  b.addEventListener("click", () => p.classList.toggle("open"));
+  if (b.id === "kb") b.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { p.classList.add("open"); b.setAttribute("aria-expanded", "true"); } });
+  else b.addEventListener("click", () => p.classList.toggle("open"));
   for (const o of p.children) o.addEventListener("click", () => {
     p.classList.remove("open");
     if (b.id === "flag") { b.textContent = /\+\d+/.exec(o.textContent)[0]; b.setAttribute("aria-label", "Select country calling code: " + o.textContent.replace(/ \+\d+/, "")); }
@@ -58,6 +74,16 @@ for (const p of document.querySelectorAll(".pop")) {
   });
 }
 for (const r of document.querySelectorAll("[role=radio]")) r.addEventListener("click", () => { for (const x of r.parentElement.children) x.setAttribute("aria-checked", String(x === r)); });
+window.__uploads = 0;
+if (location.search.includes("takes")) {
+  const wire = () => { const cv = document.getElementById("cv"); cv.addEventListener("change", () => {
+    window.__uploads++;
+    const label = cv.parentElement, n = document.createElement("span"); n.textContent = cv.files[0].name;
+    label.parentElement.appendChild(n);
+    const fresh = document.createElement("input"); fresh.type = "file"; fresh.id = "cv"; cv.replaceWith(fresh); wire();
+  }); };
+  wire();
+}
 const tel = document.getElementById("tel");
 tel.addEventListener("input", () => { const v = tel.value; if (v && !v.startsWith("+")) { const n = "+" + v.replace(/\D/g, ""); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(tel, n); } });
 </script></body></html>

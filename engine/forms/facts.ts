@@ -494,6 +494,12 @@ const FACT_RULES: FactRule[] = [
     const o = chooseOption(q.options, [/\bwilling to relocate\b/, /\bwill relocate\b/]);
     return o ? { kind: "value", value: o, source: "facts" } : undefined;
   }, { allow: ["place"] }],
+  // "select which office is within commuting distance of your current home address" (Akoya): the one in her own area,
+  // when exactly one is. Any other wording around it does not change that, so the word gate is off.
+  [/\bwhich (of (our|the|these) )?(offices?|locations?|city|cities|hubs?)\b.*\b(commuting|driving) distance\b.*\b(home|you|your)\b/, (q) => {
+    const near = (q.options ?? []).filter((o) => HOME_AREA.test(n(o)) && !/\b(not|none|except)\b/.test(n(o)));
+    return near.length === 1 ? { kind: "value", value: near[0]!, source: "facts" } : undefined;
+  }, { off: true }],
   // "are you within driving distance of one of our hub cities?" with a "none of these" choice
   [/\b(driving|commuting) distance\b|\bwithin reason(able)? (distance|driving)\b/, (q) => {
     if (!q.options?.length || q.options.some((o) => HOME.test(n(o)))) return undefined;

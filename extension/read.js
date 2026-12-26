@@ -788,6 +788,12 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       const o = chooseOption(q.options, [/\bwilling to relocate\b/, /\bwill relocate\b/]);
       return o ? { kind: "value", value: o, source: "facts" } : void 0;
     }, { allow: ["place"] }],
+    // "select which office is within commuting distance of your current home address" (Akoya): the one in her own area,
+    // when exactly one is. Any other wording around it does not change that, so the word gate is off.
+    [/\bwhich (of (our|the|these) )?(offices?|locations?|city|cities|hubs?)\b.*\b(commuting|driving) distance\b.*\b(home|you|your)\b/, (q) => {
+      const near = (q.options ?? []).filter((o) => HOME_AREA.test(n(o)) && !/\b(not|none|except)\b/.test(n(o)));
+      return near.length === 1 ? { kind: "value", value: near[0], source: "facts" } : void 0;
+    }, { off: true }],
     // "are you within driving distance of one of our hub cities?" with a "none of these" choice
     [/\b(driving|commuting) distance\b|\bwithin reason(able)? (distance|driving)\b/, (q) => {
       if (!q.options?.length || q.options.some((o2) => HOME.test(n(o2)))) return void 0;
@@ -1007,7 +1013,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
       /\b(current|present|last|previous)( base)? (salary|pay|compensation)\b.*\b(desired|expected|expectation)|\bnotice period\b|\bcontractor\b|\bfull employment\b|\bemployment type\b/.test(n2(q.label)) ? { kind: "ask", reason: "two questions in one box" } : /\b(k|thousands?|000s|lpa|lakhs?|lacs?|crores?)\b/.test(n2(q.label)) ? { kind: "ask", reason: "pay asked in thousands" } : salary(q, c)
     ), { allow: ["not", "other"] }],
     // not the start date of a past job ("Start date at your current employer", a bare "Start Date" in a history block)
-    [/^(?!start date$)(?!.*\b(end date|graduat\w*|education|degree|school|year|month|current|previous|prior|former|past|employer|history)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) => q.type === "number" ? { kind: "value", value: String(c.answers.startDate.daysFromToday), source: "fixed" } : q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : /\bmm ?dd ?yyyy\b/.test(n2(q.label)) ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2/$3/$1"), source: "fixed" } : q.options?.length ? noticeOption(q, c.answers.startDate.daysFromToday) : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
+    [/^(?!start date$)(?!.*\b(end date|graduat\w*|education|degree|school|year|month|current|previous|prior|former|past|employer|history)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) => q.type === "number" ? { kind: "value", value: String(c.answers.startDate.daysFromToday), source: "fixed" } : q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" } : !q.options?.length && /\bmm ?dd ?yyyy\b/.test(n2(q.label)) ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2/$3/$1"), source: "fixed" } : q.options?.length ? noticeOption(q, c.answers.startDate.daysFromToday) : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
     // work permission for another country only (her authorization is the US one): "authorized to work in Canada?" is No
     // and she would need sponsorship there (a "Yes" here would be untrue; found on an automatic send 2026-12-13)
     [
