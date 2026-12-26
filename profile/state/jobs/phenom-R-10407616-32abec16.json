@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T14:26:05.444Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:14.370Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -54,7 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N2",
@@ -80,7 +85,8 @@
    "missing": [
     "Migrate legacy Selenium automation to Playwright"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "phenom",

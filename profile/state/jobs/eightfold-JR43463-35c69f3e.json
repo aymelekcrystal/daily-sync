@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:47.808Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:08.987Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N5",
    "T1",
@@ -111,7 +116,8 @@
     "mocking and test data to make hard to reproduce situations repeatable",
     "own quality metrics and coverage"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "eightfold",

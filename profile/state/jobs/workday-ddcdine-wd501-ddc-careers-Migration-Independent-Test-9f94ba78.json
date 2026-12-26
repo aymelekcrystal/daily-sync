@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-24T21:35:44.179Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:16.307Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -81,7 +86,9 @@
     "Execute Section 508, accessibility, security-remediation and recovery checks",
     "Analyze data migration comparisons, cutover outcomes and rollback/recovery tests"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

@@ -79,6 +79,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:11.297Z",
    "note": "resume rebuilt from her fixed resume, covers 87%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.692Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -114,7 +119,9 @@
     "Testing AI features and LLM evaluation",
     "Visual regression, accessibility and security testing"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

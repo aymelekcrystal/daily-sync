@@ -54,6 +54,11 @@
    "state": "posted",
    "at": "2026-12-26T14:31:48.796Z",
    "note": "resume rebuilt from her fixed resume, covers 80%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:15.789Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -62,7 +67,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N5",
    "T6",
@@ -90,7 +95,8 @@
     "testing in-app purchases, subscription lifecycles and third-party payment integrations on Android + iOS devices",
     "testing Android-based software running on custom hardware and firmware"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "workable",

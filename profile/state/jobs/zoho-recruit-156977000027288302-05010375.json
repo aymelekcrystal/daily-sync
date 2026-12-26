@@ -64,6 +64,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:11.512Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.330Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -105,7 +110,9 @@
     "Performance and load testing using K6",
     "Manage test cases and execution using Kase"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

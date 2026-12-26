@@ -85,6 +85,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:49.718Z",
    "note": "resume rebuilt from her fixed resume, covers 79%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.662Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -93,7 +98,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N5",
@@ -122,7 +127,8 @@
     "Linux/Unix environments",
     "React JS"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ashby",

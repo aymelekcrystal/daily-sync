@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-26T14:29:18.846Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:11.688Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -63,7 +68,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N6",
    "T7",
@@ -90,7 +95,8 @@
    "missing": [
     "Browser debugging tools"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "bamboohr",

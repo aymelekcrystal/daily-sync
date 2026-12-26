@@ -181,6 +181,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:24.457Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:08.360Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -189,7 +194,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T3",
@@ -216,7 +221,8 @@
     "Verify that sensitive data is displayed, stored, and handled correctly",
     "Familiarity with basic security and data-privacy testing"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "careerplug",

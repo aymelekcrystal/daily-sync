@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:30.928Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:16.143Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -106,7 +111,9 @@
     "Security requirements testing",
     "Federal EPLC compliance and documentation for QA support"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:29:11.874Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:11.436Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N6",
    "N7",
@@ -86,7 +91,8 @@
    "missing": [
     "Help teams set up and organize QA tooling, test repositories and test management processes"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "workday",

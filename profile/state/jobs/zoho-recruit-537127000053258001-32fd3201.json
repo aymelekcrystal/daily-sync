@@ -63,6 +63,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:16.532Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.597Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -96,7 +101,9 @@
    "missing": [
     "oversee and validate production release deployments"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

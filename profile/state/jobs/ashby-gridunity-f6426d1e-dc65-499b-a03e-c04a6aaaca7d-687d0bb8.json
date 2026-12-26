@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:49.888Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.507Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N7",
    "T12",
@@ -85,7 +90,8 @@
     "Validate data or platform migrations, including planning, cutover and post-migration verification",
     "Mentor quality engineers through design and code reviews"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ashby",

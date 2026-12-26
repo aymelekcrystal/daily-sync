@@ -68,6 +68,11 @@
    "state": "posted",
    "at": "2026-12-26T14:29:50.298Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:12.501Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -76,7 +81,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N2",
@@ -103,7 +108,8 @@
    "missing": [
     "Infrastructure validation (deployment, HA, DR) and white-box testing"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "lever",

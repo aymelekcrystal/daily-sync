@@ -68,6 +68,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:52.105Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:10.841Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -76,7 +81,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N4",
@@ -104,7 +109,8 @@
     "Monitor CPU, memory, throughput, latency and error rates",
     "Linux environments and command-line utilities"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

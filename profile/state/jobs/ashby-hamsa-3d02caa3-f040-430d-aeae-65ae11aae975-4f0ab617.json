@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:49.505Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.544Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -85,7 +90,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N3",
@@ -112,7 +117,8 @@
     "Build and improve the agent toolkit: skills, commands, prompts and rules for test generation and triage",
     "Messaging such as Kafka"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ashby",

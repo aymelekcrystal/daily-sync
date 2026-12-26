@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:08.234Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.893Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N3",
    "N7",
@@ -112,7 +117,8 @@
     "Mentors and cross-trains less experienced QA team members",
     "Experience with GCP and infrastructure as code (Terraform)"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "avature",

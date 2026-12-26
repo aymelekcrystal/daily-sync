@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T14:25:56.220Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:09.241Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -54,7 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T3",
@@ -82,7 +87,8 @@
     "Healthcare messaging experience (HL7, FHIR, CCD, X12)",
     "Research and replicate customer-reported issues"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

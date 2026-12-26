@@ -68,6 +68,11 @@
    "state": "posted",
    "at": "2026-12-26T14:31:19.067Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:14.877Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -76,7 +81,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N2",
    "N3",
@@ -101,7 +106,8 @@
    "missing": [
     "Test IoT devices, Bluetooth/Wi-Fi connectivity and device provisioning"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "rippling",

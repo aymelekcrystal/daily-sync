@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:37.101Z",
    "note": "resume rebuilt from her fixed resume, covers 80%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:13.846Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N5",
    "T6",
@@ -112,7 +117,8 @@
     "Review UX requirements, flows and designs against business needs",
     "Review interface requirements documents and identify gaps"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "paylocity",

@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:30.235Z",
    "note": "resume rebuilt from her fixed resume, covers 55%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:13.621Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -85,7 +90,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "T10",
@@ -116,7 +121,8 @@
     "Automation frameworks like Salt or Ansible and observability tools such as Grafana and Prometheus",
     "Data analysis / ETL pipelines (Airflow, Pandas, DBT) and data storage formats such as Parquet"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "oracle",
