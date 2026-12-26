@@ -2232,5 +2232,31 @@
    "White or Caucasian",
    "White and Asian"
   ]
+ },
+ {
+  "id": "R9-box",
+  "label": "Expected Time Off in the Next 3 Months: [Yes/No, specify dates if any]",
+  "ok": [
+   "No"
+  ],
+  "type": "text",
+  "facts": {
+   "byQuestion": {
+    "expected time off in the next 3 months yes no specify dates if any": "No"
+   }
+  }
+ },
+ {
+  "id": "R9-box",
+  "label": "Current Job Title",
+  "ok": [
+   "empty"
+  ],
+  "type": "text",
+  "facts": {
+   "byQuestion": {
+    "current job title": "No"
+   }
+  }
  }
 ]
