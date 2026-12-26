@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:emergentmethod:YtIstqY6Sp",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:emergentmethod:YtIstqY6Sp",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:20.079Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "13 questions"
   }
  ],
  "fit": {
@@ -71,5 +76,200 @@
     "following documentation to create, edit and read external interface files"
    ]
   }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://emergentmethod.applytojob.com/apply/YtIstqY6Sp/System-Testing-And-Validation-Consultant",
+  "fieldsHash": "9136ae3940ee5926",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "State/Province",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Postal",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "This position requires you be located or willing to relocate to Pineville, Louisiana. Please select \"Yes\" to acknowledge.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "What is your ideal start date?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "This position requires successful completion and clearance of a criminal background check. Please select \"yes\" to confirm that you acknowledge and understand.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "What is your desired compensation range?",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "State/Province",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Postal",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "This position requires you be located or willing to relocate to Pineville, Louisiana. Please select \"Yes\" to acknowledge.",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: position, requires, pineville, louisiana)"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "What is your ideal start date?",
+    "required": false,
+    "need": "not sure what it asks (words the rule was not written for: ideal)"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "This position requires successful completion and clearance of a criminal background check. Please select \"yes\" to confirm that you acknowledge and understand.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "What is your desired compensation range?",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   }
+  ]
  }
 }

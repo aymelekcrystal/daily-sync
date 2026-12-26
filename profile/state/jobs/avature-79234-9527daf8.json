@@ -1,6 +1,6 @@
 {
  "id": "avature:79234",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "avature:79234",
   "ats": "avature",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:27.267Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Interface with multiple fulfillment sites to manage solution delivery without impacting production"
    ]
   }
+ },
+ "form": {
+  "ats": "avature",
+  "url": "https://jobs.lenovo.com/en_US/careers/Login?jobId=79234",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

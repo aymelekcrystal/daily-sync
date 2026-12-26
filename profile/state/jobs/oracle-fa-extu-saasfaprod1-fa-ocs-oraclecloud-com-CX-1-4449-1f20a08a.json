@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4449",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4449",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:54.790Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Linux fundamentals, Bash and scripting, performance tuning"
    ]
   }
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4449",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

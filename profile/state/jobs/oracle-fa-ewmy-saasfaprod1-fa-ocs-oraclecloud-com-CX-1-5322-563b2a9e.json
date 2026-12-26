@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:5322",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:5322",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:45.029Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "system architecture such as microservices, containers, multi-process applications and APIs"
    ]
   }
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5322",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

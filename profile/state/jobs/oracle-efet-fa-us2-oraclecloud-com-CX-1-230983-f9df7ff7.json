@@ -1,6 +1,6 @@
 {
  "id": "oracle:efet.fa.us2.oraclecloud.com|CX_1:230983",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "oracle:efet.fa.us2.oraclecloud.com|CX_1:230983",
   "ats": "oracle",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:46.541Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "Monitoring tools (Datadog, Embrace)"
    ]
   }
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/job/230983",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

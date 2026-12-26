@@ -1,6 +1,6 @@
 {
  "id": "ashby:gridunity:f6426d1e-dc65-499b-a03e-c04a6aaaca7d",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:gridunity:f6426d1e-dc65-499b-a03e-c04a6aaaca7d",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:26.981Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "27 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,442 @@
     "Mentor quality engineers through design and code reviews"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/gridunity/f6426d1e-dc65-499b-a03e-c04a6aaaca7d/application",
+  "fieldsHash": "dc5e832829347716",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Do you now, or will you ever, require sponsorship to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Do you have hands-on experience validating at least one significant data or platform migration (e.g., legacy-to-new system move, database/schema migration, or customer onboarding migration) — including planning, reconciliation, cutover, and post-migration verification?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Have you built or maintained automated test frameworks that are integrated into a CI/CD pipeline?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "Have you led quality for multiple migration waves or a multi-customer migration program, including building repeatable runbooks/reconciliation tooling?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Do you have experience in a regulated or high-stakes domain (e.g., energy, utilities, government) where data accuracy carries compliance or operational impact?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Autofill from resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f13",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f16",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f17",
+    "label": "Linkedin Profile",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "GitHub Profile",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f19",
+    "label": "Describe the most significant data or platform migration you've validated. What was migrating, what was your role, and how did you prove the migration was correct?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f20",
+    "label": "Walk us through how you'd design a reconciliation strategy to compare a source and target system during a migration (e.g., record counts, checksums, field-level comparisons, business-rule checks). What would you check first, and why?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "How do you decide what \"exit criteria\" or go/no-go evidence looks like for a release or cutover? Give an example of presenting that evidence to stakeholders, including a time you had to communicate incomplete evidence or an accepted risk.",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f22",
+    "label": "Describe your approach to risk-based test strategy — how do you decide how much test depth (API, UI, integration, contract, regression, performance, end-to-end) a given feature or change needs?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f23",
+    "label": "How many years of experience do you have in quality engineering, software testing, test automation, or software engineering on production SaaS applications?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Less than 2 years",
+     "2–4 years",
+     "5–7 years",
+     "8–10 years",
+     "10+ years"
+    ]
+   },
+   {
+    "key": "f28",
+    "label": "How would you rate your SQL skills and experience comparing large datasets across systems to prove completeness and correctness?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Expert (SQL is a core strength; designed reconciliation/validation logic across systems)",
+     "Advanced (complex queries, used SQL regularly for data validation/reconciliation)",
+     "Intermediate (comfortable with joins, aggregations, some reconciliation work)",
+     "Basic (can write simple queries, limited data-comparison experience)",
+     "No experience"
+    ]
+   },
+   {
+    "key": "f33",
+    "label": "TypeScript",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f34",
+    "label": "Node.js",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f35",
+    "label": "React",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f36",
+    "label": "PostgreSQL",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f37",
+    "label": "AWS",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f38",
+    "label": "Playwright",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f39",
+    "label": "Selenium",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f40",
+    "label": "Cypress",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f41",
+    "label": "REST Assured",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f42",
+    "label": "JUnit",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f43",
+    "label": "TestNG",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f44",
+    "label": "Jira-Xray",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f45",
+    "label": "None of the above",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Are you legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Do you now, or will you ever, require sponsorship to work in the United States?",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: ever)"
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Do you have hands-on experience validating at least one significant data or platform migration (e.g., legacy-to-new system move, database/schema migration, or customer onboarding migration) — including planning, reconciliation, cutover, and post-migration verification?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 4,
+    "type": "radio",
+    "label": "Have you built or maintained automated test frameworks that are integrated into a CI/CD pipeline?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "Have you led quality for multiple migration waves or a multi-customer migration program, including building repeatable runbooks/reconciliation tooling?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "radio",
+    "label": "Do you have experience in a regulated or high-stakes domain (e.g., energy, utilities, government) where data accuracy carries compliance or operational impact?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "file",
+    "label": "Autofill from resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Linkedin Profile",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "textarea",
+    "label": "Describe the most significant data or platform migration you've validated. What was migrating, what was your role, and how did you prove the migration was correct?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "textarea",
+    "label": "Walk us through how you'd design a reconciliation strategy to compare a source and target system during a migration (e.g., record counts, checksums, field-level comparisons, business-rule checks). What would you check first, and why?",
+    "required": true,
+    "answer": "I would start with the cheapest checks that catch the biggest failures, then go deeper. First I would compare record counts per entity and check that every source key exists in the target, because missing or duplicated records invalidate everything after them. Next I would check referential integrity in the target, then checksums or hashes on stable columns to find changed rows without comparing every field by hand. After that come field-level comparisons on the transformed fields, and business-rule checks that confirm the target behaves correctly, for example through its API or reports. At Affirm I used Oracle SQL to reconcile backend records with application behavior and reporting results, and I have since worked with JDBC and REST Assured, so I would script these checks to run the same way in every rehearsal. I have not led a full migration program, but this is the SQL and automation work I know well, and I would want the first rehearsal to show where the data and my checks disagree. At GridUnity, where utilities rely on interconnection data to move projects through the queue, I would want completeness and accuracy proven before anything else.",
+    "drafted": true
+   },
+   {
+    "n": 15,
+    "type": "textarea",
+    "label": "How do you decide what \"exit criteria\" or go/no-go evidence looks like for a release or cutover? Give an example of presenting that evidence to stakeholders, including a time you had to communicate incomplete evidence or an accepted risk.",
+    "required": true,
+    "answer": "I start by agreeing on exit criteria with development and product before testing ends, so nobody argues about the bar afterward. That usually means critical workflows passing, no open high-severity defects, and a clear list of what was not covered. At Allstate I connected smoke and regression suites to CI and reviewed the results as release validation checkpoints, and I documented automation coverage and known gaps for engineering and QA stakeholders. When evidence is incomplete, I say so plainly: what was not tested, what could go wrong, and who is accepting that risk. I do not have a cutover go/no-go story to tell from a migration, but that habit of naming gaps in writing is what I would bring to one. I would also want a tested fallback listed next to any accepted risk, since GridUnity's role in energy projects makes surprises after go-live costly.",
+    "drafted": true
+   },
+   {
+    "n": 16,
+    "type": "textarea",
+    "label": "Describe your approach to risk-based test strategy — how do you decide how much test depth (API, UI, integration, contract, regression, performance, end-to-end) a given feature or change needs?",
+    "required": true,
+    "answer": "I begin by asking what breaks for the customer if this change is wrong, and how likely it is to break given what changed. High-risk, business-critical paths get the deepest coverage: API checks with REST Assured or Karate for payloads and backend behavior, integration checks, and a smaller set of UI and end-to-end tests for the main user paths. Low-risk changes get lighter regression and targeted exploratory testing. At Allstate I applied risk-based regression prioritization to run business-critical functionality first, and at Pendo I built Selenium coverage around high-risk workflows. I also join refinement early at Teladoc to clarify acceptance criteria and spot risk before code is written, and I use JMeter for basic performance checks when load matters. I mentor other engineers on the same approach, and at GridUnity I would apply it to the data-heavy workflows utilities depend on.",
+    "drafted": true
+   },
+   {
+    "n": 17,
+    "type": "radio",
+    "label": "Do you now, or will you ever, require sponsorship to work in the United States?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 18,
+    "type": "radio",
+    "label": "Do you have hands-on experience validating at least one significant data or platform migration (e.g., legacy-to-new system move, database/schema migration, or customer onboarding migration) — including planning, reconciliation, cutover, and post-migration verification?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Have you built or maintained automated test frameworks that are integrated into a CI/CD pipeline?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "Have you led quality for multiple migration waves or a multi-customer migration program, including building repeatable runbooks/reconciliation tooling?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 21,
+    "type": "radio",
+    "label": "Do you have experience in a regulated or high-stakes domain (e.g., energy, utilities, government) where data accuracy carries compliance or operational impact?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 22,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "Linkedin Profile",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 24,
+    "type": "textarea",
+    "label": "Describe the most significant data or platform migration you've validated. What was migrating, what was your role, and how did you prove the migration was correct?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 25,
+    "type": "textarea",
+    "label": "Walk us through how you'd design a reconciliation strategy to compare a source and target system during a migration (e.g., record counts, checksums, field-level comparisons, business-rule checks). What would you check first, and why?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 26,
+    "type": "textarea",
+    "label": "How do you decide what \"exit criteria\" or go/no-go evidence looks like for a release or cutover? Give an example of presenting that evidence to stakeholders, including a time you had to communicate incomplete evidence or an accepted risk.",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 27,
+    "type": "textarea",
+    "label": "Describe your approach to risk-based test strategy — how do you decide how much test depth (API, UI, integration, contract, regression, performance, end-to-end) a given feature or change needs?",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

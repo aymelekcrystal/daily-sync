@@ -1,6 +1,6 @@
 {
  "id": "ashby:ad-hoc:d6646581-4335-4140-b6e4-269f78535db7",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:ad-hoc:d6646581-4335-4140-b6e4-269f78535db7",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-26T02:22:28.061Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "31 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,454 @@
     "Section 508 accessibility compliance testing"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/ad-hoc/d6646581-4335-4140-b6e4-269f78535db7/application",
+  "fieldsHash": "6fa50bcb11821376",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "May we send text messages that pertain to your job application?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Are you currently legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Will you now or in the future require employer sponsorship to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Do you currently reside in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "Do you have any active or inactive Federal Government security clearance.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Some positions require the ability to obtain and/or maintain a government security clearance. Are you acceptable to this requirement?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Do you have experience on Federal Government Contracts?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Do you have experience working on State or Local contracts?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Autofill from resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Address",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f20",
+    "label": "Primary Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "Secondary Phone Number",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f22",
+    "label": "LinkedIn page",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f23",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f24",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f25",
+    "label": "Additional Files",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f26",
+    "label": "Please provide your salary requirements.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f27",
+    "label": "Today's Date",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f28",
+    "label": "How did you hear about this position?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Career Page",
+     "Glassdoor",
+     "Indeed",
+     "LinkedIn",
+     "Referral",
+     "Zip Recruiter",
+     "Other"
+    ]
+   },
+   {
+    "key": "f35",
+    "label": "I Agree",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f36",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f39",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f47",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "May we send text messages that pertain to your job application?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Are you currently legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Will you now or in the future require employer sponsorship to work in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "radio",
+    "label": "Do you currently reside in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "Do you have any active or inactive Federal Government security clearance.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "radio",
+    "label": "Some positions require the ability to obtain and/or maintain a government security clearance. Are you acceptable to this requirement?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Do you have experience on Federal Government Contracts?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Do you have experience working on State or Local contracts?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Autofill from resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "phone",
+    "label": "Primary Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "phone",
+    "label": "Secondary Phone Number",
+    "required": false,
+    "need": "not sure what it asks (words the rule was not written for: secondary)"
+   },
+   {
+    "n": 15,
+    "type": "url",
+    "label": "LinkedIn page",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: page)"
+   },
+   {
+    "n": 16,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 17,
+    "type": "text",
+    "label": "Please provide your salary requirements.",
+    "required": true,
+    "answer": "$100,000",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "text",
+    "label": "Today's Date",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 21,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 22,
+    "type": "radio",
+    "label": "May we send text messages that pertain to your job application?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 23,
+    "type": "radio",
+    "label": "Do you have any active or inactive Federal Government security clearance.",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 24,
+    "type": "radio",
+    "label": "Some positions require the ability to obtain and/or maintain a government security clearance. Are you acceptable to this requirement?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 25,
+    "type": "radio",
+    "label": "Do you have experience on Federal Government Contracts?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 26,
+    "type": "radio",
+    "label": "Do you have experience working on State or Local contracts?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 27,
+    "type": "phone",
+    "label": "Primary Phone Number",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 28,
+    "type": "url",
+    "label": "LinkedIn page",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 29,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 30,
+    "type": "text",
+    "label": "Please provide your salary requirements.",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 31,
+    "type": "text",
+    "label": "Today's Date",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }
