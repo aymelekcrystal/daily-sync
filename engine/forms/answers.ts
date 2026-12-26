@@ -197,7 +197,7 @@ const RULES: Rule[] = [
   [/^(?!start date$)(?!.*\b(end date|graduat\w*|education|degree|school|year|month|current|previous|prior|former|past|employer|history)\b).*\b(start date|earliest (start|date)|when can you start|availability to start|notice period|available to start)\b/, (q, c) =>
     q.type === "number" ? { kind: "value", value: String(c.answers.startDate.daysFromToday), source: "fixed" }
       : q.type === "date" ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10), source: "fixed" }
-      : /\bmm ?dd ?yyyy\b/.test(n(q.label)) ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2/$3/$1"), source: "fixed" }
+      : !q.options?.length && /\bmm ?dd ?yyyy\b/.test(n(q.label)) ? { kind: "value", value: addDays(c.now, c.answers.startDate.daysFromToday).toISOString().slice(0, 10).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2/$3/$1"), source: "fixed" }
       : q.options?.length ? noticeOption(q, c.answers.startDate.daysFromToday) : { kind: "value", value: c.answers.startDate.text, source: "fixed" }],
   // work permission for another country only (her authorization is the US one): "authorized to work in Canada?" is No
   // and she would need sponsorship there (a "Yes" here would be untrue; found on an automatic send 2026-12-13)

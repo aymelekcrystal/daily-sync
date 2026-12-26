@@ -239,8 +239,23 @@
   // row is a past job or school, never her own name, town or employer; Workday fills it from the resume
   const HISTORY_ROW = '[data-automation-id^="workExperience-"], [data-automation-id^="education-"]';
   const inHistory = (f) => { const e = f && f.key ? el(f.key) : null; return !!e && !!e.closest(HISTORY_ROW); };
+  // "Please write your response yourself, and don't rely on AI tools" under a written question (Akoya 2026-12-26): what
+  // the helper drafted is not put there, the question is hers
+  const AI_WORD = "\\b(ai|a\\.i\\.|chat ?gpt|gpt|llms?|artificial intelligence|language models?)\\b";
+  const NO_AI = new RegExp(`\\b(don['’]?t|do not|not|without|avoid|refrain|no|never|rather than|instead of|prohibit\\w*)\\b[^.?!]{0,60}${AI_WORD}|${AI_WORD}[^.?!]{0,60}\\b(not (be )?(permitted|allowed|accepted|considered|used)|prohibited|forbidden|discouraged|disqualif\\w*|reject\\w*)\\b`, "i");
+  function ownWords(f) {
+    if (f.type !== "textarea" && !(f.type === "text" && draftable(f))) return false;
+    if (NO_AI.test(f.label)) return true;
+    const e = el(f.key);
+    for (let a = e && e.parentElement, i = 0; a && i < 6 && a !== document.body && a.tagName !== "FORM"; i++, a = a.parentElement) {
+      if (a.querySelectorAll('input:not([type=hidden]), select, textarea').length > 1) break;
+      if (NO_AI.test((a.innerText || "").slice(0, 1500))) return true;
+    }
+    return false;
+  }
   function answerFor(f) {
     if (inHistory(f)) return undefined;
+    if (ownWords(f)) return undefined;
     const job = state.job;
     if (foreignSection(f)) return undefined;
     const unit = payUnit(f);
@@ -266,12 +281,13 @@
     }
     // the n-th box with one question text gets the n-th prepared answer (two "If yes, please explain" boxes under
     // different questions both got the first one's text)
-    const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label) && !login(x));
+    // (the currency and per-year lists beside a pay box carry its words but are no twins of it: Breezy)
+    const twins = (state.fields || []).filter((x) => key(x.label) === key(f.label) && !login(x) && (x === f || !unitList(x) || unitList(f)));
     const nth = Math.max(0, twins.findIndex((x) => x.key === f.key));
     // a second box with the same words as her address, phone, dates or pay belongs to something else (a former
     // employer's address, a job's start date and salary in an employment history): never hers
     // (nor an employment or school history's rows: every "Employer" / "Location" box got her current employer and town)
-    if (nth > 0 && /name|e-?mail|address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b|employer|company|organi[sz]ation|location|title|position|role|school|university|college|degree|major|field of study|supervisor|manager|description|responsibilit/i.test(f.label)) return undefined;
+    if (nth > 0 && !besideHerStreet(f) && /name|e-?mail|address|street|city|county|state|province|zip|postal|country|phone|date|salary|pay\b|employer|company|organi[sz]ation|location|title|position|role|school|university|college|degree|major|field of study|supervisor|manager|description|responsibilit/i.test(f.label)) return undefined;
     // a question about automated or AI-written applications is never answered here, whatever was prepared for it
     // (a written box and a second box of one text skipped the rules below)
     if (rules(f) === LEAVE && (f.type === "textarea" || nth > 0)) return undefined;
@@ -410,7 +426,10 @@
 
   // f: the question, so that its rule can be asked again with the options the list really offers ("Company website"
   // is "Fanatics Career Site" there)
+  // v null: no answer without seeing the choices ("which office is near your home"): open it once, ask the rule with them
   async function fillCombo(e, v, label = "", f = null) {
+    const peek = v == null;
+    if (peek) v = "";
     if (e.matches(WD_PROMPT)) return wdPrompt(e, v, label);
     const code = CALL_CODE.test(label.trim());
     const again = (opts) => {
@@ -429,6 +448,9 @@
         const opts = openOptions().filter((o) => !before.has(o)).map((o) => ({ o, t: o.innerText }));
         const hit = code ? pickUs(opts) : pick(opts, v) || again(opts);
         if (hit) { press(hit.o); return took(hit); }
+        if (peek && opts.length && i >= 1) break;
+        // BambooHR's lists open on the keyboard only
+        if (i === 2 && !opts.length && e.getAttribute("aria-expanded") === "false") e.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", keyCode: 40, bubbles: true }));
       }
       press(e); // close it again
       return false;
@@ -463,6 +485,7 @@
         hit.o.click();
         return took(hit);
       }
+      if (peek && opts.length && i >= 1) break;
       // her words find nothing in this list: show it whole once, and ask the rule with what it offers
       if (i === 7 && f && !code && !street && typed === v) setNative(e, "");
       // job-boards.greenhouse.io (2026-12-24): its lists open only on a whole click that starts outside the box, not
@@ -478,7 +501,13 @@
     }
     e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     // a text box that only suggests, and suggested nothing: her text is the answer
-    if ((!ownList && !offered) || street) { setNative(e, v); e.blur(); return true; }
+    if ((!ownList && !offered) || street) {
+      setNative(e, v); e.blur();
+      // a tag box cut her sentence at its commas (Paylocity "Skills"): a leftover piece is not her answer
+      await sleep(100);
+      if (!street && v && (e.value || "").trim() && norm(e.value) !== norm(v)) { setNative(e, ""); return false; }
+      return true;
+    }
     setNative(e, ""); // what was typed to search must not stay in the box
     e.blur();
     return false;
@@ -790,6 +819,7 @@
     let r = await send({ type: "file", path });
     if (!r.ok) { await sleep(1500); r = await send({ type: "file", path }); }
     if (!r.ok) return false;
+    if (!input.isConnected) return false; // the page drew itself again meanwhile: its new box is another one
     const bin = atob(r.data);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -798,7 +828,34 @@
     input.files = dt.files;
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
+    // a site that reads the resume writes its own findings into the boxes when it is done (Rippling): wait for that,
+    // so that what is filled next stays
+    const parsing = () => /\b(parsing|reading|processing|analy[sz]ing) (the |your )?r[eé]sum[eé]/i.test(document.body.innerText || "");
+    for (let i = 0; i < 5 && !parsing(); i++) await sleep(200);
+    for (let i = 0; i < 40 && parsing(); i++) await sleep(500);
     return true;
+  }
+  // her resume's name stands on the page: a site that takes the file away from its box (and draws an empty one) has it.
+  // Without this the new empty box got the file again and again, and each reading wiped the lists (Rippling 2026-12-26)
+  function resumeShown() {
+    if (!state.resumeIn) return false;
+    const stem = String((state.data && state.data.resumeStem) || "Resume").slice(0, 10).toLowerCase();
+    const t = (document.body.innerText || "").toLowerCase();
+    return t.includes(stem) && /\.(pdf|docx?)\b/.test(t);
+  }
+
+  // a date in any of the ways it is kept or shown, and "Within 2 weeks" in a start-date box: the day two weeks from now;
+  // other words are no date
+  function dateOf(text, label) {
+    const t = String(text).trim();
+    const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+    if (iso) return [iso[1], iso[2], iso[3]];
+    const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
+    if (us) return [us[3], us[1].padStart(2, "0"), us[2].padStart(2, "0")];
+    const wk = /^(?:within |in )?(\d{1,2}) weeks?( notice)?$/i.exec(t);
+    if (!wk || !/start|availab/i.test(label)) return null;
+    const d = new Date(Date.now() + Number(wk[1]) * 7 * 864e5);
+    return [String(d.getFullYear()), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")];
   }
 
   async function fillOne(f) {
@@ -816,12 +873,16 @@
       // "Upload", "Attachment", no words at all: the one file box of a form is the resume's. A box that names another
       // paper ("Unofficial transcript", "Portfolio", "Certification") is not.
       const unlabeled = files.length === 1 && /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|a|your|here|or|to|drag|and)[\s*:.,()/-]*)*$/i.test(f.label);
-      if ((/resume|cv/i.test(noAcc(f.label)) || unlabeled) && state.job.resume) { const ok = await attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`); if (ok) state.resumeIn = true; return ok; }
+      if ((/resume|cv/i.test(noAcc(f.label)) || unlabeled) && state.job.resume) { if (resumeShown() || (state.attached || 0) >= 3) return false; state.attached = (state.attached || 0) + 1; const ok = await attach(e, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`); if (ok) state.resumeIn = true; return ok; }
       return false;
     }
     if (SECRET.test(f.label) || pwBox(f) || isPw(f)) return false;
     const v = answerFor(f);
-    if (v == null || v === "") return false;
+    if (v == null || v === "") {
+      const lone = (state.fields || []).filter((x) => key(x.label) === key(f.label)).length === 1;
+      if (e && f.combobox && f.required && !f.options && lone && !isWorkday() && !lyte(e) && !foreignSection(f) && !inHistory(f) && isEmpty(f) && rules(f) !== LEAVE) return (await fillCombo(e, null, f.label, f)) === true && !isEmpty(f);
+      return false;
+    }
     if (f.optionKeys) {
       const opts = Object.entries(f.optionKeys).map(([t, k]) => ({ t, k }));
       // the whole answer first: an option text may itself hold commas ("Yes, I am authorized, no sponsorship needed"
@@ -867,12 +928,7 @@
     // a box that wants a date ("MM/DD/YYYY") gets a date in that shape or nothing; a number box gets the number
     const ph = (e.getAttribute("placeholder") || "").trim();
     if (/^(mm|dd|yyyy)[\/\-. ]/i.test(ph)) {
-      const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
-      const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim());
-      let d = iso ? [iso[1], iso[2], iso[3]] : us ? [us[3], us[1].padStart(2, "0"), us[2].padStart(2, "0")] : null;
-      // "Within 2 weeks" in a start-date box: the day two weeks from now; other words do not go into a date box
-      const wk = /^(?:within |in )?(\d{1,2}) weeks?( notice)?$/i.exec(text.trim());
-      if (!d && wk && /start|availab/i.test(f.label)) { const t = new Date(Date.now() + Number(wk[1]) * 7 * 864e5); d = [String(t.getFullYear()), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")]; }
+      const d = dateOf(text, f.label);
       if (!d) return false;
       text = ph.toLowerCase().replace("yyyy", d[0]).replace("mm", d[1]).replace("dd", d[2]);
     }
@@ -915,13 +971,27 @@
   // the two small lists beside a pay box (currency, per hour / year) carry the pay box's own label
   const CURRENCY = /\b(dollars?|euros?|pounds?|rupees?|pesos?|francs?|usd|eur|gbp|cad|inr)\b/i;
   const PERIOD = /^(per )?(hour(ly)?|da(y|ily)|week(ly)?|bi-?weekly|month(ly)?|year(ly)?|annual(ly)?|annum)$/i;
+  const unitList = (f) => f.type === "select" && (f.options || []).length >= 2 && (f.options.filter((o) => CURRENCY.test(o)).length >= 3 || f.options.every((o) => PERIOD.test(o.trim())));
+  // a form that asks her address twice (Akoya: once at the top, once among its questions): the town, state and ZIP
+  // right after a street box that got her street are hers too
+  function besideHerStreet(f) {
+    if (!/^(city|town|state|province|zip( ?code)?|postal code|county)$/i.test(f.label.trim())) return false;
+    const fs = state.fields || [];
+    const i = fs.findIndex((x) => x.key === f.key);
+    for (let j = i - 1; j >= 0 && j >= i - 5; j--) {
+      if (/\b(street|address)\b/i.test(fs[j].label) && !/\b2\b|line 2/i.test(fs[j].label)) return !!(state.put && state.put[fs[j].key]) && !foreignSection(fs[j]) && !inHistory(fs[j]);
+      if (!/^(street address|address)\b.*2|^(apt|apartment|suite|unit)\b|^(city|town|state|province|zip( ?code)?|postal code|county|country)$/i.test(fs[j].label.trim())) return false;
+    }
+    return false;
+  }
   function payUnit(f) {
+    if (f.type === "select" && !f.label.trim() && (f.options || []).filter((o) => CURRENCY.test(o)).length >= 3 && (state.fields || []).some((x) => /salary|compensation/i.test(x.label))) return f.options.find((o) => /^(us|u\.s\.|united states|american) dollars?\b|^usd\b|^us\s*\$/i.test(o.trim()));
     if (f.type !== "select" || !f.options || f.options.length < 2 || !/salary|pay\b|compensation|\brate\b|wage/i.test(f.label)) return undefined;
     if (f.options.filter((o) => CURRENCY.test(o)).length >= 3) return f.options.find((o) => /^(us|u\.s\.|united states|american) dollars?\b|^usd\b|^us\s*\$/i.test(o.trim()));
     if (f.options.every((o) => PERIOD.test(o.trim()))) {
       // her figure in the box of the same label says which unit it is in
       const box = (state.fields || []).find((x) => x !== f && x.type !== "select" && key(x.label) === key(f.label));
-      const n = Number(String((box && (el(box.key) || {}).value) || "").replace(/[^\d.]/g, ""));
+      const n = Number(String((box && ((el(box.key) || {}).value || answerFor(box))) || "").replace(/[^\d.]/g, ""));
       if (!n) return undefined;
       return f.options.find((o) => (n < 1000 ? /^(per )?hour/i : /^(per )?(year|annu)/i).test(o.trim()));
     }
@@ -933,7 +1003,7 @@
     const e = el(f.key);
     if (f.optionKeys) return !Object.values(f.optionKeys).some((k) => on(el(k)));
     if (!e) return false;
-    if (f.type === "file") return !(e.files && e.files.length);
+    if (f.type === "file") return !(e.files && e.files.length) && !(/resume|cv/i.test(noAcc(f.label)) && resumeShown());
     // a country code the page preset to another country (India on Recruitee) is not an answer: chosen again
     if (CALL_CODE.test(f.label.trim()) && !touched(f)) {
       const shown = plainList(e) ? codeShown(e) : e.tagName === "SELECT" ? ((e.selectedOptions[0] || {}).text || "") : (e.value || "");
@@ -985,9 +1055,10 @@
     const short = (l) => esc(l.length > 90 ? l.slice(0, 88) + "…" : l);
     const noResume = resumeMissing() && !empty.some((f) => f.type === "file");
     // a choice the page made by itself ("Barbados dollar", "Hourly") is not an answer: named here too, not only at a send
-    const own = presetChoices().filter((f) => f.required && !empty.includes(f));
-    const more = (noResume ? "<br>• <b>Your resume is not attached</b>" : "") + (own.length ? `<div style="margin-top:6px"><b>Set by the page, please check:</b><br>${own.slice(0, 5).map((f) => "• " + short(f.label)).join("<br>")}</div>` : "");
-    try { document.documentElement.setAttribute("data-ds-check", JSON.stringify([...(noResume ? ["resume not attached"] : []), ...own.map((f) => f.label.slice(0, 60))])); } catch { /* page forbids it */ }
+    const own = presetChoices().filter((f) => f.required && f.label.trim() && !empty.includes(f));
+    const self1 = fields.filter((f) => ownWords(f) && isEmpty(f));
+    const more = (self1.length ? `<div style="margin-top:6px"><b>Write this yourself</b> (they ask for no AI):<br>${self1.map((f) => "• " + short(f.label)).join("<br>")}</div>` : "") + (noResume ? "<br>• <b>Your resume is not attached</b>" : "") + (own.length ? `<div style="margin-top:6px"><b>Set by the page, please check:</b><br>${own.slice(0, 5).map((f) => "• " + short(f.label)).join("<br>")}</div>` : "");
+    try { document.documentElement.setAttribute("data-ds-check", JSON.stringify([...(noResume ? ["resume not attached"] : []), ...self1.map((f) => "own words: " + f.label.slice(0, 60)), ...own.map((f) => f.label.slice(0, 60))])); } catch { /* page forbids it */ }
     const left = empty.length || more ? `<div style="margin-top:6px">${empty.length ? `<b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + short(f.label)).join("<br>")}` : ""}${more}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
     panel((done == null ? "" : `Filled ${done} of ${fields.length}.`) + left);
     return empty;
@@ -1175,7 +1246,7 @@
 
   async function askDrafts(fields) {
     if (!state.job) return;
-    const want = fields.filter((f) => draftable(f) && isEmpty(f) && answerFor(f) == null).map((f) => f.label);
+    const want = fields.filter((f) => draftable(f) && !ownWords(f) && isEmpty(f) && answerFor(f) == null).map((f) => f.label);
     if (!want.length) return;
     const flag = "ds-drafts-" + state.job.id;
     let asked = null;
@@ -1252,6 +1323,12 @@
       const has = valueOf(f);
       if (CALL_CODE.test(f.label.trim())) { const e = el(f.key); const h = f.combobox && plainList(e) ? codeShown(e) : has; if (h && !usCode(h)) bad.push({ l: f.label.slice(0, 60), has: String(h).slice(0, 40), put: false }); continue; }
       if (!has) continue; // an empty box is the other check's business
+      if (!f.options && !f.optionKeys && !f.combobox) {
+        const a = dateOf(has, f.label), b = dateOf(want, f.label);
+        if (a && b && a.join() === b.join()) continue;
+        // the site's own reading of her resume shortens the employer's name ("Teladoc" for "Teladoc Health")
+        if (/^(current |most recent )?(company|employer)/i.test(f.label) && flat(has).length >= 5 && flat(want).startsWith(flat(has))) continue;
+      }
       if (foreignPhone(f, el(f.key), want)) { bad.push({ l: f.label.slice(0, 60), has: has.slice(0, 40), put: true }); continue; }
       // a list that shows its chosen option in short ("United States +1" as "+1"), or the site's own name for her answer
       if (f.combobox) {
@@ -1417,6 +1494,8 @@
       const bad2 = wrongBoxes();
       if (bad2.length) { const text = `${bad2.length} box(es) hold something else than her answer: ${bad2.slice(0, 5).map((x) => `${x.l} = \u27e6${String(x.has).replace(/[\u27e6\u27e7]/g, "")}\u27e7`).join("; ")}`; if (isAuto() && bad2.some((x) => x.put)) await stopAll(text); autoDone(false, "stopped before Submit: " + text); return; }
     }
+    // a written question that asks for her own words and stands empty: she writes it, or presses Submit without it
+    if (isAuto() && self.__dsRead().some((f) => ownWords(f) && isEmpty(f))) { autoDone(false, "a written question asks for her own words, without AI"); return; }
     if (resumeMissing()) {
       for (const f of self.__dsRead().filter((x) => x.type === "file")) { try { if (await fillOne(f)) break; } catch { /* next */ } }
       if (resumeMissing()) { panel("Your resume is not attached. I did not press Submit."); autoDone(false, "the resume could not be attached"); return; }
@@ -1424,7 +1503,7 @@
     // the resume must really be in its box (a failed download left it empty where the page did not call it required)
     if (state.job.resume) {
       const rb = self.__dsRead().filter((f) => f.type === "file" && /resume|cv/i.test(noAcc(f.label)));
-      const holds = (f) => { const e = el(f.key); return !!(e && e.files && e.files.length); };
+      const holds = (f) => { const e = el(f.key); return !!(e && e.files && e.files.length) || resumeShown(); };
       if (rb.length && !rb.some(holds)) {
         for (const f of rb) { try { if (await fillOne(f)) break; } catch { /* next */ } }
         if (!rb.some(holds)) { panel("The resume could not be attached. I did not press Submit."); autoDone(false, "the resume could not be attached"); return; }

@@ -371,30 +371,32 @@ run("chrome extension (page side)", { concurrent: true }, () => {
   it("faults of the first live trial (2026-12-26): phone country, resume boxes, unnamed questions, preset lists", async () => {
     const queue = {
       resumeStem: "Ada_Test",
-      ctx: { profile: { person: { state: "North Carolina", city: "Raleigh", country: "United States" } }, answers: { learned: {}, facts: { heardFrom: "Company website" } } },
+      ctx: { profile: { person: { state: "North Carolina", city: "Raleigh", country: "United States" } }, answers: { learned: {}, startDate: { text: "Within 2 weeks", daysFromToday: 14 }, facts: { heardFrom: "Company website" } } },
       jobs: [{ id: "x:live", company: "Acme", title: "QA", url: "https://example.com/x", resume: "profile/state/pdf/x/Ada_Test_Resume.pdf",
         items: [{ n: 1, label: "First Name", answer: "Ada" }, { n: 2, label: "Phone", answer: "9195550123" }, { n: 3, label: "Gender identity", answer: "Female" },
           { n: 4, label: "Are you authorized to work in the United States?", answer: "Yes" }, { n: 5, label: "Will you require visa sponsorship?", answer: "No" },
-          { n: 6, label: "Expected salary", answer: "105000" }, { n: 7, label: "How did you hear about us?", answer: "Company website" }] }],
+          { n: 6, label: "Expected salary", answer: "105000" }, { n: 7, label: "How did you hear about us?", answer: "Company website" },
+          { n: 8, label: "Tell us why you are interested in this role.", answer: "A drafted text." }, { n: 9, label: "Street Address", answer: "Test Street 1" }, { n: 10, label: "Street Address (1)", answer: "Test Street 1" },
+          { n: 11, label: "City", answer: "Raleigh" }, { n: 12, label: "Preferred shift", answer: "Day" }, { n: 13, label: "Available to Start", answer: "Within 2 weeks" }] }],
       bank: {},
     };
     const page = await browser.newPage();
     await page.addInitScript(stub(queue));
-    await page.goto(page0.replace("form-basic", "form-live1226") + "#ds=" + encodeURIComponent("x:live"));
+    await page.goto(page0.replace("form-basic", "form-live1226") + "?takes#ds=" + encodeURIComponent("x:live"));
     await page.addScriptTag({ content: ext("read.js") });
     await page.addScriptTag({ content: ext("content.js") });
     await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left") && !!(document.getElementById("fn") as HTMLInputElement).value, undefined, { timeout: 30000 });
-    await page.waitForTimeout(6000);
+    await page.waitForTimeout(9000);
     const w = await page.evaluate(() => {
       const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
       const t = (id: string) => document.getElementById(id)!.textContent!.trim();
       const attr = (n: string) => JSON.parse(document.documentElement.getAttribute(n) || "[]");
-      return { tel: v("tel"), flag: document.getElementById("flag")!.getAttribute("aria-label"), cv: (document.getElementById("cv") as HTMLInputElement).files!.length, cl: (document.getElementById("cl") as HTMLInputElement).files!.length,
+      return { tel: v("tel"), flag: document.getElementById("flag")!.getAttribute("aria-label"), uploads: (window as unknown as { __uploads: number }).__uploads, why: v("why"), ci: [v("ci1"), v("ci2")], near: t("near"), kb: t("kb"), av: v("av"), check: attr("data-ds-check"), cl: (document.getElementById("cl") as HTMLInputElement).files!.length,
         gen: t("gen"), auth: document.getElementById("auth-y")!.getAttribute("aria-checked"), sp: (document.querySelector('input[name="sp"]:checked') as HTMLInputElement | null)?.value,
         st1: v("st1"), pay: v("pay"), cur: v("cur"), per: v("per"), heard: t("heard"),
         left: attr("data-ds-left").map((x: { l: string }) => x.l), wrong: attr("data-ds-wrong"), sent: !!(window as unknown as { __submitted?: boolean }).__submitted };
     });
-    expect(w).toEqual({ tel: "+19195550123", flag: "Select country calling code: United States", cv: 1, cl: 0, gen: "Female", auth: "true", sp: "0",
+    expect(w).toEqual({ tel: "+19195550123", flag: "Select country calling code: United States", uploads: 1, cl: 0, gen: "Female", why: "", ci: ["Raleigh", "Raleigh"], near: "Raleigh, NC", kb: "Day", av: expect.stringMatching(/^\d\d\/\d\d\/20\d\d$/) as string, check: ["own words: Tell us why you are interested in this role."], auth: "true", sp: "0",
       st1: "North Carolina", pay: "105000", cur: "US Dollar", per: "Yearly", heard: "Acme Career Site",
       left: ["Commuting distance", "Do you have references?"], wrong: [], sent: false });
     await page.close();
