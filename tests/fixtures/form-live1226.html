@@ -1,0 +1,63 @@
+<!doctype html><html><head><title>Live trial 2026-12-26</title><style>
+.req::after { content: " *"; } label span.req2::after { content: "*"; }
+.pop { display: none; } .pop.open { display: block; }
+</style></head><body>
+<h1>QA Engineer</h1>
+<!-- the faults found on real sites in the first live trial, one block each; all data is made up -->
+<form id="application" onsubmit="event.preventDefault(); window.__submitted = true;">
+  <div><label for="fn">First Name *</label><input id="fn" type="text" required></div>
+
+  <!-- Recruitee: a flag button on another country; ten digits are read as an international number -->
+  <div><label for="tel">Phone *</label>
+    <button type="button" id="flag" role="combobox" aria-haspopup="listbox" aria-label="Select country calling code: India">+91</button>
+    <div class="pop" data-for="flag" role="listbox"><div role="option">India +91</div><div role="option">Antigua and Barbuda +1</div><div role="option">United States +1</div></div>
+    <input id="tel" type="tel" required></div>
+
+  <!-- CareerPlug: two file boxes that both say "Upload File" -->
+  <div><div><p>Resume/CV *</p><div><div><label>Upload File<input id="cv" type="file"></label></div></div></div>
+  <div><p>Cover Letter</p><div><div><label>Upload File<input id="cl" type="file"></label></div></div></div></div>
+
+  <!-- Rippling: list named by its own shown text; +1 of another country first; drawn radios with hidden twins -->
+  <div><div><p>Gender identity <span>*</span></p></div><div><div><div>
+    <div id="gen" role="combobox" aria-haspopup="listbox" aria-labelledby="gen-label" tabindex="0"><span id="gen-label">Select...</span></div></div></div></div>
+    <div class="pop" data-for="gen" role="listbox"><div role="option">Male</div><div role="option">Female</div></div></div>
+  <div><div><p>Are you authorized to work in the United States? <span>*</span></p></div><div><div><div id="auth" role="radiogroup">
+    <div role="radio" aria-checked="false" id="auth-y"><input type="radio" aria-hidden="true" tabindex="-1" style="opacity:0"><span>Yes</span></div>
+    <div role="radio" aria-checked="false" id="auth-n"><input type="radio" aria-hidden="true" tabindex="-1" style="opacity:0"><span>No</span></div></div></div></div></div>
+
+  <!-- Pinpoint: a section legend over many questions, stars drawn by CSS, "State" whose box is called town -->
+  <fieldset><legend>3.Questions</legend>
+    <div><label class="q req">Will you require visa sponsorship?</label><div><label><input type="radio" name="sp" value="1">Yes</label><label><input type="radio" name="sp" value="0">No</label></div></div>
+    <div><label class="q"><span class="req2">Commuting distance</span></label><div><select id="dist" name="dist"><option value="">Select</option><option>Under 10 miles</option><option>Over 10 miles</option></select></div></div>
+    <div><label class="q req">State</label><div><select id="st1" name="a[town]"><option value="">Select</option><option>Ohio</option><option>North Carolina</option></select></div></div>
+    <div><label class="q">State</label><div><select id="st2" name="b[town]"><option value="">Select</option><option>Ohio</option></select></div></div>
+  </fieldset>
+
+  <!-- Manatal: currency and period lists carry the pay box's label -->
+  <div><label for="pay">Expected salary *</label><input id="pay" type="text" required>
+    <select id="cur" aria-label="Expected salary *"><option>Barbados dollar</option><option>Euro</option><option>US Dollar</option><option>British Pound</option></select>
+    <select id="per" aria-label="Expected salary *"><option>Hourly</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Yearly</option></select></div>
+
+  <!-- JazzHR: a placeholder that reads like an answer -->
+  <div><label for="refs">Do you have references? *</label><select id="refs" required><option value="0">-- No answer --</option><option>Yes</option><option>No</option></select></div>
+
+  <!-- Greenhouse: the site's own name for the company page -->
+  <div><label for="heard">How did you hear about us? *</label><div id="heard" role="combobox" aria-haspopup="listbox" aria-label="How did you hear about us? *" tabindex="0"><span>Select...</span></div>
+    <div class="pop" data-for="heard" role="listbox"><div role="option">Friend</div><div role="option">Acme Career Site</div></div></div>
+
+  <button type="submit">Submit Application</button>
+</form>
+<script>
+for (const p of document.querySelectorAll(".pop")) {
+  const b = document.getElementById(p.dataset.for);
+  b.addEventListener("click", () => p.classList.toggle("open"));
+  for (const o of p.children) o.addEventListener("click", () => {
+    p.classList.remove("open");
+    if (b.id === "flag") { b.textContent = /\+\d+/.exec(o.textContent)[0]; b.setAttribute("aria-label", "Select country calling code: " + o.textContent.replace(/ \+\d+/, "")); }
+    else b.querySelector("span").textContent = o.textContent;
+  });
+}
+for (const r of document.querySelectorAll("[role=radio]")) r.addEventListener("click", () => { for (const x of r.parentElement.children) x.setAttribute("aria-checked", String(x === r)); });
+const tel = document.getElementById("tel");
+tel.addEventListener("input", () => { const v = tel.value; if (v && !v.startsWith("+")) { const n = "+" + v.replace(/\D/g, ""); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(tel, n); } });
+</script></body></html>

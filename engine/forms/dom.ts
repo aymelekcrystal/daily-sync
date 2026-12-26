@@ -73,9 +73,16 @@ export function readInPage(): PageField[] {
       if (l && l.contains(el) && without(l as HTMLElement, el)) return without(l as HTMLElement, el); // Paylocity: the label holds the box and its shown value
       if (l && !l.contains(el) && txt(l)) return txt(l);
     }
-    const lb = byIds(el.getAttribute("aria-labelledby"));
-    if (lb) return lb;
-    const al = clean(el.getAttribute("aria-label"));
+    // (what the control itself shows is its value, not its question: Rippling names a list by its own "Select..." text)
+    const GENERIC = /^(select|search|choose|please select|select an option|select one)\W*( required)?$/i;
+    const lb = byIds((el.getAttribute("aria-labelledby") ?? "").split(/\s+/).filter((x) => { const t = x && document.getElementById(x); return !!t && !el.contains(t); }).join(" "));
+    if (lb && !GENERIC.test(lb)) return lb;
+    let al = clean(el.getAttribute("aria-label"));
+    // a list button named "State –Select–" / "Country United States" (BambooHR): the question without the shown value
+    if (al && el.matches('button[aria-haspopup="listbox"]')) {
+      const shown = txt(el);
+      if (shown && al.length > shown.length && al.endsWith(shown)) al = clean(al.slice(0, -shown.length));
+    }
     // three small boxes for one date (Rippling): the question before them, plus which part this is
     if (al && /^(month|day|year|mm|dd|yyyy)$/i.test(al)) {
       const q = precedingText(el);
@@ -88,7 +95,7 @@ export function readInPage(): PageField[] {
       if (lg && txt(lg)) return txt(lg);
     }
     // Workday's list buttons say "Select One Required" (the question is in the label or legend)
-    if (al && !/^(select|search|choose|please select|select an option|select one)\W*( required)?$/i.test(al)) return al;
+    if (al && !GENERIC.test(al)) return al;
     const wrap = el.closest("label");
     if (wrap) {
       const t = without(wrap as HTMLElement, el);
@@ -191,6 +198,14 @@ export function readInPage(): PageField[] {
   const groupLabel = (el: HTMLElement): string => {
     const fs = el.closest("fieldset");
     const lg = fs?.querySelector("legend");
+    // the legend of a whole section ("3. Questions" around sixteen boxes, Pinpoint) is not this question's text: a label
+    // nearer to the group is
+    const i = el as HTMLInputElement;
+    const others = fs ? Array.from(fs.querySelectorAll<HTMLInputElement>("input:not([type=hidden]),select,textarea")).filter((x) => x.type !== i.type || (i.type === "radio" && x.name !== i.name)) : [];
+    if (lg && txt(lg) && others.length > 1) {
+      const own = nearbyLabel(el);
+      if (own) return own;
+    }
     if (lg && txt(lg)) return txt(lg);
     const g = el.closest('[role="radiogroup"],[role="group"]');
     if (g) {
@@ -214,11 +229,24 @@ export function readInPage(): PageField[] {
   // "required" marked beside the box instead of on it: a star next to the label, the question's wrapper, the group
   const reqNear = (el: HTMLElement) => {
     const star = (n: Element | null | undefined) => /^\s*[*✱]\s*$/.test(n?.textContent ?? "");
-    const l = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null;
+    // the label tied to the box, else the one label right before it in a wrapper that holds this one question
+    let l: Element | null = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null;
+    const one = el as HTMLInputElement;
+    const choice = one.type === "radio" || one.type === "checkbox";
+    if (!l || choice) {
+      l = null;
+      for (let a = el.parentElement, i = 0; a && i < 6 && a.tagName !== "FORM" && a !== document.body; i++, a = a.parentElement) {
+        const qs = new Set(Array.from(a.querySelectorAll<HTMLInputElement>("input:not([type=hidden]):not([aria-hidden=true]),select,textarea")).map((x) => (choice && x.name && x.name === one.name ? el : x)));
+        if (qs.size > 1) break;
+        const prev = a.previousElementSibling;
+        if (prev && prev.tagName === "LABEL" && !prev.querySelector("input,select,textarea")) { l = prev; break; }
+      }
+    }
     if (l && (star(l.nextElementSibling) || star(l.previousElementSibling))) return true;
     if (el.closest('[role="radiogroup"],[role="group"]')?.getAttribute("aria-required") === "true") return true;
     // a star drawn by the style sheet after or before the label
-    if (l) for (const ps of ["::after", "::before"]) { try { if (/[*✱]/.test(getComputedStyle(l, ps).content || "")) return true; } catch { /* no styles */ } }
+    // (or a part of the label: Pinpoint marks a span inside it)
+    if (l) for (const n of [l, ...Array.from(l.children)]) for (const ps of ["::after", "::before"]) { try { if (/[*✱]/.test(getComputedStyle(n, ps).content || "")) return true; } catch { /* no styles */ } }
     // "required" said by a wrapper's class or data mark: the nearest wrapper that holds this one question
     let w: HTMLElement | null = null;
     let up = el.parentElement;
@@ -274,11 +302,13 @@ export function readInPage(): PageField[] {
   // custom radio / checkbox groups drawn without inputs (<div role="radiogroup"><div role="radio">): one question
   for (const c of Array.from(document.querySelectorAll<HTMLElement>('[role="radiogroup"], [role="group"]'))) {
     // only the innermost group is a question: a section that holds other groups, lists or boxes is not one
-    if (c.parentElement?.closest("[data-aa-skip]") || c.querySelector('input, select, textarea, [role="radiogroup"], [role="group"], [role="combobox"], [contenteditable]') || !visible(c)) continue;
+    if (c.parentElement?.closest("[data-aa-skip]") || c.querySelector('select, textarea, [role="radiogroup"], [role="group"], [role="combobox"], [contenteditable]') || !visible(c)) continue;
+    // (a hidden twin input inside each drawn choice is the site's own helper, not a box of its own: Rippling)
+    if (Array.from(c.querySelectorAll("input")).some((x) => !(x.getAttribute("aria-hidden") === "true" && x.closest('[role="radio"], [role="checkbox"]')))) continue;
     const opts = Array.from(c.querySelectorAll<HTMLElement>('[role="radio"], [role="checkbox"]')).filter((o) => txt(o));
     if (opts.length < 2) continue;
     c.setAttribute("data-aa-skip", "");
-    const label = byIds(c.getAttribute("aria-labelledby")) || clean(c.getAttribute("aria-label")) || nearbyLabel(c);
+    const label = byIds(c.getAttribute("aria-labelledby")) || clean(c.getAttribute("aria-label")) || nearbyLabel(c) || precedingText(c);
     const optionKeys: Record<string, string> = {};
     for (const o of opts) optionKeys[txt(o)] = tag(o);
     const radio = opts[0]!.getAttribute("role") === "radio";
@@ -331,8 +361,30 @@ export function readInPage(): PageField[] {
     // a file box with no words of its own ("Upload", "Attach", nothing) is named by what stands around it. One that
     // names another paper ("Unofficial transcript", "Portfolio") keeps its name: the form's word "Resume" further up
     // made every file box a resume box, and her resume went into all of them.
-    const bare = /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|a|your|here|or|to|drag|and|no|chosen)[\s*:.,()/-]*)*$/i.test(label);
+    const bare = /^[\s*:]*((upload|attach|attachment|choose|select|browse|add|drop|file|files|document|documents|input|doc|docx|pdf|rtf|txt|a|your|here|or|to|drag|and|no|chosen)[\s*:.,()/-]*)*$/i.test(label);
     if (t === "file" && !/r[eé]sum[eé]|cv|cover/i.test(label) && bare) {
+      // the words between the file box before this one and this box name it ("Resume/CV * [Upload File] Cover Letter
+      // [Upload File]": two boxes that say only "Upload File", CareerPlug, Rippling, BambooHR)
+      let a = el.parentElement;
+      for (let i = 0; a && a !== document.body && i < 10; i++, a = a.parentElement) {
+        const r = document.createRange();
+        const prev = Array.from(a.querySelectorAll('input[type="file"]')).filter((x) => x !== el && !!(x.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)).pop();
+        if (prev) r.setStartAfter(prev); else r.setStart(a, 0);
+        r.setEndBefore(el);
+        const holder = document.createElement("div");
+        holder.appendChild(r.cloneContents());
+        const said = txt(holder).slice(-400);
+        const hits = Array.from(said.matchAll(/(r[eé]sum[eé]\s*\/\s*cv|r[eé]sum[eé]|curriculum vitae|\bcv\b|cover letter|transcript|portfolio|certificat\w*|photo|other (document|file|attachment)s?)(\s*[*✱])?/gi));
+        const h = hits[hits.length - 1];
+        if (h) {
+          if (/^(r|cv|curr|cover)/i.test(h[1]!)) label = h[1]!.normalize("NFD").replace(/[\u0300-\u036f]/g, "") + (h[3] ? " *" : "");
+          else label = h[1]!;
+          break;
+        }
+        if (prev || a.tagName === "FORM") break;
+      }
+    }
+    if (t === "file" && !/r[eé]sum[eé]|cv|cover|transcript|portfolio|certificat|photo|other/i.test(label) && bare) {
       let p = el.parentElement;
       for (let i = 0; p && i < 5; i++, p = p.parentElement) {
         if (Array.from(p.querySelectorAll('input[type="file"]')).some((x) => x !== el)) break; // a block shared with another file box says nothing about this one
@@ -402,7 +454,9 @@ export function readInPage(): PageField[] {
   // a country-code picker in front of the phone box, labelled only "Search" / "Select" (Rippling)
   out.forEach((f, i) => {
     const next = out[i + 1];
-    if (f.type === "select" && /^(search|select\W*|)$/i.test(f.label) && next && (next.type === "phone" || /phone/i.test(next.label))) f.label = "Phone country code";
+    // (the flag button's name ends in the country it shows, which is its value: Recruitee)
+    if (/^select country calling code\s*:/i.test(f.label)) f.label = "Phone country code";
+    else if (f.type === "select" && /^(search|select\W*|)$/i.test(f.label) && next && (next.type === "phone" || /phone/i.test(next.label))) f.label = "Phone country code";
     // the flag picker of a phone widget carries the phone box's own label (intl-tel-input): it is the country code
     else if (f.combobox && next && !next.combobox && f.label === next.label && (next.type === "phone" || /phone|mobile/i.test(next.label))) f.label = "Phone country code";
   });
@@ -420,6 +474,8 @@ export function readInPage(): PageField[] {
   const PARTS: [RegExp, string][] = [[/street|address.?(1|line.?1)?$|addr1|line1/i, "Street"], [/address.?2|line.?2|addr2|apt|suite|unit/i, "Address line 2"], [/city|town|locality/i, "City"], [/state|province|region/i, "State"], [/zip|postal|post.?code/i, "ZIP"], [/country/i, "Country"]];
   for (const f of out) {
     if ((seen[f.label] ?? 0) < 2 || f.optionKeys) continue;
+    // a label that already names its part ("State" whose box is called "town": Pinpoint) keeps it
+    if (/^(state|city|town|country|county|province)$/i.test(f.label.trim())) continue;
     const e = document.querySelector(`[data-aa-key="${f.key}"]`) as HTMLElement | null;
     if (!e) continue;
     const ph = clean(e.getAttribute("placeholder"));
