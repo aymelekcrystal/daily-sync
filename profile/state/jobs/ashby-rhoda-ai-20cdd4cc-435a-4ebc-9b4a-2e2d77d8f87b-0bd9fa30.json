@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:53.486Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.697Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -70,7 +75,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "T7",
@@ -98,7 +103,8 @@
     "Programming in C++",
     "Hardware-in-the-loop or simulation-based testing"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ashby",

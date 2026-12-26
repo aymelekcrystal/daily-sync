@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:00:06.355Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.091Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -81,7 +86,9 @@
     "Leads accessibility testing for WCAG compliance",
     "Define and report quality metrics such as escaped defects and flaky test rate"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

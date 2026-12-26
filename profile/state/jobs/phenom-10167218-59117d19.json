@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:59.434Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:14.258Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "T1",
@@ -87,7 +92,8 @@
     "Test automation across multiple device platforms (smart TVs, set-top boxes, mobile, gaming consoles)",
     "Streaming media concepts (playback quality, ABR, DRM, codec behavior)"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "phenom",

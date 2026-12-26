@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:15.488Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:12.944Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N6",
@@ -87,7 +92,8 @@
     "API security testing and authentication validation",
     "Monitoring of integration health, failure detection and issue diagnosis"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "manatal",

@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:31.067Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:06.873Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N5",
    "T1",
@@ -87,7 +92,8 @@
     "Maintain test data and environments",
     "Use coding agents to accelerate test creation and maintenance"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "amazon",

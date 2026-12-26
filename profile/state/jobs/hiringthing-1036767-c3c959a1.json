@@ -68,6 +68,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:58.889Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:11.029Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -76,7 +81,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N3",
@@ -103,7 +108,8 @@
    "missing": [
     "Accessibility testing fundamentals for web applications"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "hiringthing",

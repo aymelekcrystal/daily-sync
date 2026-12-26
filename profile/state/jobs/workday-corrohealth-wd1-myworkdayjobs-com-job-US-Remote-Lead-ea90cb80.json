@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:36.109Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:16.193Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -99,7 +104,9 @@
    "missing": [
     "Lead, mentor and coach a team of QA engineers"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

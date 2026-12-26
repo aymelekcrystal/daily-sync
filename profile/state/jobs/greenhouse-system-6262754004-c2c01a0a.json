@@ -72,6 +72,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:37.895Z",
    "note": "resume rebuilt from her fixed resume, covers 55%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:10.347Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -80,7 +85,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N4",
@@ -109,7 +114,8 @@
     "RAG pipelines",
     "Experiment tracking and observability tooling"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

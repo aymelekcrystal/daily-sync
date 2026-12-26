@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:55.314Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:09.074Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N4",
    "T1",
@@ -110,7 +115,8 @@
     "Red-team for prompt injection, sensitive-data leakage, retrieval failures",
     "Cloud monitoring and tracing (CloudWatch, CloudTrail, OpenTelemetry)"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

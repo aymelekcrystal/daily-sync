@@ -60,6 +60,11 @@
    "state": "manual",
    "at": "2026-12-23T20:26:08.762Z",
    "note": "no submit button found"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-26T17:51:17.758Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -100,7 +105,9 @@
    "missing": [
     "security testing practices and tools"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "isolved_hire",

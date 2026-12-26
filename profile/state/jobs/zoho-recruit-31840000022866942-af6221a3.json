@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:41.943Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.439Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -80,7 +85,9 @@
    "missing": [
     "Understanding of ISO 20022 payment messages such as pacs.008, pacs.009 and pain.001"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

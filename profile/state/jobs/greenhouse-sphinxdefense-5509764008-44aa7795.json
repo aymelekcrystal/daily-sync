@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:35.177Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:10.315Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -78,7 +83,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N7",
@@ -106,7 +111,8 @@
     "Testing frontend functionality of React applications",
     "Automated testing frameworks across air gapped or hybrid infrastructures"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

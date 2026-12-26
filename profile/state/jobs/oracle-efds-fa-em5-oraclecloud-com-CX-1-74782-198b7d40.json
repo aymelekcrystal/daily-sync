@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:23.305Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:13.231Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -78,7 +83,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N6",
    "N7",
@@ -105,7 +110,8 @@
     "Mentor junior engineers",
     "Cloud experience (GCP preferred)"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "oracle",

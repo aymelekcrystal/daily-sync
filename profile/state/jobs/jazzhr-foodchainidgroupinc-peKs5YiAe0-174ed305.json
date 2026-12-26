@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:29:34.262Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:11.938Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "T1",
@@ -85,7 +90,8 @@
    "missing": [
     "Contribute to product release documentation"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "jazzhr",

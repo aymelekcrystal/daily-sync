@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:31:23.545Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:15.047Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N4",
    "T3",
@@ -87,7 +92,8 @@
     "Test software integrated with connected devices and hardware products",
     "Troubleshoot client-server communications"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "smartrecruiters",

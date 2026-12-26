@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T14:26:05.976Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:14.586Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -54,7 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T1",
    "T3",
@@ -90,7 +95,8 @@
     "Skill Six",
     "Qualification Two"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "pinpoint",

@@ -69,6 +69,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:00.845Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.736Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -77,7 +82,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N5",
    "N6",
@@ -103,7 +108,8 @@
     "Improve test observability: dashboards, trend tracking and artefact management",
     "Web3 or blockchain concepts at an engineering level"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ashby",
