@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T20:53:15.331Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:51.070Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -54,13 +59,14 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T1",
-   "T12",
-   "T4",
-   "T8",
-   "T10",
    "T2",
+   "T4",
+   "T10",
+   "T8",
+   "T6",
    "A1",
    "A4",
    "A3",
@@ -68,16 +74,17 @@
    "A8",
    "P1",
    "P3",
-   "P9",
    "P6",
-   "P7",
+   "P4",
+   "P9",
    "F5",
-   "F6",
-   "F2"
+   "F2",
+   "F6"
   ],
   "coverage": {
-   "pct": 93,
+   "pct": 86,
    "missing": [
+    "Research and recommend test technology and practices",
     "Hardware-dependent testing"
    ]
   }

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-24T21:35:36.288Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:26:48.950Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -55,12 +60,13 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N4",
    "N7",
    "T1",
-   "T4",
    "T3",
+   "T4",
    "T5",
    "A5",
    "A4",
@@ -69,16 +75,16 @@
    "P7",
    "P8",
    "P1",
-   "P3",
-   "F2",
+   "P10",
    "F5",
+   "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 86,
    "missing": [
-    "Verify alert delivery and use monitoring and alerting tools such as Prometheus, Alertmanager and Grafana",
-    "React, RPC protocols such as gRPC, and Linux fundamentals"
+    "Verify alert delivery and alert triggering",
+    "Monitoring and alerting tools such as Prometheus and Grafana"
    ]
   }
  },

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:32.188Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:32.644Z",
+   "note": "resume rebuilt from her fixed resume, covers 82%"
   }
  ],
  "fit": {
@@ -55,31 +60,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
-   "T1",
    "T5",
-   "T3",
    "T4",
+   "T1",
+   "T3",
    "T12",
-   "T8",
+   "T7",
    "A1",
-   "A4",
    "A3",
    "A7",
-   "A2",
+   "A4",
+   "A5",
    "P1",
    "P2",
    "P7",
-   "P10",
+   "P8",
+   "P3",
+   "F5",
    "F2",
-   "F3",
-   "F5"
+   "F4"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 82,
    "missing": [
-    "Agentic QE architectures and production GenAI delivery using LLMs, RAG, MCP, multi-agent orchestration, agent evaluation and governance",
-    "Customer-facing technical leadership, roadmaps and reference architectures"
+    "Agentic QE architectures and agents using LLMs, RAG, MCP and multi-agent orchestration",
+    "Agent evaluation, observability, guardrails and governance for AI solutions"
    ]
   }
  },

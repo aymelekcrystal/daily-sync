@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:35.319Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:29:34.262Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -54,29 +59,31 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "T1",
-   "T3",
    "T5",
+   "T3",
    "T7",
-   "T11",
-   "A2",
+   "T6",
    "A5",
+   "A1",
+   "A2",
+   "A4",
    "A6",
-   "A8",
-   "P1",
    "P2",
    "P7",
-   "P10",
+   "P1",
+   "P8",
    "F1",
    "F3",
    "F6"
   ],
   "coverage": {
-   "pct": 93,
+   "pct": 92,
    "missing": [
-    "Identify and implement opportunities for test automation"
+    "Contribute to product release documentation"
    ]
   }
  },

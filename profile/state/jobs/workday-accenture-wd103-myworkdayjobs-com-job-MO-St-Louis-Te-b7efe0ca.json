@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:25.754Z",
    "note": "resume rebuilt from her fixed resume, covers 91%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:47.109Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -79,29 +84,29 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T1",
-   "T9",
    "T3",
    "T4",
+   "T5",
    "T7",
-   "T6",
+   "T12",
    "A1",
-   "A5",
    "A4",
+   "A5",
    "A3",
    "A8",
    "P7",
    "P8",
-   "P3",
-   "P10",
    "P2",
+   "P10",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 91,
+   "pct": 92,
    "missing": [
     "Document PDF and physical print validation"
    ]

@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:19:42.089Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:43.053Z",
+   "note": "resume rebuilt from her fixed resume, covers 87%"
   }
  ],
  "fit": {
@@ -79,13 +84,14 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "T1",
    "T3",
    "T4",
-   "T11",
    "T6",
+   "T12",
    "A1",
    "A4",
    "A2",
@@ -93,17 +99,18 @@
    "A6",
    "P1",
    "P2",
-   "P5",
-   "P7",
    "P9",
-   "F1",
+   "P10",
+   "P7",
    "F3",
+   "F1",
    "F6"
   ],
   "coverage": {
-   "pct": 93,
+   "pct": 87,
    "missing": [
-    "Monitoring platforms such as Splunk"
+    "Mentoring junior engineers",
+    "Working with offshore QA teams"
    ]
   }
  },

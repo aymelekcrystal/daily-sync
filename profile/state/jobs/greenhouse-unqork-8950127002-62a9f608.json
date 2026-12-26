@@ -63,6 +63,11 @@
    "state": "posted",
    "at": "2026-12-23T20:20:29.501Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:47.848Z",
+   "note": "resume rebuilt from her fixed resume, covers 77%"
   }
  ],
  "tailor": {
@@ -71,31 +76,34 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
+   "N2",
+   "N3",
+   "N6",
    "T1",
    "T5",
-   "T4",
    "T8",
-   "T6",
-   "T3",
    "A5",
    "A3",
+   "A7",
    "A6",
    "A4",
    "P7",
    "P6",
-   "P9",
    "P10",
-   "P1",
+   "P9",
+   "P8",
    "F2",
-   "F5",
+   "F1",
    "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 77,
    "missing": [
-    "Security checks for authentication, authorization and input handling (OWASP)",
-    "Migrate legacy Selenium and CodeceptJS tests to Playwright"
+    "Join feature refinement, define testability requirements and acceptance criteria",
+    "Build security checks for authentication, authorization, input handling and data exposure",
+    "Migrate legacy Selenium tests to Playwright"
    ]
   }
  },

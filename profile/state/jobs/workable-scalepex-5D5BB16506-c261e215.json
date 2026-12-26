@@ -64,6 +64,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:22.768Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:45.338Z",
+   "note": "resume rebuilt from her fixed resume, covers 100%"
   }
  ],
  "tailor": {
@@ -72,6 +77,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N7",
    "T1",
@@ -83,20 +89,19 @@
    "A4",
    "A2",
    "A3",
+   "A5",
    "P1",
-   "P8",
    "P9",
    "P10",
-   "P4",
+   "P2",
+   "P8",
    "F1",
-   "F3",
+   "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 93,
-   "missing": [
-    "Security and compliance testing"
-   ]
+   "pct": 100,
+   "missing": []
   }
  },
  "form": {

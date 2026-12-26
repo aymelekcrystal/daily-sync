@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:15.963Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:43.907Z",
+   "note": "resume rebuilt from her fixed resume, covers 100%"
   }
  ],
  "fit": {
@@ -79,6 +84,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N5",
    "T1",
@@ -87,9 +93,8 @@
    "T6",
    "T2",
    "A6",
-   "A1",
    "A5",
-   "A7",
+   "A1",
    "A8",
    "P1",
    "P2",
@@ -101,10 +106,8 @@
    "F6"
   ],
   "coverage": {
-   "pct": 93,
-   "missing": [
-    "Test automation for Next.js and Node.js web applications"
-   ]
+   "pct": 100,
+   "missing": []
   }
  },
  "form": {

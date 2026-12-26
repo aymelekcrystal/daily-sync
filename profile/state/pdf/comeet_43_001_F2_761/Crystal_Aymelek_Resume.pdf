@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 13808
+/Length 14701
 >>
 stream
 0.200025 w
@@ -26,8 +26,8 @@ BT
 /F1 11 Tf
 12.6499999999999986 TL
 0. g
-210.3549999999999613 712. Td
-(Top Graduate QA Automation Engineer) Tj
+245.6099999999999852 712. Td
+(QA Automation Engineer) Tj
 ET
 BT
 /F1 9.5 Tf
@@ -53,28 +53,28 @@ BT
 11.2699999999999996 TL
 0. g
 42. 659.7000000000000455 Td
-(Top Graduate QA Automation Engineer with 7+ years of experience in test automation and system testing for enterprise) Tj
+(QA Automation Engineer with 7+ years of experience in test automation for web applications, APIs and databases,) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 647.7440000000000282 Td
-(software platforms. Builds code based automation tools and system tests that interface with services, APIs and backend) Tj
+(covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 635.7880000000000109 Td
-(data, and writes test plans covering execution and defect tracking. Works closely with developers to maintain system tests) Tj
+(integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 623.8319999999999936 Td
-(and review failed runs in CI/CD pipelines.) Tj
+(strategy, defect tracking and reporting.) Tj
 ET
 BT
 /F2 11.5 Tf
@@ -357,14 +357,14 @@ BT
 11.2699999999999996 TL
 0. g
 55. 400.9639999999998281 Td
-(Own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and) Tj
+(Define the test approach for each release by risk, deciding which scenarios to automate, which to test manually and) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 389.0079999999998108 Td
-(test reporting.) Tj
+(which to cover through API checks.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -378,14 +378,14 @@ BT
 11.2699999999999996 TL
 0. g
 55. 376.4519999999997708 Td
-(Define the test approach for each release by risk, deciding which scenarios to automate, which to test manually and) Tj
+(Own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 364.4959999999997535 Td
-(which to cover through API checks.) Tj
+(test reporting.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -637,21 +637,49 @@ BT
 11.2699999999999996 TL
 0. g
 55. 219.2119999999995343 Td
-(Implemented a ) Tj
+(Built automation utilities and test logic in ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-122.5416000000000025 219.2119999999995343 Td
-(Selenium ) Tj
+231.4783999999999935 219.2119999999995343 Td
+(Java) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-168.8368000000000109 219.2119999999995343 Td
-(framework for high risk workflows and organized reusable test components.) Tj
+253.2735999999999876 219.2119999999995343 Td
+(, ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+258.7223999999999933 219.2119999999995343 Td
+(JavaScript ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+311.015199999999993 219.2119999999995343 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+330.0860000000000127 219.2119999999995343 Td
+(TypeScript) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+380.7323999999999842 219.2119999999995343 Td
+(.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -714,7 +742,35 @@ BT
 11.2699999999999996 TL
 0. g
 55. 182.143999999999437 Td
-(Designed and executed detailed test cases with preconditions, test data, steps and expected results.) Tj
+(Executed ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+98.580600000000004 182.143999999999437 Td
+(Playwright ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+150.8636000000000195 182.143999999999437 Td
+(tests across browsers and analyzed failures during ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+373.6274000000000797 182.143999999999437 Td
+(regression testing) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+458.5836000000001036 182.143999999999437 Td
+(.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -861,7 +917,21 @@ BT
 11.2699999999999996 TL
 0. g
 55. 103.5239999999993188 Td
-(Created and executed functional and cross browser test cases for customer facing payment and lending workflows.) Tj
+(Queried ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+92.5829999999999984 103.5239999999993188 Td
+(Oracle SQL ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+148.6880000000000166 103.5239999999993188 Td
+(data to reconcile backend records with application behavior and reporting results.) Tj
 ET
 endstream
 endobj
@@ -1035,10 +1105,10 @@ endobj
 19 0 obj
 <<
 /Producer (jsPDF 4.2.1)
-/Title (Crystal Aymelek, Top Graduate QA Automation Engineer, VAST Data)
-/Subject (Resume for Top Graduate QA Automation Engineer at VAST Data)
+/Title (Crystal Aymelek, QA Automation Engineer, VAST Data)
+/Subject (Resume for QA Automation Engineer at VAST Data)
 /Author (Crystal Aymelek)
-/CreationDate (D:20261223212228-00'00')
+/CreationDate (D:20261226142743-00'00')
 >>
 endobj
 20 0 obj
@@ -1052,33 +1122,33 @@ endobj
 xref
 0 21
 0000000000 65535 f 
-0000013981 00000 n 
-0000015798 00000 n 
+0000014874 00000 n 
+0000016691 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000014038 00000 n 
-0000014163 00000 n 
-0000014293 00000 n 
-0000014426 00000 n 
-0000014563 00000 n 
-0000014686 00000 n 
-0000014815 00000 n 
-0000014947 00000 n 
-0000015083 00000 n 
-0000015211 00000 n 
-0000015338 00000 n 
-0000015467 00000 n 
-0000015600 00000 n 
-0000015702 00000 n 
-0000016046 00000 n 
-0000016302 00000 n 
+0000014931 00000 n 
+0000015056 00000 n 
+0000015186 00000 n 
+0000015319 00000 n 
+0000015456 00000 n 
+0000015579 00000 n 
+0000015708 00000 n 
+0000015840 00000 n 
+0000015976 00000 n 
+0000016104 00000 n 
+0000016231 00000 n 
+0000016360 00000 n 
+0000016493 00000 n 
+0000016595 00000 n 
+0000016939 00000 n 
+0000017169 00000 n 
 trailer
 <<
 /Size 21
 /Root 20 0 R
 /Info 19 0 R
-/ID [ <9C3859C54FEF16CDAA776C0F3DADA67B> <9C3859C54FEF16CDAA776C0F3DADA67B> ]
+/ID [ <687497DCBA8B32D10BD34D2521B5C1E5> <687497DCBA8B32D10BD34D2521B5C1E5> ]
 >>
 startxref
-16406
+17273
 %%EOF

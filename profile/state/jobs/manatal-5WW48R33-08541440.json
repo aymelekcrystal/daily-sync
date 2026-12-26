@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:36.231Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:01.157Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -52,29 +57,30 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
+   "T7",
    "T3",
    "T10",
-   "T7",
    "T6",
    "T12",
    "A6",
-   "A7",
+   "A3",
    "A4",
    "A2",
-   "A8",
    "P1",
    "P2",
-   "P10",
    "P9",
+   "P10",
    "P11",
    "F1",
-   "F2",
+   "F4",
    "F6"
   ],
   "coverage": {
-   "pct": 92,
+   "pct": 83,
    "missing": [
+    "Identify performance bottlenecks and analyze performance issues with developers",
     "Support UAT and acceptance testing"
    ]
   }

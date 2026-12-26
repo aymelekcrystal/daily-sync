@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 14910
+/Length 14868
 >>
 stream
 0.200025 w
@@ -26,8 +26,8 @@ BT
 /F1 11 Tf
 12.6499999999999986 TL
 0. g
-186.5949999999999704 712. Td
-(Software Development Engineer in Test Architect) Tj
+209.4199999999999591 712. Td
+(Software Development Engineer in Test) Tj
 ET
 BT
 /F1 9.5 Tf
@@ -53,28 +53,28 @@ BT
 11.2699999999999996 TL
 0. g
 42. 659.7000000000000455 Td
-(Software Development Engineer in Test Architect with 7+ years of experience in test architecture and test automation for) Tj
+(Software Development Engineer in Test with 7+ years of experience in test automation for web applications, APIs and) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 647.7440000000000282 Td
-(web applications and APIs, covering end to end and integration testing. Builds reusable test automation frameworks,) Tj
+(databases, covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 635.7880000000000109 Td
-(defines test strategy by risk, and tests performance and load on workflows and APIs. Integrates automation into CI/CD) Tj
+(in code and integrates testing into CI/CD pipelines. Works with development teams from requirements through release,) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 623.8319999999999936 Td
-(pipelines, manages test code in version control, and mentors engineers.) Tj
+(including test strategy, defect tracking and reporting.) Tj
 ET
 BT
 /F2 11.5 Tf
@@ -231,14 +231,28 @@ BT
 11.2699999999999996 TL
 0. g
 55. 462.5439999999999827 Td
-(Define the test approach for each release by risk, deciding which scenarios to automate, which to test manually and) Tj
+(Manage automation code and branching in ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+243.4833999999999889 462.5439999999999827 Td
+(GitHub) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+276.1467999999999847 462.5439999999999827 Td
+(, and keep shared page objects and test helpers reusable across) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 450.5879999999999654 Td
-(which to cover through API checks.) Tj
+(the suite.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -287,21 +301,21 @@ BT
 11.2699999999999996 TL
 0. g
 55. 413.5199999999998681 Td
-(Mentor QA engineers on automation design, debugging techniques and ) Tj
+(Run basic performance tests with ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-367.6886000000000081 413.5199999999998681 Td
-(risk based testing ) Tj
+202.597800000000035 413.5199999999998681 Td
+(JMeter ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-453.7424000000000319 413.5199999999998681 Td
-(practices.) Tj
+236.9076000000000306 413.5199999999998681 Td
+(on application workflows and APIs.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -315,21 +329,21 @@ BT
 11.2699999999999996 TL
 0. g
 55. 400.9639999999998281 Td
-(Run basic performance tests with ) Tj
+(Mentor QA engineers on automation design, debugging techniques and ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-202.597800000000035 400.9639999999998281 Td
-(JMeter ) Tj
+367.6886000000000081 400.9639999999998281 Td
+(risk based testing ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-236.9076000000000306 400.9639999999998281 Td
-(on application workflows and APIs.) Tj
+453.7424000000000319 400.9639999999998281 Td
+(practices.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -343,28 +357,14 @@ BT
 11.2699999999999996 TL
 0. g
 55. 388.4079999999997881 Td
-(Manage automation code and branching in ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-243.4833999999999889 388.4079999999997881 Td
-(GitHub) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-276.1467999999999847 388.4079999999997881 Td
-(, and keep shared page objects and test helpers reusable across) Tj
+(Partner with development, product and QA during refinement to clarify acceptance criteria, identify risks and define) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 376.4519999999997708 Td
-(the suite.) Tj
+(automation scope.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -658,21 +658,49 @@ BT
 11.2699999999999996 TL
 0. g
 55. 206.0559999999994716 Td
-(Created ) Tj
+(Built automation utilities and test logic in ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-92.5829999999999984 206.0559999999994716 Td
-(JMeter ) Tj
+231.4783999999999935 206.0559999999994716 Td
+(Java) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-126.892799999999994 206.0559999999994716 Td
-(scenarios to check application response under different user loads.) Tj
+253.2735999999999876 206.0559999999994716 Td
+(, ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+258.7223999999999933 206.0559999999994716 Td
+(JavaScript ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+311.015199999999993 206.0559999999994716 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+330.0860000000000127 206.0559999999994716 Td
+(TypeScript) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+380.7323999999999842 206.0559999999994716 Td
+(.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -686,49 +714,35 @@ BT
 11.2699999999999996 TL
 0. g
 55. 193.4999999999994316 Td
-(Built automation utilities and test logic in ) Tj
+(Developed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-231.4783999999999935 193.4999999999994316 Td
-(Java) Tj
+104.5683999999999969 193.4999999999994316 Td
+(Java ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-253.2735999999999876 193.4999999999994316 Td
-(, ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-258.7223999999999933 193.4999999999994316 Td
-(JavaScript ) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-311.015199999999993 193.4999999999994316 Td
+129.0879999999999939 193.4999999999994316 Td
 (and ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-330.0860000000000127 193.4999999999994316 Td
-(TypeScript) Tj
+148.1587999999999852 193.4999999999994316 Td
+(TestNG ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-380.7323999999999842 193.4999999999994316 Td
-(.) Tj
+185.7319999999999993 193.4999999999994316 Td
+(suites to verify critical user paths across supported browsers.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -742,35 +756,21 @@ BT
 11.2699999999999996 TL
 0. g
 55. 180.9439999999993915 Td
-(Executed ) Tj
+(Created ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-98.580600000000004 180.9439999999993915 Td
-(Playwright ) Tj
+92.5829999999999984 180.9439999999993915 Td
+(JMeter ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-150.8636000000000195 180.9439999999993915 Td
-(tests across browsers and analyzed failures during ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-373.6274000000000797 180.9439999999993915 Td
-(regression testing) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-458.5836000000001036 180.9439999999993915 Td
-(.) Tj
+126.892799999999994 180.9439999999993915 Td
+(scenarios to check application response under different user loads.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -882,56 +882,56 @@ BT
 11.2699999999999996 TL
 0. g
 55. 126.8359999999993306 Td
-(Partnered with developers and product owners through the ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-312.651800000000037 126.8359999999993306 Td
-(Agile defect lifecycle) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-409.6032000000000153 126.8359999999993306 Td
-(, from logging and prioritization to) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 114.8799999999993133 Td
-(retesting and closure.) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-45. 102.3239999999992733 Td
-(•) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 102.3239999999992733 Td
 (Performed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-103.470799999999997 102.3239999999992733 Td
+103.470799999999997 126.8359999999993306 Td
 (regression testing ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-191.1514000000000237 102.3239999999992733 Td
+191.1514000000000237 126.8359999999993306 Td
 (to confirm existing functionality after application changes.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+45. 114.2799999999992906 Td
+(•) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 114.2799999999992906 Td
+(Partnered with developers and product owners through the ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+312.651800000000037 114.2799999999992906 Td
+(Agile defect lifecycle) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+409.6032000000000153 114.2799999999992906 Td
+(, from logging and prioritization to) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 102.3239999999992733 Td
+(retesting and closure.) Tj
 ET
 endstream
 endobj
@@ -1105,10 +1105,10 @@ endobj
 19 0 obj
 <<
 /Producer (jsPDF 4.2.1)
-/Title (Crystal Aymelek, Software Development Engineer in Test Architect, Election Systems & Software LLC)
-/Subject (Resume for Software Development Engineer in Test Architect at Election Systems & Software LLC)
+/Title (Crystal Aymelek, Software Development Engineer in Test, Election Systems & Software LLC)
+/Subject (Resume for Software Development Engineer in Test at Election Systems & Software LLC)
 /Author (Crystal Aymelek)
-/CreationDate (D:20261223205145-00'00')
+/CreationDate (D:20261226143051-00'00')
 >>
 endobj
 20 0 obj
@@ -1122,33 +1122,33 @@ endobj
 xref
 0 21
 0000000000 65535 f 
-0000015083 00000 n 
-0000016900 00000 n 
+0000015041 00000 n 
+0000016858 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000015140 00000 n 
-0000015265 00000 n 
-0000015395 00000 n 
-0000015528 00000 n 
-0000015665 00000 n 
-0000015788 00000 n 
-0000015917 00000 n 
-0000016049 00000 n 
-0000016185 00000 n 
-0000016313 00000 n 
-0000016440 00000 n 
-0000016569 00000 n 
-0000016702 00000 n 
-0000016804 00000 n 
-0000017148 00000 n 
-0000017472 00000 n 
+0000015098 00000 n 
+0000015223 00000 n 
+0000015353 00000 n 
+0000015486 00000 n 
+0000015623 00000 n 
+0000015746 00000 n 
+0000015875 00000 n 
+0000016007 00000 n 
+0000016143 00000 n 
+0000016271 00000 n 
+0000016398 00000 n 
+0000016527 00000 n 
+0000016660 00000 n 
+0000016762 00000 n 
+0000017106 00000 n 
+0000017410 00000 n 
 trailer
 <<
 /Size 21
 /Root 20 0 R
 /Info 19 0 R
-/ID [ <B9863810E719DE6583951CEC10F13CBF> <B9863810E719DE6583951CEC10F13CBF> ]
+/ID [ <EB3FA92A17C2A164ED0B28DFB53DC248> <EB3FA92A17C2A164ED0B28DFB53DC248> ]
 >>
 startxref
-17576
+17514
 %%EOF

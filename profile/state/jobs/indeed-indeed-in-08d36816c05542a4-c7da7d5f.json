@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:20:48.238Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:29:16.147Z",
+   "note": "resume rebuilt from her fixed resume, covers 82%"
   }
  ],
  "fit": {
@@ -79,6 +84,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T12",
    "T7",
@@ -89,22 +95,22 @@
    "A7",
    "A3",
    "A4",
-   "A5",
    "A8",
+   "A5",
    "P1",
    "P2",
    "P10",
-   "P7",
    "P8",
-   "F6",
+   "P7",
    "F2",
+   "F6",
    "F1"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 82,
    "missing": [
-    "Automated testing in .NET using xUnit",
-    "Test offline mobile applications, including synchronization, connectivity and field usage"
+    "supporting UAT planning and coordination with business users",
+    "testing offline mobile applications, including synchronization and connectivity"
    ]
   }
  },

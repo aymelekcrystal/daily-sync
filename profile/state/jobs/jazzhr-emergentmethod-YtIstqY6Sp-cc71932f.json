@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:28.948Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:29:29.724Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -55,20 +60,24 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T7",
    "T6",
    "T12",
    "T3",
    "T4",
+   "T1",
    "A3",
    "A2",
-   "A8",
+   "A7",
    "A6",
+   "A8",
    "P1",
    "P2",
    "P11",
    "P10",
+   "P7",
    "F1",
    "F3",
    "F6"
@@ -76,8 +85,8 @@
   "coverage": {
    "pct": 85,
    "missing": [
-    "creating documentation using Microsoft Office programs, including Word and Excel",
-    "following documentation to create, edit and read external interface files"
+    "Helping create dashboards to track item progression",
+    "Creating documentation using Microsoft Office programs, including Word and Excel"
    ]
   }
  },

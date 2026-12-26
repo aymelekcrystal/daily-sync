@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:38.741Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:52.763Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -55,29 +60,32 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N5",
    "T3",
    "T7",
    "T6",
-   "T12",
    "T4",
-   "A4",
+   "T5",
    "A2",
+   "A4",
    "A6",
    "A7",
+   "A8",
    "P1",
    "P2",
    "P10",
    "P11",
-   "F3",
+   "P7",
    "F4",
+   "F3",
    "F6"
   ],
   "coverage": {
    "pct": 93,
    "missing": [
-    "Verify camera hardware, device behavior and connectivity"
+    "Exposure to hardware, connected devices or IoT products"
    ]
   }
  },

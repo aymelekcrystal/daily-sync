@@ -80,6 +80,11 @@
    "state": "posted",
    "at": "2026-12-23T20:19:39.774Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:36.522Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "tailor": {
@@ -88,32 +93,31 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N6",
    "T1",
+   "T9",
    "T3",
    "T6",
-   "T9",
-   "T10",
    "A1",
    "A5",
    "A4",
    "A6",
    "A3",
    "P7",
-   "P2",
    "P5",
    "P9",
-   "P3",
+   "P1",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 83,
    "missing": [
-    "Accessibility testing (Axe, pa11y, WCAG, Section 508)",
-    "SonarQube quality gate checks"
+    "SonarQube quality gate checks",
+    "Accessibility testing with Axe, pa11y and WCAG 2.1 AA / Section 508 standards"
    ]
   }
  },

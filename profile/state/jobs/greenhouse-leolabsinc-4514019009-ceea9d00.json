@@ -63,6 +63,11 @@
    "state": "posted",
    "at": "2026-12-23T20:20:00.062Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:09.543Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "tailor": {
@@ -71,31 +76,32 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N7",
    "T1",
    "T5",
    "T4",
-   "T6",
+   "T3",
    "A1",
    "A3",
    "A4",
    "A7",
    "A8",
+   "P1",
    "P3",
    "P7",
-   "P1",
    "P9",
    "P6",
-   "F5",
    "F2",
-   "F4"
+   "F5",
+   "F6"
   ],
   "coverage": {
    "pct": 93,
    "missing": [
-    "Datadog"
+    "Web application fundamentals and browser developer tools to diagnose failures"
    ]
   }
  },

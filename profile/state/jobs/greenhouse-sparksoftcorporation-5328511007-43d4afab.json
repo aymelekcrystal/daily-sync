@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:27.892Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:38.407Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -54,31 +59,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T1",
-   "T2",
-   "T4",
    "T5",
+   "T4",
+   "T2",
    "T7",
    "T6",
    "A1",
    "A2",
-   "A5",
    "A3",
-   "A6",
-   "P3",
-   "P6",
+   "A5",
+   "A8",
    "P1",
-   "P2",
+   "P3",
    "P7",
-   "F5",
+   "P2",
+   "P6",
    "F3",
+   "F5",
    "F1"
   ],
   "coverage": {
-   "pct": 92,
+   "pct": 85,
    "missing": [
-    "identify and document software and system hazards, review systems for adherence to safety standards, and confirm design mitigations"
+    "identify and document software/system hazards",
+    "review systems and software for adherence to safety standards and confirm design mitigations"
    ]
   }
  },

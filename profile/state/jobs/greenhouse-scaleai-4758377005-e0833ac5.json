@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:20:14.747Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:30.971Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -79,30 +84,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N3",
    "N4",
    "T1",
    "T3",
-   "T4",
+   "T10",
+   "A1",
    "A4",
    "A2",
    "A3",
-   "A1",
-   "P9",
+   "A7",
+   "P3",
    "P8",
-   "P1",
+   "P9",
    "P7",
+   "P1",
    "F1",
    "F3",
    "F2"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 85,
    "missing": [
-    "Adversarial testing for prompt injection, jailbreaks, data leakage and unsafe actions",
-    "Evaluations for non-deterministic systems with sampling, variance and statistical significance"
+    "adversarial testing for prompt injection, jailbreaks and data leakage",
+    "building evaluations for non-deterministic systems with statistical significance"
    ]
   }
  },

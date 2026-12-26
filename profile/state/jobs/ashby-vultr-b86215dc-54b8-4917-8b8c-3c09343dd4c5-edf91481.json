@@ -63,6 +63,11 @@
    "state": "posted",
    "at": "2026-12-23T20:19:11.475Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:01.217Z",
+   "note": "resume rebuilt from her fixed resume, covers 82%"
   }
  ],
  "tailor": {
@@ -71,29 +76,30 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N6",
    "T1",
-   "T3",
    "T5",
+   "T7",
    "T8",
-   "A1",
-   "A5",
    "A4",
+   "A1",
    "A3",
+   "A5",
    "A8",
    "P1",
+   "P3",
    "P8",
    "P7",
-   "P3",
    "P10",
    "F5",
    "F4",
    "F6"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 82,
    "missing": [
     "Experience with cloud infrastructure and cloud based services",
     "Observability tools such as Grafana for monitoring and reporting test failures"

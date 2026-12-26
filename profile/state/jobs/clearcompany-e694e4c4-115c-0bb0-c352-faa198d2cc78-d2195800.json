@@ -78,6 +78,11 @@
    "state": "posted",
    "at": "2026-12-23T20:19:38.389Z",
    "note": "resume rebuilt from her fixed resume, covers 82%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:35.443Z",
+   "note": "resume rebuilt from her fixed resume, covers 80%"
   }
  ],
  "tailor": {
@@ -86,32 +91,30 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N4",
    "T6",
-   "T12",
    "T7",
+   "T12",
    "T5",
-   "T3",
    "A6",
-   "A8",
    "A7",
+   "A8",
    "A4",
-   "A2",
-   "P11",
    "P1",
    "P2",
+   "P11",
    "P10",
-   "P7",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 82,
+   "pct": 80,
    "missing": [
     "Verify factual claims using credible sources",
-    "Distinguish reliable evidence from weak or unsupported information"
+    "Research unfamiliar topics using credible and authoritative sources"
    ]
   }
  },

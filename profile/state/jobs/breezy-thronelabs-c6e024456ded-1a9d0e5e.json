@@ -64,6 +64,11 @@
    "state": "posted",
    "at": "2026-12-23T20:19:25.051Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:17.446Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "tailor": {
@@ -72,23 +77,22 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
-   "T3",
    "T1",
+   "T3",
    "T5",
+   "T4",
    "T7",
    "T6",
-   "T10",
    "A4",
    "A2",
    "A6",
    "A8",
-   "A3",
    "P1",
    "P2",
    "P11",
    "P10",
-   "P7",
    "F1",
    "F3",
    "F6"
@@ -96,8 +100,8 @@
   "coverage": {
    "pct": 86,
    "missing": [
-    "Understanding of micro-services and serverless architecture",
-    "Familiarity with observability and monitoring tools"
+    "Familiarity with observability and monitoring tools",
+    "Understanding of micro-services and serverless architecture"
    ]
   }
  },

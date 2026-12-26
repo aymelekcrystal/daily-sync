@@ -64,6 +64,11 @@
    "state": "posted",
    "at": "2026-12-23T20:21:22.380Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:04.955Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "tailor": {
@@ -72,22 +77,23 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
-   "T3",
-   "T1",
-   "T4",
    "T7",
-   "T12",
-   "A1",
+   "T9",
+   "T3",
+   "T4",
+   "T6",
+   "A6",
    "A4",
    "A3",
-   "A6",
    "A8",
+   "A1",
    "P1",
    "P2",
    "P10",
-   "P3",
+   "P8",
    "P9",
    "F1",
    "F6",
@@ -97,7 +103,7 @@
    "pct": 86,
    "missing": [
     "Recommend and implement enhancements to testing processes, tools and methodologies",
-    "Conduct audits and reviews to verify compliance with industry standards"
+    "Conduct audits and reviews to verify compliance and quality standards"
    ]
   }
  },

@@ -63,6 +63,11 @@
    "state": "posted",
    "at": "2026-12-23T20:21:54.147Z",
    "note": "resume rebuilt from her fixed resume, covers 82%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:13.459Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "tailor": {
@@ -71,30 +76,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N7",
    "T1",
+   "T3",
    "T4",
-   "T12",
-   "T6",
+   "T10",
    "T8",
    "A1",
-   "A3",
    "A4",
-   "A7",
+   "A3",
+   "A8",
+   "A2",
    "P1",
    "P9",
    "P7",
-   "P3",
+   "P6",
+   "P4",
    "F2",
    "F4",
    "F6"
   ],
   "coverage": {
-   "pct": 82,
+   "pct": 86,
    "missing": [
-    "Cypress",
-    "WireMock"
+    "Cypress and Node.js",
+    "Bitbucket Pipelines and WireMock"
    ]
   }
  },

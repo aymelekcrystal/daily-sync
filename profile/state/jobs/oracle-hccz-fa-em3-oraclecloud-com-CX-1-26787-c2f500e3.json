@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:30.053Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:35.283Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -54,6 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N2",
@@ -65,7 +71,6 @@
    "A4",
    "A2",
    "A3",
-   "A5",
    "P8",
    "P7",
    "P6",
@@ -75,11 +80,10 @@
    "F6"
   ],
   "coverage": {
-   "pct": 80,
+   "pct": 83,
    "missing": [
-    "maintain test environments that mirror production",
-    "support and analyze production incidents using logs, monitoring tools, API traces and database queries",
-    "work with offshore or distributed teams"
+    "support and analyze production incidents in a live environment",
+    "logging and monitoring tools such as New Relic and CloudWatch"
    ]
   }
  },

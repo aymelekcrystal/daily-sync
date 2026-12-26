@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:29.748Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:32:00.869Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -79,23 +84,24 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "T1",
    "T5",
+   "T3",
    "T4",
    "T6",
-   "T7",
    "A1",
+   "A4",
    "A2",
    "A3",
-   "A4",
    "A8",
+   "P11",
    "P1",
    "P2",
-   "P11",
+   "P4",
    "P10",
-   "P6",
    "F1",
    "F2",
    "F6"
@@ -103,7 +109,7 @@
   "coverage": {
    "pct": 93,
    "missing": [
-    "TDD/ATDD and design for testability"
+    "use metrics to monitor testing progress and product quality"
    ]
   }
  },

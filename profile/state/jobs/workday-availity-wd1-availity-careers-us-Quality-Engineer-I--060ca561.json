@@ -63,6 +63,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:17.801Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:32:00.115Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -77,29 +82,31 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N2",
    "N6",
    "T9",
    "T3",
-   "T4",
+   "T6",
    "A1",
    "A4",
-   "A3",
    "A2",
+   "A3",
+   "P2",
    "P1",
    "P10",
    "P5",
-   "P7",
+   "P4",
    "F1",
-   "F6",
-   "F4"
+   "F4",
+   "F6"
   ],
   "coverage": {
    "pct": 93,
    "missing": [
-    "Run and debug automated tests in an IDE with basic source control workflows"
+    "Basic source control workflows (commit changes, pull/merge requests)"
    ]
   }
  },

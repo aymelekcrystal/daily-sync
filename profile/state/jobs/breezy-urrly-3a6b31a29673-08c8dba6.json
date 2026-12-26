@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:31.511Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:18.715Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -52,6 +57,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N4",
@@ -64,19 +70,18 @@
    "A3",
    "A5",
    "A8",
-   "P3",
-   "P7",
-   "P6",
    "P1",
-   "P10",
+   "P3",
+   "P8",
+   "P7",
    "F5",
-   "F2",
+   "F4",
    "F6"
   ],
   "coverage": {
    "pct": 93,
    "missing": [
-    "Distributed systems testing"
+    "distributed systems and modern web application architectures"
    ]
   }
  },

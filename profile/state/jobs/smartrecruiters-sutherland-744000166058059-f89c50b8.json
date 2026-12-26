@@ -79,6 +79,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:15.869Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:36.079Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "tailor": {
@@ -87,6 +92,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N4",
@@ -97,21 +103,22 @@
    "A4",
    "A2",
    "A3",
+   "A7",
    "A8",
-   "P8",
-   "P9",
-   "P10",
    "P1",
-   "P6",
-   "F1",
+   "P10",
+   "P9",
+   "P7",
+   "P11",
+   "F2",
    "F3",
-   "F2"
+   "F6"
   ],
   "coverage": {
    "pct": 85,
    "missing": [
-    "Validate document ingestion, chunking and retrieval quality for knowledge base and RAG pipelines",
-    "Verify role-based access control, authentication flows, audit trails and data privacy compliance"
+    "knowledge base and RAG validation, document ingestion and retrieval quality",
+    "role-based access control, authentication flows and data privacy validation"
    ]
   }
  },

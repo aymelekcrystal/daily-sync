@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:20:55.932Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:29:17.996Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -79,31 +84,32 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N4",
    "T1",
-   "T12",
-   "T4",
    "T5",
-   "A3",
-   "A4",
+   "T4",
+   "T12",
    "A5",
+   "A2",
+   "A3",
    "A7",
-   "A8",
+   "A4",
    "P1",
    "P7",
-   "P8",
-   "P6",
-   "F5",
-   "F2",
-   "F3"
+   "P9",
+   "P10",
+   "F3",
+   "F1",
+   "F6"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 86,
    "missing": [
-    "Build checks for data pipelines (ETL, transforms, scraping)",
-    "Direct and improve AI agents that QA each sprint's tickets"
+    "Mobile test automation, ideally Flutter (Dart)",
+    "Cloud infrastructure as code (Terraform)"
    ]
   }
  },

@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:21:38.978Z",
    "note": "resume rebuilt from her fixed resume, covers 50%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:30.235Z",
+   "note": "resume rebuilt from her fixed resume, covers 55%"
   }
  ],
  "fit": {
@@ -80,32 +85,34 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "T10",
    "T12",
    "T1",
    "T5",
-   "T11",
+   "T7",
    "A1",
    "A3",
+   "A4",
    "A2",
    "A8",
    "P9",
-   "P1",
    "P3",
    "P6",
+   "P1",
+   "P7",
    "F5",
    "F2",
    "F3"
   ],
   "coverage": {
-   "pct": 50,
+   "pct": 55,
    "missing": [
-    "Experience programming in Bash",
-    "Extending metrics collection and creating visualizations",
+    "Extending metrics collection and creating visualizations to quantify performance",
     "Solid understanding of Linux and OS fundamentals, including networking protocols",
-    "Linux-based virtualization technologies (Qemu, KVM) and performance analysis tooling such as perf, sysbench, bpftrace, bcc tools",
+    "Linux based virtualization technologies (Qemu, KVM) and performance analysis tooling (perf, sysbench, bpftrace, bcc)",
     "Automation frameworks like Salt or Ansible and observability tools such as Grafana and Prometheus",
     "Data analysis / ETL pipelines (Airflow, Pandas, DBT) and data storage formats such as Parquet"
    ]

@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:30.248Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:52.187Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -54,6 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N6",
    "N7",
@@ -61,26 +67,25 @@
    "T3",
    "T4",
    "T10",
-   "A2",
+   "A1",
    "A4",
-   "A3",
+   "A2",
    "A6",
    "A8",
    "P2",
-   "P1",
-   "P9",
    "P10",
+   "P1",
    "P7",
+   "P4",
    "F1",
-   "F2",
-   "F3"
+   "F3",
+   "F2"
   ],
   "coverage": {
-   "pct": 75,
+   "pct": 86,
    "missing": [
-    "compliance testing coverage against HIPAA, NIST and healthcare regulatory standards",
-    "partner with engineers on requirements review and unit and integration test coverage",
-    "test coverage for document management and OCR integrated workflows"
+    "compliance testing against HIPAA and NIST standards",
+    "security testing concepts"
    ]
   }
  },

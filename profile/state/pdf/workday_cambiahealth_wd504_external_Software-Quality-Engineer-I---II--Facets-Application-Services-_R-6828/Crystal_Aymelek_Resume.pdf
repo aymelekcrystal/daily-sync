@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 13411
+/Length 13626
 >>
 stream
 0.200025 w
@@ -308,28 +308,42 @@ BT
 11.2699999999999996 TL
 0. g
 55. 425.4759999999998854 Td
-(Integrate automated suites into existing ) Tj
+(Validate service behavior and response contracts with ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-228.2248000000000161 425.4759999999998854 Td
-(Jenkins CI/CD ) Tj
+291.9346000000000458 425.4759999999998854 Td
+(Postman ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-296.8444000000000642 425.4759999999998854 Td
-(pipelines for continuous test feedback, and review failed runs) Tj
+336.0444000000000528 425.4759999999998854 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+355.1152000000000726 425.4759999999998854 Td
+(REST Assured) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+423.1860000000000923 425.4759999999998854 Td
+(, checking status codes, payloads) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 413.5199999999998681 Td
-(with developers.) Tj
+(and error responses.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -343,14 +357,28 @@ BT
 11.2699999999999996 TL
 0. g
 55. 400.9639999999998281 Td
-(Partner with development, product and QA during refinement to clarify acceptance criteria, identify risks and define) Tj
+(Integrate automated suites into existing ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+228.2248000000000161 400.9639999999998281 Td
+(Jenkins CI/CD ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+296.8444000000000642 400.9639999999998281 Td
+(pipelines for continuous test feedback, and review failed runs) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 389.0079999999998108 Td
-(automation scope.) Tj
+(with developers.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -364,14 +392,14 @@ BT
 11.2699999999999996 TL
 0. g
 55. 376.4519999999997708 Td
-(Own QA activities from requirement analysis and planning through environment setup, execution, defect tracking and) Tj
+(Partner with development, product and QA during refinement to clarify acceptance criteria, identify risks and define) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 364.4959999999997535 Td
-(test reporting.) Tj
+(automation scope.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -476,21 +504,35 @@ BT
 11.2699999999999996 TL
 0. g
 55. 310.3879999999996357 Td
-(Wrote ) Tj
+(Validated web services, payloads and backend integration behavior with ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-83.8610000000000042 310.3879999999996357 Td
-(JDBC ) Tj
+370.3836000000000013 310.3879999999996357 Td
+(REST Assured ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-113.2610000000000099 310.3879999999996357 Td
-(queries inside automated scenarios to check backend data against application behavior.) Tj
+441.1788000000000238 310.3879999999996357 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+460.2496000000000436 310.3879999999996357 Td
+(Karate) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+490.7472000000000207 310.3879999999996357 Td
+(.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -504,56 +546,42 @@ BT
 11.2699999999999996 TL
 0. g
 55. 297.8319999999995957 Td
-(Connected smoke and regression suites to CI workflows and reviewed execution results as release validation) Tj
+(Wrote ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+83.8610000000000042 297.8319999999995957 Td
+(JDBC ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 285.8759999999995784 Td
-(checkpoints.) Tj
+113.2610000000000099 297.8319999999995957 Td
+(queries inside automated scenarios to check backend data against application behavior.) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 273.3199999999995953 Td
+45. 285.2759999999995557 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
+55. 285.2759999999995557 Td
+(Connected smoke and regression suites to CI workflows and reviewed execution results as release validation) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
 55. 273.3199999999995953 Td
-(Validated web services, payloads and backend integration behavior with ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-370.3836000000000013 273.3199999999995953 Td
-(REST Assured ) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-441.1788000000000238 273.3199999999995953 Td
-(and ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-460.2496000000000436 273.3199999999995953 Td
-(Karate) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-490.7472000000000207 273.3199999999995953 Td
-(.) Tj
+(checkpoints.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -602,42 +630,42 @@ BT
 11.2699999999999996 TL
 0. g
 55. 231.1679999999995516 Td
-(Analyzed business and technical requirements in ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-270.1492000000000075 231.1679999999995516 Td
-(Jira ) Tj
+(Reviewed web and mobile user stories to verify functional behavior against documented specifications.) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-290.3077999999999861 231.1679999999995516 Td
-(to create test strategies and map user stories to test scenarios) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 219.2119999999995343 Td
-(across releases.) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-45. 206.6559999999994943 Td
+45. 218.6119999999995116 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
+55. 218.6119999999995116 Td
+(Analyzed business and technical requirements in ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+270.1492000000000075 218.6119999999995116 Td
+(Jira ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+290.3077999999999861 218.6119999999995116 Td
+(to create test strategies and map user stories to test scenarios) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
 55. 206.6559999999994943 Td
-(Designed and executed detailed test cases with preconditions, test data, steps and expected results.) Tj
+(across releases.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -651,7 +679,7 @@ BT
 11.2699999999999996 TL
 0. g
 55. 194.0999999999994543 Td
-(Reviewed web and mobile user stories to verify functional behavior against documented specifications.) Tj
+(Designed and executed detailed test cases with preconditions, test data, steps and expected results.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -665,70 +693,56 @@ BT
 11.2699999999999996 TL
 0. g
 55. 181.5439999999994143 Td
-(Produced defect reports with reproduction steps, evidence, severity and environment details, and supported triage) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 169.587999999999397 Td
-(discussions.) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-45. 157.031999999999357 Td
-(•) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 157.031999999999357 Td
-(Built automation utilities and test logic in ) Tj
+(Developed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-231.4783999999999935 157.031999999999357 Td
-(Java) Tj
+104.5683999999999969 181.5439999999994143 Td
+(Java ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-253.2735999999999876 157.031999999999357 Td
-(, ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-258.7223999999999933 157.031999999999357 Td
-(JavaScript ) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-311.015199999999993 157.031999999999357 Td
+129.0879999999999939 181.5439999999994143 Td
 (and ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-330.0860000000000127 157.031999999999357 Td
-(TypeScript) Tj
+148.1587999999999852 181.5439999999994143 Td
+(TestNG ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-380.7323999999999842 157.031999999999357 Td
-(.) Tj
+185.7319999999999993 181.5439999999994143 Td
+(suites to verify critical user paths across supported browsers.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+45. 168.9879999999993743 Td
+(•) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 168.9879999999993743 Td
+(Produced defect reports with reproduction steps, evidence, severity and environment details, and supported triage) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 157.031999999999357 Td
+(discussions.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -1003,7 +1017,7 @@ endobj
 /Title (Crystal Aymelek, Software Quality Engineer I, Cambiahealth)
 /Subject (Resume for Software Quality Engineer I at Cambiahealth)
 /Author (Crystal Aymelek)
-/CreationDate (D:20261223202229-00'00')
+/CreationDate (D:20261226143200-00'00')
 >>
 endobj
 20 0 obj
@@ -1017,33 +1031,33 @@ endobj
 xref
 0 21
 0000000000 65535 f 
-0000013584 00000 n 
-0000015401 00000 n 
+0000013799 00000 n 
+0000015616 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000013641 00000 n 
-0000013766 00000 n 
-0000013896 00000 n 
-0000014029 00000 n 
-0000014166 00000 n 
-0000014289 00000 n 
-0000014418 00000 n 
-0000014550 00000 n 
-0000014686 00000 n 
-0000014814 00000 n 
-0000014941 00000 n 
-0000015070 00000 n 
-0000015203 00000 n 
-0000015305 00000 n 
-0000015649 00000 n 
-0000015895 00000 n 
+0000013856 00000 n 
+0000013981 00000 n 
+0000014111 00000 n 
+0000014244 00000 n 
+0000014381 00000 n 
+0000014504 00000 n 
+0000014633 00000 n 
+0000014765 00000 n 
+0000014901 00000 n 
+0000015029 00000 n 
+0000015156 00000 n 
+0000015285 00000 n 
+0000015418 00000 n 
+0000015520 00000 n 
+0000015864 00000 n 
+0000016110 00000 n 
 trailer
 <<
 /Size 21
 /Root 20 0 R
 /Info 19 0 R
-/ID [ <EB58E692565C8C9C874C58CD6C94176D> <EB58E692565C8C9C874C58CD6C94176D> ]
+/ID [ <D56B5D8E172078A2E638B41D2333F8C2> <D56B5D8E172078A2E638B41D2333F8C2> ]
 >>
 startxref
-15999
+16214
 %%EOF

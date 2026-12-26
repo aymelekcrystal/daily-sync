@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:26.937Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:27:08.886Z",
+   "note": "resume rebuilt from her fixed resume, covers 70%"
   }
  ],
  "fit": {
@@ -55,30 +60,31 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
-   "T11",
    "T1",
-   "T5",
+   "T11",
    "T4",
+   "T5",
    "T2",
-   "T3",
-   "A2",
    "A1",
+   "A2",
    "A3",
    "A4",
    "P6",
+   "P3",
    "P8",
-   "P7",
-   "P1",
+   "P4",
    "F3",
    "F5",
-   "F2"
+   "F6"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 70,
    "missing": [
-    "Real time visualization tools using data from IT systems and shop floor control",
-    "Interface with multiple fulfillment sites to manage solution delivery without impacting production"
+    "Vue for web frameworks (JavaScript)",
+    "Real time visualization tools built from IT systems and shop floor control data",
+    "Experience with manufacturing tools, manufacturing systems and test processes"
    ]
   }
  },

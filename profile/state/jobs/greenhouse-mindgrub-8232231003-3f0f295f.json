@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:27.137Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:12.213Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -54,29 +59,29 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N5",
    "T7",
-   "T6",
    "T12",
+   "T6",
    "T1",
    "A6",
    "A7",
    "A3",
-   "A2",
+   "A8",
    "P2",
    "P11",
    "P10",
    "P1",
-   "P7",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 93,
+   "pct": 92,
    "missing": [
-    "Recommend product improvements and usability enhancements"
+    "Perform usability and user interface testing"
    ]
   }
  },

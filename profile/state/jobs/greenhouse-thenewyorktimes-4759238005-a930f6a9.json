@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:34.458Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:46.143Z",
+   "note": "resume rebuilt from her fixed resume, covers 79%"
   }
  ],
  "fit": {
@@ -55,31 +60,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N5",
    "N6",
-   "T1",
    "T5",
+   "T1",
    "T4",
    "T6",
    "A1",
    "A3",
    "A6",
-   "A5",
-   "P7",
-   "P2",
+   "A7",
    "P1",
+   "P2",
+   "P6",
+   "P7",
    "P10",
-   "P9",
-   "F1",
+   "F5",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 79,
    "missing": [
-    "Automated UI tests with XCUITest, Espresso and UIAutomator",
-    "Technical guidance for offshore QA and review of test plans"
+    "Automated UI tests for native iOS and Android apps with XCUITest, Espresso and UIAutomator",
+    "Technical guidance and test plan review for offshore QA",
+    "Cloud-based testing platforms like BrowserStack or Sauce Labs"
    ]
   }
  },

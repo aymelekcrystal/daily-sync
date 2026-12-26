@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-26T02:24:27.510Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:11.651Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -52,29 +57,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N5",
    "T1",
    "T4",
    "T5",
-   "T7",
-   "A6",
-   "A5",
+   "T6",
+   "A1",
    "A3",
+   "A5",
+   "A6",
    "A7",
    "P1",
    "P2",
-   "P10",
    "P7",
+   "P10",
    "P11",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 100,
-   "missing": []
+   "pct": 93,
+   "missing": [
+    "Azure DevOps"
+   ]
   }
  },
  "form": {

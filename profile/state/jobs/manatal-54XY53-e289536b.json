@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:35.889Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:29:52.855Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -54,10 +59,11 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
-   "T1",
    "T11",
    "T9",
+   "T1",
    "T2",
    "T4",
    "T10",
@@ -65,11 +71,11 @@
    "A6",
    "A3",
    "A5",
-   "P5",
    "P1",
-   "P10",
-   "P6",
+   "P5",
    "P7",
+   "P10",
+   "P4",
    "F1",
    "F5",
    "F6"
@@ -77,8 +83,8 @@
   "coverage": {
    "pct": 86,
    "missing": [
-    "performing UAT and dealing with stakeholders",
-    "cloud-hosted testing solutions such as Sauce Labs or BrowserStack"
+    "Performing UAT and dealing with stakeholders",
+    "Cloud-hosted testing solutions such as Sauce Labs or BrowserStack"
    ]
   }
  },

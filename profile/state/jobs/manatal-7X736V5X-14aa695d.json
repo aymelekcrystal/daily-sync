@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-24T21:35:39.987Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:05.478Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -54,6 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T7",
    "T3",
@@ -64,19 +70,19 @@
    "A2",
    "A4",
    "A6",
+   "A7",
    "A3",
-   "A8",
    "P1",
    "P2",
    "P11",
+   "P8",
    "P10",
-   "P7",
    "F1",
    "F3",
    "F6"
   ],
   "coverage": {
-   "pct": 91,
+   "pct": 92,
    "missing": [
     "Coordinate user acceptance testing with business stakeholders"
    ]

@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:21:53.747Z",
    "note": "resume rebuilt from her fixed resume"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:10.675Z",
+   "note": "resume rebuilt from her fixed resume"
   }
  ],
  "fit": {
@@ -80,6 +85,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T1",
    "T3",
@@ -90,11 +96,12 @@
    "A1",
    "A4",
    "A3",
+   "A2",
    "A6",
    "P1",
    "P2",
-   "P8",
    "P7",
+   "P8",
    "P10",
    "F1",
    "F2",

@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:22:30.311Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:31:59.421Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -79,31 +84,31 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "T1",
    "T3",
    "T4",
    "T5",
+   "T12",
    "T8",
-   "T6",
    "A5",
-   "A1",
-   "A3",
    "A4",
+   "A3",
+   "A7",
    "A8",
-   "P7",
    "P1",
+   "P7",
    "P9",
-   "P6",
+   "P3",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 92,
    "missing": [
-    "security tests",
-    "building mock services"
+    "security tests"
    ]
   }
  },

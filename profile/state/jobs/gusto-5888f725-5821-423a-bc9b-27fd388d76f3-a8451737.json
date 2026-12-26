@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T20:53:08.699Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:52.915Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -54,6 +59,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N1",
    "N7",
@@ -65,21 +71,20 @@
    "A4",
    "A2",
    "A3",
-   "A6",
+   "A5",
    "P1",
    "P2",
    "P9",
    "P10",
    "P7",
    "F1",
-   "F3",
+   "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 93,
    "missing": [
-    "vulnerability assessments and security best practices",
-    "mentor junior QA engineers"
+    "vulnerability assessments and security best practices"
    ]
   }
  },

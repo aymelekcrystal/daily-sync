@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T20:53:14.171Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:30:39.020Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -54,29 +59,31 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N7",
    "T1",
    "T5",
    "T3",
-   "T2",
    "T4",
+   "T2",
    "A5",
    "A4",
-   "A1",
    "A3",
+   "A1",
    "P7",
-   "P8",
    "P10",
    "P6",
-   "F6",
+   "P2",
    "F2",
-   "F5"
+   "F5",
+   "F6"
   ],
   "coverage": {
-   "pct": 93,
+   "pct": 86,
    "missing": [
-    "Move existing tests into the Playwright test suite"
+    "Move existing tests into the Playwright test suite",
+    "Partner with the QA team to decide what to automate next"
    ]
   }
  },

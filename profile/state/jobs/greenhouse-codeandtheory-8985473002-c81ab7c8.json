@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:19:59.275Z",
    "note": "resume rebuilt from her fixed resume, covers 77%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:28:05.037Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "tailor": {
@@ -73,31 +78,32 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 2,
   "picks": [
    "N3",
    "N6",
    "T1",
-   "T4",
    "T5",
+   "T4",
    "T3",
    "A1",
    "A4",
-   "A2",
+   "A3",
    "A7",
-   "P7",
-   "P9",
+   "A5",
    "P1",
+   "P9",
    "P6",
-   "P10",
-   "F4",
-   "F5",
-   "F2"
+   "P7",
+   "P8",
+   "F1",
+   "F2",
+   "F6"
   ],
   "coverage": {
-   "pct": 77,
+   "pct": 86,
    "missing": [
-    "Mentor and coach junior engineers",
-    "Security and vulnerability testing utilities (OWASP ZAP, Burp Suite, SonarQube)",
+    "Security and vulnerability testing utilities",
     "WCAG accessibility standards"
    ]
   }
