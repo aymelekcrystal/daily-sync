@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:00.835Z",
    "note": "resume rebuilt from her fixed resume, covers 100%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:12.807Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T1",
@@ -84,7 +89,8 @@
   "coverage": {
    "pct": 100,
    "missing": []
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "manatal",

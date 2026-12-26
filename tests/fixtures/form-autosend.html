@@ -3,5 +3,6 @@
 <div class="field-entry"><label class="title required" for="fn">First Name</label><input id="fn" name="fn" required></div>
 <div class="field-entry"><label class="title required" for="age">Are you at least 18 years old?</label>
   <div class="yesno"><button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed','true')">Yes</button><button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed','true')">No</button><input type="checkbox" class="hid" tabindex="-1" name="age"></div></div>
+<div class="field-entry"><label class="title" for="cv">Resume</label><input type="file" id="cv" name="cv"></div>
 <button type="submit" onclick="window.__clicks=(window.__clicks||0)+1;setTimeout(()=>{document.body.innerHTML='<h1>Thank you for applying!</h1>'},300)">Submit Application</button>
 </form></body></html>

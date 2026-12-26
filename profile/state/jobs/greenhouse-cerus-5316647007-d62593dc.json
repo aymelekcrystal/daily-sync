@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:56.535Z",
    "note": "resume rebuilt from her fixed resume, covers 82%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:09.197Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T12",
    "T6",
@@ -112,7 +117,8 @@
     "Coordinate user acceptance testing with business process owners",
     "Build QA dashboards and use test metrics to inform release decisions"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

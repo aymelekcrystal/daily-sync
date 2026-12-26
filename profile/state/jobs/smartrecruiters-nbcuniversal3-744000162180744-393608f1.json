@@ -68,6 +68,11 @@
    "state": "posted",
    "at": "2026-12-26T14:31:25.480Z",
    "note": "resume rebuilt from her fixed resume, covers 79%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:15.149Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -76,7 +81,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N7",
    "T1",
@@ -105,7 +110,8 @@
     "Test reporting and quality metrics",
     "Test management tools such as QMetry or TestRail"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "smartrecruiters",

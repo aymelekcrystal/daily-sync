@@ -1,6 +1,7 @@
 <!doctype html><html><body><form onsubmit="event.preventDefault()">
 <div class="field-entry"><label class="title required" for="fn">First Name</label><input id="fn" name="fn" required></div>
 <div class="field-entry"><label class="title required" for="em">Email</label><input id="em" name="em" required></div>
+<div class="field-entry"><label class="title" for="cv">Resume</label><input type="file" id="cv" name="cv"></div>
 <button type="submit" onclick="window.__clicks=(window.__clicks||0)+1;window.__sentWith=document.getElementById('fn').value;setTimeout(()=>{document.body.innerHTML='<h1>Thank you for applying!</h1>'},300)">Submit Application</button>
 </form>
 <script>

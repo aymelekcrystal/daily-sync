@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:04.804Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:16.986Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -103,7 +108,9 @@
    "missing": [
     "Utilize Node.js to run scripts that prepare QA testing setups"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

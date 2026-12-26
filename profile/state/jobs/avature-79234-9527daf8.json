@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:27:08.886Z",
    "note": "resume rebuilt from her fixed resume, covers 70%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.938Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -60,7 +65,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T1",
    "T11",
@@ -86,7 +91,8 @@
     "Real time visualization tools built from IT systems and shop floor control data",
     "Experience with manufacturing tools, manufacturing systems and test processes"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "avature",

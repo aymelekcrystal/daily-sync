@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:31:24.425Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:15.355Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T12",
@@ -112,7 +117,8 @@
     "Provide production support, resolving questions and issues",
     "Maintain test documentation for regulatory compliance"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ukg",

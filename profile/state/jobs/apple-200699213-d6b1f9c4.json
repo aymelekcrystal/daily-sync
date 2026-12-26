@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:30.162Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.061Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N4",
@@ -110,7 +115,8 @@
     "ReactJS, NodeJS",
     "NoSQL databases and caching strategies"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "apple",

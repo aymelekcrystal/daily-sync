@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-24T21:35:43.143Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:16.246Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -82,7 +87,9 @@
     "disconnected operation (DDIL) scenarios before, during and after synchronization",
     "Section 508, security remediation and recovery checks"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

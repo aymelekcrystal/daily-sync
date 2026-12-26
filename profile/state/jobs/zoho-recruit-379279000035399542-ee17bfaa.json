@@ -38,6 +38,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:27:42.308Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.533Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -74,7 +79,9 @@
   "coverage": {
    "pct": 100,
    "missing": []
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

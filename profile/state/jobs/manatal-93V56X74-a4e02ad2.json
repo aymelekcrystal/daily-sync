@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:03.457Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:12.874Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -60,7 +65,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T12",
    "T7",
@@ -88,7 +93,8 @@
     "Provide quality metrics and recommendations to project leadership",
     "Coordinate UAT and release readiness activities"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "manatal",

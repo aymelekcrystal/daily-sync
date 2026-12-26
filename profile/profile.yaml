@@ -1,6 +1,7 @@
 # Personal profile. Lives only in the private repo. The engine reads it through engine/core/config.ts.
 person:
   firstName: Crystal
+  legalFirstName: Ece   # Crystal 2026-12-26: a "legal first name" box gets Ece, the preferred name Crystal; no legal box asked -> Crystal
   lastName: Aymelek
   email: aymelek.crystal@gmail.com
   phone: { digits: "9196355077", display: "(919) 635-5077", type: mobile }

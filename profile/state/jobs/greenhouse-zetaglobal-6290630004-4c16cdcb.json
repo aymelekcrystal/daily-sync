@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:53.424Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:10.899Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -78,7 +83,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N8",
@@ -106,7 +111,8 @@
     "ETL/ELT data pipeline testing, including mapping rules, transformation logic and referential integrity",
     "Evaluate analytics and model processing workflows"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

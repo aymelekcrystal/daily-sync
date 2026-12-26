@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-23T21:00:05.802Z"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:16.722Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -80,7 +85,9 @@
    "missing": [
     "Testing GIS based applications and geospatial data validation"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

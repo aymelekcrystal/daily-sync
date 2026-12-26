@@ -74,6 +74,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:29.904Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:09.979Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -88,7 +93,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N6",
@@ -116,7 +121,8 @@
     "Validating PII handling, sensitive data leakage and basic security issues",
     "Test reporting dashboards, failure analytics and trend tracking"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

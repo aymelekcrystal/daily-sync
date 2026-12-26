@@ -78,6 +78,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:23.588Z",
    "note": "resume rebuilt from her fixed resume, covers 62%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.627Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -116,7 +121,9 @@
     "Testing of Databricks, Azure Synapse and Data Lake repositories",
     "Accessibility testing against accessibility standards"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

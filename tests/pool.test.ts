@@ -6,7 +6,7 @@ import { loadConfig } from "../engine/core/config.js";
 import { JobStore } from "../engine/core/store.js";
 import { tailorStep, loadTailorAssets } from "../engine/steps/tailor.js";
 import { retailorStep } from "../engine/steps/retailor.js";
-import { eligible, names, parsePool, poolSkills, poolTailor, settleCoverage, settlePicks, settleSummary } from "../engine/tailor/pool.js";
+import { eligible, names, parsePool, POOL_RULES, poolSkills, poolTailor, settleCoverage, settlePicks, settleSummary } from "../engine/tailor/pool.js";
 import { extractText } from "../engine/tailor/pdfcheck.js";
 import { ScriptedLlm, base, fx, learned, root } from "./helpers.js";
 
@@ -142,7 +142,10 @@ describe("pool resume", () => {
     for (const j of r.resume.jobs) for (const t of j.bullets) expect(texts.has(t)).toBe(true);
     expect(r.coverage).toEqual({ pct: 100, missing: [] });
     const text = (await extractText(r.pdf)).text;
-    expect(text).toContain("Junior SDET");
+    // her own fixed title under her name and in the summary, never the posting's (her rule, 2026-12-26)
+    expect(text).not.toContain("Junior SDET");
+    expect(text).not.toContain("Trading Platform");
+    expect(r.resume.summary.startsWith("QA Automation Engineer with 7+ years")).toBe(true);
     expect(text).toContain("Teladoc | QA Automation Engineer");
     expect(text).not.toMatch(/EDUCATION|linkedin/i);
   });
@@ -184,7 +187,7 @@ describe("pool in the steps", () => {
     a.state = "posted";
     store.save(a);
     const b = store.create(job(2), JD);
-    b.tailor = { pdfPath: "profile/state/pdf/b/Crystal_Aymelek_Resume.pdf", fastPath: false, checksPassed: true, problems: [], mode: "pool", rules: 2 };
+    b.tailor = { pdfPath: "profile/state/pdf/b/Crystal_Aymelek_Resume.pdf", fastPath: false, checksPassed: true, problems: [], mode: "pool", rules: POOL_RULES };
     b.state = "posted";
     store.save(b);
     const r = await retailorStep(cfg, store, reply, undefined, { assets: assets(), noModel: true });

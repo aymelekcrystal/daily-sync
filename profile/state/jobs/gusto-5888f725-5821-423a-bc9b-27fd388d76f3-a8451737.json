@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:52.915Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:10.936Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N1",
    "N7",
@@ -86,7 +91,8 @@
    "missing": [
     "vulnerability assessments and security best practices"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "gusto",

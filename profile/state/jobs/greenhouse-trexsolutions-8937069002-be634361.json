@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:46.414Z",
    "note": "resume rebuilt from her fixed resume, covers 64%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:10.691Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -85,7 +90,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T3",
@@ -115,7 +120,8 @@
     "Answer customer calls and emails to solve problems and educate users",
     "Foundational understanding of networking and Linux operating systems"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

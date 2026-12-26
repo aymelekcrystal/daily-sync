@@ -68,6 +68,11 @@
    "state": "posted",
    "at": "2026-12-26T14:31:10.417Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:14.537Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -76,7 +81,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T2",
@@ -103,7 +108,8 @@
     "Trace data lineage from source systems through transformations to reporting layers",
     "Root cause analysis of data discrepancies across raw data and ETL pipelines"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "pinpoint",

@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:08.064Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.188Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -106,7 +111,9 @@
     "applying MCP to connect Claude with requirements systems, defect trackers and test logs",
     "leading technical decisions on test automation architecture and framework direction"
    ]
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "workday",

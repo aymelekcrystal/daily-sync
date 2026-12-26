@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T14:28:05.274Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:09.485Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -84,7 +89,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "N7",
    "T12",
@@ -110,7 +115,8 @@
    "missing": [
     "video testing, including encoding and decoding, ffmpeg and video diagnostics"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "greenhouse",

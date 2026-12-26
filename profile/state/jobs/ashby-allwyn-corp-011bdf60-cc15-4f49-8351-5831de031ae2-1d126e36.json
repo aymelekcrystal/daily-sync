@@ -123,6 +123,11 @@
    "state": "posted",
    "at": "2026-12-26T14:26:30.876Z",
    "note": "resume rebuilt from her fixed resume, covers 82%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:07.280Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -131,7 +136,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T1",
    "T9",
@@ -159,7 +164,8 @@
     "Validate data engineering pipelines, ETL/ELT, data warehouses and real-time streaming data",
     "Validate Tableau dashboards, reports and underlying data sources"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "ashby",

@@ -64,6 +64,11 @@
    "state": "posted",
    "at": "2026-12-23T20:23:21.043Z",
    "note": "resume rebuilt from her fixed resume, covers 100%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:17.659Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "tailor": {
@@ -96,7 +101,9 @@
   "coverage": {
    "pct": 100,
    "missing": []
-  }
+  },
+  "rules": 3,
+  "noModel": true
  },
  "form": {
   "ats": "zoho_recruit",

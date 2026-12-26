@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T14:30:05.478Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T17:51:12.842Z",
+   "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
   }
  ],
  "fit": {
@@ -59,7 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
-  "rules": 2,
+  "rules": 3,
   "picks": [
    "T7",
    "T3",
@@ -86,7 +91,8 @@
    "missing": [
     "Coordinate user acceptance testing with business stakeholders"
    ]
-  }
+  },
+  "noModel": true
  },
  "form": {
   "ats": "manatal",
