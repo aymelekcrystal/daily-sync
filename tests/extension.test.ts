@@ -406,16 +406,16 @@ run("chrome extension (page side)", { concurrent: true }, () => {
   // ClearCompany (2026-12-26): the posting is on apply.clearcompany.com, its Apply opens <company>.clearcompany.com in a
   // new tab without the tag, and the form there showed no resume
   const CC = "05cb3a93-0ccd-c774-20e0-d6c7e860b88f";
-  const clear = async (from?: string) => {
+  const clear = async (from?: string, store: Record<string, unknown> = {}) => {
     const queue = {
       resumeStem: "Ada_Test",
-      ctx: { profile: { person: { state: "NC", city: "Raleigh", country: "United States" } }, answers: { learned: {}, facts: {} } },
+      ctx: { profile: { person: { firstName: "Ada", legalFirstName: "Grace", lastName: "Test", state: "NC", city: "Raleigh", country: "United States" } }, answers: { learned: {}, facts: {} } },
       jobs: [{ id: "indeed:1", keepUrl: true, company: "Acme", title: "QA", url: `https://apply.clearcompany.com/acme?jobId=${CC}&source=JB`, resume: "profile/state/pdf/x/Ada_Test_Resume.pdf",
-        items: [{ n: 1, label: "Legal First Name", answer: "Ada" }] }],
+        items: [] }],
       bank: {},
     };
     const page = await browser.newPage();
-    await page.addInitScript(stub(queue, from ? { __from: from } : {}));
+    await page.addInitScript(stub(queue, { ...store, ...(from ? { __from: from } : {}) }));
     await page.addInitScript({ content: `addEventListener("DOMContentLoaded", () => { ${ext("read.js")}\n${ext("content.js")} });` });
     const form = `<!doctype html><h1>QA</h1><form><h4>Resume</h4><input type="file" id="cv" name="files[]"><label for="fn">Legal First Name *</label><input id="fn" required>
       <label for="st">State or Province *</label><select id="st" required></select><label for="co">Country *</label><select id="co" required><option></option><option>UNITED STATES</option><option>CANADA</option></select><button type="button">Continue</button></form>
@@ -435,7 +435,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.goto(`https://apply.clearcompany.com/acme?jobId=${CC}&source=JB#ds=${encodeURIComponent("indeed:1")}`);
     await page.waitForURL(/acme\.clearcompany\.com/, { timeout: 20000 });
     await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
-    expect(await see()).toMatchObject({ fn: "Ada", st: "North Carolina", cv: 1, panel: expect.stringContaining("Press Continue") as string });
+    expect(await see()).toMatchObject({ fn: "Grace", st: "North Carolina", cv: 1, panel: expect.stringContaining("Press Continue") as string });
     await page.close();
   }, 60000);
 
@@ -443,7 +443,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     const { page, see } = await clear();
     await page.goto(`https://acme.clearcompany.com/careers/jobs/${CC}/apply/5d1e1453-6f4f-5901-6b32-47a53715bfea?source=JB`);
     await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
-    expect(await see()).toMatchObject({ fn: "Ada", cv: 1 });
+    expect(await see()).toMatchObject({ fn: "Grace", cv: 1 });
     await page.close();
     const other = await clear();
     await other.page.goto("https://acme.clearcompany.com/careers/jobs/11111111-0ccd-c774-20e0-d6c7e860b88f/apply");
@@ -459,7 +459,7 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(await see()).toMatchObject({ fn: "", cv: 0, panel: expect.stringContaining("its resume is ready") as string });
     await page.evaluate(() => (window as unknown as { __dsFillNow: () => void }).__dsFillNow());
     await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
-    expect(await see()).toMatchObject({ fn: "Ada", cv: 1 });
+    expect(await see()).toMatchObject({ fn: "Grace", cv: 1 });
     await page.close();
   }, 60000);
 
@@ -502,4 +502,31 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(faults).toEqual([]);
     await page.close();
   }, 60000);
+
+  it("a form kept by the site: its old resume gets no second one beside it, a name it read from the resume makes way for the legal name, a later page keeps its state", async () => {
+    const { page, see } = await clear();
+    await page.goto(`https://acme.clearcompany.com/careers/jobs/${CC}/apply`);
+    await page.evaluate(() => {
+      document.querySelector("h4")!.insertAdjacentHTML("afterend", '<p id="old">Ada_Test_Resume.pdf</p>');
+      (document.getElementById("fn") as HTMLInputElement).value = "Ada";
+    });
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left"), undefined, { timeout: 30000 });
+    expect(await see()).toMatchObject({ fn: "Grace", cv: 0, panel: expect.stringContaining("An older resume is on this form") as string });
+    await page.evaluate(() => {
+      document.getElementById("old")!.remove();
+      (window as unknown as { __dsFillNow: () => void }).__dsFillNow();
+    });
+    await page.waitForFunction(() => (document.getElementById("cv") as HTMLInputElement).files!.length === 1, undefined, { timeout: 30000 });
+    await page.waitForTimeout(3000);
+    await page.evaluate(() => {
+      document.querySelector("form")!.innerHTML = '<label for="s2">State *</label><select id="s2" required></select><label for="c2">Country of residence *</label><select id="c2" required><option></option><option>UNITED STATES</option></select>';
+      const s2 = document.getElementById("s2")!, c2 = document.getElementById("c2")!;
+      const load = () => { s2.innerHTML = "<option></option><option>Alabama</option><option>North Carolina</option>"; };
+      load(); c2.addEventListener("change", () => setTimeout(load, 50));
+    });
+    await page.waitForFunction(() => (document.getElementById("c2") as HTMLSelectElement).value !== "", undefined, { timeout: 15000 });
+    await page.waitForTimeout(3000);
+    expect(await page.inputValue("#s2")).toBe("North Carolina");
+    await page.close();
+  }, 90000);
 });
