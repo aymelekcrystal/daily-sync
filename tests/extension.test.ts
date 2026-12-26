@@ -248,8 +248,8 @@ run("chrome extension (page side)", { concurrent: true }, () => {
       start: (document.getElementById("st") as HTMLInputElement).value,
       left: (JSON.parse(document.documentElement.getAttribute("data-ds-left")!) as { l: string }[]).map((x) => x.l).sort(),
     }));
-    // the country that is the United States; the two "Yes..." options are not guessed; words are not put in a date box
-    expect(w).toEqual({ country: "United States of America", auth: 0, start: "", left: ["Are you authorized to work?", "Start date"] });
+    // the country that is the United States; the two "Yes..." options are not guessed; "Within 2 weeks" becomes the day two weeks from now
+    expect(w).toEqual({ country: "United States of America", auth: 0, start: expect.stringMatching(/^\d\d\/\d\d\/20\d\d$/) as string, left: ["Are you authorized to work?"] });
     await page.close();
   }, 60000);
 
@@ -367,4 +367,36 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(w.msgs.at(-1)).toMatchObject({ type: "auto:done", sent: true });
     await page.close();
   }, 40000);
+
+  it("faults of the first live trial (2026-12-26): phone country, resume boxes, unnamed questions, preset lists", async () => {
+    const queue = {
+      resumeStem: "Ada_Test",
+      ctx: { profile: { person: { state: "North Carolina", city: "Raleigh", country: "United States" } }, answers: { learned: {}, facts: { heardFrom: "Company website" } } },
+      jobs: [{ id: "x:live", company: "Acme", title: "QA", url: "https://example.com/x", resume: "profile/state/pdf/x/Ada_Test_Resume.pdf",
+        items: [{ n: 1, label: "First Name", answer: "Ada" }, { n: 2, label: "Phone", answer: "9195550123" }, { n: 3, label: "Gender identity", answer: "Female" },
+          { n: 4, label: "Are you authorized to work in the United States?", answer: "Yes" }, { n: 5, label: "Will you require visa sponsorship?", answer: "No" },
+          { n: 6, label: "Expected salary", answer: "105000" }, { n: 7, label: "How did you hear about us?", answer: "Company website" }] }],
+      bank: {},
+    };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(queue));
+    await page.goto(page0.replace("form-basic", "form-live1226") + "#ds=" + encodeURIComponent("x:live"));
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-ds-left") && !!(document.getElementById("fn") as HTMLInputElement).value, undefined, { timeout: 30000 });
+    await page.waitForTimeout(6000);
+    const w = await page.evaluate(() => {
+      const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+      const t = (id: string) => document.getElementById(id)!.textContent!.trim();
+      const attr = (n: string) => JSON.parse(document.documentElement.getAttribute(n) || "[]");
+      return { tel: v("tel"), flag: document.getElementById("flag")!.getAttribute("aria-label"), cv: (document.getElementById("cv") as HTMLInputElement).files!.length, cl: (document.getElementById("cl") as HTMLInputElement).files!.length,
+        gen: t("gen"), auth: document.getElementById("auth-y")!.getAttribute("aria-checked"), sp: (document.querySelector('input[name="sp"]:checked') as HTMLInputElement | null)?.value,
+        st1: v("st1"), pay: v("pay"), cur: v("cur"), per: v("per"), heard: t("heard"),
+        left: attr("data-ds-left").map((x: { l: string }) => x.l), wrong: attr("data-ds-wrong"), sent: !!(window as unknown as { __submitted?: boolean }).__submitted };
+    });
+    expect(w).toEqual({ tel: "+19195550123", flag: "Select country calling code: United States", cv: 1, cl: 0, gen: "Female", auth: "true", sp: "0",
+      st1: "North Carolina", pay: "105000", cur: "US Dollar", per: "Yearly", heard: "Acme Career Site",
+      left: ["Commuting distance", "Do you have references?"], wrong: [], sent: false });
+    await page.close();
+  }, 60000);
 });
