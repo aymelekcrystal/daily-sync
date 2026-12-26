@@ -1,6 +1,6 @@
 {
  "id": "phenom:3464",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:3464",
   "ats": "phenom",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T14:22:48.340Z",
+   "note": "fixed resume, 1 model call, covers 82%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Remote QA automation; ability to obtain a Secret clearance is acceptable.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_3464/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 2,
+  "picks": [
+   "T1",
+   "T3",
+   "T5",
+   "T6",
+   "T7",
+   "T10",
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A8",
+   "P2",
+   "P1",
+   "P10",
+   "P7",
+   "P9",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 82,
+   "missing": [
+    "validate compliance with cybersecurity and privacy requirements",
+    "support user acceptance testing"
+   ]
+  }
  }
 }

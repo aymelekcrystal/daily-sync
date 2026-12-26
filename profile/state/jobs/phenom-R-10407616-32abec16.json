@@ -1,6 +1,6 @@
 {
  "id": "phenom:R-10407616",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "phenom:R-10407616",
   "ats": "phenom",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T14:22:53.357Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Hands-on Playwright/API SDET, 7+ years matches her background",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/phenom_R-10407616/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 2,
+  "picks": [
+   "N1",
+   "N2",
+   "N3",
+   "T1",
+   "T3",
+   "T4",
+   "A5",
+   "A1",
+   "A4",
+   "A3",
+   "A7",
+   "P7",
+   "P8",
+   "P6",
+   "P1",
+   "F2",
+   "F5",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Migrate legacy Selenium automation to Playwright"
+   ]
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "paylocity:5eae4b9a-a70f-4068-95db-262e1624c6a5:4434667",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "paylocity:5eae4b9a-a70f-4068-95db-262e1624c6a5:4434667",
   "ats": "paylocity",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T14:22:46.773Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -33,5 +38,37 @@
   "why": "Software QA automation with Playwright, API testing and AI tools, US.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/paylocity_5eae4b9a-a70f-4068-95db-262e1624c6a5_4434667/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 2,
+  "picks": [
+   "T1",
+   "T3",
+   "T5",
+   "T6",
+   "T12",
+   "T7",
+   "A2",
+   "A6",
+   "A7",
+   "A4",
+   "A8",
+   "P1",
+   "P2",
+   "P7",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ttcglobal:8952540002",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "greenhouse:ttcglobal:8952540002",
   "ats": "greenhouse",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T14:21:42.621Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T14:22:46.787Z",
+   "note": "fixed resume, 1 model call, covers 89%"
   }
  ],
  "fit": {
@@ -34,5 +39,40 @@
   "at": "2026-12-26T14:21:42.621Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/greenhouse_ttcglobal_8952540002/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 2,
+  "picks": [
+   "T7",
+   "T1",
+   "T11",
+   "T3",
+   "T5",
+   "T6",
+   "A2",
+   "A7",
+   "A6",
+   "A8",
+   "A3",
+   "P2",
+   "P10",
+   "P1",
+   "P11",
+   "P7",
+   "F3",
+   "F1",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 89,
+   "missing": [
+    "Test data pipelines and data in Databricks"
+   ]
+  }
  }
 }
