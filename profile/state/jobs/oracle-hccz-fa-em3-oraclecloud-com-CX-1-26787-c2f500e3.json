@@ -1,0 +1,37 @@
+{
+ "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26787",
+ "state": "picked",
+ "job": {
+  "id": "oracle:hccz.fa.em3.oraclecloud.com|CX_1:26787",
+  "ats": "oracle",
+  "board": "oracle/hccz.fa.em3.oraclecloud.com|CX_1",
+  "title": "Senior Quality Assurance Engineer",
+  "company": "Pearson",
+  "location": "Hoboken, NJ, United States",
+  "url": "https://hccz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26787",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "first_seen": "2026-12-25T15:30:01+00:00",
+  "salary": "$110,000 – $140,000",
+  "kind": "move",
+  "why": "Relocation: office in Hoboken, NJ, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nJob Title: Senior Quality Engineer\nLocation: Hoboken, NJ, USA (Hybrid)\nFull-Time | Pearson Education\nAbout the Role:\nPearson is seeking a Senior Quality Engineer to join our LMS Integrations Quality Engineering team. The team owns End-to-End (E2E) quality for complex, multi-system workflows that connect Pearson’s products with third-party LMS platforms, including Blackboard, Canvas, Moodle, D2L Brightspace, and Schoology.\nBased in Hoboken, you will serve as the onshore quality lead for a team whose QE engineers are mostly based offshore in India and Sri Lanka. Working closely with the QE Manager, you will coordinate onshore and offshore work, support production incidents alongside Operations teams, and help keep the UI and API automation strong.\nThis role suits someone who is technically strong, calm under pressure, and good at connecting people across time zones and teams.\nKey Responsibilities:\nOnshore/Offshore Coordination\n• Act as the main onshore point of contact for the offshore QE team, making sure requirements, priorities, and context are clear across time zones.\n• Represent QE in onshore sprint ceremonies, planning sessions, and architecture reviews, and share outcomes with the offshore team.\n• Support the QE Manager with work planning, status reporting, and escalations.\n• Work with US-based product, engineering, and partner teams to clarify LMS integration flows and unblock offshore engineers.\nProduction Support and Incident Analysis\n• Support production incidents for LMS integrations, including LTI launches, SSO, grade sync, roster sync, and deep linking, working closely with Operations, Support, and Engineering teams.\n• Analyze incidents using logs, monitoring tools, API traces, and database queries to find root causes and affected institutions or users.\n• Reproduce production issues across LMS platforms and configurations and confirm fixes before release.\n• Turn incident findings into new automated tests and monitoring improvements, so issues don’t recur.\n• Take part in post-incident reviews and track follow-up actions.\nAutomation and Quality\n• Contribute to and maintain UI, API, and E2E automation suites for LMS integration workflows, including framework improvements, new scenarios, and code reviews.\n• Help maintain test environments that mirror production LMS configurations across platforms and versions.\n• Use AI tools such as Claude to speed up test design, automation development, and maintenance, including generating test scenarios, writing and refactoring scripts, and analyzing failures and incident logs.\n• Validate data consistency for grade and roster sync between Pearson products and LMS platforms.\n• Support CI/CD test execution, scheduled runs, and reporting.\n• Contribute to release readiness and go/no-go decisions.\nQualifications:\nRequired:\n• 5+ years in Quality Engineering, with hands-on E2E testing and both UI and API automation.\n• Experience with automation tools such as Playwright, Selenium, REST Assured, Karate, or Postman/Newman, using Java, TypeScript/JavaScript, or Python.\n• Experience with Pearson or other edtech platforms, and familiarity with LMS platforms such as Canvas, Blackboard, Moodle, D2L Brightspace, or Schoology.\n• Proven experience supporting and analyzing production incidents in a live environment.\n• Experience with logging and monitoring tools (e.g.: New Relic, CloudWatch).\n• Hands-on experience using AI tools (e.g., Claude, GitHub Copilot) to improve productivity in test automation and quality engineering.\n• Strong SQL skills for data analysis and validation.\n• Experience working with offshore or distributed teams.\n• Strong communication skills with technical and non-technical stakeholders.\n• Experience in Agile/Scrum environments using JIRA, Confluence, and TestRail or similar tools.\nPreferred:\n• Working knowledge of LTI 1.3, SAML/OAuth-based SSO, and LMS REST APIs.\n• Experience with CI/CD pipelines and cloud test grids (e.g., BrowserStack ).\n• Experience in international education.\n• Bachelor’s degree in computer science, Engineering, or a related field.\nWork Requirements\n• Hybrid role based in Hoboken, NJ, with two days per week on-site.\n• Flexibility to overlap with offshore working hours (e.g., early mornings Eastern Time) and to support production incidents when needed.\n• Must be authorized to work in the United States.\nWhy Join Us?\nAt Pearson, quality engineering is central to how more than 160 million learners experience education every day. As Senior Quality Engineer, you will connect our onshore and offshore teams, help resolve the LMS integration issues that matter most in production, and turn every incident into stronger automation. If you enjoy technical problem-solving with real impact, this role is for you.\nApplications will be accepted January 15. This window may be extended depending on business needs.\nCompensation at Pearson is influenced by a wide array of factors including but not limited to skill set, level of experience, and specific location. As required by the California, Colorado, Hawaii, Illinois, Maryland, Minnesota, New Jersey, New York State, New York City, Vermont, Washington State, and Washington DC laws, the pay range for this position is as follows:\nThe full-time salary range for this role is between $110,000 - $140,000\nThis position is eligible to participate in an annual incentive program, and information on benefits offered is here",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "UI/API automation QE with Playwright, REST Assured and SQL; US hybrid.",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

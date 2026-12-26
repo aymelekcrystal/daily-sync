@@ -1,0 +1,37 @@
+{
+ "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:93179",
+ "state": "picked",
+ "job": {
+  "id": "oracle:edmn.fa.us2.oraclecloud.com|CX_xx:93179",
+  "ats": "oracle",
+  "board": "oracle/edmn.fa.us2.oraclecloud.com|CX_xx",
+  "title": "Principal QA Automation Engineer",
+  "company": "Caesars Sportsbook",
+  "location": "Jersey City, NJ, United States",
+  "url": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_xx/job/93179",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "first_seen": "2026-12-18T19:45:01+00:00",
+  "salary": "$155,000 – $180,000",
+  "kind": "move",
+  "why": "Relocation: office in Jersey City, NJ, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nThe Principal QA Engineer plays a key role in ensuring that every feature we release meets the highest standards of quality. This role blends automation expertise with collaboration across engineering teams, contributing not only to feature success but also to the evolution of our testing practices. You will help build scalable solutions and enhance the reliability of our systems, ensuring customers have an unparalleled experience across our digital platforms.\n## Responsibilities\n• Advance AI-first quality engineering by applying company-approved AI tools to improve test design, automation, failure analysis, and engineering feedback, with appropriate human review and safeguards for sensitive data.\n• Partner with technology leads and engineers to define acceptance criteria, identify quality risks, and agree on risk-based validation strategies. Share accountability for feature quality across the engineering team rather than act as a sole quality sign-off gate.\n• Build and evolve reliable automation for APIs, web applications, and mobile platforms (iOS native and Android powered by React Native), combining AI-assisted approaches with deterministic checks and exploratory testing.\n• Own the input and process for AI enabled QA tooling\n• Develop and extend reusable AI agents, skills, and tool integrations that streamline quality engineering workflows; evaluate their outputs for accuracy, reliability, security, and cost.\n• Maintain healthy, trusted test suites by investigating failures, reducing flaky tests, and improving coverage where it provides the greatest risk reduction.\n• Integrate automated quality checks into CI/CD pipelines to give engineers fast, actionable feedback on their changes.\n• Use test results, defect trends, and production signals to identify coverage gaps and continuously improve validation strategies based on observing our processes and production performance\n• Investigate defects with engineers, provide clear evidence and reproducible scenarios, and help the team prioritize resolution based on customer impact and risk.\n• Share AI-assisted techniques and automation improvements through demonstrations, pairing, and reusable guidance to strengthen quality engineering capability across teams.\n• Build and support shared quality engineering tools and frameworks, contributing to the organization’s broader AI-first quality engineering strategy.\n• Contribute to architectural and design discussions so that testability, observability, reliability, and scalability are built into systems from the outset.\n## Qualifications\n• 7+ years of experience as an engineer or SDET in an Agile environment.\n• Demonstrated experience in deploying AI strategies and tooling to improve quality processes within an organization\n• Generative AI platforms: Familiar with managed foundation model services, including building and assuring agentic systems, guardrails, and managing cost.\n• Agentic systems and automation: Has built or extended AI agents, reusable skills, and tool or API integrations that automate multi-step engineering or business workflows.\n• Responsible AI: Understands data privacy, security, human review, and output evaluation when using AI in an enterprise setting.\n• Proficiency in automation frameworks for API, UI testing (Web + Mobile)\n• Strong coding skills in in one of our preferred languages: javascript, java, scala.\n• Deep understanding of CI/CD practices and experience with GitLab CI/CD.\n• Expertise in API/RESTful service testing, event driven architecture tests, risk-based testing approaches, and automation strategy development.\n• Experience in performance and load testing suites using tools like k6\n• Familiarity with issue-tracking tools such as Jira and strong organizational skills for documenting and managing test cases in tools such as Zephyr.\n• Strong experience testing in cloud-native environments, with exposure to Kubernetes, Docker, and Azure/AWS.\n• Exposure to message queue based systems, devops tooling and observability tooling.\nThe salary range for this position is $155,000 - $180,000 USD, which is dependent on a several factors including relevant experience, geography, business needs and market demand. This role may offer the following benefits: medical, vision, and dental insurance; life insurance; disability insurance; a 401(k)-matching program; among other employee benefits. This role may also be eligible for short-term or long-term incentive compensation, including, but not limited to, cash bonuses. This role includes paid Flexible Time Off and paid company holidays.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Principal QA automation with API/UI, AI tooling and CI/CD; 7+ years",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

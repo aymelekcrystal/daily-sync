@@ -1,0 +1,37 @@
+{
+ "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4449",
+ "state": "picked",
+ "job": {
+  "id": "oracle:fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:4449",
+  "ats": "oracle",
+  "board": "oracle/fa-extu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "title": "Software Development Engineer in Test II (Python)",
+  "company": "Akamai",
+  "location": "United States",
+  "url": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4449",
+  "posted": "2026-12-16T00:00:00+00:00",
+  "first_seen": "2026-12-25T18:00:00+00:00",
+  "salary": "$95,000 – $171,000",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "## Description\nAre you interested in building a scalable platform?\nAre you a software engineer that is passionate about scalability, reliability and correctness?\nJoin our Compute division's Platform Engineering Team!\nAkamai is working to simplify the way people work in the cloud. Our work environment nurtures innovative solutions, rapid development cycles, and open communication. This is a collaborative team building and scaling Virtualized Servers for our customers to build their applications.\nPartner with the best\nAs Software Development Engineer in Test II, you will define the test strategy, performance quality gates, and automate the SDLC pipeline from testing through deployment and validation\nAs a Software Development Engineer in Test II, you will be responsible for:\n• Investigating and troubleshooting any deployment-related issues, identifying root causes and providing recommendations for solutions in various environments.\n• Developing and maintaining automated test frameworks for code changes, including unit tests, integration tests, and end-to-end tests.\n• Creating and maintaining test plans and test cases for microservices, ensuring they cover relevant scenarios and edge cases.\n• Collaborating in integration testing with other engineering groups and suggesting improvements to various testing environments.\n• Investigating requirements for safe deployment and rollback strategies, and verifying all requirements during the deployment process.\n• Writing and maintaining scripts to automate platform service deployments.\nDo what you love\nTo be successful in this role you will:\n• Have 2 years of relevant experience and a Bachelor's degree in Computer Science or its equivalent.\n• Have Python and Pytest knowledge along with good understanding of modern testing methodologies.\n• Have knowledge of Perl and golang along with experience in debugging\n• Know the difference between x86 and ARM architecture.\n• Possess knowledge of Debian packaging, apt, and dependency management.\n• Have good Linux fundamentals, especially around performance tuning along with experience in Bash and scripting fundamentals.\n• Have understanding of virtualization and containerization.\n• Possess experience with automation tools and frameworks such as Jenkins, Github Actions, SaltStack.\nAbout us\nAt Akamai, we make life better for billions of people, trillions of times a day.\nWhether you're streaming live events, scrolling social media, watching your favorite series, or managing your savings, we're the engine behind the scenes. We provide the world's most distributed platform from Cloud to Edge to help the giants of the digital world work faster and stay more secure, making the internet a better experience for everyone.\nOur focus is simple:\nCloud and Edge: Running apps closer to users for instant performance.\nSecurity : Neutralizing threats before they ever reach your data.\nContent Delivery : Scaling the world's biggest moments without a glitch.\nAI : Enabling our customers to build, secure, and scale AI apps on the world's most distributed cloud platform.\nAt Akamai, we don't just support the internet; we power and protect it, because behind every great digital experience is a massive hidden challenge. And we're the ones who solve it. When millions of people hit play or pay, Akamai ensures it just works.\nBenefits at Akamai: We support your health, well-being, finances, and life beyond work. See our benefits.\nFlexBase adapts to your job's needs\nAkamai's FlexBase program is yet another way we show our commitment to providing employees with an exceptional workplace experience. It's not about telling employees where to work; it's about supporting employees to do their best work.\nWe trust our incredible employees to work in ways that suit them best: at home, in an office, or a combination of both.\nConnect with us on social and see what life at Akamai is like!\nCompensation\nAkamai is committed to fair and equitable compensation practices. For US based candidates only - the base salary for this position ranges from $95,000 - $171,000/year; a candidate’s salary is determined by various factors including, but not limited to, relevant work experience, skills, certifications and location. Compensation for candidates outside the US will vary. The compensation package may also include incentive compensation opportunities in the form of annual bonus or incentives, equity awards and an Employee Stock Purchase Plan (ESPP). Akamai provides industry-leading benefits including healthcare, 401K savings plan, company holidays, vacation (in the form of PTO), sick time, family friendly benefits including parental leave and an employee assistance program including a focus on mental and financial wellness; Eligibility requirements apply.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "SDET with Python, pytest and Jenkins; the Linux items are knowledge, not required hands-on experience.",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

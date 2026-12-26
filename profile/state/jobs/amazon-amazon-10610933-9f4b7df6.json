@@ -1,0 +1,42 @@
+{
+ "id": "amazon:amazon:10610933",
+ "state": "skipped",
+ "job": {
+  "id": "amazon:amazon:10610933",
+  "ats": "amazon",
+  "board": "amazon/amazon",
+  "title": "Software Dev Engineer in Test , Amazon Leo Payload",
+  "company": "Amazon Kuiper Manufacturing Enterprises LLC",
+  "location": "Redmond, Washington, USA",
+  "url": "https://www.amazon.jobs/en/jobs/10610933/software-dev-engineer-in-test-amazon-leo-payload",
+  "posted": "2026-11-21T00:00:00+00:00",
+  "first_seen": "2026-12-25T21:00:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Redmond, Washington, USA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "We're looking for a hands-on Software Development Engineer in Test (SDET) with experience building test frameworks and automation to validate payload software in an integrated hardware environment.\nWe're looking for a highly collaborative engineer to help develop and run LRU-level tests for payload hardware in Leo's integrated test environment. You'll work with requirements and stakeholders across multiple disciplines. Key responsibilities also include automating test processes and keeping the test environment highly available.\nExport Control Requirement: Due to applicable export control laws and regulations, candidates must be a U.S. citizen or national, U.S. permanent resident (i.e., current Green Card holder), or lawfully admitted into the U.S. as a refugee or granted asylum.\nKey job responsibilities\n• Design, build and maintain automated test frameworks and tools for LRU-level validation of payload hardware and software\n• Lead software/hardware integration testing in Leo's integrated test environment\n• Integrate test automation into CI/CD pipelines to support software and hardware releases through gate reviews\n• Write automated status and build reports for cross-functional review\n• Drive and prioritize system test campaigns, including test planning, coverage and execution\n• Evaluate tradeoffs between test approaches, including their effect on performance, schedule, cost and scalability\n• Work with hardware development teams to define test requirements, specifications, limits and schedules\n• Keep the test environment highly available, and develop procedures and troubleshooting guides to support production\nA day in the life\nYou will tackle challenging, novel situations every day and have the opportunity to work with multiple technical teams at Amazon in different locations. You should be comfortable with a high degree of ambiguity and relish the idea of solving problems that haven't been solved before.\n## Basic Qualifications\n• 1+ years of non-internship professional software development testing experience\n• 1+ years of test automation frameworks and tools building experience\n• Experience programming with at least one modern language such as Java, C++, or C# including object-oriented design\n• Experience designing or supporting low-maintenance automation frameworks\n• Experience debugging, diagnosing, and troubleshooting complex, production software issues\n## Preferred Qualifications\n• 2+ years of non-internship professional software development testing experience\n• 2+ years of test automation frameworks and tools building experience\nAmazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability, or other legally protected status.\nOur inclusive culture empowers Amazonians to deliver the best results for our customers. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please visit https://amazon.jobs/content/en/how-we-hire/accommodations for more information. If the country/region you’re applying in isn’t listed, please contact your Recruiting Partner.\nThe base salary range for this position is listed below. Your Amazon package will include sign-on payments and restricted stock units (RSUs). Final compensation will be determined based on factors including experience, qualifications, and location. Amazon also offers comprehensive benefits including health insurance (medical, dental, vision, prescription, Basic Life & AD&D insurance and option for Supplemental life plans, EAP, Mental Health Support, Medical Advice Line, Flexible Spending Accounts, Adoption and Surrogacy Reimbursement coverage), 401(k) matching, paid time off, and parental leave. Learn more about our benefits at https://amazon.jobs/en/benefits .\nUSA, WA, Redmond - 143,700.00 - 194,400.00 USD annually",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:20:07.878Z",
+   "note": "does not fit your background: Core work is testing satellite payload hardware (\"develop and run LRU-level tests for payl"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Core work is testing satellite payload hardware (\"develop and run LRU-level tests for payload hardware in Leo's integrated test environment\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:careers.avaya.com:1456223133",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:careers.avaya.com:1456223133",
+  "ats": "successfactors",
+  "board": "successfactors/careers.avaya.com",
+  "title": "Test Automation Engineering Lead",
+  "company": "Avaya Corporation",
+  "location": "Virtual, US",
+  "url": "https://careers.avaya.com/job/Virtual-Test-Automation-Engineering-Lead/1456223133/",
+  "posted": "2026-12-26T00:00:00+00:00",
+  "first_seen": "2026-12-25T15:45:00+00:00",
+  "salary": "$179,127 – $234,100",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "## About Avaya\nAvaya is an enterprise software leader that helps the world’s largest organizations and government agencies forge unbreakable connections.\nThe Avaya Infinity™ platform unifies fragmented customer experiences, connecting the channels, insights, technologies, and workflows that together create enduring customer and employee relationships.\nWe believe success is built through strong connections – with each other, with our work, and with our mission. At Avaya, you'll find a community that values your contributions and supports your growth every step of the way.\nLearn more at https://www.avaya.com\n## Position Overview\nAs a Player-Coach Test Engineering Lead, you will lead a geographically distributed test engineering team while remaining a hands-on architect, coder and troubleshooter. You will own the engineering of a CI/CD-native quality system for cloud-based voice, media and contact-center platforms: functional automation, protocol- and traffic-level validation, synthetic monitoring, performance and chaos engineering. You will also transform conventional QA into an AI-enabled, continuously validating engineering capability. This is a player-coach role in a fast-paced, startup-like environment—not a coordination-only test management position.\n## Responsibilities\n• Lead, mentor and grow a remote/distributed automation team; establish standards, technical direction, code review, delivery accountability and a visible engineering backlog while contributing production-quality code.\n• Architect and implement Playwright-based UI/API automation, contract and integration tests, service-level tests, and end-to-end customer journeys. Select complementary tools for protocols and real-time media where browser automation is insufficient.\n• Embed tests into GitHub Actions/Jenkins/Argo CD and GitOps delivery gates: pull-request checks, ephemeral environments, deployment verification, risk-based suites, release qualifications and fast failure feedback.\n• Build reliable voice/media/contact-center test harnesses covering SIP signaling, RTP/SRTP media, WebRTC, IVR, agent interactions, call routing, conferencing, transfers, hold/resume, recording and messaging where applicable.\n• Engineer continuous traffic generation and synthetic journeys across calling, messaging and API workflows; correlate functional outcomes with signaling traces, media quality, logs, infrastructure and service telemetry.\n• Own performance engineering: workload modeling, load/stress/soak testing, concurrency, throughput, queue depth, latency, resource saturation, capacity limits and customer-experience thresholds.\n• Introduce chaos/fault-injection scenarios (node failures, network impairment, dependency loss, rate limiting, failover, degraded media) with explicit blast-radius and rollback safeguards.\n• Build agentic workflows for test generation, execution orchestration, flaky-test diagnosis, selective retesting, impact analysis, root-cause hints and self-healing pipelines; require auditable, reviewed repairs rather than silent assertion weakening.\n• Drive observability-led troubleshooting using Prometheus, Grafana, Loki, Thanos, Alloy, OpenTelemetry, traces, packet captures and traffic analysis; debug failure across browser, API, network, Kubernetes, services and databases.\n• Partner with platform, SRE, CloudOps, application engineering, security and release teams on security, zero trust, FedRAMP/PCI DSS/SOC 2 evidence, test-data protection and release readiness.\n## Required Experience\n• 10+ years in software/test engineering or quality engineering, including meaningful technical leadership of remote or globally distributed engineers; demonstrable current hands-on coding.\n• Strong Python, TypeScript/JavaScript or equivalent programming; Playwright and API/integration automation, testing architecture, maintainable frameworks and CI/CD integration.\n• Hands-on load and performance tooling (e.g., k6, Gatling, JMeter or Locust), measurement interpretation and systems-level bottleneck investigation.\n• Production or lab experience testing real-time voice/media or contact-center systems; ability to inspect SIP/RTP/WebRTC/HTTP traffic and reason about customer-visible outcomes.\n• Cloud-native proficiency with Kubernetes, Linux, networking, TLS, DNS, ingress/API gateways, distributed systems and observability stacks.\n• Experience applying AI coding tools or agentic workflows to real test engineering work, with validation and security controls.\n• Ability to make pragmatic technical decisions and deliver iteratively under changing priorities without sacrificing reliability.\n## Preferred Experience\n• Azure/GCP/AWS, Terraform, Helm, Argo CD/GitOps; Kafka, Redis, relational/document databases and event-driven architectures.\n• Telephony and contact-center technology (SBCs, codecs, jitter, packet loss, MOS, call flows, dial plans, IVR and agent desktop).\n• Experience with policy-gated autonomous remediation, MCP/tool orchestration, AI agent evaluation and protected test-data handling.\n• Engineering in regulated environments with traceability and evidence supporting FedRAMP, PCI DSS or SOC 2.\n## Education\nBachelor degree or equivalent experience in Computer Science or Engineering\n## Pay Transparency\nThe pay range for this opportunity is from $179,127 to $234,100 + benefits. This range represents the anticipated low and high end of the salary plus bonus for this position. Actual total compensation will vary and is based on factors such as a candidate’s qualifications, skills, and competencies.\n## Sponsorship and Equal Opportunity\nApplicants must be currently authorized to work in the United States without the need for visa sponsorship now or in the future.\nAvaya is an Equal Opportunity employer and a U.S. Federal Contractor. Our commitment to equality is a core value of Avaya. All qualified applicants and employees receive equal treatment without consideration for race, religion, sex, age, sexual orientation, gender identity, national origin, disability, status as a protected veteran or any other protected characteristic. In general, positions at Avaya require the ability to communicate and use office technology effectively. Physical requirements may vary by assigned work location.\nThis job brief/description is subject to change. Nothing in this job description restricts Avaya right to alter the duties and responsibilities of this position at any time for any reason.\n#LI-REMOTE\n#LI-HB1",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:20:07.878Z",
+   "note": "does not fit your background: Requires 10+ years minimum; also telephony/Kubernetes depth. (\"10+ years in software/test "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years minimum; also telephony/Kubernetes depth. (\"10+ years in software/test engineering or quality engineering\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

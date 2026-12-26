@@ -1,0 +1,37 @@
+{
+ "id": "workday:leidos.wd5.myworkdayjobs.com/job/Egg-Harbor-Township-NJ/Test-Engineer_R-00199554",
+ "state": "picked",
+ "job": {
+  "id": "workday:leidos.wd5.myworkdayjobs.com/job/Egg-Harbor-Township-NJ/Test-Engineer_R-00199554",
+  "ats": "workday",
+  "board": "workday/Leidos",
+  "title": "Test Engineer",
+  "company": "Leidos",
+  "location": "Egg Harbor Township, NJ | Eagan, MN | Gaithersburg, MD",
+  "url": "https://leidos.wd5.myworkdayjobs.com/external/job/Egg-Harbor-Township-NJ/Test-Engineer_R-00199554",
+  "posted": "2026-12-18T00:00:00+00:00",
+  "first_seen": "2026-12-19T15:45:01+00:00",
+  "salary": "$75,650 – $136,300",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Leidos is seeking a Test Engineer to join the Air Traffic Business Area within the Homeland Sector, supporting the development of the Leidos Common Automation Platform (L-CAP). L-CAP is a mission-critical, future-ready automation platform built on a hybrid cloud data mesh architecture, enabling next-generation air traffic management capabilities. We are building with an AI-first engineering mindset, embracing emerging AI capabilities and modern development practices to accelerate delivery, improve software quality, and continuously evolve how we design and build mission-critical systems. This role operates within a SAFe/Agile framework as part of an Agile Release Train (ART) delivering iterative value across the program. This position supports government programs and requires the ability to obtain and maintain a favorable Public Trust investigation.\nThis is a hybrid position requiring 3 days onsite and 2 days working from home, if you are located within a commutable distance (within 50 miles) from Egg Harbor Township, NJ, Gaithersburg, MD; or Eagan, MN. However, if you do not reside within a commutable distance, you may be considered for a 100% remote role.\nWhat You’ll Do\nDesign and implement test automation that demonstrates system level requirements for microservice-based air traffic control platforms\nBuild and maintain reusable test libraries and utilities for the L-CAP test infrastructure\nIntegrate automated tests into CI/CD pipelines ensuring continuous quality gates\nConduct performance testing to validate stress and load tolerance\nExecute integration testing across platform services, APIs, and external system interfaces\nDevelop test plans and strategies aligned with sprint and PI objectives\nAnalyze defect patterns and test metrics to identify quality trends and improvement opportunities\nCollaborate with development and systems engineering teams on testability\nSupport test environment configuration and test data management activities\nMentor junior test engineers on automation practices and testing methodologies\nDesign and execute test scenarios based on operational ATC workflows ensuring modernized services replicate legacy system behavior\nDevelop distributed service validation frameworks verifying inter-service communication, data flow, and performance under operational conditions\nEmbrace an AI-first engineering culture by actively adopting AI-assisted development tools, automation, and modern engineering practices that improve productivity, code quality, and delivery velocity.\nCore Technical Qualifications:\nBachelor’s degree in Computer Science, Software Engineering, or related discipline with 8+ years of experience, or Master’s degree with 6+ years (additional experience, education and training may be considered in lieu of degree)\nStrong experience with test automation frameworks (Selenium, JUnit, pytest, or equivalent) and Python, JavaScript, Java, C#, or other similar languages\nExperience integrating automated testing into CI/CD pipelines using Jenkins, GitLab CI, GitHub Actions, or similar tools\nStrong experience with both functional and performance testing of APIs for distributed systems using tools such as Postman/Newman, REST Assured, k6, JMeter, or Gatling\nExperience with operational scenario-based testing, behavioral validation, root cause analysis, and defect investigation\nFamiliarity with Agile/SAFe testing, quality engineering principles, test management, and defect tracking tools\nAbility to obtain and maintain a Public Trust\nU.S. citizenship required\nSuccessful completion of background investigations as required by the government customer\nPreferred / Desired Qualifications:\nPython scripting and test development proficiency\nExperience testing microservices and event-driven architectures\nKnowledge of containerized test environments (Docker, Kubernetes)\nExperience with API testing frameworks (REST Assured, Postman/Newman)\nFamiliarity with security testing tools and practices\nExperience in aviation, defense, or safety-critical testing domains\nKnowledge of test-driven development (TDD) and behavior-driven development (BDD)\nExperience with AI-assisted development tools (e.g., code generation, automated testing, intelligent debugging)\nExperience testing legacy-to-modern migrations verifying functional equivalence between old and new systems\nWhy Leidos?\nYou’ll work on systems where performance, precision, and reliability matter — every second. This is not experimental AI for prototypes. This is disciplined, responsible AI applied to mission-critical software that supports national infrastructure.\nIf you’re excited by solving complex problems in regulated, real-world environments — and using AI as a force multiplier rather than a shortcut — we’d like to talk.\nATMC\nIf you're looking for comfort, keep scrolling. At Leidos, we outthink, outbuild, and outpace the status quo — because the mission demands it. We're not hiring followers. We're recruiting the ones who disrupt, provoke, and refuse to fail. Step 10 is ancient history. We're already at step 30 — and moving faster than anyone else dares.\nOriginal Posting:\nDecember 18, 2026\nFor U.S. Positions: While subject to change based on business needs, Leidos reasonably anticipates that this job requisition will remain open for at least 3 days with an anticipated close date of no earlier than 3 days after the original posting date as listed above.\nPay Range:\nPay Range $75,650.00 - $136,300.00\nThe Leidos pay range for this job level is a general guideline only and not a guarantee of compensation or salary. Additional factors considered in extending an offer include (but are not limited to) responsibilities of the job, education, experience, knowledge, skills, and abilities, as well as internal equity, alignment with market data, applicable bargaining agreement (if any), or other law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Software test automation and API testing; 8+ years and Public Trust are fine.",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}
