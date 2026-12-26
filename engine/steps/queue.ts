@@ -23,6 +23,7 @@ import { recordApplied } from "./applied.js";
 import { learnAnswers, reviewJob } from "./review.js";
 import { fixUrl, readyToSubmit } from "../slack/review.js";
 import type { JobRecord } from "../core/types.js";
+import { POOL_RULES } from "../tailor/pool.js";
 
 /** May her browser send this application without her? Nothing drafted by the model, nothing left open, resume checked. */
 export const AUTO_NOTE = "sent automatically (extension)";
@@ -76,6 +77,12 @@ export function autoOk(r: JobRecord, maxProblems: number): boolean {
   return autoBase(r, maxProblems) && !r.form!.items.some((i) => i.need) && readyToSubmit(reviewJob(r), new Map());
 }
 
+// where the cloud browser ended up is not always the posting: a sign-in page, "job not found", a job search, a
+// talent-community form. Such an address is never handed to her browser as the posting, and never sent by itself there.
+const STRAY = /\/introduceYourself\b|JobNotFound|\/(login|signin|sign-in|authenticate|authsvc|account)(\/|$|\?)|\/u\/login|\/jobs\/search\/?$|^https?:\/\/(login|signin|atoz-login|signin-us)\./i;
+export const strayUrl = (u: string | undefined): boolean => !!u && STRAY.test(u);
+const formUrl = (r: JobRecord): string => (r.form?.url && !strayUrl(r.form.url) ? r.form.url : r.job.url);
+
 export function writeQueue(cfg: Config, store: JobStore): number {
   const p = cfg.profile;
   // a trial cap: automatic sends so far count against limits.autoTotal
@@ -95,26 +102,31 @@ export function writeQueue(cfg: Config, store: JobStore): number {
       try { const m = JSON.parse(readFileSync(join(d, f), "utf8")) as { job?: string; sent?: boolean }; if (m.sent && m.job) pressed.add(m.job); } catch { /* not ours */ }
     }
   }
+  // held: nothing is offered for a send by itself, whatever switch or round asks for it
+  const held = existsSync(join(cfg.profileDir, "state", "hold.json"));
+  // a resume built under older rules (a tool or a number from the posting's title as her headline) is not sent by
+  // itself: the next run rebuilds it first
+  const stale = (r: JobRecord) => !!r.tailor && (r.tailor.mode !== "pool" || (r.tailor.rules ?? 1) < POOL_RULES);
   const jobs = store.inState("posted", "approved", "manual").sort(order).map((r) => ({
     id: r.id,
     state: r.state,
     company: r.job.company,
     title: r.job.title,
-    url: r.form?.url ?? r.job.url,
+    url: formUrl(r),
     salary: r.job.salary ?? "",
     resume: r.tailor?.pdfPath,
     cover: r.form?.coverPath,
     // the extension may send this one by itself (only when she switched that on): the form is complete without any
     // drafted text, nothing is left for her, and the resume passed its checks
     pressed: pressed.has(r.id) || undefined,
-    auto: !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
+    auto: !held && !stale(r) && !pressed.has(r.id) && autoLeft > 0 && autoOk(r, p.limits.autoMaxProblems) && autoLeft-- > 0,
     // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
-    full: !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
+    full: !held && !stale(r) && !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
     // left to her only because the cloud could not get in: her Chrome may send it when every required box is filled
-    chrome: !pressed.has(r.id) && chromeOk(r, p.limits.autoMaxProblems),
+    chrome: !held && !stale(r) && !pressed.has(r.id) && !strayUrl(r.form?.url) && chromeOk(r, p.limits.autoMaxProblems),
     // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
     manual: r.form?.manual,
-    go: fixUrl(r.form?.url ?? r.job.url, r.id),
+    go: fixUrl(formUrl(r), r.id),
     items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer, drafted: i.drafted })),
   }));
   const bank: Record<string, string> = {
@@ -137,7 +149,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     ...Object.fromEntries(Object.entries(cfg.answers.learned ?? {}).filter(([k]) => !neverLearn(k))),
   };
   const out = join(cfg.profileDir, "state", "queue.json");
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !existsSync(join(cfg.profileDir, "state", "hold.json")), resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");
+  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), autoOn: p.limits.autoSend && !held, held, resumeStem: p.pdf.fileStem, jobs, bank, ctx: { profile: { person: p.person }, answers: { ...cfg.answers, facts: undefined } } }, null, 1) + "\n");
   return jobs.length;
 }
 

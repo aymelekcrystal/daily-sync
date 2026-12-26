@@ -15,7 +15,7 @@ import type { FixedSummaries } from "../tailor/fastpath.js";
 import { parseBank, parseResume, type BankBullet, type Resume } from "../tailor/resume.js";
 import type { Learned } from "../tailor/session.js";
 import { NeedsFull, tailor } from "../tailor/tailor.js";
-import { parsePool, poolTailor, type Pool } from "../tailor/pool.js";
+import { parsePool, POOL_RULES, poolTailor, type Pool } from "../tailor/pool.js";
 
 export interface TailorAssets {
   base: Resume;
@@ -118,7 +118,7 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
         const path = pdfPathFor(cfg.profileDir, rec.id, profile.pdf.fileStem);
         mkdirSync(join(path, ".."), { recursive: true });
         writeFileSync(path, r.pdf);
-        rec.tailor = { pdfPath: path.slice(cfg.root.length + 1), fastPath: false, checksPassed: r.problems.length === 0, problems: r.problems, mode: "pool", picks: r.picks, coverage: r.coverage };
+        rec.tailor = { pdfPath: path.slice(cfg.root.length + 1), fastPath: false, checksPassed: r.problems.length === 0, problems: r.problems, mode: "pool", rules: POOL_RULES, picks: r.picks, coverage: r.coverage };
         delete rec.analysis;
         delete rec.needsFull;
         store.move(rec, "tailored", `fixed resume, ${r.modelCalls} model call${r.modelCalls === 1 ? "" : "s"}${r.coverage ? `, covers ${r.coverage.pct}%` : ""}`);
@@ -126,6 +126,15 @@ export async function tailorStep(cfg: Config, store: JobStore, llm: Llm, assets 
         log.info("tailored", { id: rec.id, mode: "pool", calls: r.modelCalls, coverage: r.coverage?.pct ?? -1, fixedSummary: r.summaryFallback });
       } catch (e) {
         if (full) slots++;
+        if (e instanceof RateLimited && wide && !slow) {
+          // the same one-time wait as below: a short burst limit is not the plan's limit (one refused call left six
+          // picked postings waiting twelve hours)
+          slow = true;
+          log.warn("model limit while writing many resumes at once: waiting, then two at a time", { id: rec.id });
+          queue.unshift(rec);
+          await new Promise((ok) => setTimeout(ok, opts.limitWaitMs ?? (process.env.VITEST ? 0 : 45_000)));
+          return;
+        }
         if (e instanceof RateLimited) {
           if (!out.stoppedByLimit) log.warn("model limit reached; remaining jobs wait for the next run", { id: rec.id });
           out.stoppedByLimit = true;

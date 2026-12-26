@@ -72,7 +72,7 @@ export interface JobRecord {
   /** Does the posting fit her background (engine/pick/fit.ts)? Automatic sending needs ok: true. */
   fit?: { ok: boolean; why: string; at: string; v?: number; thin?: boolean; unsure?: boolean };
   /** Filled by later steps. */
-  tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[]; mode?: "pool" | "rewrite"; noModel?: boolean; picks?: string[]; coverage?: { pct: number; missing: string[] } };
+  tailor?: { pdfPath: string; fastPath: boolean; checksPassed: boolean; problems: string[]; mode?: "pool" | "rewrite"; noModel?: boolean; rules?: number; picks?: string[]; coverage?: { pct: number; missing: string[] } };
   form?: {
     ats: string;
     url: string;

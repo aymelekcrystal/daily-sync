@@ -112,8 +112,9 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
     if (slack && gmail) {
       try {
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        const kinds = await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
-        if (!kinds.unsure) save(); // mail left unjudged (over the cap, no model) is read again next time
+        const again: number[] = [];
+        await mailStep(cfg, mails, slack, false, process.env.CLAUDE_CODE_OAUTH_TOKEN ? mailJudge(claude(cfg)) : undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })), again);
+        save(again); // mail left unjudged (over the cap, no model) is read again next time; everything else is done
       } catch (e) {
         log.warn("mail check failed", { error: (e as Error).message.slice(0, 120) });
       }
@@ -321,10 +322,10 @@ async function main(): Promise<void> {
         const gmail = gmailCreds();
         if (!gmail) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not set");
         const { mails, save } = await newMail(gmail, join(cfg.profileDir, "state"));
-        const kinds = await mailStep(cfg, mails, sl, false, undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })));
-        // mail this check could not place needs the model of a full run: the reading position stays, so that run
-        // sees it again (what was posted here is remembered and not posted twice)
-        if (!kinds.unsure) save();
+        const again: number[] = [];
+        await mailStep(cfg, mails, sl, false, undefined, 12, store.all().map((r) => ({ id: r.id, company: r.job.company, title: r.job.title, state: r.state })), again);
+        // mail this check could not place needs the model of a full run: it is kept for that run, the rest is done
+        save(again);
         // a send the mail just confirmed is written as an inbox file and recorded by the next inbox or full run: this
         // run has its own group and leaves the inbox alone (two runs must never handle the same send)
         await persist("mail");

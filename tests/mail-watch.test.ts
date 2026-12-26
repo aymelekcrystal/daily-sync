@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { classify } from "../engine/mail/watch.js";
 
@@ -132,7 +133,7 @@ describe("mistakes found in the 2026-12-12 backfill", () => {
     ], slack);
     expect(kinds.interview).toBe(1);
     expect(posts).toHaveLength(1);
-    expect(JSON.parse(readFileSync(join(dir, "state", "interview-senders.json"), "utf8"))).toEqual(["dana@acme.com"]);
+    expect(JSON.parse(readFileSync(join(dir, "state", "interview-senders.json"), "utf8"))).toEqual([createHash("sha256").update("dana@acme.com").digest("hex")]); // a fingerprint, never the address
   });
 });
 
@@ -179,7 +180,8 @@ describe("mail clean: wrong #interviews posts are deleted (2026-12-13)", () => {
     mkdirSync(join(dir, "state"));
     const news = { uid: 1, from: "The Batch <thebatch@deeplearning.ai>", subject: "Agents and more", date: new Date("2026-12-04T14:04:07Z"), text: "This week in AI" };
     const invite = { uid: 2, from: "Acme <acme-careers@pinpoint.email>", subject: "Interview for QA Engineer", date: new Date("2026-12-05T10:00:00Z"), text: "Are you available Tuesday for a phone screen?" };
-    const id = (m: typeof news) => `${m.date.toISOString()}|${/[\w.+-]+@[\w.-]+/.exec(m.from)![0]}|${m.subject}`;
+    const plain = (m: typeof news) => `${m.date.toISOString()}|${/[\w.+-]+@[\w.-]+/.exec(m.from)![0]}|${m.subject}`;
+    const id = (m: typeof news) => createHash("sha256").update(plain(m)).digest("hex");
     writeFileSync(join(dir, "state/interview-posted.json"), JSON.stringify([id(news), id(invite)]));
     writeFileSync(join(dir, "state/interview-senders.json"), JSON.stringify(["thebatch@deeplearning.ai"]));
     const removed: string[] = [];

@@ -64,18 +64,20 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     await page.waitForFunction(() => (document.getElementById("li2") as HTMLInputElement).value === "Ece", undefined, { timeout: 8000 });
     // she types the missing answer and presses Submit: the answer is learned (not sent: no confirmation page)
     await page.click("#why");
-    await page.keyboard.type("I like the product."); // real key presses: only those count as hers
+    const WHY = "I like the product. ".repeat(9).trim(); // a written answer of some length: kept as an example of her voice
+    await page.keyboard.type(WHY); // real key presses: only those count as hers
     await page.fill("#phone", "9195551234");
     await page.click("text=Submit application");
     await page.waitForFunction(() => (window as unknown as { __inbox: unknown[] }).__inbox.length > 0, undefined, { timeout: 20000 });
     const inbox = await page.evaluate(() => (window as unknown as { __inbox: { sent: boolean; job: string; answers: { label: string; value: string }[] }[] }).__inbox[0]!);
     expect(inbox.job).toBe("greenhouse:acme:1");
     expect(inbox.sent).toBe(false);
-    expect(inbox.answers.map((a) => a.value)).toEqual(expect.arrayContaining(["I like the product.", "9195551234"]));
+    expect(inbox.answers.map((a) => a.value)).toContain(WHY);
+    expect(inbox.answers.map((a) => a.value)).not.toContain("9195551234"); // her phone number never leaves her browser
     expect(inbox.answers.map((a) => a.value)).not.toContain("Crystal"); // ours, unchanged
     // every box as it stood at Submit is kept in this browser's own store
     const rec = await page.evaluate(() => (window as unknown as { __store: Record<string, { boxes: { l: string; v: string }[] }> }).__store["fill:greenhouse:acme:1"]);
-    expect(rec!.boxes.map((x) => x.v)).toEqual(expect.arrayContaining(["Crystal", "9195551234", "I like the product."]));
+    expect(rec!.boxes.map((x) => x.v)).toEqual(expect.arrayContaining(["Crystal", "9195551234", WHY]));
     await page.close();
   }, 40000);
 

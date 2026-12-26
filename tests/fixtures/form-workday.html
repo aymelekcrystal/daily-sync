@@ -135,7 +135,7 @@ document.addEventListener("click", (ev) => {
     if (window.__wd.account.same && window.__wd.account.terms && v("email").value) setTimeout(() => window.__signIn(), 300);
     return;
   }
-  if (t.closest("[data-automation-id=autofillWithResume]")) { t.closest("[role=dialog]").remove(); try { history.pushState(null, "", location.pathname + location.search + "/apply/autofillWithResume" + location.hash); } catch { /* file pages may not change their path */ } page = signedIn ? "resume" : "signin"; render(); return; }
+  if (t.closest("[data-automation-id=autofillWithResume]")) { t.closest("[role=dialog]").remove(); try { history.pushState(null, "", location.pathname + (location.search ? location.search + "&at=/apply/autofillWithResume" : "/apply/autofillWithResume") + location.hash); } catch { /* file pages may not change their path */ } page = signedIn ? "resume" : "signin"; render(); return; }
   const lb = t.closest("button[aria-haspopup=listbox]");
   if (lb) {
     document.querySelectorAll("ul.pop").forEach((x) => x.remove());

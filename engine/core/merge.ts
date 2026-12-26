@@ -32,6 +32,31 @@ function mergeJob(up: Rec, ours: Rec): Rec {
   return out;
 }
 
+/**
+ * What the side that lost a merge alone knew and must not be lost with it: her own answers, a written draft, and
+ * her approval (her Gönder met a run that had only added a note: the record went back to "waiting").
+ */
+function carry(win: Rec, lose: Rec): Rec {
+  const out: Rec = { ...win };
+  const wi = win.form?.items, li = lose.form?.items;
+  if (wi && li && wi.length === li.length) {
+    out.form = { ...win.form, items: wi.map((it, i) => {
+      const l = li[i]!;
+      if (l.n !== it.n || l.label !== it.label) return it;
+      if (l.byHer && !it.byHer) return l;
+      if (l.answer !== undefined && it.answer === undefined) return l;
+      return it;
+    }) };
+  }
+  if (lose.state === "approved" && win.state === "posted") {
+    const h = (lose.history as { state?: string; at?: string }[] | undefined) ?? [];
+    const at = [...h].reverse().find((x) => x.state === "approved")?.at ?? new Date().toISOString();
+    out.state = "approved";
+    out.history = [...((win.history as unknown[] | undefined) ?? []), { state: "approved", at, note: "her approval, kept across two runs that wrote at once" }];
+  }
+  return out;
+}
+
 export function mergeState(path: string, upstream: string, ours: string): string {
   if (/\/queue\.json$/.test(path)) return ours;
   if (/\/answers\.ya?ml$/.test(path)) {
@@ -63,8 +88,8 @@ export function mergeState(path: string, upstream: string, ours: string): string
     // nor "maybe sent", "being sent" or her own skip: the side further along wins before history length counts
     const rank = (v: unknown) => ["unsure", "submitting"].indexOf(st(v) ?? "") >= 0 ? 2 : st(v) === "skipped" ? 1 : 0;
     if (rank(a) !== rank(b)) return rank(a) > rank(b) ? out(a) : ours;
-    if (hist(a) !== hist(b)) return hist(a) > hist(b) ? out(a) : ours;
-    return out(mergeJob(a as Rec, b as Rec));
+    if (hist(a) !== hist(b)) return out(hist(a) > hist(b) ? carry(a as Rec, b as Rec) : carry(b as Rec, a as Rec));
+    return out(carry(mergeJob(a as Rec, b as Rec), a as Rec));
   }
   return ours;
 }

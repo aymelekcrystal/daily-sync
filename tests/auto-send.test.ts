@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { JobStore } from "../engine/core/store.js";
 import { AUTO_NOTE, autoOk, chromeOk, writeQueue } from "../engine/steps/queue.js";
 import { loadConfig } from "../engine/core/config.js";
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { root } from "./helpers.js";
 
 const job = { id: "greenhouse:acme:1", ats: "greenhouse", board: "acme", title: "QA Engineer", company: "Acme", location: "Remote", url: "https://boards.greenhouse.io/acme/jobs/1", posted: "2026-12-08T00:00:00Z", first_seen: "", salary: "", kind: "ok", why: "", ai: false, via: "direct", direct_link: false, stale: false };
@@ -15,7 +15,7 @@ function rec(problems: string[], items: object[], extra: object = {}) {
   const store = new JobStore(join(mkdtempSync(join(tmpdir(), "aa-")), "state"));
   const r = store.create(job, "jd");
   r.state = "posted";
-  r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: !problems.length, problems };
+  r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: !problems.length, problems, mode: "pool", rules: 2 };
   r.form = { ats: "greenhouse", url: job.url, fieldsHash: "", questions: [], items: items as never, ...extra };
   r.fit = { ok: true, why: "software QA", at: "2026-12-14T00:00:00Z" };
   return r;
@@ -97,7 +97,7 @@ describe("automatic sending: switch and trial cap in queue.json", () => {
     for (let i = 0; i < 5; i++) {
       const r = store.create({ ...job, id: `greenhouse:acme:${i}`, url: `${job.url}${i}` }, "jd");
       for (const st of ["tailored", "prepared", "posted"] as const) store.move(r, st);
-      r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: true, problems: [] };
+      r.tailor = { pdfPath: "x.pdf", fastPath: false, checksPassed: true, problems: [], mode: "pool", rules: 2 };
       r.form = { ats: "greenhouse", url: `${job.url}${i}`, fieldsHash: "", questions: [], items: [item({})] as never };
       r.fit = { ok: true, why: "software QA", at: "" };
       store.save(r);
@@ -112,6 +112,14 @@ describe("automatic sending: switch and trial cap in queue.json", () => {
     store.save(first);
     writeQueue(cfg, store);
     expect(read().jobs.filter((j: { auto: boolean }) => j.auto)).toHaveLength(2);
+    // held: no job is offered for a send by itself, whatever switch or round asks (review 8)
+    expect(read().jobs.some((j: { full: boolean }) => j.full)).toBe(true);
+    mkdirSync(join(tmp, "profile/state"), { recursive: true });
+    writeFileSync(join(tmp, "profile/state/hold.json"), JSON.stringify({ hold: true }));
+    writeQueue(cfg, store);
+    expect(read().held).toBe(true);
+    expect(read().autoOn).toBe(false);
+    expect(read().jobs.filter((j: { auto: boolean; full: boolean; chrome: boolean }) => j.auto || j.full || j.chrome)).toHaveLength(0);
   });
 });
 

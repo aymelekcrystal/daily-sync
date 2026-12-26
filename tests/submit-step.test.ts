@@ -38,6 +38,13 @@ function setup(hash: string) {
 }
 
 run("submit step", () => {
+  it("sends nothing while the hold file is there", async () => {
+    const { cfg, store, tmp } = setup(fieldsHash(QS));
+    writeFileSync(join(tmp, "profile/state/hold.json"), JSON.stringify({ hold: true }));
+    const r = await submitStep(cfg, store, { persist: async () => { throw new Error("must not be called"); } });
+    expect(r).toEqual({ submitted: 0, unsure: 0 });
+    expect(store.all()[0]!.state).toBe("approved");
+  });
   it("pushes 'submitting' before clicking, confirms, writes the ledger", async () => {
     const { cfg, store, tmp } = setup(fieldsHash(QS));
     const order: string[] = [];

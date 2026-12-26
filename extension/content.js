@@ -10,7 +10,7 @@
   const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
   const SUBMIT_RE = /^\s*(submit( (my|your|the))?( job)?( application)?|apply( now)?|send( (my|your))?( application)?|complete application|finish)\s*$/i;
   // what a page says after a real send ("thank you for your interest" is left out: job postings say it too)
-  const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied)|application[^.!?]{0,60}successfully sent|successfully sent your application|your application (is|has been) (on its way|sent)/i;
+  const CONFIRM_RE = /thank(s| you) for (applying|your (application|submission)|submitting)|application (has been |was |is )?(received|submitted|complete)|we('ve| have) received your (application|submission)|successfully (submitted|applied)(?! (filters?|changes|settings|coupon|code))|application[^.!?]{0,60}successfully sent|successfully sent your application|your application (is|has been) (on its way|sent)/i;
   // the confirmation phrases a text holds; a page confirms a send only with one it did not show before the press (a
   // posting can say "once your application is received", and the real thank-you page then says something else)
   const phrases = (t) => [...new Set((String(t || "").match(new RegExp(CONFIRM_RE.source, "gi")) || []).map((x) => x.toLowerCase().replace(/\s+/g, " ")))];
@@ -19,8 +19,12 @@
   const confirms = (text, before) => {
     const had = new Set(before || []);
     const sentences = String(text || "").split(/(?<=[.!?])\s+|\n+/);
-    const fresh = sentences.filter((x) => phrases(x).some((y) => !had.has(y)));
-    if (!fresh.length) return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text);
+    // "Thank you for applying. Unfortunately something went wrong ...", "Thanks for applying! One more step: verify
+    // your email to complete your application": the sentence itself or the one after it says it did not go
+    const BAD = /\b(errors?|went wrong|could not|couldn['’]t|unable to|unsuccessful(ly)?|incomplete|except for|one more step|verify your|confirm your e-?mail|try again|not (yet )?(complete|finished|submitted)|required fields?|is missing|are missing|unfortunately|draft|not quite|has not been|have not been|was blocked|were blocked|only when|now complete|attempt|security code)\b/i;
+    const fresh = sentences.filter((x, i) => phrases(x).some((y) => !had.has(y)) && !BAD.test(x) && !BAD.test(sentences[i + 1] || ""));
+    if (!sentences.some((x) => phrases(x).some((y) => !had.has(y)))) return phrases(text).some((x) => !had.has(x)) && !REFUSED_RE.test(text) && !BAD.test(text);
+    if (!fresh.length) return false;
     if (/couldn['’]t process your request/i.test(text)) return false;
     return fresh.some((x) => !REFUSED_RE.test(x) && !/\b(are you sure|once (your|the) application|before (you|your)|after (you|your)|until|will not|won['’]t|cannot|can['’]t|will be|if you|when you|to make sure|make sure|so that|in order to|to ensure)\b/i.test(x))
       // a question box over the form ("Are you sure you want to submit?" with Cancel / Yes) is not the thank-you page
@@ -108,7 +112,7 @@
     const fit = data.jobs.filter((j) => {
       const p = path(j), t = jobToken(j.url);
       if (!p) return false;
-      if (p === here || here.startsWith(p + "/")) return !t || hasToken(t);
+      if (p === here || here.startsWith(p + "/")) return t ? hasToken(t) : queryFits(j.url);
       return p.startsWith(here + "/") && !!t && hasToken(t); // the posting's page above its form
     });
     fit.sort((a, b) => (path(b) === here) - (path(a) === here) || path(b).length - path(a).length);
@@ -120,17 +124,43 @@
   // it proves nothing about where the link really led
   const safeHref = () => { const a = location.host + location.pathname + location.search; try { return decodeURIComponent(a).toLowerCase(); } catch { return a.toLowerCase(); } };
   // the posting's number or code as a whole part of the address: /jobs/1234 is not /jobs/12345
-  const hasToken = (t) => !!t && new RegExp("(^|[^a-z0-9])" + String(t).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(safeHref());
+  // ... in the path, or as the value of an id key of the query: "?ref=<the code>" on another company's page is no proof
+  const ID_KEY = /^(gh_jid|jid|job|jobid|job_id|id|token|req|reqid|req_id|pid|career_job_req_id|jobreqid|jobseqno|opportunityid|requisitionid|postingid|posting_id|vacancyid|positionid|position_id|jobcode|job_code|oid|rid)$/i;
+  const hasToken = (t) => {
+    if (!t) return false;
+    const re = new RegExp("(^|[^a-z0-9])" + String(t).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)");
+    let p = location.host + location.pathname; try { p = decodeURIComponent(p); } catch { /* as it is */ }
+    if (re.test(p.toLowerCase())) return true;
+    try { for (const [k, v] of new URLSearchParams(location.search)) if (ID_KEY.test(k) && re.test(String(v).toLowerCase())) return true; } catch { /* no query */ }
+    return false;
+  };
+  // a posting whose address has no code of its own but a query ("?opportunity=abc"): every part of that query, apart
+  // from tracking parts, must be in this address too
+  const queryFits = (url) => {
+    try {
+      const want = [...new URL(url).searchParams].filter(([k]) => !/^(utm_|src$|source$|ref$|referrer$|lang$|locale$|gh_src$|codes$)/i.test(k));
+      const have = new URLSearchParams(location.search);
+      return want.every(([k, v]) => have.getAll(k).includes(v));
+    } catch { return true; }
+  };
   // the part of a posting's address that is its own: an id in the query, else the last path part with a number in it
   function jobToken(url) {
     try {
       const u = new URL(url);
-      for (const [k, v] of u.searchParams) if (/^(gh_jid|jid|job|jobid|job_id|id|token|req|reqid|req_id|pid|career_job_req_id|jobreqid)$/i.test(k) && /^[\w-]{3,}$/.test(v)) return v.toLowerCase();
+      for (const [k, v] of u.searchParams) if (ID_KEY.test(k) && /^[\w-]{3,}$/.test(v)) return v.toLowerCase();
       const segs = u.pathname.split("/").filter(Boolean).filter((x) => !/^(apply|application|applications|new|form|thanks)$/i.test(x));
       const last = (segs[segs.length - 1] || "").toLowerCase();
-      return last.length >= 4 && /\d/.test(last) ? decodeURIComponent(last) : "";
+      if (last.length >= 4 && /\d/.test(last)) return decodeURIComponent(last);
+      // a step of the posting (Oracle ".../job/92860/apply/email", iCIMS "/jobs/1808/<title>/job"): the number after /job(s)/
+      const all = u.pathname.split("/").filter(Boolean);
+      // (also applytojob "/apply/6ORBbIJZ59/<title>", BambooHR "/careers/293", "/details/200694940/<title>", "/job/R-10407617/<title>")
+      const code = (x) => /^[\w-]*\d[\w-]*$/.test(x) && (/^\d{2,}$/.test(x) || x.length >= 6);
+      const at = all.findIndex((x, i) => /^(jobs?|requisitions?|postings?|positions?|vacanc(y|ies)|careers?|details|apply|o)$/i.test(x) && code(all[i + 1] || ""));
+      return at >= 0 ? decodeURIComponent(all[at + 1]).toLowerCase() : "";
     } catch { return ""; }
   }
+  // the posting itself, whatever id the records gave it: its site and its own code
+  const postingKey = (j) => { try { const t = jobToken(j.url); return t ? new URL(j.url).hostname.toLowerCase() + "|" + t : ""; } catch { return ""; } };
   // Is this page still that posting? A link that lands on the company's job list, another posting or another site
   // (closed postings do that) must not get this posting's answers, and never its Submit.
   function onPosting() {
@@ -157,6 +187,7 @@
       // /Recruiting/Jobs/Apply/111 and /222 share every other part)
       const t = jobToken(url);
       if (t) return hasToken(t);
+      if (!queryFits(url)) return false;
       const seg = u.pathname.replace(/\/(application|apply)\/?$/, "").split("/").filter(Boolean);
       const here = location.pathname.split("/").filter(Boolean);
       if (seg.length && seg.every((s, i) => here[i] === s)) return true;
@@ -168,7 +199,9 @@
 
   // order: this job's prepared answer, then the engine's rules (her fixed answers win over anything learned),
   // then saved answers. A rule that says "leave it" (optional link, automation question) stops here.
-  function noteFilled(f) { state.filled[key(f.label)] = valueOf(f); state.put = state.put || {}; state.put[f.key] = 1; }
+  // (a box that was left as the site had it, a pre-set country or a remembered town, is not "put by this code": the
+  // last look then leaves that one application to her instead of calling it this code's mistake and halting all)
+  function noteFilled(f) { state.filled[key(f.label)] = valueOf(f); if (state.kept && state.kept[f.key]) return; state.put = state.put || {}; state.put[f.key] = 1; }
   // A box under a heading about somebody or something else (a reference, an emergency contact, a row of a work or
   // school history) is never hers to answer from her own details: "First Name" there is the reference's name.
   const OTHERS = /\b(references?|referees?|emergency contact|next of kin|work experience|employment history|work history|professional experience|previous employ\w*|past employ\w*|education(al)?( history| background)?|my experience|certifications?|languages?)\b/i;
@@ -311,6 +344,23 @@
     const one = (list) => (list.length === 1 ? list[0] : undefined);
     const exact = options.find((o) => norm(o.t) === w);
     if (exact) return exact;
+    // a bare number against ranges ("5" with "3-5 years" and "5-7 years"): the one option that holds it, or none
+    if (/^\d+$/.test(w)) {
+      const n = Number(w);
+      const holds = (t) => {
+        const r = /(\d+)\s*(?:-|–|—|to)\s*(\d+)/.exec(t);
+        if (r) return n >= Number(r[1]) && n <= Number(r[2]);
+        const lo = /(?:less than|under|fewer than|below)\s*(\d+)/.exec(t);
+        if (lo) return n < Number(lo[1]);
+        const hi = /(?:more than|over|above)\s*(\d+)/.exec(t);
+        if (hi) return n > Number(hi[1]);
+        const up = /(\d+)\s*\+|(?:at least|minimum(?: of)?)\s*(\d+)|(\d+)\s*(?:or more|and above|and up)/.exec(t);
+        if (up) return n >= Number(up[1] || up[2] || up[3]);
+        const s = /^\D{0,3}(\d+)\b/.exec(t);
+        return !!s && Number(s[1]) === n;
+      };
+      return one(options.filter((o) => holds(norm(o.t))));
+    }
     const yn = /^(yes|no)\b/.exec(w);
     if (yn) return one(options.filter((o) => new RegExp("^" + yn[1] + "\\b").test(norm(o.t))));
     if (/^(united states( of america)?|u\.?s\.?a?\.?)$/.test(w)) {
@@ -452,10 +502,14 @@
   const stepMark = () => (document.querySelector(WD("progressBarActiveStep"))?.innerText || "") + "|" + location.pathname;
   // her name was asked on an earlier page of this application (also before a page load: sign-in, next step)
   // pages that collect a profile but are no application for this posting
-  const NOT_APP_RE = /talent (community|network)|join our (talent|network)|job alerts?|newsletter|this (job|position|posting) (is|has been) (closed|filled|no longer)|(job|position|posting|role|opening)( you are looking for)? (has been|was|is) (closed|filled|removed)|no longer (accepting|available|open)/i;
+  const NOT_APP_RE = /talent (community|network|pool)|join our (talent|network)|job alerts?|newsletter|introduce yourself|general application|future (openings|opportunities|positions)|keep (your resume|you|me) on file|stay in touch|this (job|position|posting) (is|has been) (closed|filled|no longer)|(job|position|posting|role|opening)( you are looking for)? (has been|was|is) (closed|filled|removed)|no longer (accepting|available|open)/i;
   // only what the page says it is (title and headings): footers and side boxes ("Create a Job Alert") do not count
   // (and its notices: "Sorry, the position you are looking for has been filled" in an alert box above a general form)
-  const pageIs = () => [document.title, ...[...document.querySelectorAll("h1, h2, [role=heading][aria-level='1'], [role=heading][aria-level='2'], [role=alert], [role=status], [class*='alert' i], [class*='notice' i], [class*='banner' i], [class*='message' i]")].filter((h) => visible(h) && !(state.panel && state.panel.host.contains(h)) && !h.querySelector("input, select, textarea") && (h.innerText || "").length < 300).map((h) => h.innerText)].join(" | ");
+  const pageSays = () => [document.title, ...[...document.querySelectorAll("h1, h2, [role=heading][aria-level='1'], [role=heading][aria-level='2'], [role=alert], [role=status], [class*='alert' i], [class*='notice' i], [class*='banner' i], [class*='message' i]")].filter((h) => visible(h) && !(state.panel && state.panel.host.contains(h)) && !h.querySelector("input, select, textarea") && (h.innerText || "").length < 300).map((h) => h.innerText)].join(" | ");
+  // a posting that closed and now shows a general form at its own address says so in plain text near the form, not
+  // always in a heading; and Workday's /introduceYourself is its talent-community form, whatever the page is called
+  const CLOSED_RE = /\b(position|job|role|posting|vacancy|opening|requisition)\b[^.!?\n]{0,50}\b(has been filled|is filled|was filled|is no longer (available|open|active|accepting)|no longer accepting applications|has (been )?closed|is closed|has expired|is expired|has been removed)\b|no longer accepting applications|applications? (are|is) (now )?closed/i;
+  const pageIs = () => pageSays() + (/\/introduceYourself\b/i.test(location.pathname) ? " | introduce yourself" : "") + (CLOSED_RE.test(String((document.body && document.body.innerText) || "").slice(0, 6000)) ? " | this posting is closed" : "");
   // the last page of a form with several pages: a button that says Submit (not any submit-type button), page settled
   const finalPage = () => { const b = submitButton(); return !!b && SUBMIT_RE.test((b.innerText || b.value || b.getAttribute("aria-label") || "").trim()); };
   // compared with the page this code filled last (stepAt is set after every fill), never with an older one
@@ -759,7 +813,10 @@
       return any;
     }
     if (!e) return false;
-    if (f.combobox) return fillCombo(e, String(v), f.label);
+    if (f.combobox) {
+      if (!e.matches(WD_PROMPT) && plainList(e) && plainValue(e) && !(state.put && state.put[f.key])) (state.kept = state.kept || {})[f.key] = 1;
+      return fillCombo(e, String(v), f.label);
+    }
     if (e.tagName === "SELECT") {
       const o = pick([...e.options].map((o) => ({ o, t: o.text })), String(v));
       // no option fits her answer: whatever the list shows by itself is not her answer (a list without an empty
@@ -776,7 +833,10 @@
       const flat = (t) => norm(String(t)).replace(/[^a-z0-9]+/g, "");
       const h = flat(e.value), w = flat(v);
       const piece = !!w && h !== w && h.length < w.length && w.includes(h) && !(h.length >= 20 && w.startsWith(h));
-      if (!piece || touched(f) || key(f.label) in state.filled) return true;
+      if (!piece || touched(f) || key(f.label) in state.filled) {
+        if (h !== w && !(state.put && state.put[f.key])) (state.kept = state.kept || {})[f.key] = 1;
+        return true;
+      }
     }
     let text = String(v);
     // a box that wants a date ("MM/DD/YYYY") gets a date in that shape or nothing; a number box gets the number
@@ -895,9 +955,15 @@
     if (window.top === window && state.job && onPosting()) { state.formAt = hasForm ? "t" : "f"; send({ type: "tabjob", id: state.job.id + "\n" + (state.autoSend || (state.sendAsked && !hasForm) ? "1" : "") + "\n" + state.formAt }); }
     // a frame is the application only when it asks for the resume or is an application site's own page: a help
     // widget or a newsletter box of another site gets nothing of hers
-    if (window.top !== window && !fields.some((f) => /resume|\bcv\b|curriculum/i.test(noAcc(f.label))) && !ATS_HOST.test(location.hostname)) {
-      state.job = null; state.autoSend = false;
-      return;
+    // (a resume box alone is no proof: a "Stay in touch" widget of some other site has one too. The frame must be an
+    // application system's page, or a page of the posting's own site that asks for the resume, and must not call
+    // itself a talent community or a closed posting.)
+    if (window.top !== window && state.job) {
+      const reg2 = (h) => String(h || "").toLowerCase().split(".").slice(-2).join(".");
+      let home2 = ""; try { home2 = new URL(state.job.url).hostname; } catch { /* no address */ }
+      const asksResume = fields.some((f) => /resume|\bcv\b|curriculum/i.test(noAcc(f.label)));
+      const own = ATS_HOST.test(location.hostname) || (asksResume && !!home2 && reg2(home2) === reg2(location.hostname));
+      if (!own || NOT_APP_RE.test(pageIs())) { state.job = null; state.autoSend = false; return; }
     }
     if (window.top !== window && state.autoSend && !hasForm) state.autoSend = false;
     // the same for a top page that only frames the application (its own search or contact form is not it)
@@ -1191,6 +1257,17 @@
           const w = x.parentElement;
           return !!w && !w.querySelector("[data-aa-key]") && /dropdown|select|listbox|menu|picker/i.test(typeof w.className === "string" ? w.className : "") && visible(w);
         }
+        // a drawn toggle that keeps a default in a hidden box ("needs_sponsorship" = "Yes" under a pill switch), or a
+        // pair of pressed-state buttons with one pressed: an answer the page chose, in a question the reader never saw
+        if (x.tagName === "INPUT" && x.type === "hidden" && /^(yes|no|true|false|on|off|y|n)$/i.test((x.value || "").trim()) && !/csrf|token|captcha|utm|source|referr|honeypot|^_|consent|js|enabled|mobile|iframe|embed/i.test(x.name || x.id || "")) {
+          const w = x.parentElement;
+          return !!w && w.tagName !== "FORM" && w !== document.body && !w.querySelector("[data-aa-key]") && visible(w)
+            && (/toggle|switch|pill|segment|choice|yes-?no|btn-group|button-group/i.test(typeof w.className === "string" ? w.className : "") || !!w.querySelector('button, [role="button"], [role="switch"], [role="radio"]'));
+        }
+        if (x.getAttribute("aria-pressed") === "true" && visible(x) && !x.closest("[data-aa-key]") && (x.innerText || "").trim().length < 30) {
+          const g = x.parentElement;
+          return !!g && !g.querySelector("[data-aa-key]") && g.querySelectorAll("[aria-pressed]").length >= 2 && !x.closest("header, footer, nav, [role=toolbar], [role=banner]");
+        }
         if (/btn-group|button-group|toggle-group|segmented|choice-group/i.test(typeof x.className === "string" ? x.className : "") || x.getAttribute("role") === "group") {
           const bs = [...x.querySelectorAll('button[type="button"], button:not([type]), [role="button"]')].filter(visible);
           return bs.length >= 2 && bs.length <= 6 && !x.querySelector("[data-aa-key], input, select, textarea") && bs.every((b) => (b.innerText || "").trim().length < 30) && bs.some((b) => /^(yes|no|true|false)$/i.test((b.innerText || "").trim()));
@@ -1275,7 +1352,9 @@
     const off = (b) => b.disabled || b.getAttribute("aria-disabled") === "true";
     for (let i = 0; i < 10 && off(btn); i++) await sleep(1000);
     if (off(btn)) { panel("The Submit button is switched off by the site. I did not press it: check the form."); autoDone(false, "Submit is disabled on the page"); return; }
-    const c = await send({ type: "claim", id: state.job.id, auto: isAuto() });
+    // the look of twelve seconds ago is not enough: a check that appeared since stops the press
+    if (robotCheck()) { panel("The site shows a robot check. I did not press Submit."); autoDone(false, "robot check on the page"); return; }
+    const c = await send({ type: "claim", id: state.job.id, auto: isAuto(), pk: postingKey(state.job) });
     let granted = c.ok && c.data ? !!c.data.granted : false;
     if (!c.ok && c.error === "unknown") {
       const now = await send({ type: "store:get", key: flag });
@@ -1285,7 +1364,8 @@
     if (!granted) {
       // two pages of one posting both got as far as the press: the second one is refused here, and that it happened
       // at all is a fault to look at before anything else is sent
-      if (isAuto()) await stopAll("a second page tried to press Submit for " + state.job.id);
+      // (not a fault of that kind: a tab the clean-up had already given up, or the same posting stored under a second id)
+      if (isAuto() && !(c.ok && c.data && (c.data.gone || c.data.twin))) await stopAll("a second page tried to press Submit for " + state.job.id);
       panel("Submit was already pressed for this job in another page. I did not press it again."); autoDone(false, "Submit was already pressed once for this job"); return;
     }
     panel("Everything is filled. <b>Sending...</b>");
@@ -1376,6 +1456,7 @@
       if (t) return;
       t = setTimeout(async () => {
         t = null;
+        if (!state.job) return;          // judged "another posting now": nothing more is filled on this page
         // a page she went back to (Back on Workday): left alone, no refill, no box filled, no step pressed by itself
         if (state.job && (isWorkday() || state.steps) && wentBack()) { state.noStep = true; state.stepAt = stepMark(); state.fields = []; return; }
         // a new page of a form with several pages (she pressed Next herself): fill it whole; never after Submit
@@ -1496,7 +1577,11 @@
       if (!learnable(f, v)) continue;
       out.push({ label: f.label, key: k, value: v });
     }
-    return markDrafted(dedupe(out));
+    // what the helper would throw away on arrival never leaves her browser: a private topic (health, record, pay,
+    // age, origin ...) in any form, and a short answer of a kind that is never kept for later forms
+    const unsafe = (l) => { try { return !!self.__dsPrivate && self.__dsPrivate(l); } catch { return true; } };
+    const never = (l) => { try { return !!self.__dsNeverLearn && self.__dsNeverLearn(l); } catch { return true; } };
+    return markDrafted(dedupe(out)).filter((a) => !unsafe(a.label) && (a.drafted || a.value.trim().length > 150 || !never(a.label)));
   }
 
   async function saveTyped() {
@@ -1536,7 +1621,7 @@
         // the form's own Submit only: an "Apply" button in the page header that scrolls to the form is not a send
         const real = state.ownPress || (b === submitButton() && !(b.disabled || b.getAttribute("aria-disabled") === "true") && !pwNear(b) && onPosting());
         if (!real) return;
-        try { if (ev.isTrusted && state.job && state.fields.length >= 2 && !self.__dsRead().some((f) => f.required && isEmpty(f))) send({ type: "claim", id: state.job.id, own: true }); } catch { /* never in the way */ }
+        try { if (ev.isTrusted && state.job && state.fields.length >= 2 && !self.__dsRead().some((f) => f.required && isEmpty(f))) send({ type: "claim", id: state.job.id, own: true, pk: postingKey(state.job) }); } catch { /* never in the way */ }
         markPending();
         onSubmit();
       }
@@ -1566,6 +1651,14 @@
     const other = [...document.querySelectorAll("iframe")].some((f) => shown(f) && !KNOWN.test(f.src || "") && /captcha|arkoselabs|funcaptcha|geetest|datadome|perimeterx|px-captcha|challenge|human/i.test(`${f.src || ""} ${f.title || ""} ${f.id || ""} ${typeof f.className === "string" ? f.className : ""}`));
     const words = [...document.querySelectorAll("[class*='captcha' i], [id*='captcha' i], [class*='challenge' i]")].some((x) => visible(x) && !x.querySelector("iframe") && x.getBoundingClientRect().height > 30 && /verify (that )?you are (a )?human|not a robot|press and hold|slide to|select all (images|squares)/i.test(x.innerText || ""));
     if (typed || pic || other || words) return true;
+    // a widget whose own answer field is still empty, wherever its frame is drawn (Turnstile keeps it in a closed
+    // shadow root; Friendly Captcha has no frame at all and says ".UNSTARTED" until it was run)
+    const big = (x) => { const r = x.getBoundingClientRect(); return r.width > 60 && r.height > 30 && getComputedStyle(x).visibility !== "hidden"; };
+    const unsolved = (box, field, open) => [...document.querySelectorAll(box)].some((w) => big(w) && (() => { const a = (w.closest("form") || document).querySelector(field); const v = a ? (a.value || "").trim() : ""; return !v || open.test(v); })());
+    if (unsolved(".cf-turnstile, [data-sitekey][class*='turnstile' i]", 'input[name="cf-turnstile-response"]', /^$/)
+      || unsolved(".frc-captcha", 'input[name="frc-captcha-solution"], input[name="frc-captcha-response"]', /^\./)
+      || unsolved(".g-recaptcha:not([data-size='invisible'])", 'textarea[name="g-recaptcha-response"]', /^$/)
+      || unsolved(".h-captcha:not([data-size='invisible'])", 'textarea[name="h-captcha-response"]', /^$/)) return true;
     return [...document.querySelectorAll("iframe")].some((f) => {
       const src = f.src || "";
       if (!shown(f) || /invisible/.test(src)) return false;

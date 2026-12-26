@@ -42,7 +42,10 @@ export function readInPage(): PageField[] {
     let a = el.parentElement;
     for (let i = 0; a && a !== document.body && i < 6; i++, a = a.parentElement) {
       const as = getComputedStyle(a);
-      if (parseFloat(as.opacity) === 0 && as.transitionDuration === "0s" && as.animationName === "none") return false;
+      // (a wrapper that fades in is at 0 only for a moment and is read again; one that stays at 0 is a trap)
+      if (parseFloat(as.opacity) === 0) return false;
+      // clipped away: a "visually hidden" wrapper of one pixel, or one of no height that cuts off what is in it
+      if (as.overflow !== "visible" || as.clipPath !== "none" || (as.clip && as.clip !== "auto")) { const ar = a.getBoundingClientRect(); if (ar.width <= 1 || ar.height <= 1) return false; }
       if ((as.position === "absolute" || as.position === "fixed") && as.overflow !== "visible") { const ar = a.getBoundingClientRect(); if (ar.width === 0 && ar.height === 0) return false; }
       if ((as.position === "absolute" || as.position === "fixed") && parseFloat(as.width) === 0 && parseFloat(as.height) === 0) return false;
     }
@@ -377,9 +380,23 @@ export function readInPage(): PageField[] {
       }
       return "";
     };
+    // "Yes ( ) No ( )": the words stand before each button. Then the last button has nothing after it and the first
+    // has a word before it; reading "after" would name every button by its neighbour's word.
+    const before = (x: HTMLInputElement): string => {
+      for (let n = x.previousSibling; n; n = n.previousSibling) {
+        if (n.nodeType === 3) { const v = clean(n.textContent); if (v) return v; continue; }
+        if (n.nodeType !== 1) continue;
+        const e = n as HTMLElement;
+        if (e.tagName === "BR") continue;
+        if (e.matches("input,select,textarea") || e.querySelector("input,select,textarea")) return "";
+        return clean(e.textContent);
+      }
+      return "";
+    };
     const names = g.map((x) => strip(labelOf(x)));
     const same = new Set(names).size < g.length || names.some((n) => !!n && n === strip(label));
-    g.forEach((x, i) => { optionKeys[(same ? after(x) || x.value : names[i] || x.value) || `option ${i + 1}`] = tag(x); });
+    const lead = same && g.length > 1 && !after(g[g.length - 1]!) && !!before(g[0]!);
+    g.forEach((x, i) => { optionKeys[(same ? (lead ? before(x) : after(x)) || x.value : names[i] || x.value) || `option ${i + 1}`] = tag(x); });
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });
   }
   // a country-code picker in front of the phone box, labelled only "Search" / "Select" (Rippling)
@@ -423,7 +440,19 @@ export async function readFields(page: Page): Promise<PageField[]> {
 /** Options of custom dropdowns: ARIA role, or react-select's class/id names (Greenhouse, Ashby). */
 export const OPTION = '[role="option"], [class*="select__option"], [id*="-option-"]';
 
+/** Options that this box opened: not those of another list that stayed open (they were read, and clicked, as this question's). */
+export const FRESH = OPTION.split(", ").map((x) => x + ":not([data-aa-stale])").join(", ");
+
+/** Note whose list the options now on show are (the box that opened them). */
+const ownOptions = (page: Page, key: string): Promise<void> =>
+  page.evaluate(`(() => { for (const e of document.querySelectorAll(${JSON.stringify(FRESH)})) { const r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && !e.hasAttribute("data-aa-of")) e.setAttribute("data-aa-of", ${JSON.stringify(key)}); } })()`).then(() => {}, () => {});
+
 async function openCombo(page: Page, key: string): Promise<void> {
+  // whatever option is on show before this box is opened belongs to another list (unless this box opened it
+  // before: a list that never closes is still this box's own)
+  await page.evaluate(`(() => { const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    for (const e of document.querySelectorAll("[data-aa-stale]")) e.removeAttribute("data-aa-stale");
+    for (const e of document.querySelectorAll(${JSON.stringify(OPTION)})) if (vis(e) && e.getAttribute("data-aa-of") !== ${JSON.stringify(key)}) e.setAttribute("data-aa-stale", "1"); })()`).catch(() => {});
   const el = page.locator(`[data-aa-key="${key}"]`);
   // react-select inputs are tiny or covered: click the control around them, else focus and use the keyboard
   const control = el.locator('xpath=ancestor::*[contains(@class,"control")][1]');
@@ -433,16 +462,28 @@ async function openCombo(page: Page, key: string): Promise<void> {
   await page.keyboard.press("ArrowDown").catch(() => {});
 }
 
+/** Close the list this box opened: Escape, and where the site ignores Escape, the control once more, then a click beside it. */
+async function closeCombo(page: Page, key: string): Promise<void> {
+  await page.keyboard.press("Escape").catch(() => {});
+  const open = async () => (await page.locator(FRESH).filter({ visible: true }).count().catch(() => 0)) > 0;
+  if (!(await open())) return;
+  const el = page.locator(`[data-aa-key="${key}"]`);
+  const control = el.locator('xpath=ancestor::*[contains(@class,"control")][1]');
+  await ((await control.count()) ? control.first() : el).click({ timeout: 1500 }).catch(() => {});
+  if (await open()) await page.mouse.click(2, 2).catch(() => {});
+}
+
 async function comboOptions(page: Page, key: string): Promise<string[]> {
   try {
     await openCombo(page, key);
-    const opts = page.locator(OPTION).filter({ visible: true });
+    const opts = page.locator(FRESH).filter({ visible: true });
     await opts.first().waitFor({ timeout: 2500 });
+    await ownOptions(page, key);
     const texts = [...new Set((await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean))];
-    await page.keyboard.press("Escape");
+    await closeCombo(page, key);
     return texts.length > 300 ? [] : texts; // huge lists (countries, cities) are searched by typing instead
   } catch {
-    await page.keyboard.press("Escape").catch(() => {});
+    await closeCombo(page, key).catch(() => {});
     return [];
   }
 }
@@ -487,14 +528,15 @@ export async function fillField(page: Page, v: FillValue): Promise<string | null
       const city = !exact && want.includes(",") ? want.split(",")[0]!.trim() : want;
       await openCombo(page, f.key);
       await page.keyboard.type(city, { delay: 30 });
-      const opts = page.locator(OPTION).filter({ visible: true });
+      const opts = page.locator(FRESH).filter({ visible: true });
       await opts.first().waitFor({ timeout: 6000 }); // location boxes search as you type
+      await ownOptions(page, f.key);
       const texts = (await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
       let i = texts.findIndex((t) => t === want);
       if (i < 0 && city !== want) i = texts.findIndex((t) => t.startsWith(city) && placeMatches(t, want));
       if (i < 0 && city === want) i = texts.findIndex((t) => t.toLowerCase().startsWith(want.toLowerCase()));
       if (i < 0) {
-        await page.keyboard.press("Escape");
+        await closeCombo(page, f.key);
         return `no option matches "${want}"`;
       }
       await opts.nth(i).click({ timeout: 3000 });

@@ -44,9 +44,15 @@ export function extractVerification(mail: VerifyMail, domains: string[], extraHo
   // the employer's own Workday tenant mails from its own domain sometimes; links must still be on the ATS domain
   const fromOk = hostOk(senderHost(mail.from), allowed);
   const links = [...(mail.html + " " + mail.text).matchAll(/https:\/\/[^\s"'<>)]+/g)].map((m) => m[0].replace(/&amp;/g, "&"));
+  // the site this wait is for, where it is one company's part of the system (acme.wd5.myworkdayjobs.com): a link of
+  // another company on the same system is not its mail
+  const tenants = extraHosts.map((h) => h.toLowerCase()).filter((h) => hostOk(h, domains) && h.split(".").length > 2).map((h) => h.split(".")[0]!);
   const good = links.filter((l) => {
     try {
-      return hostOk(new URL(l).hostname.toLowerCase(), domains);
+      const u = new URL(l);
+      const host = u.hostname.toLowerCase();
+      if (!hostOk(host, domains)) return false;
+      return !tenants.length || tenants.some((t) => host.split(".")[0] === t || u.pathname.toLowerCase().split("/").includes(t));
     } catch {
       return false;
     }
@@ -64,12 +70,19 @@ export interface ImapOptions {
   host?: string;
 }
 
+// Several forms are prepared at once: two sites of one system (two Oracle career sites) each mail a code, and both
+// waits took the newer mail. A mail goes to one wait only, and a mail that names another waiting site is that site's.
+const taken = new Set<string>();
+const waiting = new Set<string[]>();
+
 /** Wait for the verification mail (polls every 15 s, up to `timeoutMs`). */
 export async function waitForVerification(o: ImapOptions, ats: string, since: Date, timeoutMs = 10 * 60_000, extraHosts: string[] = []): Promise<VerifyResult | null> {
   const domains = ATS_DOMAINS[ats];
   if (!domains) throw new Error(`no mail domains known for ${ats}`);
   const client = new ImapFlow({ host: o.host ?? "imap.gmail.com", port: 993, secure: true, auth: { user: o.user, pass: o.pass }, logger: false });
   await client.connect();
+  const mine = extraHosts.map((h) => h.toLowerCase()).filter(Boolean);
+  waiting.add(mine);
   try {
     const end = Date.now() + timeoutMs;
     while (Date.now() < end) {
@@ -83,7 +96,14 @@ export async function waitForVerification(o: ImapOptions, ats: string, since: Da
           if (date < since) continue;
           const p = await simpleParser(msg.source);
           const r = extractVerification({ from: p.from?.text ?? "", subject: p.subject ?? "", date, text: p.text ?? "", html: typeof p.html === "string" ? p.html : "" }, domains, extraHosts);
-          if (r) return r;
+          if (!r) continue;
+          const key = `${o.user}|${uid}|${date.toISOString()}`;
+          if (taken.has(key)) continue;
+          const all = [p.from?.text ?? "", p.subject ?? "", p.text ?? "", typeof p.html === "string" ? p.html : ""].join(" ").toLowerCase();
+          const others = [...waiting].filter((w) => w !== mine).flat();
+          if (others.some((h) => all.includes(h)) && !mine.some((h) => all.includes(h))) continue;
+          taken.add(key);
+          return r;
         }
       } finally {
         lock.release();
@@ -92,6 +112,7 @@ export async function waitForVerification(o: ImapOptions, ats: string, since: Da
     }
     return null;
   } finally {
+    waiting.delete(mine);
     await client.logout().catch(() => {});
   }
 }

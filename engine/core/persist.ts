@@ -45,7 +45,12 @@ export function gitPersist(root: string, derived?: () => void) {
         const show = (n: number) => { try { return git("show", `:${n}:${f}`); } catch { return ""; } };
         const up = show(2), ours = show(3);
         if (!ours) git("rm", "-q", "--cached", f);
-        else {
+        else if (/\.(pdf|png|jpe?g|gif|zip)$/i.test(f)) {
+          // a file that is not text is taken whole from this run, byte for byte (read as text and written back, a
+          // resume PDF came out with broken characters and a broken table)
+          git("checkout", "--theirs", "--", f);
+          git("add", f);
+        } else {
           writeFileSync(join(root, f), up ? mergeState(f, up, ours) : ours);
           git("add", f);
         }

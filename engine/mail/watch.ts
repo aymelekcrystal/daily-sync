@@ -37,12 +37,12 @@ export function gmailLink(user: string, threadId?: string, messageId?: string): 
 
 // an invitation asks her to do something: pick a time, answer, take a test
 const INVITE =
-  /\b((would|'d|we'd|i'd) (like|love) to (schedule|set up|invite|arrange|speak|chat|talk|connect|meet|move|interview)|(invite|selected|chosen) you (to|for) (an? )?interview|interview you\b|invit(e|ing) you (to|for)|are you (available|free)|(your|some|of your) availability|(what|which) (times?|days?) (work|works|are you)|(select|choose|pick|book|find|reserve) (a|your) (time|slot)|schedul(e|ing) (a|an|your|some|the) (time|call|interview|chat|conversation|meeting|phone|video|session|intro)|phone (screen|interview)|screening (call|interview)|video interview|on-?site interview|interview (invitation|request|confirmation|details|schedule)|(technical|online|skills?|coding|written|take[- ]home) (assessment|test|challenge|exercise|assignment)|take[- ]home|(complete|finish) (the|this|your|an?) (assessment|test|challenge|questionnaire)|next (step|round|stage) (is|will be|would be|in (the|our) (interview|hiring))|mov(e|ed|ing) (you )?(forward|on|ahead) (to|with your|with you|in (the|our))|proceed(ing)? to the next|advanc(e|ed|ing) (you )?to|shortlisted|(extend|make) you an offer|offer letter|(let (us|me) know|share|send|provide|confirm) (us |me )?(your|you're|some|a few)? ?(availability|available times|times that work)|arrange a (suitable |convenient )?(time|call)|still interested in|haven'?t heard back|tried to (reach|get in touch|contact)|get you on the schedule|reply to confirm|invite you to (complete|take|participate))\b|\b(calendly\.com|goodtime\.io|cal\.com\/|savvycal\.com|chilipiper\.com|youcanbook\.me|zcal\.co|calendar\.app\.google|modernloop\.io|hackerrank\.com|codility\.com|codesignal\.com|testgorilla\.com|coderpad\.io|karat\.(com|io)|hirevue\.com|app\.ashbyhq\.com\/[^\s]*schedul)/i;
+  /\b((would|'d|we'd|i'd) (like|love) to (schedule|set up|invite|arrange|speak|chat|talk|connect|meet|move|interview)|(invite|selected|chosen) you (to|for) (an? )?interview|interview you\b|invit(e|ing) you (to|for)|are you (available|free)|(your|some|of your) availability|(what|which) (times?|days?) (work|works|are you)|(select|choose|pick|book|find|reserve) (a|your) (time|slot)|schedul(e|ing) (a|an|your|some|the) (time|call|interview|chat|conversation|meeting|phone|video|session|intro)|phone (screen|interview)|screening (call|interview)|video interview|on-?site interview|interview (invitation|request|confirmation|details|schedule)|(technical|online|skills?|coding|written|take[- ]home) (assessment|test|challenge|exercise|assignment)|take[- ]home|(complete|finish) (the|this|your|an?) (assessment|test|challenge|questionnaire)|next (step|round|stage) (is|will be|would be|in (the|our) (interview|hiring))|mov(e|ed|ing) (you )?(forward|on|ahead) (to|with your|with you|in (the|our))|proceed(ing)? to the next|advanc(e|ed|ing) (you )?to|shortlisted|(extend|make) you an offer|offer letter|(let (us|me) know|share|send|provide|confirm) (us |me )?(your|you're|some|a few)? ?(availability|available times|times that work)|arrange a (suitable |convenient )?(time|call)|still interested in|haven'?t heard back|tried to (reach|get in touch|contact)|get you on the schedule|reply to confirm|invite you to (complete|take|participate)|do you have (some |any )?(time|\d+ (minutes|mins?))|(book|grab|find|put) (some |a |\d+ (minutes|mins?) )?(time )?(with me|on my calendar|in my calendar)|book (some )?time|(good|best) time (to|for) (talk|chat|connect|speak|meet|a call)|when (would|could|can) (you|we) (come in|talk|chat|meet|speak|connect)|(wants?|would like|love) to meet (with )?you|selected for the next (round|stage|step)|passed (round|the (first|second|phone|technical|initial))|(technical|phone|recruiter|intro) screen|does (monday|tuesday|wednesday|thursday|friday|tomorrow|next week)[^.?!]{0,25}\bwork)\b|\b(calendly\.com|meetings\.hubspot\.com|calendar\.google\.com\/calendar\/(appointments|u\/\d\/appointments)|goodtime\.io|cal\.com\/|savvycal\.com|chilipiper\.com|youcanbook\.me|zcal\.co|calendar\.app\.google|modernloop\.io|hackerrank\.com|codility\.com|codesignal\.com|testgorilla\.com|coderpad\.io|karat\.(com|io)|hirevue\.com|app\.ashbyhq\.com\/[^\s]*schedul)/i;
 // calendar invitations and their updates
 const CALENDAR = /^\s*((updated )?invitation|accepted|declined|proposed new time|new event)\s*:|invitation from google calendar|\.ics\b/i;
 const INTERVIEW_SUBJECT = /\b(interview|phone screen|screening call|next steps?|availability|assessment|schedule (a|some) time|still interested)\b/i;
 // a clear no. "Unfortunately" alone is not one ("unfortunately that slot is taken, can you do Tuesday?")
-const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)[^.!?]{0,60}\b(more closely|closer|better|best)\b|decided to pursue (other|another|different|candidates)|(not able|unable) to offer you|(role|position|requisition|opening) (has been|was|is being|is) (put )?on hold|closing the (requisition|role|position)|(go|gone|going|went) with (someone|another|a different)|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you)\b/i;
+const REJECTION = /\b(not (to )?(move|moving|be moving) forward|(move|moving|moved|proceed|proceeding) forward with (other|another|(the )?candidates)|(with|pursue|pursuing|selected|chosen|chose|hired?) (an)?other candidates?|candidates whose (background|experience|qualifications|skills)[^.!?]{0,60}\b(more closely|closer|better|best)\b|decided to pursue (other|another|different|candidates)|(not able|unable) to offer you|(role|position|requisition|opening) (has been|was|is being|is) (put )?on hold|closing the (requisition|role|position)|(go|gone|going|went) with (someone|another|a different)|not been selected|position has been filled|no longer under consideration|will not be (moving|proceeding)|won'?t be (moving|proceeding)|regret to inform|not (a|the right) (fit|match) at this time|unable to offer you|(unable|not able|cannot|can'?t|can not|won'?t be able|chosen not|decided not|elected not|not going|not be able) to (move|advance|proceed|progress|continue)|not (to )?(advance|progress|proceed|continue) (you|with you|with your|your)|not (advancing|progressing|proceeding|continuing) (you|with you|with your|your)|(cannot|can'?t|can not|will not|won'?t) (move|advance|proceed|progress|continue)( you)?( forward)?(?! (forward )?(until|unless|without))( with| to|\.|,|$))/i;
 const SOFT_NO = /\bunfortunately\b/i;
 const RECEIVED = /\b(thank(s| you) for (applying|your application|your interest|submitting)|application\b.{0,60}\b(has been|was|is) (received|submitted)|application (has been )?received|we('ve| have) received your application|we received your application)\b/i;
 // newsletters, job alerts and social updates: never interview mail
@@ -82,8 +82,19 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   if (CALENDAR.test(m.subject) && !BULK.test(m.from ?? "")) return "interview";
   // "if your background matches, we will contact you to schedule an interview" promises nothing: such
   // sentences are left out before looking for an invitation
-  const said = `${m.subject}\n${m.text.slice(0, 6000).split(/(?<=[.!?])\s+|\n{2,}/).filter((x) => !CONDITIONAL.test(x)).join("\n")}`;
-  const invite = INVITE.test(said);
+  // the polite end of a "no" asks for nothing now ("we would love to connect in the future", "if you're still
+  // interested, explore our career page")
+  const LATER = /\b(in the future|future (opportunit|opening|role|position)\w*|down the (road|line)|(stay|keep) in touch|careers? (page|site|portal)|(other|new|open) (opportunit|opening|role|position)\w* (on|at|that)|explore (other |our )?(opportunit|opening|role)\w*|apply (again|for other))\b/i;
+  const GENERAL = /\b(typically|usually|our (interview|hiring) process)\b/i;
+  const sentences = m.text.slice(0, 6000).split(/(?<=[.!?])\s+|\n{2,}/);
+  const said = `${m.subject}\n${sentences
+    .flatMap((x) => (GENERAL.test(x) && !CONDITIONAL.test(x.replace(new RegExp(GENERAL.source, "gi"), "")) ? x.split(/\s*[:;]\s+|\s+[-–—]\s+/).filter((c) => !GENERAL.test(c)) : [x]))
+    .filter((x) => !CONDITIONAL.test(x))
+    .join("\n")}`;
+  // a "no" in one sentence and a request in another ("not moving forward with the Senior role ... are you available
+  // Thursday for the other one?"): what she is asked counts, read without the sentences that say no
+  const firm = `${/\b(interview|phone screen|next steps?|availability|schedule)\b/i.test(m.subject) && !REJECTION.test(m.subject) ? m.subject : ""}\n${said.split("\n").slice(1).join("\n").split(/(?<=[.!?])\s+|\n+/).flatMap((x) => (REJECTION.test(x) ? x.split(/,?\s+\b(but|however|though|instead)\b,?\s+/i).filter((c) => !REJECTION.test(c)) : [x])).filter((x) => !LATER.test(x)).join("\n")}`;
+  const invite = INVITE.test(said) && (!REJECTION.test(t) || INVITE.test(firm));
   if (VERIFY.test(t) && !invite) return "verification";
   // an invitation that also carries a "no" phrase is shown to her: missing one costs more than one extra message
   if (invite && REJECTION.test(t) && /\b(schedule|available|availability|pick a time|select a time|phone screen|call|interview)\b/i.test(said) && !/\b(unfortunately|regret|not (to )?(move|moving|be moving) forward|other candidates)\b/i.test(t)) return "interview";
@@ -94,16 +105,22 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
   const tested = /\binvited you to (take|attempt|complete|do) (a|an|the|your|our)?\s*([\w-]+\s+){0,3}(test|assessment|challenge|interview)\b/i.test(t);
   if (relayed && (invite || tested) && !REJECTION.test(t)) return "interview";
   if (BULK.test(m.from ?? "")) return "other";
-  if (LIST_FOOTER.test(m.text) && LIST_MARK.test(m.text)) return "other"; // newsletters and job-board digests
+  // newsletters and job-board digests (not a company's own mail that invites her to an interview and has such a footer)
+  if (LIST_FOOTER.test(m.text) && LIST_MARK.test(m.text)) return invite && /\b(invite you (to|for) (an? |the )?(interview|phone screen|screening|call|conversation)|interview with (the|our|your))\b/i.test(said) && !REJECTION.test(t) ? "interview" : "other";
   // a subject that says the interview is set is one, whatever lines ("Position:", "Location:") the body lists
   if (/\binterview (confirmation|confirmed|scheduled|invitation|invite|details|reminder)\b/i.test(m.subject) && !REJECTION.test(t)) return "interview";
-  if (REJECTION.test(t)) return "rejection";
+  if (REJECTION.test(t)) return invite && !BULK.test(m.from ?? "") ? "interview" : "rejection";
   const hers = /\b(your (application|candidacy)|you applied|you('ve| have) applied|your interest in)\b/i.test(t);
   if (!hers && (PITCH.test(m.subject) || (t.match(PITCH_BODY) ?? []).length >= 3)) return "other";
   if (invite) return "interview";
   // "unfortunately" alone is no rejection when the mail asks her for a call or a time
   if (SOFT_NO.test(t) && /\b((can|could) you (do|make|join|meet|hop)\b[^.?!]{0,40}\b(call|chat|meeting|zoom|interview|phone)|would you be (open|available|free)|are you (available|free|open)|(want|like|love) to (talk|speak|chat|meet) with you|what times? (work|suit)s?)\b/i.test(said)) return "interview";
+  // ("Unfortunately I missed your call. Could you call me back?", "unfortunately Monday is out, I will send a
+  // calendar invite for Wednesday"): a mail that asks her something or sets a time is looked at again, not counted as a no
+  if (SOFT_NO.test(t) && (/\?/.test(said) || /\b(call (me|us) back|calendar invite|reschedul\w+|new time|another time|instead)\b/i.test(said) || INTERVIEW_SUBJECT.test(m.subject))) return "maybe";
   if (SOFT_NO.test(t)) return "rejection";
+  // a person's "thanks for applying" that goes on with a question or a link to pick a time is not just a receipt
+  if (RECEIVED.test(t) && !/\binterview\b/i.test(m.subject) && !bulkSender(m.from ?? "") && (/\?/.test(said.split("\n").slice(1).join(" ")) || /\b(congratulations|good news|call me|give me a call|reach me at|let'?s (talk|chat|connect|set up))\b/i.test(said))) return "maybe";
   if (RECEIVED.test(t) && !/\binterview\b/i.test(m.subject)) return "received";
   if (INTERVIEW_SUBJECT.test(m.subject)) return "interview";
   // her rule (2026-12-13): only mail that moves an application forward; a mention of interviews alone is not one
@@ -118,7 +135,10 @@ export function classify(m: Pick<Mail, "subject" | "text"> & { from?: string }):
 export function maybePersonal(m: Pick<Mail, "subject" | "text" | "from">): boolean {
   if (BULK.test(m.from) || AUTOMATED.test(m.from) || PITCH.test(m.subject)) return false;
   const t = `${m.subject}\n${m.text.slice(0, 3000)}`;
-  return /^\s*re:/i.test(m.subject) || /\b(your (application|resume|candidacy|background|profile|experience)|you applied|the (position|role)|hiring (team|manager)|recruit(er|ing))\b/i.test(t);
+  if (/^\s*re:/i.test(m.subject) || /\b(your (application|resume|candidacy|background|profile|experience)|you applied|the (position|role)|hiring (team|manager)|recruit(er|ing))\b/i.test(t)) return true;
+  // a short note from a person ("Good news - the team wants to meet you", "Does Thursday at 10 work?", "You passed
+  // round one, congratulations!"): too short and too plain for the rules, so the model looks
+  return m.text.trim().length < 1500 && /\b(congratulations|good news|next round|round (one|two|three|\d)|the team|meet you|screen|interview\w*|call|chat|(mon|tues|wednes|thurs|fri)day)\b/i.test(t);
 }
 
 /** Short Slack text for #interviews. */
@@ -132,11 +152,13 @@ interface WatchState {
   lastUid: number;
   /** Same for the Spam folder (only invitations found there are shown). */
   lastSpamUid?: number;
+  /** Inbox mails the rules could not place while no model could be asked: read again next time (newest 50). */
+  again?: number[];
 }
 
 /** New mail since the last run. The position moves only when the caller calls save() after handling them, so a
  *  run that fails half way reads the same mails again (already posted ones are remembered by id). */
-export async function newMail(o: ImapOptions, stateDir: string, max = 300): Promise<{ mails: Mail[]; save: () => void }> {
+export async function newMail(o: ImapOptions, stateDir: string, max = 300): Promise<{ mails: Mail[]; save: (again?: number[]) => void }> {
   const file = join(stateDir, "mail.json");
   const st: WatchState = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as WatchState) : { lastUid: 0 };
   const client = new ImapFlow({ host: o.host ?? "imap.gmail.com", port: 993, secure: true, auth: { user: o.user, pass: o.pass }, logger: false });
@@ -148,13 +170,17 @@ export async function newMail(o: ImapOptions, stateDir: string, max = 300): Prom
       try {
         let uids = (await client.search(last ? { uid: `${last + 1}:*` } : { since: new Date(Date.now() - 2 * 86400_000) }, { uid: true })) || [];
         uids = uids.filter((u) => u > last).slice(0, max); // oldest first; the rest next run
+        // mails kept for a second look come first; the position itself always moves on (one mail that could not be
+        // judged held it, and after 300 newer mails nothing new was read at all)
+        const top = uids.length ? uids[uids.length - 1]! : last;
+        if (!spam) uids = [...(st.again ?? []).filter((u) => u <= last), ...uids];
         for (const uid of uids) {
           const msg = await client.fetchOne(String(uid), { source: true, internalDate: true, threadId: true }, { uid: true });
           if (!msg || !msg.source) continue;
           const p = await simpleParser(msg.source);
           out.push({ uid, from: p.from?.text ?? "", subject: p.subject ?? "", date: new Date(msg.internalDate ?? 0), text: p.text ?? "", thread: msg.threadId, link: gmailLink(o.user, msg.threadId, p.messageId), ...(spam ? { spam } : {}) });
-          last = Math.max(last, uid);
         }
+        last = Math.max(last, top);
       } finally {
         lock.release();
       }
@@ -172,7 +198,7 @@ export async function newMail(o: ImapOptions, stateDir: string, max = 300): Prom
   } finally {
     await client.logout().catch(() => {});
   }
-  return { mails: out, save: () => writeFileSync(file, JSON.stringify(st) + "\n") };
+  return { mails: out, save: (again: number[] = []) => writeFileSync(file, JSON.stringify({ ...st, again: [...new Set(again)].sort((a, b) => a - b).slice(-50) }) + "\n") };
 }
 
 /** Every mail in the inbox since a date (read only, does not move the watcher's position). */

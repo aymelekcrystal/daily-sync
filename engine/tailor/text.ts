@@ -63,6 +63,35 @@ export function cleanTitle(t: string): string {
   return x || String(t || "").trim();
 }
 
+const ROLE_NOUN = /^(engineers?|analysts?|testers?|sdets?|specialists?|developers?|leads?)$/i;
+const ROLE_WORD = /^(qa|qe|quality|assurance|tests?|testing|automation|automated|software|development|engineering|manual|functional|mobile|web|api|ui|in|of|and|senior|sr\.?|junior|jr\.?|associate|staff|principal|mid|i{1,3}|iv|[1-4])$/i;
+/**
+ * The line under her name: the posting's role, in plain role words only. A posting's title also carries tools
+ * ("UFT Senior Test Automation Engineer"), requisition numbers, labels ("Evergreen Posting:", "Top Graduate") and
+ * levels she does not hold (Manager, Architect); none of that may stand on her resume as her own title
+ * ("C - Test Engineer" became the headline "C"). Empty when no plain role name is left: the caller uses her own.
+ */
+export function roleTitle(t: string): string {
+  const parts = String(t || "")
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .split(/\s+\|\s+|\s*[,:;]\s*|\s*[-–—]+\s*/)
+    .flatMap((x) => x.split("/")) // "QA Analyst/Business Analyst": the first of the roles that is a plain one
+    .map((x) => x.split(/\s+/).filter(Boolean));
+  for (const words of parts) {
+    if (!words.some((w) => ROLE_NOUN.test(w))) continue;
+    let kept = words.filter((w) => ROLE_NOUN.test(w) || ROLE_WORD.test(w)).map((w) => (/^sr\.?$/i.test(w) ? "Senior" : /^jr\.?$/i.test(w) ? "Junior" : /^(i{1,3}|iv)$/i.test(w) ? w.toUpperCase() : w.replace(/^(engineer|analyst|tester|sdet|specialist|developer|lead)s$/i, "$1")));
+    // nothing after the role itself but its level ("Engineer in Test", "Engineer II"), no loose ends
+    while (kept.length && /^(in|of|and)$/i.test(kept[kept.length - 1]!)) kept.pop();
+    while (kept.length && /^(in|of|and)$/i.test(kept[0]!)) kept.shift();
+    kept = kept.filter((w, i) => !(i > 0 && /^(in|of|and)$/i.test(w) && /^(in|of|and)$/i.test(kept[i - 1]!)));
+    const plain = kept.filter((w) => !/^(in|of|and|senior|junior|associate|staff|principal|mid|I{1,3}|IV|[1-4])$/i.test(w));
+    // a testing role, not any engineer ("Sr Software Engineer - QA Automation" is not "Senior Software Engineer")
+    if (!plain.some((w) => /^(qa|qe|quality|tests?|testing|testers?|automation|automated|sdet)$/i.test(w))) continue;
+    if (plain.length >= 2 || plain.some((w) => /^sdet$/i.test(w))) return fmtTitle(kept.join(" "));
+  }
+  return "";
+}
+
 /** 8.10 title case fix: "Qa Automation Engineer" -> "QA Automation Engineer". */
 export function fmtTitle(t: string): string {
   return String(t || "")
