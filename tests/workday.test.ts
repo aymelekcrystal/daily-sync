@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { loadConfig } from "../engine/core/config.js";
-import { root } from "./helpers.js";
+import { root, TEST_PDF } from "./helpers.js";
 
 const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const run = existsSync(CHROME) ? describe : describe.skip;
@@ -15,7 +15,7 @@ const stub = (queue: unknown, pw: string | null = null, store: Record<string, un
   window.__inbox = []; window.__msgs = []; window.__store = ${JSON.stringify(store)};
   window.chrome = { runtime: { onMessage: { addListener() {} }, sendMessage(msg, cb) { setTimeout(() => {
     if (msg.type === "queue") cb({ ok: true, data: (() => { const q = ${JSON.stringify(queue)}; const m = /[#&]ds=([^&]+)/.exec(location.hash); let id = m ? decodeURIComponent(m[1]) : ""; try { if (id) sessionStorage.setItem("__bg_id", id); else id = sessionStorage.getItem("__bg_id") || ""; } catch {} for (const j of q.jobs || []) if (j.id === id && !j.keepUrl) j.url = location.href.split("#")[0]; return q; })() });
-    else if (msg.type === "file") cb({ ok: true, data: btoa("%PDF-1.4 test") });
+    else if (msg.type === "file") cb({ ok: true, data: btoa(${JSON.stringify(TEST_PDF)}) });
     else if (msg.type === "account:creds") cb({ ok: true, data: ${JSON.stringify(pw ? { pw, at: pwAt } : null)} });
     else if (msg.type === "account:lock") { const k = "acct-busy:" + msg.key; if (msg.release) { window.__store[k] = ""; cb({ ok: true, data: { granted: true } }); } else if (window.__store[k] && Date.now() - Date.parse(window.__store[k]) < 180000) cb({ ok: true, data: { granted: false } }); else { window.__store[k] = new Date().toISOString(); cb({ ok: true, data: { granted: true } }); } }
     else if (msg.type === "inbox") { window.__inbox.push(msg.body); cb({ ok: true, data: true }); }
@@ -187,12 +187,12 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
 
   it("a robot box that is already passed, or the invisible kind, does not stop a send that may go out", async () => {
     for (const search of ["?robot=solved", "?robot=invisible"]) {
-      const q = { ...queue, jobs: [{ id: "x:acme:2", company: "Acme", title: "QA", url: "https://x.com/2", full: true, items: [] }] };
+      const q = { ...queue, jobs: [{ id: "x:acme:2", company: "Acme", title: "QA", url: "https://x.com/2", full: true, resume: "profile/state/pdf/x/r.pdf", items: [] }] };
       const page = await browser.newPage();
       await page.addInitScript(stub(q));
       await page.goto(fixture.replace("form-workday", "form-talent") + search + "#ds=" + encodeURIComponent("x:acme:2") + "&send=1&auto=1");
       // this test is about the robot box: the page is an application here (a talent-community page is never sent)
-      await page.evaluate(() => { document.querySelector("h2")!.textContent = "Apply for QA Engineer"; });
+      await page.evaluate(() => { document.querySelector("h2")!.textContent = "Apply for QA Engineer"; document.querySelector("input")!.insertAdjacentHTML("beforebegin", '<label for="cv9">Resume</label><input type="file" id="cv9">'); });
       await page.addScriptTag({ content: ext("read.js") });
       await page.addScriptTag({ content: ext("content.js") });
       await page.waitForFunction(() => (window as unknown as { __clicks: number }).__clicks > 0, undefined, { timeout: 40000 });

@@ -118,8 +118,19 @@
     fit.sort((a, b) => (path(b) === here) - (path(a) === here) || path(b).length - path(a).length);
     // two that fit equally well: no telling which one this page is
     if (fit[1] && path(fit[1]) === path(fit[0]) && jobToken(fit[1].url) === jobToken(fit[0].url)) return null;
-    return fit[0] || null;
+    if (fit[0]) return fit[0];
+    // the form on another address of the same company site (ClearCompany: the posting is on apply.clearcompany.com, its
+    // Apply opens <company>.clearcompany.com in a new tab, and the tag is gone): a code that is the only one of its kind
+    // in the world (a UUID) says which posting it is, wherever on that site it stands
+    const twin = data.jobs.filter((j) => {
+      const t = jobToken(j.url);
+      return UUID_RE.test(t) && hasToken(t) && sameSite(j.url);
+    });
+    return twin.length === 1 ? twin[0] : null;
   }
+  const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+  const reg = (h) => String(h || "").toLowerCase().split(".").slice(-2).join(".");
+  const sameSite = (url) => { try { return location.protocol === "https:" && reg(new URL(url).hostname) === reg(location.hostname); } catch { return false; } };
   // this page's address without the "#..." part: the #ds tag names the posting itself and survives a redirect, so
   // it proves nothing about where the link really led
   const safeHref = () => { const a = location.host + location.pathname + location.search; try { return decodeURIComponent(a).toLowerCase(); } catch { return a.toLowerCase(); } };
@@ -173,7 +184,6 @@
     // another site: the posting's code in the address is no proof by itself (anyone can write such a link). It counts
     // on an application system's own host, on the posting's own site, or in a tab this extension opened at the
     // posting itself and the site led on from there
-    const reg = (h) => String(h || "").toLowerCase().split(".").slice(-2).join(".");
     let home = ""; try { home = new URL(j.url).hostname; } catch { /* no address */ }
     return ATS_HOST.test(location.hostname) || (!!home && reg(home) === reg(location.hostname)) || state.vouched === j.id;
   }
@@ -815,7 +825,33 @@
     }, 2000);
   }
 
+  // Is this file really her resume, with words on its page? (her ask, 2026-12-26: never an empty or broken resume.)
+  // Whole PDF, enough text drawn on it, and her name in that text. Returns "" when good, else what is wrong with it.
+  async function pdfFault(bytes) {
+    const td = new TextDecoder("latin1");
+    const raw = td.decode(bytes);
+    if (!raw.startsWith("%PDF-")) return "it is not a PDF";
+    if (!/%%EOF\s*$/.test(raw)) return "it is cut off";
+    let text = "";
+    for (let at = 0; (at = raw.indexOf("stream", at)) >= 0;) {
+      const from = at + 6 + (raw[at + 6] === "\r" ? 2 : 1);
+      const end = raw.indexOf("endstream", from);
+      if (end < 0) break;
+      let body = raw.slice(from, end);
+      if (/FlateDecode/.test(raw.slice(Math.max(0, at - 300), at))) {
+        try { body = td.decode(await new Response(new Blob([bytes.slice(from, end)]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()); } catch { body = ""; }
+      }
+      for (const m of body.matchAll(/\(((?:\\.|[^\\()])*)\)\s*Tj/g)) text += m[1] + " ";
+      at = end + 9;
+    }
+    if (text.replace(/\s/g, "").length < 800) return "it has no text on its page";
+    const names = String((state.data && state.data.resumeStem) || "").split(/[_\s]+/).filter((w) => w.length > 1 && !/^(resume|cv)$/i.test(w));
+    if (names.some((w) => !text.toLowerCase().includes(w.toLowerCase()))) return "her name is not in it";
+    return "";
+  }
+
   async function attach(input, path, name) {
+    const cv = !!state.job && path === state.job.resume;
     let r = await send({ type: "file", path });
     if (!r.ok) { await sleep(1500); r = await send({ type: "file", path }); }
     if (!r.ok) return false;
@@ -823,9 +859,16 @@
     const bin = atob(r.data);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (cv) {
+      state.resumeBad = await pdfFault(bytes);
+      if (state.resumeBad) return false;
+      if (!input.isConnected) return false;
+    }
     const dt = new DataTransfer();
     dt.items.add(new File([bytes], name, { type: "application/pdf" }));
     input.files = dt.files;
+    if (!input.files.length || input.files[0].size !== bytes.length) return false;
+    if (cv) { state.resumeGood = `${Math.max(1, Math.round(bytes.length / 1024))} KB`; try { sessionStorage.setItem("ds-cv", state.job.id); } catch { /* private mode */ } }
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
     // a site that reads the resume writes its own findings into the boxes when it is done (Rippling): wait for that,
@@ -1039,6 +1082,9 @@
     return (e.value || "").trim();
   }
 
+  // the words of the button that leads to the form's next page ("Continue"), when there is one
+  const nextPage = () => { const b = [...document.querySelectorAll("button, input[type=submit], input[type=button], a[role=button]")].filter(visible).find((x) => /^(continue|next( (step|page))?|save (and|&) (continue|next))$/i.test((x.innerText || x.value || "").trim())); return b ? (b.innerText || b.value).trim() : ""; };
+
   // what is still empty: yellow marks, the note for whoever checks the page, and the panel
   function showLeft(fields, done) {
     const empty = fields.filter((f) => f.required && isEmpty(f));
@@ -1057,10 +1103,11 @@
     // a choice the page made by itself ("Barbados dollar", "Hourly") is not an answer: named here too, not only at a send
     const own = presetChoices().filter((f) => f.required && f.label.trim() && !empty.includes(f));
     const self1 = fields.filter((f) => ownWords(f) && isEmpty(f));
-    const more = (self1.length ? `<div style="margin-top:6px"><b>Write this yourself</b> (they ask for no AI):<br>${self1.map((f) => "• " + short(f.label)).join("<br>")}</div>` : "") + (noResume ? "<br>• <b>Your resume is not attached</b>" : "") + (own.length ? `<div style="margin-top:6px"><b>Set by the page, please check:</b><br>${own.slice(0, 5).map((f) => "• " + short(f.label)).join("<br>")}</div>` : "");
-    try { document.documentElement.setAttribute("data-ds-check", JSON.stringify([...(noResume ? ["resume not attached"] : []), ...self1.map((f) => "own words: " + f.label.slice(0, 60)), ...own.map((f) => f.label.slice(0, 60))])); } catch { /* page forbids it */ }
-    const left = empty.length || more ? `<div style="margin-top:6px">${empty.length ? `<b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + short(f.label)).join("<br>")}` : ""}${more}</div>` : `<div style="margin-top:6px">All required boxes are filled. Check and press Submit.</div>`;
-    panel((done == null ? "" : `Filled ${done} of ${fields.length}.`) + left);
+    const more = (self1.length ? `<div style="margin-top:6px"><b>Write this yourself</b> (they ask for no AI):<br>${self1.map((f) => "• " + short(f.label)).join("<br>")}</div>` : "") + (noResume || state.resumeBad ? `<br>• <b>Your resume is not attached</b>${state.resumeBad ? ": the file is bad (" + esc(state.resumeBad) + ")" : ""}` : "") + (own.length ? `<div style="margin-top:6px"><b>Set by the page, please check:</b><br>${own.slice(0, 5).map((f) => "• " + short(f.label)).join("<br>")}</div>` : "");
+    try { document.documentElement.setAttribute("data-ds-check", JSON.stringify([...(noResume || state.resumeBad ? ["resume not attached" + (state.resumeBad ? ": " + state.resumeBad : "")] : []), ...self1.map((f) => "own words: " + f.label.slice(0, 60)), ...own.map((f) => f.label.slice(0, 60))])); } catch { /* page forbids it */ }
+    const left = empty.length || more ? `<div style="margin-top:6px">${empty.length ? `<b>${empty.length} still empty</b> (yellow):<br>${empty.slice(0, 8).map((f) => "• " + short(f.label)).join("<br>")}` : ""}${more}</div>` : `<div style="margin-top:6px">${finalPage() || !nextPage() ? "All required boxes are filled. Check and press Submit." : "This page is filled. Press <b>" + esc(nextPage()) + "</b>: the next page is filled too."}</div>`;
+    const cvNote = state.resumeGood && !noResume ? `<div style="margin-top:6px">Resume attached and checked: it has its text (${state.resumeGood}).</div>` : "";
+    panel((done == null ? "" : `Filled ${done} of ${fields.length}.`) + cvNote + left);
     return empty;
   }
 
@@ -1085,7 +1132,18 @@
       // can itself send with a profile the board keeps)
       if (i === 2 && state.job && !state.opened && window.top === window && onPosting() && (ATS_HOST.test(location.hostname) || /^(zoho_recruit|bamboohr|paycom|smartrecruiters|breezy|jazzhr)\b/.test(state.job.id || ""))) {
         const b = [...document.querySelectorAll("button, a, [role=button], input[type=button]")].filter(visible).find((x) => OPEN_RE.test((x.innerText || x.value || "").trim()));
-        if (b) { state.opened = true; b.click(); }
+        if (b) {
+          state.opened = true;
+          // a link that opens a new tab: Chrome blocks that when no hand pressed it, and the new tab would not know the
+          // posting. The same address is opened in this tab instead, with the posting's tag on it.
+          const to = b.closest("a[href]");
+          let u = null; try { u = to && to.target && !/^_(self|top|parent)$/i.test(to.target) ? new URL(to.href) : null; } catch { /* not an address */ }
+          if (u && u.protocol === "https:" && (ATS_HOST.test(u.hostname) || reg(u.hostname) === reg(location.hostname))) {
+            u.hash = "ds=" + encodeURIComponent(state.job.id) + (state.autoSend ? "&send=1" : "");
+            location.assign(u.href);
+            await sleep(15000);
+          } else b.click();
+        }
       }
       await sleep(1000);
     }
@@ -1159,13 +1217,20 @@
     if (fields.some((f) => f.type === "file")) see("resume");
     state.seenApp = () => seen("name") && seen("resume");
     let done = 0;
+    const put = new Set();
     for (const f of fields) {
       state.tried[f.key + f.label] = true; // only what this pass really tried: boxes that appear meanwhile are new
-      try { if (await fillOne(f)) { done++; noteFilled(f); } } catch { /* skip field */ }
+      try { if (await fillOne(f)) { done++; put.add(f.label); noteFilled(f); } } catch { /* skip field */ }
     }
     await sleep(500);
     fields = self.__dsRead();
     state.fields = fields;
+    // choosing the country loads the list of states anew and takes her choice with it (ClearCompany): once more for a
+    // list this pass had filled and that is empty again
+    for (const f of fields) {
+      if (f.type !== "select" || !put.has(f.label) || !isEmpty(f)) continue;
+      try { if (await fillOne(f)) noteFilled(f); } catch { /* skip field */ }
+    }
     const empty = showLeft(fields, done);
     // a complete page of a form with several pages: go on to the next page (this button sends nothing)
     // never by itself after she went back to an earlier step (she goes on herself from there)
@@ -1509,6 +1574,17 @@
         if (!rb.some(holds)) { panel("The resume could not be attached. I did not press Submit."); autoDone(false, "the resume could not be attached"); return; }
       }
     }
+    // and it must be one this code read and found whole, on this page or an earlier page of the same application: with no
+    // such file nothing is sent, also where the form never asked for one
+    {
+      let earlier = ""; try { earlier = sessionStorage.getItem("ds-cv") || ""; } catch { /* private mode */ }
+      if (state.resumeBad || (!state.resumeGood && earlier !== state.job.id)) {
+        const text = state.resumeBad ? "the resume file is bad: " + state.resumeBad : "no checked resume is attached to this application";
+        panel(`${esc(text[0].toUpperCase() + text.slice(1))}. I did not press Submit.`);
+        autoDone(false, text);
+        return;
+      }
+    }
     // a Submit that cannot be pressed yet (the site is still checking a box or an upload): wait, never spend the one press on it
     const off = (b) => b.disabled || b.getAttribute("aria-disabled") === "true";
     for (let i = 0; i < 10 && off(btn); i++) await sleep(1000);
@@ -1597,15 +1673,17 @@
   }
 
   // opens the PDF in a new tab (Chrome's viewer), nothing is downloaded
+  // in a page of the extension's own: a tab opened from here stayed blank (Oracle, BambooHR 2026-12-26: Chrome does not
+  // let this code's file address open in another tab), which looked like an empty resume
   async function view(path) {
-    const w = window.open("", "_blank");
-    const r = await send({ type: "file", path });
-    if (!r.ok) { if (w) w.close(); return; }
-    const bin = atob(r.data);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    if (w) w.location.href = url; else window.open(url, "_blank");
+    const v = await send({ type: "view", path });
+    if (v.ok) return;
+    const r = await send({ type: "file", path }); // an older background: saved as a file instead
+    if (!r.ok) { panel(`The file could not be read: ${esc(r.error)}`); return; }
+    const a = document.createElement("a");
+    a.href = "data:application/pdf;base64," + r.data;
+    a.download = path.split("/").pop();
+    a.click();
   }
 
   // New boxes appear later on many sites (after Apply, on the next step, when an upload box opens): fill those too
@@ -1970,6 +2048,14 @@
     const local = await send({ type: "store:get", key: "bank" });
     if (local.ok && local.data) state.data.bank = { ...(state.data.bank || {}), ...local.data };
     state.job = findJob(r.data);
+    // a page this tab reached, or that a tab of the extension opened, from a posting: if its address does not name the
+    // posting, nothing is filled by itself, but the panel says which resume is ready (it used to say nothing at all)
+    let from = "";
+    if (window.top === window && !state.job) {
+      const o = await send({ type: "from?" });
+      const j = o.ok && o.data ? r.data.jobs.find((x) => x.id === o.data) : null;
+      if (j && (sameSite(j.url) || ATS_HOST.test(location.hostname))) { state.job = j; if (!onPosting()) from = j.id; }
+    }
     // a frame never names its own posting (any site could frame a page tagged #ds=...): it takes the tab's posting
     // from the page around it, below
     if (window.top !== window) { state.job = null; state.autoSend = false; }
@@ -2030,6 +2116,12 @@
       }
     }
     if (state.confirmed && !force) return; // this page is the thank-you page of a send: nothing to fill, the panel says "Sent"
+    if (from && !force) {
+      const n = self.__dsRead();
+      if (n.length < 2 && !n.some((f) => f.type === "file")) { state.job = null; return; }
+      panel(`You came here from <b>${esc(state.job.title || "")}</b> at ${esc(state.job.company || "")}. If this is its form, press <b>Fill</b>: its resume is ready.`);
+      return;
+    }
     // a tagged link that the site led to another posting: that posting does not get this one's answers and resume
     if (state.job && window.top === window && !force && /[#&]ds=/.test(location.hash) && !onPosting()) {
       panel("This link led to a different page than the posting it was made for. I did not fill it. If it is the right form, press <b>Fill</b>.");

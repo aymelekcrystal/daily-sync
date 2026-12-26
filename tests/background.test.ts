@@ -177,4 +177,12 @@ describe("automatic sending: several at once", () => {
     expect(mem.local.autoTabs).toEqual({});
     expect((mem.local.autoLog as { text: string }[])[0]!.text).toBe("the window was closed before a result");
   });
+
+  it("a new tab knows the posting of the tab that opened it, a tab with no such past knows none", async () => {
+    const { t } = load([]);
+    await t.handle({ type: "tabjob", id: "indeed:1\n\nf" }, { tab: { id: 5 } });
+    await t.handle({ type: "tabjob", id: "" }, { tab: { id: 5 } });
+    expect(await t.handle({ type: "from?" }, { tab: { id: 6, openerTabId: 5 } })).toMatchObject({ data: "indeed:1" });
+    expect(await t.handle({ type: "from?" }, { tab: { id: 7, openerTabId: 1 } })).toMatchObject({ data: null });
+  });
 });
