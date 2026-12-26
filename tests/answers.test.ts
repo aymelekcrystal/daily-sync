@@ -87,7 +87,7 @@ describe("dry run findings", () => {
   it("salary in other wordings, current salary is asked", () => {
     expect(val(answerFor(q("What are your targets for Total Cash Compensation (base salary + bonus)?", { type: "number" }), ctx()))).toBe("105000");
     expect(answerFor(q("What is your current salary?"), ctx()).kind).toBe("ask");
-    expect(val(answerFor(q("What is your full legal name?"), ctx()))).toBe("Crystal Aymelek");
+    expect(val(answerFor(q("What is your full legal name?"), ctx()))).toBe("Ece Aymelek");
   });
   it("duplicate options still match", () => {
     expect(val(answerFor(q("Race", { options: ["White (Not Hispanic or Latino)", "White (Not Hispanic or Latino)", "Asian"] }), ctx()))).toBe("White (Not Hispanic or Latino)");
@@ -135,7 +135,7 @@ describe("more dry run wordings", () => {
   it("answers residence and name variants from her profile", () => {
     expect(val(answerFor(q("Where do you currently reside? (City/State)?"), ctx()))).toBe("Raleigh, NC");
     expect(val(answerFor(q("Do you currently reside full time in the United States?", { options: ["Yes", "No"] }), ctx()))).toBe("Yes");
-    expect(val(answerFor(q("What is your full legal name as it appears on a government-issued ID?"), ctx()))).toBe("Crystal Aymelek");
+    expect(val(answerFor(q("What is your full legal name as it appears on a government-issued ID?"), ctx()))).toBe("Ece Aymelek");
     expect(val(answerFor(q("What is your preferred name?"), ctx()))).toBe("Crystal");
     expect(val(answerFor(q("cResume", { type: "file" }), ctx()))).toBe("file");
   });
@@ -147,7 +147,7 @@ describe("answers found missing on waiting reviews (2026-12-09)", () => {
     expect(val(answerFor(q("Are you over the age of 18 ?", yn), ctx()))).toBe("Yes");
     expect(val(answerFor(q("Are you located in either Canada or the United States?", yn), ctx()))).toBe("Yes");
     expect(answerFor(q("Are you located in California?", yn), ctx()).kind).toBe("ask");
-    expect(val(answerFor(q("Legal Name (First and Last)"), ctx()))).toBe("Crystal Aymelek");
+    expect(val(answerFor(q("Legal Name (First and Last)"), ctx()))).toBe("Ece Aymelek");
     expect(val(answerFor(q("Current or most recent employer"), ctx()))).toBe("Teladoc Health");
   });
 });
