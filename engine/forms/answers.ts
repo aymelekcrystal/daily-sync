@@ -75,7 +75,16 @@ export function matchOption(options: string[], text: string): string | null {
   if (exact) return exact;
   const words = (x: string) => norm(x).split(" ").filter((w) => w.length > 1 || w === "a");
   const tw = new Set(words(text));
-  const hits = options.filter((o) => words(o).length && words(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, ""))));
+  // a one-word option (Yes, No, N/A, a letter) only when her reply starts with it and says nothing that turns it:
+  // "Sure, no problem" is not "No", "I have tested a few" is not "N/A" (eighth review A3)
+  const TURN = /\b(but|not|no|yes|except|unless|only|if|maybe|depends?|partly|partially|some|later|soon|yet)\b/;
+  const one = (o: string) => {
+    const w = norm(o);
+    if (!t.startsWith(w + " ")) return false;
+    const rest = t.slice(w.length + 1);
+    return !TURN.test(rest) && !options.some((x) => x !== o && norm(x) && new RegExp(`\\b${norm(x)}\\b`).test(rest));
+  };
+  const hits = options.filter((o) => words(o).length && (words(o).length < 2 ? one(o) : words(o).every((w) => tw.has(w) || tw.has(w.replace(/s$/, "")))));
   if (hits.length === 1) return hits[0]!;
   if (hits.length > 1) {
     const best = hits.sort((a, b) => words(b).length - words(a).length);
@@ -95,6 +104,8 @@ const STATE_WANT = (c: AnswerContext): RegExp[] => {
 // a plain Yes / No option only: "Yes, with sponsorship", "Yes, at my own expense", "No, but ..." say more than yes or no
 // (seventh review B8); rules that know a qualifier pick that option themselves
 import { NO_OPTS as NO, YES_OPTS as YES } from "./yesno.js";
+// her US citizenship among status options: not "Non-US Citizen", "Not a U.S. Citizen", "Spouse of a US citizen" (eighth review A7)
+const CITIZEN_OPTS = [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(?!.*\b(non|not|spouse|requir\w*|sponsor\w*|pending|dual|of a|other)\b)(i am )?(an? )?(us|u s|united states) citizen\b/];
 
 function yesNo(q: Question, yes: boolean, source: string, text?: string): Answer {
   if (q.options?.length) {
@@ -136,7 +147,7 @@ const RULES: Rule[] = [
   [/\b(phone|mobile|cell|telephone)\b(?!.*\b(country|code|extension|ext|type|carrier)\b)(?<!\b(country|code) .*)/, (q, c) => phone(q, c)],
   // she is a US citizen (profile): status pickers get "US Citizen"
   [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) =>
-    q.options?.length ? choice(q, "US Citizen", [/^(us|u s|united states) citizen$/, /\b(us|u s|united states) citizen\b/], "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
+    q.options?.length ? choice(q, "US Citizen", CITIZEN_OPTS, "profile") : { kind: "value", value: "US Citizen", source: "profile" }],
   // legal questions about her current employment terms: only she knows (asked once, then learned)
   [/non-?compete|restrictive covenant|garden leave|non-?solicit/, () => ({ kind: "ask", reason: "your non-compete / covenant situation" })],
   [/\b(country|city|location)\b.*\b(time ?zone)\b|\btime ?zone\b.*\b(country|city|location)\b/, (_q, c) => ({ kind: "value", value: `United States, ${c.profile.person.city}, ${c.profile.person.state}, Eastern Time (ET)`, source: "profile" })],
@@ -195,7 +206,9 @@ const RULES: Rule[] = [
       : /\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|\bwork permit\b/.test(n(q.label)) ? yesNo(q, false, "fixed")
       : NEXT],
   // "the country where this position is located": the posting's country decides (a German posting is not hers)
-  [/\bcountry (where|in which) (this |the )?(job|position|role|opportunity)( is)? (is )?(located|based)\b|\bcountry (for which|in which|where) you are applying\b|\b(country|location) (this|the) (role|job|position) is (based|located) in\b|\bwork in that country\b/, (q, c) => {
+  // (eighth review A6: "country/province where this position is located", "country you are applying to", "your country
+  // of hire", "the Country specified for this position", "the location this job is posted", "the job location")
+  [/\bcountry( province)? (where|in which) (this |the )?(job|position|role|opportunity)( is)? (is )?(located|based|posted)\b|\bcountry( province)? (for which |in which |where |that )?you are applying\b|\b(country|location) (this|the) (role|job|position) is (based|located|posted)( in)?\b|\bwork in that country\b|\bcountry (specified|listed|named|selected) for (this|the) (job|position|role|opportunity)\b|\bcountry of (hire|employment|(this|the) (job|position|role))\b|\b(in|at) the job location\b|\blocation of (this|the) (job|position|role)\b/, (q, c) => {
     const where = jobCountry(c.job);
     if (where === undefined) return { kind: "ask", reason: "which country the job is in" };
     const us = where === "us";
@@ -215,9 +228,9 @@ const RULES: Rule[] = [
   // a status asked in a text box ("Visa Status (H-1/GC/Citizen)"): her status, not "Yes"
   [/^(?!.*\b(require|need|sponsor\w*|expire\w*|expiration)\b).*\b(visa|immigration|citizenship|work authori[sz]ation|residency) status\b/, (q) => (q.options?.length ? NEXT : { kind: "value", value: "US Citizen", source: "profile" })],
   // status pickers asked as a sentence ("What is your current immigration status in the United States? (Select ...)")
-  [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => (q.options?.length ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : NEXT)],
+  [/\b(immigration|citizenship|work authori[sz]ation|visa|residency) status\b/, (q) => (q.options?.length ? choice(q, "US Citizen", CITIZEN_OPTS, "profile") : NEXT)],
   // export control questions: the option that says she is a US citizen; "would you meet the requirements" is yes
-  [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => /\blicen[cs]e\b.*\b(required|needed|need|necessary)\b|\b(require|need)\w* an? (export )?licen[cs]e\b/.test(n(q.label)) ? yesNo(q, false, "profile") : (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "profile") : yesNo(q, true, "profile"))],
+  [/\bexport control|\bexport licen[cs]e\b|\bear controlled\b|\bitar\b/, (q) => /\blicen[cs]e\b.*\b(required|needed|need|necessary)\b|\b(require|need)\w* an? (export )?licen[cs]e\b/.test(n(q.label)) ? yesNo(q, false, "profile") : (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", CITIZEN_OPTS, "profile") : yesNo(q, true, "profile"))],
   [/\bverification of (both )?(your )?(identity|authori[sz]ation)\b|\bverify (your )?(identity|employment eligibility)\b/, (q) => yesNo(q, true, "fixed")],
   [/\b(legally )?(authorized|eligible|authorised)\b.*\bwork\b|\bright to work\b|\bwork authori[sz]ation\b|^(are you|will you be) (legally )?able to work (lawfully )?in the (united states|us|u s)\b/, (q, c) => {
     // "Yes, and I will not require sponsorship ..." / "Yes, but I will require sponsorship ...": the one without sponsorship
@@ -239,7 +252,7 @@ const RULES: Rule[] = [
   // citizen of another country, dual citizenship, "related to a citizen employee": not her plain US citizenship
   [/\bnon (us|u s|united states|american) citizen\b|\bnot a (us|u s|united states) citizen\b/, (q) => yesNo(q, false, "fixed")],
   [/\bdual citizen\w*|\bcitizen of (a|any|another) country\b|\bcountry other than\b|\bother citizenships?\b|\b(canadian|mexican|british|indian|chinese|european|eu|uk|turkish) citizen\w*/, () => ({ kind: "ask", reason: "citizenship of another country" })],
-  [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", [/^(a )?(us|u s|united states) citizen( or national)?$/, /^(us|u s|united states) citizen\b/, /\b(us|u s|united states) citizen\b(?!.*\bdual\b)/], "fixed") : yesNo(q, true, "fixed"))],
+  [/^(?!.*\b(citizen facing|citizens services|applications?|products?|platforms?|systems?)\b).*\b(us |u s )?citizen(ship)?\b(?!.*\bemployee)/, (q) => (q.options?.length && !chooseOption(q.options, YES) ? choice(q, "US Citizen", CITIZEN_OPTS, "fixed") : yesNo(q, true, "fixed"))],
   // one list of "USA-NC", "CAN-ON", ...: her state in her country
   [/^(what|which) state and country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$/, (q, c) => (q.options?.length ? choice(q, `USA-${c.profile.person.state}`, [new RegExp(`^(usa|us) ${c.profile.person.state.toLowerCase()}$`), new RegExp(`\\b${c.profile.person.state.toLowerCase()}\\b.*\\b(usa|united states)\\b`)], "profile") : NEXT)],
   [/^(what|which) country (do |are )?you (currently )?(reside|live|living|located|based)( in)?$|^country of residence$/, (q, c) => choice(q, c.profile.person.country, [/^united states( of america)?$/, /^us(a)?$/, /^united states\b(?! minor)/], "profile")],
@@ -251,18 +264,18 @@ const RULES: Rule[] = [
   [/\b(under|younger than|below) (the age of )?(18|eighteen)\b/, (q) => yesNo(q, false, "fixed")],
   [/\b(18|eighteen) (years|yrs)\b.*\b(age|old|older)\b|\bat least 18\b|\bover 18\b|\b(over|above) the age of (18|eighteen)\b|\bage of (18|eighteen) or (older|over|above)\b|\b(18|eighteen) or (older|over|above)\b|\b18\+/, (q) => yesNo(q, true, "fixed")],
   // EEO (her own answers)
-  [/^(?!.*\b(pronoun\w*|\w*pronouns?\w*|identity|orientation|inclusive|design|product|equity|bias|testing|tested|users?)\b).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /\bfemale\b/], "eeo")],
-  [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [/^no\b/, /not hispanic/], "eeo"))],
-  [/^(?!.*\b(race conditions?|test\w*|races)\b).*(\brace\b|\bethnicity\b)/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white\b/], "eeo")],
+  [/^(?!.*\b(pronoun\w*|\w*pronouns?\w*|identity|orientation|inclusive|design|product|equity|bias|testing|tested|users?)\b).*(\bgender\b|\bsex\b)/, (q, c) => choice(q, c.answers.eeo.gender, [/^female$/, /^woman$/, /^(?!.*\b(trans\w*|male to|to male|non ?binary|but|and|or)\b)(.* )?(female|woman)\b/], "eeo")],
+  [/\bhispanic\b|\blatino\b/, (q, c) => (c.answers.eeo.hispanicOrLatino ? yesNo(q, true, "eeo") : choice(q, "No", [...NO, /^(i am )?not hispanic( or latin\w*)?$/], "eeo"))],
+  [/^(?!.*\b(race conditions?|test\w*|races)\b).*(\brace\b|\bethnicity\b)/, (q, c) => choice(q, c.answers.eeo.race, [/^white$/, /^white (not|non) hispanic( or latin\w*)?( origin)?$/, /^white\b(?!.*\b(hispanic|latin\w*|two|mixed|multi\w*|and|but)\b)/], "eeo")],
   // "I am not a veteran" before "not a protected veteran" ("I identify as a veteran, just not a protected veteran" is not hers)
-  [/\bveteran\b/, (q, c) => choice({ ...q, options: q.options?.filter((o) => !/\b(am|identify as) an? (us |u s )?(protected )?veteran\b/i.test(o)) }, c.answers.eeo.veteran, [/^i am not a veteran\b/, /\bnot a veteran\b/, /^(i am )?not a protected veteran/, /\bdo not fall into\b/, /^no\b/, /^i am not\b/], "eeo")],
+  [/\bveteran\b/, (q, c) => choice({ ...q, options: q.options?.filter((o) => !/\b(am|identify as) an? (us |u s )?(protected )?veteran\b/i.test(o)) }, c.answers.eeo.veteran, [/^i am not a veteran\b/, /\bnot a veteran\b/, /^(i am )?not a protected veteran/, /\bdo not fall into\b/, ...NO], "eeo")],
   // "can you perform the essential functions ... with or without reasonable accommodation": yes, not the EEO answer
   [/\bessential (functions|duties)\b|\bwith or without (a )?reasonable accommodation\b/, (q) => yesNo(q, true, "fixed")],
   // "any accommodations you would like to request for the interviews?": none (her EEO answer: no disability)
   [/\baccommodations?\b.*\b(request|need|require)\w*\b|\b(request|need|require)\w*\b.*\baccommodations?\b/, (q, c) =>
     !/^no\b/i.test(c.answers.eeo.disability) && !/\bdo not have\b/i.test(c.answers.eeo.disability) ? NEXT
       : q.options?.length || q.type === "checkbox" ? yesNo(q, false, "eeo") : q.required ? { kind: "value", value: "No", source: "eeo" } : { kind: "skip", reason: "no accommodation needed" }],
-  [/^(?!.*\b(test\w*|users?|accessib\w*|products?|design\w*|build\w*|applications?|insurance|benefits)\b).*\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b/, /^no\b/], "eeo"), { allow: ["other"] }],
+  [/^(?!.*\b(test\w*|users?|accessib\w*|products?|design\w*|build\w*|applications?|insurance|benefits)\b).*\bdisabilit/, (q, c) => choice(q, c.answers.eeo.disability, [/^no i do not have a disability/, /\bdo not have a disability\b(?!.*\b(but|had|past|history)\b)/, ...NO], "eeo"), { allow: ["other"] }],
 ];
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
