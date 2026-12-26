@@ -56,6 +56,9 @@ const PRIVATE = /\b(born|earn\w*|making|paid|salary|tobacco|nicotine|drugs?|mari
 // what may be learned at all: her skills and work set-up, the same for every employer (an allow-list, not a deny-list)
 const LEARN_OK = /\b(how many years|years of|years experience|rate your|rating of|proficiency level|skill level|(testing|test|qa|automation) tools?|tools (do you|have you)|programming languages?|operating systems?|experience\w*|knowledge|understanding|familiar\w*|proficien\w*|skills?|expertise|frameworks?|technolog\w*|platforms?|configuration|setup|tools?|languages?|environments?|servers?|devices?|laptop|computer|operating systems?|comfortable|willing|worked with|tested|testing|automation|qa|certifications?|fundamentals|git|aws|api|degree|major|field of study|school|university|college|job title|title|city|state|shifts?|schedule|hours|prefer\w*|(first|last|middle|given|family|preferred|full|legal) name|surname|e ?mail)\b/i;
 
+/** A private topic (health, record, pay, age, origin ...), whatever the answer's length: never leaves her browser. */
+export const privateTopic = (label: string): boolean => PRIVATE.test(norm(label));
+
 /** Secrets, pay, links, per-company texts, private topics and the automation question: never kept or reused. */
 export function unsafeToKeep(label: string): boolean {
   return PRIVATE.test(norm(label)) || NEVER.test(label) || asksAboutAutomation(label);

@@ -89,10 +89,13 @@ async function markSent(id, tabId) {
   await needsSet(id, null).catch(() => {});
 }
 // test-and-set in one step (through the same queue as the ticks): of two pages of one posting only one may press
-const claim = (id, tabId, auto) => locked(async () => {
-  const k = "u:sent:" + id;
-  const at = (await chrome.storage.local.get(k))[k];
-  if (at) return { granted: false, at };
+// (pk: the posting itself, its site + code: one posting stored under two ids, an Indeed copy beside the company's own,
+// still gets one press)
+const claim = (id, tabId, auto, pk) => locked(async () => {
+  const k = "u:sent:" + id, kp = pk ? "u:sentp:" + String(pk).slice(0, 200) : "";
+  const got = await chrome.storage.local.get(kp ? [k, kp] : [k]);
+  if (got[k]) return { granted: false, at: got[k] };
+  if (kp && got[kp]) return { granted: false, at: got[kp], twin: true };
   // an automatic tab that the clean-up has just given up (5-minute limit) gets no claim: a mark without a press would
   // keep the posting from ever being tried again. A tab that gets the claim is given fresh time for its press.
   if (auto && tabId != null) {
@@ -101,7 +104,8 @@ const claim = (id, tabId, auto) => locked(async () => {
     autoTabs[tabId] = { ...autoTabs[tabId], at: Date.now() };
     await chrome.storage.local.set({ autoTabs });
   }
-  await chrome.storage.local.set({ [k]: new Date().toISOString() });
+  const now = new Date().toISOString();
+  await chrome.storage.local.set(kp ? { [k]: now, [kp]: now } : { [k]: now });
   return { granted: true };
 });
 async function pressNote(id) {
@@ -414,7 +418,7 @@ async function handle(msg, sender) {
   if (msg.type === "inbox") { const r = await inboxSafe(msg.body); if (msg.body && msg.body.sent && msg.body.job) await markSent(msg.body.job, sender.tab ? sender.tab.id : null).catch(() => {}); if (msg.body && msg.body.sent) lineupSent(sender.tab && sender.tab.id, msg.body.job).catch(() => {}); return { ok: true, data: r }; }
   if (msg.type === "lineup") return { ok: true, data: await lineup(msg.act) };
   if (msg.type === "claim") {
-const r = await claim(msg.id, sender.tab ? sender.tab.id : null, !!msg.auto); if (r.granted) { await chrome.storage.local.set({ lastClaim: Date.now() }); pressNote(msg.id).catch(() => {}); } return { ok: true, data: r }; }
+const r = await claim(msg.id, sender.tab ? sender.tab.id : null, !!msg.auto, typeof msg.pk === "string" ? msg.pk : ""); if (r.granted) { await chrome.storage.local.set({ lastClaim: Date.now() }); pressNote(msg.id).catch(() => {}); } return { ok: true, data: r }; }
   // is this tab one the automatic sender opened? (the page asks: its own note does not survive a move to another site or frame)
   if (msg.type === "vouch?") {
     // a tab this extension opened at the posting's own address (automatic sender or One by one)

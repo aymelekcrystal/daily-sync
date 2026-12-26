@@ -42,7 +42,10 @@ export function readInPage(): PageField[] {
     let a = el.parentElement;
     for (let i = 0; a && a !== document.body && i < 6; i++, a = a.parentElement) {
       const as = getComputedStyle(a);
-      if (parseFloat(as.opacity) === 0 && as.transitionDuration === "0s" && as.animationName === "none") return false;
+      // (a wrapper that fades in is at 0 only for a moment and is read again; one that stays at 0 is a trap)
+      if (parseFloat(as.opacity) === 0) return false;
+      // clipped away: a "visually hidden" wrapper of one pixel, or one of no height that cuts off what is in it
+      if (as.overflow !== "visible" || as.clipPath !== "none" || (as.clip && as.clip !== "auto")) { const ar = a.getBoundingClientRect(); if (ar.width <= 1 || ar.height <= 1) return false; }
       if ((as.position === "absolute" || as.position === "fixed") && as.overflow !== "visible") { const ar = a.getBoundingClientRect(); if (ar.width === 0 && ar.height === 0) return false; }
       if ((as.position === "absolute" || as.position === "fixed") && parseFloat(as.width) === 0 && parseFloat(as.height) === 0) return false;
     }
@@ -377,9 +380,23 @@ export function readInPage(): PageField[] {
       }
       return "";
     };
+    // "Yes ( ) No ( )": the words stand before each button. Then the last button has nothing after it and the first
+    // has a word before it; reading "after" would name every button by its neighbour's word.
+    const before = (x: HTMLInputElement): string => {
+      for (let n = x.previousSibling; n; n = n.previousSibling) {
+        if (n.nodeType === 3) { const v = clean(n.textContent); if (v) return v; continue; }
+        if (n.nodeType !== 1) continue;
+        const e = n as HTMLElement;
+        if (e.tagName === "BR") continue;
+        if (e.matches("input,select,textarea") || e.querySelector("input,select,textarea")) return "";
+        return clean(e.textContent);
+      }
+      return "";
+    };
     const names = g.map((x) => strip(labelOf(x)));
     const same = new Set(names).size < g.length || names.some((n) => !!n && n === strip(label));
-    g.forEach((x, i) => { optionKeys[(same ? after(x) || x.value : names[i] || x.value) || `option ${i + 1}`] = tag(x); });
+    const lead = same && g.length > 1 && !after(g[g.length - 1]!) && !!before(g[0]!);
+    g.forEach((x, i) => { optionKeys[(same ? (lead ? before(x) : after(x)) || x.value : names[i] || x.value) || `option ${i + 1}`] = tag(x); });
     out.push({ key: optionKeys[Object.keys(optionKeys)[0]!]!, label: strip(label), type: isRadio ? "radio" : "multiselect", required: g.some((x) => x.required) || isReq(first, label), options: Object.keys(optionKeys), optionKeys });
   }
   // a country-code picker in front of the phone box, labelled only "Search" / "Select" (Rippling)

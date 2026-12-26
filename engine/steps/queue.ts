@@ -76,6 +76,12 @@ export function autoOk(r: JobRecord, maxProblems: number): boolean {
   return autoBase(r, maxProblems) && !r.form!.items.some((i) => i.need) && readyToSubmit(reviewJob(r), new Map());
 }
 
+// where the cloud browser ended up is not always the posting: a sign-in page, "job not found", a job search, a
+// talent-community form. Such an address is never handed to her browser as the posting, and never sent by itself there.
+const STRAY = /\/introduceYourself\b|JobNotFound|\/(login|signin|sign-in|authenticate|authsvc|account)(\/|$|\?)|\/u\/login|\/jobs\/search\/?$|^https?:\/\/(login|signin|atoz-login|signin-us)\./i;
+export const strayUrl = (u: string | undefined): boolean => !!u && STRAY.test(u);
+const formUrl = (r: JobRecord): string => (r.form?.url && !strayUrl(r.form.url) ? r.form.url : r.job.url);
+
 export function writeQueue(cfg: Config, store: JobStore): number {
   const p = cfg.profile;
   // a trial cap: automatic sends so far count against limits.autoTotal
@@ -102,7 +108,7 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     state: r.state,
     company: r.job.company,
     title: r.job.title,
-    url: r.form?.url ?? r.job.url,
+    url: formUrl(r),
     salary: r.job.salary ?? "",
     resume: r.tailor?.pdfPath,
     cover: r.form?.coverPath,
@@ -113,10 +119,10 @@ export function writeQueue(cfg: Config, store: JobStore): number {
     // "try every waiting one" in her browser: this one may be sent there when her own answers fill every required box
     full: !held && !pressed.has(r.id) && autoBase(r, p.limits.autoMaxProblems),
     // left to her only because the cloud could not get in: her Chrome may send it when every required box is filled
-    chrome: !held && !pressed.has(r.id) && chromeOk(r, p.limits.autoMaxProblems),
+    chrome: !held && !pressed.has(r.id) && !strayUrl(r.form?.url) && chromeOk(r, p.limits.autoMaxProblems),
     // why it needs her (account, picture code, robot check...), shown in the extension's "needs you" list
     manual: r.form?.manual,
-    go: fixUrl(r.form?.url ?? r.job.url, r.id),
+    go: fixUrl(formUrl(r), r.id),
     items: (r.form?.items ?? []).map((i) => ({ n: i.n, label: i.label, type: i.type, required: i.required, answer: i.answer, drafted: i.drafted })),
   }));
   const bank: Record<string, string> = {
