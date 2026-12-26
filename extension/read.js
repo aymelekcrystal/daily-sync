@@ -1194,7 +1194,7 @@ self.__dsRead = function () { var __name = function (f) { return f; }; return (f
     const v = String(value).trim();
     if (q.type === "date") return /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$/.test(v);
     if (q.type === "number") return /^-?\d+(\.\d+)?$/.test(v.replace(/[$,]/g, ""));
-    if ((q.type === "text" || q.type === "textarea" || !q.type) && !q.options?.length && YES_NO.test(v)) return q.label.split(/[.?!:]\s+/).some((x) => YES_NO_Q.test(n2(x)));
+    if ((q.type === "text" || q.type === "textarea" || !q.type) && !q.options?.length && YES_NO.test(v)) return /\byes ?\/ ?no\b/i.test(q.label) || q.label.split(/[.?!:]\s+/).some((x) => YES_NO_Q.test(n2(x)));
     return true;
   }
   function answerFor(q, c) {
