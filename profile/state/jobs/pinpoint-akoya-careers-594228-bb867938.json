@@ -853,6 +853,14 @@
     "required": true,
     "answer": "27616",
     "standard": false
+   },
+   {
+    "n": 26,
+    "label": "Tell us why you are interested in this role and in working for Akoya.Please write your response yourself, and don't rely on AI tools. We're more interested in your reasoning, and we don't expect a \"perfect\" or polished response.",
+    "type": "textarea",
+    "required": false,
+    "answer": "I'm interested in this role because it asks for the kind of work I enjoy most: writing test code, building out frameworks, and helping a team think about quality before development starts. At Teladoc I architect a TypeScript and Playwright framework, run suites in Jenkins, and join refinement sessions to clarify acceptance criteria and agree on automation scope early, which is close to the shift-left approach in your posting. I also mentor other QA engineers on automation design and debugging flaky tests, and I'd like to do that at a senior level. I haven't worked with Cypress, k6 or AWS directly, but I've used Playwright, Postman, REST Assured and JMeter, so I expect to pick those up quickly. What draws me to Akoya is the chance to help shape how quality scales at a growing fintech, working alongside a Principal SET with a small team of engineers. I started my career at Affirm, so I know how much trust matters when software touches people's money.",
+    "drafted": true
    }
   ]
  },
