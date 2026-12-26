@@ -13,6 +13,8 @@ const Money = z.number().int().positive();
 export const ProfileSchema = z.object({
   person: z.object({
     firstName: z.string().min(1),
+    // her legal first name, for a box that asks for the legal name; every other name box gets firstName
+    legalFirstName: z.string().min(1).optional(),
     lastName: z.string().min(1),
     email: z.string().email(),
     phone: z.object({ digits: z.string().regex(/^\d{10}$/), display: z.string(), type: z.enum(["mobile", "home", "work"]) }),

@@ -139,10 +139,13 @@ const RULES: Rule[] = [
   [/(resume|curriculum vitae)|\bcv\b/, (q) => (q.type === "file" || (q.type !== "text" && q.type !== "textarea" && /attach|upload/.test(n(q.label))) ? { kind: "file", file: "resume" } : { kind: "ask", reason: "resume as text" })],
   [/\bcover letter\b/, (q) => (q.required ? { kind: "file", file: "cover" } : { kind: "skip", reason: "optional cover letter" })],
   // identity
-  [/^(legal )?first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
+  // a box that asks for the legal name gets her legal first name, every other name box the name she goes by
+  [/^(legal first name|first name legal|legal given name|(what is your )?legal first name|first name as (it )?appears on (a |your )?(government |legal )?(issued )?(id|identification|documents?))$/, (_q, c) => (c.profile.person.legalFirstName ? { kind: "value", value: c.profile.person.legalFirstName, source: "profile" } : { kind: "ask", reason: "legal first name" })],
+  [/^(full )?legal name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$/, (_q, c) => (c.profile.person.legalFirstName ? { kind: "value", value: `${c.profile.person.legalFirstName} ${c.profile.person.lastName}`, source: "profile" } : { kind: "ask", reason: "legal name" })],
+  [/^first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
   [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
   [/^(what is your )?preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
-  [/^(full |legal )?name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$|^your name$|^name and surname$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
+  [/^(full )?name( first and last| first last| first middle last)?$|^your name$|^name and surname$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
   [/^(your )?(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
   [/\b(phone|mobile|cell|telephone)\b(?!.*\b(country|code|extension|ext|type|carrier)\b)(?<!\b(country|code) .*)/, (q, c) => phone(q, c)],
   // she is a US citizen (profile): status pickers get "US Citizen"
