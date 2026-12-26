@@ -23,6 +23,10 @@ so the engine can later run for someone else with their own profile.
 4. **Review in Slack** (#applications): one message per job with Gönder / Düzelt / Atla. Gönder and Düzelt open
    the page in her Chrome; the extension fills it (Gönder also presses Submit when every required box is filled).
    Atla goes through job-radar's Slack watcher to `quick.yml`.
+   **Emailed codes**: when a site mails a one-time code ("confirm your identity"), the background reads it from
+   Gmail's unread-mail feed with the sign-in her Chrome already has (no password; the application Gmail must be signed
+   in there) and the page code types it. A code goes only to the posting's own site and only from that site's or
+   company's mail. A code that checks for a person (Greenhouse) and codes by text message are left to her.
 5. **Learn and record**: the extension writes what she typed and what she sent into `profile/state/inbox/`. A
    send starts `quick.yml` at once: the job is marked sent, added to the ledger, and moved to #applied with its
    resume and cover letter. Typed answers are learned at the next run; her rewrites of drafts become style

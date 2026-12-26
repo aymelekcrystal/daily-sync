@@ -18,7 +18,20 @@ function email() {
   app.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!document.getElementById("primary-email-1").value || !document.getElementById("legal-1").checked) return;
-    setTimeout(form, 500);
+    setTimeout(/code=/.test(location.search) ? code : form, 500);
+  });
+}
+// the site mails a one-time code before the form opens (?code=1), or asks for one to check for a person (?code=human)
+function code() {
+  window.__or.pages.push("code");
+  const human = /code=human/.test(location.search);
+  app.innerHTML = `<form novalidate><h2>Confirm your identity</h2><p>We sent a one-time pass code to your email address. ${human ? "Enter it to confirm you're a human." : "It expires in 10 minutes."}</p>
+    <div class="pins">${[1, 2, 3, 4, 5, 6].map((i) => `<input id="pin-code-${i}" type="text" inputmode="numeric" maxlength="1" aria-label="Digit ${i}">`).join("")}</div>
+    <button type="button" id="again">SEND NEW CODE</button> <button type="submit">VERIFY</button></form>`;
+  app.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    window.__or.typed = [...app.querySelectorAll(".pins input")].map((i) => i.value).join("");
+    if (window.__or.typed === "482913") setTimeout(form, 300);
   });
 }
 function form() {

@@ -154,6 +154,54 @@ run("Workday: every page of the application in her Chrome", { concurrent: true }
     await page.close();
   }, 90000);
 
+  const oracleCode = async (search: string, reply: object | null) => {
+    const q = { ...queue, ctx: { ...queue.ctx, answers: { ...cfg.answers, facts: { ...(cfg.answers.facts ?? {}), attest: true } } }, jobs: [{ id: "oracle:acme:9", company: "Acme", title: "QA", url: "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/9", resume: "profile/state/pdf/x/Crystal_Aymelek_Resume.pdf", chrome: true, manual: "this site needs an account first", items: [] }] };
+    const page = await browser.newPage();
+    await page.addInitScript(stub(q) + `
+      window.__asked = [];
+      { const old = window.chrome.runtime.sendMessage; window.chrome.runtime.sendMessage = (m, cb) => m.type === "mail:code" ? (window.__asked.push(m), setTimeout(() => cb({ ok: true, data: window.__asked.length > 1 ? ${JSON.stringify(reply)} : { code: "" } }), 5)) : old(m, cb); }`);
+    await page.goto(fixture.replace("form-workday", "form-oracle") + search + "#ds=" + encodeURIComponent("oracle:acme:9") + "&send=1&auto=1");
+    await page.addScriptTag({ content: ext("read.js") });
+    await page.addScriptTag({ content: ext("content.js") });
+    await page.waitForFunction(() => (window as unknown as W).__msgs.some((m) => m.type === "auto:done"), undefined, { timeout: 80000 });
+    const w = await page.evaluate(() => ({ or: (window as unknown as { __or: { pages: string[]; submitted: boolean; typed?: string } }).__or, asked: (window as unknown as { __asked: { length: number; since: number }[] }).__asked, msgs: (window as unknown as W).__msgs, all: JSON.stringify([(window as unknown as W).__inbox, (window as unknown as { __store: object }).__store]) }));
+    return { page, w };
+  };
+
+  it("Oracle: the code the site mailed is typed once it arrives, then the form is filled and sent; it is recorded nowhere", async () => {
+    const { page, w } = await oracleCode("?code=1", { code: "482913" });
+    expect(w.asked).toHaveLength(2); // the first look found nothing yet
+    expect(w.asked[0]!.length).toBe(6);
+    expect(w.or).toEqual({ pages: ["email", "code", "form"], submitted: true, typed: "482913" });
+    expect(w.msgs.at(-1)).toMatchObject({ sent: true });
+    expect(w.all).not.toContain("482913");
+    await page.close();
+  }, 100000);
+
+  it("a mailed code that checks for a person is hers: never asked for, never typed; once she typed it the form is filled", async () => {
+    const { page, w } = await oracleCode("?code=human", { code: "482913" });
+    expect(w.asked).toEqual([]);
+    expect(w.or.typed).toBeUndefined();
+    expect(w.msgs.at(-1)).toMatchObject({ sent: false });
+    expect(w.msgs.at(-1)!.why).toMatch(/mailed a code that is left to you/);
+    for (let i = 0; i < 6; i++) { await page.focus(`#pin-code-${i + 1}`); await page.keyboard.type("482913"[i]!); }
+    await page.click("text=VERIFY");
+    await page.waitForFunction(() => (document.getElementById("fn") as HTMLInputElement | null)?.value === "Crystal", undefined, { timeout: 20000 });
+    expect(await page.evaluate(() => (window as unknown as { __or: { submitted: boolean } }).__or.submitted)).toBe(false);
+    await page.close();
+  }, 100000);
+
+  it("a wrong or unreadable code is left to her, and the page is not tried again by itself", async () => {
+    for (const reply of [{ code: "111111" }, { why: "Your application Gmail is not signed in in this Chrome." }]) {
+      const { page, w } = await oracleCode("?code=1", reply);
+      expect(w.or.pages).toEqual(["email", "code"]);
+      expect(w.msgs.at(-1)).toMatchObject({ sent: false });
+      await page.waitForTimeout(5000);
+      expect(await page.evaluate(() => (window as unknown as { __asked: unknown[] }).__asked.length)).toBe(2);
+      await page.close();
+    }
+  }, 160000);
+
   it("her Chrome never sends a talent-community page (name but no resume), nor past a robot-check box", async () => {
     for (const search of ["", "?robot=1"]) {
       // the robot-check case is a job allowed to go out by itself anyway: only the check may stop it
