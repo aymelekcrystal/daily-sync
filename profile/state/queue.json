@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:03:03.608Z",
+ "updated": "2026-12-26T16:48:11.318Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
@@ -4971,7 +4971,9 @@
      "n": 15,
      "label": "Describe a mobile app you tested on both Android and iOS. Which tools did you use (Appium, UIAutomator, Espresso, XCUITest), and what was the hardest mobile-specific problem you solved?",
      "type": "textarea",
-     "required": true
+     "required": true,
+     "answer": "I can't point to a mobile app I tested on both Android and iOS with Appium, UIAutomator, Espresso, or XCUITest, because my hands-on automation has been on web and API. My mobile experience at Pendo was reviewing web and mobile user stories and checking functional behavior against the documented specifications. The hardest problem I can speak to from real work is flaky tests, which I diagnose at Teladoc by looking at timing, locators, test data dependencies, and application behavior, and I expect those same habits to carry over to device and OS differences. I build with Playwright, Selenium, and the Page Object Model, which is the structure I would use to keep mobile tests maintainable with Appium. Rain's work on financial health for 3.5 million employees at companies like McDonald's and Marriott is what draws me, since mobile reliability matters when people use the product on their own phones.",
+     "drafted": true
     },
     {
      "n": 16,
