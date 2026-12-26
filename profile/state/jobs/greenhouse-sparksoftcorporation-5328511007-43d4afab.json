@@ -565,7 +565,8 @@
     "type": "select",
     "label": "This position requires U.S. citizenship pursuant to applicable federal government contract requirements. Are you a U.S. citizen?",
     "required": true,
-    "need": "not sure what it asks (words the rule was not written for: pursuant, applicable, federal, government)"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 16,

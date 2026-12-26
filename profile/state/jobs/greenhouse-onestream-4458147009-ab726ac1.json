@@ -1091,16 +1091,16 @@
     "type": "select",
     "label": "Will you now or in the future require OneStream to sponsor your employment visa status/work authorization in the country/province you are applying for?",
     "required": true,
-    "answer": "No",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 16,
     "type": "select",
     "label": "Are you legally authorized to work in the country/province where this position is located?",
     "required": true,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 17,

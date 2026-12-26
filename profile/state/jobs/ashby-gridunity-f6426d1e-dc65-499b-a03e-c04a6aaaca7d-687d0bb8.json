@@ -334,7 +334,8 @@
     "type": "radio",
     "label": "Do you now, or will you ever, require sponsorship to work in the United States?",
     "required": true,
-    "need": "not sure what it asks (words the rule was not written for: ever)"
+    "answer": "No",
+    "standard": false
    },
    {
     "n": 3,
@@ -446,7 +447,8 @@
     "type": "radio",
     "label": "Do you now, or will you ever, require sponsorship to work in the United States?",
     "required": true,
-    "need": "required, not filled"
+    "answer": "No",
+    "standard": false
    },
    {
     "n": 18,
@@ -488,7 +490,8 @@
     "type": "text",
     "label": "Linkedin Profile",
     "required": true,
-    "need": "required, not filled"
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
    },
    {
     "n": 24,

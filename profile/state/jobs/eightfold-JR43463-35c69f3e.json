@@ -1039,8 +1039,8 @@
     "type": "select",
     "label": "Do you require sponsorship to legally work in the job location?",
     "required": true,
-    "answer": "NO",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 15,

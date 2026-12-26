@@ -250,14 +250,16 @@
     "type": "select",
     "label": "This position requires you be located or willing to relocate to Pineville, Louisiana. Please select \"Yes\" to acknowledge.",
     "required": true,
-    "need": "not sure what it asks (words the rule was not written for: position, requires, pineville, louisiana)"
+    "answer": "Yes",
+    "standard": false
    },
    {
     "n": 11,
     "type": "text",
     "label": "What is your ideal start date?",
     "required": false,
-    "need": "not sure what it asks (words the rule was not written for: ideal)"
+    "answer": "Within 2 weeks",
+    "standard": false
    },
    {
     "n": 12,

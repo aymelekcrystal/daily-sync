@@ -557,7 +557,8 @@
     "type": "select",
     "label": "Do you now or in the future require U.S. work authorization through CPT, OPT, or employer sponsorship (such as H-1B sponsorship or transfer, green card, or STEM OPT training plan)?",
     "required": true,
-    "need": "not sure what it asks (words the rule was not written for: through, green, card)"
+    "answer": "No",
+    "standard": false
    },
    {
     "n": 11,
@@ -629,7 +630,8 @@
     "type": "text",
     "label": "LinkedIn Profile URL: Please ensure your LinkedIn profile is current and up to date as it will be reviewed by our Talent team as part of the interview process.",
     "required": true,
-    "need": "not sure what it asks (words the rule was not written for: ensure, up, date, reviewed)"
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
    }
   ],
   "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)"

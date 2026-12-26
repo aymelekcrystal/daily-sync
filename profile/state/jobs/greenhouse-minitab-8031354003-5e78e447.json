@@ -623,8 +623,8 @@
     "type": "select",
     "label": "Are you authorized to work in the country you are applying to?",
     "required": true,
-    "answer": "YES",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 8,
