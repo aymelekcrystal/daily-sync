@@ -1,0 +1,97 @@
+{
+ "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:5322",
+ "state": "posted",
+ "job": {
+  "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:5322",
+  "ats": "oracle",
+  "board": "oracle/fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "title": "Sr. SDET I",
+  "company": "Verisk",
+  "location": "Lehi, UT, United States",
+  "url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5322",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "first_seen": "2026-12-15T20:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Lehi, UT, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nAt Verisk, the Claims Solutions business unit supports end-to-end claims handling with analytic and automation tools. Those tools streamline workflow, improve claims management and help create better customer experiences. The software you test is used by insurance market and restoration professionals, so its quality shows up in their daily work.\nAs a Sr SDET I (Software Development Engineer in Test), you build and maintain the automated tests that keep that software dependable. You also grow the automation frameworks, sharpen test coverage and mentor more junior automation engineers while reporting to the SDET Team Lead. The role is hybrid, with two days a week in the office. Quality you automate is quality they can count on.\n## Responsibilities\nWhat You'll Be Doing\n• Help develop and run automated tests, plus the occasional manual test, so the software gets checked thoroughly.\n• Test plans, test cases and test reports come from you: you design, create, maintain and document them so everyone can see what was tested and why.\n• Partner with junior test engineers to build estimates, then report status to management so planning stays clear.\n• Push the existing automation frameworks forward by expanding them, improving them and bringing in new ideas.\n• Review test reports, dig into what they show and summarize the findings for the stakeholders who rely on them.\n• Strengthen the team's code by reviewing other automation engineers' work, pair programming and mentoring whenever it helps.\n• Keep researching and expanding strategies that increase how much of the application your tests cover.\n• Work hybrid, with two days a week in the office.\n• Take on the full scope of the role, including other duties that come up along the way.\n• Explain technical concepts clearly, in writing and in conversation, so colleagues and stakeholders stay aligned.\n• Carry out these duties with or without reasonable accommodation.\n## Qualifications\nMust-haves:\n• 4+ years in the software industry, with hands-on experience in software quality test automation\n• 4+ years of professional software development experience across front-end and back-end applications\n• Solid working knowledge of object-oriented programming, automation testing, databases, networking, web services and UI applications\n• Strong command of CI/CD and build pipelines\n• Experience tracking work in Jira, Azure DevOps or a similar issue tracking tool\n• Strong knowledge of C# or another object-oriented language\n• Strong grasp of software architecture, including SOLID, design patterns and design principles\n• Strong understanding of system architecture, such as microservices, containers, multi-process applications and APIs\nNice-to-haves:\n• A degree in computer science, information systems or a similar technical field\n#LI-MB1\n#LI-Hybrid",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:45.029Z",
+   "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:29.685Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Hands-on software test automation SDET, 4+ years, hybrid office in the US.",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/oracle_fa-ewmy-saasfaprod1_fa_ocs_oraclecloud_com_CX_1_5322/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T4",
+   "T3",
+   "T7",
+   "T8",
+   "T12",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A8",
+   "P1",
+   "P2",
+   "P3",
+   "P10",
+   "P6",
+   "F1",
+   "F5",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "system architecture such as microservices, containers, multi-process applications and APIs"
+   ]
+  }
+ },
+ "form": {
+  "ats": "oracle",
+  "url": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5322",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251869.662439"
+ }
+}

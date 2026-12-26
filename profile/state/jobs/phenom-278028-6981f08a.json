@@ -1,6 +1,6 @@
 {
  "id": "phenom:278028",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "phenom:278028",
   "ats": "phenom",
@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:21:49.194Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:24:32.365Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -115,11 +120,13 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site needs an account first"
+  "manual": "this site needs an account first",
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797474425.439919"
+  "ts": "1797474425.439919",
+  "removed": true
  },
- "checkedAt": "2026-12-23T20:08:05.936Z"
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

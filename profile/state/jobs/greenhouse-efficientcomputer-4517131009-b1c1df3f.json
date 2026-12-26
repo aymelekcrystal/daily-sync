@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:efficientcomputer:4517131009",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:efficientcomputer:4517131009",
+  "ats": "greenhouse",
+  "board": "greenhouse/efficientcomputer",
+  "title": "Test Engineer",
+  "company": "Efficient Computer",
+  "location": "San Francisco, Bay Area (+2 more)",
+  "url": "https://job-boards.greenhouse.io/efficientcomputer/jobs/4517131009",
+  "posted": "2026-12-03T20:38:18+00:00",
+  "first_seen": "2026-12-25T16:30:00+00:00",
+  "salary": "$150,000 – $190,000",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco, Bay Area (+2 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Efficient Computer is rethinking computing from the ground up to solve one of AI's biggest challenges: energy. Our Fabric architecture delivers a 10–100x improvement in energy efficiency for general-purpose computation, including AI, while supporting familiar programming languages and software frameworks—unlocking new possibilities for autonomous machines, intelligent infrastructure, wearables, and space systems. With our first processor, Electron E1, now shipping in volume and more than $97 million in Series B financing recently announced, we're accelerating customer deployments and scaling our architecture to data center performance. Join us to build the hardware and software that bring intelligence wherever it's needed and help shape the next generation of computing.\nEfficient Computer is a fabless semiconductor startup headquartered in Pittsburgh, PA, building energy-efficient processors for edge compute, embedded AI, and high-performance applications. Our team designs, tapes out, and brings up custom silicon across multiple process nodes, working closely with world-class foundry and OSAT partners to deliver differentiated chips from concept to production. Efficient Computer is looking for a Test Engineer with hands-on DFT and fabless semiconductor test experience to join our Operations team. This is a mid-level role sitting at the intersection of Hardware Engineering and Supply Chain and Operations.\nThe right candidate has worked across the full test lifecycle - from DFT strategy and ATPG pattern generation through ATE bringup, OSAT coordination, and production test - and is equally comfortable working with external suppliers as they are with internal hardware engineers. You will serve as the primary interface between our engineering team and our foundry, OSAT, and test partners, owning test engineering across our active chip programs and scaling that foundation to future products.\nWhat You Will Do\nDFT Strategy and Pattern Development\n• Partner with external design partners and internal hardware engineers to define and execute DFT strategy for each chip program\n• Generate, validate, and deliver ATPG patterns including scan, MBIST, JTAG, and embedded memory read and write sequences\n• Develop and maintain STIL and PDL test program files for ATE execution\n• Drive DFT sign-off deliverables and resolve pattern-level issues in coordination with external partners\n• Support setup pattern generation including power-up and power-down sequences, DFT entry sequences, and test mode initialization\n• Understand and define power rail sequencing requirements for ATE execution to ensure safe device bringup\nATE Bringup and Test Program Development\n• Develop and debug test programs on ATE platforms including Advantest and Teradyne systems\n• Execute first silicon bringup on new tapeouts in partnership with hardware engineers and OSAT test teams\n• Characterize device behavior across voltage, temperature, and frequency corners\n• Support load board bring-up and interface hardware validation\n• Define and manage test flows including wafer probe, final test, and bin sort\n• Understand test time optimization strategies such as pattern flow sequencing to minimize unnecessary power cycles\nOSAT and Supplier Coordination\n• Serve as the primary test engineering interface with OSAT partners and test houses\n• Manage test program handoff to OSAT including documentation, qualification, and acceptance criteria\n• Coordinate pattern delivery between design partners and OSAT to ensure format compatibility across STIL and SVF as required\n• Track and analyze yield data from probe and final test, escalate anomalies, and drive corrective actions\n• Support die traceability and OTP programming flows in production bin sort\n• Coordinate with supply chain and operations on test capacity planning and lot scheduling\nCross-Program Ownership\n• Own test engineering across multiple active chip programs simultaneously\n• Build scalable test infrastructure and documentation that carries forward to future programs\n• Contribute to DFT reviews, tapeout checklists, and test escape analysis\n• Help define and mature internal test engineering capabilities over time\nWhat You Bring\nRequired\n• 5+ years of semiconductor test engineering experience in a fabless or IDM environment\n• Hands-on DFT experience including scan insertion, ATPG, MBIST, and JTAG boundary scan\n• Experience generating and validating STIL patterns and working with test pattern delivery packages\n• ATE test program development experience on Advantest or Teradyne platforms\n• Experience supporting wafer probe and final test at an OSAT or test house, including load board bringup\n• Familiarity with power sequencing requirements and DFT entry flows for ATE test program development\n• Ability to work directly with external design partners and OSAT suppliers to coordinate pattern delivery and test execution\n• Strong written and verbal communication skills - this role requires ongoing collaboration with external partners across multiple time zones\nPreferred\n• Experience with embedded memory test including characterization and programming of non-volatile memory technologies\n• Exposure to high-speed serial interface test such as memory interfaces or camera and display interconnect protocols\n• Familiarity with DFT tools from major EDA vendors\n• Experience at a fabless startup or small team where test engineering scope is broad\n• Exposure to leading-edge process nodes at 28nm or below\n• Experience with ATE yield analysis and test time optimization\n• Scripting ability in Python or Perl for data analysis and test automation\n• Experience generating VCD from RTL simulation and porting to STIL format\nWe offer a competitive base salary for this role, generally ranging from $150,000 to $190,000, plus a 10% annual bonus, meaningful equity, and comprehensive benefits. Final compensation will depend on experience, level, and location, with flexibility for the right candidate.\nWhy Join Efficient?\nBuild what's next. At Efficient, you'll tackle big challenges with room to take ownership and make an impact. We back you with competitive pay, equity, a 401(k) match, company-paid benefits, paid parental leave, and flexibility—plus opportunities to grow your skills and career as we scale.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:20:07.878Z",
+   "note": "does not fit your background: Semiconductor chip ATE testing, not software QA (\"5+ years of semiconductor test engineeri"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Semiconductor chip ATE testing, not software QA (\"5+ years of semiconductor test engineering experience in a fabless or IDM environment\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

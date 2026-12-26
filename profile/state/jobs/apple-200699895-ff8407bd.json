@@ -1,0 +1,42 @@
+{
+ "id": "apple:200699895",
+ "state": "skipped",
+ "job": {
+  "id": "apple:200699895",
+  "ats": "apple",
+  "board": "apple/Apple",
+  "title": "Staff Software Engineer, Evaluation Data and Analytics - AI Evaluation Platform",
+  "company": "Apple",
+  "location": "Seattle",
+  "url": "https://jobs.apple.com/en-us/details/200699895/staff-software-engineer-evaluation-data-and-analytics-ai-evaluation-platform",
+  "posted": "2026-12-16T20:11:04+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Seattle",
+  "ai": true,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Join Apple Services Engineering to turn AI evaluation results into answers teams can trust. We are seeking a staff software engineer to own the evaluation data layer: the schema, services, and analytics that turn raw results into answers, built on Apple's shared data infrastructure. You will design how evaluation results, traces, and labels are modeled and queried, from a single trial to org-wide trends, and make run-vs-run comparisons fast and correct. You will partner with evaluation scientists, platform engineers, and the data platform team that runs the underlying storage and compute. We are looking for engineers who treat a wrong number as a production incident.\n## Description\nWe're building the evaluation platform that will serve all of Apple's generative AI and agent systems: models, agents, RAG, embeddings, and skills. Every evaluation result flows through our data layer, and the decisions we make about how that data is modeled in the next year will be expensive to undo. We need a staff engineer to own this domain end to end.\nOur results live on shared data infrastructure owned by Apple's data platform team. You'll own what sits on top of it: the canonical data model for runs, samples, trials, turns, scores, trajectories, and metadata, across very different kinds of systems; the services that make paired, sliced, statistically sound run-vs-run comparisons fast and correct; and the metric layer that lets teams redefine a metric and recompute it over past runs with no new model spend. You'll design how large traces are stored and retrieved for fast drill-down from a trend to a single trace, define data contracts with the platforms that send us traces, ingest human labels that arrive late, and implement access control, retention, and deletion for eval data in line with Apple's privacy standards.\nYou'll work with evaluation scientists who own methodology: they decide what a metric means and which test is right, and you make it correct, fast, and reproducible at any scale. When our needs outgrow what the shared infrastructure provides, you'll build it upstream with the data platform team, to their standards, so the whole org benefits rather than just us. As the platform grows, you'll be the technical lead for results and diagnosis, including the infrastructure for failure clustering and slice discovery. You'll work in Python with a team of 7-12 engineers.\n## Minimum qualifications\n8+ years of software engineering experience, with a track record of owning the technical direction of a data or analytics product or service built on shared infrastructure.\nData modeling as a core skill. You've designed schemas that held up as the domain changed: the right grain, versioning as a first-class dimension, and room for heterogeneous, per-team metadata without a rewrite.\nAnalytical store depth. You've built and tuned analytics workloads on modern analytical stores (for example Snowflake, BigQuery, Druid, or Trino over Iceberg). You understand partitioning, clustering and sort order, cardinality, materialized views, and why rollups must always agree with raw queries.\nExperimentation or metrics platform experience. You've built or owned the data layer of an A/B testing, experiment tracking, or metrics platform: metric definitions, paired comparisons, variance, and recomputing history when a definition changes.\nStatistical judgment. You're comfortable with variance, confidence intervals, significance, and aggregating noisy, non-deterministic results. You can spot a wrong test, even when someone else owns choosing it.\nLakehouse and large-object storage. You've worked with table formats like Iceberg, Delta, or Hudi and engines like Trino or Spark, and you can design how large traces are stored and retrieved on shared infrastructure where cost and retrieval latency both matter.\nData pipeline integrity. You've built ingest and sync paths (CDC, outbox, Kafka, or similar) with idempotency, late-arriving data, and recovery in mind.\nPython as primary language. Strong with FastAPI, Pydantic, and the ecosystem. You've built query APIs that other teams and products depend on.\nOperational ownership. You've owned on-call, incident response, and cost for production data systems. You set the standard for testing and monitoring that others follow.\nCross-team influence. You've represented one team's needs to another, landed shared standards, and made an underfunded partner team want to work with you. You write clear design docs and decision records.\n## Preferred qualifications\nExperience across more than one analytical store, and a clear view of when each one fits\nFamiliarity with LLM or agent evaluation concepts, or a demonstrated habit of learning new domains quickly\nExperience with trace or telemetry data (OpenTelemetry, LLM tracing, event streaming)\nPrivacy-sensitive data work: row-level access control, retention, and deletion that reaches derived data\nMulti-tenant data platforms: quotas, per-team cost attribution, and noisy-neighbor isolation\nExperience with embeddings, clustering, or slice discovery over large datasets\nBackground in startup or early-stage environments where you wore multiple hats",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:20:07.878Z",
+   "note": "does not fit your background: Data platform software engineering, not testing or evaluation work (\"own the evaluation da"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Data platform software engineering, not testing or evaluation work (\"own the evaluation data layer: the schema, services, and analytics\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

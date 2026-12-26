@@ -1,6 +1,6 @@
 {
  "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:3651",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1:3651",
   "ats": "oracle",
@@ -65,6 +65,11 @@
    "state": "posted",
    "at": "2026-12-23T20:21:37.965Z",
    "note": "resume rebuilt from her fixed resume, covers 100%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:24:32.365Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -111,11 +116,13 @@
   "fieldsHash": "",
   "questions": [],
   "items": [],
-  "manual": "this site needs an account first"
+  "manual": "this site needs an account first",
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797344828.241169"
+  "ts": "1797344828.241169",
+  "removed": true
  },
- "checkedAt": "2026-12-23T20:08:05.936Z"
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

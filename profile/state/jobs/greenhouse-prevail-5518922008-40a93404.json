@@ -718,8 +718,8 @@
     "type": "select",
     "label": "This is a remote position open only to candidates based in the United States. Do you currently live in the U.S.?",
     "required": true,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "not sure what it asks (a condition in another sentence)"
    },
    {
     "n": 17,
@@ -789,5 +789,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1798059187.010649"
- }
+ },
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

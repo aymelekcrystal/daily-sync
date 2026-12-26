@@ -347,8 +347,8 @@
     "type": "text",
     "label": "What is your gross annual salary expectation for this role, and do you have a specific notice period we should be aware of?",
     "required": true,
-    "answer": "$175,000",
-    "standard": true
+    "standard": true,
+    "need": "two questions in one box"
    },
    {
     "n": 11,
@@ -427,7 +427,7 @@
   "channel": "C0CRX0BEJ5Q",
   "ts": "1798145724.249159"
  },
- "checkedAt": "2026-12-23T20:08:05.936Z",
+ "checkedAt": "2026-12-26T02:24:32.365Z",
  "fit": {
   "ok": true,
   "why": "Playwright, API, mobile QA automation, remote US.",

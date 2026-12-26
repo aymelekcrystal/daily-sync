@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadConfig } from "../engine/core/config.js";
 import type { Question } from "../engine/core/types.js";
-import { answerFor, questionKey } from "../engine/forms/answers.js";
+import { answerFor, matchOption, questionKey } from "../engine/forms/answers.js";
 import type { Facts } from "../engine/forms/facts.js";
 import { neverLearn } from "../engine/forms/guards.js";
 import { root } from "./helpers.js";
@@ -37,6 +37,21 @@ function run(e: Example) {
 
 describe("fifth and sixth review: rules answer only what they were written for", () => {
   for (const e of EXAMPLES) it(`${e.id}: ${e.label.slice(0, 90)}`, () => expect(e.ok).toContain(run(e)));
+});
+
+describe("eighth review A3: her reply is an option only when it says that option", () => {
+  it("one word in a sentence is not the option", () => {
+    expect(matchOption(["Yes", "No"], "Sure, no problem")).toBeNull();
+    expect(matchOption(["Yes", "No", "N/A"], "I have tested a few")).toBeNull();
+    expect(matchOption(["Yes", "No"], "Not yet, but yes by January")).toBeNull();
+    expect(matchOption(["Yes", "No"], "US citizen, no sponsorship needed")).toBeNull();
+    expect(matchOption(["A", "B", "C"], "I have a B")).toBeNull();
+  });
+  it("a plain reply still counts", () => {
+    expect(matchOption(["Yes", "No"], "yes, I can")).toBe("Yes");
+    expect(matchOption(["Yes", "No"], "No")).toBe("No");
+    expect(matchOption(["US Citizen", "Green Card"], "yes, US citizen")).toBe("US Citizen");
+  });
 });
 
 describe("seventh review B12, X6: a saved answer only for the same question", () => {

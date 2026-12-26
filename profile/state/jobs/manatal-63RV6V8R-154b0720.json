@@ -168,7 +168,7 @@
     "type": "radio",
     "label": "Are you authorized to work in the United States of America without current OR future sponsorship?",
     "required": true,
-    "answer": "No",
+    "answer": "Yes",
     "standard": false,
     "fillFailed": true
    }
@@ -177,5 +177,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1798061256.254839"
- }
+ },
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

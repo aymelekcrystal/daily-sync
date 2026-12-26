@@ -833,7 +833,7 @@
     "type": "select",
     "label": "Notice Period",
     "required": true,
-    "answer": "Within 2 weeks",
+    "answer": "20 days",
     "standard": false,
     "fillFailed": true
    },
@@ -842,8 +842,8 @@
     "type": "number",
     "label": "Last Drawn Salary",
     "required": false,
-    "answer": "105000",
-    "standard": false
+    "standard": false,
+    "need": "current salary"
    },
    {
     "n": 10,
@@ -958,5 +958,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1798061255.911089"
- }
+ },
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

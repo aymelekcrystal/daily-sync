@@ -1,0 +1,42 @@
+{
+ "id": "ashby:rivianvw.tech:76a3f8e4-efa2-4ffd-94e4-b5623dafc73f",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:rivianvw.tech:76a3f8e4-efa2-4ffd-94e4-b5623dafc73f",
+  "ats": "ashby",
+  "board": "ashby/rivianvw.tech",
+  "title": "Staff Software Quality Engineer",
+  "company": "Rivianvw.Tech",
+  "location": "Irvine, California",
+  "url": "https://jobs.ashbyhq.com/rivianvw.tech/76a3f8e4-efa2-4ffd-94e4-b5623dafc73f",
+  "posted": "2026-11-16T23:34:19+00:00",
+  "first_seen": "2026-12-12T20:00:01+00:00",
+  "salary": "$171.1K - $235.3K",
+  "kind": "move",
+  "why": "Relocation: office in Irvine, California",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About Us\nRivian and Volkswagen Group Technologies is a joint venture between two industry leaders with a clear vision for automotive’s next chapter. From operating systems to zonal controllers to cloud and connectivity solutions, we’re addressing the challenges of electric vehicles through technology that will set the standards for software-defined vehicles around the world.\nThe road to the future is uncharted. By combining our expertise across connectivity, AI, security and more, we’ll map a new way forward. Working together, we’ll create a future that’s more connected, more intelligent, more sustainable for everyone.\n## Role Summary\nAs a Staff Software Quality Engineer on the Software Quality team, you will own software architecture quality across our vehicle software, from Android- and Linux-based infotainment and connected platforms to RTOS-based embedded controllers. You'll define how architecture quality is measured, check that implementations conform to the intended architecture, and work with domain teams to keep software modular, configurable, and reusable across programs.\n## Responsibilities\n• Own software architecture quality product-wide across Android-, Linux-, and RTOS-based vehicle software, working with cross-functional domain teams to set the architecture quality bar and agree on how exceptions are handled.\n• Define how architecture quality is assessed, including modularity, interface stability, and configurability, and report it in a form domain teams can act on.\n• Assess architecture quality on Android and Linux platforms, including the separation between apps, framework, system services, and HALs, the design of IPC interfaces, and the boundaries between virtual machines.\n• Check that implementations follow the intended architecture, and build architecture checks into CI/CD so violations are caught before merge.\n• Make sure architecture decisions are traceable from requirements through design and code, and that the architecture supports UN R155 and UN R156 expectations, working with Security, Homologation, and Functional Safety.\n• Assess parameterization and variant handling across programs, and work with domain teams so software is reused through configuration rather than duplication.\n• Identify architecture erosion and technical debt, and set decoupling and refactoring priorities with the owning teams, sequenced against program milestones.\n• Review architecture-critical designs and code with domain architects and development teams, focusing on whether the structure will hold across programs.\n• Drive a multi-program direction for architecture quality, aligned with Rivian and Volkswagen Group program roadmaps.\n• Partner with the code quality owners for static analysis and code coverage so architecture, code, and test quality form one quality bar.\n• Serve as the escalation point for architecture quality disputes, and make and defend trade-offs that affect multiple programs.\n## Qualifications\n• 7+ years of software engineering, including at least 5 years of hands-on software development and architecture work.\n• Deep hands-on development on Android or Linux platforms, such as the AOSP or Android Automotive OS framework, system services, or HALs, or Linux system services, middleware, or drivers.\n• Production experience in C++ and in at least one of Kotlin, Java, Go, or Rust.\n• Experience setting and enforcing an architecture or code quality bar for teams whose code you didn't write, as a technical lead, architect, or quality engineer.\n• A track record of designing layered architectures for Android or Linux platforms, with clear interfaces between platform, services, and applications, adopted across multiple teams or programs.\n• Strong CI/CD experience with Android or Linux builds (for example Gradle, Soong, Yocto/BitBake, or Bazel), including checks that gate merges.\n• Experience with infotainment or connected vehicle software, such as HMI, media, navigation, telematics, cellular, Wi-Fi, Bluetooth, or OTA updates.\n• Working knowledge of RTOS-based embedded software in C.\n• Working knowledge of traceability from requirements through architecture, code, and test, and how it is maintained across tools and releases.\n• A sound understanding of UN R155 (cybersecurity) and UN R156 (software updates) expectations for vehicle software.\n• Working knowledge of a functional safety standard such as ISO 26262, DO-178C, or IEC 61508.\n• Experience with parameterization, configuration management, or variant handling in large codebases.\n• Experience identifying technical debt and guiding large-scale refactoring across multiple teams.\n• An architecture quality standard or set of rules you introduced that development teams adopted across programs, with measurable results.\nPreferred Qualifications\n• AUTOSAR or a similar layered software architecture\n• Virtualized or hypervisor-based systems\n• Python for tooling and analysis\n• Automotive process familiarity (ASPICE) and program experience (FM gates, SOP)\n• Joint-venture or multi-stakeholder organizations\n• Practical use of AI tools in engineering workflows\n## Total Rewards\nWe build the exceptional — and we believe the people doing that work should be rewarded accordingly. In addition to a competitive base salary, full-time positions may be is eligible to participate in our annual company performance bonus program.\nPayments are discretionary and not guaranteed; actual amounts depend on company results and the terms of the plan in effect, and require active employment at the time of payout. This role is also eligible for equity in the form of Restricted Stock Units (RSUs), subject to board approval and the terms of our equity incentive plans, including applicable vesting requirements.\nIn addition to our compensation programs, we invest in our people with a comprehensive benefits package designed to support the health, wellbeing, and financial future for full-time employees — including health coverage, retirement savings, time off, and family planning programs. Offerings vary by country. Learn more about our global benefit programs .\nExternal candidates can apply for this role through the Rivian and Volkswagen Group Technologies careers site ( https://rivianvw.tech/#careers ). If you are a current employee, please apply through our internal job board .\n## Equal Opportunity\nRivian and Volkswagen Group Technologies is committed to creating a diverse environment and is proud to be an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, national origin, ancestry, sex, sexual orientation, gender, gender expression, gender identity, genetic information or characteristics, physical or mental disability, marital/domestic partner status, age, military/veteran status, medical condition, or any other characteristic protected by law. We are also committed to ensuring compliance with all applicable fair employment practice laws regarding citizenship and im",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:20:07.878Z",
+   "note": "does not fit your background: Vehicle embedded architecture role requiring deep Android/Linux and C++ development. (\"Pro"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Vehicle embedded architecture role requiring deep Android/Linux and C++ development. (\"Production experience in C++ and in at least one of Kotlin, Java, Go, or Rust.\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

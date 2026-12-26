@@ -1,0 +1,539 @@
+{
+ "id": "ashby:ad-hoc:d6646581-4335-4140-b6e4-269f78535db7",
+ "state": "posted",
+ "job": {
+  "id": "ashby:ad-hoc:d6646581-4335-4140-b6e4-269f78535db7",
+  "ats": "ashby",
+  "board": "ashby/ad-hoc",
+  "title": "Senior Quality Assurance Engineer",
+  "company": "Ad Hoc",
+  "location": "Remote",
+  "url": "https://jobs.ashbyhq.com/ad-hoc/d6646581-4335-4140-b6e4-269f78535db7",
+  "posted": "2026-12-10T20:21:49+00:00",
+  "first_seen": "2026-12-17T15:45:01+00:00",
+  "salary": "$80K - $120K",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "Ad Hoc is a technology company that empowers organizations to deliver scalable, impactful digital services. Using modern, agile methods, our team creates products that meet people’s needs and transform their experience of government.\nWork on things that matter\nOur collaborations have shaped some of the defining moments in public-sector service delivery. We’ve helped build products that connect Veterans to tailored services, help millions access affordable health care, and support important programs like Head Start. As we work with agencies to deliver critical services, we’re also changing how the government approaches technology.\nBuilt for a remote life\nOur culture, communications, and tools are built for remote work, enabling us to bring together top talent nationwide. At Ad Hoc, remote life empowers our teams to design work environments that fit their lives and that foster flexibility and collaboration to achieve positive outcomes for our customers.\nCommitted to high expectations and a welcoming culture\nAd Hoc values acceptance, accountability, and humility. We aren’t heroes. We learn from our mistakes and improve the process for the next time. We build small, inclusive teams to collaborate closely with our partners to solve the right problems and deliver software that works.\nPrimary Responsibilities:\nSenior Quality Assurance Engineer serves as an experienced individual contributor within a team, with the expectation that you will further develop your leadership, guidance and mentoring skills. With minimal oversight from leadership, you will be responsible for supporting the goal of meeting scope, schedule and delivery requirements. A Senior Quality Assurance Engineer impacts the long-term goals of the program, while contributing to the development of the program's engineering strategy. You may serve as the discipline's primary lead when working with stakeholders and utilize strong influential skills to drive improvements in engineering processes and practices. Primary expectations of a Senior Quality Assurance Engineer include:\n• Perform manual testing, including test case design and execution across integration, ad-hoc, smoke, and end-to-end testing, for full coverage of the requirements\n• Develop and execute test scripts for functional, regression, integration, API, Section 508 compliance, and performance testing\n• Perform backend API testing and validation using Swagger UI, POSTMAN, and SOAP UI, including request/response verification, schema validation, and automated collection runs\n• Leverage Tricentis Tosca, or an equivalent model-based test automation tool, to design, execute, and maintain scriptless and low-code automated test cases where applicable\n• Perform backend and SQL database testing, including data validation, query verification, and data integrity checks using Oracle SQL Developer, TOAD, or similar tools\n• Develop, maintain, and enhance automated test frameworks using tools such as Selenium, Tricentis Tosca, and Postman to support test coverage\n• Collaborate with testers and developers to identify test scenarios, debug issues, and ensure new features are testable from the outset\n• Analyze test results, document defects, and track resolution through established defect-tracking tools such as JIRA/XRay and DevOps Boards\n• Monitor coverage of quality test suites, both automated and manual, and build plans to fill gaps, directing junior staff as needed\n• Develop program testing strategies for teams to follow that are tailored to the technical stack and skills of the team\n• Design and maintain information dashboards that inform the program on multiple facets and trends of quality, including defects and load testing\n• Present testing strategy, results, risks, coverage, and quality metrics to clients, stakeholders, partners, and other engineers\n• Participate in planning and design sessions, informing team decisions on architecture and implementation that enable testing strategy, including automation\n• Participate in Agile ceremonies and contribute to sprint planning, refinement, and retrospectives\n• Support continuous improvement of QA processes, automation coverage, and testing efficiency\n• Ensure all testing activities comply with VA, Federal, and program-specific standards, including Section 508 accessibility and program quality and documentation expectations\n• Demonstrate expertise, accountability, and ownership for testing strategies, tools, and frameworks for the program\n• Use strong influential skills to propose and evaluate multiple approaches to technical and process problems\n• May lead small, less critical, or temporary team structures and projects\n• Participate in technical interviews with new candidates\n• May serve as a mentor to other junior level team members\nBasic Qualifications:\n• Bachelor's degree and 7+ years of experience\n• Relevant years of experience may be substituted for education\n• Demonstrates expert-level knowledge in testing methodologies and is able to work with the team on plans that optimize quality versus cost\n• Hands-on experience testing large-scale system integrations in an enterprise modernization environment\nPreferred Qualifications:\n• Experience with Tricentis Tosca or another model-based test automation platform\n• Prior experience supporting VA or other federal programs\nBenefits:\n• Company-subsidized health, dental, and vision insurance\n• Flexible PTO\n• 401K with employer match\n• Paid parental leave after one year of service\n• Employee Assistance Program\nAd Hoc LLC is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, national origin, ancestry, sex, sexual orientation, gender identity or expression, religion, age, pregnancy, disability, work-related injury, covered veteran status, political ideology, marital status, or any other factor that the law protects from employment discrimination.\nWe value the unique skills gained through military service and encourage veterans and transitioning service members to apply.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:28.061Z",
+   "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "31 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:26.163Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Senior QA engineer, 7+ years, remote; Tosca is only preferred.",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_ad-hoc_d6646581-4335-4140-b6e4-269f78535db7/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T1",
+   "T3",
+   "T5",
+   "T4",
+   "T6",
+   "T12",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A8",
+   "P1",
+   "P2",
+   "P8",
+   "P9",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Scriptless and low-code automated test cases with Tricentis Tosca or an equivalent model-based tool",
+    "Section 508 accessibility compliance testing"
+   ]
+  }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/ad-hoc/d6646581-4335-4140-b6e4-269f78535db7/application",
+  "fieldsHash": "6fa50bcb11821376",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "May we send text messages that pertain to your job application?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Are you currently legally authorized to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Will you now or in the future require employer sponsorship to work in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Do you currently reside in the United States?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f8",
+    "label": "Do you have any active or inactive Federal Government security clearance.",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Some positions require the ability to obtain and/or maintain a government security clearance. Are you acceptable to this requirement?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Do you have experience on Federal Government Contracts?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Do you have experience working on State or Local contracts?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Autofill from resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f19",
+    "label": "Address",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f20",
+    "label": "Primary Phone Number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f21",
+    "label": "Secondary Phone Number",
+    "type": "phone",
+    "required": false
+   },
+   {
+    "key": "f22",
+    "label": "LinkedIn page",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f23",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f24",
+    "label": "Cover Letter",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f25",
+    "label": "Additional Files",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f26",
+    "label": "Please provide your salary requirements.",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f27",
+    "label": "Today's Date",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f28",
+    "label": "How did you hear about this position?",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Career Page",
+     "Glassdoor",
+     "Indeed",
+     "LinkedIn",
+     "Referral",
+     "Zip Recruiter",
+     "Other"
+    ]
+   },
+   {
+    "key": "f35",
+    "label": "I Agree",
+    "type": "checkbox",
+    "required": false
+   },
+   {
+    "key": "f36",
+    "label": "Gender",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f39",
+    "label": "Race",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f47",
+    "label": "Veteran Status",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "May we send text messages that pertain to your job application?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Are you currently legally authorized to work in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Will you now or in the future require employer sponsorship to work in the United States?",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "radio",
+    "label": "Do you currently reside in the United States?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "radio",
+    "label": "Do you have any active or inactive Federal Government security clearance.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 6,
+    "type": "radio",
+    "label": "Some positions require the ability to obtain and/or maintain a government security clearance. Are you acceptable to this requirement?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 7,
+    "type": "radio",
+    "label": "Do you have experience on Federal Government Contracts?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "radio",
+    "label": "Do you have experience working on State or Local contracts?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Autofill from resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Address",
+    "required": true,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "phone",
+    "label": "Primary Phone Number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 14,
+    "type": "phone",
+    "label": "Secondary Phone Number",
+    "required": false,
+    "need": "not sure what it asks (words the rule was not written for: secondary)"
+   },
+   {
+    "n": 15,
+    "type": "url",
+    "label": "LinkedIn page",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: page)"
+   },
+   {
+    "n": 16,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 17,
+    "type": "text",
+    "label": "Please provide your salary requirements.",
+    "required": true,
+    "answer": "$100,000",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "text",
+    "label": "Today's Date",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 21,
+    "type": "radio",
+    "label": "Veteran Status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 22,
+    "type": "radio",
+    "label": "May we send text messages that pertain to your job application?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 23,
+    "type": "radio",
+    "label": "Do you have any active or inactive Federal Government security clearance.",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 24,
+    "type": "radio",
+    "label": "Some positions require the ability to obtain and/or maintain a government security clearance. Are you acceptable to this requirement?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 25,
+    "type": "radio",
+    "label": "Do you have experience on Federal Government Contracts?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 26,
+    "type": "radio",
+    "label": "Do you have experience working on State or Local contracts?",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 27,
+    "type": "phone",
+    "label": "Primary Phone Number",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 28,
+    "type": "url",
+    "label": "LinkedIn page",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 29,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 30,
+    "type": "text",
+    "label": "Please provide your salary requirements.",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 31,
+    "type": "text",
+    "label": "Today's Date",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251866.138429"
+ }
+}

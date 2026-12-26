@@ -268,7 +268,7 @@
     "label": "Phone country code",
     "required": true,
     "standard": false,
-    "need": "no option matches \"United States (+1)\""
+    "answer": "+1 US - United States"
    },
    {
     "n": 6,
@@ -324,7 +324,7 @@
   "channel": "C0CRX0BEJ5Q",
   "ts": "1798145737.464139"
  },
- "checkedAt": "2026-12-23T20:08:05.936Z",
+ "checkedAt": "2026-12-26T02:24:32.365Z",
  "fit": {
   "ok": true,
   "why": "Software QA with SQL and API testing, remote US; healthcare only preferred.",

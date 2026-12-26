@@ -736,15 +736,15 @@
     "type": "select",
     "label": "Are you currently serving or have you ever served in the United States military?Coforma is a Service-Disabled Veteran-Owned Small Business (SDVOSB) and we're committed to supporting Veterans and their families through our work and our hiring practices. Disclosing this information is voluntary and will not impact your chances for employment or subject you to adverse treatment.Choose up to 1",
     "required": false,
-    "answer": "No",
-    "standard": true
+    "standard": true,
+    "need": "not sure what it asks (the word \"not\")"
    },
    {
     "n": 13,
     "type": "select",
     "label": "If an offer is made, what is your soonest available start date? - Day",
     "required": false,
-    "answer": "06",
+    "answer": "9",
     "standard": false,
     "fillFailed": true
    },
@@ -753,7 +753,7 @@
     "type": "select",
     "label": "If an offer is made, what is your soonest available start date? - Month",
     "required": false,
-    "answer": "01",
+    "answer": "January",
     "standard": false,
     "fillFailed": true
    },
@@ -850,5 +850,5 @@
   "at": "2026-12-14T22:15:16.834Z",
   "v": 2
  },
- "checkedAt": "2026-12-23T20:08:05.936Z"
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

@@ -1,0 +1,283 @@
+{
+ "id": "jazzhr:emergentmethod:YtIstqY6Sp",
+ "state": "posted",
+ "job": {
+  "id": "jazzhr:emergentmethod:YtIstqY6Sp",
+  "ats": "jazzhr",
+  "board": "jazzhr/emergentmethod",
+  "title": "System Testing and Validation Consultant",
+  "company": "EMERGENT METHOD",
+  "location": "Remote",
+  "url": "https://emergentmethod.applytojob.com/apply/YtIstqY6Sp/System-Testing-And-Validation-Consultant",
+  "posted": "2026-12-25T16:30:00+00:00",
+  "first_seen": "2026-12-25T16:30:00+00:00",
+  "salary": "",
+  "kind": "ece",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Ready to Make an EMpact?\nEmergent Method’s system testing and validation consultants work hand-in-hand with organizations and agencies to navigate consequential moments, implement innovative solutions for complex challenges, and ensure systems are equipped to support the programs and initiatives that depend on them.\nWe’re looking for a flexible, energetic, and proactive problem solver with experience navigating the challenges of supporting the continued development and success of largescale IT systems.\nThe Work You Can Do:\nAs a system testing and validation consultant, you’ll work alongside experienced consultants to contribute directly to a wide range of system testing tasks that call for clear thinking and excellent execution in a fast-paced environment.\nYour Work May Include:\n• Working with varying project tracks to understand, develop, and test product requirements\n• Supporting functional testing, deployment activities, defect-resolution processes, and execution of scenarios for test cases, including functional, regression, and smoke tests\n• Ensuring components meet technical design requirements, documenting test results, and working with developers and business analysts to interpret functional requirements\n• Addressing, triaging, and reporting defects found during testing\n• Tracking defect statuses using Jira and helping create dashboards to track item progression\n• Hosting meetings with development and client counterparts to resolve issues that occurred while testing\n• Creating documentation using Microsoft Office programs, including Word and Excel\n• Reporting statuses to internal management and client teams\n• Following documentation to create, edit, and read external interface files\nThe Teammate We're Looking For:\n• Has a demonstrated ability to organize and form team management processes\n• Is able to build and maintain a rapport and work agreement with team members and clients\n• Wants to build trust with clients by being prepared, responsive, and dependable\n• Works effectively in a collaborative team environment and proactively shares information to keep team members informed of program progress, issues, and needs\n• Has strong written and verbal communication skills\n• Holds work to high standards while challenging themselves to continue learning and improving\n• Takes initiative, follows through, and pays attention to the details\n• Asks thoughtful questions, welcomes feedback, and enjoys working with a team\n• Is willing to roll up their sleeves on any task — ranging from developing the big picture to getting the details right\n• Is based in Baton Rouge, La.; however, remote candidates will be considered and are encouraged to apply\nWhat You'll Bring to the Team:\n• Experience performing IT application testing and/or user acceptance testing\n• Experience in system testing tools such as Jira and Jama\n• A demonstrated ability to quickly and accurately review and understand documentation to support testing\n• Experience utilizing simple select queries and joins with SQL\n• Willingness to learn new skills, adopt new methodologies, and accept feedback\n• A basic understanding of Louisiana’s corrections programs/systems is preferred\n• Experience in the system development life cycle or related work is considered a plus\nWhy Emergent Method?\nOur firm offers the opportunity to do meaningful work alongside team members with a shared commitment to doing it well. With projects spanning the private, public, and nonprofit sectors and a wide range of industries, there is always an opportunity to stretch your skills, learn something new, and contribute to impactful initiatives and programs.\nWe offer competitive salary and bonuses; comprehensive healthcare benefits; monthly technology and wellness stipends; flexible work hours and working arrangements; unlimited time off; technology equipment; and financial support and time off for training, conferences, certifications, and other professional development.\nIf you want to do work with real impact, take on responsibility, and grow alongside a team that cares about the result, we’d like to hear from you.\nEmergent Method is a management consulting firm that helps organizations develop and implement strategies, programs, and initiatives with lasting impact. Learn more at emergentmethod.com .\nEmergent Method and associated entities are equal opportunity employers. We do not discriminate against employees or applicants for employment on any legally recognized basis or any protected class under federal, state, or local law.\nShare\nApply",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-26T02:22:20.079Z",
+   "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-26T02:23:03.960Z",
+   "note": "13 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T02:24:28.948Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Requires being based in Louisiana, not North Carolina. (\"Is based in Baton Rouge, La.;\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2,
+  "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_emergentmethod_YtIstqY6Sp/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "picks": [
+   "T7",
+   "T6",
+   "T12",
+   "T3",
+   "T4",
+   "A3",
+   "A2",
+   "A8",
+   "A6",
+   "P1",
+   "P2",
+   "P11",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "creating documentation using Microsoft Office programs, including Word and Excel",
+    "following documentation to create, edit and read external interface files"
+   ]
+  }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://emergentmethod.applytojob.com/apply/YtIstqY6Sp/System-Testing-And-Validation-Consultant",
+  "fieldsHash": "9136ae3940ee5926",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "State/Province",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Postal",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "This position requires you be located or willing to relocate to Pineville, Louisiana. Please select \"Yes\" to acknowledge.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "What is your ideal start date?",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "This position requires successful completion and clearance of a criminal background check. Please select \"yes\" to confirm that you acknowledge and understand.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "What is your desired compensation range?",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "State/Province",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Postal",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "This position requires you be located or willing to relocate to Pineville, Louisiana. Please select \"Yes\" to acknowledge.",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: position, requires, pineville, louisiana)"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "What is your ideal start date?",
+    "required": false,
+    "need": "not sure what it asks (words the rule was not written for: ideal)"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "This position requires successful completion and clearance of a criminal background check. Please select \"yes\" to confirm that you acknowledge and understand.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "text",
+    "label": "What is your desired compensation range?",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   }
+  ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798251868.925929"
+ }
+}

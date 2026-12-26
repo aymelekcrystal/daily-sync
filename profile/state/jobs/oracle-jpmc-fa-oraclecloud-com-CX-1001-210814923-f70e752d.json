@@ -1,0 +1,42 @@
+{
+ "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210814923",
+ "state": "skipped",
+ "job": {
+  "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210814923",
+  "ats": "oracle",
+  "board": "oracle/jpmc.fa.oraclecloud.com|CX_1001",
+  "title": "Technology Support III - QA/Testing, ISO 20022",
+  "company": "JPMorgan Chase",
+  "location": "Tampa, FL, United States",
+  "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210814923",
+  "posted": "2026-12-08T00:00:00+00:00",
+  "first_seen": "2026-12-12T18:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Tampa, FL, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Description\nPropel operational success with your expertise in technology support and a commitment to continuous improvement.\nAs a Technology Support III team member in the High Value Payments Quality Assurance Team, you will ensure the operational stability, availability, and performance of our production application flows. To accomplish this, you'll join one of our high-performing Quality Assurance teams. You'll draw on your testing knowledge and creativity to automate test capabilities and design test and maintenance procedures. You'll also tap our existing test frameworks to tackle specific problems. We take a collaborative approach to quality, which means you'll work with experienced developers, managers, and business partners across the organization.\nJob responsibilities\n• Provides end-to-end application or infrastructure service delivery and supports day-to-day maintenance of the firm’s systems to ensure operational stability and availability\n• Partnering with varied stakeholders to clarify requirements, plan testing, and communicate outcomes\n• Track and report testing defects, including supporting retesting through resolution and closure\n• Validate and present test results to support internal sign-off and release readiness decisions\n• Uses enterprise-authorized AI capabilities within the work environment to speed up incident triage and trend analysis from operational signals, validating outputs and handling operational data according to sensitivity and security requirements\n• Assist in the monitoring of production environments for anomalies, address issues utilizing standard observability tools, and identify issues for escalation and communication while providing solutions to business and technology stakeholders\n• Analyze complex situations and trends to anticipate and solve issues while supporting incident, problem, and change management of full stack technology systems, applications, or infrastructure\n• Applies reuse-first, AI-assisted practices within incident/problem/change routines to identify recurring interruption patterns and support validated remediation actions aligned to resiliency and security expectations\nRequired qualifications, capabilities, and skills\n• 3+ years of experience or equivalent expertise troubleshooting, resolving, and maintaining information technology services\n• 3+ years of applied experience in a QA/testing or technology delivery role\n• Demonstrated experience using enterprise-authorized AI capabilities within the work environment to support production support workflows with strong validation habits and awareness of data sensitivity\n• Ability to review and validate AI-assisted incident recommendations before action, escalating when uncertain and following operational and security expectations\n• Demonstrated knowledge of applications or infrastructure in a large-scale technology environment both on premises and public cloud\n• Experience in observability and monitoring tools and techniques\n• Exposure to processes in scope of the Information Technology Infrastructure Library (ITIL) framework\nPreferred qualifications, capabilities, and skills\n• Experience in banking or financial services, with working knowledge of payments message processing and validation, including ISO 20022 formats such as pacs.008, pacs.009, pacs.004, pain.001, pain.013 and camt.056\n• Experience with test automation and QA tooling, including Selenium, BDD frameworks (e.g., Cucumber), and programming/scripting languages such as Java and Python\n• Familiarity with data engineering concepts and testing approaches (e.g., validating data pipelines, transformations, and data quality controls)\n• Working knowledge of QA and delivery management tools such as JIRA and qTest\n• Experience using collaboration and documentation platforms (e.g., Confluence and SharePoint)\n• Basic to intermediate SQL skills for data validation, test setup, and troubleshooting",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-26T02:20:07.878Z",
+   "note": "does not fit your background: Technology support and incident monitoring role, not mainly QA. (\"ensure the operational s"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Technology support and incident monitoring role, not mainly QA. (\"ensure the operational stability, availability, and performance of our production application flows\")",
+  "at": "2026-12-26T02:20:07.878Z",
+  "v": 2
+ }
+}

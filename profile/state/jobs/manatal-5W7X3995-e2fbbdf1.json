@@ -441,7 +441,8 @@
     "type": "select",
     "label": "Desired Pay Range (Hourly/Annual Salary)",
     "required": true,
-    "need": "no salary band fits"
+    "answer": "Yearly",
+    "standard": false
    },
    {
     "n": 9,
@@ -469,9 +470,9 @@
     "type": "select",
     "label": "Available Start Date: [MM/DD/YYYY]",
     "required": true,
-    "answer": "Within 2 weeks",
     "standard": false,
-    "fillFailed": true
+    "fillFailed": true,
+    "need": "no option matches \"01/09/2027\""
    },
    {
     "n": 13,

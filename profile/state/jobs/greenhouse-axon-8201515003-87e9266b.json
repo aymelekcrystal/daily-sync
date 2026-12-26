@@ -789,7 +789,8 @@
     "type": "select",
     "label": "Are you an alien who has been admitted to the United States under a nonimmigrant visa? (i.e. H-1B, TN, F1)",
     "required": true,
-    "need": "new question"
+    "answer": "No",
+    "standard": false
    },
    {
     "n": 19,
@@ -901,5 +902,5 @@
   "channel": "C0CQUED2657",
   "ts": "1797431575.329359"
  },
- "checkedAt": "2026-12-23T20:08:05.936Z"
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

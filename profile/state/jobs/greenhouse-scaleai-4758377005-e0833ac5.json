@@ -576,16 +576,16 @@
     "type": "select",
     "label": "Are you legally authorized to work in the country where the job is located?",
     "required": true,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 10,
     "type": "select",
     "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
     "required": true,
-    "answer": "No",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 11,
@@ -617,5 +617,5 @@
   "channel": "C0CQUED2657",
   "ts": "1797334669.034879"
  },
- "checkedAt": "2026-12-23T20:08:05.936Z"
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }

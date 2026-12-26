@@ -741,7 +741,8 @@
     "type": "text",
     "label": "Legal Address",
     "required": true,
-    "need": "new question"
+    "answer": "Old Coach Road, Raleigh, NC 27616, United States",
+    "standard": false
    },
    {
     "n": 13,
@@ -756,8 +757,8 @@
     "type": "select",
     "label": "Will you now, or might you in the future, require sponsorship to legally work in the country specified for this position? For example, in the U.S. if you are an F1 OPT student, H1B, H1B1, TN, E3, or O1 visa holder.",
     "required": true,
-    "answer": "No",
-    "standard": false
+    "standard": false,
+    "need": "not sure what it asks (a condition in another sentence)"
    },
    {
     "n": 15,
@@ -839,5 +840,6 @@
  "slack": {
   "channel": "C0CQUED2657",
   "ts": "1798061254.087739"
- }
+ },
+ "checkedAt": "2026-12-26T02:24:32.365Z"
 }
