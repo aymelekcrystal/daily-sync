@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:paretohealth:172390",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "pinpoint:paretohealth:172390",
   "ats": "pinpoint",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T14:23:12.538Z",
    "note": "16 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:26:05.976Z"
   }
  ],
  "fit": {
@@ -646,5 +650,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798295165.922259"
  }
 }

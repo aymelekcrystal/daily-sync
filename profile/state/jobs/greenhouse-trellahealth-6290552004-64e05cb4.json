@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:trellahealth:6290552004",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:trellahealth:6290552004",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T14:23:12.538Z",
    "note": "19 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:25:59.178Z"
   }
  ],
  "fit": {
@@ -900,5 +904,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798295159.120919"
  }
 }

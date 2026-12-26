@@ -1,6 +1,6 @@
 {
  "id": "recruiterflow:412",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "recruiterflow:412",
   "ats": "recruiterflow",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T14:23:12.538Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:26:07.142Z"
   }
  ],
  "fit": {
@@ -414,5 +418,9 @@
     "standard": false
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798295167.088189"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:clinicalarchitecture:5336171007",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:clinicalarchitecture:5336171007",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T14:23:12.538Z",
    "note": "16 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:25:56.220Z"
   }
  ],
  "fit": {
@@ -620,5 +624,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798295156.161409"
  }
 }

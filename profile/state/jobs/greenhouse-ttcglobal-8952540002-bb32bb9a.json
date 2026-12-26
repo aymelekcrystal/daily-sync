@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ttcglobal:8952540002",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:ttcglobal:8952540002",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-26T14:23:12.538Z",
    "note": "14 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-26T14:26:00.347Z"
   }
  ],
  "fit": {
@@ -820,5 +824,9 @@
     "need": "new question"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798295160.289539"
  }
 }
