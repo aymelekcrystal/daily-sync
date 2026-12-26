@@ -134,8 +134,8 @@
     "type": "radio",
     "label": "Do you have work authorization to work in that country?",
     "required": true,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 2,

@@ -261,8 +261,8 @@
     "type": "radio",
     "label": "LVT is not able to provide sponsorship for this role at this time. Will you now or in the future require visa sponsorship (H-1B, TN, etc.) to work in the United States?",
     "required": true,
-    "answer": "No",
-    "standard": false
+    "standard": false,
+    "need": "not sure what it asks (the word \"not\")"
    },
    {
     "n": 2,

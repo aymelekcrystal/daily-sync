@@ -347,8 +347,8 @@
     "type": "text",
     "label": "What is your gross annual salary expectation for this role, and do you have a specific notice period we should be aware of?",
     "required": true,
-    "answer": "$175,000",
-    "standard": true
+    "standard": true,
+    "need": "two questions in one box"
    },
    {
     "n": 11,

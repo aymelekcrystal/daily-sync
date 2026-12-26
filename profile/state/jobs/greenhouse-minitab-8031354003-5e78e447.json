@@ -631,8 +631,8 @@
     "type": "select",
     "label": "Do you now or will you in the future require sponsorship for employment for the country for which you are applying to?",
     "required": true,
-    "answer": "No",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 9,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:48:06.872Z",
+ "updated": "2026-12-26T02:20:01.141Z",
  "autoOn": false,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
@@ -247,7 +247,8 @@
      "n": 8,
      "label": "Desired Pay Range (Hourly/Annual Salary)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yearly"
     },
     {
      "n": 9,
@@ -271,8 +272,7 @@
      "n": 12,
      "label": "Available Start Date: [MM/DD/YYYY]",
      "type": "select",
-     "required": true,
-     "answer": "Within 2 weeks"
+     "required": true
     },
     {
      "n": 13,
@@ -399,7 +399,8 @@
      "n": 8,
      "label": "Desired Pay Range (Hourly/Annual Salary)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yearly"
     },
     {
      "n": 9,
@@ -423,8 +424,7 @@
      "n": 12,
      "label": "Available Start Date: [MM/DD/YYYY]",
      "type": "select",
-     "required": true,
-     "answer": "Within 2 weeks"
+     "required": true
     },
     {
      "n": 13,
@@ -551,7 +551,8 @@
      "n": 8,
      "label": "Desired Pay Range (Hourly/Annual Salary)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yearly"
     },
     {
      "n": 9,
@@ -575,8 +576,7 @@
      "n": 12,
      "label": "Available Start Date: [MM/DD/YYYY]",
      "type": "select",
-     "required": true,
-     "answer": "Within 2 weeks"
+     "required": true
     },
     {
      "n": 13,
@@ -829,7 +829,7 @@
      "label": "Notice period",
      "type": "select",
      "required": true,
-     "answer": "Within 2 weeks"
+     "answer": "20 days"
     },
     {
      "n": 13,
@@ -1295,8 +1295,7 @@
      "n": 16,
      "label": "This is a remote position open only to candidates based in the United States. Do you currently live in the U.S.?",
      "type": "select",
-     "required": true,
-     "answer": "Yes"
+     "required": true
     },
     {
      "n": 17,
@@ -1430,7 +1429,7 @@
      "label": "Address - State",
      "type": "text",
      "required": false,
-     "answer": "North Carolina"
+     "answer": "NC"
     },
     {
      "n": 8,
@@ -1920,7 +1919,7 @@
      "label": "Address - State",
      "type": "text",
      "required": false,
-     "answer": "North Carolina"
+     "answer": "NC"
     },
     {
      "n": 8,
@@ -1954,8 +1953,7 @@
      "n": 12,
      "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
      "type": "select",
-     "required": true,
-     "answer": "Yes"
+     "required": true
     },
     {
      "n": 13,
@@ -2073,7 +2071,7 @@
      "label": "Address - State",
      "type": "text",
      "required": false,
-     "answer": "North Carolina"
+     "answer": "NC"
     },
     {
      "n": 8,
@@ -2510,116 +2508,6 @@
    "manual": "the form did not open by itself (it may want a sign-in or an extra click)",
    "go": "https://jobs.dayforcehcm.com/en-US/moneygram/candidateportal/jobs/804#ds=dayforce%3Amoneygram%7Ccandidateportal%3A804",
    "items": []
-  },
-  {
-   "id": "ashby:hudu:f1eaad34-69a8-48f0-86c6-d28bcbc4102a",
-   "state": "posted",
-   "company": "Hudu",
-   "title": "QA Analyst",
-   "url": "https://jobs.ashbyhq.com/hudu/f1eaad34-69a8-48f0-86c6-d28bcbc4102a/application",
-   "salary": "$70K - $100K",
-   "resume": "profile/state/pdf/ashby_hudu_f1eaad34-69a8-48f0-86c6-d28bcbc4102a/Crystal_Aymelek_Resume.pdf",
-   "pressed": true,
-   "auto": false,
-   "full": false,
-   "chrome": false,
-   "go": "https://jobs.ashbyhq.com/hudu/f1eaad34-69a8-48f0-86c6-d28bcbc4102a/application#ds=ashby%3Ahudu%3Af1eaad34-69a8-48f0-86c6-d28bcbc4102a",
-   "items": [
-    {
-     "n": 1,
-     "label": "Are you legally authorized to work in the United States?",
-     "type": "radio",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 2,
-     "label": "Will you now or in the future require sponsorship for employment visa status?",
-     "type": "radio",
-     "required": true,
-     "answer": "No"
-    },
-    {
-     "n": 3,
-     "label": "Do you have prior experience working for a startup or SaaS (Software as a Service) company in the last five years?",
-     "type": "radio",
-     "required": true
-    },
-    {
-     "n": 4,
-     "label": "Our interview process includes recording (audio/video) for consistent evaluation by the hiring team. Are you comfortable with your interview being recorded for internal use",
-     "type": "radio",
-     "required": true
-    },
-    {
-     "n": 5,
-     "label": "All applicants who are offered employment will be submitted to a check of their background either by the Company or by a third-party vendor. Do you acknowledge this statement?",
-     "type": "radio",
-     "required": true
-    },
-    {
-     "n": 6,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 7,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 8,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 9,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 10,
-     "label": "Phone Number",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 11,
-     "label": "Linkedin",
-     "type": "text",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 12,
-     "label": "Location",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 13,
-     "label": "What is your desired salary?",
-     "type": "number",
-     "required": true,
-     "answer": "85000"
-    },
-    {
-     "n": 14,
-     "label": "If yes, what type of sponsorship (i.e. H1B, TN, etc)?",
-     "type": "text",
-     "required": false
-    }
-   ]
   },
   {
    "id": "careerplug:3736978",
@@ -3512,7 +3400,7 @@
      "label": "Address - State",
      "type": "text",
      "required": false,
-     "answer": "North Carolina"
+     "answer": "NC"
     },
     {
      "n": 8,
@@ -3928,14 +3816,14 @@
      "label": "Location - City",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "Raleigh"
     },
     {
      "n": 6,
      "label": "Location - ZIP",
      "type": "text",
      "required": false,
-     "answer": "Raleigh, NC"
+     "answer": "27616"
     },
     {
      "n": 7,
@@ -4333,8 +4221,7 @@
      "n": 10,
      "label": "What is your gross annual salary expectation for this role, and do you have a specific notice period we should be aware of?",
      "type": "text",
-     "required": true,
-     "answer": "$175,000"
+     "required": true
     },
     {
      "n": 11,
@@ -4400,106 +4287,6 @@
      "type": "radio",
      "required": false,
      "answer": "I am not a protected veteran"
-    }
-   ]
-  },
-  {
-   "id": "ashby:plenful:d3166154-4e4d-4062-97ba-fc567cbfe360",
-   "state": "posted",
-   "company": "Plenful",
-   "title": "Senior Quality Assurance Engineer",
-   "url": "https://jobs.ashbyhq.com/plenful/d3166154-4e4d-4062-97ba-fc567cbfe360/application",
-   "salary": "$116K - $163K",
-   "resume": "profile/state/pdf/ashby_plenful_d3166154-4e4d-4062-97ba-fc567cbfe360/Crystal_Aymelek_Resume.pdf",
-   "pressed": true,
-   "auto": false,
-   "full": false,
-   "chrome": false,
-   "go": "https://jobs.ashbyhq.com/plenful/d3166154-4e4d-4062-97ba-fc567cbfe360/application#ds=ashby%3Aplenful%3Ad3166154-4e4d-4062-97ba-fc567cbfe360",
-   "items": [
-    {
-     "n": 1,
-     "label": "Are you current authorized to work in the location this job is posted?",
-     "type": "radio",
-     "required": true,
-     "answer": "Yes"
-    },
-    {
-     "n": 2,
-     "label": "resume",
-     "type": "file",
-     "required": false,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 3,
-     "label": "Name",
-     "type": "text",
-     "required": true,
-     "answer": "Crystal Aymelek"
-    },
-    {
-     "n": 4,
-     "label": "Email",
-     "type": "email",
-     "required": true,
-     "answer": "aymelek.crystal@gmail.com"
-    },
-    {
-     "n": 5,
-     "label": "Phone Number",
-     "type": "phone",
-     "required": true,
-     "answer": "9196355077"
-    },
-    {
-     "n": 6,
-     "label": "Location",
-     "type": "select",
-     "required": true,
-     "answer": "Raleigh, NC"
-    },
-    {
-     "n": 7,
-     "label": "LinkedIn Profile",
-     "type": "url",
-     "required": true,
-     "answer": "https://www.linkedin.com/in/crystal-a-"
-    },
-    {
-     "n": 8,
-     "label": "Resume",
-     "type": "file",
-     "required": true,
-     "answer": "tailored resume (PDF below)"
-    },
-    {
-     "n": 9,
-     "label": "Gender",
-     "type": "radio",
-     "required": false,
-     "answer": "Female"
-    },
-    {
-     "n": 10,
-     "label": "Race",
-     "type": "radio",
-     "required": false,
-     "answer": "White (Not Hispanic or Latino)"
-    },
-    {
-     "n": 11,
-     "label": "Veteran Status",
-     "type": "radio",
-     "required": false,
-     "answer": "I am not a protected veteran"
-    },
-    {
-     "n": 12,
-     "label": "Will you now, or in the future, require sponsorship?",
-     "type": "radio",
-     "required": true,
-     "answer": "No"
     }
    ]
   },
@@ -4889,7 +4676,8 @@
      "n": 12,
      "label": "Legal Address",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Old Coach Road, Raleigh, NC 27616, United States"
     },
     {
      "n": 13,
@@ -4902,8 +4690,7 @@
      "n": 14,
      "label": "Will you now, or might you in the future, require sponsorship to legally work in the country specified for this position? For example, in the U.S. if you are an F1 OPT student, H1B, H1B1, TN, E3, or O1 visa holder.",
      "type": "select",
-     "required": true,
-     "answer": "No"
+     "required": true
     },
     {
      "n": 15,
@@ -5131,7 +4918,7 @@
      "label": "Veteran Status",
      "type": "select",
      "required": false,
-     "answer": "I Am Not A Protected Veteran"
+     "answer": "I Am Not A Veteran"
     },
     {
      "n": 20,
@@ -5655,7 +5442,7 @@
    "url": "https://ats.rippling.com/janus/jobs/9483e8fb-da8e-41f7-a404-c4c0f411a81a/apply?jobBoardSlug=janus&jobId=9483e8fb-da8e-41f7-a404-c4c0f411a81a&step=application",
    "salary": "",
    "resume": "profile/state/pdf/rippling_janus_9483e8fb-da8e-41f7-a404-c4c0f411a81a/Crystal_Aymelek_Resume.pdf",
-   "auto": false,
+   "auto": true,
    "full": true,
    "chrome": false,
    "go": "https://ats.rippling.com/janus/jobs/9483e8fb-da8e-41f7-a404-c4c0f411a81a/apply?jobBoardSlug=janus&jobId=9483e8fb-da8e-41f7-a404-c4c0f411a81a&step=application#ds=rippling%3Ajanus%3A9483e8fb-da8e-41f7-a404-c4c0f411a81a",
@@ -5692,7 +5479,8 @@
      "n": 5,
      "label": "Phone country code",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "+1 US - United States"
     },
     {
      "n": 6,
@@ -6753,7 +6541,7 @@
      "label": "Address - State",
      "type": "text",
      "required": true,
-     "answer": "North Carolina"
+     "answer": "NC"
     },
     {
      "n": 8,
@@ -7726,7 +7514,8 @@
      "n": 5,
      "label": "Phone number country",
      "type": "select",
-     "required": false
+     "required": false,
+     "answer": "United States"
     },
     {
      "n": 6,
@@ -7847,14 +7636,13 @@
      "label": "Notice Period",
      "type": "select",
      "required": true,
-     "answer": "Within 2 weeks"
+     "answer": "20 days"
     },
     {
      "n": 9,
      "label": "Last Drawn Salary",
      "type": "number",
-     "required": false,
-     "answer": "105000"
+     "required": false
     },
     {
      "n": 10,
@@ -7998,7 +7786,7 @@
      "label": "Are you authorized to work in the United States of America without current OR future sponsorship?",
      "type": "radio",
      "required": true,
-     "answer": "No"
+     "answer": "Yes"
     }
    ]
   },
@@ -8541,22 +8329,21 @@
      "n": 12,
      "label": "Are you currently serving or have you ever served in the United States military?Coforma is a Service-Disabled Veteran-Owned Small Business (SDVOSB) and we're committed to supporting Veterans and their families through our work and our hiring practices. Disclosing this information is voluntary and will not impact your chances for employment or subject you to adverse treatment.Choose up to 1",
      "type": "select",
-     "required": false,
-     "answer": "No"
+     "required": false
     },
     {
      "n": 13,
      "label": "If an offer is made, what is your soonest available start date? - Day",
      "type": "select",
      "required": false,
-     "answer": "06"
+     "answer": "9"
     },
     {
      "n": 14,
      "label": "If an offer is made, what is your soonest available start date? - Month",
      "type": "select",
      "required": false,
-     "answer": "01"
+     "answer": "January"
     },
     {
      "n": 15,
@@ -9146,8 +8933,7 @@
      "n": 5,
      "label": "Phone Number",
      "type": "checkbox",
-     "required": true,
-     "answer": "(919) 635-5077"
+     "required": true
     },
     {
      "n": 6,
@@ -9609,8 +9395,7 @@
      "n": 1,
      "label": "Do you have work authorization to work in that country?",
      "type": "radio",
-     "required": true,
-     "answer": "Yes"
+     "required": true
     },
     {
      "n": 2,
@@ -10049,7 +9834,7 @@
      "label": "Start Date - MM/DD/YYYY",
      "type": "text",
      "required": true,
-     "answer": "01/08/2027"
+     "answer": "01/09/2027"
     },
     {
      "n": 29,
@@ -10370,8 +10155,7 @@
      "n": 1,
      "label": "LVT is not able to provide sponsorship for this role at this time. Will you now or in the future require visa sponsorship (H-1B, TN, etc.) to work in the United States?",
      "type": "radio",
-     "required": true,
-     "answer": "No"
+     "required": true
     },
     {
      "n": 2,
@@ -11627,8 +11411,7 @@
      "n": 8,
      "label": "If you answered \"No\" above, are you willing to relocate?",
      "type": "select",
-     "required": false,
-     "answer": "Yes"
+     "required": false
     },
     {
      "n": 9,
@@ -12210,8 +11993,7 @@
      "n": 8,
      "label": "Do you now or will you in the future require sponsorship for employment for the country for which you are applying to?",
      "type": "select",
-     "required": true,
-     "answer": "No"
+     "required": true
     },
     {
      "n": 9,
@@ -12835,15 +12617,13 @@
      "n": 14,
      "label": "Are you legally authorized or have a valid work permit, to be employed in the country for which you are applying?",
      "type": "select",
-     "required": true,
-     "answer": "Yes"
+     "required": true
     },
     {
      "n": 15,
      "label": "Do you now, or will you in the future, require sponsorship for employment visa status in the country for which you are applying?",
      "type": "select",
-     "required": true,
-     "answer": "No"
+     "required": true
     },
     {
      "n": 16,
@@ -12932,15 +12712,13 @@
      "n": 9,
      "label": "Are you legally authorized to work in the country where the job is located?",
      "type": "select",
-     "required": true,
-     "answer": "Yes"
+     "required": true
     },
     {
      "n": 10,
      "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
      "type": "select",
-     "required": true,
-     "answer": "No"
+     "required": true
     },
     {
      "n": 11,
@@ -13424,8 +13202,7 @@
      "n": 19,
      "label": "Are you a current employee of the U.S. Government (including the U.S. Congress or military) or any state or local government? This includes entities owned or controlled by the U.S. Federal Government, such as Amtrak, the United States Postal Service, and USAID. Please answer “Yes” if you are currently employed, or if you have accepted a “Fork in the Road” offer, separated with a Deferred Retirement Plan, or are on administrative leave pending separation from the Government.",
      "type": "select",
-     "required": true,
-     "answer": "27616"
+     "required": true
     },
     {
      "n": 20,
@@ -13669,8 +13446,7 @@
      "n": 24,
      "label": "Address Line 1",
      "type": "select",
-     "required": true,
-     "answer": "Old Coach Road"
+     "required": true
     },
     {
      "n": 25,
@@ -14025,7 +13801,8 @@
      "n": 18,
      "label": "Are you an alien who has been admitted to the United States under a nonimmigrant visa? (i.e. H-1B, TN, F1)",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "No"
     },
     {
      "n": 19,
@@ -14398,8 +14175,7 @@
      "n": 9,
      "label": "Do you currently live in Charlotte/are you willing to relocate?",
      "type": "radio",
-     "required": true,
-     "answer": "YES"
+     "required": true
     },
     {
      "n": 10,
@@ -15474,7 +15250,7 @@
      "label": "Country",
      "type": "select",
      "required": true,
-     "answer": "United States +1"
+     "answer": "United States"
     },
     {
      "n": 14,
@@ -15566,27 +15342,14 @@
   "name": "Crystal Aymelek",
   "email": "aymelek.crystal@gmail.com",
   "email address": "aymelek.crystal@gmail.com",
-  "phone": "919-635-5077",
-  "phone number": "9196355077",
+  "phone": "(919) 635-5077",
+  "phone number": "(919) 635-5077",
   "city": "Raleigh",
   "state": "NC",
   "country": "United States",
   "location": "Raleigh, NC",
   "linkedin": "https://www.linkedin.com/in/crystal-a-",
   "linkedin profile": "https://www.linkedin.com/in/crystal-a-",
-  "current or most recent employer": "Teladoc Health",
-  "work authorization": "US Citizen",
-  "what is the most impressive thing you ve personally built or automated with ai describe exactly what you did how it worked and the measurable outcome": "I’m developing several projects using Claude Code and others to turn ideas into working features. I define the requirements, guide implementation, test the results, and use AI to review code and investigate problems. My biggest achievement has been creating a repeatable workflow that helps me build independently and move from an idea to something I can test and improve.",
-  "address": "Old Coach Road",
-  "address street": "Old Coach Road",
-  "street": "Old Coach Road",
-  "street address": "Old Coach Road",
-  "address city": "Raleigh",
-  "address state": "North Carolina",
-  "address zip": "27616",
-  "zip": "27616",
-  "zip code": "27616",
-  "postal code": "27616",
   "development devops experience": "5",
   "experience with linux windows and mac environment fundamentals": "5",
   "understanding of popular backend languages python java nodejs php": "5",
@@ -15599,22 +15362,8 @@
   "windows server setup": "4",
   "what type of device are you using laptop macbook etc": "Windows",
   "please indicate the specific device you have": "Dell",
-  "are you legally authorized to work in the united states": "YES",
-  "will you now or in the future require sponsorship for employment visa status e g h 1b visa status": "No",
   "it is required that a successful candidate be a california resident or someone who is willing to relocate to california if you are not in california are you willing to relocate": "Yes",
-  "number": "+1 919 635-5077",
-  "zip postal code": "27616",
-  "email login": "aymelek.crystal@gmail.com",
-  "will you now or in the future require work authorization sponsorship": "No",
-  "do you currently have the legal right to work in the country where this role is based": "Yes, I am authorized to work without sponsorship",
-  "are you currently a u s citizen": "Yes",
-  "gender": "Female",
-  "are you hispanic latino": "No",
-  "are you authorized to work in us or canada": "YES",
-  "will you require tiger analytics to sponsor you for work authorization now or in the future": "NO",
-  "current company": "Teladoc",
-  "mobile": "9196355077",
-  "zip code zip": "27616"
+  "email login": "aymelek.crystal@gmail.com"
  },
  "ctx": {
   "profile": {

@@ -254,7 +254,8 @@
     "type": "select",
     "label": "Work Authorization",
     "required": false,
-    "answer": "US Citizen"
+    "answer": "US Citizen",
+    "byHer": true
    }
   ]
  },

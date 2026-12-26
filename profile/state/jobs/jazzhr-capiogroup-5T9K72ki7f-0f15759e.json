@@ -317,7 +317,7 @@
     "type": "text",
     "label": "Address - State",
     "required": false,
-    "answer": "North Carolina",
+    "answer": "NC",
     "standard": false
    },
    {
@@ -356,8 +356,8 @@
     "type": "select",
     "label": "Are you a legal resident of United States? This is a mandatory requirement for this job?",
     "required": true,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "not sure what it asks (two questions)"
    },
    {
     "n": 13,

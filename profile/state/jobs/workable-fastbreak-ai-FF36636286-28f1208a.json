@@ -276,8 +276,8 @@
     "type": "radio",
     "label": "Do you currently live in Charlotte/are you willing to relocate?",
     "required": true,
-    "answer": "YES",
-    "standard": false
+    "standard": false,
+    "need": "new question"
    },
    {
     "n": 10,

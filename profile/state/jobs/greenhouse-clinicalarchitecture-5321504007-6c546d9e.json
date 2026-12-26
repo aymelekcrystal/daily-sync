@@ -581,8 +581,8 @@
     "type": "select",
     "label": "If you answered \"No\" above, are you willing to relocate?",
     "required": false,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "not sure what it asks (the word \"no\")"
    },
    {
     "n": 9,

@@ -1046,9 +1046,9 @@
     "type": "select",
     "label": "Are you a current employee of the U.S. Government (including the U.S. Congress or military) or any state or local government? This includes entities owned or controlled by the U.S. Federal Government, such as Amtrak, the United States Postal Service, and USAID. Please answer “Yes” if you are currently employed, or if you have accepted a “Fork in the Road” offer, separated with a Deferred Retirement Plan, or are on administrative leave pending separation from the Government.",
     "required": true,
-    "answer": "27616",
     "standard": false,
-    "fillFailed": true
+    "fillFailed": true,
+    "need": "new question"
    },
    {
     "n": 20,

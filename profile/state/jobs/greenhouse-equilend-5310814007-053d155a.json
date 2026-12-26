@@ -324,16 +324,16 @@
     "type": "select",
     "label": "Are you legally authorized or have a valid work permit, to be employed in the country for which you are applying?",
     "required": true,
-    "answer": "Yes",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 15,
     "type": "select",
     "label": "Do you now, or will you in the future, require sponsorship for employment visa status in the country for which you are applying?",
     "required": true,
-    "answer": "No",
-    "standard": false
+    "standard": false,
+    "need": "which country the job is in"
    },
    {
     "n": 16,
