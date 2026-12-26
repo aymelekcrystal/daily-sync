@@ -9,7 +9,7 @@ import { parse } from "yaml";
 import { json, RateLimited, type Llm } from "../llm/llm.js";
 import { log } from "../core/log.js";
 import { SUMRULE } from "./prompt-texts.js";
-import { atsSafe, covers, LETTER_RE, norm, roleTitle } from "./text.js";
+import { atsSafe, covers, LETTER_RE, norm } from "./text.js";
 import type { Learned, FinalResume } from "./session.js";
 import type { Resume } from "./resume.js";
 import { buildFittedPdf, pdfBytes, type Header } from "./pdf.js";
@@ -26,6 +26,8 @@ export interface PoolBullet {
 }
 
 export interface Pool {
+  /** The line under her name on every resume, never the posting's title (her rule, 2026-12-26). */
+  headline: string;
   summary: string;
   skills: string[];
   extraSkills: Record<number, string[]>;
@@ -42,7 +44,7 @@ export function parsePool(text: string): Pool {
     if (ids.has(b.id)) throw new Error(`bullet_pool.yaml repeats id ${b.id}`);
     ids.add(b.id);
   }
-  return { summary: y.summary, skills: y.skills.map(String), extraSkills: y.extraSkills ?? {}, counts: y.counts, bullets: y.bullets };
+  return { headline: String(y.headline || "QA Automation Engineer").trim(), summary: y.summary, skills: y.skills.map(String), extraSkills: y.extraSkills ?? {}, counts: y.counts, bullets: y.bullets };
 }
 
 /** Whole-word, case-insensitive: "Java" does not match "JavaScript", "AWS" does not match "laws". */
@@ -294,13 +296,15 @@ export interface PoolResult {
 
 /**
  * The version of the rules a pool resume was built under (headline words, summary gate). A waiting resume from an
- * older version is rebuilt before it can be sent: 2 = the headline holds plain role words only (2026-12-26).
+ * older version is rebuilt before it can be sent: 2 = the headline holds plain role words only (2026-12-26),
+ * 3 = the headline is her own fixed title, never the posting's (2026-12-26).
  */
-export const POOL_RULES = 2;
+export const POOL_RULES = 3;
 
 export async function poolTailor(llm: Llm, inp: PoolInput): Promise<PoolResult> {
   const calls0 = llm.usage.calls;
-  const title = roleTitle(inp.title) || "QA Automation Engineer";
+  // her own title on every resume: the posting's title under her name reads as copied (her rule, 2026-12-26)
+  const title = inp.pool.headline;
   const el = eligible(inp.pool, inp.base, inp.jd);
   let reply: { jobs?: unknown; summary?: unknown } | undefined;
   if (!inp.noModel)

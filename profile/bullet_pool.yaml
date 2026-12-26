@@ -4,7 +4,11 @@
 # A bullet with approved: false is never used. A bullet with "needs" is used only when the posting names one of
 # those tools, and then it goes first under Teladoc (her rule, 2026-12-23).
 
-# Used when the model's summary breaks a rule. {title} = the posting's title.
+# The line under her name on every resume and the summary's first words. Never the posting's title (her rule,
+# 2026-12-26: "ismimin altina is basvurusundaki pozisyon ismini yaziyorsun! sacmalik!!").
+headline: QA Automation Engineer
+
+# Used when the model's summary breaks a rule. {title} = the headline above.
 summary: "{title} with 7+ years of experience in test automation for web applications, APIs and databases, covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test strategy, defect tracking and reporting."
 
 skills:
