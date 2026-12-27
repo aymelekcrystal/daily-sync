@@ -217,8 +217,9 @@ export function readInPage(): PageField[] {
     // nearest ancestor with a label-like child that is not one of the options
     let p = el.parentElement;
     for (let i = 0; p && i < 5; i++, p = p.parentElement) {
-      const cand = p.querySelector(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label");
-      if (cand && !cand.contains(el) && !cand.querySelector("input") && txt(cand)) return txt(cand);
+      const option = (c: Element) => c.tagName === "LABEL" && !!(c as HTMLLabelElement).htmlFor && !!document.getElementById((c as HTMLLabelElement).htmlFor)?.matches("input,select,textarea");
+      const cand = Array.from(p.querySelectorAll(":scope > label, :scope > legend, :scope > p, :scope > span, :scope > div > label")).find((c) => !c.contains(el) && !c.querySelector("input") && !option(c) && txt(c));
+      if (cand) return txt(cand);
     }
     return clean(el.getAttribute("name"));
   };
