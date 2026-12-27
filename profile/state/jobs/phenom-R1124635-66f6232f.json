@@ -1,0 +1,37 @@
+{
+ "id": "phenom:R1124635",
+ "state": "picked",
+ "job": {
+  "id": "phenom:R1124635",
+  "ats": "phenom",
+  "board": "phenom/CVS Health",
+  "title": "Senior Quality Software Engineer (Automation & Data Pipelines)",
+  "company": "CVS Health",
+  "location": "Work at Home, Connecticut, United States",
+  "url": "https://jobs.cvshealth.com/us/en/job/R1124635",
+  "posted": "2026-12-15T00:00:00+00:00",
+  "first_seen": "2026-12-26T15:45:01+00:00",
+  "salary": "$92,700 – $203,940",
+  "kind": "ok",
+  "why": "",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "We’re reimagining health care, making it more affordable, accessible, and connected. At CVS Health®, you’ll be surrounded by passionate colleagues who care deeply, innovate with purpose, hold ourselves accountable and prioritize safety and quality in everything we do. Join us and be part of something bigger — helping to simplify health care one person, one family and one community at a time.\nRole Summary\nWe are seeking a highly skilled Senior Engineer in Test (SDET) to join our Quality Engineering team focused on data pipelines, platforms and data-driven products. This exciting new role will be responsible for building and maintaining brand new automated quality solutions for large-scale data pipelines, ETL processes, data services, and cloud-based data platforms.\nThe ideal candidate is a strong Python/Data Engineer with experience assessing current state, validating complex data workflows, implementing automated data quality checks, and ensuring the reliability of data movement across distributed systems. This role requires deep technical expertise in backend testing, data validation, automation frameworks, and cloud-native data architectures.\nUnlike traditional QA roles, this position focuses on engineering quality directly into data platforms and pipelines rather than UI test automation.\n• We will consider remote USA for the right candidate\nWhat You'll Do:\nData Quality Engineering\n• Design and implement automated validation frameworks for data pipelines and ETL processes.\n• Develop automated tests to verify data accuracy, completeness, consistency, and lineage.\n• Create reusable libraries and utilities for validating large datasets.\n• Implement data reconciliation and audit mechanisms across multiple systems.\n• Establish quality gates for batch and near real-time data processing workflows.\nAutomation & Engineering\n• Build scalable Python-based testing frameworks and tools.\n• Develop automated validation solutions for APIs, microservices, and data services.\n• Integrate validation frameworks into CI/CD pipelines.\n• Automate regression testing for data transformations and business rules.\n• Create synthetic and production-like test data solutions.\nCloud & Platform Validation\n• Validate data processing workloads running in cloud environments.\n• Test distributed data platforms, storage systems, and processing frameworks.\n• Monitor and improve data observability, reliability, and platform health.\n• Partner with platform engineering teams to embed quality controls throughout the data lifecycle.\nCollaboration\n• Work closely with Data Engineers, Software Engineers, Product Managers, and Architects.\n• Participate in design reviews and provide quality engineering recommendations.\n• Drive adoption of modern Quality Engineering practices across the organization.\n• Mentor junior engineers on automation and data quality best practices.\nRequired Qualifications\n• 5+ years of software testing, automation engineering, or SDET experience including:\n• Strong proficiency in Python and software engineering fundamentals.\n• Experience building automation frameworks from scratch.\n• Experience testing ETL/ELT pipelines and data transformation processes.\n• Experience validating APIs and backend systems.\n• Experience integrating automated tests into CI/CD pipelines.\nPreferred Qualifications\n• Experience with : ETL/ELT, Databricks, AWS(S3, Glue, Athena, Lambda, Step Function, etc), Snowflake, DataLake, GitHub Actions, Docker, DataDog\n• Strong SQL skills with experience validating complex datasets.\n• Familiarity with distributed systems and data processing architectures.\n• Strong analytical and troubleshooting skills.\nEducation\nBachelor’s degree or equivalent experience\nAnticipated Weekly Hours\n40\nTime Type\nFull time\nPay Range\nThe typical pay range for this role is:\n$92,700.00 - $203,940.00\nThis pay range represents the base hourly rate or base annual full-time salary for all positions in the job grade within which this position falls. The actual base salary offer will depend on a variety of factors including experience, education, geography and other relevant factors. This position is eligible for a CVS Health bonus, commission or short-term incentive program in addition to the base pay range listed above.\nThis full‑time position is eligible for a comprehensive benefits package designed to support the physical, emotional, and financial well‑being of colleagues and their families. The benefits for this position include medical, dental, and vision coverage, paid time off, retirement savings options, wellness programs, and other resources, based on eligibility.\nWe anticipate the application window for this opening will close on: 01/15/2027\nQualified applicants with arrest or conviction records will be considered for employment in accordance with all federal, state and local laws.\nSupporting our colleagues, at work and beyond\nAt CVS Health, our greatest strength is our people. Our colleagues fuel our future, and we’re committed to fostering a workplace where everyone feels valued, respected and that they belong.\nWe offer competitive wages and a range of benefits, programs and resources designed to support the physical, emotional, and financial wellness of our colleagues and their families. Benefits and eligibility may vary based on role, location, and employment status.\nFor more information, visit Benefit Moments .",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "SDET for data pipelines/ETL with Python, API and CI/CD; state label only",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}

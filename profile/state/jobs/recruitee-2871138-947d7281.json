@@ -1,0 +1,42 @@
+{
+ "id": "recruitee:2871138",
+ "state": "skipped",
+ "job": {
+  "id": "recruitee:2871138",
+  "ats": "recruitee",
+  "board": "recruitee/Paralucent",
+  "title": "Quality Analyst (PL9118)",
+  "company": "Paralucent",
+  "location": "Remote job (+1 more)",
+  "url": "https://careers.paralucent.com/o/quality-analyst-pl9118",
+  "posted": "2026-12-14T14:43:22+00:00",
+  "first_seen": "2026-12-26T15:45:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Employment Type: Contract, 6 months (Chance of extension)\nLocation: Remote\nAbout Paralucent\nParalucent is a Canadian staffing firm that connects skilled professionals with leading organisations on engagements that make a real difference. We work closely with our clients and our consultants to deliver quality, speed and lasting value.\nWhy This Role Matters\nThis role sits at the centre of a Salesforce and Databricks programme where data accuracy and reliable releases are critical. You will help the team catch issues early, automate what can be automated and give stakeholders confidence in every release.\nKey Responsibilities\n• Develop and execute test plans, scenarios and cases based on business and technical requirements, including functional, regression, integration, system and end-to-end testing.\n• Design, build and maintain automated test scripts and reusable frameworks for UI, API and regression testing using tools such as Selenium, Playwright or Cypress.\n• Test Salesforce applications, including Sales Cloud, Service Cloud, flows, validation rules, approval processes, LWC, Apex-driven functionality, permissions and integrations.\n• Perform data quality, reconciliation and source-to-target validation for Databricks-based data solutions, using SQL and Python.\n• Perform REST API and integration testing across Salesforce, Databricks and other enterprise platforms, using tools such as Postman or REST Assured.\n• Integrate automated tests into CI/CD pipelines, such as Azure DevOps, Jenkins or GitHub Actions, and track quality metrics such as defect trends and automation coverage.\n• Take part in Agile ceremonies, requirements reviews and release testing, and work with architects and engineers to identify risks early.\nRequired Qualifications\n• 5+ years of software quality assurance experience, including both manual and automated testing.\n• Hands-on experience testing Salesforce applications and integrations.\n• Experience with data validation, database testing or data engineering platforms such as Databricks.\n• Strong understanding of software testing methodologies, SDLC, STLC and Agile delivery.\n• Experience developing and maintaining automated test scripts and frameworks.\nPreferred Qualifications\n• Experience with AI-assisted testing or self-healing automation.\n• Familiarity with Azure DevOps and CI/CD pipelines for test execution.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:21:48.294Z",
+   "note": "does not fit your background: Requires Salesforce platform testing experience. (\"Hands-on experience testing Salesforce "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires Salesforce platform testing experience. (\"Hands-on experience testing Salesforce applications and integrations.\")",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}

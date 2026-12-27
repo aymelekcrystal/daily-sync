@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:careers.paramount.com:1387506100",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:careers.paramount.com:1387506100",
+  "ats": "successfactors",
+  "board": "successfactors/careers.paramount.com",
+  "title": "Lead Software Engineer (Java) in Test",
+  "company": "viacomcbs",
+  "location": "New York, NY, US, 10036",
+  "url": "https://careers.paramount.com/job/New-York-Lead-Software-Engineer-%28Java%29-in-Test-NY-10036/1387506100/",
+  "posted": "2026-12-26T15:24:32+00:00",
+  "first_seen": "2026-12-26T15:24:32+00:00",
+  "salary": "$124,000 – $186,000",
+  "kind": "move",
+  "why": "Relocation: office in New York, NY, US, 10036",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Storytelling is, and will always be, the heart of what we do at Skydance.\nOur vision is to build a thriving entertainment ecosystem where stories and worlds are imagined, brought to life and experienced. We create for every age and audience, anchored by the strength of our content and experiences and the depth of our connection with fans. We are creator-first, audience-focused, tech-forward, globally scaled.\nHere, you’ll work with talented teams that move fast, think boldly and collaborate with purpose to deliver results. We aim high, champion the best ideas and win together, earning the trust of our employees, creators, partners and audiences every day.\nIf you’re energized by the opportunity to help build the next-generation global media and entertainment company powered by creativity and technology, we’d be thrilled to welcome you aboard. LET’S GO!\nJob Title : Lead Software Engineer in Test\nTeam : Global Quality Engineering\nLocation : New York City, Los Angeles, San Francisco\nOverview\nParamount Skydance Corp. is seeking a Staff Software Engineer in Test to design, architect, and deliver high-quality, scalable, and reliable automated testing solutions across our enterprise platforms. This senior technical role combines deep Java engineering expertise, advanced test automation, media/streaming domain knowledge, and modern CI/CD practices to accelerate quality, reduce risk, and ensure world-class customer experiences across CTV, SmartTV, mobile, and web.\nYou will be a senior technical leader within the Global Quality Engineering (GQE) organization. You will use and enhance our existing departmental automation framework, define quality strategies, and mentor engineers across GQE to elevate testing maturity and engineering excellence. You will also drive AI-augmented development and testing practices using GitHub Copilot (in-IDE), Cursor, and similar tools.\nKey Responsibilities\nAutomation Framework Architecture\n• Enhance and extend our existing Java-based departmental test automation framework supporting API, UI, Mobile, CTV/SmartTV, and integration testing; introduce reusable libraries, utilities, and patterns to improve stability and scale.\n• Establish scalable patterns for reusable test components, data management, assertions, parallelization, and distributed execution.\n• Integrate the framework deeply into CI/CD pipelines to support shift-left testing and continuous quality.\nAI-Augmented Quality Engineering\n• Champion AI-assisted development and testing using tools such as GitHub Copilot (IDE), Cursor, and LLM-based assistants to improve developer productivity, test authoring velocity, code reviews, and defect triage.\n• Apply prompt engineering and retrieval techniques to accelerate test case generation, log/telemetry summarization, video-quality anomaly detection, and root-cause analysis.\n• Evaluate and integrate functional AI capabilities that measurably reduce flakiness, false positives, and triage time within the existing framework.\nMedia & Multi-Platform Quality\n• Expand automation coverage for video playback, streaming resiliency, DRM flows, SSAI/CSAI ad insertion, captions/subtitles, and content protection.\n• Validate QoE metrics (startup time, rebuffering ratio, frame drops, video/audio sync, error recovery) across Roku, Fire TV, Android TV/Google TV, Samsung Tizen, LG webOS, Apple TV, iOS/Android mobile apps, and modern web players.\n• Leverage media tooling such as ffmpeg/ffprobe, Charles/Fiddler, and player inspection APIs for diagnostics and validation.\nQuality Engineering Technical Leadership\n• Define technical strategy for automated testing across services, microservices, UIs, mobile apps, and OTT/CTV applications leveraging the departmental framework.\n• Ensure consistent adoption of engineering best practices, coding standards, and high-quality test development patterns.\n• Lead the evaluation and adoption of modern automation technologies and quality platforms.\nCross Functional Collaboration\n• Partner with Video Engineering, Playback/Player, Ads/Monetization, CDN/Streaming Operations, and Platform teams to ensure robust validation of streaming experiences and ad workflows.\n• Collaborate with Product to ensure test coverage aligns to business priorities and quality goals.\n• Work closely with Platform and Data Engineering to support scalable test environments, quality data, and telemetry.\nTechnical Execution\n• Design and implement complex automated test suites using Java, Selenium, Appium, JMeter, Locust, REST-Assured, TestNG/JUnit, and related tooling within the existing framework.\n• Build and optimize testing strategies including API/contract, integration, performance/reliability, and device-level testing for CTV/SmartTV, mobile, and web.\n• Diagnose and tackle issues related to automation reliability, environment instability, device fragmentation, and system integration.\nRequired Qualifications\n• 7+ years of experience in software engineering or quality engineering with robust Java development expertise.\n• Demonstrated experience using and enhancing an existing enterprise/departmental automation framework.\n• Deep expertise in common test automation tools (Selenium, Appium, Playwright, REST-Assured, TestNG, JUnit, Maven/Gradle).\n• AI experience (must-have): hands-on use of AI-assisted development tools. This includes tools like Claude Code, GitHub Copilot (IDE), Cursor, or similar. Candidates should also have useful prompt engineering skills for code and tests. LLMs are leveraged for tasks such as generating tests, suggesting code reviews, summarizing logs, and speeding up triage.\n• Strong knowledge of CI/CD tools (Jenkins, GitHub Actions, GitLab CI, Argo, Spinnaker) and quality gates.\n• Proven experience testing media/streaming applications across CTV (Roku, Fire TV, Android TV/Google TV), SmartTV (Tizen/webOS), iOS/Android mobile, and web.\n• Hands-on validation of HLS/DASH, ABR, DRM, captions/subtitles, and QoE metrics.\n• Cloud experience (GCP, AWS, or Azure) and containerization (Docker, Kubernetes).\n• Solid knowledge of software design patterns, data structures, and core engineering principles.\nPreferred Qualifications\n• Experience mentoring engineers or leading cross-functional automation initiatives.\n• Familiarity with observability and APM tools (Grafana, Prometheus, NewRelic, DataDog) and media telemetry(Conviva, MUX, NPAW etc).\n• Experience with contract testing (PACT), service virtualization, or synthetic media test data.\n• Exposure to CTV/SmartTV automation stacks and remote device labs.\nKey Competencies\n• Technical leadership – ability to guide teams and evolve automation coverage.\n• Quality mindset – commitment to reliability, maintainability, and continuous improvement.\n• AI fluency – judgment on where AI adds measurable value in testing.\n• Systems thinking – knowledge of distributed systems and complex media pipelines.\n• Ownership – ability to drive initiatives end-to-end with autonomy.\nSuccess Metrics\n• Increased automation coverage acros",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:21:48.294Z",
+   "note": "does not fit your background: Requires CTV/streaming testing domain experience she lacks. (\"Proven experience testing me"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires CTV/streaming testing domain experience she lacks. (\"Proven experience testing media/streaming applications across CTV (Roku, Fire TV, Android TV/Google TV)\")",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}

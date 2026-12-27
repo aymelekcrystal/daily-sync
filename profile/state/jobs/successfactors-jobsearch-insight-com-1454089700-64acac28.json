@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:jobsearch.insight.com:1454089700",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:jobsearch.insight.com:1454089700",
+  "ats": "successfactors",
+  "board": "successfactors/jobsearch.insight.com",
+  "title": "QA Engineer III",
+  "company": "Insight Enterprises, Inc.",
+  "location": "Gurugram Gurgaon HR, IN",
+  "url": "https://jobsearch.insight.com/job/Gurugram-Gurgaon-HR-QA-Engineer-III/1454089700/",
+  "posted": "2026-12-26T19:45:01+00:00",
+  "first_seen": "2026-12-26T19:45:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Gurugram Gurgaon HR, IN",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Requisition Number: 107103\n## Software Development Engineer in Test (SDET)\nLocation: This is a hybrid opportunity in Trivandrum, Gurugram, Pune, Bangalore, Hyderabad,\nNoida area.\nExperience: 4-7 years\nDepartment: Quality Engineering\nInsight at a Glance\n14,000+ engaged teammates globally with operations in 25 countries across the globe.\nReceived 35+ industry and partner awards in the past year\n$9.2 billion in revenue\n#20 on Fortune’s World's Best Workplaces™ list\n#14 on Forbes World's Best Employers in IT – 2023\n#23 on Forbes Best Employers for Women in IT- 2023\n$1.4M+ total charitable contributions in 2023 by Insight globally\nNow is the time to bring your expertise to Insight. We are not just a tech company; we are a\npeople-first company. We believe that by unlocking the power of people and technology, we can accelerate transformation and achieve extraordinary results. As a Fortune 500 Solutions Integrator with deep expertise in cloud, data, AI, cybersecurity, and intelligent edge, we guide organisations through complex digital decisions.\nYour Role\nWe're looking for an SDET who is equally comfortable exploring an application like a sharp manual tester and building robust automation frameworks like an engineer. You'll own quality across web, mobile, and API layers, and help us test the next generation of AI-driven, agentic solutions. The role is split roughly 50% hands-on manual testing and 50% test automation.\nResponsibilities:\nManual Testing (~50%)\nAnalyze requirements, user stories, and acceptance criteria to design detailed test scenarios and cases\nPerform functional, exploratory, regression, integration, and UAT testing across web and mobile applications\nLog, triage, and track defects with clear reproduction steps, and work closely with developers to resolve them\nValidate end-to-end business flows, including edge cases, data integrity, and failure scenarios\nTest the behavior of agentic and AI-driven features, including response quality, guardrails, tool-calling accuracy, and non-deterministic outputs\nContribute to test planning, estimation, release sign-off, and quality reporting\nAutomation (~50%)\nDesign, build, and maintain scalable UI automation frameworks using Playwright\nAutomate mobile app testing (Android/iOS) using Appium\nDevelop and execute API test suites using Postman (and code-based API tests in Python/Java)\nCreate and run performance, load, and stress tests using JMeter , and analyze bottlenecks and results\nIntegrate automated suites into CI/CD pipelines for continuous testing and fast feedback\nImprove test coverage, reduce flakiness, and continuously optimize execution time\nEvaluate and apply agentic testing approaches, such as AI-assisted test generation, self-healing scripts, and agent-based test orchestration\nJob Requirements\nRequired Credentials:\n4-7 years of experience in software testing, with a strong balance of manual and automation work\nStrong programming skills in Python or Java\nHands-on experience with Playwright , Appium , JMeter , and Postman\nWorking knowledge of at least one cloud platform: AWS, GCP, or Azure\nExposure to and a good understanding of agentic solutions and platforms , including how AI agents work, how they use tools and orchestrate tasks, and how to test and validate their behavior\nSolid understanding of SDLC, STLC, Agile/Scrum, and test design techniques\nExperience with CI/CD tools (Jenkins, GitHub Actions, GitLab CI, or similar) and version control (Git)\nStrong analytical, debugging, and problem-solving skills\nClear written and verbal communication, with the ability to collaborate across product, engineering, and DevOps teams\nUseful Qualifications:\nDomain exposure to fintech (payments, banking, lending, wallets) or retail/e-commerce platforms\nExperience with containerization (Docker) and test environments on cloud infrastructure\nFamiliarity with LLM evaluation, prompt testing, or frameworks for agent workflows (e.g., LangChain, LangGraph, or similar)\nKnowledge of security testing basics, test data management, and observability tools\nRelevant certifications (ISTQB, AWS/GCP/Azure fundamentals or associate level)\n## What We Offer\nOpportunity to work on cutting-edge agentic and AI-driven products\nA collaborative, quality-first engineering culture\nLearning and certification support\nCompetitive compensation and benefits: [add details]\nWhat you can expect\nWe’re legendary for taking care of you, your family and to help you engage with your local\ncommunity. We want you to enjoy a full, meaningful life and own your career at Insight. Some of our benefits include:\nFreedom to work from another location—even an international destination—for up to 30\nconsecutive calendar days per year.\nMedical Insurance\nHealth Benefits\nProfessional Development: Learning Platform and Certificate Reimbursement\nShift Allowance\nBut what really sets us apart are our core values of Hunger, Heart, and Harmony, which guide\neverything we do, from building relationships with teammates, partners, and clients to making a positive impact in our communities.\nJoin us today, your ambitious journey starts here.\nInsight is an equal opportunity employer, and all qualified applicants will receive consideration for employment without regard to race, color, religion, sex, national origin, disability status, protected veteran status, sexual orientation or any other characteristic protected by law.\nInsight India Location:Level 16, Tower B, Building No 14, Dlf Cyber City In It/Ites Sez, Sector 24 &25 A Gurugram Gurgaon Hr 122002 India",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:21:48.294Z",
+   "note": "does not fit your background: Office located in India, outside the United States. (\"hybrid opportunity in Trivandrum, Gu"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Office located in India, outside the United States. (\"hybrid opportunity in Trivandrum, Gurugram, Pune, Bangalore, Hyderabad, Noida area\")",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:jobs.supermicro.com:1410673100",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:jobs.supermicro.com:1410673100",
+  "ats": "successfactors",
+  "board": "successfactors/jobs.supermicro.com",
+  "title": "Staff Software Engineer - Network Triage and Test Automation",
+  "company": "SuperMicroComputer",
+  "location": "San Jose, California, United States",
+  "url": "https://jobs.supermicro.com/job/San-Jose-Staff-Software-Engineer-Network-Triage-and-Test-Automation-Cali/1410673100/",
+  "posted": "2026-12-26T15:24:32+00:00",
+  "first_seen": "2026-12-26T15:24:32+00:00",
+  "salary": "$211,000 – $240,000",
+  "kind": "move",
+  "why": "Relocation: office in San Jose, California, United States",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Job Req ID: 29683\n## About Supermicro:\nSupermicro® is a Top Tier provider of advanced server, storage, and networking solutions for Data Center, Cloud Computing, Enterprise IT, Hadoop/ Big Data, Hyperscale, HPC and IoT/Embedded customers worldwide. We are the #5 fastest growing company among the Silicon Valley Top 50 technology firms. Our unprecedented global expansion has provided us with the opportunity to offer a large number of new positions to the technology community. We seek talented, passionate, and committed engineers, technologists, and business leaders to join us.\n## Job Summary:\nSuper Micro Computer, Inc. is currently seeking a highly experience Staff Software Engineer - Network Triage and Test Automation. The candidate will be responsible for promoting switch products, program manage and work with development and testing teams to features.\nThis position requires working knowledge on networking and switch products, analytical thinking, business acumen, leadership, program management teamwork, attention to details, and creativity\n## Essential Duties and Responsibilities:\n• You will be part of a fast-paced work environment and responsible for end-to-end product development and production support\n• Lead the design, development, and deployment of software solutions leveraging SONiC to interface with hardware infrastructure and platform-level components\n• Develop and maintain platform adaptation layers for seamless integration between SONiC and underlying hardware (e.g., ASICs, BMC, and other platform elements)\n• Collaborate with hardware teams to enable optimal hardware-software interactions and expose hardware capabilities through SONiC interfaces\n• Write, review, and optimize code for critical system modules, drivers, and APIs supporting high-performance data planes and control planes\n• Design robust interfaces between SONiC and platform-specific management/control modules (e.g., telemetry, diagnostics, and security components)\n• Lead efforts to optimize resource utilization, power efficiency, and operational stability of the network platform\n• Drive code reviews, technical discussions, and issue resolution to ensure timely and quality deliverables\n## Qualifications:\n• 12+ years of strong network engineering experience with a focus on testing and validation.\n• In depth understanding of networking protocols and technologies (BGP, OSPF, ISIS, EIGRP, MPLS etc.)\n• Programming experience with Python and other scripting languages.\n• Experience with Keysight, IXIA, Spirent, and other traffic generators to characterize the scale and performance.\n• Strong skills in packet decoding, reading pcap files, and analyzing sniffer traces.\n• Experience working with open network operating systems, like SONiC, ONL etc.\n• Hands on experience with Linux networking (iptables, tc, ovs etc.) and open routing stacks, s.a. FRR (previously Quagga, Zebra)\n• Strong competence and expert-level hands-on knowledge of routing protocols, s.a. BGP, OSPF, ISIS, RIP, …\n• Working knowledge of Layer 2 technologies s.a VLAN, STP, QinQ, TRILL, LLDP, LAG, MCLAG, LACP, ESI, Multicast\n• Hands-on experience with OpenFlow, OpenConfig\n• Experience working with data plane features with Switching ASIC’s like Broadcom XGS/DNX, Marvell etc.\n## Salary Range\n$211,000 - $240,000\nThe salary offered will depend on several factors, including your location, level, education, training, specific skills, years of experience, and comparison to other employees already in this role. In addition to a comprehensive benefits package, candidates may be eligible for other forms of compensation, such as participation in bonus and equity award programs.\n## EEO Statement\nSupermicro is an Equal Opportunity Employer and embraces diversity in our employee population. It is the policy of Supermicro to provide equal opportunity to all qualified applicants and employees without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, protected veteran status or special disabled veteran, marital status, pregnancy, genetic information, or any other legally protected status.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:21:48.294Z",
+   "note": "does not fit your background: Requires 12+ years of network engineering; switch/SONiC development, not software QA. (\"12"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 12+ years of network engineering; switch/SONiC development, not software QA. (\"12+ years of strong network engineering experience with a focus on testing and validation.\")",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}

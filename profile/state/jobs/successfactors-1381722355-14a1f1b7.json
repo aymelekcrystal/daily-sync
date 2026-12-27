@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:1381722355",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:1381722355",
+  "ats": "successfactors",
+  "board": "successfactors/HCL Technologies Limited",
+  "title": "Test Lead",
+  "company": "HCL Technologies Limited",
+  "location": "US",
+  "url": "https://careers.hcltech.com/job/Test-Lead/1381722355/",
+  "posted": "2026-12-26T15:45:01+00:00",
+  "first_seen": "2026-12-26T15:45:01+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "US location, the description mentions remote work",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Job Summary Client need technicians to work alongside engineers to bring up new test infrastructure for Apple Home products in Austin, not limited to setting hardware, RF shielded chambers, deploy/maintain software tools/packages on lab hosts.\nAdditional support required for system level testing with focus on hardware & software integration, test kick-offs for automation, initial screening of results to identify any automation or setup issues Key Responsibilities • All defect reports are written clearly with all applicable logs, timestamps, screenshots, etc. regularly • All experiments in the queue are performed in a timely manner • All lab management tasks are performed in a timely manner • Communication with the team is clear, eﬀective and timely • Successfully maintain and run automated tests for hardware and software validation at the system level • Able to regress, isolate, and report all issues found during testing Skill Requirements Must-haves for Lab Technician • Experience with setting up hardware equipment (devices, automation hosts, cabling/ wiring, network configurations etc) • Excellent system level (hardware and software) debugging skills including network configurations • Ability to learn new technologies fast • Adjust to a fast-paced environment with changing priorities Other Requirements Preferred for Lab Technician • Proficiency in Python or other scripting languages (Bash, Ansible) • Working with RF shielding chambers Timezone • Austin, TX (CDT) location and expected to work in oﬃce and lab - 5 days a week • Collaborate with Cupertino team • Collaborate with remote China team occasionally",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:21:48.294Z",
+   "note": "does not fit your background: Hardware lab technician work, on-site in Austin. (\"bring up new test infrastructure for Ap"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware lab technician work, on-site in Austin. (\"bring up new test infrastructure for Apple Home products in Austin, not limited to setting hardware, RF shield\")",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}

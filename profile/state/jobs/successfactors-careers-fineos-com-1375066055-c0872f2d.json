@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:careers.fineos.com:1375066055",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:careers.fineos.com:1375066055",
+  "ats": "successfactors",
+  "board": "successfactors/careers.fineos.com",
+  "title": "Senior Test Engineer",
+  "company": "Fineos Corporation Ltd",
+  "location": "KA, IN",
+  "url": "https://careers.fineos.com/job/Firans-ka-Bas-Senior-Test-Engineer-KA/1375066055/",
+  "posted": "2026-12-26T20:42:04+00:00",
+  "first_seen": "2026-12-26T20:42:04+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in KA, IN",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Summary\nThe Platform team is a distributed team, primarily based in Dublin, Ireland. We build application software and features for the FINEOS AdminSuite, together with the infrastructure, frameworks, tooling, and technology that support FINEOS applications and our cloud-hosting service.\nThis role sits within a team dedicated to AI-powered capabilities for the FINEOS AdminSuite, and the frameworks and tooling that support them.\nAs a Senior Test Engineer, you will join this team to test AI services, validate their integration with the core platform, and expand automated test coverage across the AI product portfolio, working within a cross-functional scrum team operating in a SAFe framework.\nYou will be responsible for testing AI/ML-driven features end-to-end - from model service outputs through to their consumption within the FINEOS Suite - ensuring accuracy, reliability, consistency, and compliance. Testing will combine automation and manual techniques aligned to best practices and the test pyramid. You will use AI-powered engineering tools to improve your own productivity and testing workflows.\nSuccessful candidates will be strong in Python with Java experience a plus, have a solid quality engineering mindset, and be keen to work in a collaborative, agile environment tackling the unique testing challenges that AI-powered systems present.\n## Responsibilities (Other duties may be assigned)\n• Work within a Scrum team to ensure successful delivery, based on definition of done for features and user stories.\n• Attend daily Scrum meetings, regular retrospectives, sprint demonstrations, and PI planning events.\n• Participate and contribute to regular innovation-focused cycles.\n• Participate within the wider Test Community of Practice and attend regular discussions and presentations related to QA.\n• Test analysis and design based on feature documents, technical specifications, and solution designs.\n• Test AI services for functional accuracy, reliability, edge cases, response consistency, and failure handling.\n• Validate the integration between AI services and the FINEOS AdminSuite platform, ensuring data flows correctly and features behave as expected end-to-end.\n• Address AI-specific testing challenges including hallucinations, prompt variations, inconsistent outputs, safety, privacy, and edge-case behaviour.\n• Design and execute test cases covering functional, integration, regression, end-to-end, exploratory, and non-functional testing.\n• Develop and maintain automated tests using existing frameworks, extending them as needed to support new AI-driven capabilities.\n• Integrate automated tests into CI/CD pipelines, owning the test stages and ensuring reliable, repeatable execution.\n• Perform manual testing using a mix of scripted and exploratory approaches where automation is not yet practical.\n• Test web services and APIs (REST), validating request/response contracts, error handling, and performance characteristics.\n• Troubleshoot defects and perform root cause analysis using application logs, metrics, and observability tooling, and recommend solutions or workarounds.\n• Produce quality metrics including test coverage, defect reports, release readiness, and execution status.\n• Use AI-powered tools to accelerate test case generation, automation development, test data creation, defect analysis, and documentation.\n• Liaise with other Scrum Teams, Product Owners, Release Train Engineers, and architects to ensure successful delivery.\n• Provide mentoring and guidance to team members.\n• Identify and implement improvements that enhance the test process and improve overall quality assurance practices.\n• Contribute to evolving strategies via inspect and adapt, communities of practice, and knowledge-sharing sessions.\n• Support release validation, regression testing, and production defect verification.\n## Education and/or Experience\n• Minimum 5+ years' experience as a Test Engineer working with web-based applications, APIs, and integrations.\n• Experience working in Agile methodologies, preferably SAFe.\n• Relevant third-level qualification (BS/MS) or equivalent commercial experience.\n• Strong programming skills - Python preferred, Java desirable. Solid understanding of object-oriented design principles is essential regardless of language.\n• Experience with enterprise-scale applications and the full software development lifecycle.\n## Knowledge, Skills, and Abilities\n• Strong test analysis, test design, and troubleshooting skills, particularly for complex and non-deterministic systems.\n• Understanding of AI/ML concepts sufficient to test AI-powered features effectively - awareness of how LLMs, document extraction, and ML models behave in production.\n• Understanding of AI-specific testing challenges including hallucinations, prompt sensitivity, non-deterministic outputs, safety, and privacy concerns.\n• Ability to design test strategies for systems where outputs are probabilistic rather than deterministic.\n• Ability to critically review and validate AI-generated test cases, automation code, and documentation.\n• Excellent written and verbal communication skills.\n• Ability to multitask, use initiative, and work to tight deadlines.\n• Ability to work independently with minimal supervision and take ownership of critical deliverables.\n• Strong estimation, analytical, and problem-solving skills.\n• Passion for continuously learning and adopting emerging AI technologies in software quality engineering.\n• Insurance or financial services domain experience is an advantage.\n## Technical Skills\n• Automated test design and development experience, preferably in Python and/or Java.\n• Experience with UI automation frameworks such as Selenium WebDriver or Playwright.\n• Experience testing REST APIs using Postman, RestAssured, or similar tools.\n• Experience with test frameworks such as pytest, pytest-bdd, JUnit, TestNG, or Cucumber.\n• Experience with BDD testing approaches (e.g. pytest-bdd, Cucumber) is desirable.\n• Active ownership of CI/CD pipeline test stages using tools such as Jenkins, Gradle, or similar.\n• Experience using AI-powered tools to improve engineering productivity in day-to-day testing work.\n• Experience with Git and modern code versioning practices.\n• Practical knowledge of relational databases (e.g. Oracle, SQL Server) and ability to write SQL queries for test verification.\n• Basic knowledge of NoSQL databases and data storage patterns is desirable.\n• General understanding of AWS cloud services and cloud-based testing strategies.\n• Familiarity with observability and monitoring tooling is desirable - New Relic for dashboarding, and AWS CloudWatch including writing CloudWatch Logs Insights queries.\n• Familiarity with containerisation (Docker) is desirable.\n• Experience with code quality tools such as SonarQube is desirable.\n• Multi-platform familiarity (Linux/Windows).\n• Experience with non-functional testing approaches including load and performance testing (using Locust, JMeter, or similar to",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:21:48.294Z",
+   "note": "does not fit your background: Based in India (Karnataka), team in Dublin; outside the United States. (\"KA, IN\")"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Based in India (Karnataka), team in Dublin; outside the United States. (\"KA, IN\")",
+  "at": "2026-12-27T02:21:48.294Z",
+  "v": 2
+ }
+}
