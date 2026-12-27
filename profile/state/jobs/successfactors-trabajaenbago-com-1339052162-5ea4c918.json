@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:trabajaenbago.com:1339052162",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:trabajaenbago.com:1339052162",
+  "ats": "successfactors",
+  "board": "successfactors/trabajaenbago.com",
+  "title": "Arquitecto de QA",
+  "company": "Laboratorios Bago S.A. Argentina",
+  "location": "Capital Federal, AR",
+  "url": "https://trabajaenbago.com/job/Federal-Arquitecto-de-QA-Capi/1339052162/",
+  "posted": "2026-12-27T03:15:00+00:00",
+  "first_seen": "2026-12-27T03:15:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Capital Federal, AR",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Si te destacas por tu rigor técnico, mentalidad analítica y capacidad para asegurar la integridad de la información a gran escala, te invitamos a conocer esta oportunidad. 🛡️\nEl objetivo del rol es diseñar y evolucionar la estrategia de aseguramiento de calidad sobre el modelo de datos analítico y los procesos de integración (ETL/ELT), implementando frameworks de validación automatizada para garantizar datos precisos y confiables que respalden la toma de decisiones.\nPrincipales Desafíos y Responsabilidades\nArquitectura de Pruebas de Datos: Definir y estructurar la estrategia global de calidad (coherencia, completitud, duplicidad y precisión) en las capas de Data Warehouse y Data Lake , optimizando scripts para auditar grandes volúmenes de información.\nAutomatización y DataOps: Diseñar e integrar validaciones automatizadas dentro de los flujos ETL/ELT y pipelines de CI/CD, detectando anomalías desde los orígenes hasta los tableros analíticos.\nEntornos y Gobernanza (Test Data Management): Coordinar los entornos de prueba y gestionar las políticas de enmascaramiento y anonimización de datos, asegurando el cumplimiento de las normativas de seguridad y privacidad.\nMétricas y Trazabilidad: Elaborar la documentación funcional de QA (matrices origen-destino, reglas de validación) y reportar indicadores clave de calidad de datos ( DQ KPIs ).\nRequisitos:\nFormación: Graduados/as de Ingeniería en Sistemas, Lic. en Informática, Ciencia de Datos o carreras afines (se valorará posgrado en Calidad de Software o certificación ISTQB).\nExperiencia: Entre 5 y 7 años en el ecosistema de datos y testing , con evolución hacia la automatización de pruebas ETL/ELT, Data Quality y validación en arquitecturas de Big Data / Data Lake .\nConocimientos Técnicos: Dominio avanzado de SQL, automatización con Python o PySpark, procesos ETL/ELT, modelado dimensional, orquestadores (como Apache Airflow) y herramientas de visualización (Power BI, Tableau), ORACLE.\nCompetencias: Capacidad de articulación multidisciplinaria con equipos de arquitectura, ingeniería de datos y negocio.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T14:21:52.207Z",
+   "note": "does not fit your background: Office in Argentina, outside the US; posting in Spanish. (\"Capital Federal, AR\")"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Office in Argentina, outside the US; posting in Spanish. (\"Capital Federal, AR\")",
+  "at": "2026-12-27T14:21:52.207Z",
+  "v": 2
+ }
+}

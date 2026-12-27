@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:careers.smbcgroup.com:1435548700",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:careers.smbcgroup.com:1435548700",
+  "ats": "successfactors",
+  "board": "successfactors/careers.smbcgroup.com",
+  "title": "Fixed Income Quality Engineering (Middle Back Office Testing)",
+  "company": "Sumitomo Mitsui Banking Corporation",
+  "location": "Charlotte, NC, US, 28202",
+  "url": "https://careers.smbcgroup.com/smbc/job/Charlotte-Fixed-Income-Quality-Engineering-%28Middle-Back-Office-Testing%29-NC-28202/1435548700/",
+  "posted": "2026-12-27T03:00:00+00:00",
+  "first_seen": "2026-12-27T03:00:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Charlotte, NC, US, 28202",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "SMBC Group is a top-tier global financial group. Headquartered in Tokyo and with a 400-year history, SMBC Group offers a diverse range of financial services, including banking, leasing, securities, credit cards, and consumer finance. The Group has more than 130 offices and 80,000 employees worldwide in nearly 40 countries. Sumitomo Mitsui Financial Group, Inc. (SMFG) is the holding company of SMBC Group, which is one of the three largest banking groups in Japan. SMFG’s shares trade on the Tokyo, Nagoya, and New York (NYSE: SMFG) stock exchanges.\nIn the Americas, SMBC Group has a presence in the US, Canada, Mexico, Brazil, Chile, Colombia, and Peru. Backed by the capital strength of SMBC Group and the value of its relationships in Asia, the Group offers a range of commercial and investment banking services to its corporate, institutional, and municipal clients. It connects a diverse client base to local markets and the organization’s extensive global network. The Group’s operating companies in the Americas include Sumitomo Mitsui Banking Corp. (SMBC), SMBC Nikko Securities America, Inc., SMBC Capital Markets, Inc., SMBC MANUBANK, JRI America, Inc., SMBC Leasing and Finance, Inc., Banco Sumitomo Mitsui Brasileiro S.A., and Sumitomo Mitsui Finance and Leasing Co., Ltd.\n## Role Description\nWe are seeking a highly experienced hands on VP of Quality Engineering to assist in leading our Fixed Income Middle/Back Office testing function. This role is responsible for defining, implementing, and governing a robust testing strategy that ensures the reliability, scalability, and compliance of post-trade processing systems across settlements, confirmations, collateral management, regulatory reporting, and risk. The ideal candidate combines deep Fixed Income product knowledge, back office workflows, and hands-on Python programming Quality Engineering leadership to drive automation, governance, and continuous improvement.\n## Role Objectives\n• Leadership & Strategy\no Define and execute the Quality Engineering strategy for Back Office applications supporting Swaps, Derivatives and Fixed Income trading.\no Partner with Technology, Operations, Risk, and Compliance to align QA with business priorities and regulatory requirements.\no Build and manage a high-performing QE team across manual, automation, and performance testing disciplines.\n• Governance & Standards\no Establish QA governance frameworks with clear accountability, traceability, and reporting across all back office test cycles.\no Drive adoption of test management tools (e.g., Jira + Xray) to ensure complete coverage and defect traceability.\no Define and enforce QE best practices, including test automation frameworks, regression coverage, and shift-left practices.\n• Test Execution & Coverage\no Oversee end-to-end testing for settlements, reconciliations, clearing, payments, regulatory reporting (MiFID, TRACE, CFTC), and other post-trade processes.\no Ensure test coverage includes STP (straight-through-processing), fail/exception handling, SWIFT messaging, and integration with custodians/clearing houses.\no Establish performance banchmarks, resilience, and failover testing for high-volume transaction flows.\n• Automation & Tooling\no Drive automation strategy to increase regression efficiency, scalability, and accuracy across back office platforms (e.g., Calypso, Murex BO, or proprietary systems).\no Leverage modern test harnesses, CI/CD pipelines, and AI-driven test frameworks for smarter, faster, and more reliable validation.\n• Metrics & Continuous Improvement\no Define and maintain key quality metrics (defect leakage, automation coverage, cycle time, escape rate).\no Deliver executive-level reporting via dashboards (Power BI, Tableau, or equivalent).\no Implement continuous improvement loops to reduce production escapes and improve testing efficiency.\n## Qualifications and Skills\n• Experience\no 5+ years in Quality Assurance/Engineering in the Capital Markets Fixed Income trading space\no Strong background in Fixed Income products (Swaps, Govies, Corporates, Repos, Derivatives, OTC products) and Back Office workflows (settlements, clearing, custody, payments).\no Demonstrated success in building QE functions in complex, regulated environments.\no Proven track record of implementing large-scale automation and QA governance frameworks.\n• Technical Skills\no Deep knowledge of post-trade systems and integrations (e.g., Calypso, Murex, Broadridge, Impact, GLOSS, DTCC, SWIFT).\no Strong expertise in test automation frameworks (Java/Python + Selenium, Cypress, REST/SOAP service testing, performance tools like JMeter/LoadRunner).\no Familiarity with DevOps and CI/CD pipelines (Jenkins, GitLab, Azure DevOps).\no Data validation skills (SQL, Excel, reconciliation tools).\n• Leadership & Soft Skills\no Exceptional leadership, mentoring, and communication skills.\no Ability to engage with Front Office, Back/Middle Office, Risk, Operations, and Regulators at senior levels.\no Strategic mindset with hands-on problem-solving capabilities.\nPreferred Qualifications\n• Advanced degree (MBA, MS in Computer Science/Engineering, or Financial Engineering).\n• Prior experience in a sell-side investment bank or hedge fund back/middle office environment.\n• Knowledge of regulatory frameworks (Dodd-Frank, MiFID II, CFTC, EMIR).\n• Experience with AI or ML in test automation and predictive analytics for QA.\n## Additional Requirements\nSMBC’s employees participate in a Hybrid workforce model that provides employees with an opportunity to work from home, as well as, from an SMBC office. SMBC requires that employees live within a reasonable commuting distance of their office location. Prospective candidates will learn more about their specific hybrid work schedule during their interview process. Hybrid work may not be permitted for certain roles, including, for example, certain FINRA-registered roles for which in-office attendance for the entire workweek is required.\nSMBC provides reasonable accommodations during candidacy for applicants with disabilities consistent with applicable federal, state, and local law. If you need a reasonable accommodation during the application process, please let us know at accommodations@smbcgroup.com.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T14:21:52.207Z",
+   "note": "does not fit your background: Requires fixed income domain experience and team-building management leadership. (\"5+ year"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires fixed income domain experience and team-building management leadership. (\"5+ years in Quality Assurance/Engineering in the Capital Markets Fixed Income trading space\")",
+  "at": "2026-12-27T14:21:52.207Z",
+  "v": 2
+ }
+}

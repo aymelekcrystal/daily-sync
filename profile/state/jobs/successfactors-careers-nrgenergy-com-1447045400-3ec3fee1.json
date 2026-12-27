@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:careers.nrgenergy.com:1447045400",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:careers.nrgenergy.com:1447045400",
+  "ats": "successfactors",
+  "board": "successfactors/careers.nrgenergy.com",
+  "title": "QA Automation Technical Lead",
+  "company": "NRG",
+  "location": "Lehi, UT, US, 84043",
+  "url": "https://careers.nrgenergy.com/SMARTHOMES/job/Lehi-QA-Automation-Technical-Lead-UT-84043/1447045400/",
+  "posted": "2026-12-27T10:00:01+00:00",
+  "first_seen": "2026-12-27T10:00:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Lehi, UT, US, 84043",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Welcome to the intersection of energy and home services. At NRG, we’re driven by our passion to create a smarter, cleaner and more connected future.\nVivint Smart Home, an NRG owned company, is a leading smart home company in the United States, dedicated to redefining the home experience with intelligent products and services. We find purpose in proactively protecting and keeping our customers connected to home, no matter where they are. Join the Smart Home team to create smarter, safer and more sustainable homes.\n## Job Description:\nOur mission is to redefine the home experience with tech and services to create a smarter, greener, safer home that saves our customers money every month.\nIn this role, you'll set the technical direction for automated testing of Vivint's camera and video-device ecosystem and lead the engineers who build and maintain it. You will partner closely with camera firmware, video platform, cloud, mobile, QA, hardware, and product teams to shape test strategy, raise the technical bar across the automation function, and deliver reliable, secure, high-quality video experiences across cameras, panels, bridges, and connected services.\n## Primary Responsibilities:\n• Define and drive the technical strategy and architecture for automated camera and video testing across device, firmware, API, mobile, cloud, and end-to-end system scenarios.\n• Lead, mentor, and grow a team of SDETs; set the technical bar for code quality, video test design, and automation best practices.\n• Own the roadmap for camera and video automation frameworks, lab infrastructure, simulators, and tooling; evaluate and champion new technologies.\n• Guide the team in reviewing camera and video test plans and prioritizing scenarios for automation based on customer impact, risk, and repeatability.\n• Drive systemic reduction of test flakiness and technical debt, including instability caused by networks, timing, media pipelines, device state, and shared lab dependencies.\n• Lead code reviews and establish standards for validating live video, recorded clips, event-triggered capture, playback, audio/video synchronization, latency, and video quality.\n• Serve as the technical escalation point for complex camera, streaming, connectivity, firmware, cloud, and hardware/software integration issues.\n• Partner with camera firmware, video platform, cloud, mobile, hardware, and manual quality teams on integration strategy, observability, and cross-team troubleshooting.\n• Represent camera and video test engineering in architecture, feature, and release planning discussions, influencing quality, testability, and production-readiness decisions.\n• Champion AI-assisted engineering practices for test generation, failure analysis, video-quality evaluation, and automation maintenance.\n## Required Experience:\n• 6+ years of professional test automation experience with embedded, IoT, camera, video, or connected-device systems, including leading technical initiatives or mentoring engineers.\n• 5+ years of experience with Python and building maintainable test frameworks, libraries, and diagnostic tooling.\n• Demonstrated ability to set technical direction and influence camera, cloud, mobile, firmware, and quality teams without direct authority.\n• Proven ability to take initiative and drive complex, cross-functional video-quality projects to completion.\n• Excellent problem-solving and analytical abilities, including isolating failures across devices, networks, media pipelines, applications, and cloud services.\n• Strong communication and interpersonal skills, with a proven ability to lead and align cross-functional teams.\n• Experience leveraging AI tools for software design, test development, failure analysis, and code review, including effective prompt engineering and model/tool selection.\n• Solid understanding of embedded camera and IoT systems, device lifecycle, networking, and device-to-cloud communication fundamentals.\n• Hands-on experience with Linux-based devices, logs, services, processes, resource constraints, and system-level troubleshooting.\n• Deep familiarity with Git, Docker, and GitLab CI/CD for automated testing and deployment, with experience shaping standards for their use.\n• Ability to troubleshoot camera hardware, firmware, networking, streaming, cloud, and application integration challenges and guide others through similar issues.\n• Comfortable managing competing priorities across a team and consistently delivering high-quality work in a fast-paced environment.\n## Preferred Experience with the Following Technologies:\n• Experience testing IP cameras, video doorbells, camera bridges, network video recorders, or similar connected video devices.\n• Knowledge of live streaming, recorded video, clip generation, playback, thumbnails, event-based recording, and cloud video storage workflows.\n• Familiarity with video and real-time communication technologies such as H.264/H.265, WebRTC, RTSP, RTP, ONVIF, or related media protocols.\n• Experience validating video quality, startup time, latency, frame rate, resolution, bitrate, packet loss, buffering, audio/video synchronization, and stream recovery.\n• Strong understanding of Wi-Fi, Ethernet, TCP/IP, DNS, NAT, VPN, bandwidth constraints, and network impairment testing.\n• Experience testing computer-vision or camera events such as motion detection, person/package detection, detection zones, and notifications.\n• Familiarity with camera firmware updates, provisioning, pairing, device replacement, configuration, and recovery workflows.\n• Experience with hardware-in-the-loop systems, camera labs, controllable lighting or motion setups, network emulation, and production-like test environments.\n• Experience building observability and diagnostics using device logs, cloud logs, metrics, traces, packet captures, and media artifacts.\n• Track record of improving reliability and reducing flaky tests in large-scale, asynchronous, event-driven automation suites.\n• Experience building, owning, or scaling shared camera/video automation frameworks and tools.\n• Prior experience in a technical lead, staff engineer, or similar leadership role.\n## Why Join Us\nShape the quality strategy for camera and video technology used by millions of customers to monitor, protect, and stay connected to their homes. Be part of a collaborative team solving complex device, networking, streaming, cloud, and customer-experience challenges at scale.\n## Perks\n• Free daily lunch and drinks on site\n• Paid holidays and flexible paid time away\n• Employee/Friends/Family Discounts\n• Onsite health clinic, gym, gaming tables\n• Medical/dental/vision/life coverage & 24/7 Medical Hotline\n• 401(k) + Employer Match\nNRG Energy is committed to a drug and alcohol-free workplace. To the extent permitted by law and any applicable collective bargaining agreement, employees are subject to periodic random drug testing, and post-accident and reasonable suspicion drug and alcohol testing. EOE AA M/F/Protected Veteran Status/Disabili",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T14:21:52.207Z",
+   "note": "does not fit your background: Requires embedded/IoT camera device testing experience; hardware-focused. (\"6+ years of pr"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires embedded/IoT camera device testing experience; hardware-focused. (\"6+ years of professional test automation experience with embedded, IoT, camera, video, or connected-device sys\")",
+  "at": "2026-12-27T14:21:52.207Z",
+  "v": 2
+ }
+}

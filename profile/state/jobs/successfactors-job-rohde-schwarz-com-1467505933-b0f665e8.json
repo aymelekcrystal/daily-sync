@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:job.rohde-schwarz.com:1467505933",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:job.rohde-schwarz.com:1467505933",
+  "ats": "successfactors",
+  "board": "successfactors/job.rohde-schwarz.com",
+  "title": "Quality Engineer, Software - Hillsboro OR or Columbia, MD (Hillsboro (Oregon), US, 97124)",
+  "company": "ROHDE & SCHWARZ GmbH & Co. KG",
+  "location": "Hillsboro (Oregon), US, 97124",
+  "url": "https://job.rohde-schwarz.com/job/Hillsboro-%28Oregon%29-Quality-Engineer%2C-Software-Hillsboro-OR-or-Columbia%2C-MD-OR-97124/1467505933/",
+  "posted": "2026-12-27T03:00:00+00:00",
+  "first_seen": "2026-12-27T03:00:00+00:00",
+  "salary": "$80,000 – $110,000",
+  "kind": "move",
+  "why": "Relocation: office in Hillsboro (Oregon), US, 97124",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Introduction\n## Tasks\n• Define and determine qualification tests for project milestones and evaluate results at quality gates to approve subsequent process steps\n• Maintain AS9100/ISO certification and lead internal audits of critical operational and selected QMS processes; support customer and external audits\n• Lead and support cross-functional teams to improve productivity, reduce waste, and enhance product quality and safety through applying preventive qualiy methods and continuous improvement activities\n• Advise on project-specific process adaptations, assess product conformity and support international/national product certification activities as need be\n• Develop, implement, and continuously improve QMS and Change Management policies, procedures, and work instructions in accordance with ISO/AS standards and customer-specific requirements\n• Ensure all essential QMS and change-management areas are documented and maintained to support ISO/AS registration and other quality requirement\n• Drive shift left testing, automate quality checks in CI/CD, and reduce defects and security risks before release\n• Create instructional materials and deliver training programs for QMS, Change Management, and software PLM processes\n• Document process and product non-conformities, perform root cause analysis, define and follow up corrective and preventive actions, and maintain the CAPA program with tracking and metric reporting\n• Establish and report on quality performance metrics and KPIs relevant to software delivery and manufacturing success\n• Evaluate potential suppliers, lead supplier process audits, address supplier performance issues, and support AS9100 compliance of subcontractors\n• Observe field failure rates, initiate and track corrective actions, and feed lessons learned back into development and manufacturing processes\n• Collaborate with engineering, program managers, and stakeholders to adapt existing corporate policies, governance models, and PLM processes to support software product requirements and release agility\n## Qualifications\n• Bachelor's degree in a STEM field OR equivalent experience\n• 5+ years of experience in quality engineering, quality management, or related roles\n• Experience in process-based auditing, root cause analysis, corrective action implementation, and process improvement\n• Experience implementing preventive software‑quality practices (e.g., unit/automated testing, code reviews, static analysis, CI/CD quality gates)\n• Experience with quality management systems such as AS9100 (or equivalent)\n• Practical knowledge of statistics, quality control tools, and inspection methods\n• Experience with formal process improvement tools and methodologies (DFMEA, DMAIC, 5 Whys, RCCA)\n• Ability to read and interpret systems and mechanical engineering drawings\n• Experience supporting software product lifecycles and release processes\n• Experience with CAPA management and quality gate evaluation\n• In order to be considered, candidates must reside in the US and have valid work authorization.\n## Contact and further information\nWe are looking forward to receiving your application!\nThe total compensation for this position is $80k-$110K. Total compensation includes base salary, variable pay (when applicable) plus benefits. The range is determined by the position, geographic location and level. Individual pay within the range is determined by several factors including location, education or training, relevant work history, sales incentive structure and job-related skills.\nRohde & Schwarz is an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to sex, race, color, religion, national origin, disability, protected Veteran status, age or any other characteristic protected by law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T14:21:52.207Z",
+   "note": "does not fit your background: Quality auditor/QMS role, not software test automation. (\"Maintain AS9100/ISO certificatio"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Quality auditor/QMS role, not software test automation. (\"Maintain AS9100/ISO certification and lead internal audits of critical operational and selected QMS processes\")",
+  "at": "2026-12-27T14:21:52.207Z",
+  "v": 2
+ }
+}

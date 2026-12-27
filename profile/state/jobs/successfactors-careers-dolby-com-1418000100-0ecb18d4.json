@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:careers.dolby.com:1418000100",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:careers.dolby.com:1418000100",
+  "ats": "successfactors",
+  "board": "successfactors/careers.dolby.com",
+  "title": "Staff QA Engineer - Cinema Imaging",
+  "company": "Dolby Laboratories, Inc.",
+  "location": "San Francisco, US",
+  "url": "https://careers.dolby.com/job/San-Francisco-Staff-QA-Engineer-Cinema-Imaging-CA-94101/1418000100/",
+  "posted": "2026-12-27T10:00:01+00:00",
+  "first_seen": "2026-12-27T10:00:01+00:00",
+  "salary": "$152,900 – $210,200",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco, US",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Join the leader in entertainment innovation and help us design the future. At Dolby, science meets art, and high tech means more than computer code. As a member of the Dolby team, you’ll see and hear the results of your work everywhere, from movie theaters to smartphones. We continue to revolutionize how people create, deliver, and enjoy entertainment worldwide. To do that, we need the absolute best talent. We’re big enough to give you all the resources you need, and small enough so you can make a real difference and earn recognition for your work. We offer a collegial culture, challenging projects, and excellent compensation and benefits, not to mention every other Friday off.\nDolby’s consumer entertainment and cinema businesses are bringing Dolby’s breakthrough technologies, powering the world’s top movies, TV shows, music, games, and live sports to more places around the world across a wider range of consumer experiences and devices.\nAs a Staff QA Engineer in the Dolby Cinema QA group, you will provide senior test leadership for next-generation cinema imaging products and integrated theatrical systems. This is a highly hands-on role requiring regular on-site work in Dolby’s San Francisco hardware labs.\nYou will own test strategy, planning, lab readiness, system configuration, execution, risk assessment, and release-quality reporting across complex imaging programs involving projectors, cinema servers, networking, and related infrastructure.\nYou will also serve as a key technical interface with external hardware partners and help advance practical AI-assisted QA tools that improve test efficiency and coverage.\nResponsibilities\nLead QA strategy and end-to-end test ownership for high-priority cinema imaging products, from early development through release readiness.\nDesign, set up, configure, document, and maintain cinema hardware labs and test environments involving projectors, cinema servers/integrated media blocks, network systems, measurement equipment, and supporting infrastructure.\nPerform hands-on functional, integration, system, interoperability, performance, reliability, upgrade, and regression testing on complex cinema systems.\nDevelop comprehensive test plans, test cases, test matrices, and release criteria based on product requirements, architecture, technical risk, customer use cases, and field configurations.\nOwn picture-quality and video-path validation, including calibration, image evaluation, video playback, color processing, signal integrity, metadata handling, multi-projector configurations, and 3D imaging workflows.\nConfigure and troubleshoot complete cinema systems, isolate failures across hardware, firmware, software, networking, and content boundaries, and work closely with engineering teams to drive issues to resolution.\nProvide technical leadership for multiple concurrent programs and communicate test status, coverage, defects, quality risks, dependencies, and schedule impacts to engineering and business stakeholders.\nServe as the primary QA interface with external projector and hardware partners, including alignment on test standards, issue escalation, defect reproduction, release readiness, and cross-company coordination.\nProduce high-quality defect reports and lead defect triage, root-cause investigation, reproduction, prioritization, and verification of fixes.\nMentor QA engineers and provide technical direction on imaging test design, lab practices, troubleshooting, and quality decision-making.\nIdentify opportunities to improve test efficiency and coverage through appropriate scripting, automation, data analysis, AI-assisted workflows, and custom QA tools, while maintaining strong hands-on system validation.\nCollaborate across QA, imaging engineering, systems engineering, product management, program management, operations, and field teams in a fast-paced product development environment.\nRequirements\nMinimum 7+ years of experience in quality assurance, systems testing, hardware validation, or a related engineering discipline, including ownership of complex test plans and product releases.\nDemonstrated experience leading QA for video, imaging, projection, display, media, broadcast, cinema, or other complex hardware-software systems.\nStrong hands-on lab experience configuring, operating, testing, and troubleshooting integrated systems that include devices such as projectors, video servers, audio processors, amplifiers, networking equipment, and measurement tools.\nProven experience of implementing and maintaining scalable and reusable Python based test automation frameworks/tools/tests using various tools/libraries like Pytest, Selenium, etc using Python.\nProven experience integrating test automation tool/frameworks within CI/CD pipeline hosted on Gitlab CI, Electric Flow, or similar\nDeep understanding of digital imaging and video fundamentals, including video formats, color spaces, transfer functions, media containers, signal paths, HDMI and/or SDI, image processing, and picture-quality evaluation.\nExperience with Digital Cinema technologies and workflows such as DCP, MXF, JPEG 2000, Dolby Vision, HDR, DCI color workflows, cinema servers, integrated media blocks, projection systems, 3D, or multi-projector systems.\nExperience using video and image analysis tools, HDMI/SDI analyzers or frame grabbers, test-pattern generators, scopes, color-measurement equipment, playback/capture devices, or equivalent lab instrumentation.\nProven ability to design and execute system-level, integration, interoperability, regression, performance, reliability, negative, and upgrade testing across hardware and software boundaries.\nExcellent troubleshooting skills and a logical, structured approach to isolating complex issues involving hardware, firmware, software, networking, content, timing, and configuration.\nExperience working with external technology partners or suppliers on test alignment, issue escalation, defect resolution, and release-quality decisions.\nStrong leadership, ownership, planning, prioritization, and communication skills, with the ability to manage multiple high-priority programs and clearly communicate quality risk to senior stakeholders.\nProficiency with Linux/UNIX and Windows operating systems, command-line tools, logs, network troubleshooting, and common protocols such as TCP/IP, SSH, NTP, FTP, HTTP, SNMP, and SOAP/REST web services.\nFamiliarity with software-development and QA practices, including Agile development, source control, code reviews, defect tracking, test-case management, release processes, and product life cycles.\nAbility to work regularly on-site in the San Francisco office to support hardware laboratories and physical cinema test systems.\nPreferred Experience\nExperience testing cinema projectors, laser-illumination systems, high-brightness displays, projection optics, six-primary or stereoscopic 3D systems, or other advanced imaging architectures.\nExperience with Dolby Cinema, Dolby Vision, Christie projection systems, or comp",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T14:21:52.207Z",
+   "note": "does not fit your background: Hardware lab testing of cinema projector systems. (\"This is a highly hands-on role requiri"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware lab testing of cinema projector systems. (\"This is a highly hands-on role requiring regular on-site work in Dolby's San Francisco hardware labs.\")",
+  "at": "2026-12-27T14:21:52.207Z",
+  "v": 2
+ }
+}
