@@ -1,6 +1,6 @@
 {
  "id": "recruiterflow:412",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "recruiterflow:412",
   "ats": "recruiterflow",
@@ -50,6 +50,16 @@
    "state": "posted",
    "at": "2026-12-27T02:30:51.366Z",
    "note": "resume rebuilt from her fixed resume, covers 86%"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-27T17:37:39.852Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-27T17:37:39.853Z",
+   "note": "sent by her (extension)"
   }
  ],
  "fit": {
@@ -431,7 +441,8 @@
   ]
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798295167.088189"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798393059.997469",
+  "applied": true
  }
 }
