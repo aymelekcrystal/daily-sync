@@ -2322,5 +2322,30 @@
    "Crystal Aymelek"
   ],
   "type": "text"
+ },
+ {
+  "id": "R10-pref",
+  "label": "I have a preferred name",
+  "ok": [
+   "Yes"
+  ],
+  "type": "radio"
+ },
+ {
+  "id": "R10-pref",
+  "label": "Do you have a preferred name?",
+  "ok": [
+   "Yes"
+  ],
+  "type": "select"
+ },
+ {
+  "id": "R10-pref",
+  "label": "I have a preferred name",
+  "ok": [
+   "true"
+  ],
+  "type": "checkbox",
+  "options": null
  }
 ]
