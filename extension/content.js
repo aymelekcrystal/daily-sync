@@ -434,6 +434,55 @@
   const codeShown = (e) => norm(`${e.getAttribute("aria-label") || ""} ${e.innerText || e.value || ""}`.replace(/^select country calling code:?/i, ""));
   const openOptions = () => [...document.querySelectorAll(OPTION)].filter(visible);
 
+  // SAP SuccessFactors picklists (careers capgemini 2026-12-27): <input class="rcmpaginatedselectinput" role=combobox>
+  // with a button beside it and the answer in a hidden input. Typing does not open the list (only the button does),
+  // so the search text found no options and was wiped again; and what the box shows ("No Selection", typed text) is
+  // not the answer: only the hidden input says a choice was made.
+  const sfPick = (e) => !!e && e.tagName === "INPUT" && /\brcmpaginatedselectinput\b/.test(String(e.className));
+  // the hidden input stands beside the picklist's own wrapper, in the same table cell
+  const sfHidden = (e) => { const box = e.closest("td") || e.closest('[id^="picklist_"]')?.parentElement || e.parentElement; return box ? box.querySelector('input[type="hidden"]') : null; };
+  function sfValue(e) {
+    const h = sfHidden(e);
+    if (h && !(h.value || "").trim()) return "";
+    const t = (e.value || "").trim();
+    return PLACEHOLDER.test(t) ? "" : t;
+  }
+  async function sfFill(e, v, again, took, peek) {
+    if (sfValue(e)) return true; // never overwrite what is already chosen
+    const btn = e.parentElement && e.parentElement.querySelector("button");
+    const listOf = () => {
+      const ul = document.getElementById(e.getAttribute("aria-controls") || "");
+      return (ul ? [...ul.querySelectorAll('[role="option"]')] : []).filter(visible).map((o) => ({ o, t: o.innerText.replace(/\s+/g, " ").trim() })).filter((o) => o.t && !PLACEHOLDER.test(o.t));
+    };
+    // aria-expanded stays "true" after a choice on this widget: whether options are still shown is what tells
+    const shownAll = () => { const ul = document.getElementById(e.getAttribute("aria-controls") || ""); return !!ul && [...ul.querySelectorAll('[role="option"]')].some(visible); };
+    const close = () => { if (shownAll()) { if (btn) btn.click(); else e.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } };
+    const choose = async (hit) => {
+      hit.o.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      hit.o.click();
+      await sleep(300);
+      close();
+      return sfValue(e) ? took(hit) : false;
+    };
+    if (btn) btn.click(); else press(e);
+    let opts = [];
+    for (let i = 0; i < 12 && !opts.length; i++) { await sleep(250); opts = listOf(); }
+    let hit = opts.length ? (peek ? again(opts) : pick(opts, v) || again(opts)) : undefined;
+    if (hit) return choose(hit);
+    // a long list shows one page at a time (countries): her words filter it, the way a person types them
+    if (!peek && v && opts.length) {
+      const typed = /,/.test(v) ? v.split(",")[0].trim() : v;
+      e.focus();
+      setNative(e, typed);
+      for (const k of ["keydown", "keyup"]) e.dispatchEvent(new KeyboardEvent(k, { key: typed.slice(-1), bubbles: true }));
+      for (let i = 0; i < 8 && !hit; i++) { await sleep(250); hit = pick(listOf(), v); }
+      if (hit) return choose(hit);
+      setNative(e, "");
+    }
+    close();
+    return false;
+  }
+
   // f: the question, so that its rule can be asked again with the options the list really offers ("Company website"
   // is "Fanatics Career Site" there)
   // v null: no answer without seeing the choices ("which office is near your home"): open it once, ask the rule with them
@@ -448,6 +497,7 @@
       return a == null || a === LEAVE || a === "" ? undefined : opts.find((o) => norm(o.t.replace(/\s+/g, " ")) === norm(a));
     };
     const took = (hit) => { if (f) (state.picked = state.picked || {})[f.key] = { opt: hit.t }; return true; };
+    if (sfPick(e)) return sfFill(e, v, again, took, peek);
     if (plainList(e)) {
       if (code ? usCode(codeShown(e)) : plainValue(e)) return true; // never overwrite what is already there
       const before = new Set(openOptions()); // another list's options still on the page are not this list's
@@ -1179,6 +1229,7 @@
     if (f.combobox && lyte(e)) return !lyteValue(e);
     if (f.combobox && e.matches(WD_PROMPT)) return !wdChosen(e);
     if (f.combobox && plainList(e)) return !plainValue(e);
+    if (f.combobox && sfPick(e)) return !sfValue(e);
     if (f.combobox) {
       const box = e.closest('[class*="control"]') || e.parentElement;
       const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"],[class*="multiValue"],[class*="multi-value"]');
@@ -1197,6 +1248,7 @@
     // a Workday search prompt: what stands in its list of chosen items (so the last look before a press checks it)
     if (f.combobox && e.matches(WD_PROMPT)) return wdChosenText(e);
     if (f.combobox && plainList(e)) return plainValue(e);
+    if (f.combobox && sfPick(e)) return sfValue(e);
     if (f.combobox) { const box = e.closest('[class*="control"]') || e.parentElement; const v = box && box.querySelector('[class*="singleValue"],[class*="single-value"]'); return v ? v.innerText.trim() : ""; }
     if (e.tagName === "SELECT") return noChoice(e) || unfit(f, e) ? "" : e.options[e.selectedIndex].text.trim();
     if (f.type === "checkbox") return "";
