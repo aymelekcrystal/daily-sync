@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:47:51.910Z",
+ "updated": "2026-12-27T02:21:39.505Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
@@ -514,7 +514,8 @@
      "n": 12,
      "label": "Available Start Date: [MM/DD/YYYY]",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "20 days"
     },
     {
      "n": 13,
@@ -666,7 +667,8 @@
      "n": 12,
      "label": "Available Start Date: [MM/DD/YYYY]",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "20 days"
     },
     {
      "n": 13,
@@ -818,7 +820,8 @@
      "n": 12,
      "label": "Available Start Date: [MM/DD/YYYY]",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "20 days"
     },
     {
      "n": 13,
@@ -5228,7 +5231,7 @@
      "label": "What is your full legal name?",
      "type": "text",
      "required": true,
-     "answer": "Crystal Aymelek"
+     "answer": "Ece Aymelek"
     },
     {
      "n": 14,
@@ -5502,13 +5505,15 @@
      "n": 32,
      "label": "Country",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 33,
      "label": "City",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 34,
@@ -5520,25 +5525,29 @@
      "n": 35,
      "label": "State",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 36,
      "label": "Zip Code - ZIP",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 37,
      "label": "Country - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 38,
      "label": "City - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 39,
@@ -5550,25 +5559,29 @@
      "n": 40,
      "label": "State - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 41,
      "label": "Zip Code - Address line 2",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     },
     {
      "n": 42,
      "label": "Country",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "United States"
     },
     {
      "n": 43,
      "label": "City",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "Raleigh"
     },
     {
      "n": 44,
@@ -5580,13 +5593,15 @@
      "n": 45,
      "label": "State",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 46,
      "label": "Zip Code - ZIP",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "27616"
     }
    ]
   },
@@ -6974,7 +6989,7 @@
      "label": "Legal Name (First and Last)",
      "type": "text",
      "required": true,
-     "answer": "Crystal Aymelek"
+     "answer": "Ece Aymelek"
     },
     {
      "n": 9,
@@ -7080,7 +7095,7 @@
      "label": "Legal Name",
      "type": "text",
      "required": true,
-     "answer": "Crystal Aymelek"
+     "answer": "Ece Aymelek"
     },
     {
      "n": 3,
@@ -9567,7 +9582,7 @@
      "label": "Full Legal Name",
      "type": "text",
      "required": true,
-     "answer": "Crystal Aymelek"
+     "answer": "Ece Aymelek"
     },
     {
      "n": 4,
@@ -10096,7 +10111,7 @@
      "label": "If an offer is made, what is your soonest available start date? - Day",
      "type": "select",
      "required": false,
-     "answer": "9"
+     "answer": "10"
     },
     {
      "n": 14,
@@ -11999,7 +12014,7 @@
      "label": "Start Date - MM/DD/YYYY",
      "type": "text",
      "required": true,
-     "answer": "01/09/2027"
+     "answer": "01/10/2027"
     },
     {
      "n": 29,
@@ -14193,7 +14208,8 @@
      "n": 11,
      "label": "State / Province / Region",
      "type": "text",
-     "required": true
+     "required": true,
+     "answer": "NC"
     },
     {
      "n": 12,
@@ -14245,7 +14261,8 @@
      "n": 19,
      "label": "Are you a U.S. citizen, U.S. national, a U.S. lawful permanent resident alien (“U.S. green card holder”), an individual granted U.S. asylee status, or an individual admitted as a U.S. refugee?",
      "type": "select",
-     "required": true
+     "required": true,
+     "answer": "Yes"
     },
     {
      "n": 20,
@@ -17730,7 +17747,7 @@
      "label": "Full Legal Name",
      "type": "text",
      "required": true,
-     "answer": "Crystal Aymelek"
+     "answer": "Ece Aymelek"
     },
     {
      "n": 4,
