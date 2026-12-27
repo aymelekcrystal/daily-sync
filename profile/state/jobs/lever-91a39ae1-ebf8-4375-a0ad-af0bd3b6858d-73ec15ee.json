@@ -1,6 +1,6 @@
 {
  "id": "lever:91a39ae1-ebf8-4375-a0ad-af0bd3b6858d",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "lever:91a39ae1-ebf8-4375-a0ad-af0bd3b6858d",
   "ats": "lever",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-27T02:24:23.888Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:25:30.481Z"
   }
  ],
  "fit": {
@@ -262,5 +266,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798338330.417559"
  }
 }
