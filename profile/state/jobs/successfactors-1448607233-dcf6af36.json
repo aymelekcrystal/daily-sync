@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1448607233",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:1448607233",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:24:20.521Z",
    "note": "fixed resume, 1 model call, covers 82%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Unix/Linux shell scripting"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.ey.com/ey/job/Raleigh-Service-Delivery-Center%2C-Senior-Test-and-Quality-Engineer-NC-27612-2389/1448607233/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

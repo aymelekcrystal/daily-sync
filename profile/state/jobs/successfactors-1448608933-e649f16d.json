@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1448608933",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:1448608933",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:24:13.960Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "JUnit and ReadyAPI"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.ey.com/ey/job/Raleigh-Service-Delivery-Center%2C-Analyst-Test-and-Quality-Engineer-NC-27612-2389/1448608933/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

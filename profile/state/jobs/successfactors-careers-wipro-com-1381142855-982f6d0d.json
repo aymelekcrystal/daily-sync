@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.wipro.com:1381142855",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.wipro.com:1381142855",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:24:22.335Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Analyze and troubleshoot MongoDB queries"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.wipro.com/job/Austin-Test-Automation-USA-78753/226614-en_US/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

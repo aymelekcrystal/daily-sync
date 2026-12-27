@@ -1,6 +1,6 @@
 {
  "id": "lever:0d5cdfd3-b58e-4119-885d-c1fdb0155c57",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:0d5cdfd3-b58e-4119-885d-c1fdb0155c57",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:24:02.444Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "23 questions"
   }
  ],
  "fit": {
@@ -74,5 +79,480 @@
     "Accessibility testing for Section 508 requirements"
    ]
   }
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/TrilogyFederal/0d5cdfd3-b58e-4119-885d-c1fdb0155c57/apply",
+  "fieldsHash": "379bc9e78717f23e",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "GitHub or Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "What is your highest level of education?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "High school or equivalent",
+     "Associate degree",
+     "Bachelor's degree",
+     "Master's degree",
+     "Doctorate"
+    ]
+   },
+   {
+    "key": "f9",
+    "label": "What certifications do you possess (please write \"N/A\" if applicable)?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "What is your desired annual compensation (or hourly rate equivalent, for positions posted as hourly or temporary)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "$30,000 - $35,000",
+     "$35,000 - $40,000",
+     "$40,000 - $45,000",
+     "$45,000 - $50,000",
+     "$50,000 - $55,000",
+     "$55,000 - $60,000",
+     "$60,000 - $65,000",
+     "$65,000 - $70,000",
+     "$70,000 - $75,000",
+     "$75,000 - $80,000",
+     "$80,000 - $85,000",
+     "$85,000 - $90,000",
+     "$90,000 - $95,000",
+     "$95,000 - $100,000",
+     "$100,000 - $105,000",
+     "$105,000 - $110,000",
+     "$110,000 - $115,000",
+     "$115,000 - $120,000",
+     "$120,000 - $125,000",
+     "$125,000 - $130,000",
+     "$130,000 - $135,000",
+     "$135,000 - $140,000",
+     "$140,000 - $145,000",
+     "$145,000 - $150,000",
+     "$150,000 - $155,000",
+     "$155,000 - $160,000",
+     "$160,000 - $165,000",
+     "$165,000 - $170,000",
+     "$170,000 - $175,000",
+     "$175,000 - $180,000",
+     "$180,000 - $185,000",
+     "$185,000 - $190,000",
+     "$190,000 - $195,000",
+     "$195,000 - $200,000",
+     "$200,000 - $205,000",
+     "$205,000 - $210,000",
+     "$210,000 - $215,000",
+     "$215,000 - $220,000",
+     "$220,000 - $225,000",
+     "$225,000 - $230,000",
+     "$230,000 - $235,000",
+     "$235,000 - $240,000",
+     "$240,000 - $245,000",
+     "$245,000 - $250,000",
+     "$250,000+"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "State in which you currently live",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Alabama",
+     "Alaska",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "District of Columbia (Washington, D.C.)",
+     "Florida",
+     "Georgia",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Massachusetts",
+     "Michigan",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Pennsylvania",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Type your response",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Which network provider do you currently use for your mobile phone or landline",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Were you referred by a current Trilogy employee? If so, please share their name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f15",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "Disability status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes, I have a disability, or have had one in the past",
+     "No, I do not have a disability and have not had one in the past",
+     "I do not want to answer"
+    ]
+   },
+   {
+    "key": "f18",
+    "label": "If offered a position with Trilogy Federal will you be able to provide documentation showing you are eligible to work in the United States on a full-time basis?",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Will you now or in the future require Trilogy Federal to sponsor an immigration case for an employment-based visa status? For example, H1-B or other employment-based immigration case?",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "In order to be qualified for this position you must be able to pass a National Agency Check and Inquiries (NACI) background check including searches of records from past employers, schools attended, references, and local law enforcement authorities. Do you meet the eligibility requirements?",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "In order to be qualified for this position you must hold active U.S. Citizenship OR Permanent Residency. Do you meet this eligibility requirement?",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f26",
+    "label": "Are you able to support occasional domestic business trips to client facilities (including travel by plane)?",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f28",
+    "label": "Hispanic or Latino",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Hispanic or LatinoA person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race.",
+     "White (Not Hispanic or Latino)A person having origins in any of the original peoples of Europe, the Middle East, or North Africa.",
+     "Black or African American (Not Hispanic or Latino)A person having origins in any of the black racial groups of Africa.",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)A person having origins in any of the peoples of Hawaii, Guam, Samoa, or other Pacific Islands.",
+     "Asian (Not Hispanic or Latino)A person having origins in any of the original peoples of the Far East, Southeast Asia, or the Indian Subcontinent, including, for example, Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, and Vietnam.",
+     "American Indian or Alaska Native (Not Hispanic or Latino)A person having origins in any of the original peoples of North and South America (including Central America), and who maintain tribal affiliation or community attachment.",
+     "Two or More Races (Not Hispanic or Latino)All persons who identify with more than one of the above five races.",
+     "Decline to self-identify"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Current company",
+    "required": false,
+    "answer": "Teladoc Health",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "select",
+    "label": "What is your highest level of education?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "What certifications do you possess (please write \"N/A\" if applicable)?",
+    "required": true,
+    "answer": "N/A. My resume does not list any certifications, so I have none to report. What I can point to is hands-on experience: more than seven years in QA automation with Playwright, Selenium, REST Assured, Karate, and Jenkins CI/CD, plus a Bachelor of Science from Hacettepe University. I am open to pursuing ISTQB certification, since the posting lists it as preferred.",
+    "drafted": true
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "What is your desired annual compensation (or hourly rate equivalent, for positions posted as hourly or temporary)?",
+    "required": true,
+    "need": "pay in more than one unit"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "State in which you currently live",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "text",
+    "label": "Type your response",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "text",
+    "label": "Which network provider do you currently use for your mobile phone or landline",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Disability status",
+    "required": false,
+    "answer": "No, I do not have a disability and have not had one in the past",
+    "standard": true
+   },
+   {
+    "n": 16,
+    "type": "multiselect",
+    "label": "If offered a position with Trilogy Federal will you be able to provide documentation showing you are eligible to work in the United States on a full-time basis?",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: position, documentation, showing)"
+   },
+   {
+    "n": 17,
+    "type": "multiselect",
+    "label": "Will you now or in the future require Trilogy Federal to sponsor an immigration case for an employment-based visa status? For example, H1-B or other employment-based immigration case?",
+    "required": true,
+    "need": "not sure what it asks (two questions)"
+   },
+   {
+    "n": 18,
+    "type": "multiselect",
+    "label": "In order to be qualified for this position you must be able to pass a National Agency Check and Inquiries (NACI) background check including searches of records from past employers, schools attended, references, and local law enforcement authorities. Do you meet the eligibility requirements?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "multiselect",
+    "label": "In order to be qualified for this position you must hold active U.S. Citizenship OR Permanent Residency. Do you meet this eligibility requirement?",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: order, qualified, hold, active)"
+   },
+   {
+    "n": 20,
+    "type": "multiselect",
+    "label": "Are you able to support occasional domestic business trips to client facilities (including travel by plane)?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 21,
+    "type": "radio",
+    "label": "Hispanic or Latino",
+    "required": false,
+    "need": "no option matches \"No\""
+   },
+   {
+    "n": 22,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 23,
+    "type": "text",
+    "label": "Date",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "phenom:R1124635",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "phenom:R1124635",
   "ats": "phenom",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:23:59.751Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "testing distributed data platforms and improving data observability"
    ]
   }
+ },
+ "form": {
+  "ats": "phenom",
+  "url": "https://jobs.cvshealth.com/us/en/job/R1124635/Senior-Quality-Software-Engineer-Automation-Data-Pipelines",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

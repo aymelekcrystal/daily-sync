@@ -1,6 +1,6 @@
 {
  "id": "lever:a35fce86-d5ff-414c-8483-f16db6d731e3",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "lever:a35fce86-d5ff-414c-8483-f16db6d731e3",
   "ats": "lever",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:23:53.945Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "21 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,412 @@
     "testing complex, rules-heavy systems"
    ]
   }
+ },
+ "form": {
+  "ats": "lever",
+  "url": "https://jobs.lever.co/MOstudio/a35fce86-d5ff-414c-8483-f16db6d731e3/apply",
+  "fieldsHash": "c3ca1852452e115d",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Resume/CV",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f4",
+    "label": "Current location",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Current company",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "GitHub URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Twitter URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Portfolio URL",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "Other website",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Which mobile app(s) have you worked on as a test engineer?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f12",
+    "label": "What is the earliest date you'd be available to start employment, if selected?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Do you meet the requirements outlined in the Job Description?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "Why do you want to work for MO?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f15",
+    "label": "Are you willing to complete a background check for public trust security clearance?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f16",
+    "label": "What state do you reside in?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Alabama",
+     "Alaska",
+     "Arizona",
+     "Arkansas",
+     "California",
+     "Colorado",
+     "Connecticut",
+     "Delaware",
+     "Florida",
+     "Georgia",
+     "Hawaii",
+     "Idaho",
+     "Illinois",
+     "Indiana",
+     "Iowa",
+     "Kansas",
+     "Kentucky",
+     "Louisiana",
+     "Maine",
+     "Maryland",
+     "Massachusetts",
+     "Michigan",
+     "Minnesota",
+     "Mississippi",
+     "Missouri",
+     "Montana",
+     "Nebraska",
+     "Nevada",
+     "New Hampshire",
+     "New Jersey",
+     "New Mexico",
+     "New York",
+     "North Carolina",
+     "North Dakota",
+     "Ohio",
+     "Oklahoma",
+     "Oregon",
+     "Pennsylvania",
+     "Rhode Island",
+     "South Carolina",
+     "South Dakota",
+     "Tennessee",
+     "Texas",
+     "Utah",
+     "Vermont",
+     "Virginia",
+     "Washington",
+     "West Virginia",
+     "Wisconsin",
+     "Wyoming",
+     "Puerto Rico",
+     "USVI",
+     "District of Columbia"
+    ]
+   },
+   {
+    "key": "f17",
+    "label": "What are your salary expectations?",
+    "type": "textarea",
+    "required": true
+   },
+   {
+    "key": "f18",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f19",
+    "label": "Race",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ]
+   },
+   {
+    "key": "f20",
+    "label": "Veteran status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ]
+   },
+   {
+    "key": "f21",
+    "label": "Disability status",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Yes, I have a disability, or have had one in the past",
+     "No, I do not have a disability and have not had one in the past",
+     "I do not want to answer"
+    ]
+   },
+   {
+    "key": "f22",
+    "label": "MO's work with the federal government limits our employment for this work to US citizens, living in the US. Do you fulfill these criteria?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f24",
+    "label": "U.S. passport or passport card Permanent resident card or alien registration receipt card (Form I-551)",
+    "type": "multiselect",
+    "required": true,
+    "options": [
+     "U.S. passport or passport card Permanent resident card or alien registration receipt card (Form I-551)",
+     "Foreign passport",
+     "Employment authorization document with a photo (Form I-776)",
+     "Real ID-compliant state issued driver’s license or ID card",
+     "U.S. military ID card",
+     "U.S. military dependent’s ID card",
+     "PIV card"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Resume/CV",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": false,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Current location",
+    "required": false,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Current company",
+    "required": false,
+    "answer": "Teladoc Health",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "textarea",
+    "label": "Which mobile app(s) have you worked on as a test engineer?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 8,
+    "type": "textarea",
+    "label": "What is the earliest date you'd be available to start employment, if selected?",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: employment, selected)"
+   },
+   {
+    "n": 9,
+    "type": "textarea",
+    "label": "Do you meet the requirements outlined in the Job Description?",
+    "required": true,
+    "answer": "I meet many of the core requirements and I am honest about where I am less direct. I have more than 7 years in QA and test automation across Teladoc, Allstate, Pendo, and Affirm, where I have owned QA from requirements through reporting with little hand-holding. I build Playwright and Selenium frameworks, validate APIs, run basic JMeter performance tests, and use AI powered self-healing in CI/CD. I have tested web and mobile user stories and done cross-browser testing, and I mentor other QA engineers. I have not worked on federal or VA projects, and my accessibility work with assistive technologies is not something I can claim as deep, but I learn quickly and would be glad to build that.",
+    "drafted": true
+   },
+   {
+    "n": 10,
+    "type": "textarea",
+    "label": "Why do you want to work for MO?",
+    "required": true,
+    "answer": "What draws me to MO is the focus on helping government agencies deliver their mission, especially the work for the Department of Veterans Affairs. I like that MO talks about using AI and automation thoughtfully to improve quality and reduce manual work, because that is the part of testing I enjoy most and already practice with self-healing automation. I also care about the posting's emphasis on human-centered products that people can trust. Testing something that veterans rely on would give my daily work a clear purpose, and I would bring steady, careful habits to it.",
+    "drafted": true
+   },
+   {
+    "n": 11,
+    "type": "textarea",
+    "label": "Are you willing to complete a background check for public trust security clearance?",
+    "required": true,
+    "answer": "Yes, I am willing to complete a background check for a public trust clearance. I understand it is part of working on federal projects, and I am happy to provide whatever information is needed. I will respond promptly to any requests so the process goes smoothly.",
+    "drafted": true
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "What state do you reside in?",
+    "required": true,
+    "answer": "North Carolina",
+    "standard": false
+   },
+   {
+    "n": 13,
+    "type": "textarea",
+    "label": "What are your salary expectations?",
+    "required": true,
+    "answer": "$123,000",
+    "standard": true
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Race",
+    "required": false,
+    "answer": "White (Not Hispanic or Latino)",
+    "standard": true
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "Veteran status",
+    "required": false,
+    "answer": "I am not a protected veteran",
+    "standard": true
+   },
+   {
+    "n": 17,
+    "type": "select",
+    "label": "Disability status",
+    "required": false,
+    "answer": "No, I do not have a disability and have not had one in the past",
+    "standard": true
+   },
+   {
+    "n": 18,
+    "type": "radio",
+    "label": "MO's work with the federal government limits our employment for this work to US citizens, living in the US. Do you fulfill these criteria?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 19,
+    "type": "multiselect",
+    "label": "U.S. passport or passport card Permanent resident card or alien registration receipt card (Form I-551)",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 20,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 21,
+    "type": "text",
+    "label": "Date",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:bostontechnology:fk0bsp",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "recruiterbox:bostontechnology:fk0bsp",
   "ats": "recruiterbox",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T02:23:55.662Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T02:24:23.888Z",
+   "note": "5 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,83 @@
     "VB scripting"
    ]
   }
+ },
+ "form": {
+  "ats": "recruiterbox",
+  "url": "https://bostontechnology.hire.trakstar.com/jobs/fk0bsp/",
+  "fieldsHash": "9be95d60fb23c243",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": false,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
+  ]
  }
 }
