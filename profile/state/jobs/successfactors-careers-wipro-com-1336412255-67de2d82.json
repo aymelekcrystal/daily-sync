@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.wipro.com:1336412255",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.wipro.com:1336412255",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:47.490Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Spock, Maven, RabbitMQ and OpenShift"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.wipro.com/job/Irving-SDETAutomation-Testing-Lead-USA-14081/120545-en_US/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

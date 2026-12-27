@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.capgemini.com:1445381633",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.capgemini.com:1445381633",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:29.924Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Debugging tools (Charles, Fiddler)"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.capgemini.com/job/Atlanta%2C-GA-SDET-Web-Automation-GA-30301/1445381633/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

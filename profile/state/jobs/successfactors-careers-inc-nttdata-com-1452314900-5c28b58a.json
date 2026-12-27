@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1452314900",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1452314900",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:51.520Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Connect test scripts to hardware test rigs, network sockets, HIL simulators or software emulators"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers-inc.nttdata.com/job/Jackonville-Automation-Test-Engineer-with-Playwright-FL/1452314900/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

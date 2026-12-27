@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:jobtarget:W4BewFFOYi",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:jobtarget:W4BewFFOYi",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:22.978Z",
    "note": "fixed resume, 1 model call"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "9 questions"
   }
  ],
  "fit": {
@@ -64,6 +69,146 @@
    "F1",
    "F2",
    "F6"
+  ]
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://jobtarget.applytojob.com/apply/W4BewFFOYi/Software-Engineer-In-Test",
+  "fieldsHash": "1988c6dd14bc5036",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "State/Province",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Postal",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "test",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "State/Province",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Postal",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   }
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "rippling:sparq:245395de-3dad-41b7-b86f-6efadd4295da",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:sparq:245395de-3dad-41b7-b86f-6efadd4295da",
   "ats": "rippling",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:32.978Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -70,5 +75,13 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/sparq/jobs/245395de-3dad-41b7-b86f-6efadd4295da",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

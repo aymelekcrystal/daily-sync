@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1441854300",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1441854300",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:39.983Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Support continuous process improvement within the QA practice"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers-inc.nttdata.com/job/Rockville-Jr_-QA-Tester-Hybrid-MD-20847/1441854300/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

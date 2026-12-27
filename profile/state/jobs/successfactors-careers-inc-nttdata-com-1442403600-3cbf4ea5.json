@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1442403600",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1442403600",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:43.912Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers-inc.nttdata.com/job/King-Of-Prussia-Quality-&-Performance-Automation-Tester-%28Onsite-Hybrid%29-PA-19406/1442403600/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

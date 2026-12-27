@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.capgemini.com:1442996233",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.capgemini.com:1442996233",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:24.941Z",
    "note": "fixed resume, 1 model call, covers 82%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "estimate automation effort and build business cases for ROI"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.capgemini.com/job/New-York%2C-NY-SDET-%28Software-Development-Engineer-in-Test%29-NY-10001/1442996233/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

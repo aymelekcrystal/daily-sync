@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1382269855",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:1382269855",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-27T14:23:44.453Z",
    "note": "fixed resume, 1 model call, covers 80%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-27T14:23:53.204Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Integrating ECAD hardware design workflows with enterprise PLM systems"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://career55.sapsf.eu/careers?company=HCLPRD",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
