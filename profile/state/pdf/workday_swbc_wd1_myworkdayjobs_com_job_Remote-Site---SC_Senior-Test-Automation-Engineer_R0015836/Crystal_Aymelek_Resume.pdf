@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 14544
+/Length 15024
 >>
 stream
 0.200025 w
@@ -53,28 +53,28 @@ BT
 11.2699999999999996 TL
 0. g
 42. 659.7000000000000455 Td
-(QA Automation Engineer with 7+ years of experience in test automation for web applications, APIs and databases,) Tj
+(QA Automation Engineer with 7+ years of experience in test automation for web applications and APIs, including) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 647.7440000000000282 Td
-(covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and) Tj
+(regression and exploratory testing. Builds test cases, test plans and automated test scripts in code, designs automation) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 635.7880000000000109 Td
-(integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test) Tj
+(frameworks, validates backend data with database queries, and runs basic performance tests. Integrates suites into) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 623.8319999999999936 Td
-(strategy, defect tracking and reporting.) Tj
+(CI/CD, analyzes failed runs, and works with developers and product owners in Agile teams.) Tj
 ET
 BT
 /F2 11.5 Tf
@@ -567,56 +567,42 @@ BT
 11.2699999999999996 TL
 0. g
 55. 297.8319999999995957 Td
-(Wrote ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-83.8610000000000042 297.8319999999995957 Td
-(JDBC ) Tj
+(Connected smoke and regression suites to CI workflows and reviewed execution results as release validation) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-113.2610000000000099 297.8319999999995957 Td
-(queries inside automated scenarios to check backend data against application behavior.) Tj
+55. 285.8759999999995784 Td
+(checkpoints.) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 285.2759999999995557 Td
+45. 273.3199999999995953 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 285.2759999999995557 Td
-(Performed targeted manual and ) Tj
+55. 273.3199999999995953 Td
+(Wrote ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-196.0808000000000391 285.2759999999995557 Td
-(exploratory testing ) Tj
+83.8610000000000042 273.3199999999995953 Td
+(JDBC ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-287.0248000000000275 285.2759999999995557 Td
-(of complex scenarios that needed human judgment beyond) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 273.3199999999995953 Td
-(scripted automation.) Tj
+113.2610000000000099 273.3199999999995953 Td
+(queries inside automated scenarios to check backend data against application behavior.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -630,14 +616,28 @@ BT
 11.2699999999999996 TL
 0. g
 55. 260.7639999999995553 Td
-(Connected smoke and regression suites to CI workflows and reviewed execution results as release validation) Tj
+(Performed targeted manual and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+196.0808000000000391 260.7639999999995553 Td
+(exploratory testing ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+287.0248000000000275 260.7639999999995553 Td
+(of complex scenarios that needed human judgment beyond) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 248.807999999999538 Td
-(checkpoints.) Tj
+(scripted automation.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -686,21 +686,35 @@ BT
 11.2699999999999996 TL
 0. g
 55. 206.6559999999994943 Td
-(Implemented a ) Tj
+(Developed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-122.5416000000000025 206.6559999999994943 Td
-(Selenium ) Tj
+104.5683999999999969 206.6559999999994943 Td
+(Java ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-168.8368000000000109 206.6559999999994943 Td
-(framework for high risk workflows and organized reusable test components.) Tj
+129.0879999999999939 206.6559999999994943 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+148.1587999999999852 206.6559999999994943 Td
+(TestNG ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+185.7319999999999993 206.6559999999994943 Td
+(suites to verify critical user paths across supported browsers.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -714,48 +728,34 @@ BT
 11.2699999999999996 TL
 0. g
 55. 194.0999999999994543 Td
-(Built automation utilities and test logic in ) Tj
+(Executed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-231.4783999999999935 194.0999999999994543 Td
-(Java) Tj
+98.580600000000004 194.0999999999994543 Td
+(Playwright ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-253.2735999999999876 194.0999999999994543 Td
-(, ) Tj
+150.8636000000000195 194.0999999999994543 Td
+(tests across browsers and analyzed failures during ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-258.7223999999999933 194.0999999999994543 Td
-(JavaScript ) Tj
+373.6274000000000797 194.0999999999994543 Td
+(regression testing) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-311.015199999999993 194.0999999999994543 Td
-(and ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-330.0860000000000127 194.0999999999994543 Td
-(TypeScript) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-380.7323999999999842 194.0999999999994543 Td
+458.5836000000001036 194.0999999999994543 Td
 (.) Tj
 ET
 BT
@@ -770,14 +770,28 @@ BT
 11.2699999999999996 TL
 0. g
 55. 181.5439999999994143 Td
-(Produced defect reports with reproduction steps, evidence, severity and environment details, and supported triage) Tj
+(Analyzed business and technical requirements in ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+270.1492000000000075 181.5439999999994143 Td
+(Jira ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+290.3077999999999861 181.5439999999994143 Td
+(to create test strategies and map user stories to test scenarios) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 169.587999999999397 Td
-(discussions.) Tj
+(across releases.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -791,126 +805,147 @@ BT
 11.2699999999999996 TL
 0. g
 55. 157.031999999999357 Td
-(Analyzed business and technical requirements in ) Tj
+(Built automation utilities and test logic in ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-270.1492000000000075 157.031999999999357 Td
-(Jira ) Tj
+231.4783999999999935 157.031999999999357 Td
+(Java) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-290.3077999999999861 157.031999999999357 Td
-(to create test strategies and map user stories to test scenarios) Tj
+253.2735999999999876 157.031999999999357 Td
+(, ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+258.7223999999999933 157.031999999999357 Td
+(JavaScript ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 145.0759999999993397 Td
-(across releases.) Tj
+311.015199999999993 157.031999999999357 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+330.0860000000000127 157.031999999999357 Td
+(TypeScript) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+380.7323999999999842 157.031999999999357 Td
+(.) Tj
 ET
 BT
 /F2 10.8 Tf
 12.4199999999999999 TL
 0. g
-42. 128.5199999999992997 Td
+42. 140.475999999999317 Td
 (Affirm) Tj
 ET
 BT
 /F1 10.8 Tf
 12.4199999999999999 TL
 0. g
-73.7951999999999941 128.5199999999992997 Td
+73.7951999999999941 140.475999999999317 Td
 ( | Manual Tester and Jr. QA Automation Engineer) Tj
 ET
 BT
 /F2 10 Tf
 11.5 TL
 0.122 0.227 0.42 rg
-475. 128.5199999999992997 Td
+475. 140.475999999999317 Td
 (May 2019 - Apr 2020) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 115.4799999999993361 Td
+45. 127.4359999999993533 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 115.4799999999993361 Td
+55. 127.4359999999993533 Td
+(Created and executed functional and cross browser test cases for customer facing payment and lending workflows.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+45. 114.8799999999993133 Td
+(•) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 114.8799999999993133 Td
+(Performed ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+103.470799999999997 114.8799999999993133 Td
+(regression testing ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+191.1514000000000237 114.8799999999993133 Td
+(to confirm existing functionality after application changes.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+45. 102.3239999999992733 Td
+(•) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 102.3239999999992733 Td
 (Partnered with developers and product owners through the ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-312.651800000000037 115.4799999999993361 Td
+312.651800000000037 102.3239999999992733 Td
 (Agile defect lifecycle) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-409.6032000000000153 115.4799999999993361 Td
+409.6032000000000153 102.3239999999992733 Td
 (, from logging and prioritization to) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 103.5239999999993188 Td
+55. 90.367999999999256 Td
 (retesting and closure.) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-45. 90.9679999999992788 Td
-(•) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 90.9679999999992788 Td
-(Queried ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-92.5829999999999984 90.9679999999992788 Td
-(Oracle SQL ) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-148.6880000000000166 90.9679999999992788 Td
-(data to reconcile backend records with application behavior and reporting results.) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-45. 78.4119999999992388 Td
-(•) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 78.4119999999992388 Td
-(Created and executed functional and cross browser test cases for customer facing payment and lending workflows.) Tj
 ET
 endstream
 endobj
@@ -1087,7 +1122,7 @@ endobj
 /Title (Crystal Aymelek, QA Automation Engineer, Swivel)
 /Subject (Resume for QA Automation Engineer at Swivel)
 /Author (Crystal Aymelek)
-/CreationDate (D:20261226175117-00'00')
+/CreationDate (D:20261227142633-00'00')
 >>
 endobj
 20 0 obj
@@ -1101,33 +1136,33 @@ endobj
 xref
 0 21
 0000000000 65535 f 
-0000014717 00000 n 
-0000016534 00000 n 
+0000015197 00000 n 
+0000017014 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000014774 00000 n 
-0000014899 00000 n 
-0000015029 00000 n 
-0000015162 00000 n 
-0000015299 00000 n 
-0000015422 00000 n 
-0000015551 00000 n 
-0000015683 00000 n 
-0000015819 00000 n 
-0000015947 00000 n 
-0000016074 00000 n 
-0000016203 00000 n 
-0000016336 00000 n 
-0000016438 00000 n 
-0000016782 00000 n 
-0000017006 00000 n 
+0000015254 00000 n 
+0000015379 00000 n 
+0000015509 00000 n 
+0000015642 00000 n 
+0000015779 00000 n 
+0000015902 00000 n 
+0000016031 00000 n 
+0000016163 00000 n 
+0000016299 00000 n 
+0000016427 00000 n 
+0000016554 00000 n 
+0000016683 00000 n 
+0000016816 00000 n 
+0000016918 00000 n 
+0000017262 00000 n 
+0000017486 00000 n 
 trailer
 <<
 /Size 21
 /Root 20 0 R
 /Info 19 0 R
-/ID [ <D76E76E301780423418C17717C607AA1> <D76E76E301780423418C17717C607AA1> ]
+/ID [ <23AF807A0E8D4AA85419AA8ED74050B6> <23AF807A0E8D4AA85419AA8ED74050B6> ]
 >>
 startxref
-17110
+17590
 %%EOF

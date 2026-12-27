@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 12414
+/Length 12136
 >>
 stream
 0.200025 w
@@ -53,28 +53,28 @@ BT
 11.2699999999999996 TL
 0. g
 42. 659.7000000000000455 Td
-(QA Automation Engineer with 7+ years of experience in test automation for web applications, APIs and databases,) Tj
+(QA Automation Engineer with 7+ years of experience in manual and automated software testing, covering functional,) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 647.7440000000000282 Td
-(covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and) Tj
+(regression and integration testing. Writes test plans, test cases and test scripts, turns business requirements into test) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 635.7880000000000109 Td
-(integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test) Tj
+(scenarios, and runs performance, risk based and exploratory tests. Works in Agile teams with developers and product) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 623.8319999999999936 Td
-(strategy, defect tracking and reporting.) Tj
+(owners, documents test results and defects, and integrates automated suites into CI/CD pipelines.) Tj
 ET
 BT
 /F2 11.5 Tf
@@ -294,28 +294,14 @@ BT
 11.2699999999999996 TL
 0. g
 55. 412.9199999999998454 Td
-(Integrate automated suites into existing ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-228.2248000000000161 412.9199999999998454 Td
-(Jenkins CI/CD ) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-296.8444000000000642 412.9199999999998454 Td
-(pipelines for continuous test feedback, and review failed runs) Tj
+(Define the test approach for each release by risk, deciding which scenarios to automate, which to test manually and) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 400.9639999999998281 Td
-(with developers.) Tj
+(which to cover through API checks.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -329,28 +315,28 @@ BT
 11.2699999999999996 TL
 0. g
 55. 388.4079999999997881 Td
-(Manage automation code and branching in ) Tj
+(Integrate automated suites into existing ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-243.4833999999999889 388.4079999999997881 Td
-(GitHub) Tj
+228.2248000000000161 388.4079999999997881 Td
+(Jenkins CI/CD ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-276.1467999999999847 388.4079999999997881 Td
-(, and keep shared page objects and test helpers reusable across) Tj
+296.8444000000000642 388.4079999999997881 Td
+(pipelines for continuous test feedback, and review failed runs) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 55. 376.4519999999997708 Td
-(the suite.) Tj
+(with developers.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -602,21 +588,35 @@ BT
 11.2699999999999996 TL
 0. g
 55. 181.5439999999994143 Td
-(Created ) Tj
+(Executed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-92.5829999999999984 181.5439999999994143 Td
-(JMeter ) Tj
+98.580600000000004 181.5439999999994143 Td
+(Playwright ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-126.892799999999994 181.5439999999994143 Td
-(scenarios to check application response under different user loads.) Tj
+150.8636000000000195 181.5439999999994143 Td
+(tests across browsers and analyzed failures during ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+373.6274000000000797 181.5439999999994143 Td
+(regression testing) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+458.5836000000001036 181.5439999999994143 Td
+(.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -630,35 +630,7 @@ BT
 11.2699999999999996 TL
 0. g
 55. 168.9879999999993743 Td
-(Executed ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-98.580600000000004 168.9879999999993743 Td
-(Playwright ) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-150.8636000000000195 168.9879999999993743 Td
-(tests across browsers and analyzed failures during ) Tj
-ET
-BT
-/F2 9.8 Tf
-11.2699999999999996 TL
-0. g
-373.6274000000000797 168.9879999999993743 Td
-(regression testing) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-458.5836000000001036 168.9879999999993743 Td
-(.) Tj
+(Reviewed web and mobile user stories to verify functional behavior against documented specifications.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -933,7 +905,7 @@ endobj
 /Title (Crystal Aymelek, QA Automation Engineer, Fathom Management LLC)
 /Subject (Resume for QA Automation Engineer at Fathom Management LLC)
 /Author (Crystal Aymelek)
-/CreationDate (D:20261226175117-00'00')
+/CreationDate (D:20261227142654-00'00')
 >>
 endobj
 20 0 obj
@@ -947,33 +919,33 @@ endobj
 xref
 0 21
 0000000000 65535 f 
-0000012587 00000 n 
-0000014404 00000 n 
+0000012309 00000 n 
+0000014126 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000012644 00000 n 
-0000012769 00000 n 
-0000012899 00000 n 
-0000013032 00000 n 
-0000013169 00000 n 
-0000013292 00000 n 
-0000013421 00000 n 
-0000013553 00000 n 
-0000013689 00000 n 
-0000013817 00000 n 
-0000013944 00000 n 
-0000014073 00000 n 
-0000014206 00000 n 
-0000014308 00000 n 
-0000014652 00000 n 
-0000014906 00000 n 
+0000012366 00000 n 
+0000012491 00000 n 
+0000012621 00000 n 
+0000012754 00000 n 
+0000012891 00000 n 
+0000013014 00000 n 
+0000013143 00000 n 
+0000013275 00000 n 
+0000013411 00000 n 
+0000013539 00000 n 
+0000013666 00000 n 
+0000013795 00000 n 
+0000013928 00000 n 
+0000014030 00000 n 
+0000014374 00000 n 
+0000014628 00000 n 
 trailer
 <<
 /Size 21
 /Root 20 0 R
 /Info 19 0 R
-/ID [ <73D8961E1674673F60DC460922559E23> <73D8961E1674673F60DC460922559E23> ]
+/ID [ <1F6C518F354F8BF1024E6BA286857C85> <1F6C518F354F8BF1024E6BA286857C85> ]
 >>
 startxref
-15010
+14732
 %%EOF

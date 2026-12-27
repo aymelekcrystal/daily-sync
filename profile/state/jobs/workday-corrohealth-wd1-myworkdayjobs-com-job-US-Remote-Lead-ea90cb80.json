@@ -70,6 +70,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:16.193Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:54.768Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "tailor": {
@@ -78,6 +83,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "N1",
    "N5",
@@ -91,10 +97,10 @@
    "A7",
    "A6",
    "P1",
-   "P2",
    "P9",
    "P10",
-   "P4",
+   "P6",
+   "P2",
    "F1",
    "F2",
    "F6"
@@ -102,11 +108,9 @@
   "coverage": {
    "pct": 93,
    "missing": [
-    "Lead, mentor and coach a team of QA engineers"
+    "lead, mentor, and coach a team of QA engineers"
    ]
-  },
-  "rules": 3,
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workday",

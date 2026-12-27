@@ -73,6 +73,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.616Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:30.694Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "tailor": {
@@ -84,33 +89,31 @@
   "rules": 3,
   "picks": [
    "N1",
-   "T1",
-   "T3",
    "T11",
+   "T3",
    "T5",
    "T4",
+   "T6",
    "A4",
    "A2",
    "A3",
    "A1",
-   "A8",
+   "A7",
+   "P7",
    "P8",
    "P6",
-   "P7",
-   "P1",
    "P2",
-   "F2",
+   "P10",
    "F3",
-   "F4"
+   "F4",
+   "F2"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 93,
    "missing": [
-    "prompt engineering, AI model failure modes and evaluating AI-generated responses",
-    "authentication, authorization, and secure application behavior"
+    "authentication, authorization and secure application behavior"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workable",

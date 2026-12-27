@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:17.361Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:26:36.125Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -59,6 +64,7 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "T9",
    "T3",
@@ -69,25 +75,23 @@
    "A1",
    "A4",
    "A2",
-   "A5",
    "A3",
+   "A8",
+   "P3",
    "P4",
-   "P5",
    "P8",
    "P1",
    "P10",
    "F5",
-   "F3",
+   "F4",
    "F6"
   ],
   "coverage": {
    "pct": 93,
    "missing": [
-    "Insurance industry experience"
+    "Dashboards showing quality trends and quality metrics"
    ]
-  },
-  "rules": 3,
-  "noModel": true
+  }
  },
  "form": {
   "ats": "zoho_recruit",

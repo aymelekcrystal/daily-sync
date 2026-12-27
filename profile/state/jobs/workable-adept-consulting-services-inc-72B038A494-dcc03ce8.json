@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.575Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:27.258Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -70,30 +75,29 @@
    "T4",
    "T12",
    "T8",
-   "T7",
    "T3",
+   "T10",
    "A1",
    "A3",
-   "A7",
    "A4",
+   "A7",
    "A8",
    "P1",
    "P3",
+   "P8",
    "P9",
    "P10",
-   "P8",
-   "F2",
    "F6",
+   "F2",
    "F1"
   ],
   "coverage": {
-   "pct": 80,
+   "pct": 85,
    "missing": [
-    "Track quality metrics and analyze defect trends to improve test coverage and release readiness",
-    "Security testing"
+    "Plan for security testing",
+    "Track quality metrics and analyze defect trends to improve coverage and release readiness"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workable",

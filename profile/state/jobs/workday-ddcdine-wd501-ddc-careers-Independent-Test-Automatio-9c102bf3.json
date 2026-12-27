@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:16.277Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:47.063Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -60,23 +65,24 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "T9",
    "T7",
    "T12",
-   "T1",
    "T3",
+   "T4",
    "T5",
-   "A2",
    "A1",
+   "A2",
    "A3",
-   "A7",
+   "A4",
    "A8",
    "P1",
    "P2",
-   "P10",
    "P3",
-   "P11",
+   "P8",
+   "P10",
    "F3",
    "F2",
    "F6"
@@ -84,12 +90,10 @@
   "coverage": {
    "pct": 85,
    "missing": [
-    "Test Java/Struts or .NET components and BIRT/report outputs",
-    "Execute Section 508, security-remediation and COOP/recovery checks"
+    "Test BIRT/report outputs in Java/Struts or .NET components",
+    "Section 508, security-remediation and COOP/recovery checks"
    ]
-  },
-  "rules": 3,
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workday",

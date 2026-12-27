@@ -79,6 +79,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.683Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:37.762Z",
+   "note": "resume rebuilt from her fixed resume, covers 82%"
   }
  ],
  "fit": {
@@ -102,26 +107,24 @@
    "T4",
    "T2",
    "A2",
-   "A4",
-   "A5",
    "A3",
-   "P1",
-   "P8",
-   "P6",
-   "P2",
+   "A5",
+   "A4",
    "P7",
+   "P6",
+   "P8",
+   "P2",
    "F3",
    "F2",
-   "F4"
+   "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 82,
    "missing": [
     "Testing systems in a regulated financial services environment",
-    "Test evidence with traceability, versioning and auditability"
+    "Testing surveillance logic and alert generation"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workable",

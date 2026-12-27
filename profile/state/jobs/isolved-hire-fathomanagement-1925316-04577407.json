@@ -65,6 +65,11 @@
    "state": "manual",
    "at": "2026-12-26T17:51:17.758Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-27T14:26:54.253Z",
+   "note": "resume rebuilt from her fixed resume, covers 79%"
   }
  ],
  "fit": {
@@ -79,13 +84,14 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "N1",
    "N6",
    "N7",
    "T7",
+   "T12",
    "T4",
-   "T2",
    "A6",
    "A7",
    "A3",
@@ -94,20 +100,20 @@
    "P1",
    "P2",
    "P10",
-   "P9",
    "P7",
+   "P11",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 92,
+   "pct": 79,
    "missing": [
-    "security testing practices and tools"
+    "Version control systems",
+    "Security testing practices and tools",
+    "Testing COTS products"
    ]
-  },
-  "rules": 3,
-  "noModel": true
+  }
  },
  "form": {
   "ats": "isolved_hire",

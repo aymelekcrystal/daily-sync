@@ -86,6 +86,11 @@
    "state": "manual",
    "at": "2026-12-26T17:51:17.724Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-27T14:26:55.391Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "tailor": {
@@ -95,26 +100,33 @@
   "problems": [],
   "mode": "pool",
   "rules": 3,
-  "noModel": true,
   "picks": [
    "N1",
-   "T1",
-   "T9",
    "T3",
-   "T2",
-   "T4",
-   "A1",
-   "A5",
+   "T7",
+   "T6",
+   "T12",
+   "T5",
    "A2",
    "A3",
-   "P5",
-   "P6",
-   "P7",
+   "A6",
+   "A7",
+   "A1",
+   "P2",
    "P1",
+   "P10",
+   "P11",
+   "P7",
    "F3",
-   "F4",
-   "F5"
-  ]
+   "F1",
+   "F4"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "Backend ETL test case writing"
+   ]
+  }
  },
  "form": {
   "ats": "ashby",

@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:17.566Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:26:48.231Z",
+   "note": "resume rebuilt from her fixed resume, covers 89%"
   }
  ],
  "fit": {
@@ -60,35 +65,33 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "T1",
    "T10",
    "T5",
    "T4",
-   "T3",
-   "T6",
+   "T12",
+   "T7",
    "A5",
    "A1",
    "A3",
-   "A4",
    "A7",
    "P9",
    "P7",
-   "P3",
    "P4",
-   "P8",
+   "P10",
+   "P1",
    "F1",
    "F2",
    "F5"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 89,
    "missing": [
-    "testing an application built with an Angular framework"
+    "testing an Angular front end"
    ]
-  },
-  "rules": 3,
-  "noModel": true
+  }
  },
  "form": {
   "ats": "zoho_recruit",

@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.818Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:26.352Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -91,20 +96,22 @@
   "mode": "pool",
   "rules": 3,
   "picks": [
-   "T7",
    "T1",
    "T5",
    "T6",
+   "T7",
    "T12",
+   "T4",
+   "A5",
    "A6",
-   "A1",
+   "A7",
    "A3",
    "A8",
    "P1",
    "P2",
    "P10",
-   "P5",
    "P7",
+   "P11",
    "F1",
    "F2",
    "F6"
@@ -114,8 +121,7 @@
    "missing": [
     "Use Xray to manage test cases and test execution"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workable",

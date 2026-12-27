@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:16.379Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:58.098Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -59,12 +64,13 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "N7",
    "T1",
+   "T9",
    "T3",
    "T4",
-   "T7",
    "T12",
    "A1",
    "A4",
@@ -73,19 +79,18 @@
    "A5",
    "P1",
    "P4",
-   "P6",
-   "P2",
+   "P8",
    "P5",
-   "F3",
    "F5",
+   "F3",
    "F6"
   ],
   "coverage": {
-   "pct": 100,
-   "missing": []
-  },
-  "rules": 3,
-  "noModel": true
+   "pct": 92,
+   "missing": [
+    "Mainframe technologies (Cobol and JCL)"
+   ]
+  }
  },
  "form": {
   "ats": "workday",

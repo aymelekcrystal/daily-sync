@@ -83,6 +83,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:17.627Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:26:52.654Z",
+   "note": "resume rebuilt from her fixed resume, covers 64%"
   }
  ],
  "tailor": {
@@ -91,17 +96,18 @@
   "checksPassed": true,
   "problems": [],
   "mode": "pool",
+  "rules": 3,
   "picks": [
    "T7",
    "T12",
+   "T11",
    "T3",
    "T10",
    "T6",
-   "T4",
    "A2",
    "A4",
    "A7",
-   "A6",
+   "A3",
    "A8",
    "P1",
    "P2",
@@ -113,17 +119,15 @@
    "F6"
   ],
   "coverage": {
-   "pct": 62,
+   "pct": 64,
    "missing": [
-    "Validate data migration, ETL processes and data integrations",
-    "Validate data transformations, business rules, data lineage and data integrity",
-    "Testing and validation of Power BI dashboards and reports",
-    "Testing of Databricks, Azure Synapse and Data Lake repositories",
-    "Accessibility testing against accessibility standards"
+    "ETL and data migration testing",
+    "Power BI dashboard and reporting validation",
+    "Databricks, Azure Synapse, and Data Lake testing",
+    "Accessibility testing",
+    "Azure DevOps"
    ]
-  },
-  "rules": 3,
-  "noModel": true
+  }
  },
  "form": {
   "ats": "zoho_recruit",

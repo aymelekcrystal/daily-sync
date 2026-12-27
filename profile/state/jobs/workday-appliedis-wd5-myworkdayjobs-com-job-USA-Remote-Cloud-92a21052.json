@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.903Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:31.888Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -72,29 +77,27 @@
    "T1",
    "T3",
    "T4",
-   "A1",
    "A4",
    "A2",
    "A3",
+   "A5",
    "A8",
    "P1",
-   "P7",
-   "P10",
    "P2",
-   "P6",
+   "P7",
+   "P9",
+   "P10",
    "F3",
    "F2",
-   "F5"
+   "F4"
   ],
   "coverage": {
-   "pct": 75,
+   "pct": 83,
    "missing": [
     "Establishes technical baselines before migration and compares post-migration results against them",
-    "Validates Azure and AWS configurations after migration, including networking, DNS and identity",
-    "Provides functional leadership to team members"
+    "Validates Azure and AWS configurations after migration, including networking, connectivity, DNS, identity"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "workday",
