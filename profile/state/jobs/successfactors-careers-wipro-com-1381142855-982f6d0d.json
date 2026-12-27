@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.wipro.com:1381142855",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:careers.wipro.com:1381142855",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T02:24:22.335Z",
+   "note": "fixed resume, 1 model call, covers 86%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Playwright and Cucumber automation, regression, web and mobile testing; matches skills.",
   "at": "2026-12-27T02:21:48.294Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_careers_wipro_com_1381142855/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T1",
+   "T4",
+   "T5",
+   "T3",
+   "T2",
+   "T12",
+   "A3",
+   "A5",
+   "A1",
+   "A4",
+   "A7",
+   "P7",
+   "P1",
+   "P11",
+   "P8",
+   "P10",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Hands-on experience with Splunk for monitoring, log analysis and troubleshooting",
+    "Analyze and troubleshoot MongoDB queries"
+   ]
+  }
  }
 }

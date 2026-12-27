@@ -1,6 +1,6 @@
 {
  "id": "successfactors:1448607233",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:1448607233",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T14:21:42.621Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T02:24:20.521Z",
+   "note": "fixed resume, 1 model call, covers 82%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Software test automation in Raleigh with Selenium, Cucumber, REST Assured; 3+ years.",
   "at": "2026-12-26T14:21:42.621Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_1448607233/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T9",
+   "T3",
+   "T4",
+   "T7",
+   "T5",
+   "T6",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A8",
+   "P8",
+   "P5",
+   "P1",
+   "P2",
+   "P10",
+   "F3",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 82,
+   "missing": [
+    "JUnit and ReadyAPI",
+    "Unix/Linux shell scripting"
+   ]
+  }
  }
 }

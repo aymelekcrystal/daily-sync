@@ -1,6 +1,6 @@
 {
  "id": "lever:a35fce86-d5ff-414c-8483-f16db6d731e3",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "lever:a35fce86-d5ff-414c-8483-f16db6d731e3",
   "ats": "lever",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T02:23:53.945Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Remote senior software QA covering mobile, automation and accessibility",
   "at": "2026-12-27T02:21:48.294Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/lever_a35fce86-d5ff-414c-8483-f16db6d731e3/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N5",
+   "T12",
+   "T6",
+   "T1",
+   "T5",
+   "T10",
+   "A6",
+   "A7",
+   "A3",
+   "A5",
+   "A8",
+   "P1",
+   "P10",
+   "P11",
+   "P7",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "accessibility testing with assistive technologies",
+    "testing complex, rules-heavy systems"
+   ]
+  }
  }
 }

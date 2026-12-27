@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:handybook:fk0hqdr",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "recruiterbox:handybook:fk0hqdr",
   "ats": "recruiterbox",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T02:21:48.294Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T02:23:54.475Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Web/iOS/Android test automation, 2+ years; office in New York is fine.",
   "at": "2026-12-27T02:21:48.294Z",
   "v": 2
+ },
+ "form": {
+  "ats": "recruiterbox",
+  "url": "https://Handy.hire.trakstar.com/jobs/fk0hqdr/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
  }
 }
