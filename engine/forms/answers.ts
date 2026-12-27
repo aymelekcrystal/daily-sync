@@ -142,6 +142,9 @@ const RULES: Rule[] = [
   // a box that asks for the legal name gets her legal first name, every other name box the name she goes by
   [/^(legal first name|first name legal|legal given name|(what is your )?legal first name|first name as (it )?appears on (a |your )?(government |legal )?(issued )?(id|identification|documents?))$/, (_q, c) => (c.profile.person.legalFirstName ? { kind: "value", value: c.profile.person.legalFirstName, source: "profile" } : { kind: "ask", reason: "legal first name" })],
   [/^(full )?legal name( first and last| first last| first middle last)?$|^(what is your )?full legal name( as it appears on (a|your) government (issued )?id)?$/, (_q, c) => (c.profile.person.legalFirstName ? { kind: "value", value: `${c.profile.person.legalFirstName} ${c.profile.person.lastName}`, source: "profile" } : { kind: "ask", reason: "legal name" })],
+  // "I have a preferred name" / "Do you have a preferred name?": yes when she goes by another name than her legal one
+  // (Crystal 2026-12-26: legal first name Ece, preferred name Crystal); the preferred-name box it opens gets Crystal
+  [/^(i have|do you have|have) an? (different )?preferred (first )?name$/, (q, c) => (c.profile.person.legalFirstName && c.profile.person.legalFirstName !== c.profile.person.firstName ? yesNo(q, true, "profile") : NEXT)],
   [/^first name$|^given name$|^preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
   [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
   [/^(what is your )?preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
