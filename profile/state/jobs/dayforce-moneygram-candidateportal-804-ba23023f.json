@@ -1,6 +1,6 @@
 {
  "id": "dayforce:moneygram|candidateportal:804",
- "state": "posted",
+ "state": "submitted",
  "job": {
   "id": "dayforce:moneygram|candidateportal:804",
   "ats": "dayforce",
@@ -55,6 +55,16 @@
    "state": "posted",
    "at": "2026-12-27T02:27:12.146Z",
    "note": "resume rebuilt from her fixed resume, covers 93%"
+  },
+  {
+   "state": "manual",
+   "at": "2026-12-27T17:42:22.197Z",
+   "note": "she finished it in her browser"
+  },
+  {
+   "state": "submitted",
+   "at": "2026-12-27T17:42:22.198Z",
+   "note": "sent by her (extension)"
   }
  ],
  "fit": {
@@ -107,8 +117,9 @@
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  },
  "slack": {
-  "channel": "C0CQUED2657",
-  "ts": "1798061252.394989"
+  "channel": "C0CR48N0UHF",
+  "ts": "1798393342.351339",
+  "applied": true
  },
  "checkedAt": "2026-12-27T02:31:26.107Z"
 }
