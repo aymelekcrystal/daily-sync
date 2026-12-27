@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:07.098Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:00.514Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -67,32 +72,32 @@
   "rules": 3,
   "picks": [
    "N1",
-   "T3",
    "T1",
+   "T3",
+   "T4",
    "T5",
-   "T6",
    "T8",
    "A4",
    "A3",
    "A7",
    "A1",
+   "A6",
    "P8",
    "P7",
-   "P6",
    "P10",
    "P1",
-   "F2",
+   "P6",
    "F1",
+   "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 83,
    "missing": [
     "Familiarity with video technologies, codecs or media processing pipelines",
-    "Test creative or professional media applications with complex, stateful user workflows"
+    "Testing creative or professional media applications with complex, stateful user workflows"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "apple",

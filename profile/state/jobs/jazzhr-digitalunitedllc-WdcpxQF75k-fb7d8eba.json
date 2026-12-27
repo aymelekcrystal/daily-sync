@@ -48,6 +48,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:11.868Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:08.614Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -76,22 +81,21 @@
    "A4",
    "A6",
    "P1",
-   "P2",
    "P7",
-   "P4",
+   "P9",
    "P10",
+   "P6",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 85,
    "missing": [
-    "Conduct accessibility audits against WCAG 2.2 AA",
+    "Accessibility audits against WCAG 2.2 AA with automated tools, manual review and screen readers",
     "Test Sitecore and Drupal sites, including headless front ends"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "jazzhr",

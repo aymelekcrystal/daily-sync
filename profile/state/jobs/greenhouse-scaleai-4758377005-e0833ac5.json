@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:10.133Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:02.983Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -96,29 +101,26 @@
    "N4",
    "T1",
    "T3",
-   "T10",
+   "T4",
    "A1",
    "A4",
-   "A2",
    "A3",
-   "A7",
-   "P3",
-   "P8",
+   "A2",
    "P9",
+   "P8",
    "P7",
-   "P1",
-   "F1",
+   "P6",
    "F3",
+   "F1",
    "F2"
   ],
   "coverage": {
    "pct": 85,
    "missing": [
-    "adversarial testing for prompt injection, jailbreaks and data leakage",
-    "building evaluations for non-deterministic systems with statistical significance"
+    "Adversarial testing for prompt injection, jailbreaks and data leakage",
+    "Evaluations with sampling, variance and statistical significance"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

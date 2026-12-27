@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:11.538Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:48.056Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -97,14 +102,14 @@
    "T4",
    "T12",
    "T10",
-   "T3",
+   "T6",
    "A1",
    "A3",
    "A4",
-   "A5",
+   "A7",
    "P1",
    "P9",
-   "P8",
+   "P3",
    "P7",
    "F5",
    "F2",
@@ -113,11 +118,10 @@
   "coverage": {
    "pct": 83,
    "missing": [
-    "Fuzzing and property based testing",
+    "Fuzzing and property-based testing",
     "Programming skills in Go or Rust"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "lever",

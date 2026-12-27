@@ -60,6 +60,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:08.493Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:55.689Z",
+   "note": "resume rebuilt from her fixed resume, covers 91%"
   }
  ],
  "fit": {
@@ -80,29 +85,28 @@
    "T11",
    "T5",
    "T4",
+   "T2",
    "T12",
-   "T3",
    "A5",
    "A1",
    "A3",
-   "A8",
    "A4",
+   "A7",
    "P7",
    "P4",
-   "P3",
    "P6",
+   "P3",
    "P10",
    "F1",
-   "F5",
+   "F2",
    "F6"
   ],
   "coverage": {
    "pct": 91,
    "missing": [
-    "Maintain backup and recovery procedures for web application integrity"
+    "Maintain backup and recovery procedures"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "careerplug",

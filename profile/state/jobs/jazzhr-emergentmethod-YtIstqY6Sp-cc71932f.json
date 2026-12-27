@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:11.906Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:05.160Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -69,10 +74,9 @@
   "picks": [
    "T7",
    "T6",
-   "T12",
    "T3",
+   "T12",
    "T4",
-   "T1",
    "A3",
    "A2",
    "A7",
@@ -82,7 +86,6 @@
    "P2",
    "P11",
    "P10",
-   "P7",
    "F1",
    "F3",
    "F6"
@@ -90,11 +93,10 @@
   "coverage": {
    "pct": 85,
    "missing": [
-    "Helping create dashboards to track item progression",
-    "Creating documentation using Microsoft Office programs, including Word and Excel"
+    "helping create dashboards to track item progression",
+    "creating documentation using Microsoft Office programs, including Word and Excel"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "jazzhr",

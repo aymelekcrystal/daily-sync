@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:09.887Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:27:54.045Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -77,23 +82,21 @@
    "A3",
    "A6",
    "A7",
-   "P7",
-   "P8",
    "P10",
-   "P1",
+   "P7",
    "P2",
+   "P1",
    "F1",
    "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 83,
    "missing": [
     "Test real-time audio/video functionality (WebRTC) across browsers, devices, and network conditions",
-    "Own the bug bounty program and manage penetration testing through remediation"
+    "Own the bug bounty and penetration testing programs and track findings through remediation"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

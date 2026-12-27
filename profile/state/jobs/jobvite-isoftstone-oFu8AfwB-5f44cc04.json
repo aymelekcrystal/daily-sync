@@ -60,6 +60,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.240Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:17.441Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -84,15 +89,15 @@
    "T6",
    "T7",
    "A1",
-   "A4",
-   "A2",
-   "A3",
    "A5",
-   "P8",
+   "A4",
+   "A3",
+   "A2",
    "P7",
+   "P8",
    "P3",
-   "P10",
    "P1",
+   "P10",
    "F1",
    "F2",
    "F6"
@@ -100,11 +105,10 @@
   "coverage": {
    "pct": 83,
    "missing": [
-    "Coordinate QA activities across onshore and offshore teams",
-    "E-commerce testing, SAP Hybris / SAP Commerce Cloud and headless commerce"
+    "e-commerce testing, preferably SAP Hybris / SAP Commerce Cloud and headless commerce",
+    "coordinate QA activities across onshore and offshore teams"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "jobvite",

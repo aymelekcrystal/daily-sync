@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:09.689Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:27:33.126Z",
+   "note": "resume rebuilt from her fixed resume, covers 82%"
   }
  ],
  "fit": {
@@ -95,31 +100,29 @@
    "T1",
    "T12",
    "T6",
-   "T7",
-   "T11",
    "T2",
+   "T4",
+   "T11",
    "A1",
    "A5",
-   "A6",
-   "A2",
-   "A8",
+   "A3",
+   "A7",
    "P1",
    "P2",
-   "P3",
    "P6",
-   "P11",
+   "P3",
+   "P10",
    "F1",
    "F5",
    "F6"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 82,
    "missing": [
-    "statistical verification",
-    "working knowledge of Minitab or competitor statistical analysis software"
+    "Statistical verification",
+    "Working knowledge of statistical analysis software packages"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

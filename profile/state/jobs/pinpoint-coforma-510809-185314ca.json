@@ -73,6 +73,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:14.500Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:30:46.167Z",
+   "note": "resume rebuilt from her fixed resume, covers 80%"
   }
  ],
  "tailor": {
@@ -87,12 +92,12 @@
    "N6",
    "T1",
    "T12",
-   "T3",
    "T4",
+   "T3",
    "A5",
-   "A1",
    "A4",
    "A2",
+   "A3",
    "A7",
    "P1",
    "P7",
@@ -108,8 +113,7 @@
     "Command line via shell scripting",
     "Infrastructure tools like Terraform, Serverless, Amazon CDK"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "pinpoint",

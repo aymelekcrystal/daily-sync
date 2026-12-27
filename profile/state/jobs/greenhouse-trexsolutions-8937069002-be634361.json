@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:10.691Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:24.283Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -93,8 +98,8 @@
   "rules": 3,
   "picks": [
    "T7",
-   "T3",
    "T6",
+   "T3",
    "T4",
    "T12",
    "T1",
@@ -107,21 +112,17 @@
    "P11",
    "P8",
    "P10",
-   "F1",
    "F6",
+   "F1",
    "F3"
   ],
   "coverage": {
-   "pct": 64,
+   "pct": 83,
    "missing": [
     "Configure test connections, channels and routes between system and partner interfaces for integration and interoperability testing",
-    "Validate electronic transactions (EDI) and test configurations prior to implementation",
-    "Connection testing and troubleshooting, file validation, tracking missing files",
-    "Answer customer calls and emails to solve problems and educate users",
-    "Foundational understanding of networking and Linux operating systems"
+    "Validation of electronic transactions (EDI) and file validation, including connection troubleshooting and tracking missing files"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

@@ -89,6 +89,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.201Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:31:15.113Z",
+   "note": "resume rebuilt from her fixed resume, covers 75%"
   }
  ],
  "tailor": {
@@ -103,30 +108,30 @@
    "N4",
    "N7",
    "T3",
-   "T4",
-   "T5",
+   "T1",
+   "T6",
    "A4",
    "A2",
    "A3",
    "A7",
    "A8",
    "P1",
-   "P10",
    "P9",
+   "P10",
    "P7",
    "P11",
-   "F2",
    "F3",
+   "F1",
    "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 75,
    "missing": [
-    "knowledge base and RAG validation, document ingestion and retrieval quality",
-    "role-based access control, authentication flows and data privacy validation"
+    "knowledge base and RAG retrieval validation",
+    "diagnose cross layer defects across UI, business rules and backend services",
+    "role based access control, authentication and security validation"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "smartrecruiters",

@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:07.469Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:24.708Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -76,23 +81,22 @@
    "A5",
    "A4",
    "A3",
-   "A1",
+   "A7",
    "P7",
    "P8",
    "P1",
-   "P10",
-   "F5",
+   "P4",
+   "F1",
    "F2",
    "F6"
   ],
   "coverage": {
    "pct": 86,
    "missing": [
-    "Verify alert delivery and alert triggering",
-    "Monitoring and alerting tools such as Prometheus and Grafana"
+    "Verify alert delivery; monitoring and alerting tools such as Prometheus, Alertmanager, and Grafana",
+    "React, RPC protocols such as gRPC, and Linux fundamentals"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "ashby",

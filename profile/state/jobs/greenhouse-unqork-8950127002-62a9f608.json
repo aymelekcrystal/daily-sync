@@ -73,6 +73,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:10.785Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:25.640Z",
+   "note": "resume rebuilt from her fixed resume, covers 79%"
   }
  ],
  "tailor": {
@@ -90,28 +95,25 @@
    "T5",
    "T8",
    "A5",
-   "A3",
-   "A7",
-   "A6",
    "A4",
+   "A3",
+   "A6",
    "P7",
-   "P6",
    "P10",
-   "P9",
-   "P8",
+   "P6",
+   "P1",
    "F2",
    "F1",
    "F6"
   ],
   "coverage": {
-   "pct": 77,
+   "pct": 79,
    "missing": [
     "Join feature refinement, define testability requirements and acceptance criteria",
     "Build security checks for authentication, authorization, input handling and data exposure",
-    "Migrate legacy Selenium tests to Playwright"
+    "Migrate legacy CodeceptJS and Selenium tests to Playwright"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

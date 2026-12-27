@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:09.369Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:27:28.415Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -67,8 +72,8 @@
   "rules": 3,
   "picks": [
    "T1",
-   "T4",
    "T3",
+   "T4",
    "T5",
    "T12",
    "T8",
@@ -76,23 +81,21 @@
    "A4",
    "A3",
    "A7",
-   "A2",
    "P7",
    "P8",
-   "P2",
    "P6",
+   "P1",
    "F5",
    "F4",
-   "F3"
+   "F2"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 83,
    "missing": [
-    "Testing real-time, asynchronous and event-driven systems",
-    "Testing WebGL or browser-based 3D experiences"
+    "testing asynchronous and event-driven systems",
+    "testing WebGL browser-based 3D experiences"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

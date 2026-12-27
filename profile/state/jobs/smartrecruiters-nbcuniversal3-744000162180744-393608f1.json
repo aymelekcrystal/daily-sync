@@ -73,6 +73,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.149Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:31:08.303Z",
+   "note": "resume rebuilt from her fixed resume, covers 79%"
   }
  ],
  "tailor": {
@@ -86,32 +91,31 @@
    "N7",
    "T1",
    "T3",
+   "T10",
    "T4",
    "T5",
-   "T6",
-   "A4",
    "A1",
-   "A6",
+   "A4",
    "A3",
+   "A6",
    "A2",
    "P1",
    "P2",
-   "P7",
    "P9",
+   "P7",
    "P10",
-   "F5",
    "F1",
-   "F6"
+   "F5",
+   "F2"
   ],
   "coverage": {
    "pct": 79,
    "missing": [
-    "Root cause analysis and converting production defects into regression coverage",
-    "Test reporting and quality metrics",
-    "Test management tools such as QMetry or TestRail"
+    "root cause analysis of production defects and preventative regression coverage",
+    "test reporting, dashboards, and quality metrics",
+    "test management tools such as QMetry or TestRail"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "smartrecruiters",

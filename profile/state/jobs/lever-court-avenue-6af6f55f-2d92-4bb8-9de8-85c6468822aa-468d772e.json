@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.373Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:22.836Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -95,31 +100,28 @@
    "N2",
    "N3",
    "T1",
+   "T5",
    "T4",
    "T8",
-   "T12",
    "A5",
    "A3",
    "A4",
    "A7",
-   "A8",
-   "P1",
    "P7",
-   "P8",
+   "P1",
    "P10",
-   "P9",
-   "F1",
+   "P8",
    "F2",
+   "F1",
    "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 83,
    "missing": [
-    "Accessibility testing to WCAG with automated and manual methods",
-    "Testing CMS-driven sites, including content author workflows, personalization and multi-site setups"
+    "Accessibility testing to WCAG",
+    "Testing CMS-driven sites, content migration and redirects"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "lever",

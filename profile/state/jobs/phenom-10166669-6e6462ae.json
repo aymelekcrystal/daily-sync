@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:14.214Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:30:35.719Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -93,8 +98,8 @@
   "picks": [
    "N5",
    "N7",
-   "T9",
    "T1",
+   "T9",
    "T4",
    "T5",
    "A1",
@@ -104,19 +109,19 @@
    "A8",
    "P1",
    "P2",
-   "P11",
    "P4",
-   "F4",
+   "P5",
+   "P7",
+   "F1",
    "F3",
    "F6"
   ],
   "coverage": {
    "pct": 92,
    "missing": [
-    "Establish guidelines for responsible AI adoption in quality engineering"
+    "lead and mentor QE and SDET teams, with resource planning and effort estimation"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "phenom",

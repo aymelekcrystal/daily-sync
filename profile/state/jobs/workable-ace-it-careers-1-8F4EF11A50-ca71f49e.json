@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:15.482Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:31:19.475Z",
+   "note": "resume rebuilt from her fixed resume, covers 100%"
   }
  ],
  "fit": {
@@ -63,9 +68,10 @@
   "picks": [
    "N5",
    "T3",
-   "T9",
-   "T6",
    "T7",
+   "T6",
+   "T9",
+   "T12",
    "A6",
    "A4",
    "A2",
@@ -74,18 +80,14 @@
    "P10",
    "P2",
    "P8",
-   "P7",
    "F1",
-   "F4",
+   "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 92,
-   "missing": [
-    "Usability testing"
-   ]
-  },
-  "noModel": true
+   "pct": 100,
+   "missing": []
+  }
  },
  "form": {
   "ats": "workable",

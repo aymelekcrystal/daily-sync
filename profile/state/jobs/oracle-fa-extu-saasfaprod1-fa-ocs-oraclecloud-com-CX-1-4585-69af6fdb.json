@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:13.621Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:30:12.711Z",
+   "note": "resume rebuilt from her fixed resume, covers 60%"
   }
  ],
  "fit": {
@@ -94,35 +99,31 @@
   "picks": [
    "N1",
    "T10",
-   "T12",
    "T1",
+   "T11",
+   "T12",
    "T5",
-   "T7",
    "A1",
+   "A2",
    "A3",
    "A4",
-   "A2",
-   "A8",
    "P9",
+   "P1",
    "P3",
    "P6",
-   "P1",
-   "P7",
+   "F3",
    "F5",
-   "F2",
-   "F3"
+   "F2"
   ],
   "coverage": {
-   "pct": 55,
+   "pct": 60,
    "missing": [
     "Extending metrics collection and creating visualizations to quantify performance",
-    "Solid understanding of Linux and OS fundamentals, including networking protocols",
-    "Linux based virtualization technologies (Qemu, KVM) and performance analysis tooling (perf, sysbench, bpftrace, bcc)",
-    "Automation frameworks like Salt or Ansible and observability tools such as Grafana and Prometheus",
-    "Data analysis / ETL pipelines (Airflow, Pandas, DBT) and data storage formats such as Parquet"
+    "Linux and OS fundamentals, including networking protocols",
+    "Linux based virtualization (Qemu, KVM) and performance analysis tooling (perf, sysbench, bpftrace)",
+    "Automation frameworks like Salt or Ansible and observability tools such as Grafana and Prometheus"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "oracle",

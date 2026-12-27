@@ -88,6 +88,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:13.065Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:43.586Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "tailorFails": 1,
@@ -102,31 +107,30 @@
    "N4",
    "N5",
    "N6",
-   "T12",
+   "T1",
    "T3",
    "T5",
    "A1",
    "A4",
    "A3",
    "A7",
-   "A5",
+   "A8",
    "P1",
-   "P8",
    "P9",
+   "P8",
+   "P6",
    "P3",
-   "P2",
    "F5",
    "F4",
    "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 85,
    "missing": [
-    "Coach developers on unit and integration testing",
-    "Automated security tooling (e.g. Burp)"
+    "Use automated security tooling (e.g. Burp)",
+    "Kafka, Terraform or Splunk/New Relic for monitoring and debugging"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "oracle",

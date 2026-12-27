@@ -90,6 +90,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:11.177Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:33.586Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "tailor": {
@@ -104,17 +109,17 @@
    "T6",
    "T5",
    "T1",
+   "T7",
    "T8",
-   "T10",
-   "A7",
    "A6",
+   "A7",
    "A3",
-   "A8",
    "A5",
+   "A8",
    "P1",
    "P2",
+   "P11",
    "P7",
-   "P10",
    "P9",
    "F1",
    "F2",
@@ -123,11 +128,10 @@
   "coverage": {
    "pct": 83,
    "missing": [
-    "Pilot and evaluate new AI assisted testing tools and techniques",
-    "Review AI generated test suites for coverage gaps, redundant tests and false confidence"
+    "Use AI tools for test-case generation, synthetic test-data creation and regression-suite expansion",
+    "Review AI-generated test suites for coverage gaps, redundant tests and false confidence"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "clearcompany",

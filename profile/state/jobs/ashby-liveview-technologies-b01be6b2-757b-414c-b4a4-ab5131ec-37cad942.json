@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:07.621Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:20.157Z",
+   "note": "resume rebuilt from her fixed resume, covers 69%"
   }
  ],
  "fit": {
@@ -101,24 +106,24 @@
    "A4",
    "A2",
    "A6",
-   "P3",
-   "P6",
-   "P8",
-   "P7",
+   "A3",
    "P9",
-   "F5",
+   "P6",
+   "P7",
+   "P3",
+   "F4",
    "F3",
-   "F4"
+   "F5"
   ],
   "coverage": {
-   "pct": 79,
+   "pct": 69,
    "missing": [
-    "Lead quality initiatives, establish code-review standards for test suites and mentor SDETs",
-    "Debugging with observability tools (ELK, Datadog, Splunk) and network protocols",
-    "OWASP Top 10 and automated security scanning (SAST/DAST)"
+    "Mentor junior to mid level SDETs",
+    "Docker, Kubernetes and cloud environments (AWS)",
+    "Observability tools and network protocol debugging",
+    "OWASP Top 10 and automated security scanning"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "ashby",

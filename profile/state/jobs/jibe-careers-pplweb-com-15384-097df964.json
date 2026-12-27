@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.143Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:08.119Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -93,33 +98,30 @@
   "rules": 3,
   "picks": [
    "T12",
-   "T7",
    "T1",
-   "T6",
    "T4",
+   "T6",
+   "T7",
    "T8",
    "A1",
    "A3",
    "A7",
-   "A4",
    "A8",
    "P1",
    "P2",
    "P5",
-   "P11",
+   "P7",
    "P10",
-   "F1",
+   "F6",
    "F2",
-   "F6"
+   "F1"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 92,
    "missing": [
-    "Contract management and on-boarding of third-party vendors",
-    "Awareness of ITIL standards and best practice"
+    "Contract management and on-boarding of third-party vendors, budgeting and forecasting"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "jibe",

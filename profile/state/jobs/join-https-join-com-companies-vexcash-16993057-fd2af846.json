@@ -88,6 +88,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.294Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:19.684Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "tailor": {
@@ -101,30 +106,29 @@
    "T1",
    "T3",
    "T4",
-   "T2",
    "T5",
-   "A4",
+   "T2",
    "A1",
+   "A4",
    "A3",
    "A2",
    "A8",
    "P8",
    "P3",
-   "P2",
    "P7",
+   "P2",
    "P10",
    "F4",
-   "F5",
-   "F2"
+   "F2",
+   "F6"
   ],
   "coverage": {
-   "pct": 83,
+   "pct": 85,
    "missing": [
-    "Develop automated UI test scripts using C# and .NET",
+    "C# and .NET test development",
     "Use NUnit, xUnit or MSTest for automated test execution"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "join",

@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:09.783Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:27:47.727Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -93,32 +98,30 @@
   "picks": [
    "N1",
    "T7",
+   "T12",
    "T6",
-   "T1",
-   "T4",
    "T5",
-   "A3",
-   "A6",
+   "T4",
    "A2",
-   "A1",
-   "A8",
+   "A3",
+   "A5",
+   "A7",
+   "A6",
    "P1",
    "P2",
-   "P10",
    "P7",
-   "P11",
+   "P10",
    "F2",
-   "F3",
+   "F1",
    "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 86,
    "missing": [
     "Planning and conducting customer-witnessed demonstrations and testing events",
     "Using PuTTY, Splunk, or similar tools to troubleshoot and analyze system behavior"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

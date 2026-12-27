@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:07.584Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:18.837Z",
+   "note": "resume rebuilt from her fixed resume, covers 100%"
   }
  ],
  "fit": {
@@ -94,31 +99,27 @@
    "N1",
    "N5",
    "N7",
-   "T9",
-   "T3",
+   "T1",
+   "T2",
    "T4",
    "A1",
-   "A4",
-   "A2",
    "A3",
    "A6",
+   "A2",
+   "A7",
    "P1",
+   "P2",
    "P7",
    "P10",
-   "P2",
    "P11",
    "F1",
-   "F3",
+   "F2",
    "F6"
   ],
   "coverage": {
-   "pct": 87,
-   "missing": [
-    "familiarity with Internet protocols (TCP/UDP, HTTP/HTTPS, IP)",
-    "familiarity with Windows, Linux and macOS platforms and the command line"
-   ]
-  },
-  "noModel": true
+   "pct": 100,
+   "missing": []
+  }
  },
  "form": {
   "ats": "ashby",

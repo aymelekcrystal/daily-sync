@@ -73,6 +73,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:14.877Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:31:05.826Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "tailor": {
@@ -104,10 +109,9 @@
   "coverage": {
    "pct": 93,
    "missing": [
-    "Test IoT devices, Bluetooth/Wi-Fi connectivity and device provisioning"
+    "Test end-to-end workflows involving mobile apps, backend APIs and IoT devices, including Bluetooth/Wi-Fi connectivity"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "rippling",

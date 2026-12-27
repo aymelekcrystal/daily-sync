@@ -45,6 +45,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:14.370Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:30:45.119Z",
+   "note": "resume rebuilt from her fixed resume, covers 87%"
   }
  ],
  "fit": {
@@ -74,19 +79,20 @@
    "A7",
    "P7",
    "P8",
-   "P6",
    "P1",
+   "P3",
+   "P6",
    "F2",
-   "F5",
+   "F4",
    "F6"
   ],
   "coverage": {
-   "pct": 93,
+   "pct": 87,
    "missing": [
-    "Migrate legacy Selenium automation to Playwright"
+    "Migration of legacy automation frameworks to Playwright",
+    "Technical guidance through code reviews and knowledge sharing"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "phenom",

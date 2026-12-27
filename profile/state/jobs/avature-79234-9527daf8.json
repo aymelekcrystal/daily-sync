@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:07.938Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:40.555Z",
+   "note": "resume rebuilt from her fixed resume, covers 82%"
   }
  ],
  "fit": {
@@ -69,30 +74,29 @@
   "picks": [
    "T1",
    "T11",
-   "T4",
    "T5",
+   "T4",
    "T2",
+   "T6",
    "A1",
    "A2",
    "A3",
    "A4",
    "P6",
    "P3",
-   "P8",
+   "P1",
    "P4",
    "F3",
    "F5",
    "F6"
   ],
   "coverage": {
-   "pct": 70,
+   "pct": 82,
    "missing": [
     "Vue for web frameworks (JavaScript)",
-    "Real time visualization tools built from IT systems and shop floor control data",
-    "Experience with manufacturing tools, manufacturing systems and test processes"
+    "Real time visualization tools built from IT systems and shop floor control data"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "avature",

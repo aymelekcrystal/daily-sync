@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:13.712Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:30:10.418Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -96,17 +101,16 @@
    "T12",
    "T5",
    "T1",
-   "T10",
+   "T3",
    "A6",
    "A2",
    "A7",
    "A3",
-   "A1",
    "P2",
    "P1",
    "P10",
    "P11",
-   "P9",
+   "P7",
    "F1",
    "F3",
    "F6"
@@ -114,10 +118,9 @@
   "coverage": {
    "pct": 93,
    "missing": [
-    "Familiarity with TestRail or comparable test management tools"
+    "Test management tools such as TestRail"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "oracle",

@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:13.527Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:30:07.762Z",
+   "note": "resume rebuilt from her fixed resume, covers 92%"
   }
  ],
  "fit": {
@@ -67,33 +72,31 @@
   "rules": 3,
   "picks": [
    "T1",
-   "T3",
    "T4",
-   "T7",
+   "T3",
    "T8",
    "T12",
+   "T7",
    "A1",
-   "A4",
    "A2",
+   "A4",
    "A3",
    "A8",
    "P1",
    "P2",
-   "P10",
    "P3",
    "P6",
+   "P10",
    "F1",
    "F3",
    "F5"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 92,
    "missing": [
-    "system architecture such as microservices, containers and multi-process applications",
-    "build estimates with junior test engineers and report status to management"
+    "system architecture, such as microservices, containers, multi-process applications and APIs"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "oracle",

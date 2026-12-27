@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:13.112Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:51.287Z",
+   "note": "resume rebuilt from her fixed resume, covers 86%"
   }
  ],
  "fit": {
@@ -69,31 +74,30 @@
    "N4",
    "N6",
    "N7",
-   "T1",
    "T5",
+   "T1",
    "T3",
    "A1",
    "A4",
-   "A5",
    "A3",
+   "A5",
    "A7",
    "P1",
+   "P6",
    "P7",
    "P9",
    "P10",
-   "P2",
    "F5",
-   "F6",
-   "F2"
+   "F4",
+   "F6"
   ],
   "coverage": {
-   "pct": 85,
+   "pct": 86,
    "missing": [
-    "Develop reusable AI agents, skills and tool integrations, and evaluate their outputs",
-    "Event driven architecture and message queue based system tests"
+    "Develop reusable AI agents, skills and tool integrations",
+    "Event driven architecture tests and message queue based systems"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "oracle",

@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.980Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:37.748Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -70,12 +75,13 @@
    "T3",
    "T5",
    "T2",
+   "T6",
    "T10",
-   "T7",
    "A4",
+   "A7",
    "A3",
    "A6",
-   "A1",
+   "A8",
    "P1",
    "P2",
    "P11",
@@ -88,10 +94,9 @@
   "coverage": {
    "pct": 93,
    "missing": [
-    "Participate in code reviews so testability is considered"
+    "Participate in code reviews so testability is considered during development"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "manatal",

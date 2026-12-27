@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.461Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:24.714Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "fit": {
@@ -92,21 +97,21 @@
   "rules": 3,
   "picks": [
    "T12",
+   "T7",
    "T6",
    "T1",
-   "T3",
+   "T5",
    "T8",
-   "T7",
    "A2",
    "A4",
-   "A7",
    "A3",
    "A8",
-   "P1",
+   "A7",
    "P11",
+   "P1",
+   "P10",
    "P4",
    "P7",
-   "P10",
    "F1",
    "F3",
    "F6"
@@ -114,11 +119,10 @@
   "coverage": {
    "pct": 85,
    "missing": [
-    "AI playbook, harness, and governance standards",
-    "Section 508 accessibility and NIST 800-53 federal security frameworks"
+    "Verify against AI playbook, harness and governance standards",
+    "Section 508 accessibility and NIST 800-53 security frameworks"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "lever",

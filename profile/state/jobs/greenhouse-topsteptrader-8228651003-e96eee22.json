@@ -48,6 +48,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:10.448Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:15.745Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "fit": {
@@ -66,8 +71,8 @@
   "picks": [
    "N6",
    "T1",
-   "T5",
    "T3",
+   "T5",
    "T2",
    "T12",
    "A5",
@@ -76,19 +81,20 @@
    "A3",
    "A8",
    "P7",
-   "P8",
-   "P6",
    "P10",
+   "P6",
    "P2",
+   "P8",
    "F5",
    "F3",
-   "F2"
+   "F6"
   ],
   "coverage": {
-   "pct": 100,
-   "missing": []
-  },
-  "noModel": true
+   "pct": 93,
+   "missing": [
+    "WebSocket or other real-time / streaming systems"
+   ]
+  }
  },
  "form": {
   "ats": "greenhouse",

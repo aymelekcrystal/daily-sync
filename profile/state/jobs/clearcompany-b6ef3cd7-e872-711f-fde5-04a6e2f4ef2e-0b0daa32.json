@@ -90,6 +90,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:08.640Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:26:57.862Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "tailor": {
@@ -105,11 +110,11 @@
    "T9",
    "T3",
    "T6",
+   "T10",
    "A1",
    "A5",
-   "A4",
    "A6",
-   "A3",
+   "A7",
    "P7",
    "P5",
    "P9",
@@ -121,11 +126,10 @@
   "coverage": {
    "pct": 83,
    "missing": [
-    "SonarQube quality gate checks",
-    "Accessibility testing with Axe, pa11y and WCAG 2.1 AA / Section 508 standards"
+    "Accessibility testing with Axe, pa11y, ANDI, JAWS or NVDA",
+    "SonarQube quality gate checks and quality gate enforcement"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "clearcompany",

@@ -10,7 +10,7 @@
 endobj
 4 0 obj
 <<
-/Length 15020
+/Length 16483
 >>
 stream
 0.200025 w
@@ -53,28 +53,28 @@ BT
 11.2699999999999996 TL
 0. g
 42. 659.7000000000000455 Td
-(QA Automation Engineer with 7+ years of experience in test automation for web applications, APIs and databases,) Tj
+(QA Automation Engineer with 7+ years of experience in test automation for web applications, services and APIs, including) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 647.7440000000000282 Td
-(covering UI, API, mobile and end to end testing. Builds maintainable test frameworks, writes regression tests in code and) Tj
+(UI, API and end to end testing. Builds reusable automation frameworks, writes tests from user stories and requirements,) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 635.7880000000000109 Td
-(integrates testing into CI/CD pipelines. Works with development teams from requirements through release, including test) Tj
+(and covers functional, integration and regression testing. Integrates tests into CI/CD pipelines, investigates failures with) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
 42. 623.8319999999999936 Td
-(strategy, defect tracking and reporting.) Tj
+(developers, and works in Agile cross functional teams on code reviews.) Tj
 ET
 BT
 /F2 11.5 Tf
@@ -651,7 +651,21 @@ BT
 11.2699999999999996 TL
 0. g
 55. 260.7639999999996689 Td
-(Documented automation coverage, framework usage and known gaps for engineering and QA stakeholders.) Tj
+(Developed reusable ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+144.8758000000000266 260.7639999999996689 Td
+(Playwright ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+197.158800000000042 260.7639999999996689 Td
+(test scripts for frequently executed business workflows.) Tj
 ET
 BT
 /F2 10.8 Tf
@@ -721,56 +735,84 @@ BT
 11.2699999999999996 TL
 0. g
 55. 206.655999999999608 Td
-(Executed ) Tj
+(Validated REST endpoints with ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-98.580600000000004 206.655999999999608 Td
-(Playwright ) Tj
+192.8076000000000079 206.655999999999608 Td
+(REST Assured ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-150.8636000000000195 206.655999999999608 Td
-(tests across browsers and analyzed failures during ) Tj
+263.602800000000002 206.655999999999608 Td
+(and ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-373.6274000000000797 206.655999999999608 Td
-(regression testing) Tj
+282.6736000000000217 206.655999999999608 Td
+(Karate ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-458.5836000000001036 206.655999999999608 Td
-(.) Tj
+315.8956000000000017 206.655999999999608 Td
+(by checking status codes, payload content and service) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 194.099999999999568 Td
+55. 194.6999999999995907 Td
+(behavior.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+45. 182.1439999999995507 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 194.099999999999568 Td
-(Produced defect reports with reproduction steps, evidence, severity and environment details, and supported triage) Tj
+55. 182.1439999999995507 Td
+(Executed ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+98.580600000000004 182.1439999999995507 Td
+(Playwright ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 182.1439999999995507 Td
-(discussions.) Tj
+150.8636000000000195 182.1439999999995507 Td
+(tests across browsers and analyzed failures during ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+373.6274000000000797 182.1439999999995507 Td
+(regression testing) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+458.5836000000001036 182.1439999999995507 Td
+(.) Tj
 ET
 BT
 /F1 9.8 Tf
@@ -840,105 +882,168 @@ BT
 11.2699999999999996 TL
 0. g
 55. 157.0319999999994707 Td
-(Designed and executed detailed test cases with preconditions, test data, steps and expected results.) Tj
+(Produced defect reports with reproduction steps, evidence, severity and environment details, and supported triage) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 145.0759999999994534 Td
+(discussions.) Tj
 ET
 BT
 /F2 10.8 Tf
 12.4199999999999999 TL
 0. g
-42. 140.4759999999994307 Td
+42. 128.5199999999994134 Td
 (Affirm) Tj
 ET
 BT
 /F1 10.8 Tf
 12.4199999999999999 TL
 0. g
-73.7951999999999941 140.4759999999994307 Td
+73.7951999999999941 128.5199999999994134 Td
 ( | Manual Tester and Jr. QA Automation Engineer) Tj
 ET
 BT
 /F2 10 Tf
 11.5 TL
 0.122 0.227 0.42 rg
-475. 140.4759999999994307 Td
+475. 128.5199999999994134 Td
 (May 2019 - Apr 2020) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 127.435999999999467 Td
+45. 115.4799999999994498 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 127.435999999999467 Td
-(Created and executed functional and cross browser test cases for customer facing payment and lending workflows.) Tj
+55. 115.4799999999994498 Td
+(Built early UI automation with ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+184.6246000000000151 115.4799999999994498 Td
+(Java) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 114.879999999999427 Td
+206.4198000000000093 115.4799999999994498 Td
+(, ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+211.8686000000000149 115.4799999999994498 Td
+(Selenium) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+255.4394000000000347 115.4799999999994498 Td
+(, ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+260.8882000000000403 115.4799999999994498 Td
+(Page Object Model ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+351.2932000000000698 115.4799999999994498 Td
+(and ) Tj
+ET
+BT
+/F2 9.8 Tf
+11.2699999999999996 TL
+0. g
+370.3640000000000896 115.4799999999994498 Td
+(Cucumber BDD ) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+445.5006000000000768 115.4799999999994498 Td
+(by converting stable manual) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+55. 103.5239999999994325 Td
+(scenarios into reusable tests.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0. g
+45. 90.9679999999993925 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 114.879999999999427 Td
+55. 90.9679999999993925 Td
 (Performed ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-103.470799999999997 114.879999999999427 Td
+103.470799999999997 90.9679999999993925 Td
 (regression testing ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-191.1514000000000237 114.879999999999427 Td
+191.1514000000000237 90.9679999999993925 Td
 (to confirm existing functionality after application changes.) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-45. 102.323999999999387 Td
+45. 78.4119999999993524 Td
 (•) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-55. 102.323999999999387 Td
-(Partnered with developers and product owners through the ) Tj
+55. 78.4119999999993524 Td
+(Queried ) Tj
 ET
 BT
 /F2 9.8 Tf
 11.2699999999999996 TL
 0. g
-312.651800000000037 102.323999999999387 Td
-(Agile defect lifecycle) Tj
+92.5829999999999984 78.4119999999993524 Td
+(Oracle SQL ) Tj
 ET
 BT
 /F1 9.8 Tf
 11.2699999999999996 TL
 0. g
-409.6032000000000153 102.323999999999387 Td
-(, from logging and prioritization to) Tj
-ET
-BT
-/F1 9.8 Tf
-11.2699999999999996 TL
-0. g
-55. 90.3679999999993697 Td
-(retesting and closure.) Tj
+148.6880000000000166 78.4119999999993524 Td
+(data to reconcile backend records with application behavior and reporting results.) Tj
 ET
 endstream
 endobj
@@ -1115,7 +1220,7 @@ endobj
 /Title (Crystal Aymelek, QA Automation Engineer, Vidoori)
 /Subject (Resume for QA Automation Engineer at Vidoori)
 /Author (Crystal Aymelek)
-/CreationDate (D:20261226175115-00'00')
+/CreationDate (D:20261227023111-00'00')
 >>
 endobj
 20 0 obj
@@ -1129,33 +1234,33 @@ endobj
 xref
 0 21
 0000000000 65535 f 
-0000015193 00000 n 
-0000017010 00000 n 
+0000016656 00000 n 
+0000018473 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000015250 00000 n 
-0000015375 00000 n 
-0000015505 00000 n 
-0000015638 00000 n 
-0000015775 00000 n 
-0000015898 00000 n 
-0000016027 00000 n 
-0000016159 00000 n 
-0000016295 00000 n 
-0000016423 00000 n 
-0000016550 00000 n 
-0000016679 00000 n 
-0000016812 00000 n 
-0000016914 00000 n 
-0000017258 00000 n 
-0000017484 00000 n 
+0000016713 00000 n 
+0000016838 00000 n 
+0000016968 00000 n 
+0000017101 00000 n 
+0000017238 00000 n 
+0000017361 00000 n 
+0000017490 00000 n 
+0000017622 00000 n 
+0000017758 00000 n 
+0000017886 00000 n 
+0000018013 00000 n 
+0000018142 00000 n 
+0000018275 00000 n 
+0000018377 00000 n 
+0000018721 00000 n 
+0000018947 00000 n 
 trailer
 <<
 /Size 21
 /Root 20 0 R
 /Info 19 0 R
-/ID [ <0482D81C808C5BE9B66662B80ED5BBAD> <0482D81C808C5BE9B66662B80ED5BBAD> ]
+/ID [ <A42D08AE43DA2F4E4082BE774A16601F> <A42D08AE43DA2F4E4082BE774A16601F> ]
 >>
 startxref
-17588
+19051
 %%EOF

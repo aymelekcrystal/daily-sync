@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:10.899Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:28:29.526Z",
+   "note": "resume rebuilt from her fixed resume, covers 85%"
   }
  ],
  "tailor": {
@@ -93,26 +98,24 @@
    "T6",
    "A4",
    "A2",
-   "A3",
    "A5",
-   "A1",
-   "P1",
-   "P8",
+   "A3",
    "P7",
+   "P8",
+   "P1",
    "P2",
    "P10",
    "F3",
-   "F1",
-   "F2"
+   "F2",
+   "F6"
   ],
   "coverage": {
-   "pct": 86,
+   "pct": 85,
    "missing": [
-    "ETL/ELT data pipeline testing, including mapping rules, transformation logic and referential integrity",
-    "Evaluate analytics and model processing workflows"
+    "ETL/ELT and data pipeline data quality testing (mapping rules, transformations, schema, completeness, duplicates, joins, referential integrity)",
+    "Evaluating analytics and model processing workflows"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

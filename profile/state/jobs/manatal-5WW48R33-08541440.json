@@ -48,6 +48,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:12.683Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:29:31.087Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -64,13 +69,13 @@
   "mode": "pool",
   "rules": 3,
   "picks": [
-   "T7",
    "T3",
    "T10",
+   "T7",
    "T6",
    "T12",
    "A6",
-   "A3",
+   "A7",
    "A4",
    "A2",
    "P1",
@@ -79,17 +84,16 @@
    "P10",
    "P11",
    "F1",
-   "F4",
+   "F2",
    "F6"
   ],
   "coverage": {
    "pct": 83,
    "missing": [
-    "Identify performance bottlenecks and analyze performance issues with developers",
+    "Identify performance bottlenecks related to response time, throughput and concurrency",
     "Support UAT and acceptance testing"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "manatal",

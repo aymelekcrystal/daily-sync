@@ -75,6 +75,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:09.134Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:27:20.002Z",
+   "note": "resume rebuilt from her fixed resume, covers 83%"
   }
  ],
  "fit": {
@@ -94,30 +99,29 @@
    "N5",
    "T1",
    "T5",
-   "T7",
+   "T4",
    "T6",
-   "T3",
+   "T7",
    "A5",
-   "A4",
+   "A1",
    "A3",
-   "A2",
-   "A6",
+   "A8",
    "P7",
    "P10",
    "P1",
-   "P2",
-   "F6",
+   "P3",
+   "P6",
+   "F1",
    "F2",
-   "F1"
+   "F6"
   ],
   "coverage": {
-   "pct": 82,
+   "pct": 83,
    "missing": [
-    "Execute test plans against carrier network interconnects, call delivery paths and telephony signaling, including NG911/ESInet and SIP/SIPREC",
-    "Translate real-world PSAP operational context into test scenarios"
+    "Execute test plans against carrier network interconnects, call delivery paths and telephony signaling",
+    "Familiarity with NG911/ESInet architecture and SIP/SIPREC"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",

@@ -73,6 +73,11 @@
    "state": "posted",
    "at": "2026-12-26T17:51:09.555Z",
    "note": "resume headline set to her own title (QA Automation Engineer), not the posting's"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T02:27:37.528Z",
+   "note": "resume rebuilt from her fixed resume, covers 93%"
   }
  ],
  "tailor": {
@@ -86,30 +91,29 @@
    "N1",
    "N7",
    "T1",
-   "T5",
    "T4",
+   "T5",
    "T3",
    "A1",
    "A3",
    "A4",
-   "A7",
+   "A5",
    "A8",
-   "P1",
    "P3",
    "P7",
+   "P8",
    "P9",
-   "P6",
-   "F2",
+   "P1",
    "F5",
+   "F2",
    "F6"
   ],
   "coverage": {
    "pct": 93,
    "missing": [
-    "Web application fundamentals and browser developer tools to diagnose failures"
+    "Familiarity with Datadog"
    ]
-  },
-  "noModel": true
+  }
  },
  "form": {
   "ats": "greenhouse",
