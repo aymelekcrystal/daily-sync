@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1448338400",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1448338400",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T14:23:50.811Z",
+   "note": "fixed resume, 1 model call, covers 86%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Software QA with Selenium/Playwright, API testing; Public Trust fine; hybrid MD relocatable.",
   "at": "2026-12-27T14:21:52.207Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_careers-inc_nttdata_com_1448338400/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N2",
+   "N5",
+   "N6",
+   "T1",
+   "T3",
+   "T4",
+   "A1",
+   "A4",
+   "A3",
+   "A2",
+   "A5",
+   "P1",
+   "P11",
+   "P7",
+   "P10",
+   "P2",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 86,
+   "missing": [
+    "Section 508 accessibility compliance",
+    "Mentor junior QA team members"
+   ]
+  }
  }
 }

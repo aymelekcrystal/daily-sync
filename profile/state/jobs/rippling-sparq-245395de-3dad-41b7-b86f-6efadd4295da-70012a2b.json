@@ -1,6 +1,6 @@
 {
  "id": "rippling:sparq:245395de-3dad-41b7-b86f-6efadd4295da",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "rippling:sparq:245395de-3dad-41b7-b86f-6efadd4295da",
   "ats": "rippling",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T14:23:32.978Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -33,5 +38,37 @@
   "why": "Senior QA automation with Karate and Playwright, matching her skills.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/rippling_sparq_245395de-3dad-41b7-b86f-6efadd4295da/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T1",
+   "T3",
+   "T5",
+   "T6",
+   "T12",
+   "T4",
+   "A4",
+   "A5",
+   "A1",
+   "A3",
+   "A8",
+   "P8",
+   "P7",
+   "P1",
+   "P2",
+   "F5",
+   "F1",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }

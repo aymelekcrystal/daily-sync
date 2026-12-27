@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.capgemini.com:1442996233",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:careers.capgemini.com:1442996233",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T14:23:24.941Z",
+   "note": "fixed resume, 1 model call, covers 82%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Software test automation SDET role in the US.",
   "at": "2026-12-27T14:21:52.207Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_careers_capgemini_com_1442996233/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T1",
+   "T12",
+   "T4",
+   "T5",
+   "T7",
+   "T6",
+   "A1",
+   "A5",
+   "A3",
+   "A4",
+   "A8",
+   "P3",
+   "P1",
+   "P6",
+   "P7",
+   "F5",
+   "F1",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 82,
+   "missing": [
+    "evaluate tools",
+    "estimate automation effort and build business cases for ROI"
+   ]
+  }
  }
 }

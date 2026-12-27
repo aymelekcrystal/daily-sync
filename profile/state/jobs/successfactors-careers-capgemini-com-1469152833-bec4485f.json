@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.capgemini.com:1469152833",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:careers.capgemini.com:1469152833",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-27T14:23:27.970Z",
+   "note": "fixed resume, 1 model call, covers 100%"
   }
  ],
  "fit": {
@@ -33,5 +38,38 @@
   "why": "Manual and AI application testing with API testing; matches her skills.",
   "at": "2026-12-27T14:21:52.207Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_careers_capgemini_com_1469152833/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N2",
+   "N4",
+   "T3",
+   "T7",
+   "T6",
+   "T12",
+   "A2",
+   "A4",
+   "A3",
+   "A6",
+   "A7",
+   "P1",
+   "P2",
+   "P11",
+   "P10",
+   "P8",
+   "F1",
+   "F6",
+   "F3"
+  ],
+  "coverage": {
+   "pct": 100,
+   "missing": []
+  }
  }
 }
