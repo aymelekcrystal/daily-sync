@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:jobtarget:W4BewFFOYi",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:jobtarget:W4BewFFOYi",
   "ats": "jazzhr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-27T14:23:53.204Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:05.026Z"
   }
  ],
  "fit": {
@@ -210,5 +214,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798381504.987499"
  }
 }

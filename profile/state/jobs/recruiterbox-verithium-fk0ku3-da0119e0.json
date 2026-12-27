@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:verithium:fk0ku3",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "recruiterbox:verithium:fk0ku3",
   "ats": "recruiterbox",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-27T14:23:53.204Z",
    "note": "5 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:07.237Z"
   }
  ],
  "fit": {
@@ -156,5 +160,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798381507.196829"
  }
 }

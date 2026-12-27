@@ -1,9 +1,24 @@
 {
- "updated": "2026-12-27T14:25:03.220Z",
+ "updated": "2026-12-27T14:25:11.709Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "successfactors:1382269855",
+   "state": "posted",
+   "company": "HCL Technologies Limited",
+   "title": "Senior Tester",
+   "url": "https://career55.sapsf.eu/careers?company=HCLPRD",
+   "salary": "",
+   "resume": "profile/state/pdf/successfactors_1382269855/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://career55.sapsf.eu/careers?company=HCLPRD#ds=successfactors%3A1382269855",
+   "items": []
+  },
   {
    "id": "pinpoint:paretohealth:172390",
    "state": "posted",
@@ -4487,6 +4502,21 @@
    ]
   },
   {
+   "id": "rippling:sparq:245395de-3dad-41b7-b86f-6efadd4295da",
+   "state": "posted",
+   "company": "Sparq Holdings, Inc.",
+   "title": "Senior QA Automation Engineer (Karate/Playwright)",
+   "url": "https://ats.rippling.com/sparq/jobs/245395de-3dad-41b7-b86f-6efadd4295da",
+   "salary": "",
+   "resume": "profile/state/pdf/rippling_sparq_245395de-3dad-41b7-b86f-6efadd4295da/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "the site shows a bot check",
+   "go": "https://ats.rippling.com/sparq/jobs/245395de-3dad-41b7-b86f-6efadd4295da#ds=rippling%3Asparq%3A245395de-3dad-41b7-b86f-6efadd4295da",
+   "items": []
+  },
+  {
    "id": "careerplug:3731849",
    "state": "posted",
    "company": "MasterApp Labs",
@@ -7497,6 +7527,290 @@
      "type": "text",
      "required": true,
      "answer": "27616"
+    }
+   ]
+  },
+  {
+   "id": "paylocity:20687ad0-2fa2-4254-8387-3362e5f0726a:4622405",
+   "state": "posted",
+   "company": "Phoenix Oversight Group LLC",
+   "title": "AI Quality Engineer",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4622405",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_20687ad0-2fa2-4254-8387-3362e5f0726a_4622405/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4622405#ds=paylocity%3A20687ad0-2fa2-4254-8387-3362e5f0726a%3A4622405",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload your resume and we'll automatically fill out your application",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 6,
+     "label": "Email Address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 7,
+     "label": "Mobile Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 8,
+     "label": "Home Phone Number",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 9,
+     "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Country",
+     "type": "text",
+     "required": true,
+     "answer": "United States"
+    },
+    {
+     "n": 11,
+     "label": "Address Line 1",
+     "type": "select",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 12,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 13,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "State",
+     "type": "text",
+     "required": true,
+     "answer": "NC"
+    },
+    {
+     "n": 15,
+     "label": "Zip Code",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 16,
+     "label": "Available to Start",
+     "type": "text",
+     "required": false,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 17,
+     "label": "LinkedIn Profile URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 18,
+     "label": "Desired Salary Type",
+     "type": "select",
+     "required": true,
+     "answer": "Yearly"
+    },
+    {
+     "n": 19,
+     "label": "Salary Range",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 20,
+     "label": "to",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Fill out application with my resume",
+     "type": "checkbox",
+     "required": false
+    },
+    {
+     "n": 22,
+     "label": "How did you hear about us?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "City",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 26,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 27,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 28,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 29,
+     "label": "City",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 30,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 31,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 32,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 33,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 34,
+     "label": "City",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 35,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 36,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 37,
+     "label": "Zip Code - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 38,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 39,
+     "label": "City",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 40,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 41,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 42,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
     }
    ]
   },
@@ -12201,6 +12515,126 @@
    ]
   },
   {
+   "id": "successfactors:careers.capgemini.com:1442996233",
+   "state": "posted",
+   "company": "CAPGEMINI SERVICE SAS",
+   "title": "SDET (Software Development Engineer in Test)",
+   "url": "https://careers.capgemini.com/job/New-York%2C-NY-SDET-%28Software-Development-Engineer-in-Test%29-NY-10001/1442996233/",
+   "salary": "",
+   "resume": "profile/state/pdf/successfactors_careers_capgemini_com_1442996233/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers.capgemini.com/job/New-York%2C-NY-SDET-%28Software-Development-Engineer-in-Test%29-NY-10001/1442996233/#ds=successfactors%3Acareers.capgemini.com%3A1442996233",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers.capgemini.com:1445381633",
+   "state": "posted",
+   "company": "CAPGEMINI SERVICE SAS",
+   "title": "SDET - Web Automation",
+   "url": "https://careers.capgemini.com/job/Atlanta%2C-GA-SDET-Web-Automation-GA-30301/1445381633/",
+   "salary": "$76,730 – $150,800",
+   "resume": "profile/state/pdf/successfactors_careers_capgemini_com_1445381633/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers.capgemini.com/job/Atlanta%2C-GA-SDET-Web-Automation-GA-30301/1445381633/#ds=successfactors%3Acareers.capgemini.com%3A1445381633",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers.capgemini.com:1461224333",
+   "state": "posted",
+   "company": "CAPGEMINI SERVICE SAS",
+   "title": "Manual Tester",
+   "url": "https://careers.capgemini.com/job/New-York%2C-NY-Manual-Tester-NY-10001/1461224333/",
+   "salary": "",
+   "resume": "profile/state/pdf/successfactors_careers_capgemini_com_1461224333/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers.capgemini.com/job/New-York%2C-NY-Manual-Tester-NY-10001/1461224333/#ds=successfactors%3Acareers.capgemini.com%3A1461224333",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers.capgemini.com:1469152833",
+   "state": "posted",
+   "company": "CAPGEMINI SERVICE SAS",
+   "title": "Manual Tester with AI Testing",
+   "url": "https://careers.capgemini.com/job/New-York%2C-NY-Manual-Tester-with-AI-Testing-NY-10001/1469152833/",
+   "salary": "",
+   "resume": "profile/state/pdf/successfactors_careers_capgemini_com_1469152833/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers.capgemini.com/job/New-York%2C-NY-Manual-Tester-with-AI-Testing-NY-10001/1469152833/#ds=successfactors%3Acareers.capgemini.com%3A1469152833",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers-inc.nttdata.com:1441854300",
+   "state": "posted",
+   "company": "NTT DATA, Inc.",
+   "title": "Jr. QA Tester - Hybrid",
+   "url": "https://careers-inc.nttdata.com/job/Rockville-Jr_-QA-Tester-Hybrid-MD-20847/1441854300/",
+   "salary": "$80,000 – $124,806",
+   "resume": "profile/state/pdf/successfactors_careers-inc_nttdata_com_1441854300/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers-inc.nttdata.com/job/Rockville-Jr_-QA-Tester-Hybrid-MD-20847/1441854300/#ds=successfactors%3Acareers-inc.nttdata.com%3A1441854300",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers-inc.nttdata.com:1442403600",
+   "state": "posted",
+   "company": "NTT DATA, Inc.",
+   "title": "Quality & Performance Automation Tester (Onsite Hybrid)",
+   "url": "https://careers-inc.nttdata.com/job/King-Of-Prussia-Quality-&-Performance-Automation-Tester-%28Onsite-Hybrid%29-PA-19406/1442403600/",
+   "salary": "$83,520 – $125,280",
+   "resume": "profile/state/pdf/successfactors_careers-inc_nttdata_com_1442403600/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers-inc.nttdata.com/job/King-Of-Prussia-Quality-&-Performance-Automation-Tester-%28Onsite-Hybrid%29-PA-19406/1442403600/#ds=successfactors%3Acareers-inc.nttdata.com%3A1442403600",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers-inc.nttdata.com:1448338400",
+   "state": "posted",
+   "company": "NTT DATA, Inc.",
+   "title": "QA Tester - Hybrid",
+   "url": "https://careers-inc.nttdata.com/job/Rockville-QA-Tester-Hybrid-MD-20847/1448338400/",
+   "salary": "$83,204 – $124,806",
+   "resume": "profile/state/pdf/successfactors_careers-inc_nttdata_com_1448338400/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers-inc.nttdata.com/job/Rockville-QA-Tester-Hybrid-MD-20847/1448338400/#ds=successfactors%3Acareers-inc.nttdata.com%3A1448338400",
+   "items": []
+  },
+  {
+   "id": "successfactors:careers-inc.nttdata.com:1452314900",
+   "state": "posted",
+   "company": "NTT DATA, Inc.",
+   "title": "Automation Test Engineer with Playwright",
+   "url": "https://careers-inc.nttdata.com/job/Jackonville-Automation-Test-Engineer-with-Playwright-FL/1452314900/",
+   "salary": "$68,076 – $100,000",
+   "resume": "profile/state/pdf/successfactors_careers-inc_nttdata_com_1452314900/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers-inc.nttdata.com/job/Jackonville-Automation-Test-Engineer-with-Playwright-FL/1452314900/#ds=successfactors%3Acareers-inc.nttdata.com%3A1452314900",
+   "items": []
+  },
+  {
    "id": "recruiterbox:bostontechnology:fk0bsp",
    "state": "posted",
    "company": "Bostontechnology",
@@ -12262,6 +12696,84 @@
    "full": false,
    "chrome": false,
    "go": "https://squarepeghires.applytojob.com/apply/tqpWUumePh/QA-Job-1606#ds=jazzhr%3Asquarepeghires%3AtqpWUumePh",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "State/Province",
+     "type": "text",
+     "required": false,
+     "answer": "NC"
+    },
+    {
+     "n": 8,
+     "label": "Postal",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
+  {
+   "id": "jazzhr:jobtarget:W4BewFFOYi",
+   "state": "posted",
+   "company": "JobTarget - Demo",
+   "title": "Software Engineer In Test",
+   "url": "https://jobtarget.applytojob.com/apply/W4BewFFOYi/Software-Engineer-In-Test",
+   "salary": "",
+   "resume": "profile/state/pdf/jazzhr_jobtarget_W4BewFFOYi/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://jobtarget.applytojob.com/apply/W4BewFFOYi/Software-Engineer-In-Test#ds=jazzhr%3Ajobtarget%3AW4BewFFOYi",
    "items": [
     {
      "n": 1,
@@ -12457,6 +12969,21 @@
    ]
   },
   {
+   "id": "successfactors:careers.wipro.com:1336412255",
+   "state": "posted",
+   "company": "Wipro Limited",
+   "title": "SDET/Automation Testing Lead",
+   "url": "https://careers.wipro.com/job/Irving-SDETAutomation-Testing-Lead-USA-14081/120545-en_US/",
+   "salary": "$60,000 – $135,000",
+   "resume": "profile/state/pdf/successfactors_careers_wipro_com_1336412255/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://careers.wipro.com/job/Irving-SDETAutomation-Testing-Lead-USA-14081/120545-en_US/#ds=successfactors%3Acareers.wipro.com%3A1336412255",
+   "items": []
+  },
+  {
    "id": "successfactors:careers.wipro.com:1338210055",
    "state": "posted",
    "company": "Wipro Limited",
@@ -12500,6 +13027,198 @@
    "manual": "this site needs an account first",
    "go": "https://careers.wipro.com/job/Menlo-Park-Functional-QA-Workspace-USA/230243-en_US/#ds=successfactors%3Acareers.wipro.com%3A1382277455",
    "items": []
+  },
+  {
+   "id": "pinpoint:kwi:465785",
+   "state": "posted",
+   "company": "Kwi",
+   "title": "SDET",
+   "url": "https://kwi.pinpointhq.com/en/postings/f6010298-2c12-420a-addc-60afbb5158a0/applications/new",
+   "salary": "$160,000 – $165,000",
+   "resume": "profile/state/pdf/pinpoint_kwi_465785/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://kwi.pinpointhq.com/en/postings/f6010298-2c12-420a-addc-60afbb5158a0/applications/new#ds=pinpoint%3Akwi%3A465785",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States"
+    },
+    {
+     "n": 6,
+     "label": "Address Line 1",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 7,
+     "label": "Town",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 8,
+     "label": "Postcode",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Attach Résumé / CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 11,
+     "label": "Ethnicity",
+     "type": "select",
+     "required": false,
+     "answer": "White"
+    },
+    {
+     "n": 12,
+     "label": "Disability",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 13,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I Am Not A Veteran"
+    },
+    {
+     "n": 14,
+     "label": "Do you currently live in New York?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Are you willing to commute to Melville, NY three times a week on a hybrid schedule?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Allow us to process your personal information.",
+     "type": "checkbox",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Street Address",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "City",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Zipcode",
+     "type": "text",
+     "required": true
+    }
+   ]
+  },
+  {
+   "id": "recruiterbox:verithium:fk0ku3",
+   "state": "posted",
+   "company": "Verithium",
+   "title": "QA API Level Automation Developer / Agile Test Leader",
+   "url": "https://verithium.hire.trakstar.com/jobs/fk0ku3/",
+   "salary": "",
+   "resume": "profile/state/pdf/recruiterbox_verithium_fk0ku3/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://verithium.hire.trakstar.com/jobs/fk0ku3/#ds=recruiterbox%3Averithium%3Afk0ku3",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": false,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
   },
   {
    "id": "ashby:clera:61a36f28-da94-4389-971a-9d63ae7c569a",

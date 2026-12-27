@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.capgemini.com:1445381633",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "successfactors:careers.capgemini.com:1445381633",
   "ats": "successfactors",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-27T14:23:53.204Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-27T14:25:08.990Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798381508.951559"
  }
 }
