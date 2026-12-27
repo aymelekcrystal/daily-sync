@@ -119,6 +119,9 @@ describe("more dry run wordings", () => {
     expect(val(answerFor(q("Current city & state"), ctx()))).toBe("Raleigh, NC");
     expect(val(answerFor(q("Are you located in the US?", { options: ["Yes", "No"] }), ctx()))).toBe("Yes");
     expect(val(answerFor(q("Your email address"), ctx()))).toBe(cfg.profile.person.email);
+    expect(val(answerFor(q("Valid Email *"), ctx()))).toBe(cfg.profile.person.email);
+    expect(val(answerFor(q("Retype Valid Email *"), ctx()))).toBe(cfg.profile.person.email);
+    expect(val(answerFor(q("Confirm email address"), ctx()))).toBe(cfg.profile.person.email);
     expect(val(answerFor(q("Name and Surname"), ctx()))).toBe("Crystal Aymelek");
     expect(val(answerFor(q("Zipcode"), ctx()))).toBe(cfg.profile.person.zip);
     expect(val(answerFor(q("Current Company"), ctx()))).toBe("Teladoc Health");

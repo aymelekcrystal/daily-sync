@@ -146,7 +146,8 @@ const RULES: Rule[] = [
   [/^(legal )?last name$|^family name$|^surname$/, (_q, c) => ({ kind: "value", value: c.profile.person.lastName, source: "profile" })],
   [/^(what is your )?preferred (first )?name$/, (_q, c) => ({ kind: "value", value: c.profile.person.firstName, source: "profile" })],
   [/^(full )?name( first and last| first last| first middle last)?$|^your name$|^name and surname$/, (_q, c) => ({ kind: "value", value: `${c.profile.person.firstName} ${c.profile.person.lastName}`, source: "profile" })],
-  [/^(your )?(e ?mail|email address)$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
+  // "Valid Email" / "Retype Valid Email" (SuccessFactors), "Confirm email address": the same address again
+  [/^(your )?(valid |primary |preferred )?(e ?mail|email address)( address)?$|^(confirm|retype|re ?type|re ?enter|repeat|verify)( your)?( valid)? (e ?mail|email address)( address)?$/, (_q, c) => ({ kind: "value", value: c.profile.person.email, source: "profile" })],
   [/\b(phone|mobile|cell|telephone)\b(?!.*\b(country|code|extension|ext|type|carrier)\b)(?<!\b(country|code) .*)/, (q, c) => phone(q, c)],
   // she is a US citizen (profile): status pickers get "US Citizen"
   [/^(what is your )?(current )?(work authori[sz]ation|citizenship|visa|immigration|work permit)( status)?( in the (united states|us|u s))?$/, (q) =>

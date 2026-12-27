@@ -274,7 +274,7 @@
     // her name, e-mail, phone and employer are asked once: a later box of the same kind ("Name" after "Full name",
     // "Email address" after "Email") is about somebody else, whatever its heading looks like
     {
-      const kind = (l) => /confirm|verify|re-?enter|repeat|again/i.test(l) ? "" : /e-?mail/i.test(l) ? "email" : /\b(phone|mobile|cell)\b/i.test(l) && !/type|country|code|extension/i.test(l) ? "phone" : /^(current |present |most recent )?(company|employer)( name)?\W*$/i.test(l.trim()) ? "company"
+      const kind = (l) => /confirm|verify|re-?enter|re-?type|repeat|again/i.test(l) ? "" : /e-?mail/i.test(l) ? "email" : /\b(phone|mobile|cell)\b/i.test(l) && !/type|country|code|extension/i.test(l) ? "phone" : /^(current |present |most recent )?(company|employer)( name)?\W*$/i.test(l.trim()) ? "company"
         : /\b(first|given) name\b/i.test(l) ? "first" : /\b(last|family) name|surname\b/i.test(l) ? "last" : /^(full |legal |your )?name\W*$/i.test(l.trim()) ? "name" : "";
       const k0 = kind(f.label);
       if (k0) {
@@ -1176,8 +1176,39 @@
   }
 
   // the page takes files and her resume is in none of them: never called complete (CareerPlug, Rippling 2026-12-26)
+  // SAP SuccessFactors resume box (careers capgemini 2026-12-27): no file input on the page; the "+" beside "Upload a
+  // Resume" opens a dialog (Device / Dropbox / Google) and only that dialog holds the file input. The box shows a tick
+  // (":_attachSuccess") once the site took the file.
+  function sfResumeBox() {
+    return [...document.querySelectorAll('[id$=":_attachWrapper"]')].find((w) => {
+      const said = (w.querySelector('[id$=":_ariaAttachLabel"]') || w).textContent || "";
+      return /r[eé]sum[eé]|\bcv\b/i.test(said) && !/cover/i.test(said);
+    }) || null;
+  }
+  const sfResumeUp = (w) => { const ok = w.querySelector('[id$=":_attachSuccess"]'); return !!ok && visible(ok) && !/displayNone/.test(ok.className); };
+  async function sfResume() {
+    const w = sfResumeBox();
+    if (!w || !state.job || !state.job.resume || state.resumeIn || sfResumeUp(w) || (state.attached || 0) >= 3) return false;
+    const plus = w.querySelector('[id$=":_attachIcon"]') || w.querySelector('[role="button"]');
+    if (!plus) return false;
+    state.attached = (state.attached || 0) + 1;
+    const old = new Set(document.querySelectorAll('input[type="file"]'));
+    plus.click();
+    let input = null;
+    for (let i = 0; i < 20 && !input; i++) { await sleep(250); input = [...document.querySelectorAll('[role="dialog"] input[type="file"]')].find((x) => !old.has(x)) || null; }
+    if (!input) return false;
+    const ok = await attach(input, state.job.resume, `${state.data.resumeStem || "Resume"}_Resume.pdf`);
+    if (!ok) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return false; }
+    // the site uploads it and closes its dialog: done only when the box shows its tick
+    for (let i = 0; i < 60 && !sfResumeUp(w); i++) await sleep(500);
+    if (!sfResumeUp(w)) return false;
+    state.resumeIn = true;
+    return true;
+  }
+
   function resumeMissing() {
     if (!state.job || !state.job.resume || state.resumeIn) return false;
+    { const w = sfResumeBox(); if (w) return !sfResumeUp(w); }
     const boxes = self.__dsRead().filter((f) => f.type === "file" && !/cover|transcript|portfolio|certificat|photo|other|additional|supporting/i.test(f.label));
     return boxes.length > 0 && !boxes.some((f) => { const e = el(f.key); return !!(e && e.files && e.files.length); });
   }
@@ -1400,6 +1431,7 @@
       state.tried[f.key + f.label] = true; // only what this pass really tried: boxes that appear meanwhile are new
       try { if (await fillOne(f)) { done++; put.add(f.label); noteFilled(f); } } catch { /* skip field */ }
     }
+    try { if (await sfResume()) done++; } catch { /* left to her */ }
     await sleep(500);
     fields = self.__dsRead();
     state.fields = fields;
