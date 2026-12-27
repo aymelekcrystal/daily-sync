@@ -1,6 +1,6 @@
 {
  "id": "paylocity:20687ad0-2fa2-4254-8387-3362e5f0726a:4672465",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "paylocity:20687ad0-2fa2-4254-8387-3362e5f0726a:4672465",
   "ats": "paylocity",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-27T02:25:33.233Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-27T17:37:03.731Z",
+   "note": "Atla"
   }
  ],
  "fit": {
