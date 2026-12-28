@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:jobs.scotiabank.com:608234217",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:jobs.scotiabank.com:608234217",
+  "ats": "successfactors",
+  "board": "successfactors/jobs.scotiabank.com",
+  "title": "Quality Assurance Functional Associate",
+  "company": "The Bank of Nova Scotia P",
+  "location": "Bogota, DC, CO",
+  "url": "https://jobs.scotiabank.com/job/Bogota-Quality-Assurance-Functional-Associate-DC/608234217/",
+  "posted": "2026-12-27T10:00:01+00:00",
+  "first_seen": "2026-12-27T10:00:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Bogota, DC, CO",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Requisition ID: 278681\nThanks for your interest in ScotiaTech, Scotiabank's new and innovative Technology hub in Bogota.\nJoin a purpose driven winning team that promotes creativity and innovation in a fast-paced environment, where we’re always committed to results, in an inclusive, diverse, and high-performing culture.\nPurpose\nIn this hybrid role, you will apply analytical and engineering skills to ensure the quality, reliability, and performance of enterprise applications. You will own functional testing while designing, developing, and maintaining automated testing solutions. The role combines hands-on manual testing, test automation, SQL-based data validation, integration testing, performance testing, deployment support, and production troubleshooting.\nAccountabilities\n• • Own the planning, design, execution, and reporting of functional, integration, end-to-end, regression, and non-functional testing across application releases.\n• Analyze business and technical requirements and translate them into comprehensive test scenarios, test cases, test data, and traceability coverage.\n• Perform manual exploratory and functional testing where appropriate, including validation of complex business workflows, negative scenarios, boundary conditions, usability, and error handling.\n• Lead the design, development, execution, and continuous improvement of automated testing solutions using technologies such as Selenium, Playwright, Java, Python, JMeter, Eggplant, OATS, or equivalent frameworks.\n• Design, develop, and maintain reusable automation frameworks and automated UI, API, integration, end-to-end, regression, and performance test suites.\n• Integrate automated test suites into CI/CD pipelines to enable continuous testing, repeatable regression execution, and early defect detection.\n• Identify and prioritize automation opportunities based on business criticality, release risk, test repeatability, and expected reduction in manual effort.\n• Develop and execute SQL queries to validate data integrity, business rules, database transactions, calculations, interfaces, and backend processing as part of functional, integration, and regression testing.\n• Create and maintain test data and SQL validation scripts, including queries using joins, aggregations, subqueries, and data reconciliation techniques.\n• Identify, document, triage, track, retest, and close defects, working with developers, business analysts, product owners, and business stakeholders to support timely resolution.\n• Collaborate with manual testers and developers to deliver high-quality solutions for high-profile projects and ensure adequate test coverage across application and integration layers.\n• Report on testing progress, defect trends, automation coverage, execution results, test failures, residual risks, and release readiness.\n• Partner with peer engineers, business teams, and stakeholders to understand business needs, conduct gap analyses, clarify acceptance criteria, and assess requirements for testability.\nReporting Relationships\nPrimary Manager:\nDirect Reports:\nShared Reports NA\nDimensions NA\nEducation / Experience / Other Information (include only those that are specific to the role)\n• 3-5 years of hands-on experience as a Quality Assurance Engineer or Test Automation Engineer, including both functional and automated testing responsibilities.\n• Proven experience in software quality assurance, functional testing, test automation, and software development or scripting.\n• Strong hands-on experience in functional, integration, regression, end-to-end, API, database, and performance testing of enterprise applications.\n• Experience analyzing business requirements and translating them into clear, comprehensive test plans, scenarios, cases, test data, and expected results.\n• Hands-on experience designing, developing, and maintaining automated testing frameworks using Selenium, Playwright, or equivalent tools.\nCompetencies\nWorking Conditions\nWork in a standard office-based environment; non-standard hours are a common occurrence.\nLocation(s): Colombia : Bogota : Bogota\nScotiaTech is a business unit within ScotiaGBS, a Scotiabank Group company located in Bogota, Colombia. The ScotiaTech hub was created to support different technology systems and processes of the Bank. We offer an inclusive, positive work environment, and competitive benefits.\nAt ScotiaTech, we value the unique skills and experiences each individual brings and are committed to creating and maintaining an inclusive and accessible environment for everyone. Candidates must apply directly online to be considered for this role. We thank all applicants for their interest in a career at ScotiaTech; however, only those candidates who are selected for an interview will be contacted.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T02:21:51.775Z",
+   "note": "does not fit your background: Hybrid role located in Bogota, Colombia, outside the US. (\"Bogota, DC, CO\")"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hybrid role located in Bogota, Colombia, outside the US. (\"Bogota, DC, CO\")",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2
+ }
+}

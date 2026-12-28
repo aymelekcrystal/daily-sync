@@ -1,0 +1,37 @@
+{
+ "id": "ukg:recruiting.ultipro.com|KIN1009KINMA|6aefd236-d009-4627-bfe3-a26e76467d51:32ecc97c-c530-4c86-ba20-6dd319d96aa5",
+ "state": "picked",
+ "job": {
+  "id": "ukg:recruiting.ultipro.com|KIN1009KINMA|6aefd236-d009-4627-bfe3-a26e76467d51:32ecc97c-c530-4c86-ba20-6dd319d96aa5",
+  "ats": "ukg",
+  "board": "ukg/recruiting.ultipro.com|KIN1009KINMA|6aefd236-d009-4627-bfe3-a26e76467d51",
+  "title": "Senior Software Development Engineer in Test (SDET)",
+  "company": "Kin1009Kinma",
+  "location": "Kinsale Insurance, Richmond, VA",
+  "url": "https://recruiting.ultipro.com/KIN1009KINMA/JobBoard/6aefd236-d009-4627-bfe3-a26e76467d51/OpportunityDetail?opportunityId=32ecc97c-c530-4c86-ba20-6dd319d96aa5",
+  "posted": "2026-12-16T22:20:31+00:00",
+  "first_seen": "2026-12-26T17:30:01+00:00",
+  "salary": "$125,000 – $135,000",
+  "kind": "move",
+  "why": "Relocation: office in Kinsale Insurance, Richmond, VA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Are you an automation engineer who loves helping developers ship with confidence? Join Kinsale Insurance, a leading excess and surplus (E&S) lines carrier headquartered in Richmond, VA. We're known for our high-quality, high-touch approach and innovative, personalized solutions that help clients manage complex risks, and we bring that same standard of excellence to how we build and test our own technology.\n## About the Role\nAt Kinsale, developers own quality, and our QAOps team helps them deliver it through shared frameworks, practical standards, coaching, and CI/CD capabilities. As a Senior SDET, you'll enable teams to build quality in from the start, combining API testing with REST Assured, browser and performance testing with Playwright and k6, and pipeline orchestration in GitLab CI/CD. You'll apply layered testing that gives fast feedback during development and dependable evidence for release decisions, all while growing alongside experienced engineers and QA leaders.\n## What You'll Do\n• Partner with developers during feature design and delivery to identify risks, improve testability, and review test code.\n• Build reusable frameworks and templates that development teams can adopt and maintain.\n• Design layered, risk-based test coverage, including repeatable test data and feature-level regression suites.\n• Develop API tests in Java with REST Assured and browser workflow tests with JavaScript and Playwright.\n• Create k6 load, stress, and soak tests, define workloads and thresholds with application owners, and investigate regressions using telemetry.\n• Author reusable GitLab CI/CD pipelines that coordinate testing across repositories for merge requests, scheduled regressions, and release candidates, and implement dependable quality gates with DevOps.\n• Diagnose failures using GitLab artifacts, Playwright traces, logs, metrics, and distributed traces to help developers troubleshoot independently.\n• Use flaky-test trends and pipeline duration to prioritize improvements that speed up feedback.\n## What You Bring\n• Bachelor's degree in Computer Science or a related field, or an equivalent combination of education and experience.\n• 4+ years of experience working directly with developers to design, implement, review, and maintain automated tests, with a strong grasp of layered, risk-based testing and helping teams adopt sustainable practices.\n• Hands-on experience with Java and REST Assured, JavaScript and Playwright, and JavaScript and k6, including configuring performance workloads and thresholds and interpreting results.\n• Hands-on experience authoring GitLab CI/CD YAML, including downstream triggers, job dependencies, and diagnosing failures from job logs and artifacts.\n• Working knowledge of SQL, plus experience using logs, metrics, and distributed traces to diagnose failures and validate data integrity across APIs, databases, and service integrations.\n• Strong analytical, problem-solving, and communication skills, with adaptability and a collaborative mindset in a fast-paced, evolving environment.\n• Experience with New Relic, Claude Code or a comparable AI coding assistant (with the ability to explain how output was verified), API contract testing, feature flag validation, shared CI/CD templates, Jira and Xray, Spring Boot, or Angular is a plus.\n## Why You'll Love Working at Kinsale\n• Competitive Pay & Bonus Opportunities – Rewarding performance, initiative, and technical excellence.\n• Comprehensive Benefits – Health, dental, and vision insurance with up to $3,600 (individual) or $7,000 (family) in HSA contributions per year.\n• Work-Life Balance – Generous paid time off including 22 days of PTO and 10 paid company holidays.\n• Career Growth – Clear promotion paths, mentorship, and ongoing professional development.\n• Retirement & Security – Up to 6% matching 401(k) contributions on base salary and bonus, standard life insurance, and disability coverage.\n• Continuous Learning – Annual $3,000 reimbursement for educational training and certifications.\n## Integrity & Responsibility\nKinsale values strong financial responsibility. A credit check will be conducted as part of the selection process for roles that require sound judgment, trustworthiness, or access to sensitive information.\n## Ready to Apply?\nIf you're curious, collaborative, and passionate about building quality into every step of the software lifecycle, this is your opportunity to grow your career with a top-performing E&S insurer. Join Kinsale Insurance and help shape an engineering culture that rewards innovation, collaboration, and excellence.\nApply today and start building your future with us!\n## Salary Range\n$125,000 - $135,000\nThis posted range is our best estimate; starting salary will be based on experience level. Additionally, the posted range reflects only base salary and does not include annual bonuses, benefits, or reimbursements.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "SDET with REST Assured, Playwright, CI/CD; matches her skills",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2
+ }
+}

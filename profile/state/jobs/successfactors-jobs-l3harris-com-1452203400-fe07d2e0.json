@@ -1,0 +1,38 @@
+{
+ "id": "successfactors:jobs.l3harris.com:1452203400",
+ "state": "picked",
+ "job": {
+  "id": "successfactors:jobs.l3harris.com:1452203400",
+  "ats": "successfactors",
+  "board": "successfactors/jobs.l3harris.com",
+  "title": "Senior Specialist, Integration & Test Engineer",
+  "company": "L3Harris Technologies, Inc.",
+  "location": "Melbourne, FL, US, 32919",
+  "url": "https://jobs.l3harris.com/job/Melbourne-Senior-Specialist%2C-Integration-&-Test-Engineer-FL-32919/1452203400/",
+  "posted": "2026-12-27T13:30:00+00:00",
+  "first_seen": "2026-12-27T13:30:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Melbourne, FL, US, 32919",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Title: Senior Specialist, Integration and Test Engineer\nJob Code: 48023\nJob Location: Melbourne, FL\nJob Schedule: 9/80\nJob Description:\nL3Harris Technologies is seeking a talented Integration and Test Engineer to support the design, documentation, and deployment of systems and services. This engineer will drive and champion the test and evaluation processes for all test-related activities within mission-critical programs and be responsible for the development, coordination, implementation, and enforcement of test processes. As an I&T Engineer, you will be working to help support the global aviation community with advanced systems and services that significantly increase the safety, security, and capacity of global air traffic management systems to meet the growing demand of air transportation operations.\nEssential Functions:\n• Provide daily automated & manual test engineering support (troubleshooting complex operational issues, performing root cause analysis, working with network devices and management platforms) to mission critical GOV/DOD customers.\n• Coordinate with the project lead as required to close project actions and issues.\n• Automate the integration testing of software components within a lab environment.\n• Automate software build, enhancement, and regression tests, including providing automation performance metrics.\n• Automate existing manual test procedures.\n• Develop test scenarios, build automation tests, and conduct acceptance tests for system level requirements of software applications and hardware.\n• Maintain traceability between customer requirements and test procedures.\n• Troubleshoot test automation issues.\n• Work daily with Engineers & Technicians to troubleshoot system issues.\n• Recognize and identify opportunities to introduce automation in the testing process, design and implement solutions to exploit those opportunities.\n• Identify process improvement opportunities and report up to the project lead.\n• Obtain and continue to hold an FAA Public Trust clearance.\nQualifications:\n• Bachelor’s Degree in Systems Engineering, Electrical Engineering, Computer Engineering, Computer Science, Software Engineering, Information Technology, or a related technical field preferred and a minimum of 6 years of prior relevant experience. Graduate Degree and a minimum of 4 years of prior related experience. In lieu of a degree, a minimum of 10 years of prior related experience.\n• Experience with:\n• Designing, architecting, and testing automation scripts in the GUI layer and the API (Service) layers of the Test Pyramid for web applications and desktop applications.\n• Troubleshooting complex system-related issues, performing root cause analysis, and correcting issues.\n• Experience with formal testing of systems is required.\n• Hands-on experience with automation tools like Selenium, TestComplete, PyTest, JUnit, etc.\n• Proficiency in Python and Behave testing framework.\n• Proficiency in scripting languages such as JavaScript, Shell, or PowerShell.\n• Working with Linux systems.\n• Troubleshooting complex systems.\n• FAA Public Trust Clearance\nPreferred Additional Skills:\n• Familiar with CI/CD tools like Jenkins, GitLab CI, or similar.\n• Experience with integration of solutions into mixed on-premises and Cloud environments.\n• Experience with Docker, Kubernetes, or OpenShift environments\n• Experience in applying data analytics to enable risk-based decision making and efficient system operations.\n• Experience with testing microservice-based architectures and API-driven systems.\n• Working knowledge of Atlassian products such as JIRA, Confluence, Bitbucket and add-ons such as Zephyr Scale test management tools.\n• Experience with SQL and database testing to validate data integrity and accuracy.\n• Advanced knowledge of version control systems like Git, including branching, merging, and pull requests.\n• Ability to quickly adapt to new tools, technologies, and testing methodologies.\n• Strong time management skills to handle multiple tasks and projects simultaneously.\n• Ability to think critically and creatively to identify potential issues and solutions.\n• Working knowledge of Microsoft Office Suite a plus\n• Experience working with JMS and Webservices.\n#LI-VT1",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Aviation systems lab/hardware integration testing for GOV/DOD; not plain software QA. (\"Obtain and continue to hold an FAA Public Trust clearance.\")",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2,
+  "unsure": true
+ }
+}

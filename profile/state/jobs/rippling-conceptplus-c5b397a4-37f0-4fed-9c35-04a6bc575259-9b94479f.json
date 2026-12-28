@@ -1,0 +1,42 @@
+{
+ "id": "rippling:conceptplus:c5b397a4-37f0-4fed-9c35-04a6bc575259",
+ "state": "skipped",
+ "job": {
+  "id": "rippling:conceptplus:c5b397a4-37f0-4fed-9c35-04a6bc575259",
+  "ats": "rippling",
+  "board": "rippling/conceptplus",
+  "title": "Oracle Fusion HCM Test Lead - Principal Quality Engineer",
+  "company": "Concept Plus",
+  "location": "Reston, VA",
+  "url": "https://ats.rippling.com/conceptplus/jobs/c5b397a4-37f0-4fed-9c35-04a6bc575259",
+  "posted": "2026-12-09T20:04:29+00:00",
+  "first_seen": "2026-12-26T22:15:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Reston, VA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About Concept Plus\nConcept Plus is a mission-focused technology solutions provider that transforms IT concepts into impactful solutions for federal agencies. Headquartered in Fairfax, VA, we bring the agility, responsiveness, and customer intimacy of a small business combined with the quality and infrastructure of a larger firm.\nRecognized as an award-winning Oracle partner, we have delivered innovative solutions across Defense, Intelligence, Civilian, Health IT, and Tribal sectors. Our highly certified experts build systems that drive efficiency, accelerate modernization, and ensure mission outcomes with certainty.\nWe offer competitive pay, comprehensive health, dental, and vision insurance, paid life insurance, paid time off, 11 paid holidays, performance bonuses, tuition reimbursement, unlimited training, and the opportunity to thrive in a collaborative, flexible, and innovative environment.\nFor more information, visit www.conceptplus.com .\nAbout the role\nConcept Plus is seeking an Oracle Fusion HCM Test Lead to plan and execute testing activities for the Oracle Fusion HCM program across functional, integration, data migration, reporting, and security workstreams. In this role, you will collaborate with functional and technical consultants, security and environment teams, and client testers to develop test strategies, manage test planning and defect tracking using ADO, Jira, Octane, or similar tools, test APIs, validate data through SQL comparisons, build maintainable test automation, and coordinate negative, security, accessibility, and performance testing efforts. You will play a key role in ensuring solution quality and readiness throughout the implementation lifecycle. The ideal candidate will have at least 8 years of software quality assurance and testing experience, including a minimum of 3 years testing Oracle Fusion Applications or enterprise SaaS solutions, and at least 2 years of experience leading testing teams or serving in a Test Lead capacity.'\nWhat you'll do\n• D efine the test strategy and plans for system integration, user acceptance, regression, and cutover testing.\n• Manage test cases, execution, and defects in ADO, Jira, Octane, or an equivalent tool, and report test progress and quality metrics.\n• Test HCM REST/SOAP APIs and integrations, and validate data migration and reports with SQL comparisons.\n• Build and maintain test automation for regression, including Redwood and quarterly-update regression.\n• Design negative and security test cases with the security consultant.\n• Coordinate accessibility (Section 508) and performance testing, and validate restored services during DR exercises.\n• Coordinate client testers, track entry and exit criteria, and obtain test sign-off.\n• Manage testing risks and issues and communicate status to project leadership.\nRequired Qualifications\n• US Citizen\n• Ability to obtain and/or maintain a government clearance.\n• M inimum 8 years of relevant experience in software quality assurance and testing.\n• Minimum 3 years testing Oracle Fusion Applications or enterprise SaaS applications.\n• Minimum 2 years leading test teams.\n• Education\n• Undergraduate degree in related fields or equivalent experience.\n• Technical Skills\n• ADO, Jira, Octane, or equivalent test management tools.\n• API testing with tools such as Postman or SoapUI.\n• SQL for data comparison and validation.\n• Maintainable test automation, for example with Selenium, Playwright, or Oracle-compatible automation tools.\n• Quality Skills\n• Negative and security test case design.\n• Coordination of accessibility (Section 508) and performance testing.\n• Stakeholder Management\n• Strong analytical, problem-solving, communication, documentation, and stakeholder management skills, with the ability to engage client stakeholders and coordinate delivery with functional, technical, and project leadership teams.\nPreferred Qualifications\n• ISTQB or equivalent testing certification.\n• Experience with U.S. federal or public sector implementations.\n• Experience with Oracle Fusion HCM quarterly-update regression.\nConcept Plus is an Equal Opportunity Employer. As such, we will give your application full consideration without regard to your race, color, religion, sex, age, national origin, disability, veteran status, sexual orientation, gender identity, or any other classification protected by federal, state, or local law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T02:21:51.775Z",
+   "note": "does not fit your background: Requires Oracle Fusion enterprise platform testing experience (\"Minimum 3 years testing Or"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires Oracle Fusion enterprise platform testing experience (\"Minimum 3 years testing Oracle Fusion Applications or enterprise SaaS applications.\")",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2
+ }
+}

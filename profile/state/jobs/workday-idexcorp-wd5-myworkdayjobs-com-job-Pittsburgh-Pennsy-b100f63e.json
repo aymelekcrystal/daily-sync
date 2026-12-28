@@ -1,0 +1,38 @@
+{
+ "id": "workday:idexcorp.wd5.myworkdayjobs.com/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681",
+ "state": "picked",
+ "job": {
+  "id": "workday:idexcorp.wd5.myworkdayjobs.com/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681",
+  "ats": "workday",
+  "board": "workday/IDEX Corporation",
+  "title": "Solutions Quality Engineer",
+  "company": "IDEX Corporation",
+  "location": "Pittsburgh, Pennsylvania",
+  "url": "https://idexcorp.wd5.myworkdayjobs.com/idex_careers/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681-1",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "first_seen": "2026-12-27T16:00:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Pittsburgh, Pennsylvania",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "If you’re looking for a special place to build or grow your career, you’ve found it. Whether you’re an experienced professional, a recent college graduate or somewhere in between, IDEX is a place where you can apply your existing skills and learn new ones in an environment where you can make an impact.\nWith interesting opportunities in engineering, marketing, sales, supply chain, operations, HR, finance, and more across more than 40 diverse businesses around the globe, chances are, we have something special for you.\nPosition Summary\nThe Solutions Quality Engineer is a senior individual contributor responsible for strengthening the quality, stability, and successful operation of WinCan software solutions. Acting as a bridge between Solutions, Product Management, Development, Quality Assurance, Cloud Operations, and Customer Support, this role focuses on end-to-end solution validation, advanced technical analysis, production assurance, and prevention of recurring customer-impacting issues.\nKey Responsibilities\nSolution Quality & Assurance\n• Validate end-to-end customer workflows across applications, integrations, data, configurations, and cloud environments.\n• Plan and execute functional, integration, regression, end-to-end, UAT, and production validation.\n• Identify solution-level gaps, dependencies, and systemic risks, partnering with Product, Development, and QA to drive improvements.\nPlatform Operations & Production Validation\n• Monitor the availability, performance, health, and reliability of production solutions.\n• Validate integrations, data integrity, release quality, and critical workflows.\n• Partner with Cloud Operations and Product to isolate application, infrastructure, integration, configuration, usability, and data issues.\nTechnical Analysis & Root Cause\n• Analyze logs, telemetry, monitoring data, APIs, and databases to investigate complex production and customer issues.\n• Use SQL and technical testing methods to reproduce issues, validate data, and determine root cause.\n• Provide complete findings, reproduction steps, impact, and recommendations when software or product changes are required.\nDocumentation & Continuous Improvement\n• Maintain technical documentation, validation procedures, troubleshooting guides, and operational runbooks.\n• Identify opportunities to automate repetitive testing, diagnostics, monitoring, and validation.\n• Contribute to incident reviews, defect triage, release readiness, and continuous improvement initiatives.\nRequired Qualifications\nExperience\n• 5+ years of experience in technical solutions, software quality engineering, SaaS operations, technical support, systems analysis, or a related discipline.\n• Experience supporting and validating enterprise or SaaS software across applications, databases, integrations, and production environments.\n• Ability to independently investigate ambiguous technical problems, perform root-cause analysis, and drive cross-functional resolution.\nTechnical Skills\n• Strong working knowledge of relational databases and SQL.\n• Ability to analyze application logs, telemetry, and monitoring information.\n• Working knowledge of REST APIs, HTTP, JSON, and application integrations.\n• Experience with cloud-hosted software environments, preferably AWS.\n• Working knowledge of Linux or command-line environments and Git-based release workflows.\n• Understanding of functional, regression, integration, end-to-end, UAT, and production validation.\n• Experience with defect and issue-management tools such as Jira.\nMonitoring & Diagnostics\nExperience with, or comparable knowledge of:\n• Elastic Stack and Kibana\n• AWS EC2 and cloud monitoring tools\n• Docker or other containerized environments\n• Postman or comparable API testing tools\n• Microsoft SQL Server and/or PostgreSQL\nAbility to:\n• Analyze production issues, service degradation, and system performance.\n• Identify trends, recurring operational problems, and systemic customer-impacting risks.\n• Perform root-cause analysis and translate findings into corrective or preventive action.\n• Communicate complex technical findings across technical and customer-facing teams.\nPreferred Qualifications\n• Experience with Playwright or other automated testing frameworks.\n• Experience using AI-assisted testing, or analysis tools.\n• Experience supporting complex solutions involving multiple applications, integrations, and data sources.\nEducation\nBachelor's degree in Computer Science, Information Systems, Engineering, GIS, or a related technical discipline preferred. Equivalent experience, technical training, and demonstrated expertise will be considered\nAre you ready to join a different kind of company where our people, our culture, and our commitments are centered around providing trusted solutions that improve lives around the world?\nIDEX is an Equal Opportunity Employer. IDEX gives consideration for employment to qualified applicants without regard to race, color, religion, creed, genetic information, sex, sexual orientation, gender identity or expression, marital status, age, national origin, disability, protected veteran status, or any other consideration or protected category made unlawful by federal, state or local laws.\nAttention Applicants: If you are an individual with a disability and require a reasonable accommodation to complete any part of the application process, please let us know. Likewise, if you are limited in the ability to access or use this online application process and need an alternative method for applying, we will determine an alternate way for you to apply. Please contact our Talent Acquisition Team at for assistance with an accommodation. These contact tools may be used only by individuals with a disability for accommodation requests. Do not inquire as to the status of an application.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Mainly solutions/support and production operations, not core QA testing. (\"technical solutions, software quality engineering, SaaS operations, technical support, systems analysis\")",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2,
+  "unsure": true
+ }
+}

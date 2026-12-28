@@ -1,0 +1,42 @@
+{
+ "id": "bamboohr:berkshiregrey:808",
+ "state": "skipped",
+ "job": {
+  "id": "bamboohr:berkshiregrey:808",
+  "ats": "bamboohr",
+  "board": "bamboohr/berkshiregrey",
+  "title": "Senior System Quality Assurance Engineer",
+  "company": "Berkshiregrey",
+  "location": "Bedford, Massachusetts",
+  "url": "https://berkshiregrey.bamboohr.com/careers/808",
+  "posted": "2026-12-22T00:00:00+00:00",
+  "first_seen": "2026-12-26T23:45:01+00:00",
+  "salary": "Base salary range $100K-$125K",
+  "kind": "move",
+  "why": "Relocation: office in Bedford, Massachusetts",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Summary\nBerkshire Grey’s robotic package unloading systems use advanced vision, sensing, control logic, and artificial intelligence to operate in demanding material handling environments. As a System Quality Assurance Engineer, you will focus on hands-on software functional testing for our robotic package unloading systems. You will validate new features, software changes, and defect fixes on physical equipment, from individual functions and operator workflows to end-to-end package unloading.\nThis is a primarily manual testing role that includes physical activities related to system setup, operation, and test execution.\nKey Responsibilities\n• Review concepts of operations (CONOPS), product requirements, and technical specifications for testability. Work with Software Engineering, Systems Engineering, and Product to define acceptance criteria and the Definition of Done.\n• Design, review, and execute manual functional test cases for new software features and changes. Cover expected behavior, invalid inputs, boundary conditions, state transitions, and fault recovery.\n• Validate operator workflows through the human-machine interface (HMI), including startup, shutdown, mode changes, alerts, and recovery prompts.\n• Test how application software interacts with firmware, controls, sensors, and robotic hardware during normal operation and fault conditions.\n• Reproduce and document defects with clear steps, expected and actual results, software versions, system configuration, and relevant logs. Partner with engineers to isolate whether issues originate in software, firmware, or hardware.\n• Verify defect fixes and run targeted regression tests on affected workflows and related functionality.\n• Assess test coverage and quality risks for small to mid-sized projects.\n• Communicate results and open issues to support release decisions, and contribute to test planning for larger system-level projects.\nRequired Qualifications\n• 2–5 years of experience in software or system quality assurance, including hands-on manual functional testing in an integrated environment involving software, firmware, or HMI.\n• Experience turning requirements into test cases, reproducing defects, verifying fixes, and performing regression testing.\n• Solid understanding of the Software Testing Life Cycle (STLC).\n• Strong analytical and troubleshooting skills, with the ability to communicate technical findings clearly in writing and in conversation.\n• Experience with issue tracking and test case management tools such as Jira and TestRail.\n• Ability to work independently and collaborate across teams as requirements and priorities evolve.\nPreferred Qualifications\n• Experience testing robotics, industrial automation, or other systems that integrate software and physical equipment.\n• Experience with Ubuntu or other Linux distributions.\n• Familiarity with Kubernetes and with using Elasticsearch or Kibana to investigate system behavior.\n• Experience with Selenium or other test automation tools.\nEducation: Bachelor’s or master’s degree in Software Engineering, Computer Engineering, Computer Science, Mechanical Engineering, Mechatronics, or Robotics Engineering.\nWork Schedule: The standard working hours for this position are 12:00 PM to 8:00 PM.\nThis role is not eligible for visa sponsorship.\n6210-2605EL",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T02:21:51.775Z",
+   "note": "does not fit your background: Manual testing on physical robotic hardware with firmware and sensors. (\"validate new feat"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Manual testing on physical robotic hardware with firmware and sensors. (\"validate new features, software changes, and defect fixes on physical equipment\")",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2
+ }
+}

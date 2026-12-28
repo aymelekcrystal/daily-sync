@@ -1,0 +1,37 @@
+{
+ "id": "workday:caci.wd1.myworkdayjobs.com/job/Washington-DC-US/Software-Tester_336392",
+ "state": "picked",
+ "job": {
+  "id": "workday:caci.wd1.myworkdayjobs.com/job/Washington-DC-US/Software-Tester_336392",
+  "ats": "workday",
+  "board": "workday/CACI",
+  "title": "Software Tester",
+  "company": "CACI",
+  "location": "Washington, DC, US",
+  "url": "https://caci.wd1.myworkdayjobs.com/external/job/Washington-DC-US/Software-Tester_336392",
+  "posted": "2026-12-23T00:00:00+00:00",
+  "first_seen": "2026-12-27T16:00:01+00:00",
+  "salary": "$103,800 – $218,100",
+  "kind": "move",
+  "why": "Relocation: office in Washington, DC, US",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Title: Software Tester\nJob Category: Engineering\nTime Type: Full time\nMinimum Clearance Required to Start: None\nEmployee Type: Regular\nPercentage of Travel Required: None\nType of Travel: Local\n• * *\nThe Opportunity:\nCACI is looking for a Software Tester to work on new, modernized tech, taking legacy tech and moving to modern frameworks utilizing both manual and automated testing skills. Chance to work on cutting edge technology. You will be responsible for designing, developing, and maintaining automated testing frameworks for FEMA’s enterprise grants systems. As a Software Tester you ensure that FEMA GO and related applications maintain high reliability, accessibility, security, and performance standards. You will collaborate closely with developers, Business Analysts, product owners, and DevSecOps engineers to implement automation strategies that strengthen FEMA’s mission-critical capabilities.\nResponsibilities:\nTest Planning and Execution\nDevelop risk-based test strategies, plans, scenarios, scripts, and traceability for functional, integration, regression, API, performance, and end-to-end testing.\nValidate user stories and acceptance criteria before testing begins and identify gaps that could prevent objective verification.\nExecute manual and automated tests across development, test, acceptance, training, IV&V, and other authorized environments.\nDocument results, defects, retest evidence, and release readiness in Government-approved tools.\nAutomation and DevSecOps Integration\nDevelop and maintain automated UI, API, regression, and integration tests using Selenium, Cucumber/Gherkin, JUnit, TestNG, Playwright, Cypress, or equivalent tools.\nIntegrate automated suites with GitLab CI/CD pipelines and support repeatable, containerized execution.\nMaintain test data, environment assumptions, reusable test components, and clear failure diagnostics.\nUse AI-assisted testing tools only when expressly authorized by the Contracting Officer and implemented within approved Government controls.\nQuality, Accessibility, and Release Support\nSupport Section 508 and WCAG testing using approved automated and manual methods.\nPerform defect triage, root-cause support, log analysis, and cross-system defect reproduction.\nSupport independent IV&V, Government UAT, release reviews, rollback readiness, and post-deployment verification.\nContribute assurance evidence required for FEMA GO release and contractual acceptance decisions.\nQualifications:\nRequired:\nBachelor’s degree in Computer Science, Information Systems, Engineering, or a related discipline. Will consider experience in lieu of education\n7 or more years of testing experience which includes at least 5 or more years of automated testing and 3 or more years of manual testing or related experience\nDemonstrated UI, API, integration, and regression testing in modern web applications\nHands-on experience with 2 or more of the following:\nSelenium Grid / WebDriver\nProtractor or Jasmine\nCucumber/Gherkin\nJUnit, TestNG\nGitHub, GitLab, Bitbucket\nExperience with relational databases, UI/UX testing, Section 508 compliance testing.\nExperience with Agile/Scrum methodologies and tools such as Jira, Confluence, CI/CD, defect management, and test traceability.\nWilling to work onsite in Washington, DC\nMust be willing and able to obtain a DHS/ FEMA EOD background investigation/ suitability\nDesired:\nExperience supporting FEMA or another federal civilian agency.\nExperience with AWS GovCloud, Docker, Kubernetes, GitLab CI, Datadog, or similar platforms.\nTrusted Tester certification or hands-on Section 508/WCAG testing experience.\nPerformance and security testing experience with tools such as JMeter, Gatling, OWASP ZAP, or equivalent.\nStrong written and verbal communication skills.\n-\nWhat You Can Expect:\nA culture of integrity.\nAt CACI, we place character and innovation at the center of everything we do. As a valued team member, you’ll be part of a high-performing group dedicated to our customer’s missions and driven by a higher purpose – to ensure the safety of our nation.\nAn environment of trust.\nCACI values the unique contributions that every employee brings to our company and our customers - every day. You’ll have the autonomy to take the time you need through a unique flexible time off benefit and have access to robust learning resources to make your ambitions a reality.\nA focus on continuous growth.\nTogether, we will advance our nation's most critical missions, build on our lengthy track record of business success, and find opportunities to break new ground — in your career and in our legacy.\nPay Range:\nThere are a host of factors that can influence final salary including, but not limited to, geographic location, Federal Government contract labor categories and contract wage rates, relevant prior work experience, specific skills and competencies, education, and certifications. Our employees value the flexibility at CACI that allows them to balance quality work and their personal lives. We offer competitive compensation, benefits and learning and development opportunities. Our broad and competitive mix of benefits options is designed to support and protect employees and their families. At CACI, you will receive comprehensive benefits such as; healthcare, wellness, financial, retirement, family support, continuing education, and time off benefits.\nThe proposed salary range for this position is:\n$103,800 - $218,100\nAll offers are contingent upon a favorable background check. If applicable, screenings may include drug, credit, and motor vehicle & accident records.\nCACI is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, pregnancy, sexual orientation, age, national origin, disability, status as a protected veteran, or any other protected characteristic.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Web UI/API automation with Selenium, Cucumber and TestNG; no clearance needed to start.",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2
+ }
+}

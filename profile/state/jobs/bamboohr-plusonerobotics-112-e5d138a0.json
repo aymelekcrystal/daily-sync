@@ -1,0 +1,42 @@
+{
+ "id": "bamboohr:plusonerobotics:112",
+ "state": "skipped",
+ "job": {
+  "id": "bamboohr:plusonerobotics:112",
+  "ats": "bamboohr",
+  "board": "bamboohr/plusonerobotics",
+  "title": "Sr. QA Engineer",
+  "company": "Plusonerobotics",
+  "location": "San Antonio, Texas",
+  "url": "https://plusonerobotics.bamboohr.com/careers/112",
+  "posted": "2026-12-17T00:00:00+00:00",
+  "first_seen": "2026-12-27T03:15:00+00:00",
+  "salary": "$112,000 per year and up DOE",
+  "kind": "move",
+  "why": "Relocation: office in San Antonio, Texas",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "As a Senior QA Engineer at Plus One Robotics, you will ensure that our robotic systems, including the software and hardware that make them up, are dependable and of the highest quality.\nYou will deploy and test software on Linux-based industrial PCs (IPCs), build and maintain automated test suites, analyze logs and stack traces to pinpoint failures, and verify that products work end to end in a physical robot cell. You will work closely with developers to find and verify fixes, with product owners to confirm the product does what they intended, and with customers to understand how it is used in the field.\nThis is a senior level position; we are not considering entry-level candidates for this role.\nEssential Functions\nSoftware Testing and Automation\n• Define and implement testing strategies for new and existing products, covering functional, regression, integration, performance, and stability testing\n• Create detailed, comprehensive, and well-structured test plans, test cases, and documentation from requirements, user stories, and acceptance criteria\n• Develop and maintain automated test suites to validate functionality, performance, and stability. Integrate tests into CI/CD pipelines so builds are validated before release. Perform manual tests when automation isn't feasible\n• Build internal tools and scripts to optimize and automate QA workflows, test data collection, and log analysis\nDeployment, Debugging, and Defect Management\n• Install, deploy, and configure software builds and deploy packages on Linux-based industrial PCs (IPCs) and test systems\n• Read stack traces, application logs, and system output to isolate where and why a failure occurred, and deliver actionable findings to developers\n• Identify , thoroughly document, and track bugs in GitLab throughout the development cycle, with clear steps to reproduce and supporting logs or screenshots. Work with developers to verify fixes and confirm no regressions\n• Use git and GitLab daily to check out branches and tags under test, review merge requests and pipelines to understand what changed, and manage issues and epics\nHardware and System Testing\n• Perform hands-on testing of POR robotic systems, including InductOne , verifying that software, electrical, and mechanical sub-systems work together end to end\n• Troubleshoot at the system level to determine whether a fault originates in software, electrical, or mechanical sub-systems\nCollaboration and Leadership\n• Be an advocate for our customers and end users by holding a high standard for quality and usability\n• Work with product owners to confirm features meet requirements and intended customer use, and participate in acceptance and release sign-off\n• Present QA data, test results, and analyses to stakeholders, including customers, leadership, and cross-functional teams, in a clear, accessible manner tailored to the audience\n• Mentor interns and junior-level teammates by sharing QA best practices, providing technical guidance, reviewing their work, and supporting their professional development\nQualifications\nRequired\n• Strong software QA fundamentals: test strategy, test plan development, test case design, bug reporting, regression testing, fix verification, and acceptance testing\n• Proficient i n Python, TypeScript, or a similar language used in test automation\n• Working proficiency with the Linux command line, including file system navigation, permissions, SSH, managing services, and reading logs\n• Experience installing and deploying software builds or deploy packages to test or production systems\n• Experience with git and GitLab (or GitHub): branches, tags, merge requests, and issue tracking\n• Experience testing hardware or physical systems, or a demonstrated aptitude and willingness to learn hands-on hardware testing\n• Excellent verbal and written communication skills in English\n• Ability to prioritize and manage multiple projects simultaneously in a dynamic environment\nPreferred\n• Experience with testing frameworks such as Pytest , Puppeteer, Playwright, or similar. Familiarity with C++\n• Experience with CI/CD pipelines, ideally GitLab CI\n• Experience with Docker or other containerized deployments\nRequired Education and Experience\n• A bachelor's degree in Computer Science , Electrical or Mechanical Engineering, or a related field, or equivalent industry experience\n• 5+ years of experience in QA or test engineering, with the majority in software testing\n• 2+ years of hands-on experience developing software test automation\n• Experience testing products that combine software and hardware, such as robotics, automation, or embedded systems\nWork Environment & Travel\n• This position operates in a professional office setting with occasional exposure to robotic systems and moving mechanical parts. T he noise level in the work environment and job sites may at times be loud.\n• There is some travel expected for the purposes of customer support and deployments.\nPosition Type/Expected Hours of Work/Locatio\nFull time, 40 hours/week between M-F, 9:00am-6:00pm, In office at our San Antonio based HQ.\nSalary Information\nThe range for this role starts at $112,000 per year. Starting salary is based on years of experience.\nWe are not able to provide visa sponsorship for this role.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T02:21:51.775Z",
+   "note": "does not fit your background: Testing physical robot systems (\"Perform hands-on testing of POR robotic systems, includin"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Testing physical robot systems (\"Perform hands-on testing of POR robotic systems, including InductOne\")",
+  "at": "2026-12-28T02:21:51.775Z",
+  "v": 2
+ }
+}
