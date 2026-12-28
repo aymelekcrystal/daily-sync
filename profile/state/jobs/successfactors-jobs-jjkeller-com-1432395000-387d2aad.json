@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.jjkeller.com:1432395000",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:jobs.jjkeller.com:1432395000",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-27T14:21:52.207Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T02:23:43.105Z",
+   "note": "fixed resume, 1 model call, covers 77%"
   }
  ],
  "fit": {
@@ -33,5 +38,42 @@
   "why": "Remote US web/mobile/API automation with Playwright and Selenium; matches her skills.",
   "at": "2026-12-27T14:21:52.207Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_jobs_jjkeller_com_1432395000/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N1",
+   "N5",
+   "T1",
+   "T9",
+   "T4",
+   "T5",
+   "A1",
+   "A5",
+   "A3",
+   "A2",
+   "A4",
+   "P1",
+   "P7",
+   "P5",
+   "P10",
+   "P2",
+   "F5",
+   "F1",
+   "F3"
+  ],
+  "coverage": {
+   "pct": 77,
+   "missing": [
+    "Automate desktop application testing",
+    "Maintain automation code quality through version control, code reviews and reusable components",
+    "OWASP standards and secure testing practices"
+   ]
+  }
  }
 }

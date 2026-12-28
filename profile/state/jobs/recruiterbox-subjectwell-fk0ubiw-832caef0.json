@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:subjectwell:fk0ubiw",
- "state": "picked",
+ "state": "skipped",
  "job": {
   "id": "recruiterbox:subjectwell:fk0ubiw",
   "ats": "recruiterbox",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T02:23:12.361Z",
+   "note": "the posting is closed"
   }
  ],
  "fit": {
@@ -33,5 +38,13 @@
   "why": "Manual web SaaS QA with SQL and Agile.",
   "at": "2026-12-28T02:21:51.775Z",
   "v": 2
+ },
+ "form": {
+  "ats": "recruiterbox",
+  "url": "https://SubjectWell.hire.trakstar.com/jobs/fk0ubiw/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "closed": true
  }
 }

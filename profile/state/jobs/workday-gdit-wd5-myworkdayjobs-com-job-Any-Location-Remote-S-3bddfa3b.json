@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/SDET-Principal_RQ233699",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/SDET-Principal_RQ233699",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T14:21:42.621Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T02:23:51.335Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -34,5 +39,40 @@
   "at": "2026-12-26T14:21:42.621Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_gdit_wd5_myworkdayjobs_com_job_Any-Location--Remote_SDET-Principal_RQ233699/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N7",
+   "T1",
+   "T3",
+   "T4",
+   "T5",
+   "T8",
+   "A4",
+   "A5",
+   "A3",
+   "A1",
+   "A2",
+   "P8",
+   "P1",
+   "P7",
+   "P4",
+   "F4",
+   "F5",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "Spring or Spring Boot and Jakarta EE",
+    "Automated security testing and SecDevOps practices"
+   ]
+  }
  }
 }

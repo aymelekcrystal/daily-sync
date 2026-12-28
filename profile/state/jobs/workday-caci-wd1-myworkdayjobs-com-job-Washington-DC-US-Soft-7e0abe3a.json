@@ -1,6 +1,6 @@
 {
  "id": "workday:caci.wd1.myworkdayjobs.com/job/Washington-DC-US/Software-Tester_336392",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:caci.wd1.myworkdayjobs.com/job/Washington-DC-US/Software-Tester_336392",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T02:23:44.441Z",
+   "note": "fixed resume, 1 model call, covers 85%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Web UI/API automation with Selenium, Cucumber and TestNG; no clearance needed to start.",
   "at": "2026-12-28T02:21:51.775Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_caci_wd1_myworkdayjobs_com_job_Washington-DC-US_Software-Tester_336392/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N6",
+   "N7",
+   "T9",
+   "T1",
+   "T5",
+   "T12",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A7",
+   "P1",
+   "P5",
+   "P11",
+   "P10",
+   "P9",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Section 508 and WCAG testing",
+    "support IV&V, Government UAT, release reviews and post-deployment verification"
+   ]
+  }
  }
 }

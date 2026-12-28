@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1452203400",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1452203400",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T02:23:32.851Z",
+   "note": "fixed resume, 1 model call, covers 94%"
   }
  ],
  "fit": {
@@ -34,5 +39,39 @@
   "at": "2026-12-28T02:21:51.775Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_jobs_l3harris_com_1452203400/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N1",
+   "N6",
+   "N7",
+   "T1",
+   "T5",
+   "T9",
+   "A1",
+   "A4",
+   "A2",
+   "A3",
+   "A7",
+   "P1",
+   "P3",
+   "P2",
+   "P7",
+   "F5",
+   "F3",
+   "F2"
+  ],
+  "coverage": {
+   "pct": 94,
+   "missing": [
+    "Working with Linux systems"
+   ]
+  }
  }
 }

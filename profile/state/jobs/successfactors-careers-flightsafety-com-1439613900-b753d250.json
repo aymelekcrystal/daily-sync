@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.flightsafety.com:1439613900",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:careers.flightsafety.com:1439613900",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T02:21:51.775Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T02:23:30.425Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Hands-on lead software test role; 8 years is acceptable.",
   "at": "2026-12-28T02:21:51.775Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_careers_flightsafety_com_1439613900/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N1",
+   "N5",
+   "T1",
+   "T4",
+   "T8",
+   "T6",
+   "A1",
+   "A5",
+   "A3",
+   "A7",
+   "A6",
+   "P1",
+   "P5",
+   "P9",
+   "P7",
+   "F5",
+   "F1",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Static and dynamic code scanning results"
+   ]
+  }
  }
 }
