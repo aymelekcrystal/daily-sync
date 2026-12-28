@@ -244,7 +244,13 @@ export function readInPage(): PageField[] {
       }
     }
     if (l && (star(l.nextElementSibling) || star(l.previousElementSibling))) return true;
-    if (el.closest('[role="radiogroup"],[role="group"]')?.getAttribute("aria-required") === "true") return true;
+    // (a group can sit inside another one that carries the mark: Cisco; the outer one counts when it holds this one question)
+    const GROUP = '[role="radiogroup"],[role="group"]';
+    const near = el.closest(GROUP);
+    for (let gr = near; gr; gr = gr.parentElement?.closest(GROUP) ?? null) {
+      if (gr.getAttribute("aria-required") !== "true") continue;
+      if (gr === near || new Set(Array.from(gr.querySelectorAll<HTMLInputElement>("input:not([type=hidden]),select,textarea")).map((x) => (x.type === "radio" || x.type === "checkbox") && x.name ? "g:" + x.name : x)).size === 1) return true;
+    }
     // a star drawn by the style sheet after or before the label
     // (or a part of the label: Pinpoint marks a span inside it)
     if (l) for (const n of [l, ...Array.from(l.children)]) for (const ps of ["::after", "::before"]) { try { if (/[*✱]/.test(getComputedStyle(n, ps).content || "")) return true; } catch { /* no styles */ } }
