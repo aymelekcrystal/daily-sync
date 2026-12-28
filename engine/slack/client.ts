@@ -101,6 +101,20 @@ export class Slack {
     return !!r.channel.is_member;
   }
 
+  /** Channels the bot can see (public and the private ones it was added to): name -> id and whether it is in it. */
+  async channels(): Promise<{ id: string; name: string; is_member?: boolean }[]> {
+    const out: { id: string; name: string; is_member?: boolean }[] = [];
+    let cursor = "";
+    for (let page = 0; page < 20; page++) {
+      const r = await this.call<{ channels: { id: string; name: string; is_member?: boolean }[]; response_metadata?: { next_cursor?: string } }>(
+        "conversations.list", { types: "public_channel,private_channel", exclude_archived: true, limit: 200, ...(cursor ? { cursor } : {}) }, true);
+      out.push(...r.channels);
+      cursor = r.response_metadata?.next_cursor ?? "";
+      if (!cursor) break;
+    }
+    return out;
+  }
+
   async history(channel: string, oldest: string): Promise<SlackMessage[]> {
     const r = await this.call<{ messages: SlackMessage[] }>("conversations.history", { channel, oldest, limit: 200 }, true);
     return r.messages;

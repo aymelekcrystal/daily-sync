@@ -24,10 +24,11 @@ import { otherProfession } from "../pick/pick.js";
 import { normCompany } from "../pick/normalize.js";
 import { Consulting, loadConsulting } from "../pick/consulting.js";
 import { experienceScore } from "../pick/years.js";
-import { herSkip, tasteFrom } from "../pick/taste.js";
+import { tasteFrom } from "../pick/taste.js";
 import { backgroundOf, candidateOf, FIT_NOTE, judged, judgeFit } from "../pick/fit.js";
 import type { Llm } from "../llm/llm.js";
 import { questionFor, shotPath } from "./prepare.js";
+import { channelFor, isRelocation, reviewChannels } from "../slack/route.js";
 import { corrections, decidedBlocks, decision, readyToSubmit, reviewBlocks, type ReviewJob } from "../slack/review.js";
 
 export function reviewJob(rec: JobRecord): ReviewJob {
@@ -50,7 +51,7 @@ function slackCfg(cfg: Config) {
 }
 
 export async function postStep(cfg: Config, store: JobStore, slack: Slack): Promise<number> {
-  const s = slackCfg(cfg);
+  slackCfg(cfg); // no slack section: a clear error before anything is posted
   let n = 0;
   for (const rec of store.inState("prepared")) {
     const rj = reviewJob(rec);
@@ -68,12 +69,14 @@ export async function postStep(cfg: Config, store: JobStore, slack: Slack): Prom
       n++;
       continue;
     }
-    const ts = await slack.post(s.applications, `${rj.title} · ${rj.company}`, undefined, reviewBlocks(rj, rec.id));
-    rec.slack = { channel: s.applications, ts };
+    // her split (2026-12-28): ready to send / relocation / everything else, each in its own channel
+    const channel = channelFor(cfg, rec);
+    const ts = await slack.post(channel, `${rj.title} · ${rj.company}`, undefined, reviewBlocks(rj, rec.id));
+    rec.slack = { channel, ts };
     // posted is posted: the record says so before any file is added (an upload that failed left the record
     // "prepared" without its message, and the next run posted a second review)
     store.move(rec, "posted");
-    const up = async (name: string, bytes: Buffer, note: string) => { try { await slack.upload(s.applications, ts, name, bytes, note); } catch (e) { log.warn("review file not uploaded", { id: rec.id, file: name, error: (e as Error).message.slice(0, 120) }); } };
+    const up = async (name: string, bytes: Buffer, note: string) => { try { await slack.upload(channel, ts, name, bytes, note); } catch (e) { log.warn("review file not uploaded", { id: rec.id, file: name, error: (e as Error).message.slice(0, 120) }); } };
     if (rec.tailor?.pdfPath) await up(`${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`);
     if (rec.form?.coverPath) await up(rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job");
     if (existsSync(shot)) await up(`form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)");
@@ -200,7 +203,9 @@ export interface SlackAction {
   user: string;
 }
 
-/** Atla pressed (relayed by the watcher): the job is skipped. Only her own clicks count. */
+/** Sil (Atla) pressed (relayed by the watcher): the job is skipped and its review leaves the channel with its thread
+ *  (her ask 2026-12-28: a "delete" for postings she does not want; a skipped id is never picked again). Only her own
+ *  clicks count. */
 export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: SlackAction): Promise<void> {
   const s = slackCfg(cfg);
   if (a.user !== s.owner) {
@@ -214,7 +219,15 @@ export async function actionStep(cfg: Config, store: JobStore, slack: Slack, a: 
   }
   const rj = reviewJob(rec);
   store.move(rec, "skipped", "Atla");
-  await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":x: Skipped (Atla)")).catch(() => {});
+  try {
+    await slack.removeThread(rec.slack.channel, rec.slack.ts);
+    rec.slack.removed = true;
+    store.save(rec);
+  } catch (e) {
+    if (/message_not_found|channel_not_found/.test(String(e))) { rec.slack.removed = true; store.save(rec); return; }
+    // could not delete now: it says so, and the next full run's clean-up deletes it
+    await slack.update(rec.slack.channel, rec.slack.ts, `${rj.title} · ${rj.company}`, decidedBlocks(rj, ":wastebasket: Deleted: it leaves this channel at the next run")).catch(() => {});
+  }
 }
 
 /** Reviews (and do-it-yourself jobs) she has not touched for `expireDays` close by themselves: the posting is
@@ -248,34 +261,73 @@ export async function moveOldStep(cfg: Config, store: JobStore, slack: Slack, no
   for (const rec of store.inState("posted", "manual")) {
     if (n >= max) break;
     if (!rec.slack || rec.slack.applied || rec.slack.channel === s.old) continue;
+    // relocation postings have a channel of their own (2026-12-28): they go there, never to the old-reviews one
+    if (isRelocation(rec) && reviewChannels(cfg).includes(s.relocation ?? "")) continue;
     const since = Date.parse(rec.history.find((h) => h.state === "posted")?.at ?? "");
     if (!(now.getTime() - since > days * 86_400_000)) continue;
     const msg = await slack.message(rec.slack.channel, rec.slack.ts).catch(() => undefined);
     if (!msg) continue; // could not read it: try again next run
     const hers = !!msg.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack.channel, rec.slack.ts).catch(() => [])).some((r) => r.user === s.owner);
     if (hers) continue;
-    const rj = reviewJob(rec);
-    const blocks = rec.state === "manual" ? decidedBlocks(rj, ":raised_hand: *Not sent yet.* Press *Düzelt* to finish it in your browser.", rec.id) : reviewBlocks(rj, rec.id);
-    let ts: string;
-    try {
-      ts = await slack.post(s.old, `${rj.title} · ${rj.company}`, undefined, blocks);
-    } catch (e) {
-      log.warn("old reviews channel not reachable (is the bot invited?)", { error: String(e).slice(0, 120) });
-      break;
-    }
-    // the record points at the new message before anything else can fail (a failed upload left the old pointer and
-    // the next run moved the review a second time)
-    const was = rec.slack;
-    rec.slack = { channel: s.old, ts };
-    store.save(rec);
-    await slack.removeThread(was.channel, was.ts).catch(() => {});
-    if (rec.tailor?.pdfPath && existsSync(join(cfg.root, rec.tailor.pdfPath)))
-      await slack.upload(s.old, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`).catch(() => {});
-    if (rec.form?.coverPath && existsSync(join(cfg.root, rec.form.coverPath)))
-      await slack.upload(s.old, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job").catch(() => {});
+    if (!(await moveReview(cfg, store, slack, rec, s.old))) break;
     n++;
   }
   if (n) log.info("moved to old reviews", { jobs: n });
+  return n;
+}
+
+/**
+ * Post a waiting review again in `target` (same text, buttons, resume, cover letter and screenshot) and remove the old
+ * message with its thread. False when the target channel is not reachable (bot not in it).
+ */
+async function moveReview(cfg: Config, store: JobStore, slack: Slack, rec: JobRecord, target: string): Promise<boolean> {
+  const rj = reviewJob(rec);
+  const blocks = rec.state === "manual" ? decidedBlocks(rj, ":raised_hand: *Not sent yet.* Press *Düzelt* to finish it in your browser.", rec.id) : reviewBlocks(rj, rec.id);
+  let ts: string;
+  try {
+    ts = await slack.post(target, `${rj.title} · ${rj.company}`, undefined, blocks);
+  } catch (e) {
+    log.warn("review channel not reachable (is the bot invited?)", { channel: target, error: String(e).slice(0, 120) });
+    return false;
+  }
+  // the record points at the new message before anything else can fail (a failed upload left the old pointer and
+  // the next run moved the review a second time)
+  const was = rec.slack!;
+  rec.slack = { channel: target, ts };
+  store.save(rec);
+  await slack.removeThread(was.channel, was.ts).catch(() => {});
+  if (rec.tailor?.pdfPath && existsSync(join(cfg.root, rec.tailor.pdfPath)))
+    await slack.upload(target, ts, `${cfg.profile.pdf.fileStem}_Resume.pdf`, readFileSync(join(cfg.root, rec.tailor.pdfPath)), `Resume for ${rec.job.company}`).catch(() => {});
+  if (rec.form?.coverPath && existsSync(join(cfg.root, rec.form.coverPath)))
+    await slack.upload(target, ts, rec.form.coverPath.split("/").pop()!, readFileSync(join(cfg.root, rec.form.coverPath)), "Cover letter written for this job").catch(() => {});
+  const shot = shotPath(cfg.root, rec.id);
+  if (existsSync(shot)) await slack.upload(target, ts, `form-${rec.job.company.replace(/[^\w]+/g, "-").slice(0, 40)}.png`, readFileSync(shot), "The filled form (not sent yet)").catch(() => {});
+  return true;
+}
+
+/**
+ * Her split (2026-12-28): a waiting review whose place changed (it became ready to send, a relocation posting still
+ * in #applications from before the split) moves to the channel it belongs in. Reviews she reacted to or answered in
+ * the thread stay where they are; the old-reviews channel is left alone.
+ */
+export async function regroupStep(cfg: Config, store: JobStore, slack: Slack, max = 120): Promise<number> {
+  const s = slackCfg(cfg);
+  const mine = reviewChannels(cfg);
+  if (mine.length < 2) return 0; // only #applications is there: nothing to sort
+  let n = 0;
+  for (const rec of store.inState("posted", "manual")) {
+    if (n >= max) break;
+    if (!rec.slack || rec.slack.applied || !mine.includes(rec.slack.channel)) continue;
+    const target = channelFor(cfg, rec);
+    if (target === rec.slack.channel) continue;
+    const msg = await slack.message(rec.slack.channel, rec.slack.ts).catch(() => undefined);
+    if (!msg) continue; // could not read it: next run
+    const hers = !!msg.reactions?.some((r) => r.users.includes(s.owner)) || (await slack.replies(rec.slack.channel, rec.slack.ts).catch(() => [])).some((r) => r.user === s.owner);
+    if (hers) continue;
+    if (!(await moveReview(cfg, store, slack, rec, target))) continue;
+    n++;
+  }
+  if (n) log.info("reviews moved to their channel", { jobs: n });
   return n;
 }
 
@@ -331,8 +383,8 @@ export async function recheckStep(
   const exclude = cfg.profile.feed.titleExclude.map((p) => new RegExp(p, "i"));
   const always = cfg.profile.feed.titleExcludeAlways.map((p) => new RegExp(p, "i"));
   // her ask (2026-12-13): nothing useless stays in Slack. Reviews closed earlier (closed posting, other profession,
-  // one per company) are deleted; her own Atla / ❌ ones stay.
-  for (const rec of store.inState("skipped").filter((r) => r.slack && !r.slack.applied && !r.slack.removed && !herSkip(r)).slice(0, 80)) {
+  // one per company) are deleted, and since 2026-12-28 her own Atla / ❌ ones too (she wants them out of the channel)
+  for (const rec of store.inState("skipped").filter((r) => r.slack && !r.slack.applied && !r.slack.removed).slice(0, 80)) {
     try {
       await slack.removeThread(rec.slack!.channel, rec.slack!.ts);
     } catch (e) {
