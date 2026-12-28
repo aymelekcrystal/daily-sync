@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Software-Developer-Software-Engineer-in-Test_RQ234048",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Software-Developer-Software-Engineer-in-Test_RQ234048",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-26T02:20:07.878Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T14:28:26.849Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Hands-on SDET, remote; citizenship and Public Trust are fine, no active clearance.",
   "at": "2026-12-26T02:20:07.878Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_gdit_wd5_myworkdayjobs_com_job_Any-Location--Remote_Software-Developer-Software-Engineer-in-Test_RQ234048/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N4",
+   "N6",
+   "N7",
+   "T1",
+   "T3",
+   "T4",
+   "A5",
+   "A2",
+   "A4",
+   "A6",
+   "A3",
+   "P1",
+   "P4",
+   "P7",
+   "P9",
+   "P10",
+   "F3",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Set up and tear down test datasets with PowerShell, bash or SQL statements"
+   ]
+  }
  }
 }

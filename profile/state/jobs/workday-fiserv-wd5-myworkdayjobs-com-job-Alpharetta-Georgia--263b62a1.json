@@ -1,6 +1,6 @@
 {
  "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T14:27:01.116Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T14:28:04.801Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,38 @@
   "why": "Playwright, API and CI/CD automation, 7+ years; matches her skills.",
   "at": "2026-12-28T14:27:01.116Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_fiserv_wd5_myworkdayjobs_com_job_Alpharetta-Georgia_Senior-SDET---QA-Automation-Engineer_R-10407616/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N1",
+   "N2",
+   "N3",
+   "T1",
+   "T5",
+   "T3",
+   "A5",
+   "A1",
+   "A4",
+   "A3",
+   "P7",
+   "P8",
+   "P6",
+   "P1",
+   "F5",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Migrating legacy Selenium automation to Playwright"
+   ]
+  }
  }
 }

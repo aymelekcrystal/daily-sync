@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:aitherasllc:BUICYj3j23",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "jazzhr:aitherasllc:BUICYj3j23",
   "ats": "jazzhr",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T14:27:01.116Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-28T14:28:04.505Z",
+   "note": "fixed resume, 1 model call, covers 85%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Functional, regression and cross-platform software testing; hybrid in NYC.",
   "at": "2026-12-28T14:27:01.116Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/jazzhr_aitherasllc_BUICYj3j23/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N5",
+   "T7",
+   "T6",
+   "T3",
+   "T4",
+   "T12",
+   "A2",
+   "A4",
+   "A3",
+   "A6",
+   "A7",
+   "P1",
+   "P2",
+   "P7",
+   "P10",
+   "P11",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Validate automated email notifications, notification trigger points and electronic report generation",
+    "Support user acceptance testing, deployment verification and production validation"
+   ]
+  }
  }
 }
