@@ -61,8 +61,8 @@ slack:                  # Daily Sync bot (2026-12-08)
   interviews: C0CRLUL8MA4
   applied: C0CR48N0UHF    # sent applications + their resume/cover (2026-12-09)
   old: C0CRX0BEJ5Q        # reviews still waiting after 14 days move here (her option A; id given 2026-12-12)
-  ready: hazir-basvurular       # applications ready to send (her split 2026-12-28); a channel name is found at run start
-  relocation: relocation-ilanlari  # postings that mean relocating (her split 2026-12-28): remote stays her priority
+  ready: C0D0KSJFAAD     # hazir-basvurular: applications ready to send (her split 2026-12-28; the bot must be in it)
+  relocation: C0D0BPHQ1V1  # relocation: postings that mean relocating (her split 2026-12-28): remote stays her priority
   owner: U0CQLA2EVT5    # only her ✅/❌ count
 
 phase: A                # A: every application waits for her approval in Slack

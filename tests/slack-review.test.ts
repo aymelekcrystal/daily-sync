@@ -44,3 +44,20 @@ describe("slack review", () => {
     expect(readyToSubmit(job, new Map([[3, "Because"]]))).toBe(true);
   });
 });
+
+import { reviewBlocks } from "../engine/slack/review.js";
+describe("review look (2026-12-28)", () => {
+  it("title header, grey line, status, buttons Düzelt / Sil when not ready", () => {
+    const b = reviewBlocks({ ...job, location: "Remote", salary: "$90k", posted: "2026-12-25" }, "g:a:1") as { type: string; text?: { text: string }; elements?: { text: string | { text: string } }[] }[];
+    expect(b[0]).toMatchObject({ type: "header", text: { text: "QA Engineer" } });
+    expect(JSON.stringify(b[1])).toContain("İlan: 25 Ara");
+    expect(b[2]!.text!.text).toContain("1 soru cevabını bekliyor");
+    const acts = b.find((x) => x.type === "actions")!.elements!.map((e) => (e.text as { text: string }).text);
+    expect(acts).toEqual(["Düzelt", "Sil"]);
+  });
+  it("ready: Gönder first", () => {
+    const b = reviewBlocks({ ...job, items: job.items.slice(0, 2) }, "g:a:1") as { type: string; text?: { text: string }; elements?: { text: { text: string } }[] }[];
+    expect(b[2]!.text!.text).toContain("Gönderilmeye hazır");
+    expect(b.find((x) => x.type === "actions")!.elements!.map((e) => e.text.text)).toEqual(["Gönder", "Düzelt", "Sil"]);
+  });
+});
