@@ -78,7 +78,11 @@ export const ProfileSchema = z.object({
     .default({ models: { write: "sonnet", quick: "haiku" }, usePlan: true, oneCall: true, parallel: 1, mode: "pool" }),
   /** Slack channel ids and her member id (not secrets); the bot token is the SLACK_BOT_TOKEN secret. */
   slack: z
-    .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), applied: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), old: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })
+    .object({ applications: z.string().regex(/^[CG][A-Z0-9]+$/), interviews: z.string().regex(/^[CG][A-Z0-9]+$/), applied: z.string().regex(/^[CG][A-Z0-9]+$/).optional(), old: z.string().regex(/^[CG][A-Z0-9]+$/).optional(),
+      /** Her split (2026-12-28): applications ready to send, and postings that mean relocating, each in a channel of
+       *  their own. A channel id or a channel name (found at run start); until it is found everything stays in
+       *  `applications`. */
+      ready: z.string().min(1).optional(), relocation: z.string().min(1).optional(), owner: z.string().regex(/^[UW][A-Z0-9]+$/) })
     .optional(),
   phase: z.enum(["A", "B"]).default("A"),
 });

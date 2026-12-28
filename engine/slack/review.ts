@@ -2,7 +2,8 @@
  * The #applications review flow (design 7), pure functions so they are fully tested:
  *   - one message per job: title, company, application link, why it fits, only what is new on this form
  *     (questions she must answer, answers written for this job); saved answers are just counted;
- *   - buttons: Gönder (only when ready) and Düzelt open the page in her Chrome, Atla skips;
+ *   - buttons: Gönder (only when ready) and Düzelt open the page in her Chrome, Sil (action ds_skip, was "Atla")
+ *     deletes the review and skips the job;
  *     a ✅ / ❌ reaction from her (only her user id counts) still works;
  *   - corrections and answers are thread replies: "3: new answer" (number = question number).
  */
@@ -134,7 +135,7 @@ export function corrections(replies: SlackMessage[], owner: string, rootTs: stri
 }
 
 /** Approval only counts when nothing required is still unanswered. */
-export function readyToSubmit(j: ReviewJob, fixes: Map<number, string>): boolean {
+export function readyToSubmit(j: Pick<ReviewJob, "manual" | "items">, fixes: Map<number, string>): boolean {
   if (j.manual) return false;
   return j.items.every((i) => !i.required || ((i.answer !== undefined || fixes.has(i.n)) && !i.fillFailed));
 }
@@ -162,7 +163,7 @@ export function reviewBlocks(j: ReviewJob, id: string, footer = true): unknown[]
   const go = fixUrl(j.url, id);
   if (readyToSubmit(j, new Map()) && go.includes("#ds=")) buttons.push({ type: "button", action_id: "ds_send", text: { type: "plain_text", text: "Gönder" }, style: "primary", url: `${go}&send=1`, value: id });
   buttons.push({ type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, url: fixUrl(j.url, id), value: id });
-  buttons.push({ type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Atla" }, style: "danger", value: id });
+  buttons.push({ type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Sil" }, style: "danger", value: id });
   return [...chunks.map((c) => ({ type: "section", text: { type: "mrkdwn", text: c } })), { type: "actions", block_id: "ds_actions", elements: buttons }];
 }
 
@@ -177,7 +178,7 @@ export function decidedBlocks(j: ReviewJob, status: string, stillOpen?: string):
       block_id: "ds_actions",
       elements: [
         { type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, style: "primary", url: fixUrl(j.url, stillOpen), value: stillOpen },
-        { type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Atla" }, style: "danger", value: stillOpen },
+        { type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Sil" }, style: "danger", value: stillOpen },
       ],
     });
   return out;
