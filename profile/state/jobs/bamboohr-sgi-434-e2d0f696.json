@@ -1,0 +1,38 @@
+{
+ "id": "bamboohr:sgi:434",
+ "state": "picked",
+ "job": {
+  "id": "bamboohr:sgi:434",
+  "ats": "bamboohr",
+  "board": "bamboohr/sgi",
+  "title": "Software Test Engineer",
+  "company": "Sgi",
+  "location": "Redstone Arsenal, Alabama",
+  "url": "https://sgi.bamboohr.com/careers/434",
+  "posted": "2026-11-16T00:00:00+00:00",
+  "first_seen": "2026-12-27T02:30:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Redstone Arsenal, Alabama",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Summary\nSeeking a motivated and ambitious Automated Software Test Engineer to join the Software, Simulation, Systems Engineering and Integration Directorate (S3I) Joint Technology Center – Systems Integration Lab (JSIL) Tech Center. This position will design, develop, and maintain automated test capability used to validate system and subsystem software across network, systems, software, and field / flight test events. The candidate will have experience developing automated tests in scripting and/or compiled languages and building the test environments those tests run in, including virtual machines and hypervisor-based configurations on Linux and Windows.\nJob Duties and Responsibilities\n• Work with software engineers, network engineers, and systems engineers to translate system and subsystem requirements into repeatable, automated test cases.\n• Design, develop, and maintain automated tests in scripting languages and/or compiled code to exercise system and subsystem software.\n• Build and configure test environments, including automated creation and configuration of virtual machines, to support repeatable regression testing.\n• Integrate automated tests into version control and software deployment workflows to support continuous regression coverage.\n• Support Test Readiness Reviews (TRRs) and Post Test Reviews (PTRs) before and after formal test events.\n• Troubleshoot installation and operational issues to clearly identify system bugs and communicate bugs to the appropriate development groups.\n• Track test execution, coverage, and defects using industry standard test management and workflow management software\nRequired Education\nBachelor's and a minimum or 4 years of experience, or 8+ years of experience in lieu of degree.\nRequired Skills\n• Experience as a Software Test Engineer developing and maintaining automated tests.\n• Experience with scripting languages such as Bash, Python, or PowerShell.\n• Experience writing and utilizing unit tests, integration tests, and end-to-end automated tests.\n• Experience with Ansible or similar test automation applications\n• Experience with general software and network troubleshooting.\n• Strong understanding of Operating Systems (Windows, Linux) and command line.\nDesired Skills\n• Experience with version control and modern software deployment techniques is a plus.\n• Experience with Unmanned Aircraft Systems is a plus.\n• Experience using network traffic analyzers such as Wireshark is a plus.\n• Experience with compiled languages such as Java, C++, or Rust, and a background in object-oriented programming, is a plus.\n• Experience with virtual machines and hypervisor-based environments is a plus.\n• Experience organizing test events is a plus.\n• Experience writing technical documentation is a plus.\n• Experience creating automated systems is a plus.\nEligibility Requirement\nThe candidate must have the ability to obtain and maintain a Secret Security Clearance.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T14:27:01.116Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "borderline: Work is validating aircraft/flight-test system software in a defense lab; no active clearance required, but the domain i (\"The candidate must have the ability to obtain and maintain a Secret Security Clearance.\")",
+  "at": "2026-12-28T14:27:01.116Z",
+  "v": 2,
+  "unsure": true
+ }
+}

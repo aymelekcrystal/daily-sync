@@ -1,0 +1,37 @@
+{
+ "id": "rippling:set-forth-llc:33c21d44-512d-463d-9fc6-03e0dee9a904",
+ "state": "picked",
+ "job": {
+  "id": "rippling:set-forth-llc:33c21d44-512d-463d-9fc6-03e0dee9a904",
+  "ats": "rippling",
+  "board": "rippling/set-forth-llc",
+  "title": "Quality Assurance Tester",
+  "company": "Set Forth, LLC",
+  "location": "Schaumburg, IL",
+  "url": "https://ats.rippling.com/set-forth-llc/jobs/33c21d44-512d-463d-9fc6-03e0dee9a904",
+  "posted": "2026-12-07T18:43:42+00:00",
+  "first_seen": "2026-12-27T02:30:01+00:00",
+  "salary": "$80,000 – $95,000",
+  "kind": "move",
+  "why": "Relocation: office in Schaumburg, IL",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "About the Company\nFORTH (Set Forth, LLC) has been serving consumers who are exiting debt since 2009. As a trusted leader in debt resolution technology, FORTH provides powerful tools and secure payment solutions that empower consumers while giving clients an all-in-one platform to manage operations efficiently.\nWe have over 140 employees across various states supporting 450+ B2B relationships. Every department, every role, every person drives our success. We’re more than a company. We’re a community of thinkers & builders shaping the future of debt relief technology.\nEqual Opportunity Statement\nSet Forth, LLC is an equal opportunity employer and does not discriminate on the basis of race, color, religion, sex, national origin, age, disability, veteran status, sexual orientation, gender identity, or any other protected status. We are committed to creating a diverse and inclusive workplace and provide reasonable accommodations for qualified individuals with disabilities\nAbout the Role\nThe QA Engineer builds and maintains automated coverage with Playwright and Pytest to make testing faster and more reliable, tests new stories and features hands-on, and protects releases with thorough regression coverage. You will work inside a fast-paced release cycle, partner closely with developers and product owners, and take ownership of the quality of the work assigned to you.\nResponsibilities\nDuties and Responsibilities include but are not limited to the following:\n## Automation\n• Build, maintain, and extend automated UI and end-to-end tests using Playwright (TypeScript) as well as API/backend tests using Python (Pytest)\n• Run the team's automation suites independently, triage failures, and distinguish flaky or environmental issues from genuine defects\n• Read stack traces and logs to trace failures back to code, data, or environment causes\n• Help integrate automated tests into CI/CD pipelines\n• Use AI assistants (such as Claude, Copilot, or ChatGPT) to speed up test creation, script debugging, or small testing utilities, and verify the output before relying on it\n## Manual testing\n• Review stories and acceptance criteria, ask clarifying questions early, and write, organize, and track test cases and executions in Xray\n• Manually test stories and features, including exploratory, functional, integration, and edge-case scenarios, across the database, front end, and back end\n• Log defects with clear reproduction steps, evidence, and severity, and verify fixes\n• Validate business-rule-intensive and high-volume workflow scenarios accurately and consistently\n## Regression and release\n• Execute and maintain regression test suites across multiple release cycles\n• Apply risk-based thinking to prioritize coverage in time-constrained release windows\n• Support weekly releases (including post-release validation when needed) by owning release management alongside the engineering and product teams coordinating deployments, driving release readiness discussions, and sharing testing status and risks\n## Quality and collaboration\n• Work with developers and product owners during planning and refinement to raise quality risks before code is written\n• Test APIs (REST/SOAP) manually and via automation, and manage the test data your work needs\n• Contribute to root cause analysis for defects, and flag gaps in test coverage or process when you see them\n• Document testing phases, pass/fail criteria, and standards in Xray so processes are repeatable and visible\n• Uphold Forth's Information Security Policies and Procedures, and maintain the confidentiality, integrity, and privacy of information assets you handle\n• Perform daily duties in line with Forth, LLC Information Security Policies and Procedures.\n• Ensure that information Confidentiality, Integrity and Privacy is always maintained with processing information assets.\nQualifications and Required Skills\n• 5+ years of QA/testing experience, including both manual testing and hands-on automation\n• Hands-on experience writing and maintaining automated tests with Playwright (TypeScript, JavaScript, or Python)\n• Solid manual testing skills: reading stories and acceptance criteria, writing test cases, exploratory testing, and clear defect reporting\n• Working knowledge of testing across the database, front end, and back end\n• Understanding of API testing (REST/SOAP, e.g., Postman or REST Assured) and test data management\n• Ability to run an existing automation suite end to end, read stack traces and logs, and identify whether a failure is caused by code, data, or environment\n• Experience with CI/CD tools and pipelines (e.g., Jenkins, GitHub Actions, GitLab CI) and running automated tests within them\n• Experience with defect tracking and test management tools (e.g., Jira, TestRail, Xray)\n• Experience with repository hosting platforms such as Bitbucket\n• Understanding of the SDLC and STLC, including participation in release planning, test cycles, and release validation\n• Experience executing regression test suites across multiple release cycles, and familiarity with risk-based regression prioritization\n• Experience with business-rule-intensive systems and high-volume manual workflows\n• Hands-on experience using AI coding and testing assistants (e.g., Claude, Copilot, ChatGPT) for test creation and debugging, with judgment on when output needs verification\n• Experience building at least one small internal tool or script with an AI assistant (e.g., a test data generator, flaky test detector, or log-analysis helper)\n• Clear written and verbal communication, including explaining risks and defects to non-QA teammates\n• Dependable and self-sufficient: delivers assigned work on time without close follow-up, and asks for help early when blocked\n• Curious by nature: asks \"why\" and keeps learning new tools and techniques\nWhat Will Make You Stand Out\n• Experience supporting highly regulated businesses or products (e.g., FinTech, debt resolution)\n• Familiarity with performance or load testing tools (e.g., JMeter)\n• Exposure to security testing basics, including PII and data privacy handling, input validation, and authentication testing\n• ISTQB or similar training\nPay Range and Compensation Package\n• $80,000 - $95,000\n• Full-time, benefits-eligible\n• 401K, medical, dental, vision, PTO, holidays, professional development opportunities, etc.\nIn-Office Requirements\n• This role requires two days per week in office\nReports to\n• QA Manager\nLocation\n• Schaumburg, IL",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T14:27:01.116Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Playwright, API, CI/CD and manual QA; matches her skills.",
+  "at": "2026-12-28T14:27:01.116Z",
+  "v": 2
+ }
+}

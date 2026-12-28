@@ -1,0 +1,42 @@
+{
+ "id": "successfactors:jobs.l3harris.com:1459012900",
+ "state": "skipped",
+ "job": {
+  "id": "successfactors:jobs.l3harris.com:1459012900",
+  "ats": "successfactors",
+  "board": "successfactors/jobs.l3harris.com",
+  "title": "Lead Software Test Engineer",
+  "company": "L3Harris Technologies, Inc.",
+  "location": "Rochester, NY, US, 14610",
+  "url": "https://jobs.l3harris.com/job/Rochester-Lead-Software-Test-Engineer-NY-14610/1459012900/",
+  "posted": "2026-12-27T13:30:00+00:00",
+  "first_seen": "2026-12-27T13:30:00+00:00",
+  "salary": "$117,000 – $218,000",
+  "kind": "move",
+  "why": "Relocation: office in Rochester, NY, US, 14610",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Title : Lead, Software Engineering / Lead Software Test Engineer\nJob Code: 49114\nJob Location: Rochester, NY\nJob Schedule: 9/80 - Employees work 9 out of every 14 days – totaling 80 hours worked – and have every other Friday off\nJob Description:\nL3Harris needs a software test engineer to lead application testing and manage integration and test labs. The engineer will lead targeted application test efforts, focusing on validating usability and system interactions. The engineer will coordinate with software teams within Rochester and at remote sites, ensuring adequate equipment is available for software development and integration. The engineer will also procure equipment, be accountable to auditors, and initiate maintenance as needed. Finally, the engineer will manage software labs used for development, integration, and test activities.\nEssential Functions:\n• Organize and direct daily tester assignments and priorities, monitor completed and remaining testing against program milestones, and take ownership of test execution and schedule performance.\n• Identify schedule deviations early and drive recovery actions to maintain required test coverage and quality.\n• Author test cases based on allocated software and adjacent system requirements.\n• Maintain test cases, requirement traceability, execution status, and results daily using DOORS, spreadsheets, or equivalent tools.\n• Proactively resolve execution risks, and escalate risks with clear impacts and recommended actions.\n• Work with software teams in Rochester and at remote sites to oversee lab activities and allocations by customer and project, ensuring equipment readiness and availability for in-person and remote integration.\n• Manage lab space usage in accordance with software development, integration, and test needs.\n• Anticipate resource needs, procuring hardware and cables through standard L3Harris processes.\n• Procure equipment and maintain it throughout its lifecycle, including inventory management and accountability, and maintenance.\n• Define and implement a strategy to expand test capabilities, including automation, simulation, and coverage.\nQualifications:\n• Bachelor's Degree with a minimum of 9 years prior relevant experience. Graduate Degree with a minimum of 7 years prior relevant experience. In lieu of a degree, minimum of 13 years of prior relevant experience.\n• Minimum of 6 years of experience in software development and software testing.\nPreferred Additional Skills:\n• Designing and executing requirements-based functional, integration, and regression tests using techniques such as boundary-value analysis, equivalence partitioning, and positive/negative test scenarios.\n• Maintaining requirements-to-test traceability matrices, documenting reproducible defects, and tracking test execution and coverage using IBM DOORS, Microsoft Excel, or equivalent tools.\n• Managing development or integration lab configurations, including hardware/software baselines, equipment inventories, firmware/software versions, and equipment checkout or allocation records.\n• Python with pytest or equivalent scripting and test frameworks to automate application tests, setup/teardown, and results collection.\n• Integrating automated tests into DevOps pipelines and maintaining test scripts in configuration management.\n• Using mocks, stubs, simulators, or hardware-in-the-loop setups to validate system interactions and expand coverage when physical equipment is unavailable.\n• Analyzing application logs, collecting network traffic with Wireshark, and reproducing defects through controlled test configurations.\n• Configuring remote lab access through SSH, Remote Desktop, or remote-console tools and maintaining asset/configuration records.\n• 10+ years of experience in software development and test.\nIn compliance with pay transparency requirements, the salary range for this role in New York is $117,000 - $218,000. This is not a guarantee of compensation or salary, as final offer amount may vary based on factors including but not limited to experience and geographic location. L3Harris also offers a variety of benefits, including health and disability insurance, 401(k) match, flexible spending accounts, EAP, education assistance, parental leave, paid time off, and company-paid holidays. The specific programs and options available to an employee may vary depending on date of hire, schedule type, and the applicability of collective bargaining agreements.\n#LI-IP1",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-28T14:27:01.116Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T14:27:01.116Z",
+   "note": "does not fit your background: Mainly lab and equipment management, not hands-on software test automation. (\"manage integ"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Mainly lab and equipment management, not hands-on software test automation. (\"manage integration and test labs\")",
+  "at": "2026-12-28T14:27:01.116Z",
+  "v": 2
+ }
+}
