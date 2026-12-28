@@ -1,6 +1,6 @@
 {
  "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T14:28:33.404Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T14:29:26.655Z"
   }
  ],
  "fit": {
@@ -84,5 +88,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798468166.591499"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:investortools:119",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "bamboohr:investortools:119",
   "ats": "bamboohr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T14:28:33.404Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T14:29:17.729Z"
   }
  ],
  "fit": {
@@ -205,5 +209,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798468157.667129"
  }
 }

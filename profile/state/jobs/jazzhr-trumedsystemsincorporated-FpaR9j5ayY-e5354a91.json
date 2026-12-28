@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:trumedsystemsincorporated:FpaR9j5ayY",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:trumedsystemsincorporated:FpaR9j5ayY",
   "ats": "jazzhr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T14:28:33.404Z",
    "note": "9 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T14:29:23.726Z"
   }
  ],
  "fit": {
@@ -211,5 +215,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798468163.669289"
  }
 }

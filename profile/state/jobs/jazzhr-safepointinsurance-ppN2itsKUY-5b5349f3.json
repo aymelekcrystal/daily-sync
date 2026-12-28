@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:safepointinsurance:ppN2itsKUY",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "jazzhr:safepointinsurance:ppN2itsKUY",
   "ats": "jazzhr",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T14:28:33.404Z",
    "note": "16 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T14:29:22.472Z"
   }
  ],
  "fit": {
@@ -339,5 +343,9 @@
     "need": "not sure what it asks (words the rule was not written for: compliance, federal, law, persons)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798468162.411489"
  }
 }
