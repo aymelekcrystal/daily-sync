@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1452203400",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1452203400",
   "ats": "successfactors",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T02:23:58.741Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T02:25:17.128Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798424717.068229"
  }
 }

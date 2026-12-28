@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.jjkeller.com:1432395000",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "successfactors:jobs.jjkeller.com:1432395000",
   "ats": "successfactors",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T02:23:58.741Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T02:25:16.595Z"
   }
  ],
  "fit": {
@@ -88,5 +92,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798424716.533179"
  }
 }

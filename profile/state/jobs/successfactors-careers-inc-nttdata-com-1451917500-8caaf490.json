@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1451917500",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1451917500",
   "ats": "successfactors",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-28T02:23:58.741Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-28T02:25:15.027Z"
   }
  ],
  "fit": {
@@ -84,5 +88,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798424714.975429"
  }
 }
