@@ -1130,8 +1130,7 @@
       const h = flat(e.value), w = flat(v);
       if (foreignPhone(f, e, v) && !touched(f)) { setNative(e, "+1" + String(v).replace(/\D/g, "").slice(-10)); await sleep(150); return !foreignPhone(f, e, v); }
       // a site that read her resume writes the name she goes by into the box for the legal name: that is not her legal name
-      const by = flat((((state.data.ctx || {}).profile || {}).person || {}).firstName || "");
-      if (/\blegal\b/i.test(f.label) && /\bname\b/i.test(f.label) && by && h !== w && h.startsWith(by) && !w.startsWith(by) && !touched(f)) { setNative(e, String(v)); return true; }
+      if (nickname(f, e, v)) { setNative(e, String(v)); return true; }
       const piece = !!w && h !== w && h.length < w.length && w.includes(h) && !(h.length >= 20 && w.startsWith(h));
       if (!piece || touched(f) || key(f.label) in state.filled) {
         if (h !== w && !(state.put && state.put[f.key])) (state.kept = state.kept || {})[f.key] = 1;
@@ -1502,20 +1501,42 @@
   // "label [answer known]" marks a box whose answer exists but would not go in: a fault of this code, not a question for her
   const leftList = (empty) => empty.slice(0, 8).map((f) => f.label.slice(0, 40) + (known(f) ? " [answer known]" : "")).join("; ");
 
+  // a box for the legal name that holds the name she goes by, written there by the site and not by her
+  function nickname(f, e, v) {
+    if (!e || !/\blegal\b/i.test(f.label) || !/\bname\b/i.test(f.label) || touched(f)) return false;
+    const flat = (t) => norm(String(t)).replace(/[^a-z0-9]+/g, "");
+    const by = flat((((state.data.ctx || {}).profile || {}).person || {}).firstName || "");
+    const h = flat(e.value || ""), w = flat(v || "");
+    return !!by && !!w && h !== w && h.startsWith(by) && !w.startsWith(by);
+  }
+
   // A page that finishes loading after the fill (React pages: job-boards.greenhouse.io 2026-12-24) puts every box back
   // to empty and removes this panel: she then sees an unfilled page with nothing to press. Look again twice and fill
   // once more when a box that was filled is empty again or the panel is gone.
+  // A site that reads the uploaded resume does it later still (Cisco 2026-12-28): it writes the name from the resume
+  // into the legal-name box and empties lists. Only those boxes are filled again, without a second upload.
   function guard() {
     if (state.guarding) return;
     state.guarding = true;
-    let runs = 0;
-    const look = async () => {
+    let runs = 0, repairs = 0;
+    const look = async (late) => {
+      if (state.filling || state.beforeText || !state.data) return;
       const gone = window.top === window && state.panel && !state.panel.host.isConnected;
       if (gone) state.panel = null;
-      const wiped = self.__dsRead().some((f) => state.filled[key(f.label)] && f.type !== "file" && isEmpty(f) && !touched(f));
-      if ((gone || wiped) && runs < 2) { runs++; await fill(); }
+      const fields = self.__dsRead().filter((f) => f.type !== "file" && !touched(f));
+      const wiped = fields.filter((f) => state.filled[key(f.label)] && isEmpty(f));
+      if (!late && (gone || wiped.length) && runs < 2) { runs++; await fill(); return; }
+      const nick = fields.filter((f) => /\blegal\b/i.test(f.label) && nickname(f, el(f.key), answerFor(f)));
+      if (!(wiped.length || nick.length) || repairs >= 4 || !state.job || wentBack()) return;
+      repairs++;
+      const put = new Set();
+      for (const f of [...wiped, ...nick]) try { if (await fillOne(f)) { put.add(f.label); noteFilled(f); } } catch { /* skip field */ }
+      await sleep(500);
+      state.fields = self.__dsRead();
+      await refillLists(state.fields, put);
+      showLeft(self.__dsRead());
     };
-    for (const ms of [3000, 8000, 15000]) setTimeout(() => { look().catch(() => { /* next look */ }); }, ms);
+    for (const ms of [3000, 8000, 15000, 25000, 40000, 60000]) setTimeout(() => { look(ms > 15000).catch(() => { /* next look */ }); }, ms);
   }
 
   // Written questions the system has no answer for (it could not see them in the morning): ask for drafts now.
