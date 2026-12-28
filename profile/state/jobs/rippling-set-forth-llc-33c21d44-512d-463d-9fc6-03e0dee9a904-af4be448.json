@@ -1,6 +1,6 @@
 {
  "id": "rippling:set-forth-llc:33c21d44-512d-463d-9fc6-03e0dee9a904",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:set-forth-llc:33c21d44-512d-463d-9fc6-03e0dee9a904",
   "ats": "rippling",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:09.321Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Repository hosting platforms such as Bitbucket"
    ]
   }
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/set-forth-llc/jobs/33c21d44-512d-463d-9fc6-03e0dee9a904",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

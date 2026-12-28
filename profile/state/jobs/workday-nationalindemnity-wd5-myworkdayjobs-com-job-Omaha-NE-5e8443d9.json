@@ -1,6 +1,6 @@
 {
  "id": "workday:nationalindemnity.wd5.myworkdayjobs.com/job/Omaha-NE/Software-Quality-Assurance-Analyst-II_R14800",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:nationalindemnity.wd5.myworkdayjobs.com/job/Omaha-NE/Software-Quality-Assurance-Analyst-II_R14800",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:28.107Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Application performance monitoring and observability tools"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://nationalindemnity.wd5.myworkdayjobs.com/nico/job/Omaha-NE/Software-Quality-Assurance-Analyst-II_R14800-4",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

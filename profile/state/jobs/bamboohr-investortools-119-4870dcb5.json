@@ -1,6 +1,6 @@
 {
  "id": "bamboohr:investortools:119",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "bamboohr:investortools:119",
   "ats": "bamboohr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:03.120Z",
    "note": "fixed resume, 1 model call, covers 89%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "6 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,133 @@
     "Monitor adherence to quality standards"
    ]
   }
+ },
+ "form": {
+  "ats": "bamboohr",
+  "url": "https://investortools.bamboohr.com/careers/119",
+  "fieldsHash": "0c8e801a74f9ca80",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Date Available",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "Desired Pay",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "College/University",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Please share what sparked your interest in this opportunity.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f9",
+    "label": "Briefly describe a specific skill or experience that most directly aligns with this role.",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f10",
+    "label": "file-input",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f11",
+    "label": "Link to This Job",
+    "type": "text",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Desired Pay",
+    "required": false,
+    "answer": "$78,000",
+    "standard": true
+   }
+  ]
  }
 }

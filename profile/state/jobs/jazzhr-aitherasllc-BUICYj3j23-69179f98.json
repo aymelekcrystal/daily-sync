@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:aitherasllc:BUICYj3j23",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:aitherasllc:BUICYj3j23",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:04.505Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "16 questions"
   }
  ],
  "fit": {
@@ -74,5 +79,283 @@
     "Support user acceptance testing, deployment verification and production validation"
    ]
   }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://aitherasllc.applytojob.com/apply/BUICYj3j23/System-Quality-Assurance-Tester",
+  "fieldsHash": "9ae1bf25bf7783e6",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "State/Province",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Postal",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Are you a US Citizen?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "Do you have at least two years of professional software Quality Assurance (QA) or system testing experience?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "Do you have hands-on experience with the Software Development Life Cycle (SDLC), DevOps, User Acceptance Testing (UAT), and application integration testing?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Are you willing and able to work a hybrid schedule at 1 Centre Street, New York, NY 10007, and attend an in-person interview with a practical testing assessment?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Gender",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Female",
+     "Male"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "Race/Ethnicity",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Decline to answer",
+     "Hispanic or Latino",
+     "White, not Hispanic or Latino",
+     "Black or African-American, not Hispanic or Latino",
+     "Asian, not Hispanic or Latino",
+     "Native Hawaiian or Other Pacific Islander, not Hispanic or Latino",
+     "American Indian or Alaskan Native, not Hispanic or Latino",
+     "Two or More Races, not Hispanic or Latino",
+     "MENA (Middle Eastern and North African)"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f16",
+    "label": "Date",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f17",
+    "label": "Please check one of the boxes below",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "YES, I HAVE A DISABILITY, OR HAVE HAD ONE IN THE PAST",
+     "NO, I DO NOT HAVE A DISABILITY AND HAVE NOT HAD ONE IN THE PAST",
+     "I DO NOT WANT TO ANSWER"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "State/Province",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Postal",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Are you a US Citizen?",
+    "required": true,
+    "answer": "Yes",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "Do you have at least two years of professional software Quality Assurance (QA) or system testing experience?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "Do you have hands-on experience with the Software Development Life Cycle (SDLC), DevOps, User Acceptance Testing (UAT), and application integration testing?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Are you willing and able to work a hybrid schedule at 1 Centre Street, New York, NY 10007, and attend an in-person interview with a practical testing assessment?",
+    "required": true,
+    "need": "not sure what it asks (the place \"new york\")"
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "answer": "Female",
+    "standard": true
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "Race/Ethnicity",
+    "required": false,
+    "answer": "White, not Hispanic or Latino",
+    "standard": true
+   },
+   {
+    "n": 16,
+    "type": "text",
+    "label": "Name",
+    "required": false,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   }
+  ]
  }
 }

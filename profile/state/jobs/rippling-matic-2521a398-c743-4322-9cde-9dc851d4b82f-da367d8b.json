@@ -1,6 +1,6 @@
 {
  "id": "rippling:matic:2521a398-c743-4322-9cde-9dc851d4b82f",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "rippling:matic:2521a398-c743-4322-9cde-9dc851d4b82f",
   "ats": "rippling",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:27:58.142Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "TestRail and Linear"
    ]
   }
+ },
+ "form": {
+  "ats": "rippling",
+  "url": "https://ats.rippling.com/matic/jobs/2521a398-c743-4322-9cde-9dc851d4b82f",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

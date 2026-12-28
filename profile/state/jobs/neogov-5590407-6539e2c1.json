@@ -1,6 +1,6 @@
 {
  "id": "neogov:5590407",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "neogov:5590407",
   "ats": "neogov",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:19.729Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Mentor QA team members and developers on testing practices and defect triage"
    ]
   }
+ },
+ "form": {
+  "ats": "neogov",
+  "url": "https://www.governmentjobs.com/app/signin?returnUrl=%2Fcareers%2Fsanjoseca%2Fjobs%2F5590407%2Fsenior-quality-assurance-qa-engineer-enterprise-supervising-technology-analyst%2Fapply",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

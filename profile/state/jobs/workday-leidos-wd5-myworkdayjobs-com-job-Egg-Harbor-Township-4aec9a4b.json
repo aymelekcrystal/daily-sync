@@ -1,6 +1,6 @@
 {
  "id": "workday:leidos.wd5.myworkdayjobs.com/job/Egg-Harbor-Township-NJ/Test-Engineer_R-00199554",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:leidos.wd5.myworkdayjobs.com/job/Egg-Harbor-Township-NJ/Test-Engineer_R-00199554",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:30.412Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Mentor junior test engineers on automation practices"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://leidos.wd5.myworkdayjobs.com/external/job/Egg-Harbor-Township-NJ/Test-Engineer_R-00199554",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

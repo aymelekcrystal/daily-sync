@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:safepointinsurance:ppN2itsKUY",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jazzhr:safepointinsurance:ppN2itsKUY",
   "ats": "jazzhr",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:04.115Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "16 questions"
   }
  ],
  "fit": {
@@ -70,5 +75,269 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "jazzhr",
+  "url": "https://safepointinsurance.applytojob.com/apply/ppN2itsKUY/QA-Analyst",
+  "fieldsHash": "99e2d092859bbc6b",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Address",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "City",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f6",
+    "label": "State/Province",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Postal",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f8",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Please select your level of education.",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Bachelor's degree in Computer Science, Information Systems, or Engineering",
+     "Bachelor's degree - other",
+     "Post-graduate degree",
+     "None"
+    ]
+   },
+   {
+    "key": "f10",
+    "label": "How many years of experience do you have working in software quality assurance?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "None",
+     "1 - 3 years",
+     "More than 3 years"
+    ]
+   },
+   {
+    "key": "f11",
+    "label": "How many years of experience do you have performing functional, regression, integration, and user acceptance testing?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "None",
+     "1 - 3 years",
+     "More than 3 years"
+    ]
+   },
+   {
+    "key": "f12",
+    "label": "Do you have experience working with Property and Casualty insurance policies?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "No",
+     "1 - 3 years",
+     "More than 3 years"
+    ]
+   },
+   {
+    "key": "f13",
+    "label": "Have you ever used Duck Creek, Unisoft, or Solstice?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f14",
+    "label": "This position is based in our office in Temple Terrace, 33637. Can you reliably commute to this location?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No, I am seeking remote work only"
+    ]
+   },
+   {
+    "key": "f15",
+    "label": "In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification form upon hire. Will you now or in the future require sponsorship for employment visa status (e.g. H-1B status)?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "I consent to receive SMS/text messages regarding my job application with Safepoint MGA, LLC. These messages may include updates on my application status, interview invitations, reminders, and other information directly related to this job application. Message frequency will vary. Message and data rates may apply. Reply HELP for help or STOP to cancel.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Address",
+    "required": false,
+    "answer": "Old Coach Road",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "City",
+    "required": false,
+    "answer": "Raleigh",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "text",
+    "label": "State/Province",
+    "required": false,
+    "answer": "NC",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "text",
+    "label": "Postal",
+    "required": false,
+    "answer": "27616",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 10,
+    "type": "select",
+    "label": "Please select your level of education.",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 11,
+    "type": "select",
+    "label": "How many years of experience do you have working in software quality assurance?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 12,
+    "type": "select",
+    "label": "How many years of experience do you have performing functional, regression, integration, and user acceptance testing?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "select",
+    "label": "Do you have experience working with Property and Casualty insurance policies?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "select",
+    "label": "Have you ever used Duck Creek, Unisoft, or Solstice?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 15,
+    "type": "select",
+    "label": "This position is based in our office in Temple Terrace, 33637. Can you reliably commute to this location?",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 16,
+    "type": "select",
+    "label": "In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification form upon hire. Will you now or in the future require sponsorship for employment visa status (e.g. H-1B status)?",
+    "required": true,
+    "need": "not sure what it asks (words the rule was not written for: compliance, federal, law, persons)"
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T14:28:04.801Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T14:28:33.404Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "Migrating legacy Selenium automation to Playwright"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://fiserv.wd5.myworkdayjobs.com/ext/job/Alpharetta-Georgia/Senior-SDET---QA-Automation-Engineer_R-10407616",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
