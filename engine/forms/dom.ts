@@ -203,6 +203,12 @@ export function readInPage(): PageField[] {
     const i = el as HTMLInputElement;
     const others = fs ? Array.from(fs.querySelectorAll<HTMLInputElement>("input:not([type=hidden]),select,textarea")).filter((x) => x.type !== i.type || (i.type === "radio" && x.name !== i.name)) : [];
     if (lg && txt(lg) && others.length > 1) {
+      // (a group inside the section that names this one question says it best: Cisco)
+      const gr = el.closest('[role="radiogroup"],[role="group"]');
+      if (gr && fs!.contains(gr) && gr !== fs && !others.some((x) => gr.contains(x))) {
+        const t = byIds(gr.getAttribute("aria-labelledby")) || clean(gr.getAttribute("aria-label"));
+        if (t) return t;
+      }
       const own = nearbyLabel(el);
       if (own) return own;
     }
