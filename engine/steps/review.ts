@@ -41,6 +41,9 @@ export function reviewJob(rec: JobRecord): ReviewJob {
     coverage: rec.tailor?.coverage,
     items: rec.form?.items ?? [],
     manual: rec.form?.manual,
+    location: rec.job.location || undefined,
+    salary: rec.job.salary || undefined,
+    posted: rec.job.posted || undefined,
   };
 }
 

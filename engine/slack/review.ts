@@ -44,6 +44,11 @@ export interface ReviewJob {
   coverage?: { pct: number; missing: string[] };
   items: ReviewItem[];
   manual?: string;
+  /** Shown on the line under the title (2026-12-28 look); optional. */
+  location?: string;
+  salary?: string;
+  /** Posting date (YYYY-MM-DD...). */
+  posted?: string;
 }
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -146,31 +151,88 @@ export function fixUrl(url: string, id: string): string {
   return `${url}#ds=${encodeURIComponent(id)}`;
 }
 
-/** The review message as Slack blocks: the text in sections (3000-character limit each) and the buttons. */
-export function reviewBlocks(j: ReviewJob, id: string, footer = true): unknown[] {
-  const text = reviewText(j, footer);
-  const chunks: string[] = [];
+const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+/** "25 Ara" from a posting date; nothing for a date it cannot read. */
+function postedOn(d?: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d ?? "");
+  return m ? `İlan: ${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : "";
+}
+
+/** Ten-step bar for the resume match. */
+const bar = (pct: number) => "█".repeat(Math.round(Math.max(0, Math.min(100, pct)) / 10)).padEnd(10, "░");
+
+/** Section blocks for a long text: Slack takes at most 3000 characters in one. */
+function sections(text: string): unknown[] {
+  const out: string[] = [];
   let cur = "";
   for (const line of text.split("\n")) {
     if ((cur + "\n" + line).length > 2900) {
-      chunks.push(cur);
+      out.push(cur);
       cur = line;
     } else cur = cur ? cur + "\n" + line : line;
   }
-  if (cur) chunks.push(cur);
+  if (cur) out.push(cur);
+  return out.map((c) => ({ type: "section", text: { type: "mrkdwn", text: c } }));
+}
+
+/**
+ * The review message as Slack blocks (look she picked 2026-12-28, few emoji): the title as a header, one grey line
+ * with company, place, pay, posting date and the link, the status in one bold line, resume match and form counts
+ * side by side, only the questions that are new on this form, the buttons, and a short grey help line.
+ */
+export function reviewBlocks(j: ReviewJob, id: string, footer = true): unknown[] {
+  const meta = [`*${esc(j.company)}*`, j.location && esc(j.location), j.salary && esc(j.salary), postedOn(j.posted), `<${j.url}|Başvuru sayfası>`].filter(Boolean).join("   |   ");
+  const open = j.items.filter((i) => i.answer === undefined && i.required);
+  const ff = j.items.filter((i) => i.fillFailed);
+  const fresh = j.items.filter((i) => i.answer === undefined || i.drafted || i.fillFailed);
+  const known = j.items.length - fresh.length;
+  const ready = readyToSubmit(j, new Map());
+  const status = j.manual
+    ? `*Kendin doldurman gerekiyor:* ${esc(j.manual)}`
+    : open.length
+      ? `*${open.length} soru cevabını bekliyor*${ff.length ? `  ·  ${ff.length} kutu sayfada dolmadı` : ""}`
+      : ff.length
+        ? `*${ff.length} kutu sayfada dolmadı:* Düzelt ile tamamla`
+        : `*Gönderilmeye hazır*  ·  ${j.items.length} cevabın hepsi dolu`;
+  const blocks: unknown[] = [
+    { type: "header", text: { type: "plain_text", text: j.title.slice(0, 150) || "Başvuru", emoji: false } },
+    { type: "context", elements: [{ type: "mrkdwn", text: meta }] },
+    { type: "section", text: { type: "mrkdwn", text: status } },
+  ];
+  const fields: { type: "mrkdwn"; text: string }[] = [];
+  if (j.coverage) fields.push({ type: "mrkdwn", text: `*Resume uyumu*\n${bar(j.coverage.pct)}  ${j.coverage.pct}%${j.coverage.missing.length ? `\n_Eksik: ${esc(j.coverage.missing.slice(0, 4).join(", "))}_` : ""}` });
+  if (!j.manual && j.items.length) fields.push({ type: "mrkdwn", text: `*Form*\n${known} hazır cevap${fresh.length ? `  ·  ${fresh.length} bu forma özel` : ""}` });
+  if (fields.length) blocks.push({ type: "section", fields });
+  if (!j.manual && fresh.length) {
+    const lines: string[] = [];
+    for (const i of fresh) {
+      const label = `\`${i.n}\`  ${esc(i.label)}${i.required ? " *" : ""}`;
+      if (i.answer === undefined) lines.push(`${label}${i.need && i.need !== "new question" ? `  _(${esc(i.need)})_` : ""}`);
+      else if (i.fillFailed && !i.drafted) lines.push(`${label}  _sayfada dolmadı; cevap:_ ${esc(i.answer)}`);
+      else { const a = i.answer.replace(/\n+/g, " "); lines.push(label, `>${esc(a.length > 600 ? a.slice(0, 600).replace(/\s+\S*$/, "") + " …" : a)}`); } // the whole text is on the page (Düzelt)
+    }
+    blocks.push(...sections(lines.join("\n")));
+  }
+  if (!footer) return blocks;
   const buttons: unknown[] = [];
   // Gönder opens the page in her Chrome with &send=1: the extension fills it and presses Submit (only when ready)
   const go = fixUrl(j.url, id);
-  if (readyToSubmit(j, new Map()) && go.includes("#ds=")) buttons.push({ type: "button", action_id: "ds_send", text: { type: "plain_text", text: "Gönder" }, style: "primary", url: `${go}&send=1`, value: id });
-  buttons.push({ type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, url: fixUrl(j.url, id), value: id });
+  if (ready && go.includes("#ds=")) buttons.push({ type: "button", action_id: "ds_send", text: { type: "plain_text", text: "Gönder" }, style: "primary", url: `${go}&send=1`, value: id });
+  buttons.push({ type: "button", action_id: "ds_fix", text: { type: "plain_text", text: "Düzelt" }, ...(ready ? {} : { style: "primary" }), url: fixUrl(j.url, id), value: id });
   buttons.push({ type: "button", action_id: "ds_skip", text: { type: "plain_text", text: "Sil" }, style: "danger", value: id });
-  return [...chunks.map((c) => ({ type: "section", text: { type: "mrkdwn", text: c } })), { type: "actions", block_id: "ds_actions", elements: buttons }];
+  blocks.push({ type: "actions", block_id: "ds_actions", elements: buttons });
+  const help = j.manual
+    ? "Düzelt başvuruyu Chrome'da açar; eklenti doldurur. Resume thread'de."
+    : `${ready ? "Gönder Chrome'da açıp gönderir  ·  " : ""}Düzelt formu Chrome'da dolu açar  ·  Cevap değiştirmek için yanıtla: \`${(open[0] ?? fresh[0])?.n ?? 3}: yeni cevap\`  ·  Resume, cover letter ve form görüntüsü thread'de`;
+  blocks.push({ type: "context", elements: [{ type: "mrkdwn", text: help }] });
+  return blocks;
 }
 
 /** After a decision: the same text, the buttons replaced by what happened.
  *  With `stillOpen` (not sent, she has to finish it) Düzelt and Atla stay under it. */
 export function decidedBlocks(j: ReviewJob, status: string, stillOpen?: string): unknown[] {
-  const b = reviewBlocks(j, stillOpen ?? "x", false).filter((x) => (x as { type: string }).type !== "actions");
+  const b = reviewBlocks(j, stillOpen ?? "x", false);
   const out: unknown[] = [...b, { type: "section", text: { type: "mrkdwn", text: status } }];
   if (stillOpen)
     out.push({
