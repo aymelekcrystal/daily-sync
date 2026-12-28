@@ -1,6 +1,6 @@
 {
  "id": "jazzhr:prdKwb8GQw",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "jazzhr:prdKwb8GQw",
   "ats": "jazzhr",
@@ -53,6 +53,11 @@
    "state": "posted",
    "at": "2026-12-27T02:29:02.701Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T14:23:11.204Z",
+   "note": "Closed: a consulting / staffing company, not the employer itself."
   }
  ],
  "fit": {
@@ -105,7 +110,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1798061255.347799"
+  "ts": "1798061255.347799",
+  "removed": true
  },
  "checkedAt": "2026-12-28T02:25:22.695Z"
 }

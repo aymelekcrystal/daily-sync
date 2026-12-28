@@ -1,6 +1,6 @@
 {
  "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:appliedis.wd5.myworkdayjobs.com/job/USA-Remote/Technical-QA-and-Automation-Lead_JR2026001421",
   "ats": "workday",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-27T14:25:41.011Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T14:23:11.204Z",
+   "note": "Closed: a consulting / staffing company, not the employer itself."
   }
  ],
  "fit": {
@@ -107,6 +112,7 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1798148142.114529"
+  "ts": "1798148142.114529",
+  "removed": true
  }
 }

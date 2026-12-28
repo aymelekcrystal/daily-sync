@@ -1,6 +1,6 @@
 {
  "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "workday:accenture.wd103.myworkdayjobs.com/job/MO---St-Louis/Test-Automation-Engineer-6609947_14934586",
   "ats": "workday",
@@ -80,6 +80,11 @@
    "state": "posted",
    "at": "2026-12-27T14:25:29.544Z",
    "note": "resume rebuilt from her fixed resume, covers 92%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T14:23:11.204Z",
+   "note": "Closed: a consulting / staffing company, not the employer itself."
   }
  ],
  "fit": {
@@ -133,7 +138,8 @@
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1797344832.773179"
+  "ts": "1797344832.773179",
+  "removed": true
  },
  "checkedAt": "2026-12-27T02:31:26.107Z"
 }

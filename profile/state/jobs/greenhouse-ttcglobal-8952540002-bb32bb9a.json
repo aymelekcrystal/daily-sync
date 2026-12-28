@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:ttcglobal:8952540002",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:ttcglobal:8952540002",
   "ats": "greenhouse",
@@ -50,6 +50,11 @@
    "state": "posted",
    "at": "2026-12-27T02:28:18.531Z",
    "note": "resume rebuilt from her fixed resume, covers 89%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-28T14:23:11.204Z",
+   "note": "Closed: a consulting / staffing company, not the employer itself."
   }
  ],
  "fit": {
@@ -835,7 +840,8 @@
  },
  "slack": {
   "channel": "C0D0BPHQ1V1",
-  "ts": "1798427366.389299"
+  "ts": "1798427366.389299",
+  "removed": true
  },
  "checkedAt": "2026-12-28T02:25:22.695Z"
 }
