@@ -23,7 +23,8 @@ import type { Llm } from "./llm/llm.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { closedChecker, draftRequestsStep, prepareStep, redraftStep, refreshItems, refreshWaiting } from "./steps/prepare.js";
-import { actionStep, closeReview, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, repostStep, refreshMessage } from "./steps/review.js";
+import { actionStep, closeReview, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, regroupStep, repostStep, refreshMessage } from "./steps/review.js";
+import { resolveChannels } from "./slack/route.js";
 import { checkStep } from "./steps/check.js";
 import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
 import { processInbox, writeQueue } from "./steps/queue.js";
@@ -88,6 +89,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await safe("inbox", () => processInbox(cfg, store, slack)); // what she sent herself from the browser
       await safe("poll", () => pollStep(cfg, store, slack));
       await safe("expire", () => expireStep(cfg, store, slack));
+      await safe("regroup", () => regroupStep(cfg, store, slack)); // ready / relocation / the rest, each in its channel
       await safe("move old", () => moveOldStep(cfg, store, slack));
       await safe("one per company", () => onePerCompanyStep(cfg, store, slack));
       await safe("fit review", () => fitReviewStep(cfg, store, slack, claude(cfg))); // waiting reviews never judged for fit (once each)
@@ -207,6 +209,9 @@ async function main(): Promise<void> {
   const cfg = loadConfig();
   const store = new JobStore(join(cfg.profileDir, "state"));
   const slack = () => new Slack();
+  // channel names in profile.yaml (ready, relocation) become ids once, before anything is posted or moved
+  if (cfg.profile.slack && process.env.SLACK_BOT_TOKEN && ["run", "repost", "recheck", "retailor", "post", "quick", "regroup"].includes(step))
+    await resolveChannels(cfg, slack());
   switch (step) {
     case "run":
       await scheduledRun(cfg, store);
@@ -251,6 +256,13 @@ async function main(): Promise<void> {
       writeQueue(cfg, store);
       logUsage(cfg);
       await statePersist(cfg, store)("retailor");
+      break;
+    }
+    case "regroup": {
+      // hand-started: sort every waiting review into its channel now (ready / relocation / the rest)
+      const sl = slack();
+      await regroupStep(cfg, store, sl, 400);
+      await statePersist(cfg, store)("regroup");
       break;
     }
     case "check":

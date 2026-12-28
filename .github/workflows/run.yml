@@ -13,11 +13,11 @@ on:
         required: false
         default: ""
       step:
-        description: "run = full run · check = setup check · recheck = re-read unfinished reviews, close closed postings · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail · mailclean = delete wrong #interviews posts · retailor = rebuild waiting resumes from her fixed resume"
+        description: "run = full run · check = setup check · recheck = re-read unfinished reviews, close closed postings · repost = redo waiting reviews · poll = read Slack · redraft = fill/draft empty questions · mailcheck = list mail since Dec 1 · mailback = post missed interview mail · mailclean = delete wrong #interviews posts · retailor = rebuild waiting resumes from her fixed resume · regroup = move waiting reviews to their channel (ready / relocation)"
         required: false
         default: "run"
         type: choice
-        options: [run, check, recheck, repost, poll, redraft, mailcheck, mailback, mailclean, retailor]
+        options: [run, check, recheck, repost, poll, redraft, mailcheck, mailback, mailclean, retailor, regroup]
 permissions:
   contents: write
   actions: read # the minutes guard reads this month's runs
