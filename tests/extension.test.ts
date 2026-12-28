@@ -529,4 +529,30 @@ run("chrome extension (page side)", { concurrent: true }, () => {
     expect(await page.inputValue("#s2")).toBe("North Carolina");
     await page.close();
   }, 90000);
+
+  it("a site that reads the resume late: the legal name and an emptied list are put right, her own typing stays (Cisco 2026-12-28)", async () => {
+    const queue = { resumeStem: "Ada_Test", bank: {}, jobs: [{ id: "phenom:1", company: "Acme", title: "QA", url: "https://example.com/p", resume: "profile/state/pdf/x/Ada_Test_Resume.pdf", items: [{ n: 1, label: "Email", answer: "a@example.com" }] }],
+      ctx: { profile: { person: { firstName: "Ada", legalFirstName: "Grace", lastName: "Test", state: "NC", city: "Raleigh", country: "United States" } }, answers: { learned: {}, facts: {} } } };
+    const open = async () => {
+      const page = await browser.newPage();
+      await page.addInitScript(stub(queue));
+      await page.goto(page0.replace("form-basic", "form-resume-read") + "#ds=" + encodeURIComponent("phenom:1"));
+      await page.addScriptTag({ content: ext("read.js") });
+      await page.addScriptTag({ content: ext("content.js") });
+      await page.waitForFunction(() => (document.getElementById("fn") as HTMLInputElement).value === "Grace", undefined, { timeout: 15000 });
+      return page;
+    };
+    const [page, hers] = await Promise.all([open(), open()]);
+    await hers.fill("#fn", "");
+    await hers.click("#fn");
+    await hers.keyboard.type("Hope");
+    const read = (p: typeof page) => p.waitForFunction(() => (window as unknown as { __read?: boolean }).__read === true, undefined, { timeout: 30000 });
+    await Promise.all([read(page), read(hers)]);
+    await hers.fill("#fn", "Ada");
+    await page.waitForTimeout(12000);
+    expect(await page.evaluate(() => ({ fn: (document.getElementById("fn") as HTMLInputElement).value, st: (document.getElementById("st") as HTMLSelectElement).value, w: [(window as unknown as { __uploads: number }).__uploads, (window as unknown as { __clicks?: number }).__clicks ?? 0], left: document.documentElement.getAttribute("data-ds-left") })))
+      .toEqual({ fn: "Grace", st: "North Carolina", w: [1, 0], left: "[]" });
+    expect(await hers.inputValue("#fn")).toBe("Ada");
+    await page.close(); await hers.close();
+  }, 90000);
 });

@@ -1,0 +1,10 @@
+<!doctype html><h1>QA Engineer</h1><form><label for="cv">Resume</label><input type="file" id="cv">
+<label for="fn">Legal First Name *</label><input id="fn" required><label for="ln">Legal Last Name *</label><input id="ln" required>
+<label for="em">Email *</label><input id="em" type="email" required>
+<label for="st">State *</label><select id="st" required><option value="">Please Select</option><option>Alabama</option><option>North Carolina</option></select>
+<button type="submit" onclick="window.__clicks=(window.__clicks||0)+1;return false">Submit</button></form>
+<script>
+  // the site reads the uploaded resume long after the upload (Cisco): the name from it, and an empty list
+  window.__uploads = 0;
+  document.getElementById("cv").addEventListener("change", () => { window.__uploads++; setTimeout(() => { fn.value = "Ada"; st.value = ""; window.__read = true; }, 18000); });
+</script>
