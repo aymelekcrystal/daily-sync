@@ -10,6 +10,7 @@ import { loadAppliedEnc, loadFeed } from "../pick/feed.js";
 import { Ledger } from "../pick/ledger.js";
 import { normCompany } from "../pick/normalize.js";
 import { pick } from "../pick/pick.js";
+import { Consulting, loadConsulting } from "../pick/consulting.js";
 import { pressedOrSent } from "./mailconfirm.js";
 import { backgroundOf, candidateOf, FIT_NOTE, judgeFit } from "../pick/fit.js";
 import { tasteFrom } from "../pick/taste.js";
@@ -90,7 +91,12 @@ export async function pickStep(cfg: Config, store: JobStore, o: PickStepOptions)
   const score = (j: FeedJob) => experienceScore(j.title, feed.desc[j.id] ?? "");
   // a posting job-radar could not read (no description) can neither be judged for fit nor get a resume: it is left
   // for a later run, when the text may be there (2026-12-23: 14 such postings were taken and all failed)
-  const readable = feed.jobs.filter((j) => (feed.desc[j.id] ?? "").trim().length >= MIN_DESC);
+  // consulting / staffing firms (her wish 2026-12-28): never taken, also when the feed still lists one
+  const consulting = await loadConsulting(profile.feed.jobsUrl).catch((e: Error) => {
+    log.warn("consulting list not read: name and text rules only", { reason: e.message.slice(0, 80) });
+    return new Consulting({});
+  });
+  const readable = feed.jobs.filter((j) => (feed.desc[j.id] ?? "").trim().length >= MIN_DESC && !consulting.why(j.company, feed.desc[j.id] ?? ""));
   const r = pick(readable, { kinds: profile.feed.kinds, maxAgeDays: profile.limits.maxAgeDays, room: judging ? room * 3 : room, known, ledger, extraApplied: [...applied, ...taken], titleExclude, titleExcludeAlways, perCompany: profile.limits.perCompany, companyCounts, score, now });
   const background = backgroundOf(readFileSync(join(cfg.profileDir, "base_resume.txt"), "utf8"));
   const fit = judging ? await judgeFit(o.llm, background, taste, r.picked.map((j) => candidateOf(j, feed.desc[j.id] ?? "")), "write", now, { twice: true }) : { verdicts: new Map(), errors: [] as string[] };

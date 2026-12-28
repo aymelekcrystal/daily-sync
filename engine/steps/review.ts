@@ -22,6 +22,7 @@ import { SENSITIVE } from "./private-topics.js";
 import { Ledger } from "../pick/ledger.js";
 import { otherProfession } from "../pick/pick.js";
 import { normCompany } from "../pick/normalize.js";
+import { Consulting, loadConsulting } from "../pick/consulting.js";
 import { experienceScore } from "../pick/years.js";
 import { tasteFrom } from "../pick/taste.js";
 import { backgroundOf, candidateOf, FIT_NOTE, judged, judgeFit } from "../pick/fit.js";
@@ -482,6 +483,35 @@ export async function closeReview(store: JobStore, slack: Slack, rec: JobRecord,
   } catch {
     await slack.update(rec.slack.channel, rec.slack.ts, `${rec.job.title} · ${rec.job.company}`, decidedBlocks(reviewJob(rec), why)).catch(() => {});
   }
+}
+
+/**
+ * Her wish (2026-12-28): (almost) no postings from consulting, IT-outsourcing or staffing firms, and no effort spent
+ * on them. Waiting reviews and jobs not yet prepared from such a firm are closed (their Slack message is removed).
+ * A review she already pressed, reacted to or answered stays: she is on it.
+ */
+export async function consultingStep(cfg: Config, store: JobStore, slack: Slack | undefined, o: { now?: Date; rule?: Consulting } = {}): Promise<number> {
+  const now = o.now ?? new Date();
+  const rule = o.rule ?? (await loadConsulting(cfg.profile.feed.jobsUrl));
+  const pressedOnes = pressedIds(join(cfg.profileDir, "state"));
+  const owner = cfg.profile.slack?.owner;
+  let closed = 0;
+  for (const r of store.inState("picked", "tailored", "prepared", "posted", "manual")) {
+    if (r.slack?.applied || pressedOnes.has(r.id)) continue;
+    const why = rule.why(r.job.company, r.description);
+    if (!why) continue;
+    if (r.slack && slack && owner) {
+      const msg = await slack.message(r.slack.channel, r.slack.ts).catch(() => undefined);
+      const hers = !!msg?.reactions?.some((x) => x.users.includes(owner)) || (await slack.replies(r.slack.channel, r.slack.ts).catch(() => [])).some((x) => x.user === owner);
+      if (hers) continue;
+    }
+    if (slack) await closeReview(store, slack, r, now, ":briefcase: *Closed:* a consulting / staffing company, not the employer itself.");
+    else store.move(r, "skipped", "a consulting / staffing company", now);
+    log.info("consulting: closed", { id: r.id, why });
+    closed++;
+  }
+  if (closed) log.info("consulting: closed", { reviews: closed });
+  return closed;
 }
 
 /**

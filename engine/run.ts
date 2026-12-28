@@ -23,7 +23,7 @@ import type { Llm } from "./llm/llm.js";
 import { Slack } from "./slack/client.js";
 import { pickStep } from "./steps/pick.js";
 import { closedChecker, draftRequestsStep, prepareStep, redraftStep, refreshItems, refreshWaiting } from "./steps/prepare.js";
-import { actionStep, closeReview, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, regroupStep, repostStep, refreshMessage } from "./steps/review.js";
+import { actionStep, closeReview, consultingStep, expireStep, fitReviewStep, moveOldStep, onePerCompanyStep, pollStep, postStep, recheckStep, regroupStep, repostStep, refreshMessage } from "./steps/review.js";
 import { resolveChannels } from "./slack/route.js";
 import { checkStep } from "./steps/check.js";
 import { mailCleanStep, mailStep, type MailJudge } from "./steps/mail.js";
@@ -92,6 +92,7 @@ async function scheduledRun(cfg: Config, store: JobStore): Promise<void> {
       await safe("regroup", () => regroupStep(cfg, store, slack)); // ready / relocation / the rest, each in its channel
       await safe("move old", () => moveOldStep(cfg, store, slack));
       await safe("one per company", () => onePerCompanyStep(cfg, store, slack));
+      await safe("consulting", () => consultingStep(cfg, store, slack)); // consulting / staffing firms: closed before any more work
       await safe("fit review", () => fitReviewStep(cfg, store, slack, claude(cfg))); // waiting reviews never judged for fit (once each)
       // answers prepared before a rule was fixed are worked out again in every run (they used to wait for a hand-started redraft)
       await safe("refresh answers", async () => {
