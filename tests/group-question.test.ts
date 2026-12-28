@@ -28,6 +28,12 @@ type Field = { label: string; required: boolean; options?: string[] };
     expect(q).toMatchObject({ label: "Have you ever been issued an employee ID?", required: true, options: ["Yes", "No"] });
   });
 
+  it("keeps its own name inside a section whose legend covers other boxes too (Cisco)", async () => {
+    const html = `<form><fieldset><legend>You are applying for -</legend><label for="c">City</label><input id="c"><label for="z">Zip</label><input id="z">${cisco('aria-required="true"').replace(/<\/?form>/g, "")}</fieldset></form>`;
+    const q = (await fields(html)).find((f) => f.options)!;
+    expect(q).toMatchObject({ label: "Have you ever been issued an employee ID?", required: true });
+  });
+
   it("stays optional without the mark, or when the outer group holds other questions too", async () => {
     expect((await fields(cisco("")))[0]!.required).toBe(false);
     expect((await fields(cisco('aria-required="true"', '<label for="o">Other</label><input id="o">'))).find((f) => f.options)!.required).toBe(false);
