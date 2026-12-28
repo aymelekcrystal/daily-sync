@@ -1,6 +1,6 @@
 {
  "id": "recruiterbox:fk06es5",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "recruiterbox:fk06es5",
   "ats": "recruiterbox",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:31.029Z",
    "note": "fixed resume, 1 model call, covers 80%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "6 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,96 @@
     "MEAN stack and hybrid native (ionic) apps"
    ]
   }
+ },
+ "form": {
+  "ats": "recruiterbox",
+  "url": "https://qulinary.hire.trakstar.com/jobs/fk06es5/",
+  "fieldsHash": "b9e699eafa4eddd5",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last Name",
+    "type": "text",
+    "required": false
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Favorite food?",
+    "type": "text",
+    "required": true
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last Name",
+    "required": false,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "text",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Favorite food?",
+    "required": true,
+    "need": "new question"
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.wipro.com:1381912055",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.wipro.com:1381912055",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:25.901Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -68,5 +73,13 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.wipro.com/job/Rosemont-TEST-ARCHITECT-L1-USA/228084-en_US/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.flightsafety.com:1439613900",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.flightsafety.com:1439613900",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:30.425Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Static and dynamic code scanning results"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.flightsafety.com/job/Columbus-Lead-Software-Engineer-in-Test-OH-43219/1439613900/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

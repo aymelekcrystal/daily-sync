@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.l3harris.com:1452203400",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:jobs.l3harris.com:1452203400",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:32.851Z",
    "note": "fixed resume, 1 model call, covers 94%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Working with Linux systems"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://jobs.l3harris.com/job/Melbourne-Senior-Specialist%2C-Integration-&-Test-Engineer-FL-32919/1452203400/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

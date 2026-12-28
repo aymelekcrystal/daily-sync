@@ -1,6 +1,6 @@
 {
  "id": "workday:caci.wd1.myworkdayjobs.com/job/Washington-DC-US/Software-Tester_336392",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:caci.wd1.myworkdayjobs.com/job/Washington-DC-US/Software-Tester_336392",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:44.441Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "support IV&V, Government UAT, release reviews and post-deployment verification"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://caci.wd1.myworkdayjobs.com/external/job/Washington-DC-US/Software-Tester_336392",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

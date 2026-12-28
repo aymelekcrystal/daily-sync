@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/SDET-Principal_RQ233699",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/SDET-Principal_RQ233699",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:51.335Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Automated security testing and SecDevOps practices"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/SDET-Principal_RQ233699-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

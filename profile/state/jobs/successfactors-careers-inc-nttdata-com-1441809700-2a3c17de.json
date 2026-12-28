@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1441809700",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1441809700",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:32.286Z",
    "note": "fixed resume, 1 model call, covers 87%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Datadog, Splunk, or other observability tools"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers-inc.nttdata.com/job/Plano-SDET-Engineer-%28Onsite%29-TX/1441809700/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

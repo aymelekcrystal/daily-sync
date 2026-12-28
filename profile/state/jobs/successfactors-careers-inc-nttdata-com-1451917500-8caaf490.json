@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers-inc.nttdata.com:1451917500",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers-inc.nttdata.com:1451917500",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:25.891Z",
    "note": "fixed resume, 1 model call, covers 89%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
     "SOATest or SoapUI"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers-inc.nttdata.com/job/Plano-Software-Engineer-in-Test-%28SDET%29-TX/1451917500/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

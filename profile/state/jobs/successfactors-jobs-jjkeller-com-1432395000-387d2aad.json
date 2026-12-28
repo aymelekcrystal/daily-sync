@@ -1,6 +1,6 @@
 {
  "id": "successfactors:jobs.jjkeller.com:1432395000",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:jobs.jjkeller.com:1432395000",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:43.105Z",
    "note": "fixed resume, 1 model call, covers 77%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -75,5 +80,13 @@
     "OWASP standards and secure testing practices"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://jobs.jjkeller.com/job/Neenah-Quality-Automation-Engineer-WI-54956/1432395000/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

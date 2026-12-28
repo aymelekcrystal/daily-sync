@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.wipro.com:1343041655",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.wipro.com:1343041655",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:30.696Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "front-end and back-end full stack development with React, HTML5 and CSS"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://careers.wipro.com/job/Tampa-AUTOMATION-ENGINEER-L4-USA-33634/134449-en_US/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

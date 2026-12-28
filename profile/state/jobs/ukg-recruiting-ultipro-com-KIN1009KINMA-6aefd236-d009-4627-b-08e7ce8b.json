@@ -1,6 +1,6 @@
 {
  "id": "ukg:recruiting.ultipro.com|KIN1009KINMA|6aefd236-d009-4627-bfe3-a26e76467d51:32ecc97c-c530-4c86-ba20-6dd319d96aa5",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ukg:recruiting.ultipro.com|KIN1009KINMA|6aefd236-d009-4627-bfe3-a26e76467d51:32ecc97c-c530-4c86-ba20-6dd319d96aa5",
   "ats": "ukg",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:54.012Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "k6 load, stress, and soak tests with workloads and thresholds"
    ]
   }
+ },
+ "form": {
+  "ats": "ukg",
+  "url": "https://signin-us.ultipro.com/authorize?organization=org_KpjHuhjgq1sUqphb&client_id=6b79016e-7269-48ae-b859-d6e05cc6e69e&response_type=code&scope=openid%20profile%20email&redirect_uri=https%3A%2F%2Frecruiting.ultipro.com%2FAuthCode%2FPostLoginUkgAuthN&state=returnUrl%3D%2FKIN1009KINMA%2FJobBoard%2F6aefd236-d009-4627-bfe3-a26e76467d51%2FOpportunityApply%3FopportunityId%3D32ecc97c-c530-4c86-ba20-6dd319d96aa5%7Cta%3DKIN1009KINMA&nonce=6-tB0USJv3njk5jA7qArtL5MX1Z1fY1diFdaKNGFMcc&audience=https%3A%2F%2Frecruiting.ukg.net&ui_locales=en",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:flywire|wd108|flywirecareers:Senior-QA-Engineer-I_R-100150",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:flywire|wd108|flywirecareers:Senior-QA-Engineer-I_R-100150",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-28T02:23:48.168Z",
    "note": "fixed resume, 1 model call, covers 79%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-28T02:23:58.741Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -75,5 +80,13 @@
     "Code quality metrics and tools"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://flywire.wd108.myworkdayjobs.com/flywirecareers/job/Chicago-IL/Senior-QA-Engineer-I_R-100150",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
