@@ -1,9 +1,66 @@
 {
- "updated": "2026-12-29T02:23:34.054Z",
+ "updated": "2026-12-29T02:23:43.174Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "workable:90FF22F873",
+   "state": "posted",
+   "company": "Prointegrate",
+   "title": "Environment Engineer: AI Agent Evaluation",
+   "url": "https://apply.workable.com/prointegrate/j/90FF22F873/apply/",
+   "salary": "",
+   "resume": "profile/state/pdf/workable_90FF22F873/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://apply.workable.com/prointegrate/j/90FF22F873/apply/#ds=workable%3A90FF22F873",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
   {
    "id": "recruiterbox:fk06es5",
    "state": "posted",
@@ -1239,6 +1296,36 @@
    "chrome": false,
    "manual": "this site needs an account first",
    "go": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Automation-Engineer---Mid_RQ234509-1#ds=workday%3Agdit.wd5.myworkdayjobs.com%2Fjob%2FAny-Location--Remote%2FTest-Automation-Engineer---Mid_RQ234509",
+   "items": []
+  },
+  {
+   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer_RQ234508",
+   "state": "posted",
+   "company": "GD Information Technology, Inc.",
+   "title": "Test Engineer",
+   "url": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Engineer_RQ234508-1",
+   "salary": "$98,495 – $133,259",
+   "resume": "profile/state/pdf/workday_gdit_wd5_myworkdayjobs_com_job_Any-Location--Remote_Test-Engineer_RQ234508/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Engineer_RQ234508-1#ds=workday%3Agdit.wd5.myworkdayjobs.com%2Fjob%2FAny-Location--Remote%2FTest-Engineer_RQ234508",
+   "items": []
+  },
+  {
+   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer---Mid_RQ234507",
+   "state": "posted",
+   "company": "GDIT",
+   "title": "Test Engineer - Mid",
+   "url": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Engineer---Mid_RQ234507-1",
+   "salary": "$113,381 – $153,399",
+   "resume": "profile/state/pdf/workday_gdit_wd5_myworkdayjobs_com_job_Any-Location--Remote_Test-Engineer---Mid_RQ234507/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Engineer---Mid_RQ234507-1#ds=workday%3Agdit.wd5.myworkdayjobs.com%2Fjob%2FAny-Location--Remote%2FTest-Engineer---Mid_RQ234507",
    "items": []
   },
   {
@@ -5237,6 +5324,21 @@
    "items": []
   },
   {
+   "id": "workday:vhr_osvhr.wd1.myworkdayjobs.com/job/US-Remote/Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423",
+   "state": "posted",
+   "company": "OneSource Virtual",
+   "title": "Sr. Quality Assurance Automation Engineer",
+   "url": "https://vhr_osvhr.wd1.myworkdayjobs.com/OSV_External_Career_Site/job/US-Remote/Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_vhr_osvhr_wd1_myworkdayjobs_com_job_US-Remote_Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://vhr_osvhr.wd1.myworkdayjobs.com/OSV_External_Career_Site/job/US-Remote/Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423#ds=workday%3Avhr_osvhr.wd1.myworkdayjobs.com%2Fjob%2FUS-Remote%2FSr-Quality-Assurance-Automation-Engineer_REQ-2026-423",
+   "items": []
+  },
+  {
    "id": "pinpoint:akoya-careers:594228",
    "state": "posted",
    "company": "Akoya Careers",
@@ -7113,6 +7215,76 @@
    "manual": "this site needs an account first",
    "go": "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/92440/apply/email#ds=oracle%3Aedmn.fa.us2.oraclecloud.com%7CCX_1%3A92440",
    "items": []
+  },
+  {
+   "id": "zoho_recruit:839058000000862043",
+   "state": "posted",
+   "company": "ConfidencEway",
+   "title": "QA Engineer – AI Systems",
+   "url": "https://confidenceway.zohorecruit.com/jobs/Careers/839058000000862043",
+   "salary": "",
+   "resume": "profile/state/pdf/zoho_recruit_839058000000862043/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://confidenceway.zohorecruit.com/jobs/Careers/839058000000862043#ds=zoho_recruit%3A839058000000862043",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload resumes/CVs in seconds with the autofill option.",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 3,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 4,
+     "label": "Email Address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Phone country code",
+     "type": "select",
+     "required": false,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Mobile",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 7,
+     "label": "Current Country of Residence",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 8,
+     "label": "Upload CV / Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
   },
   {
    "id": "greenhouse:freenome:8955354002",
@@ -11119,6 +11291,36 @@
    "items": []
   },
   {
+   "id": "workday:idexcorp.wd5.myworkdayjobs.com/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681",
+   "state": "posted",
+   "company": "IDEX Corporation",
+   "title": "Solutions Quality Engineer",
+   "url": "https://idexcorp.wd5.myworkdayjobs.com/idex_careers/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681-1",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_idexcorp_wd5_myworkdayjobs_com_job_Pittsburgh-Pennsylvania_Technical-Specialist_R-09681/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://idexcorp.wd5.myworkdayjobs.com/idex_careers/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681-1#ds=workday%3Aidexcorp.wd5.myworkdayjobs.com%2Fjob%2FPittsburgh-Pennsylvania%2FTechnical-Specialist_R-09681",
+   "items": []
+  },
+  {
+   "id": "workday:totalwine.wd1.myworkdayjobs.com/job/Maryland-SSC/Sr-QA-Engineer_JR110271",
+   "state": "posted",
+   "company": "Total Wine",
+   "title": "Sr. QA Engineer",
+   "url": "https://totalwine.wd1.myworkdayjobs.com/twm/job/Maryland-SSC/Sr-QA-Engineer_JR110271",
+   "salary": "$103,400 – $141,200",
+   "resume": "profile/state/pdf/workday_totalwine_wd1_myworkdayjobs_com_job_Maryland-SSC_Sr-QA-Engineer_JR110271/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://totalwine.wd1.myworkdayjobs.com/twm/job/Maryland-SSC/Sr-QA-Engineer_JR110271#ds=workday%3Atotalwine.wd1.myworkdayjobs.com%2Fjob%2FMaryland-SSC%2FSr-QA-Engineer_JR110271",
+   "items": []
+  },
+  {
    "id": "eightfold:31655",
    "state": "posted",
    "company": "Lockheed Martin",
@@ -13049,6 +13251,21 @@
    "items": []
   },
   {
+   "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
+   "state": "posted",
+   "company": "Tandemdiabetes",
+   "title": "Sr. Software Test Engineer I (Mobile Apps)",
+   "url": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/California---High-Bluff/Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
+   "salary": "$119,300 – $135,000",
+   "resume": "profile/state/pdf/workday_tandemdiabetes_wd12_tandemdiabetes_Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/California---High-Bluff/Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818#ds=workday%3Atandemdiabetes%7Cwd12%7Ctandemdiabetes%3ASr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
+   "items": []
+  },
+  {
    "id": "icims:9792",
    "state": "posted",
    "company": "Susquehanna International Group, LLP",
@@ -13360,6 +13577,150 @@
    "manual": "this site needs an account first",
    "go": "https://huntington.wd12.myworkdayjobs.com/HNBcareers/job/Columbus-OH/Automation-Developer-Analyst-Sr_R0078114#ds=workday%3Ahuntington%7Cwd12%7Chnbcareers%3AAutomation-Developer-Analyst-Sr_R0078114",
    "items": []
+  },
+  {
+   "id": "ashby:turbo:9c550b28-0070-4c8f-8f62-ea8d185e16a4",
+   "state": "posted",
+   "company": "Turbo",
+   "title": "QA Automation Engineer",
+   "url": "https://jobs.ashbyhq.com/turbo/9c550b28-0070-4c8f-8f62-ea8d185e16a4/application",
+   "salary": "",
+   "resume": "profile/state/pdf/ashby_turbo_9c550b28-0070-4c8f-8f62-ea8d185e16a4/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://jobs.ashbyhq.com/turbo/9c550b28-0070-4c8f-8f62-ea8d185e16a4/application#ds=ashby%3Aturbo%3A9c550b28-0070-4c8f-8f62-ea8d185e16a4",
+   "items": [
+    {
+     "n": 1,
+     "label": "Onsite availability",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 2,
+     "label": "Work authorization",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 3,
+     "label": "Sponsorship",
+     "type": "radio",
+     "required": true,
+     "answer": "No"
+    },
+    {
+     "n": 4,
+     "label": "Autofill from resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 6,
+     "label": "Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 7,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 8,
+     "label": "LinkedIn profile URL",
+     "type": "url",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 9,
+     "label": "Location",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 10,
+     "label": "Phone number",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 11,
+     "label": "Compensation",
+     "type": "number",
+     "required": true,
+     "answer": "105000"
+    },
+    {
+     "n": 12,
+     "label": "SMS",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "WhatsApp",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Onsite availability",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Work authorization",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Resume",
+     "type": "file",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Phone number",
+     "type": "phone",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Compensation",
+     "type": "number",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "SMS",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "WhatsApp",
+     "type": "radio",
+     "required": true
+    }
+   ]
   },
   {
    "id": "paylocity:8c979b27-3757-402f-9e7d-2975f2e123b6:4548513",
@@ -15186,6 +15547,21 @@
      "answer": "I am not a protected veteran"
     }
    ]
+  },
+  {
+   "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
+   "state": "posted",
+   "company": "Wgu",
+   "title": "Staff Quality Engineer",
+   "url": "https://wgu.wd5.myworkdayjobs.com/External/job/Salt-Lake-City-UT/Staff-Quality-Engineer_JR-026730",
+   "salary": "$143,700 – $222,700",
+   "resume": "profile/state/pdf/workday_wgu_wd5_external_Staff-Quality-Engineer_JR-026730/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://wgu.wd5.myworkdayjobs.com/External/job/Salt-Lake-City-UT/Staff-Quality-Engineer_JR-026730#ds=workday%3Awgu%7Cwd5%7Cexternal%3AStaff-Quality-Engineer_JR-026730",
+   "items": []
   },
   {
    "id": "smartrecruiters:CrownInnovationsInc:744000163727122",

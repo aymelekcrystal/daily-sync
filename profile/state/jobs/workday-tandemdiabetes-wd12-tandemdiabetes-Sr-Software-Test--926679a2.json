@@ -1,6 +1,6 @@
 {
  "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-29T02:23:05.143Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-29T02:23:39.823Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798511019.760239"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-29T02:23:05.143Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-29T02:23:41.544Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798511021.482329"
  }
 }

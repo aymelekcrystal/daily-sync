@@ -1,6 +1,6 @@
 {
  "id": "workable:90FF22F873",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workable:90FF22F873",
   "ats": "workable",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-29T02:23:05.143Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-29T02:23:36.849Z"
   }
  ],
  "fit": {
@@ -192,5 +196,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0D0KSJFAAD",
+  "ts": "1798511016.790929"
  }
 }

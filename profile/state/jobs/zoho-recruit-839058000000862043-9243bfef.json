@@ -1,6 +1,6 @@
 {
  "id": "zoho_recruit:839058000000862043",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "zoho_recruit:839058000000862043",
   "ats": "zoho_recruit",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-29T02:23:05.143Z",
    "note": "8 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-29T02:23:42.121Z"
   }
  ],
  "fit": {
@@ -480,5 +484,9 @@
     "answer": "tailored resume (PDF below)"
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798511022.061529"
  }
 }
