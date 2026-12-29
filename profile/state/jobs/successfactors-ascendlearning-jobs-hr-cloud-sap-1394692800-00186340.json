@@ -1,6 +1,6 @@
 {
  "id": "successfactors:ascendlearning.jobs.hr.cloud.sap:1394692800",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "successfactors:ascendlearning.jobs.hr.cloud.sap:1394692800",
   "ats": "successfactors",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-29T14:21:12.699Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-29T14:21:49.753Z",
+   "note": "fixed resume, 1 model call, covers 82%"
   }
  ],
  "fit": {
@@ -34,5 +39,39 @@
   "at": "2026-12-29T14:21:12.699Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/successfactors_ascendlearning_jobs_hr_cloud_sap_1394692800/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N2",
+   "N3",
+   "T10",
+   "T4",
+   "T3",
+   "T6",
+   "A4",
+   "A3",
+   "A7",
+   "A1",
+   "P9",
+   "P8",
+   "P7",
+   "P1",
+   "F2",
+   "F4",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 82,
+   "missing": [
+    "Track and report key metrics (response time, throughput, error rates)",
+    "Understanding of microservices and distributed systems"
+   ]
+  }
  }
 }
