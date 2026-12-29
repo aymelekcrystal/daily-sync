@@ -1,0 +1,42 @@
+{
+ "id": "recruitee:hardrockdigital:2891969",
+ "state": "skipped",
+ "job": {
+  "id": "recruitee:hardrockdigital:2891969",
+  "ats": "recruitee",
+  "board": "recruitee/hardrockdigital",
+  "title": "Analyst - AI QA",
+  "company": "Hard Rock Digital",
+  "location": "Remote job",
+  "url": "https://hardrockdigital.recruitee.com/o/analyst-ai-qa",
+  "posted": "2026-12-29T10:42:11+00:00",
+  "first_seen": "2026-12-29T11:00:00+00:00",
+  "salary": "",
+  "kind": "ok",
+  "why": "",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "ok",
+  "stale": false
+ },
+ "description": "What are we building?\nHard Rock Digital is a fiercely focused team working to become the best online sportsbook, casino, and social gaming company in the world. We're building a deeply curious team with a passion for learning, operating, and building new products and technologies for millions of consumers. We're customer-obsessed — we care about each customer interaction, experience, behavior, and insight, and strive to ensure we're always acting authentically.\nRooted in the kindred spirits of Hard Rock and the Seminole Tribe of Florida, Hard Rock Digital taps a brand known the world over as the leader in gaming, entertainment, and hospitality. We're taking that foundation of success and bringing it to the digital space - ready to join us?\nWhat’s the position?\nWe are building our own AI-powered QA platform to review 100% of conversations across every customer-facing team and channel, from customer service and VIP to payments and risk, for both human agents and AI agents. As an AI QA Analyst, you will own that platform once it is live: keeping it running, keeping its scoring accurate and trusted, and making sure it grows with the business.\nYou will load and maintain the scorecards each team is measured on, calibrate the platform’s scoring against human reviewers, adjust it based on feedback from QA and operations leaders, and report on how it is performing. You will work closely with our developers on fixes and improvements, and with QA and operations teams who rely on its results every day.\nThis role sits in our AI and Automation team within Operations Development. It is hybrid, based in Florida or Las Vegas.\nResponsibilities\nPlatform ownership\n• Help take the platform from build to launch: write requirements, run user acceptance testing and onboard the first teams.\n• Own the day-to-day running of the platform once live: monitor its performance, coverage, accuracy and running costs, and resolve or escalate issues quickly.\n• Keep a prioritised backlog of fixes and enhancements, write clear requirements, and test changes with our developers before and after release.\n• Manage access, settings and documentation, including runbooks, admin guides and the platform’s incident runbook.\n• Onboard new teams, channels and systems onto the platform as they come into scope.\nScorecards and calibration\n• Build, load and update scorecards for every team in scope, working with QA and operations leaders to translate their standards into criteria the platform can score consistently.\n• Run regular calibration sessions that compare the platform’s scores with human reviewers, and tune criteria and scoring logic when results drift.\n• Run the score dispute process: route challenges from agents and team leaders to human review, track outcomes and use them to improve scoring.\n• Act on feedback from team leaders and QA, keeping a versioned record of every scorecard and scoring change so results stay transparent and auditable.\nCompliance and data\n• Make sure the platform handles player and agent data correctly: personal data is masked where required, access is limited, and retention rules are followed.\n• Set up and maintain automatic flags for high-risk conversations, such as responsible gaming concerns, threats of harm, abusive language or possible compliance breaches, and make sure they reach the right team quickly.\n• Keep the evidence Compliance and auditors need: what was scored, how, and what action followed.\nReporting and insight\n• Use SQL and our BI tools to report on quality scores, trends and themes by team, channel and agent type, human or AI.\n• Produce a regular readout on the platform itself: accuracy against human reviews, coverage, disputes, issues and improvements.\n• Share themes from AI agent conversations, including knowledge gaps, with the teams that train our AI agents and maintain our knowledge base.\n• Support the AI team when needed, for example by scoring test conversations before an AI release or measuring the quality impact of agent-assist tools.\n## Requirements\nWhat are we looking for?\nRequired\n• 2–4 years of experience in quality assurance, systems administration or analysis, including at least 1 year working with AI, chatbot or automated QA tools.\n• Experience building or maintaining scorecards and running calibration between reviewers.\n• Experience owning or administering a business application: configuration, monitoring, issue triage and working with developers on releases.\n• Working SQL skills, and comfort building simple reports or dashboards.\n• Comfort adjusting how an AI tool scores or behaves, such as editing evaluation criteria or prompts, and testing the results.\n• Experience handling personal data in a regulated environment, with a good grasp of access controls and data retention.\n• Strong attention to detail and sound judgement on compliance-sensitive conversations.\n• Clear written communication with technical and non-technical teams.\nNice to have\n• Experience in iGaming, online sportsbook, casino, payments or another regulated industry.\n• Experience with a conversation analytics or automated QA tool.\n• Contact-centre QA or customer service experience.\n• Experience writing test cases or running regression tests before releases.\nWhat’s in It for You\n• Competitive compensation and benefits package\n• Flexible vacation allowance and remote-friendly environment\n• The energy and agility of a startup, backed by a legendary global brand\n• A diverse, inclusive team that celebrates authenticity and empowers everyone to contribute meaningfully\nRoster of Uniques\nWe care deeply about every interaction our customers have with us, and trust and empower our staff to own and drive their experience. Our vision for our business and customers is built on fostering a diverse and inclusive work environment where regardless of background or beliefs you feel able to be authentic and bring all your talent into play. We want to celebrate you being you (we are an equal opportunities employer).",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-29T14:21:12.699Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-29T14:21:12.699Z",
+   "note": "does not fit your background: Conversation quality scoring and calibration, analyst work like call-center QA (\"review 10"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Conversation quality scoring and calibration, analyst work like call-center QA (\"review 100% of conversations across every customer-facing team and channel\")",
+  "at": "2026-12-29T14:21:12.699Z",
+  "v": 2
+ }
+}
