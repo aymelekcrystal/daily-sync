@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.arthrex.com:1357426157",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:careers.arthrex.com:1357426157",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T14:21:49.571Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T14:21:51.936Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "C#"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://career2.successfactors.eu/careers?company=1073501P&_gl=1*3wpg5u*_gcl_au*NTY5NDU2NjA0LjE3OTg1NTQxMTU.*_ga*MTMyNTM0MzE5Mi4xNzk4NTU0MTE1*_ga_D9FECZR3QQ*czE3OTg1NTQxMTQkbzEkZzAkdDE3OTg1NTQxMTgkajU2JGwwJGgw",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

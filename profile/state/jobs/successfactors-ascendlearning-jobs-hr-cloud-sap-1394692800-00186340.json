@@ -1,6 +1,6 @@
 {
  "id": "successfactors:ascendlearning.jobs.hr.cloud.sap:1394692800",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "successfactors:ascendlearning.jobs.hr.cloud.sap:1394692800",
   "ats": "successfactors",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T14:21:49.753Z",
    "note": "fixed resume, 1 model call, covers 82%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T14:21:51.936Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Understanding of microservices and distributed systems"
    ]
   }
+ },
+ "form": {
+  "ats": "successfactors",
+  "url": "https://ascendlearning.jobs.hr.cloud.sap/job/Leawood-Associate-Quality-Engineer-KS-66211/1394692800/",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
