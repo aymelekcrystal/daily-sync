@@ -1,6 +1,6 @@
 {
  "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-28T14:27:01.116Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-29T02:23:01.636Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Hands-on software quality engineering with automation and AI evaluation testing.",
   "at": "2026-12-28T14:27:01.116Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_wgu_wd5_external_Staff-Quality-Engineer_JR-026730/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T1",
+   "T5",
+   "T4",
+   "T3",
+   "T12",
+   "T8",
+   "A1",
+   "A4",
+   "A3",
+   "A5",
+   "A8",
+   "P3",
+   "P8",
+   "P9",
+   "P1",
+   "F5",
+   "F1",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "Evaluation harnesses for LLM-based applications and retrieval-augmented generation",
+    "Accessibility, security and resilience testing"
+   ]
+  }
  }
 }
