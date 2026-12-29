@@ -312,14 +312,16 @@
     "type": "phone",
     "label": "Phone number",
     "required": true,
-    "need": "required, not filled"
+    "answer": "9196355077",
+    "standard": false
    },
    {
     "n": 18,
     "type": "number",
     "label": "Compensation",
     "required": true,
-    "need": "required, not filled"
+    "answer": "105000",
+    "standard": false
    },
    {
     "n": 19,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:31:38.749Z",
+ "updated": "2026-12-29T14:21:05.171Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
@@ -13555,13 +13555,15 @@
      "n": 17,
      "label": "Phone number",
      "type": "phone",
-     "required": true
+     "required": true,
+     "answer": "9196355077"
     },
     {
      "n": 18,
      "label": "Compensation",
      "type": "number",
-     "required": true
+     "required": true,
+     "answer": "105000"
     },
     {
      "n": 19,
