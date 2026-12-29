@@ -1,6 +1,6 @@
 {
  "id": "pinpoint:kwi:465785",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "pinpoint:kwi:465785",
   "ats": "pinpoint",
@@ -40,6 +40,11 @@
   {
    "state": "posted",
    "at": "2026-12-27T14:25:06.588Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-29T02:23:44.834Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -662,10 +667,13 @@
     "answer": "27616",
     "standard": false
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0D0BPHQ1V1",
-  "ts": "1798427593.915179"
- }
+  "ts": "1798427593.915179",
+  "removed": true
+ },
+ "checkedAt": "2026-12-29T02:23:44.834Z"
 }
