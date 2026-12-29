@@ -1,6 +1,6 @@
 {
  "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:tandemdiabetes|wd12|tandemdiabetes:Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:00.554Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Regulated environment and medical-device standards (FDA QSR, ISO 13485, IEC 62304, ISO 14971)"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/California---High-Bluff/Sr-Software-Test-Engineer-I--Mobile-Apps-_JR101818",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

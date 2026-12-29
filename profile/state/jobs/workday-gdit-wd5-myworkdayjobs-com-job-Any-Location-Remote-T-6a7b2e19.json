@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer---Mid_RQ234507",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/Any-Location--Remote/Test-Engineer---Mid_RQ234507",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:00.536Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "data conversion and source-to-target mapping"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/Any-Location--Remote/Test-Engineer---Mid_RQ234507-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

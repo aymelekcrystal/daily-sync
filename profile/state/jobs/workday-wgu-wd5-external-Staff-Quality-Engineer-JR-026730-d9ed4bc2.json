@@ -1,6 +1,6 @@
 {
  "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:wgu|wd5|external:Staff-Quality-Engineer_JR-026730",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:01.636Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Accessibility, security and resilience testing"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://wgu.wd5.myworkdayjobs.com/External/job/Salt-Lake-City-UT/Staff-Quality-Engineer_JR-026730",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "ashby:turbo:9c550b28-0070-4c8f-8f62-ea8d185e16a4",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "ashby:turbo:9c550b28-0070-4c8f-8f62-ea8d185e16a4",
   "ats": "ashby",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:00.976Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "20 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,260 @@
     "Track escaped defects every release and trace each to the gap"
    ]
   }
+ },
+ "form": {
+  "ats": "ashby",
+  "url": "https://jobs.ashbyhq.com/turbo/9c550b28-0070-4c8f-8f62-ea8d185e16a4/application",
+  "fieldsHash": "37ace08e9cfb6b93",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Onsite availability",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f2",
+    "label": "Work authorization",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f4",
+    "label": "Sponsorship",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "Autofill from resume",
+    "type": "file",
+    "required": false
+   },
+   {
+    "key": "f7",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f8",
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f9",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f10",
+    "label": "LinkedIn profile URL",
+    "type": "url",
+    "required": true
+   },
+   {
+    "key": "f11",
+    "label": "Location",
+    "type": "select",
+    "required": true,
+    "options": []
+   },
+   {
+    "key": "f12",
+    "label": "Phone number",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f13",
+    "label": "Compensation",
+    "type": "number",
+    "required": true
+   },
+   {
+    "key": "f14",
+    "label": "SMS",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes - I consent to receiving SMS text messages",
+     "No - I do not consent to receiving SMS text messages"
+    ]
+   },
+   {
+    "key": "f16",
+    "label": "WhatsApp",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes - I consent to receiving WhatsApp messages",
+     "No - I do not consent to receiving WhatsApp messages"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "radio",
+    "label": "Onsite availability",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 2,
+    "type": "radio",
+    "label": "Work authorization",
+    "required": true,
+    "need": "no option matches \"US Citizen\""
+   },
+   {
+    "n": 3,
+    "type": "radio",
+    "label": "Sponsorship",
+    "required": true,
+    "answer": "No",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "file",
+    "label": "Autofill from resume",
+    "required": false,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "text",
+    "label": "Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 7,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 8,
+    "type": "url",
+    "label": "LinkedIn profile URL",
+    "required": true,
+    "answer": "https://www.linkedin.com/in/crystal-a-",
+    "standard": false
+   },
+   {
+    "n": 9,
+    "type": "select",
+    "label": "Location",
+    "required": true,
+    "answer": "Raleigh, NC",
+    "standard": false
+   },
+   {
+    "n": 10,
+    "type": "phone",
+    "label": "Phone number",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 11,
+    "type": "number",
+    "label": "Compensation",
+    "required": true,
+    "answer": "105000",
+    "standard": false
+   },
+   {
+    "n": 12,
+    "type": "radio",
+    "label": "SMS",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 13,
+    "type": "radio",
+    "label": "WhatsApp",
+    "required": true,
+    "need": "new question"
+   },
+   {
+    "n": 14,
+    "type": "radio",
+    "label": "Onsite availability",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 15,
+    "type": "radio",
+    "label": "Work authorization",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 16,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 17,
+    "type": "phone",
+    "label": "Phone number",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 18,
+    "type": "number",
+    "label": "Compensation",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 19,
+    "type": "radio",
+    "label": "SMS",
+    "required": true,
+    "need": "required, not filled"
+   },
+   {
+    "n": 20,
+    "type": "radio",
+    "label": "WhatsApp",
+    "required": true,
+    "need": "required, not filled"
+   }
+  ]
  }
 }

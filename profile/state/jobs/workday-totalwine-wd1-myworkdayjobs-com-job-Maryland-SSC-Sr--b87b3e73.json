@@ -1,6 +1,6 @@
 {
  "id": "workday:totalwine.wd1.myworkdayjobs.com/job/Maryland-SSC/Sr-QA-Engineer_JR110271",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:totalwine.wd1.myworkdayjobs.com/job/Maryland-SSC/Sr-QA-Engineer_JR110271",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:03.511Z",
    "note": "fixed resume, 1 model call, covers 82%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Accessibility (a11y) testing"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://totalwine.wd1.myworkdayjobs.com/twm/job/Maryland-SSC/Sr-QA-Engineer_JR110271",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

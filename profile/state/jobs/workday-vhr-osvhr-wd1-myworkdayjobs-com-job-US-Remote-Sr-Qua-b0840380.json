@@ -1,6 +1,6 @@
 {
  "id": "workday:vhr_osvhr.wd1.myworkdayjobs.com/job/US-Remote/Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:vhr_osvhr.wd1.myworkdayjobs.com/job/US-Remote/Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:02.193Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Work with off-shore and on-shore teams"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://vhr_osvhr.wd1.myworkdayjobs.com/OSV_External_Career_Site/job/US-Remote/Sr-Quality-Assurance-Automation-Engineer_REQ-2026-423",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

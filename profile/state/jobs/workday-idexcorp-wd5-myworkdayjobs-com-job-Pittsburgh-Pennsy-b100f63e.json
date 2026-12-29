@@ -1,6 +1,6 @@
 {
  "id": "workday:idexcorp.wd5.myworkdayjobs.com/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:idexcorp.wd5.myworkdayjobs.com/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-29T02:23:02.437Z",
    "note": "fixed resume, 1 model call, covers 86%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-29T02:23:05.143Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Analyze logs, telemetry and monitoring data to investigate production issues"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://idexcorp.wd5.myworkdayjobs.com/idex_careers/job/Pittsburgh-Pennsylvania/Technical-Specialist_R-09681-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
