@@ -1,6 +1,6 @@
 {
  "id": "successfactors:careers.arthrex.com:1357426157",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "successfactors:careers.arthrex.com:1357426157",
   "ats": "successfactors",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-29T14:21:51.936Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-29T14:22:09.065Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798554129.042479"
  }
 }
