@@ -1,0 +1,42 @@
+{
+ "id": "factorial:299640",
+ "state": "skipped",
+ "job": {
+  "id": "factorial:299640",
+  "ats": "factorial",
+  "board": "factorial/Kashio Inc",
+  "title": "Senior QA Automation Engineer",
+  "company": "Kashio Inc",
+  "location": "",
+  "url": "https://kashio.factorial.com/job_posting/senior-qa-automation-engineer-299640",
+  "posted": "2026-12-28T16:00:00+00:00",
+  "first_seen": "2026-12-28T16:00:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "¿Quiénes somos?\nEn Kashio desarrollamos soluciones tecnológicas financieras B2B SaaS que permiten a las empresas automatizar pagos, cobranzas, conciliaciones y otros procesos financieros críticos.\nNuestra plataforma procesa operaciones transaccionales donde la precisión, confiabilidad, disponibilidad y calidad del software son fundamentales. En este entorno, un error puede afectar movimientos financieros, conciliaciones o la experiencia de nuestros clientes.\nMientras continuamos nuestra expansión regional, buscamos fortalecer nuestra capacidad de ingeniería y automatización de pruebas para entregar soluciones cada vez más robustas, seguras y confiables.\n¿A quién buscamos?\nBuscamos un/a Senior QA Engineer con sólida experiencia en automatización de pruebas de software, especialmente en sistemas backend, APIs e integraciones financieras.\nEste no es un rol enfocado únicamente en pruebas manuales o ejecución de casos previamente definidos. Buscamos un/a profesional con mentalidad de ingeniería, capacidad de programación y criterio técnico para identificar riesgos antes de que lleguen a producción.\nNecesitamos a alguien que comprenda el comportamiento de sistemas transaccionales, cuestione escenarios de falla y sea capaz de construir soluciones de automatización que eleven continuamente la calidad del producto.\nTu misión será asegurar la confiabilidad de los servicios financieros de Kashio, definiendo estrategias de prueba, desarrollando automatizaciones y anticipando defectos que puedan comprometer las operaciones de nuestros clientes.\n¿Qué harás?\n• Estrategia y diseño de calidad\nDefinir la estrategia de pruebas de los squads de Productos Financieros e Integraciones.\nParticipar desde las etapas de análisis y diseño para identificar riesgos técnicos, funcionales y transaccionales.\nElaborar, revisar y validar las especificaciones de pruebas antes del desarrollo.\nEstablecer criterios de aceptación, cobertura y condiciones de calidad para las entregas.\nTrabajar con Ingeniería y Arquitectura para anticipar escenarios de falla.\n• Automatización de pruebas\nDiseñar, desarrollar y mantener pruebas automatizadas de APIs, backend e integraciones.\nConstruir frameworks, utilidades y componentes reutilizables de automatización.\nIntegrar las pruebas a pipelines CI/CD para detectar defectos oportunamente.\nReducir la dependencia de validaciones manuales mediante automatización sostenible.\nDesarrollar pruebas que permitan validar cambios sin comprometer funcionalidades existentes.\n• Calidad en sistemas financieros\nValidar flujos de pago, recaudo, conciliación y procesamiento transaccional.\nDiseñar pruebas para identificar duplicados, errores de redondeo, reversas y diferencias en saldos.\nEvaluar escenarios relacionados con cortes de fecha, operaciones incompletas y fallas de terceros.\nVerificar el comportamiento de los servicios frente a timeouts, reintentos, concurrencia y respuestas inconsistentes.\nComprobar la integridad y trazabilidad de las operaciones procesadas.\n• Diagnóstico y mejora continua\nInvestigar defectos hasta identificar su causa raíz, utilizando evidencia técnica.\nAnalizar logs, respuestas de APIs, información de bases de datos y comportamiento de servicios.\nColaborar con desarrollo para implementar correcciones y evitar recurrencias.\nProponer mejoras a la estrategia de calidad, cobertura y automatización.\nUtilizar herramientas y agentes de IA para apoyar la generación, mantenimiento y análisis de pruebas, validando sus resultados.\nRequisitos\n5+ años de experiencia en aseguramiento y calidad de software.\nExperiencia práctica reciente desarrollando automatizaciones propias.\nExperiencia en fintech, pagos, banca o plataformas transaccionales financieras.\nDominio de automatización de pruebas de APIs, backend e integraciones.\nExperiencia con herramientas como Playwright, Karate, RestAssured o equivalentes.\nConocimientos sólidos de integración de pruebas automatizadas en pipelines CI/CD.\nCapacidad real de programación, lectura de código y análisis técnico.\nExperiencia trabajando con bases de datos y validación de información transaccional.\nCapacidad para investigar defectos y comprender el comportamiento interno de los servicios.\nExperiencia definiendo casos de prueba a partir de requisitos funcionales y diseños técnicos.\nCapacidad para trabajar con autonomía y colaborar estrechamente con equipos de Ingeniería.\nInglés B2 como mínimo.\nQué te haría destacar\nExperiencia en pruebas de performance, carga o estrés.\nParticipación en procesos de certificación con adquirentes, bancos o redes de pago.\nExperiencia automatizando flujos complejos de conciliación, transacciones y procesamiento de pagos.\nConocimiento de TypeScript, JavaScript, Python o Java aplicado a automatización.\nExperiencia con PostgreSQL, entornos AWS o Kubernetes.\nConocimiento de observabilidad mediante OpenTelemetry, Sentry o herramientas similares.\nExperiencia utilizando asistentes de programación o agentes de IA para ampliar la cobertura de pruebas.\nHaber diseñado desde cero estrategias o frameworks de automatización para sistemas productivos.\nMentalidad preventiva: identificar riesgos y construir controles antes de que ocurran incidentes.\nCondiciones del trabajo\nÁrea: Ingeniería / Quality Assurance.\nModalidad: 100% remota, desde Latinoamérica.\nSeniority: Senior.\nTipo de posición: Contribuidor individual.\nParticipación transversal en los squads de Productos Financieros e Integraciones.\nCondiciones contractuales y remuneración según país, experiencia y política vigente de Kashio.\n¿Qué ofrecemos?\nParticipar directamente en la calidad de productos financieros que procesan operaciones reales en Latinoamérica.\nOwnership sobre estrategias de prueba, automatización y mejora continua de la calidad.\nLa oportunidad de construir soluciones técnicas que reduzcan defectos y aumenten la confiabilidad de nuestros sistemas.\nTrabajo colaborativo con Arquitectura, Ingeniería, Producto y Plataforma.\nUn entorno AI-ready donde la automatización inteligente y la ingeniería de calidad tienen un papel fundamental.\nAutonomía para proponer herramientas, estándares y mejoras de alto impacto.\nDesafíos técnicos que van más allá del testing tradicional, con énfasis en prevención de fallas y confiabilidad transaccional.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-29T02:22:20.081Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-29T02:22:20.081Z",
+   "note": "does not fit your background: Requires hands-on fintech/payments experience, which she lacks. (\"Experiencia en fintech, "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires hands-on fintech/payments experience, which she lacks. (\"Experiencia en fintech, pagos, banca o plataformas transaccionales financieras.\")",
+  "at": "2026-12-29T02:22:20.081Z",
+  "v": 2
+ }
+}

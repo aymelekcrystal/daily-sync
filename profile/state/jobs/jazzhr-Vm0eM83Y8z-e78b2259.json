@@ -1,0 +1,42 @@
+{
+ "id": "jazzhr:Vm0eM83Y8z",
+ "state": "skipped",
+ "job": {
+  "id": "jazzhr:Vm0eM83Y8z",
+  "ats": "jazzhr",
+  "board": "jazzhr/Storyteller",
+  "title": "QA Engineer - AI Native",
+  "company": "Storyteller",
+  "location": "Remote",
+  "url": "https://storyteller.applytojob.com/apply/jobs/details/Vm0eM83Y8z",
+  "posted": "2026-12-28T16:00:00+00:00",
+  "first_seen": "2026-12-28T16:00:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": true,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "🇹🇳 Up to EUR 20,000 per year, on a full-time, contractor contract\n🌎 Fully remote working from anywhere in Tunisia!\n✨ Exciting high growth product, relied on by leading global brands, particularly within sports\n💻 Working with the latest hardware, AI tools, and product workflows.\nABOUT US\nStoryteller is a high-growth B2B SaaS platform that enables companies to add Stories experiences to their own apps and websites. Stories help our clients increase engagement, retention and revenue.\nOur platform combines SDKs, publishing tools, analytics and advertising support so enterprise customers can launch a complete Stories experience quickly. We work with major sports and media brands, and the experiences we power are used by large audiences around the world.\nAbout the Role\nThis is an AI-native quality engineering role. You will use AI as a core part of how you investigate software, build automated tests, understand unfamiliar code, diagnose failures and make changes.\nYour work will span the quality of SDK behaviour and the integration between Storyteller SDKs, platform services and APIs.\nStoryteller has SDKs across iOS, Android, Web, tvOS, Fire TV, Android TV and Roku. The role will initially focus on iOS and Android, with opportunities to contribute across the wider SDK portfolio over time.\nThis is a hands-on engineering role, but not a separate QA gatekeeping function:\n• You’ll use AI coding agents and related tools to explore the SDK codebases, understand behaviour and accelerate quality work.\n• You’ll care about tests that protect important behaviour and run in real development and release workflows.\n• You’ll use product, technical, integration and release risk to identify the highest-value quality improvements.\nYou will work as an individual contributor inside the Storyteller team. Quality belongs to the whole team, and you will work directly with builders and product owners throughout the product and engineering lifecycle. Success is measured by the confidence and useful evidence the work gives the team.\nRESPONSIBILITIES\n• Use AI coding agents and related tools to explore the SDK codebases, understand behaviour and accelerate quality work.\n• Use product, technical, integration and release risk to identify the highest-value quality improvements.\n• Design, build and maintain useful unit and component tests for SDK behaviour.\n• Design, build and maintain integration tests covering SDK interaction with Storyteller services and APIs.\n• Put automated tests into active CI and release workflows, with failures that are clear and actionable.\n• Prove that tests detect meaningful breakage rather than merely producing passing output.\n• Investigate bugs using code, logs, APIs, test results and product behaviour.\n• Where appropriate, follow a well-understood issue through to a bounded production fix.\n• Work with builders to improve testability and prevent repeated classes of defects.\n• Turn repeated investigation or testing work into reusable AI workflows, tools, checks or test assets.\n• Communicate clearly in Slack and other team systems: state the evidence, impact, current understanding, owner and next action.\n• Contribute useful AI-assisted engineering practices to the wider SDK team while remaining primarily accountable for quality outcomes.\n• Contribute to tvOS, Android TV, Fire TV, Web and Roku as the role's scope expands.\nWhat Good Looks Like\nYou will be succeeding when:\n• Important SDK behaviours have dependable automated protection;\n• Useful quality improvements land incrementally and are easy for the team to adopt;\n• SDK-to-platform integration failures are detected early and are easy to diagnose;\n• Tests run reliably in the workflows the team actually uses;\n• Test failures give the team enough information to act;\n• Well-understood defects are followed through to an appropriate fix or clear handover;\n• Repeated quality problems become better tests, tooling or product changes;\n• Automation and risk-based exploration provide evidence proportionate to the change;\n• Your communication makes quality risks and next actions easy to understand;\n• And the Storyteller team becomes more capable with AI because of practical workflows you have demonstrated through the work.\nQUALIFICATIONS\nWhat we’re looking for\n• AI-native execution – You use AI to do substantive technical work, not only to write or summarise. You can give an agent useful context, break down an ambiguous problem, inspect its work, redirect it when necessary and keep going when the first approach fails.\n• Quality and validation judgment – You can decide what is worth testing, recognise superficial tests and demonstrate that an automated test provides real protection. You think about false confidence, false positives, brittle tests, maintainability and failure diagnosis.\n• Agency and ownership – You can take an ambiguous quality risk, investigate it, gather evidence, choose a sensible next step and move the work towards a useful outcome.\n• Technical comfort – You are comfortable working with repositories, code, APIs, CI, logs, command-line tools and automated test frameworks. You can understand and challenge AI-generated code well enough to validate and land it safely.\n• Problem solving and systems thinking – You distinguish symptoms from root causes. When a problem repeats, you look for a reusable test, tool, check or workflow instead of treating every occurrence as a new manual task.\n• Clear communication – You communicate concisely and directly. You make evidence, impact, uncertainty, ownership and next actions visible without requiring someone else to reconstruct the situation.\n• Learning velocity – You are curious and can become effective in unfamiliar products, codebases and tools quickly. You change your approach when the evidence shows that it is not working.\nYou do not need to be able to write Swift or Kotlin expertly without AI assistance, have deep experience across every Storyteller SDK platform, have held a traditional QA, test-automation or SDET title, or have managed a separate QA team.\nNice to have\n• Experience with mobile applications or SDKs.\n• Experience with Swift or Kotlin.\n• Experience with API integration.\n• Experience with automated testing or test frameworks.\nThese may help you become effective faster, but demonstrated AI-native execution, quality judgment and validation discipline matter more than matching a conventional technology checklist.\nIs this You?\nThis role will likely suit you if:\n• You can take an ambiguous quality risk from signal to outcome with limited supervision.\n• You can frame the problem, direct AI and other tools effectively, and choose a practical testing or investigation approach.\n• You validate output rigorously, communicate what you found and land useful work.\n• You improve the system for the next occurrence rather than treating every problem as a one-off.\n• You are comfortable being accountable for quality outcomes while quality remains a shared responsibility across the team",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-29T02:22:20.081Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-29T02:22:20.081Z",
+   "note": "does not fit your background: Role is tied to Tunisia, outside the US. (\"Fully remote working from anywhere in Tunisia!\""
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Role is tied to Tunisia, outside the US. (\"Fully remote working from anywhere in Tunisia!\")",
+  "at": "2026-12-29T02:22:20.081Z",
+  "v": 2
+ }
+}

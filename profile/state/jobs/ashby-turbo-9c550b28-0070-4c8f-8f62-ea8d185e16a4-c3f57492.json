@@ -1,0 +1,37 @@
+{
+ "id": "ashby:turbo:9c550b28-0070-4c8f-8f62-ea8d185e16a4",
+ "state": "picked",
+ "job": {
+  "id": "ashby:turbo:9c550b28-0070-4c8f-8f62-ea8d185e16a4",
+  "ats": "ashby",
+  "board": "ashby/turbo",
+  "title": "QA Automation Engineer",
+  "company": "Turbo",
+  "location": "Salt Lake City",
+  "url": "https://jobs.ashbyhq.com/turbo/9c550b28-0070-4c8f-8f62-ea8d185e16a4",
+  "posted": "2026-12-09T17:52:11+00:00",
+  "first_seen": "2026-12-28T16:15:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Salt Lake City",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Behind every yes, there's a team. Be part of it.\nEvery business wants to grow, and growth comes from saying yes to more good customers with an experience that's fast, simple and easy to trust. Turbo makes that possible. We handle the fraud so our customers can focus on winning great business.\nTurbo, formerly TurboPass, is verification infrastructure. We verify facts at the source, so businesses can say yes faster to good people and no to fraud. More than 12,000 dealers rely on us, and we've delivered over 1.8 million reports.\nWe started in auto. Now we're expanding into housing, lending and government, with a new name, a new set of products and a new headquarters in Murray, Utah. This is the moment to join: the company is still being shaped, and the people we hire now will shape it.\n## QA Automation Engineer (First QA Hire) at Turbo\nThis is your chance to be our first QA hire and build quality engineering at Turbo from the ground up. You'll set the test strategy, choose your tools, and build automation that scales as we launch new products. You'll do it alongside an AI-forward dev team that already works with Claude, Claude Code and GitHub every day.\n## What you'll own\n• The test strategy. You decide what developer tests cover, what end-to-end automation covers, and what needs a person to check.\n• The release check. You'll run our automated release check on UAT and the end-to-end suite in CI. That means extending our existing Playwright scripts and making sure people can trust the results.\n• Testing before release. You'll test new features and risky changes before they ship, and write defect reports clear enough that anyone can reproduce them.\n• Finding the gaps. You'll track escaped defects every release and trace each one back to the gap that let it through.\n• Shaping work early. You'll work with product managers before work starts so acceptance criteria are testable, and with developers so features are built to be tested.\n• Quality across teams. You'll work with every product team and help each one see where its biggest quality risks are.\n## Your autonomy\n• You decide the test strategy, what gets automated and what gets checked by hand, and what goes into the release check.\n• You recommend go or no-go on every weekly release. The Engineering Manager makes the final call, with your judgment in hand.\n• You escalate recurring quality problems in a team or area to the Engineering Manager.\n## Who you'll work with\nYou'll report to the Engineering Manager. You'll work with developers on every product team, product managers, DevOps on test environments, and the CTO on release acceptance.\n## What success looks like\nFirst 90 days\n• You run the weekly UAT release check on your own\n• You have a written test strategy agreed with the Engineering Manager\n• The end-to-end suite runs reliably in CI\n3 months\n• Escaped defects per release are trending down\n• Manual release steps that depend on one specific person are replaced with automation or documented checks\n• The most important user flows have end-to-end coverage\n## What you bring\n• 3+ years of QA on web applications, including exploratory and regression testing\n• Experience building and maintaining automated end-to-end tests in CI with a browser automation framework (Playwright, Cypress or similar)\n• Working programming skills in at least one language. PHP or JavaScript is ideal.\n• Comfort using SQL, APIs and application logs to track down a defect\n• Good judgment about what to automate, what to test by hand, and what not to test at all\n• Clear written communication\nBonus points\n• Experience with PHP/Laravel applications or their testing tools, such as Pest\n• Experience testing integrations with third-party services and APIs\n• Experience in regulated or audited environments (SOC 2 or similar)\n• Experience measuring test effectiveness, for example with mutation testing\n• You've been the first QA hire before and built the practice from scratch\n## Why this role\nYou'll be the first person in this role at turbo:, so you'll define it. Your strategy will become how the team works, your release check will be how we know a release is safe to ship, and your recommendation will carry weight every week. If you want to build a QA practice yourself instead of maintaining someone else's, apply.\nApply now and help shape how Turbo ships.\nTurbo Perks\n• Flexible health coverage through Thatch. Generous coverage you can shape around you and your family.\n• Unlimited PTO and 12 paid holidays. Take the time you need to recharge.\n• 401(k) with a 4% match.\n• Our new Utah HQ. A brand-new Murray, UT office for a team that's growing fast.\n• Real scope to shape new products and markets. Your work here sets direction, not just tasks.\nEqual opportunity\nTurbo is an equal opportunity employer. We welcome people of every background and make hiring decisions based on skills, experience and the needs of the role. We do not discriminate on the basis of race, color, religion, sex, pregnancy, sexual orientation, gender identity or expression, national origin, age, disability, veteran status, genetic information or any other characteristic protected by law.\nIf you need an accommodation at any point in the hiring process, let us know and we'll work with you.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-29T02:22:20.081Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Web QA automation with Playwright, CI, SQL and APIs; matches her skills.",
+  "at": "2026-12-29T02:22:20.081Z",
+  "v": 2
+ }
+}
