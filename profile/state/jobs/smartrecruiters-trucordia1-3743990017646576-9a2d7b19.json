@@ -1,6 +1,6 @@
 {
  "id": "smartrecruiters:trucordia1:3743990017646576",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "smartrecruiters:trucordia1:3743990017646576",
   "ats": "smartrecruiters",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-30T02:22:38.437Z",
    "note": "fixed resume, 1 model call, covers 100%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-30T02:23:06.072Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -71,5 +76,13 @@
    "pct": 100,
    "missing": []
   }
+ },
+ "form": {
+  "ats": "smartrecruiters",
+  "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/Trucordia1/publication/3b1f8ada-d4d2-4adb-9c62-1ddc5e50a972?dcr_ci=Trucordia1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }

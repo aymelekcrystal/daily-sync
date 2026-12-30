@@ -1,6 +1,6 @@
 {
  "id": "workable:B9FD4CA3B1",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workable:B9FD4CA3B1",
   "ats": "workable",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-30T02:22:37.197Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-30T02:23:06.072Z",
+   "note": "6 questions"
   }
  ],
  "fit": {
@@ -72,5 +77,107 @@
     "Operational monitoring to maintain stable data flows"
    ]
   }
+ },
+ "form": {
+  "ats": "workable",
+  "url": "https://apply.workable.com/dsn/j/B9FD4CA3B1/apply/",
+  "fieldsHash": "fb9cf8c81c7a3806",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "First name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Last name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone",
+    "type": "phone",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Summary",
+    "type": "textarea",
+    "required": false
+   },
+   {
+    "key": "f5",
+    "label": "Resume",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f6",
+    "label": "Work Authorization",
+    "type": "select",
+    "required": false,
+    "options": [
+     "US Citizen",
+     "H1-B"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "text",
+    "label": "First name",
+    "required": true,
+    "answer": "Crystal",
+    "standard": false
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Last name",
+    "required": true,
+    "answer": "Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "phone",
+    "label": "Phone",
+    "required": true,
+    "answer": "9196355077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "file",
+    "label": "Resume",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Work Authorization",
+    "required": false,
+    "answer": "US Citizen",
+    "standard": false
+   }
+  ]
  }
 }

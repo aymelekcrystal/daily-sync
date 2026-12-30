@@ -1,6 +1,6 @@
 {
  "id": "workday:procore|wd12|Procore_External_Careers:Staff-QA-Engineer_R0019343",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:procore|wd12|Procore_External_Careers:Staff-QA-Engineer_R0019343",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-30T02:22:44.979Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-30T02:23:06.072Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "quality metrics and actionable dashboards for engineering leadership"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://procore.wd12.myworkdayjobs.com/Procore_External_Careers/job/US---Texas---Austin/Staff-QA-Engineer_R0019343",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

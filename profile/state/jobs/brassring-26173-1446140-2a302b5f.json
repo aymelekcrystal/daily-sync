@@ -1,6 +1,6 @@
 {
  "id": "brassring:26173/1446140",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "brassring:26173/1446140",
   "ats": "brassring",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-30T02:22:43.935Z",
    "note": "fixed resume, 1 model call, covers 85%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-30T02:23:06.072Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -74,5 +79,13 @@
     "Node.JS/Angular"
    ]
   }
+ },
+ "form": {
+  "ats": "brassring",
+  "url": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26173&siteid=5197&PageType=JobDetails&jobid=1446140#jobDetails=1446140_5197",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "jobscore:a2zraVSVzcwR7cinoBjanY",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "jobscore:a2zraVSVzcwR7cinoBjanY",
   "ats": "jobscore",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-30T02:22:43.544Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-30T02:23:06.072Z",
+   "note": "manual: the site shows a bot check"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Testing distributed systems, microservices and networked applications"
    ]
   }
+ },
+ "form": {
+  "ats": "jobscore",
+  "url": "https://careers.jobscore.com/apply_flow/standard_applications/apply?job_id=a2zraVSVzcwR7cinoBjanY",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the site shows a bot check"
  }
 }
