@@ -1,6 +1,6 @@
 {
  "id": "workday:regions.wd5.myworkdayjobs.com/job/Hoover-AL---Riverchase-Operations-Center-Birmingham-AL/Quality-Testing-Specialist-II--Location--Birmingham--AL-_R108557",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:regions.wd5.myworkdayjobs.com/job/Hoover-AL---Riverchase-Operations-Center-Birmingham-AL/Quality-Testing-Specialist-II--Location--Birmingham--AL-_R108557",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-30T02:23:04.593Z",
+   "note": "fixed resume, 1 model call, covers 88%"
   }
  ],
  "fit": {
@@ -34,5 +39,39 @@
   "at": "2026-12-30T02:21:19.535Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_regions_wd5_myworkdayjobs_com_job_Hoover-AL---Riverchase-Operations-Center-Birmingham-AL_Quality-Testing-Special/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T7",
+   "T12",
+   "T6",
+   "T3",
+   "T5",
+   "A6",
+   "A7",
+   "A2",
+   "A8",
+   "A1",
+   "P1",
+   "P2",
+   "P11",
+   "P10",
+   "P8",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 88,
+   "missing": [
+    "Analyze processes and recommend improvements"
+   ]
+  }
  }
 }

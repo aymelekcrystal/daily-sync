@@ -1,6 +1,6 @@
 {
  "id": "workday:huntington|wd12|hnbcareers:QA-Testing-Analyst_R0078692",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:huntington|wd12|hnbcareers:QA-Testing-Analyst_R0078692",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-30T02:22:36.031Z",
+   "note": "fixed resume, 1 model call, covers 85%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Plain software QA testing role, entry-level requirements, office in US.",
   "at": "2026-12-30T02:21:19.535Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_huntington_wd12_hnbcareers_QA-Testing-Analyst_R0078692/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T7",
+   "T6",
+   "T12",
+   "T1",
+   "T3",
+   "T4",
+   "A2",
+   "A6",
+   "A7",
+   "A3",
+   "A4",
+   "P1",
+   "P2",
+   "P11",
+   "P10",
+   "P7",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 85,
+   "missing": [
+    "Update test cases based upon approved change requests",
+    "Estimate test efforts"
+   ]
+  }
  }
 }
