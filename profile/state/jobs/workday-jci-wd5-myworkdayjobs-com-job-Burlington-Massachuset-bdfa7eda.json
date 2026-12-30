@@ -1,0 +1,42 @@
+{
+ "id": "workday:jci.wd5.myworkdayjobs.com/job/Burlington-Massachusetts-United-States-of-America/Software-QA-Engineer_WD30285402",
+ "state": "skipped",
+ "job": {
+  "id": "workday:jci.wd5.myworkdayjobs.com/job/Burlington-Massachusetts-United-States-of-America/Software-QA-Engineer_WD30285402",
+  "ats": "workday",
+  "board": "workday/Johnson Controls",
+  "title": "Software QA Engineer",
+  "company": "Johnson Controls",
+  "location": "Burlington-Massachusetts-United States of America",
+  "url": "https://jci.wd5.myworkdayjobs.com/jci/job/Burlington-Massachusetts-United-States-of-America/Software-QA-Engineer_WD30285402",
+  "posted": "2026-12-28T00:00:00+00:00",
+  "first_seen": "2026-12-29T16:00:00+00:00",
+  "salary": "$100,000 – $120,000",
+  "kind": "move",
+  "why": "Relocation: office in Burlington-Massachusetts-United States of America",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Job Description\nAt Johnson Controls, we transform the environments where people live, work, learn, and play. As a global leader in smart, healthy, and sustainable buildings, we are committed to delivering innovative technologies and solutions that help our customers achieve their goals.\nThermal constraints limit AI infrastructure, semiconductor equipment, power electronics, and defense systems. Enabled by the Stack Forging™ process, Johnson Controls produces high-performance thermal components and cooling loop solutions designed for direct integration into AI, HPC, and mission-critical systems.\nAs a Software QA Engineer, you will work with an interdisciplinary team to ensure the quality of the software that runs the Stack Forging process, including the Slicer that prepares parts for production and the machine software that operates production equipment. You will be part of our DevOps and Quality practice, working closely with a senior DevOps engineer who brings a QA background. In this role, you will help drive test strategy and release qualification for both the Slicer and machine software, build automated regression suites, and share ownership of the team's build, test, and deployment pipelines.\nYour end users are in the building, and the machines you test are on the production floor.\nWhat You Will Do\nResponsibilities are subject to change based on business needs.\nDefine the test strategy for the Slicer and the machine software, from unit tests and simulation to on-machine tests.\nValidate Slicer output (geometry, layer data, and machine instructions) against reference parts, and build and maintain a regression set of real production parts for every Slicer release.\nOwn release qualification and sign-off for Slicer and machine-software releases, and run regression tests on the machines during scheduled production windows.\nWork with Production Support and Manufacturing Engineering to reproduce and isolate issues reported from the production floor, document them in Jira, and track them to closure.\nCo-own CI pipelines and the Docker/Ansible deployment of machine software and test environments together with the DevOps engineer.\nDevelop and maintain the simulation-based test environment for the machine software, including controller simulators, test harnesses, and fault scenarios, together with Controls and Software Engineers, and keep it running in CI as an automated regression suite.\nWork with Process, Controls, and Manufacturing Engineers to verify fixes before machines return to production.\nWhat We Look For\nRequired Qualifications\n3+ years in software QA, test engineering, or an SDET role, including testing software that interacts with hardware, devices, or instruments.\nHands-on test automation in Python or TypeScript (pytest, Playwright, Jest, or similar).\nWorking knowledge of Linux, Git, containers, and CI pipelines.\nExperience with test planning and defect tracking in Jira or equivalent.\nWillingness to work on a production floor around industrial equipment, with required PPE.\nFour-year degree in Computer Science, Computer Engineering, or a related field (or equivalent experience).\nPreferred Qualifications\nTesting against a hardware simulator or hardware-in-the-loop setup.\nAPI testing (REST/gRPC), particularly against Node/NestJS services.\n3D geometry, CAD/CAM, or slicing software; motion controllers, PLCs, or G-code.\nKubernetes, Ansible, or Docker Compose.\nAbility to read C++, Python, and TypeScript.\nExperience on a team scaling from prototype to production.\nHIRING SALARY RANGE: $100,000 - $120,000 (Salary to be determined by the education, experience, knowledge, skills, and abilities of the applicant, internal equity, and alignment with market data).The posted salary range reflects the target compensation for this role. However, we recognize that exceptional candidates may bring unique skills and experiences that exceed the typical profile. If you believe your background warrants consideration beyond the stated range, we encourage you to apply. To support an efficient and fair hiring process, we may use technology assisted tools, including artificial intelligence (AI), to help identify and evaluate candidates. All hiring decisions are ultimately made by human reviewers. For details, please visit the About Us tab on the Johnson Controls Careers site at is an Equal Opportunity Employer and does not discriminate on the basis of any protected categories.\n#LI-HYBRID\nJohnson Controls International plc. is an equal employment opportunity and affirmative action employer and all qualified applicants will receive consideration for employment without regard to race, color, religion, sex, national origin, age, protected veteran status, genetic information, sexual orientation, gender identity, status as a qualified individual with a disability or any other characteristic protected by law. To view more information about your equal opportunity and non-discrimination rights as a candidate, visit EEO is the Law. If you are an individual with a disability and you require an accommodation during the application process, please visit here.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Requires hardware-interaction testing on a production floor with industrial equipment. (\"i"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires hardware-interaction testing on a production floor with industrial equipment. (\"including testing software that interacts with hardware, devices, or instruments\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "jazzhr:3JlzfDuLtj",
+ "state": "skipped",
+ "job": {
+  "id": "jazzhr:3JlzfDuLtj",
+  "ats": "jazzhr",
+  "board": "jazzhr/rockITdata",
+  "title": "Integration Tester",
+  "company": "rockITdata",
+  "location": "Remote",
+  "url": "https://rockitdata.applytojob.com/apply/jobs/details/3JlzfDuLtj",
+  "posted": "2026-12-29T16:00:00+00:00",
+  "first_seen": "2026-12-29T16:00:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Driven by Innovation and built on Trust, rockITdata is a unique SDVOSB services company that partners with leading commercial healthcare/life sciences organizations on cutting edge innovations - think AI, automation and data transformation. We then bring those commercially tested solutions to government entities to deliver predictable, measurable impact for the American taxpayer and consumer. The Integration Tester is responsible for validating and testing integrations across Amazon Connect, AWS Bedrock, Amazon Kinesis, Salesforce, Verint, and related AWS GovCloud services within a FedRAMP High (IL4) environment. This role ensures that real-time and post-call data pipelines, AI-driven workflows, Salesforce integrations, and operational monitoring components function reliably, securely, and according to business and compliance requirements.\n## Key Responsibilities\n• Test AWS Lambda functions that orchestrate AI inference calls to Bedrock Agents, process Contact Lens transcript streams, and write structured data to Salesforce\n• Validate real-time data pipelines from Amazon Connect through Kinesis to downstream systems including Bedrock, Salesforce, Verint, and QuickSight\n• Perform integration testing for near-real-time Lambda-to-Salesforce data delivery during live calls for AI Coaching capabilities\n• Validate Salesforce Platform Events and Streaming API integrations used to push coaching prompts to agents in real time\n• Test Lightning Web Components (LWC) within Salesforce agent workspaces to ensure proper display of AI coaching prompts, compliance alerts, recommended actions, and knowledge suggestions\n• Validate Amazon Lex bot intents, slot types, and fulfillment workflows for IVR Call Taking virtual agents\n• Test post-call summarization workflows including Contact Lens transcript processing, Bedrock inference, Guardrails validation, and Salesforce case record creation\n• Verify integrations between AI-generated summaries, call metadata, quality scores, and Verint quality management systems\n• Validate CloudWatch alarms, anomaly detection configurations, operational monitoring dashboards, and alerting workflows\n• Execute integration, regression, end-to-end, system, and user acceptance testing across Dev, Test, UAT, and Production environments\n• Develop and maintain test plans, test cases, automated test scripts, and test evidence documentation\n• Support infrastructure validation for CloudFormation or CDK deployments\n• Participate in DevSecOps processes including automated testing, code validation, security-focused reviews, and CAB-approved deployment verification via ServiceNow\n• Collaborate with Security Engineers to validate TLS 1.2/1.3 encryption, IAM least-privilege access controls, logging, and SIEM integration compliance\n• Identify, document, track, and retest defects through resolution\n## Required Qualifications\n• 4+ years of experience in software testing, integration testing, or QA engineering within AWS cloud environments\n• Experience testing serverless AWS applications including Lambda, API Gateway, Kinesis, S3, DynamoDB, and CloudWatch\n• Hands-on experience validating Amazon Connect contact flows, Amazon Lex bots, and Contact Lens integrations\n• Experience testing Salesforce integrations including REST/SOAP APIs, Platform Events, Streaming API, or Salesforce Connect\n• Familiarity with Salesforce Lightning Web Components (LWC) testing methodologies\n• Experience validating real-time streaming architectures using Amazon Kinesis Data Streams and/or Firehose\n• Knowledge of API testing tools such as Postman, SoapUI, or equivalent\n• Experience creating and executing automated and manual test cases for distributed systems and integrations\n• Understanding of CI/CD pipelines and DevSecOps testing practices\n• Knowledge of IAM policy validation, VPC networking, and AWS GovCloud security best practices\n• Experience working within FedRAMP, NIST 800-53, or equivalent federal compliance frameworks\n• Strong analytical, troubleshooting, and defect management skills\n• Bachelor’s degree in Computer Science, Information Systems, Software Engineering, or related field (or equivalent experience)\n## Preferred Qualifications\n• AWS certifications such as AWS Certified Developer, Solutions Architect, or DevOps Engineer\n• Experience testing AI/ML inference pipelines and Amazon Bedrock integrations\n• Prior experience supporting FedRAMP High or IL4/IL5 AWS GovCloud programs\n• Familiarity with Amazon QuickSight dashboard validation and reporting\n• Experience testing Verint workforce management or quality management integrations\n• Healthcare industry experience including HIPAA, PHI, or TRICARE environments\n• Experience with ServiceNow change management and CAB approval processes\n• Familiarity with automated testing frameworks for APIs and cloud-native applications\nHere at rockITdata, we are committed to following our 10 Guiding Principles.\nOur Guiding Principles define our culture. They’re who we are, how we work, and what inspires us to be the best. We empower our people to be themselves and encourage an entrepreneurial way of thinking. In our challenging, fast-paced environment, no day is the same.\nKnow the Why.\nValue People Above All Else.\nTransparency to a Fault.\nProgress, Not Perfection.\nBe Good by Doing Good.\nSmart People Can Disagree.\nBend but Don’t Break.\nRepresent Your Brand.\nThink Differently.\nBe Amazing, Be Fearless, Smile, Have Fun!\nInterested in joining something unique? Join us on our rockIT ship as we begin to blast off to the next chapter in our organization!\nrockITdata has become aware of a recruitment scam where unauthorized individuals are impersonating rockITdata recruiters, issuing fake job offers, and attempting to setup payment for the job seeker’s new hire costs. No one is ever required to complete any monetary transactions before starting employment with rockITdata. Legitimate rockITdata communications only come from @rockitdata.com email addresses and our official Applicant Tracking system, JazzHR (@applytojob.com email addresses). Please refer to our official Careers page at www.rockitdata.com/careers to accurately submit your application with us. You may also verify any suspicious communication by contacting our recruitment team directly through our official email, dreamjob@rockitdata.com.\nrockITdata is an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to sex, race, color, religion, national origin, disability, protected Veteran status, age, or any other characteristic protected by law.\nrockITdata wants all interested and qualified candidates to be able to use our career site to review and apply for employment opportunities. If you have a disability and need an accommodation to access the application process, please contact us for assistance at dreamjob@rockitdata.com.\nApply Now\nShare Job",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Requires Salesforce, Amazon Connect, AWS GovCloud/FedRAMP experience she lacks. (\"Experien"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires Salesforce, Amazon Connect, AWS GovCloud/FedRAMP experience she lacks. (\"Experience testing Salesforce integrations including REST/SOAP APIs, Platform Events, Streaming API, or Salesf\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

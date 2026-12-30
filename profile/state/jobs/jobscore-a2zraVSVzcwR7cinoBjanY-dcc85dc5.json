@@ -1,0 +1,37 @@
+{
+ "id": "jobscore:a2zraVSVzcwR7cinoBjanY",
+ "state": "picked",
+ "job": {
+  "id": "jobscore:a2zraVSVzcwR7cinoBjanY",
+  "ats": "jobscore",
+  "board": "jobscore/MatrixSpace",
+  "title": "Software QA Lead",
+  "company": "MatrixSpace",
+  "location": "Hybrid in Burlington, MA",
+  "url": "https://careers.jobscore.com/careers/matrixspace/jobs/software-qa-lead-a2zraVSVzcwR7cinoBjanY?ref=rss&sid=68",
+  "posted": "2026-12-28T20:34:49+00:00",
+  "first_seen": "2026-12-29T16:00:00+00:00",
+  "salary": "From $160,000 to $180,000 per year",
+  "kind": "move",
+  "why": "Relocation: office in Hybrid in Burlington, MA",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Help MatrixSpace ship AI Systems Platform software that works reliably wherever customers deploy it.\nMatrixSpace develops AI-enabled radar and sensing systems that help people understand what's happening in the world around them. By combining advanced radar, edge computing, and AI, we deliver situational awareness in environments where traditional sensing solutions struggle.\nWe're looking for a Software QA Lead to shape how we test software that connects sensors and processes their data across distributed edge, cloud, and on-premises environments. You'll set the test strategy, build automation, and work with software developers to find regressions and assess weekly release candidates under conditions that mirror real deployments.\nIf you're hands-on with test automation, curious about how distributed systems fail, and clear about release risk, we'd love to talk.\nWhat You'll Do\nLead software quality engineering across our AI Systems Platform. Define test strategies, plans, and acceptance criteria for functional, integration, end-to-end, regression, performance, and reliability testing.\nCoordinate and run weekly release candidate evaluations. Identify regressions, share findings, and assess readiness for release.\nBuild and maintain automated tests, test frameworks, tooling, and environments that reflect how customers deploy the platform.\nReview automated and manual test coverage with software developers and close the gaps that pose the most risk.\nReproduce defects across distributed systems and work with developers to trace and resolve root causes.\nIntegrate automated tests and quality checks into continuous integration and delivery (CI/CD) pipelines and release workflows. Use quality metrics to improve testability and help the team catch problems earlier as development scales.\nWhat We're Looking For\nThis position requires working directly or indirectly with the US Government in restricted environments. Candidates must be legally authorized to work in the United States without employer sponsorship and may be required to obtain and maintain a U.S. government security clearance in the future.\nRequired\n6-10 years in software engineering, software quality engineering, or test automation, including experience leading technical quality initiatives.\nStrong Python programming and scripting skills for building maintainable automated tests and supporting tools.\nExperience testing distributed systems, REST APIs, microservices, and networked applications.\nExperience with Linux, containerized applications, and CI/CD, plus a solid understanding of testing methods, automation frameworks, and software release lifecycles.\nAbility to troubleshoot across system components and communicate findings and release risks to engineers from different disciplines.\nSomeone Who Will Thrive in This Role\nWhen a failure shows up on an edge device but never in the cloud, you want to recreate the deployment and trace what changed.\nWhen a release candidate behaves unexpectedly, you can explain which deployments are affected, what you’ve verified, and what still needs testing.\nYou notice when a manual check keeps coming up before each release, and you look for a way to turn it into a test the team can run on every build.\nYou've enjoyed working on a growing team where deployment priorities can change midweek and you have room to reset the test plan with developers.\nBonus Points\nExperience with edge computing, embedded Linux, IoT, or distributed sensor systems.\nExperience with cloud infrastructure, Docker, or Kubernetes.\nFamiliarity with hardware-in-the-loop testing, simulation, or automated system test environments.\nExperience testing AI/ML products or real-time data processing systems, or running performance, scalability, resilience, or fault-injection tests.\nFamiliarity with C++, Go, TypeScript, or similar languages, or experience building out quality engineering practices at a growing product company.\nYour work will help developers catch failures earlier and give teams deploying the platform a clearer picture of how each release will behave in the field. If that sounds exciting, we'd love to hear from you.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Hands-on software test automation lead, Python, REST APIs, CI/CD; 6-10 years.",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:echodynecorp:4739204006",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:echodynecorp:4739204006",
+  "ats": "greenhouse",
+  "board": "greenhouse/echodynecorp",
+  "title": "Principal Software Developer in Test",
+  "company": "Echodyne Corp",
+  "location": "Kirkland, WA (+1 more)",
+  "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4739204006",
+  "posted": "2026-12-29T23:43:43+00:00",
+  "first_seen": "2026-12-30T00:00:01+00:00",
+  "salary": "$164,594 – $246,788",
+  "kind": "move",
+  "why": "Relocation: office in Kirkland, WA (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Radar Reinvented.\nEchodyne designs and manufactures high-performance short- and medium-range radars that help machines make sense of the world around them. Airspace awareness is our core mission, and our radars also serve as a primary sensor on advanced crewed and uncrewed platforms on land, at sea, and in the air. Our patented MESA® technology uses a patented physics-design approach (metamaterials) that delivers exceptional radar performance to enhance safety and security missions around the globe. With customers in more than 40 countries, Echodyne is a global leader in radar systems and is positioned for dynamic growth in new markets and technologies. At Echodyne, you’ll be a key partner in building market-leading, world-class hardware and software systems that bring next-generation radar to market. Come join us!\nWe’re seeking a Principal Software Developer in Test to own the technical direction of firmware test automation and application test automation. In this hands-on individual contributor role, you’ll work with Firmware Test to verify embedded firmware on target radar hardware and with Application Test to verify web applications, APIs, backend services, and workflows that span radar hardware and cloud services.\nWHO YOU ARE\nYou bring software engineering discipline to test automation. You write maintainable code, design frameworks that test engineers can extend, and debug failures across firmware, hardware, applications, and test environments. You help each team decide what to automate and at which layer so tests provide timely feedback and failures are easy to reproduce. You mentor engineers through design and code reviews and stay hands-on with implementation.\nRESPONSIBILITIES\n• Set technical direction for each team’s test automation. Design, build, and maintain the frameworks, regression suites, and tools that support each team’s verification goals.\n• Partner with Firmware Test to automate verification on target radar hardware and hardware-in-the-loop (HIL) benches. Build tooling for firmware flashing, device control, test setup, and collection of logs and results across firmware versions and hardware revisions.\n• Partner with Application Test to build automated UI, API, and service-level regression suites. Develop test fixtures and data setup for end-to-end workflows, including checks for data integrity, delivery timing, and recovery across radar hardware and cloud services.\n• Work with DevOps and project teams to integrate firmware and application regression suites into GitLab CI/CD as each project transitions. Capture the build, hardware configuration, and test environment used for each run. Improve regression reliability by addressing flaky tests and recurring setup failures.\n• Work with Firmware, Software Development, Hardware, and Systems Engineering to improve testability early. Lead investigations into complex failures and help teams determine whether they originate in the product, test code, lab equipment, or test environment.\n• Mentor engineers through framework design and code reviews. Help each test team prioritize automation based on product risk and use regression results to identify coverage gaps during release-readiness reviews.\nREQUIRED SKILLS / EXPERIENCE\n• Minimum 10 years of experience in software development in test, test automation, software engineering, or a related field, including technical leadership on complex automation efforts.\n• Bachelor of Science degree in electrical engineering, computer engineering, computer science, or equivalent military / industry experience.\n• Strong Python development skills and experience designing, implementing, and maintaining automated regression frameworks. Practical knowledge of Linux, Git, and CI/CD.\n• Experience building automated tests for embedded products on target hardware and diagnosing failures that may originate in firmware, hardware, or the test environment.\n• Experience designing and implementing UI and API automation for complex web applications and RESTful APIs using Playwright, Selenium, or comparable tools. Experience testing end-to-end workflows across components.\n• Experience using product risk to prioritize automation, identify gaps in test evidence, and communicate remaining risks to technical and program stakeholders.\nWHAT SETS YOU APART\n• Experience testing real-time or timing-sensitive embedded systems, particularly radar or other programmable radio-frequency (RF) hardware.\n• Experience with embedded C or C++ debugging, lab instrumentation, or scaling HIL test environments across hardware revisions and firmware builds.\n• Experience testing distributed systems or data pipelines across devices and cloud services, including products with hardware or firmware dependencies.\n• Experience improving traceability from requirements and acceptance criteria to automated tests, defects, and release evidence.\nEchodyne’s technology is export controlled by the U.S. Government and we must evaluate an applicant’s eligibility to handle export-controlled information or obtain required Government authorizations.  Therefore, we will ask you as part of the application process to identify whether you are a U.S. Citizen or green card holder, or have asylum/refugee status in the U.S.\n## WHAT WE OFFER\n## This is an exempt role.\nThe expected annual salary range for this role is\n$164,594 — $246,788 USD\nIf your skills generally align but not perfectly, please apply anyway. There may be another role that’s a great fit for you!\nWe offer competitive compensation and benefits to our full-time, US-based employees, including:\n• RSU (Restricted Stock Units)\n• Generous Benefits:\n• Fully-paid medical, dental, and vision insurance premiums for you\n• Choice of PPO or HDHP/HSA\n• Virtual Care – 98Point6\n• Employee Assistance Program\n• Mental Health coverage through Springhealth & Talkspace (Premera)\n• Travel Assistance Insurance\n• Company Paid Life Insurance\n• Company Paid Short & Long Term Disability\n• Flexible PTO (exempt) / 15 days per year (non-exempt)\n• 401(k) match\n• Pet Insurance\n• Prepaid Legal Program\n• Commuter Benefits\n• Paid Company Holidays\nAll qualified applicants receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, age, status as a protected veteran or any other characteristic protected by law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Requires 10+ years plus embedded/HIL hardware testing. (\"Minimum 10 years of experience in"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years plus embedded/HIL hardware testing. (\"Minimum 10 years of experience in software development in test, test automation\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

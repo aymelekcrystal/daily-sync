@@ -1,0 +1,42 @@
+{
+ "id": "jazzhr:SoKFKG1JmN",
+ "state": "skipped",
+ "job": {
+  "id": "jazzhr:SoKFKG1JmN",
+  "ats": "jazzhr",
+  "board": "jazzhr/Watu",
+  "title": "Senior QA Engineer",
+  "company": "Watu",
+  "location": "Remote",
+  "url": "https://watu.applytojob.com/apply/jobs/details/SoKFKG1JmN",
+  "posted": "2026-12-29T16:00:00+00:00",
+  "first_seen": "2026-12-29T16:00:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "Senior QA Engineer\nWatu · Technology Organisation · Reports to Tech Lead\nLocation\nEurope\nReports to\nTech Lead of assigned squad (standards & tooling: QA Chapter Lead)\nSquad embedding\nOne Senior QA Engineer per squad on complex or high-risk domains - full member of all ceremonies, all sprints\nSeniority\nSenior - 5+ years QA engineering experience, with demonstrated technical leadership within a squad\n## About Watu\nWatu is a fintech company operating across Africa and Latin America, providing device financing and financial services to customers historically excluded from the formal financial system. We finance motorcycles, smartphones and other productive assets through a technology-first, data-driven approach - enabling customers to own income-generating assets and build credit histories.\nOur platform supports millions of customer journeys across Kenya, Uganda, Tanzania, Ivory Coast, Ghana, and beyond, with continued expansion into LATAM.\n## The Role\nAs a Senior QA Engineer at Watu, you are embedded in a squad - the senior technical authority on quality within it. You do everything a QA Engineer does - ceremonies, acceptance criteria, automated test suites, the Definition of Done - but you also own the harder problems: test architecture, performance and load testing, contract testing, and the squad's most complex integration surfaces.\nYou report to your squad's Tech Lead for day-to-day work. For QA standards and tooling, you sit in the QA Chapter led by the QA Chapter Lead, who reports to the Head of Engineering. You are the natural deputy to the QA Chapter Lead - representing your squad in the QA Guild when needed, mentoring QA Engineers across the chapter, and often owning a specific chapter-wide initiative (a framework, a tooling migration, a testing discipline) end to end.\nThis is a senior individual-contributor role, not a management role. You lead through technical depth and example, not through authority over other QA engineers' day-to-day work.\n## What You Will Do\n• Attend all squad ceremonies - sprint planning, daily standup, review, retrospective - as a full member of the squad, not a downstream recipient of work.\n• Define acceptance criteria with the Product Owner before each sprint, and push back on ambiguity before development starts, not after.\n• Own test architecture for your squad's domain - the structure of the test pyramid, how unit, integration, contract, and E2E tests fit together, and where the squad's coverage gaps are.\n• Lead performance and load testing for your squad - establishing baselines, identifying throughput and concurrency limits, and surfacing risk before it reaches production.\n• Own the squad's Definition of Done quality gate, and act as the final internal check before anything ships to staging or production.\n• Mentor QA Engineers in your squad and across the chapter - reviewing their test design, raising the bar on automation quality, and helping them grow into the standards the Chapter Lead sets.\n• Deputise for the QA Chapter Lead where needed - representing your squad's QA practice in the monthly QA Guild, and contributing directly to chapter-wide standards, tooling decisions, and onboarding material.\n• Own a chapter-level initiative - for example, the contract-testing framework, the performance-testing toolkit, or AI-assisted test generation - evaluating, implementing, and documenting it for the whole function.\n• Triage the squad's hardest test failures - distinguishing flaky tests from real regressions in complex, high-traffic, or high-risk areas of the system.\n• Use AI/LLM tooling actively: test case generation, synthetic test data, regression triage, and documentation are all areas where AI accelerates QA work.\n## Who You Are\n## Essential\n• 5+ years of QA engineering experience in a software product environment, with a track record of owning test strategy for a complex domain, not just executing within it.\n• Strong automation engineering skills - you write test code to a production standard, in Java, Python, or JavaScript, and your suites are maintainable, readable, and stable in CI.\n• API testing depth - REST API testing, contract testing, integration test design, HTTP semantics, and JSON schema validation.\n• Experience with performance and load testing - you can design and run load tests, interpret throughput and concurrency results, and translate them into engineering action.\n• Comfortable operating without a QA manager above you, and confident enough in your technical judgement to mentor others and represent QA practice beyond your own squad.\n• Experience in Java-based backend environments - you can read Java code, understand the architecture, and write tests that reflect it accurately.\n## Strongly preferred\n• Experience in fintech, payments, or digital financial services - you understand the stakes of testing systems that move money.\n• Experience with contract testing (Pact or equivalent) in a microservices environment.\n• Mobile app testing experience - Android in particular, whether automation (Espresso, Appium) or structured manual testing with a regression framework.\n• Experience mentoring other QA engineers, running internal training, or contributing to a QA chapter, guild, or community of practice.\n• Familiarity with AI-assisted test generation tooling - test case generation, regression triage, and synthetic test data creation using LLMs.\n## How to Apply\nSend your CV and a brief note on why this role to the Watu talent team. We run a structured process: an initial conversation with the relevant Head of Engineering, a technical interview, and a final conversation with the wider leadership team. We move quickly for the right candidate.\nWe are an equal opportunity employer and actively work to build a team that reflects the diversity of the markets we serve.\nAll personal information provided will be processed in accordance with applicable data protection laws and regulations and used solely for recruitment and selection purposes.\nWatu · Technology Organisation · Senior QA Engineer\nApply Now\nShare Job",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Europe-based role, tied to European working hours and location. (\"Location Europe\")"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Europe-based role, tied to European working hours and location. (\"Location Europe\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

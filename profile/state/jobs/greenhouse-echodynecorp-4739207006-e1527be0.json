@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:echodynecorp:4739207006",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:echodynecorp:4739207006",
+  "ats": "greenhouse",
+  "board": "greenhouse/echodynecorp",
+  "title": "Principal Application Test Engineer",
+  "company": "Echodyne Corp",
+  "location": "Kirkland, WA – Hybrid (+1 more)",
+  "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4739207006",
+  "posted": "2026-12-30T00:39:32+00:00",
+  "first_seen": "2026-12-30T00:45:00+00:00",
+  "salary": "$164,594 – $246,788",
+  "kind": "move",
+  "why": "Relocation: office in Kirkland, WA – Hybrid (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Radar Reinvented.\nEchodyne designs and manufactures high-performance short- and medium-range radars that help machines make sense of the world around them. Airspace awareness is our core mission, and our radars also serve as a primary sensor on advanced crewed and uncrewed platforms on land, at sea, and in the air. Our patented MESA® technology uses a patented physics-design approach (metamaterials) that delivers exceptional radar performance to enhance safety and security missions around the globe. With customers in more than 40 countries, Echodyne is a global leader in radar systems and is positioned for dynamic growth in new markets and technologies. At Echodyne, you’ll be a key partner in building market-leading, world-class hardware and software systems that bring next-generation radar to market. Come join us!\n## Echodyne is seeking a Principal Application Test Engineer to lead the technical design and execution of application testing for our radar products, covering web applications, APIs, backend services, and workflows that span radar hardware and cloud services. In this hands-on individual contributor role, you’ll report to the Sr. Software Engineering Manager, Application Test, and help engineering teams make release decisions based on clear, reproducible evidence.\n## WHO YOU ARE\nYou provide technical direction across projects and stay hands-on with test design, automation, and debugging. You know where automation will provide lasting value and where manual or exploratory testing will uncover risks. You mentor engineers and work across teams to resolve issues that span the user interface, backend services, firmware, and radar hardware.\n## RESPONSIBILITIES\n• Set technical direction for application testing across projects. Mentor test engineers through test design and automation reviews, and establish practices that teams can use across products.\n• Translate the software test roadmap, product requirements, architecture, and failure risks into test plans with measurable coverage goals, acceptance criteria, and release criteria.\n• Design and execute feature-level, integration, and end-to-end tests for web applications, APIs, and backend services. Use automated, manual, and exploratory testing to uncover edge cases and failure modes. Verify data integrity, delivery timing, and recovery after interruptions across radar hardware and cloud services.\n• Design and maintain shared test environments, test data, and automated UI and API regression suites. Integrate those suites into CI/CD pipelines so teams get reliable, repeatable feedback.\n• Partner with Software Development, Product, Firmware, Systems Engineering, and Quality to improve testability early and resolve cross-team dependencies.\n• Lead technical triage and investigation of complex defects. Reproduce failures, work with development teams to identify root causes, and verify fixes. Present coverage gaps, test reliability, and unresolved risks during release-readiness reviews.\n## REQUIRED SKILLS / EXPERIENCE\n• Minimum 10 years of experience in software testing, quality engineering, or a related field, including technical leadership on complex application verification efforts.\n• Bachelor of Science degree in electrical engineering, computer engineering, computer science, or equivalent military / industry experience.\n• Experience building or scaling software verification for complex web applications and RESTful APIs, including feature-level validation and end-to-end workflows across components.\n• Practical experience with manual UI and API testing and exploratory testing. Ability to diagnose failures across software, firmware, hardware, and test environments.\n• Experience designing and implementing UI and API automation with Python, Playwright, Selenium, or comparable tools. Practical knowledge of Linux, Git, and CI/CD.\n• Experience defining risk-based coverage and release criteria, identifying gaps in test evidence, and communicating remaining risks to technical and program stakeholders.\n## WHAT SETS YOU APART\n• Experience testing distributed systems or data pipelines across devices and cloud services, including products with hardware or firmware dependencies.\n• Experience scaling shared test environments, improving regression reliability, and reducing the time it takes to diagnose failures.\n• Experience improving traceability from requirements and acceptance criteria to tests, defects, and release evidence\nEchodyne’s technology is export controlled by the U.S. Government and we must evaluate an applicant’s eligibility to handle export-controlled information or obtain required Government authorizations.  Therefore, we will ask you as part of the application process to identify whether you are a U.S. Citizen or green card holder, or have asylum/refugee status in the U.S.\n## WHAT WE OFFER\n## This is an exempt role.\nThe expected annual salary range for this role is\n$164,594 — $246,788 USD\nIf your skills generally align but not perfectly, please apply anyway. There may be another role that’s a great fit for you!\nWe offer competitive compensation and benefits to our full-time, US-based employees, including:\n• RSU (Restricted Stock Units)\n• Generous Benefits:\n• Fully-paid medical, dental, and vision insurance premiums for you\n• Choice of PPO or HDHP/HSA\n• Virtual Care – 98Point6\n• Employee Assistance Program\n• Mental Health coverage through Springhealth & Talkspace (Premera)\n• Travel Assistance Insurance\n• Company Paid Life Insurance\n• Company Paid Short & Long Term Disability\n• Flexible PTO (exempt) / 15 days per year (non-exempt)\n• 401(k) match\n• Pet Insurance\n• Prepaid Legal Program\n• Commuter Benefits\n• Paid Company Holidays\nAll qualified applicants receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, age, status as a protected veteran or any other characteristic protected by law.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Requires 10+ years; also radar hardware testing. (\"Minimum 10 years of experience in softw"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires 10+ years; also radar hardware testing. (\"Minimum 10 years of experience in software testing, quality engineering\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

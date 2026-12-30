@@ -1,0 +1,42 @@
+{
+ "id": "jazzhr:hPuA5QCBOB",
+ "state": "skipped",
+ "job": {
+  "id": "jazzhr:hPuA5QCBOB",
+  "ats": "jazzhr",
+  "board": "jazzhr/Watu",
+  "title": "QA Chapter Lead",
+  "company": "Watu",
+  "location": "Remote",
+  "url": "https://watu.applytojob.com/apply/jobs/details/hPuA5QCBOB",
+  "posted": "2026-12-29T16:00:00+00:00",
+  "first_seen": "2026-12-29T16:00:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "QA Chapter Lead\nLocation\nEurope\nReports to\nHead of Engineering Platform\nSquad embedding\nEmbedded and active in one squad - not a standalone QA manager\nChapter scope\nPlatform: 4 Squads (4–6 embedded QA engineers)\n## About Watu\nWatu is a fintech company operating across Africa and Latin America, providing device financing and financial services to customers historically excluded from the formal financial system. We finance motorcycles, smartphones and other productive assets through a technology-first, data-driven approach - enabling customers to own income-generating assets and build credit histories.\nOur platform supports millions of customer journeys across Kenya, Uganda, Tanzania, Ivory Coast, Ghana, and beyond, with continued expansion into LATAM.\n## The Role\nThe QA Chapter Lead is a senior QA engineer who carries two roles simultaneously. First, you are an embedded QA engineer in one of the squads - attending ceremonies, writing automated tests, defining acceptance criteria, and owning the Definition of Done for your squad. Second, you are the QA Chapter Lead for your engineering function, responsible for QA standards, tooling, automation frameworks, and test strategy across all squads in the function.\nYou report to the Head of Engineering - not to a Tech Lead. This reporting line is intentional: it gives you the organisational standing to influence QA practice across squads you are not embedded in, and it ensures the Head of Engineering actively drives QA strategy rather than delegating it entirely to individual Tech Leads.\nThis is not a QA manager role. There is no QA team to manage. There is a chapter of QA engineers across squads, and you are their technical lead and standards-setter - not their line manager. The QA Guild (monthly cross-chapter meeting with the counterpart Chapter Lead from the other engineering function) is your primary mechanism for cross-function consistency.\n## What You Will Own\nAs embedded QA engineer in your squad\n• Attend all squad ceremonies - sprint planning, daily standup, sprint review, retrospective. QA is in the room from the start, not brought in at the end.\n• Define acceptance criteria with the Product Owner before each sprint. Stories without clear acceptance criteria do not enter the sprint.\n• Write and maintain automated test suites for your squad's domain - unit, integration, E2E as appropriate. Test coverage is your responsibility.\n• Own the squad's Definition of Done quality gate - nothing ships without passing the criteria you have defined and maintained.\nAs QA Chapter Lead across your function\n• Define and maintain QA standards for the function: test pyramid structure, automation tooling, naming conventions, coverage thresholds, and CI gate configuration.\n• Onboard new QA engineers into the chapter - they join a squad, but they join your standards. Define the onboarding process and the baseline expectations.\n• Run the monthly QA Guild with the counterpart Chapter Lead from the other engineering function. Alignment on tooling, shared frameworks, and Definition of Done consistency across the full engineering organization.\n• Own the automation framework selection and evolution - evaluate new tooling, deprecate old, and maintain documentation that any QA engineer can follow.\n• Report to the Head of Engineering on QA chapter health: coverage trends, flaky test rates, automation backlog, and any systemic quality issues.\n## Who You Are\nEssential\n• 5+ years of software QA experience with at least 2 years in a Lead QA role where you drove test strategy across more than one team.\n• Strong automation engineering skills - you write test code to a production standard. Your test suites are maintainable, readable, and run reliably in CI.\n• Experience with API testing at depth: REST, contract testing, integration test design. Most of Watu's QA surface area is backend and API-level.\n• Experience defining and maintaining QA standards in an Agile squad environment - not as a gatekeeper at the end of a sprint, but as an embedded contributor from day one.\n• Experience in Java-based backend environments - you can read Java code, understand the architecture, and write tests that reflect it accurately.\nStrongly preferred\n• Experience in fintech, payments, or digital financial services - you understand what it means to test systems that move money.\n• Experience with performance and load testing - understanding payment rail throughput, API concurrency limits, and how to surface them before production does.\n• Mobile app testing experience is mandatory for one of the QA Chapter roles (Android surface).\n• Experience building or evolving a QA chapter, guild, or community of practice across multiple teams.\n• Familiarity with AI-assisted test generation tooling - test case generation, regression triage, and synthetic test data creation using LLMs.\n## How to Apply\nSend your CV and a brief note on why this role to the Watu talent team. We run a structured process: an initial conversation with the relevant Head of Engineering, a technical interview, and a final conversation with the wider leadership team. We move quickly for the right candidate.\nWe are an equal opportunity employer and actively work to build a team that reflects the diversity of the markets we serve.\nAll personal information provided will be processed in accordance with applicable data protection laws and regulations and used solely for recruitment and selection purposes.\nWatu · Technology Organization · QA Chapter Lead\nApply Now\nShare Job",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Europe-based role, tied to European working hours and location. (\"Location Europe\")"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Europe-based role, tied to European working hours and location. (\"Location Europe\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

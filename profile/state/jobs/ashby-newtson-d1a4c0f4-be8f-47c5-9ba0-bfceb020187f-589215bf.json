@@ -1,0 +1,42 @@
+{
+ "id": "ashby:newtson:d1a4c0f4-be8f-47c5-9ba0-bfceb020187f",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:newtson:d1a4c0f4-be8f-47c5-9ba0-bfceb020187f",
+  "ats": "ashby",
+  "board": "ashby/newtson",
+  "title": "Multimodal Data QA & Curation Specialist",
+  "company": "Newtson",
+  "location": "San Francisco, CA",
+  "url": "https://jobs.ashbyhq.com/newtson/d1a4c0f4-be8f-47c5-9ba0-bfceb020187f",
+  "posted": "2026-12-11T19:27:30+00:00",
+  "first_seen": "2026-12-29T16:15:00+00:00",
+  "salary": "$64,000 – $110,000",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Base Comp: $64k - $110k\nTotal Comp: $88k up to $220k+ for exceptional performance\n## The Opportunity\nNewtson Industries is hiring a Multimodal Data QA & Curation Specialist to work alongside Inventor & CEO Dylan Gastel, our Founding Manufacturing Data Operations Lead, our Founding AI Researcher, and our Founding Software Engineers, owning daily quality control, curation, and structured task labeling across tens of thousands of hours of U.S. factory egocentric video and high-speed robot telemetry. Garbage data ruins frontier models; you ensure Newtson trains on the cleanest, highest-signal physical AI dataset on Earth. Newtson is in the business of inventing technologies that are #1 in the world. You will be a part of making history.\n## How We Operate\nNewtson is building a team of S-tier individual contributors who operate as CEOs of their own internal startup, advancing their key initiative within the greater business. We are not seeking senior-level executives who wish to build a large org to manage. We are seeking the hungriest, highest-output individuals who believe their potential is at least 10 times higher than their current compensation structure allows for. If you are the type of person who feels like you can do the work of 10 of your peers, and you wish to be compensated accordingly, Newtson is the place for you. If you feel like you have something to prove, we don't care what it is — we will help you prove it.\n## Qualifications\nNewtson Industries is seeking an individual with the following qualifications:\n• You are fired up to inspect, curate, and structure real-world shop-floor video and 2,500 Hz robot tactile streams that directly train SOTA physical AI models.\n• You understand that your primary contribution is catching capture defects within hours, curating high-value manipulation clips, and keeping dataset quality near 100%.\n• You are a powerful sole contributor eager to collaborate, yet you understand that our success often hinges on your ability to put your head down and just Do Your Job.\n• You buckle in to grind when needed, and you appreciate that Newtson rewards high output over hard work.\n• You value the importance of working together, in person, and you will be a strong contributor to team camaraderie, collaboration, and creativity.\n• You are eager to join a company run like a professional sports team — contribute significantly and you will be significantly rewarded. Mediocrity does not win championships and will be replaced. You are here to win championships.\n• You bring proven industry experience OR raw, S-tier talent and execution speed across the required job functions — we pay for output, not years on a resume.\n• You will thrive at a company of Newtson's size — with approximately ten total employees and direct daily collaboration with AI researchers.\n• You are fearless, yet you take a practical, data-driven approach to risk taking.\n• You are creative, yet you are comfortable executing repetitive or mundane tasks.\n• You dream big and frequently voice your ideas, yet you have the humility to know that your ideas will not always prevail.\n• You usually find the correct answer yourself, yet you have the self-awareness to know when to ask for help.\n• You are honest, genuine, and care about your individual success and performance, yet you will be selfless and will put the success of the greater entity before that of yourself, knowing that your teammates are doing the same.\n• You are confident that if chosen for this role, this will be your best career decision.\n• Your friends, family, and colleagues would overwhelmingly agree with the above statements.\n## About the Role\nEvery night, terabytes of egocentric PoV footage from U.S. factories across the country alongside high-speed robot catch logs land on our servers. You enforce S-tier dataset precision across morning QA sweeps — flagging bad camera angles, hand occlusions, coolant smear, or sync drift straight back to our Field Operations Specialists, curating golden dexterous-manipulation datasets for our AI Researchers, and mapping industrial workflows into structured task taxonomies for our U.S. Economic Genome.\n## Required Skills\n## Dataset QA & Physical Task Curation\n• Audit daily factory video uploads across dozens to hundreds of U.S. plants for hand visibility, framing, lighting, audio and sensor sync, and task richness.\n• Trigger same-day corrective tickets to Field Operations Specialists whenever a plant's rigs drift out of spec.\n• Curate, segment, and tag high-value contact-rich manipulation episodes and failure edge cases for AI model training and customer deliveries.\n• Help define and refine structured industrial task taxonomies (machines, tools, materials, and hand primitives) across manufacturing sectors.\n## Work Style\n• Work side-by-side at SF HQ with our Founding AI Researcher, AI Robotics Engineer, Founding Quantitative Researcher, Manufacturing Data Ops Lead, and Founding Product Designer (helping shape our internal curation tools).\n• Use keyboard shortcuts, Python and SQL scripts, and automated VLM pre-filters to audit thousands of hours per week without bottlenecks.\n• Treat dataset cleanliness with extreme pride and precision.\n## Preferred\n• Experience in AV or robotics data operations, ML dataset curation, video production and editing, industrial or manufacturing engineering, or technical QA.\n• Working comfort with Python, SQL, command-line tools, or multimodal annotation platforms.\n## How to Apply\nInclude your resume and a short note describing 3 failure modes you would look for first when auditing PoV camera footage from a machine shop to train a dexterous robot hand.\nApply directly through the application form on this page.\nNewtson Industries is headquartered in San Francisco at the heart of Union St in Cow Hollow. This is an in-person role.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Data labeling and curation of factory video and robot telemetry, not software QA. (\"owning"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Data labeling and curation of factory video and robot telemetry, not software QA. (\"owning daily quality control, curation, and structured task labeling across tens of thousands of hours of U.S.\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

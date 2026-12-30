@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:andurilindustries:5340396007",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:andurilindustries:5340396007",
+  "ats": "greenhouse",
+  "board": "greenhouse/andurilindustries",
+  "title": "Software Quality Engineer, Radar",
+  "company": "Anduril Industries",
+  "location": "Fort Collins, Colorado, United States (+1 more)",
+  "url": "https://boards.greenhouse.io/andurilindustries/jobs/5340396007?gh_jid=5340396007",
+  "posted": "2026-12-30T00:34:13+00:00",
+  "first_seen": "2026-12-30T01:15:00+00:00",
+  "salary": "$127,000 – $170,000",
+  "kind": "move",
+  "why": "Relocation: office in Fort Collins, Colorado, United States (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Anduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century’s most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril’s family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, sensor fusion, and networking technology to the military in months, not years.\nAnduril Industries is a defense technology company with a mission to transform U.S. and allied military capabilities with advanced technology. By bringing the expertise, technology, and business model of the 21st century's most innovative companies to the defense industry, Anduril is changing how military systems are designed, built and sold. Anduril's family of systems is powered by Lattice OS, an AI-powered operating system that turns thousands of data streams into a realtime, 3D command and control center. As the world enters an era of strategic competition, Anduril is committed to bringing cutting-edge autonomy, AI, computer vision, sensor fusion, and networking technology to the military in months, not years.\n## About the Team\nThe Anduril Battlespace Awareness Radar team develops state-of-the-art radar systems, deployed to tackle the most significant security challenges of America and its allies. The Radar team is responsible for all aspects of radar system development, from the ideation stage through initial production. In this role, you will work closely with an interdisciplinary technical team to define test strategies, build automated validation infrastructure, perform testing against representative hardware, and mature prototypes into reliable products.\n## About the Job\nAnduril is seeking a Software Quality Engineer to develop and maintain the test and release infrastructure for our radar software portfolio. This is a hands-on engineering role combining testing against real radar hardware with automated test development, hardware-in-the-loop and software-in-the-loop environments, CI/CD, release assurance, and reproducible radar test-data workflows.\nYou will work directly with software and firmware engineers across multiple radar products to reduce manual validation, detect regressions earlier, shorten feedback cycles, and make releases repeatable, traceable, and auditable.\n## What You'll Do\n• Develop and execute manual and automated test plans, test cases, and test scripts for radar software and firmware, including functional, regression, integration, and hardware-in-the-loop testing\n• Identify, document, and track software and firmware defects; collaborate with developers to reproduce issues, debug root causes, and verify fixes\n• Support the design and build-out of software-in-the-loop and hardware-in-the-loop test infrastructure, including test rigs, emulators, and harnesses that validate radar software against representative hardware and simulated environments\n• Build and maintain CI/CD pipelines that run automated test suites and provide fast, actionable feedback across the radar product portfolio\n• Develop tooling for reliable collection, cataloging, retention, retrieval, and replay of radar test data so results are reproducible across programs and field events\n• Support repeatable deployment of firmware and software updates to lab hardware, test benches, and fielded units\n• Build release-assurance workflows that collect test evidence, generate release notes and software bills of materials, version release artifacts, and maintain traceability between source code, builds, test results, and deployed software\n• Partner with software, firmware, systems, and configuration-management teams to define release criteria and verify that software meets quality standards before deployment\n• Contribute to continuous improvement of testing methodologies, coding standards, and release practices as the radar software portfolio scales\n## Required Qualifications\n• Bachelor's degree in Computer Science, Engineering, or a related field, or equivalent practical experience\n• 3+ years of experience in software quality assurance, software test engineering, or software development infrastructure\n• Experience developing automated tests at the unit, integration, or system level\n• Proficiency in Python for test automation and scripting\n• Working proficiency in C++ sufficient to understand, instrument, and debug production software\n• Experience with Git and CI/CD tooling\n• Experience with bug-tracking systems such as Jira\n• Experience testing and debugging software in Linux environments\n• Strong debugging, analytical, and problem-solving skills\n• Excellent written and verbal communication skills\n• Eligible to obtain and maintain an active U.S. Secret security clearance\n## Preferred Qualifications\n• Experience building or operating hardware-in-the-loop or software-in-the-loop test infrastructure\n• Experience collecting, managing, and replaying large or high-volume test datasets\n• Experience with release automation, artifact management, software bill of materials generation, or software configuration management\n• Experience with firmware or embedded-software deployment and update pipelines\n• Familiarity with Nix or NixOS for reproducible build and test environments\n• Experience with containerization technologies such as Docker\n• Experience writing or analyzing code with LLMs such as Claude Code or Codex\n## Transcripts\nWe request transcripts as part of the early application process to understand your academic background and how your coursework supports the skills deemed critical for the role. Transcripts help us assess your technical and analytical abilities, complementing our interview process in which we also evaluate practical experience and cultural fit. If you choose not to share your transcripts, you will need to provide detailed information regarding your academic performance in relevant courses, including projects and coursework specifics, to ensure we evaluate your academic accomplishments properly. If you do provide academic transcripts, feel free to redact non-technical information (e.g., student ID, dates, non-technical coursework, etc.). Unofficial transcripts obtained online are acceptable for this assessment.\n## Compensation\nUS Salary Range: $127,000- $170,000\nThe salary range for this role is an estimate based on a wide range of compensation factors, inclusive of base salary only. Actual salary offer may vary based on (but not limited to) work experience, education and/or training, critical skills, and/or business considerations. Highly competitive equity grants are included in the majority of full time offers, and are considered part of Anduril's total compen",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: Requires C++ proficiency and Secret clearance eligibility; radar hardware domain. (\"Workin"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires C++ proficiency and Secret clearance eligibility; radar hardware domain. (\"Working proficiency in C++ sufficient to understand, instrument, and debug production software\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}

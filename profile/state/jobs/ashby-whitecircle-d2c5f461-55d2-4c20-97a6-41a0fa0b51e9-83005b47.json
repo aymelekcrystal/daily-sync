@@ -1,0 +1,42 @@
+{
+ "id": "ashby:whitecircle:d2c5f461-55d2-4c20-97a6-41a0fa0b51e9",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:whitecircle:d2c5f461-55d2-4c20-97a6-41a0fa0b51e9",
+  "ats": "ashby",
+  "board": "ashby/whitecircle",
+  "title": "AI Red Team Engineer",
+  "company": "Whitecircle",
+  "location": "Global",
+  "url": "https://jobs.ashbyhq.com/whitecircle/d2c5f461-55d2-4c20-97a6-41a0fa0b51e9",
+  "posted": "2026-12-29T19:18:18+00:00",
+  "first_seen": "2026-12-29T19:30:00+00:00",
+  "salary": "",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": true,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "TL;DR: We're looking for an AI Red Team Engineer to break LLM-powered systems responsibly, automate repetitive attacks, and turn their findings into clear evidence that powers customer demos, security reviews, and sales conversations. You'll own hands-on adversarial testing end to end: find the failure, prove it, script it, and write it up.\nAbout us\nWhite Circle is an AI Safety company building the safety, reliability, and optimization layer for AI systems. At the core of our platform are policies – simple natural-language rules that define what an AI model should and shouldn’t do. We automatically test, enforce, and continuously improve these policies at scale.\n• We’ve recently raised our Series A funding round, taking our total funding to $70M. Our investors include top funds, founders, and senior leaders at OpenAI, Anthropic, HuggingFace, Mistral, DeepMind, Datadog, Sentry, and others\n• We process over one hundred million API calls every month\n• We fine-tune and train our own LLMs so they run faster and cheaper than any open or proprietary model\nWe’re a small, highly focused team. If you want to work deeply on hard problems, see your work ship to production quickly, and influence how AI safety is actually built – you’re the one we need.\nWhat you’ll do\n• Red-team LLM-powered systems: chatbots, copilots, RAG pipelines, AI agents, tool-calling workflows, and API-based AI products.\n• Test for jailbreaks, prompt injection, system-prompt and tool leakage, sensitive-data and context leakage, unsafe outputs, policy bypass, tool misuse, excessive agency, resource and token-cost abuse, and business-logic abuse.\n• Write lightweight Python to automate attacks, run prompt sets, call model APIs, collect and score responses, and generate repeatable reports.\n• Build and maintain an internal attack library: prompts, scenarios, test cases, regression tests, scoring rubrics, and reusable demo cases.\n• Turn model failures into clear reports: what happened, why it matters, how to reproduce it, how severe it is, and how to fix it.\n• Convert successful attacks into regression tests and product requirements.\n• Track new red-team and safety techniques and fold the useful ones into our tests.\n• Support GTM by producing strong, credible evidence for customer demos, security reviews, and sales conversations.\nYou'll fit right in if you\n• Genuinely love breaking things and reasoning adversarially.\n• Have a background in QA automation, AppSec, API/security/pen testing, or bug bounty.\n• Have strong Python scripting skills.\n• Have experience testing APIs, web apps, backends, or SaaS products.\n• Are hands-on with LLMs, prompts, system instructions, RAG, agents, and tool/function calling.\n• Understand LLM-specific abuse vectors (prompt injection, jailbreaks, data leakage, tool misuse, excessive agency, token-cost exhaustion).\n• Can find bypasses, abuse edge cases, chain failures, and reason about real-world impact.\n• Can separate real customer risk from low-impact prompt tricks.\n• Write clear, reproducible bug reports in clear English.\n• Can move fast without perfect requirements.\n• Hold a firm ethical line: you red-team to make systems safer, operate within scope and the law, and don't produce or traffic in genuinely harmful material.\nA big plus\n• Experience with Burp Suite, Postman, Playwright, pytest.\n• Experience with modern LLM red-teaming automated agents and pipelines.\n• Familiarity with LangChain, LangGraph, LlamaIndex, RAG pipelines, AI agents, tool/function calling, and LLM-as-judge evaluation.\n• Familiarity with OWASP LLM Top 10, OWASP Web Top 10, MITRE ATLAS, or other AI security taxonomies.\n• Experience testing RAG systems, AI agents, tool-calling workflows, browser agents, or internal copilots.\n• Experience writing customer-facing security reports.\n• Experience with trust & safety, abuse prevention, fraud, moderation, or platform security.\n• Experience building eval pipelines, regression suites, dashboards, or CI-friendly security tests.\n• A track record in CTFs, red-team competitions, or responsible-disclosure / bounty programs.\nCompensation & benefits\n• Competitive compensation package, including equity\n• Flexible Time Off\n• Language lessons to help you improve your English or French\n• Learning and development support for courses, conferences, and opportunities to grow your skills\n• All the hardware, subscriptions, tools, and services you need\n• Team off-sites twice a year: we’ve recently been to the Alps, Saint-Tropez, and Marbella\nProcess\n• Intro call with Talent Team\n• Test assignment\n• Technical interview\n• Final call with CEO",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-30T02:21:19.535Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:21:19.535Z",
+   "note": "does not fit your background: AI red team and security work, not testing; global location. (\"break LLM-powered systems r"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "AI red team and security work, not testing; global location. (\"break LLM-powered systems responsibly, automate repetitive attacks\")",
+  "at": "2026-12-30T02:21:19.535Z",
+  "v": 2
+ }
+}
