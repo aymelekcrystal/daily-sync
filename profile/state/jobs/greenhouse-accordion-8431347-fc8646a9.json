@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:accordion:8431347",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:accordion:8431347",
   "ats": "greenhouse",
@@ -80,6 +80,11 @@
    "state": "posted",
    "at": "2026-12-27T02:27:20.792Z",
    "note": "resume rebuilt from her fixed resume, covers 85%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:23:39.957Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -614,11 +619,13 @@
     "answer": "I am not a protected veteran",
     "standard": true
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0D0BPHQ1V1",
-  "ts": "1798427208.598439"
+  "ts": "1798427208.598439",
+  "removed": true
  },
- "checkedAt": "2026-12-29T02:23:44.834Z"
+ "checkedAt": "2026-12-30T02:23:39.957Z"
 }

@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:fanaticscollectibles:4518644009",
- "state": "posted",
+ "state": "skipped",
  "job": {
   "id": "greenhouse:fanaticscollectibles:4518644009",
   "ats": "greenhouse",
@@ -55,6 +55,11 @@
    "state": "posted",
    "at": "2026-12-27T02:27:28.415Z",
    "note": "resume rebuilt from her fixed resume, covers 83%"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-30T02:23:39.957Z",
+   "note": "Closed: the company no longer takes applications for this posting."
   }
  ],
  "fit": {
@@ -727,11 +732,13 @@
     "answer": "I don't have a trading card collection to describe, and I'd rather say that plainly than make up a favorite card. What draws me to the hobby is how much of it depends on trust and timing, because a collector needs to believe that what they see, buy, or bid on is accurate in the moment. That is the part of Fanatics Collectibles I find most interesting, especially the live streams and time-sensitive interactions in Fanatics Live and Collect. In my own work I focus on making releases dependable, using Playwright, API validation, and CI/CD checks that catch problems before customers do. I'd be glad to learn the hobby from the collectors on the team and to protect the experience they care about.",
     "drafted": true
    }
-  ]
+  ],
+  "closed": true
  },
  "slack": {
   "channel": "C0CQUED2657",
-  "ts": "1798148136.343989"
+  "ts": "1798148136.343989",
+  "removed": true
  },
- "checkedAt": "2026-12-29T02:23:44.834Z"
+ "checkedAt": "2026-12-30T02:23:39.957Z"
 }
