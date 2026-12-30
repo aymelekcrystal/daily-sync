@@ -1,9 +1,430 @@
 {
- "updated": "2026-12-30T02:23:34.053Z",
+ "updated": "2026-12-30T02:23:38.423Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "workday:empower|wd12|empower:Senior-Automation-Quality-Engineer_R0064373",
+   "state": "posted",
+   "company": "Empower",
+   "title": "Senior Automation Quality Engineer",
+   "url": "https://empower.wd12.myworkdayjobs.com/empower/job/Nationwide-Remote/Senior-Automation-Quality-Engineer_R0064373",
+   "salary": "$89,100 – $125,850",
+   "resume": "profile/state/pdf/workday_empower_wd12_empower_Senior-Automation-Quality-Engineer_R0064373/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://empower.wd12.myworkdayjobs.com/empower/job/Nationwide-Remote/Senior-Automation-Quality-Engineer_R0064373#ds=workday%3Aempower%7Cwd12%7Cempower%3ASenior-Automation-Quality-Engineer_R0064373",
+   "items": []
+  },
+  {
+   "id": "greenhouse:pointc:5519114008",
+   "state": "posted",
+   "company": "Point C",
+   "title": "Quality Assurance Automation Engineer Lead",
+   "url": "https://job-boards.greenhouse.io/pointc/jobs/5519114008",
+   "salary": "$100,000 – $110,000",
+   "resume": "profile/state/pdf/greenhouse_pointc_5519114008/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "form asks if the application is automated or AI-written: she applies herself (her choice, 2026-12-08)",
+   "go": "https://job-boards.greenhouse.io/pointc/jobs/5519114008#ds=greenhouse%3Apointc%3A5519114008",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Point C embraces and leverages AI in our day-to-day work. However, to ensure we get to know you and your unique experience, we ask that you do not use AI tools when completing this application or during the interview process. Please confirm your understanding and agreement.",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "What is your earliest available start date?",
+     "type": "text",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 11,
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 12,
+     "label": "Will you now or in the future require sponsorship for employment visa status (for example, H-1B status, OPT extension via STEM, TN etc)?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "What is your desired total compensation range for this position?",
+     "type": "text",
+     "required": true,
+     "answer": "$105,000"
+    },
+    {
+     "n": 14,
+     "label": "What city will you be working from for this position?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "What state will you be working from for this position?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Do you have 6+ years of QA/test automation experience, including 1–2+ years leading or mentoring engineers? If yes, please explain your leadership role and the size of the team.",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Have you designed and built a Playwright framework (TypeScript/JavaScript) from the ground up? If yes, please explain its scope and how you integrated it into CI/CD.",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Have you diagnosed and fixed flaky tests in a production test suite? If yes, please explain the cause and how you resolved it.",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 20,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 21,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "jazzhr:ucKxOeNBOg",
+   "state": "posted",
+   "company": "BayNova LLC",
+   "title": "Quality Assurance Specialist",
+   "url": "https://baynova.applytojob.com/apply/jobs/details/ucKxOeNBOg",
+   "salary": "",
+   "resume": "profile/state/pdf/jazzhr_ucKxOeNBOg/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://baynova.applytojob.com/apply/jobs/details/ucKxOeNBOg#ds=jazzhr%3AucKxOeNBOg",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Location",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 5,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 6,
+     "label": "State",
+     "type": "text",
+     "required": false,
+     "answer": "NC"
+    },
+    {
+     "n": 7,
+     "label": "Postal",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "How many years of Quality Assurance / Test Experience do you possess?",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Do you have experience creating and maintaining both UI and Server based software test scripts?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Do you have experience implementing and maintaining high-quality software testing/engineering frameworks for software development and quality assurance standards?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Do you have experience interpreting product requirements into a test plan and corresponding test case development?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Do you have experience testing software functionality, product installation, performance, load and usability testing?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Do you have experience tracking quality assurance metrics, like defect densities and open defect counts?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Do you have experience in white and black box manual testing of web applications with UIs?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Do you have experience with functional, system, regression, and integration testing?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Do you have experience developing test cases from user stories?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "Do you possess strong analytical skills and a high level of attention to detail?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "Do you have experience executing and reading complex SQL queries?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Do you have experience with test management tools (ie X-Ray)?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 22,
+     "label": "Do you have experience working in an Agile/Scrum development process",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Do you have experience in white box testing of RESTful APIs, SOAP APIs, and/or web services?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "Do you have experience in test planning (including data planning), test scheduling, and test evaluation?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "Do you have experience with automated testing tools (ie FitNesse and HPE LoadRunner)?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 26,
+     "label": "Do you have experience creating, maintaining and evaluating software automation test scripts (including incorporation of dynamic test data)?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 27,
+     "label": "Do you have experience working with and deploying Java jar files?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 28,
+     "label": "Are you a U.S. Citizen or Permanent Resident (Green Card Holder)?",
+     "type": "select",
+     "required": true,
+     "answer": "I am a U.S. Citizen"
+    }
+   ]
+  },
+  {
+   "id": "workable:4D3AA4D18F",
+   "state": "posted",
+   "company": "Prointegrate",
+   "title": "Environment Engineer: AI Agent Evaluation Part-Time",
+   "url": "https://apply.workable.com/prointegrate/j/4D3AA4D18F/apply/",
+   "salary": "",
+   "resume": "profile/state/pdf/workable_4D3AA4D18F/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://apply.workable.com/prointegrate/j/4D3AA4D18F/apply/#ds=workable%3A4D3AA4D18F",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    }
+   ]
+  },
   {
    "id": "workable:90FF22F873",
    "state": "posted",
@@ -10257,6 +10678,51 @@
    ]
   },
   {
+   "id": "workday:huntington|wd12|hnbcareers:QA-Testing-Analyst_R0078692",
+   "state": "posted",
+   "company": "Huntington",
+   "title": "QA Testing Analyst",
+   "url": "https://huntington.wd12.myworkdayjobs.com/HNBcareers/job/Columbus-OH/QA-Testing-Analyst_R0078692",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_huntington_wd12_hnbcareers_QA-Testing-Analyst_R0078692/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://huntington.wd12.myworkdayjobs.com/HNBcareers/job/Columbus-OH/QA-Testing-Analyst_R0078692#ds=workday%3Ahuntington%7Cwd12%7Chnbcareers%3AQA-Testing-Analyst_R0078692",
+   "items": []
+  },
+  {
+   "id": "workday:procore|wd12|Procore_External_Careers:Staff-QA-Engineer_R0019343",
+   "state": "posted",
+   "company": "Procore",
+   "title": "Staff QA Engineer",
+   "url": "https://procore.wd12.myworkdayjobs.com/Procore_External_Careers/job/US---Texas---Austin/Staff-QA-Engineer_R0019343",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_procore_wd12_Procore_External_Careers_Staff-QA-Engineer_R0019343/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://procore.wd12.myworkdayjobs.com/Procore_External_Careers/job/US---Texas---Austin/Staff-QA-Engineer_R0019343#ds=workday%3Aprocore%7Cwd12%7CProcore_External_Careers%3AStaff-QA-Engineer_R0019343",
+   "items": []
+  },
+  {
+   "id": "smartrecruiters:trucordia1:3743990017646576",
+   "state": "posted",
+   "company": "Trucordia",
+   "title": "Quality Assurance Engineer",
+   "url": "https://jobs.smartrecruiters.com/oneclick-ui/company/Trucordia1/publication/3b1f8ada-d4d2-4adb-9c62-1ddc5e50a972?dcr_ci=Trucordia1",
+   "salary": "",
+   "resume": "profile/state/pdf/smartrecruiters_trucordia1_3743990017646576/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "the site shows a bot check",
+   "go": "https://jobs.smartrecruiters.com/oneclick-ui/company/Trucordia1/publication/3b1f8ada-d4d2-4adb-9c62-1ddc5e50a972?dcr_ci=Trucordia1#ds=smartrecruiters%3Atrucordia1%3A3743990017646576",
+   "items": []
+  },
+  {
    "id": "successfactors:ascendlearning.jobs.hr.cloud.sap:1394692800",
    "state": "posted",
    "company": "Ascend Learning, LLC",
@@ -10299,6 +10765,108 @@
    "chrome": false,
    "manual": "this site needs an account first",
    "go": "https://career2.successfactors.eu/careers?company=1073501P&_gl=1*3wpg5u*_gcl_au*NTY5NDU2NjA0LjE3OTg1NTQxMTU.*_ga*MTMyNTM0MzE5Mi4xNzk4NTU0MTE1*_ga_D9FECZR3QQ*czE3OTg1NTQxMTQkbzEkZzAkdDE3OTg1NTQxMTgkajU2JGwwJGgw#ds=successfactors%3Acareers.arthrex.com%3A1357426157",
+   "items": []
+  },
+  {
+   "id": "jobscore:a2zraVSVzcwR7cinoBjanY",
+   "state": "posted",
+   "company": "MatrixSpace",
+   "title": "Software QA Lead",
+   "url": "https://careers.jobscore.com/apply_flow/standard_applications/apply?job_id=a2zraVSVzcwR7cinoBjanY",
+   "salary": "From $160,000 to $180,000 per year",
+   "resume": "profile/state/pdf/jobscore_a2zraVSVzcwR7cinoBjanY/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "the site shows a bot check",
+   "go": "https://careers.jobscore.com/apply_flow/standard_applications/apply?job_id=a2zraVSVzcwR7cinoBjanY#ds=jobscore%3Aa2zraVSVzcwR7cinoBjanY",
+   "items": []
+  },
+  {
+   "id": "workable:B9FD4CA3B1",
+   "state": "posted",
+   "company": "Diversified Services Network, Inc.",
+   "title": "(1124905) IT Quality Test Engineer",
+   "url": "https://apply.workable.com/dsn/j/B9FD4CA3B1/apply/",
+   "salary": "$50,000 – $55,000",
+   "resume": "profile/state/pdf/workable_B9FD4CA3B1/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://apply.workable.com/dsn/j/B9FD4CA3B1/apply/#ds=workable%3AB9FD4CA3B1",
+   "items": [
+    {
+     "n": 1,
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 6,
+     "label": "Work Authorization",
+     "type": "select",
+     "required": false,
+     "answer": "US Citizen"
+    }
+   ]
+  },
+  {
+   "id": "brassring:26173/1446140",
+   "state": "posted",
+   "company": "Publix Super Markets, Inc.",
+   "title": "Principal Quality Assurance Engineer - Enterprise Item (Hybrid)",
+   "url": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26173&siteid=5197&PageType=JobDetails&jobid=1446140#jobDetails=1446140_5197",
+   "salary": "",
+   "resume": "profile/state/pdf/brassring_26173_1446140/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "the form did not open by itself (it may want a sign-in or an extra click)",
+   "go": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26173&siteid=5197&PageType=JobDetails&jobid=1446140#jobDetails=1446140_5197",
+   "items": []
+  },
+  {
+   "id": "workday:regions.wd5.myworkdayjobs.com/job/Hoover-AL---Riverchase-Operations-Center-Birmingham-AL/Quality-Testing-Specialist-II--Location--Birmingham--AL-_R108557",
+   "state": "posted",
+   "company": "Regions",
+   "title": "Quality Testing Specialist II (Location: Birmingham, AL)",
+   "url": "https://regions.wd5.myworkdayjobs.com/regions_careers/job/Hoover-AL---Riverchase-Operations-Center-Birmingham-AL/Quality-Testing-Specialist-II--Location--Birmingham--AL-_R108557",
+   "salary": "",
+   "resume": "profile/state/pdf/workday_regions_wd5_myworkdayjobs_com_job_Hoover-AL---Riverchase-Operations-Center-Birmingham-AL_Quality-Testing-Special/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://regions.wd5.myworkdayjobs.com/regions_careers/job/Hoover-AL---Riverchase-Operations-Center-Birmingham-AL/Quality-Testing-Specialist-II--Location--Birmingham--AL-_R108557#ds=workday%3Aregions.wd5.myworkdayjobs.com%2Fjob%2FHoover-AL---Riverchase-Operations-Center-Birmingham-AL%2FQuality-Testing-Specialist-II--Location--Birmingham--AL-_R108557",
    "items": []
   },
   {
@@ -15479,6 +16047,142 @@
    "manual": "the site shows a bot check",
    "go": "https://jobs.smartrecruiters.com/oneclick-ui/company/CrownInnovationsInc/publication/753a447d-51ea-4804-860f-f8885681e64b?dcr_ci=CrownInnovationsInc#ds=smartrecruiters%3ACrownInnovationsInc%3A744000163727122",
    "items": []
+  },
+  {
+   "id": "greenhouse:rfsmart:5485779008",
+   "state": "posted",
+   "company": "RF-SMART",
+   "title": "Quality Assurance Engineer",
+   "url": "https://job-boards.greenhouse.io/rfsmart/jobs/5485779008",
+   "salary": "",
+   "resume": "profile/state/pdf/greenhouse_rfsmart_5485779008/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://job-boards.greenhouse.io/rfsmart/jobs/5485779008#ds=greenhouse%3Arfsmart%3A5485779008",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 5,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 6,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 7,
+     "label": "Are you at least 18 years of age?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 8,
+     "label": "Are you currently eligible to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    },
+    {
+     "n": 9,
+     "label": "Do you now or in the future require Visa sponsorship to continue working in the United States?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Are you willing and able to accommodate a hybrid schedule (minimum of 3 weekdays onsite in the office each week)",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "What is your desired base salary range?",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 12,
+     "label": "Please provide your current location (city/state).",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "When can you start?",
+     "type": "text",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 14,
+     "label": "Do you currently have 5+ years of formal work experience in manual software testing?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Do you currently work for a company that is a customer of RF-SMART?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 17,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 18,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
   },
   {
    "id": "ukg:recruiting.ultipro.com|TOS1002TABS|4e00f0f0-e066-43c0-9b38-8d30cafa7582:8422e319-40f3-47bb-bf8e-875b6c741123",

@@ -1,6 +1,6 @@
 {
  "id": "workday:procore|wd12|Procore_External_Careers:Staff-QA-Engineer_R0019343",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:procore|wd12|Procore_External_Careers:Staff-QA-Engineer_R0019343",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-30T02:23:06.072Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-30T02:23:38.029Z"
   }
  ],
  "fit": {
@@ -85,5 +89,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798597418.011909"
  }
 }

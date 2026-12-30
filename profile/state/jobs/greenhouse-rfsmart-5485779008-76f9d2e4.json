@@ -1,6 +1,6 @@
 {
  "id": "greenhouse:rfsmart:5485779008",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "greenhouse:rfsmart:5485779008",
   "ats": "greenhouse",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-30T02:23:06.072Z",
    "note": "18 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-30T02:23:35.890Z"
   }
  ],
  "fit": {
@@ -621,5 +625,9 @@
     "standard": true
    }
   ]
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798597415.867689"
  }
 }
