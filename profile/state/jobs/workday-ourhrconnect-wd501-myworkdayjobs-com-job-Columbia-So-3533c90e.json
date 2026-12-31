@@ -1,6 +1,6 @@
 {
  "id": "workday:ourhrconnect.wd501.myworkdayjobs.com/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "workday:ourhrconnect.wd501.myworkdayjobs.com/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339",
   "ats": "workday",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2026-12-31T02:23:04.863Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2026-12-31T02:23:40.632Z"
   }
  ],
  "fit": {
@@ -88,5 +92,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798683820.602989"
  }
 }
