@@ -1,6 +1,6 @@
 {
  "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Berkeley-Heights-New-Jersey/Senior-Software-Engineer_R-10399525",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Berkeley-Heights-New-Jersey/Senior-Software-Engineer_R-10399525",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-31T02:22:53.094Z",
+   "note": "fixed resume, 1 model call, covers 92%"
   }
  ],
  "fit": {
@@ -33,5 +38,39 @@
   "why": "Same Sr SDET role; matches her automation and AI skills.",
   "at": "2026-12-31T02:21:54.834Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_fiserv_wd5_myworkdayjobs_com_job_Berkeley-Heights-New-Jersey_Senior-Software-Engineer_R-10399525/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N1",
+   "N2",
+   "N5",
+   "T1",
+   "T5",
+   "T4",
+   "A4",
+   "A1",
+   "A5",
+   "A3",
+   "P1",
+   "P6",
+   "P7",
+   "P3",
+   "P10",
+   "F5",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 92,
+   "missing": [
+    "Triage and remediate open-source vulnerabilities and critical production bugs in Django and React applications"
+   ]
+  }
  }
 }

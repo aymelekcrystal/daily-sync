@@ -1,6 +1,6 @@
 {
  "id": "workday:ourhrconnect.wd501.myworkdayjobs.com/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "workday:ourhrconnect.wd501.myworkdayjobs.com/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339",
   "ats": "workday",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-31T02:22:46.008Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -34,5 +39,41 @@
   "at": "2026-12-31T02:21:54.834Z",
   "v": 2,
   "unsure": true
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/workday_ourhrconnect_wd501_myworkdayjobs_com_job_Columbia-South-Carolina_Business-Test-Analyst-II_R1053339/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T7",
+   "T6",
+   "T12",
+   "T4",
+   "T3",
+   "T5",
+   "A2",
+   "A7",
+   "A6",
+   "A3",
+   "A8",
+   "P1",
+   "P2",
+   "P10",
+   "P11",
+   "P7",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "defines and evaluates quality assurance metrics such as defects, test results and test status",
+    "Microsoft Office"
+   ]
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:www.kaiserpermanentejobs.org:105228126096",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "talentbrew:www.kaiserpermanentejobs.org:105228126096",
   "ats": "talentbrew",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2026-12-31T02:22:52.055Z",
+   "note": "fixed resume, 1 model call, covers 83%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Software performance testing consultant; no disqualifier stated.",
   "at": "2026-12-31T02:21:54.834Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/talentbrew_www_kaiserpermanentejobs_org_105228126096/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T10",
+   "T11",
+   "T12",
+   "T3",
+   "T7",
+   "T6",
+   "A4",
+   "A7",
+   "A2",
+   "A3",
+   "P9",
+   "P1",
+   "P6",
+   "P2",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 83,
+   "missing": [
+    "Identifying capacity bottlenecks",
+    "Defining entry and exit criteria"
+   ]
+  }
  }
 }
