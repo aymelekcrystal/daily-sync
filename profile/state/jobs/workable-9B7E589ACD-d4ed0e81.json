@@ -1,0 +1,42 @@
+{
+ "id": "workable:9B7E589ACD",
+ "state": "skipped",
+ "job": {
+  "id": "workable:9B7E589ACD",
+  "ats": "workable",
+  "board": "workable/The Lee Company",
+  "title": "Test Engineer",
+  "company": "The Lee Company",
+  "location": "Westbrook, CT, US",
+  "url": "https://apply.workable.com/j/9B7E589ACD",
+  "posted": "2026-12-29T22:30:17+00:00",
+  "first_seen": "2026-12-30T16:00:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Westbrook, CT, US",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "**About the Role**: The Test Engineer is responsible for designing, building, maintaining, and improving laboratory test systems, fixtures, instrumentation, and infrastructure that support engineering development and innovation activities. This is a highly hands-on role that combines mechanical design, fabrication, automation, instrumentation, and testing. The successful candidate will thrive in a laboratory environment and enjoy solving practical engineering challenges.\n**Responsibilities**:\nLaboratory Equipment & Test Fixture Development\n• Design, build, modify, and validate custom test fixtures, laboratory equipment, and experimental setups.\n• Develop creative solutions to unique testing and measurement challenges.\n• Create mechanical designs, drawings, and assemblies using CAD software.\n• Identify, source, and procure components required to support laboratory projects and testing activities.\nInstrumentation, Automation & Controls\n• Select and integrate sensors, instrumentation, actuators, and control hardware.\n• Configure and maintain DAQ systems used for automated testing and data collection.\n• Develop and support motion control, automation, and electro-mechanical systems.\n• Implement emerging technologies, including AI-enabled tools, that improve testing and data analysis.\nTesting & Engineering Support\n• Execute laboratory tests and collect accurate, repeatable data.\n• Troubleshoot test equipment, instrumentation, and laboratory systems.\n• Prepare concise technical reports and documentation.\nLaboratory Operations\n• Maintain laboratory equipment, utilities, and infrastructure.\n• Recommend improvements to laboratory capabilities, equipment, and processes.\n**Requirements**\nAssociate's degree, Bachelor's degree, technical certification, military technical training, or equivalent hands-on experience in engineering, engineering technology, mechatronics, automation, electronics, or a related field.\n3+ years of experience in a laboratory, R&D, testing, automation, or technical development environment.\nExperience designing and building custom fixtures, equipment, or test systems.\nCAD proficiency with SolidWorks preferred.\nExperience with instrumentation, sensor integration, and DAQ systems.\nStrong mechanical aptitude and hands-on fabrication, assembly, and troubleshooting skills.\nAbility to independently identify, source, and procure components needed to solve technical challenges.\n**Benefits**\n**The Lee Company Advantages**: The Lee Company offers opportunities for career growth in a growing company providing an attractive range of benefits including company-paid health insurance, profit sharing, tuition reimbursement, and daycare subsidy. The Lee Company is situated in southern New England in a rural, campus setting close to the Long Island Sound.\n**Pay range and compensation package**: The compensation range for this position is dependent on experience. Individual pay may adjust over time based on skill development, performance, and career progression within the role. The Lee Company offers an attractive range of benefits including company-paid health insurance, profit sharing, tuition reimbursement, and daycare subsidy.\n**Equal Opportunity Statement**: *Qualified applicants will receive consideration for employment without regard to race, color, religion, age, sex, national origin, disability, protected veteran status or other characteristics protected by law.*",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-31T02:21:54.834Z",
+   "note": "does not fit your background: Physical laboratory test fixtures and hardware, not software QA. (\"designing, building, ma"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Physical laboratory test fixtures and hardware, not software QA. (\"designing, building, maintaining, and improving laboratory test systems, fixtures, instrumentation\")",
+  "at": "2026-12-31T02:21:54.834Z",
+  "v": 2
+ }
+}

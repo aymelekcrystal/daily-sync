@@ -1,0 +1,42 @@
+{
+ "id": "phenom:19095",
+ "state": "skipped",
+ "job": {
+  "id": "phenom:19095",
+  "ats": "phenom",
+  "board": "phenom/LED FastStart",
+  "title": "QA - Functional Tester @ CGI",
+  "company": "LED FastStart",
+  "location": "Lafayette, Louisiana, USA",
+  "url": "https://opportunities.ledfaststart.com/global/en/job/19095",
+  "posted": "2026-12-29T20:01:40+00:00",
+  "first_seen": "2026-12-30T16:00:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Lafayette, Louisiana, USA",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Position Description:Join a full time healthcare testing program focused on improving claims, enrollment, and member migration processes. You'll be part of a functional testing team, working with business and technology partners to validate critical workflows, investigate defects, and help ensure accurate outcomes for members.Depending on your background, you could lead testing for claims, group or individual enrollment, or member data migration. The work centers on functional testing; building an automation framework is not required.This role can be located in Illinois, Indiana, Wisconsin, Kentucky, Michigan, or Western Ohio. Consideration will also be given to candidates in Lafayette, LA or Dallas, TX.Your future duties and responsibilities:Lead functional testing for healthcare enrollment, eligibility, claims, and member data migration processes.Analyze business requirements, identify gaps and risks, and maintain requirements traceability.Plan and execute UAT, functional, integration, and regression testing; design and maintain test cases.Validate enrollment transactions, eligibility updates, claims processing, and member data using appropriate data and API testing methods.Support migration planning, test rehearsals, data reconciliation, and validation of results, as assigned.Document defects and supporting evidence, track them through resolution, and coordinate with business and technology teams.Communicate test progress, issues, risks, and outcomes to team leads and stakeholders.Adapt to workstream assignments as program priorities evolve.\nREQUIRED SKILLS:5 - 7 years of QA experience and at least 2 years in EAM/Facets applications.EAM – Enrollments Administration ManagerHands on experience working with Cognizant's Enrollment Administration Manager (EAM) application. The ideal resource will possess in-depth knowledge of the application's various functional accordions and enrollment workflows, along with a strong understanding of enrollment processing, maintenance activities, and related business rules.FACETSHands on experience with FACETS (Cognizant/TriZetto), a healthcare payer administration platform that supports claims processing, billing, enrollment, provider management, and payment operations. Candidates need strong functional knowledge of the various FACETS applications and modules, along with a solid understanding of healthcare payer workflows, enrollment processes, and related business functions.AWS CloudGood exposure to the Amazon Web Services (AWS) cloud platform, with hands on experience in managing and navigating AWS services such as Amazon S3, ETL job execution and monitoring, Amazon Athena, and other core AWS components to support data integration, analytics, and operational activities.SQL and Database ValidationStrong SQL and database validation skills with experience using Superset to develop and executing queries, performing data reconciliation, and ensuring data integrity across for EAM and FACETS applications.API TestingStrong experience in API testing using Postman or other similar tools, with expertise in generating, analyzing, and validating JSON request/response payloads to ensure data accuracy and application functionality.FulfillmentThe fulfillment requirements warrant good healthcare domain knowledge with Medicare specifically, ability to trigger glue jobs, validate the output of the jobs, keen attention to details in ability to proof collaterals, letters, S3 buckets familiarity, enrollment knowledge.Additional Skills needed:UAT testing mindset, test planning, and test case designFunctional, integration, and regression testingDefect lifecycle managementExperience with Jira, qTestRequirements analysis and traceabilityStrong aptitude for learning new applications and technologiesExceptional analytical and troubleshooting skillsStrong verbal and written communication with stakeholders at all levelsAbility to elicit, clarify, and analyze business requirements while identifying gaps and risksProven ability to partner effectively with business users and SMEsComfortable working independently, taking initiative, and driving outcomes with limited oversightProfessional and Team player attitudeDESIRED SKILLS:QA Lead with EAM and Facets experienceBusiness Analyst with testing backgroundFunctional / Automation Tester familiar with EAM applicationsSkills:CommunicationData MigrationTest case / script developmentTestingFunctional AnalysisHealth Care ConsultingHealth Care PayersHealthcare Information Tech.Quality assurance",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-31T02:21:54.834Z",
+   "note": "does not fit your background: Requires hands-on EAM/Facets healthcare payer platform experience. (\"at least 2 years in E"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires hands-on EAM/Facets healthcare payer platform experience. (\"at least 2 years in EAM/Facets applications\")",
+  "at": "2026-12-31T02:21:54.834Z",
+  "v": 2
+ }
+}

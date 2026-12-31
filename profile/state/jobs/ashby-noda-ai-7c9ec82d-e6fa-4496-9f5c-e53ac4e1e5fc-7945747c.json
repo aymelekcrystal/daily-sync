@@ -1,0 +1,42 @@
+{
+ "id": "ashby:noda-ai:7c9ec82d-e6fa-4496-9f5c-e53ac4e1e5fc",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:noda-ai:7c9ec82d-e6fa-4496-9f5c-e53ac4e1e5fc",
+  "ats": "ashby",
+  "board": "ashby/noda-ai",
+  "title": "Senior / Staff Quality Software Engineer",
+  "company": "Noda Ai",
+  "location": "Austin",
+  "url": "https://jobs.ashbyhq.com/noda-ai/7c9ec82d-e6fa-4496-9f5c-e53ac4e1e5fc",
+  "posted": "2026-12-30T17:06:52+00:00",
+  "first_seen": "2026-12-30T17:30:00+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in Austin",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Senior / Staff Quality Software Engineer – NODA AI\nLocation: Austin, TX (On-site, with less than 10% travel)\nClearance Requirement: U.S. Citizen with the ability to obtain a security clearance\n## About NODA\nNODA is a veteran-owned, venture-backed technology company transforming how unmanned systems collaborate in complex, mission-critical environments. Our distributed orchestration platform enables autonomous coordination of heterogeneous unmanned systems across air, sea, land, and space, with vital applications in the defense, intelligence, and commercial sectors.\nJoining NODA means working on meaningful technology that pushes the boundaries of autonomy alongside a team that thrives on innovation, rapid iteration, and collaboration.\n## The Role\nWe are hiring a Senior/Staff Quality Software Engineer to own quality for Core Engineering from the ground up. There is no inherited framework. You will design and build the test infrastructure across a Rust and Python codebase, define what coverage actually means for a distributed embedded platform where failure modes are concurrent, resource-constrained, and hard to reproduce in CI — and issue go/no-go recommendations that leadership can act on.\nThe right person has built test harnesses before — not administered them. They can look at a green suite and tell you whether it provides evidence or just comfort. They treat flake rate and false-positive rate as first-class quality signals. And they are comfortable owning a function that has visibility up to the mission level.\nThere is a clear path to leading QE across Core Engineering as the team grows. This role is sized for a strong senior operating at staff scope, or a staff-level engineer who wants to build something and potentially grow into QE leadership.\n## Key Responsibilities\n• Build the test automation framework from scratch — your architecture, your decisions.\n• Design for a distributed, concurrent embedded platform where the failure modes that matter are the ones hardest to reproduce.\n• Define coverage standards that mean something. Distinguish tests that produce signal from tests that produce noise. Drive flake rate and false positive rate toward zero and treat any regression as a defect.\n• Own the CI/CD quality and security gate chain. Build it, debug the flakes, enforce the blocks, and make failure actionable.\n• Maintain a component-level quality dashboard that feeds the program go/no-go chain. Quality state should be unambiguous to engineering and leadership before every release.\n• Issue go/no-go recommendations with data behind them. No hedging when the evidence is clear.\n• Triage failures before routing. Engineers receive root cause hypotheses and reproduction steps — not symptom reports.\n• As headcount scales, grow the QE function and the people in it.\n## Required Qualifications\n• 7+ years in software quality engineering with a track record of building test infrastructure — not inheriting it.\n• Strong engineering fundamentals: test code is production quality, test harnesses are maintained like products.\n• Clear signal discipline: can identify a test that is passing but providing no real evidence, explain why that is worse than a failing test, and do something about it.\n• Python required; Rust or a committed plan to get there.\n• Hands-on CI/CD integration — built the gates, debugged the flakes, enforced the blocks.\n• Experience owning quality dashboards and metrics that drive go/no-go decisions at a program level.\n• Fluency with distributed and concurrent systems and their failure modes.\n• Security testing in CI/CD aligned to NIST 800-171 or equivalent.\n• Background in defense, robotics, aerospace, or autonomous systems.\n• Due to the nature of the position, U.S. citizenship is required due to ITAR regulations, along with the ability to obtain and maintain a DoD security clearance.\n## Preferred Qualifications\n• Hardware-in-the-loop (HIL) or software-in-the-loop (SIL) testing experience.\n• Simulation-based test pipelines.\n• Edge or resource-constrained testing experience.\n• Active security clearance.\n## Skills & Attributes\n• Builds with rigor. Test infrastructure is a product you design and maintain — not accumulate.\n• Signal discipline. A suite with zero flakes and meaningful assertions beats 90% coverage with noise. Has an opinion on this and can back it up.\n• Owns the call. Go/no-go backed by evidence. No hedging when the data is clear.\n• Makes quality visible. Engineering and leadership see exactly where the platform stands before every release.\n• Builds people. Interested in growing a function, not just executing in one.\n## Growth Path at NODA\n• L5 — Senior: Owns Core Engineering QE end-to-end. Builds the infrastructure, sets the standard, issues release recommendations.\n• L6 — Staff: Extends QE coverage across two or more engineering domains. Defines quality architecture and cross-cutting standards. Begins leading QE engineers.\n• L7 — Principal / QE Manager: Owns the QE function org-wide. Sets strategy, owns the release gate chain, manages QE engineers across Core, SI, and embedded.\nGrowth from L5 to L6 is driven by infrastructure ownership, demonstrated mentorship, and cross-team quality visibility. The L6→L7 step includes a formal management track for candidates who want it.\nFinal leveling will be determined at the offer stage based on demonstrated scope, impact, and technical leadership.\n## Benefits & Perks\n• Premium medical, dental, and vision coverage with zero paycheck medical premiums for you and your family, plus supplemental hospital, critical illness, and accident coverage\n• Free 24/7 mental health support, including therapy, plus legal and financial assistance\n• Equity grants for new hires, giving you ownership in the company and a share in its success\n• 401(k) with company match\n• Employer-funded HSA contributions, plus FSA, Dependent Care FSA, and a Lifestyle Spending Account for wellness and lifestyle expenses\n• Unlimited PTO, 11 paid holidays, and company-wide holiday breaks in July and December\n• Up to 12 weeks of paid parental leave\n• Military leave to support our team members’ annual training and service commitments\n• Professional development, including conferences, certifications, continuing education, and job-specific training\n• Weekly meal credits and stocked kitchens at eligible office locations\n• Pet insurance options to help keep your furry family members covered\nExport Control Compliance\nTo conform to U.S. government export control regulations, including the International Traffic in Arms Regulations (ITAR) and Export Administration Regulations (EAR), you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or otherwise eligible to obtain the required authorizations from the U.S. Department of State or U.S. Department of Commerce.\nEqual Opportunity Statement\nNODA AI is an Equal Opportunity Employer committed to fostering a diverse, inclusive, and respectful workplace ",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-31T02:21:54.834Z",
+   "note": "does not fit your background: Requires defense/robotics domain background; Rust, distributed systems focus. (\"Background"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires defense/robotics domain background; Rust, distributed systems focus. (\"Background in defense, robotics, aerospace, or autonomous systems.\")",
+  "at": "2026-12-31T02:21:54.834Z",
+  "v": 2
+ }
+}

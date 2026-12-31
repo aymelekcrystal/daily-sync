@@ -1,0 +1,42 @@
+{
+ "id": "greenhouse:getbrick:4572498009",
+ "state": "skipped",
+ "job": {
+  "id": "greenhouse:getbrick:4572498009",
+  "ats": "greenhouse",
+  "board": "greenhouse/getbrick",
+  "title": "Senior QA Engineer",
+  "company": "Brick",
+  "location": "Remote (+1 more)",
+  "url": "https://getbrick.com/pages/careers-at-brick?gh_jid=4572498009",
+  "posted": "2026-12-30T16:46:46+00:00",
+  "first_seen": "2026-12-30T21:15:01+00:00",
+  "salary": "$120,000 – $170,000",
+  "kind": "check",
+  "why": "Remote, but country not stated",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "check",
+  "stale": false
+ },
+ "description": "## About Brick...\nBrick is transforming how people interact with technology—helping people minimize distractions, reclaim focus, and live more intentionally. Our physical device and companion app turn smartphones from sources of distraction into tools for presence and productivity.\nWe’re on a mission to help people take back control of their time and attention so they can focus on what matters most—and we’re building a team of thoughtful, driven people to make that happen.\nBrick is building an elegant solution to digital distraction through a combination of software and hardware that helps people stay focused, reclaim time, and do more of what matters. With our Mobile app and companion device, users can block distracting apps and notifications and better align their time with intention.\nWe are scaling rapidly and are building out a robust cloud platform that supports mobile clients, hardware devices, analytics, personalization, and real-time features. This role will be foundational to advancing our Mobile platform strategy by:\n• Enabling engineering software development lifecycle (SDLC)\n• Operating as a key partner at guarding the highest standards in Brick software and hardware offerings\n• Securing the secondary quality pillar to ongoing releases enabling the next generation of Brick’s products\nJob Summary / About the Role:\nAs a Senior QA Engineer, you'll own Brick's QA pipeline, which runs alongside engineering's delivery pipeline. You'll decide what to test based on risk, real devices audience, and file the bugs that drive fixes and flag decisions. You will work across Android and iOS platforms and own end-to-end manual and automated QA functions.\nThis is a senior, high-impact role that will shape how Brick builds and ships its products. You'll set our testing strategy, QA practices, and work closely with Product, Design, Backend and Hardware to deliver a polished, world-class app that people love and use every day.\nLocation:\nThis role is remote-first, with the option to work from our offices in San Francisco or Chicago. Preference is given to candidates located in San Francisco or Chicago. Given the cross-functional nature of this work, we value in-person collaboration and encourage time together when it makes sense.\nWhat You’ll Do:\nYou'll run QA end to end, from test design to the bugs you file:\n• Own the test tool and test plans. Write test plans from our product docs, with every case pointing to the section it checks. Select and own an appropriate test tool to trace QA-owned resources.\n• Test what's new, by risk. Review app changes since your last pass, along with crash and customer reports. Choose the depth and breadth of how to test new changes.\n• Run the scheduled passes. Run a daily smoke test of core journeys on the live store build and a weekly regression of the full test plan. Work with PM and CX to decide which features are ready for prime time.\n• Test on real hardware. Cover what an emulator can't: NFC taps with the Brick device, BLE beacons, app and notification blocking, alarms across a reboot, and process death. Define and maintain the device matrix.\n• Explore the riskiest changes. Go beyond scripted cases on high-risk work to find the bugs nobody wrote a case for.\n• Build automation. Automate the journeys an emulator can reproduce, starting with the daily smoke test, so your hands-on time goes to hardware and risk.\n• Get involved early. Join product, design and engineering discussions before work starts. Push for testable acceptance criteria and current engineering docs.\n• Bring iOS along. Extend the same pipeline and practices to Brick's iOS app.\nWhat You’ll Bring:\n• 5+ years of QA on consumer mobile apps, with deep hands-on Android experience.\n• Strong exploratory testing on real devices, and the judgment to test by risk rather than by checklist.\n• Working knowledge of Android background behavior: app lifecycle, permissions, Doze and battery optimization, process death, and differences between manufacturers such as Samsung and Pixel.\n• Experience testing apps that work with hardware over BLE, NFC or a similar connection.\n• Experience building mobile UI automation with tools such as Espresso, UI Automator, Maestro or Appium.\n• Comfort with adb, logcat and Android Studio for capturing logs and reproducing bugs.\n• Experience writing test plans from product specs and managing them in TestRail or a similar tool.\n• Experience on teams that ship continuously with feature flags, where QA informs releases rather than gating them.\n• Clear writing: bug reports and test notes that engineers can act on without a follow-up conversation.\n• Self-direction: you pick your own work and build a process where none exists yet.\nYour First 90 Days:\nIn your first three months, you'll stand up the QA pipeline and make it routine.\n• By day 30: Learn Brick on real devices. Choose and set up the test tool, run the daily smoke test, and start testing what gets released.\n• By day 60: Run the weekly regression and pre-launch flag checks. Write test plans for our documented features.\n• By day 90: Extend coverage to sessions and NFC, schedules, blocking and onboarding. Automate the first smoke journeys on an emulator, and settle the device matrix.\nThe base salary range for this role is $120,000–$170,000, depending on experience, location, and qualifications.\nWhat we care about\nWe’re building a team of people who take ownership, move with focus, and care deeply about the quality and impact of their work. We hold a high bar, prioritize what matters, and believe the best ideas come from thoughtful, driven individuals who are trusted to execute.\nCompensation & benefits\nWe offer competitive compensation, meaningful equity, and comprehensive benefits for you and your family. We also prioritize flexibility, time to recharge, and a culture that supports both high performance and sustainable work.\nIf you’re excited about our mission and this role, we’d love to hear from you.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-31T02:21:54.834Z",
+   "note": "does not fit your background: Requires deep hands-on Android and hardware-connected app testing she lacks. (\"Experience "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires deep hands-on Android and hardware-connected app testing she lacks. (\"Experience testing apps that work with hardware over BLE, NFC or a similar connection.\")",
+  "at": "2026-12-31T02:21:54.834Z",
+  "v": 2
+ }
+}

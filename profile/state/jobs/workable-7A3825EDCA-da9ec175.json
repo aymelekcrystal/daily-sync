@@ -1,0 +1,42 @@
+{
+ "id": "workable:7A3825EDCA",
+ "state": "skipped",
+ "job": {
+  "id": "workable:7A3825EDCA",
+  "ats": "workable",
+  "board": "workable/Liqid",
+  "title": "Senior Quality Engineer",
+  "company": "Liqid",
+  "location": "Westminster, CO, US",
+  "url": "https://apply.workable.com/j/7A3825EDCA",
+  "posted": "2026-12-30T00:06:25+00:00",
+  "first_seen": "2026-12-30T16:00:00+00:00",
+  "salary": "$140,000 – $160,000",
+  "kind": "move",
+  "why": "Relocation: office in Westminster, CO, US",
+  "ai": false,
+  "via": "stapply",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Position: Senior Quality Engineer, Performance & Applied AI\nReports to: Manager of Testing, Solutions and Performance Engineering | Onsite: HQ; Westminster, CO\n**About Liqid**\nLiqid helps organizations own the infrastructure that runs their AI inference. Our Matrix software and purpose-built GPU and memory pooling systems let customers dynamically scale and share GPU and memory capacity across standard servers, so they get more tokens out of every GPU, every watt and every dollar. Enterprises, research institutions, government agencies and leading technology partners run AI and other demanding workloads on Liqid today.\nWe are building the world's best AI inference platform: a turnkey appliance that an enterprise runs in its own data center. Drop in an open model and get a production-ready inference endpoint, with the economics to scale. Our engineering teams are small and cross-functional, and we build with AI, using agentic development and AI models that run on our own infrastructure. We value new ideas, continuous learning, automation and strong technical skills, and we count on our people to set direction, use judgment and hold the quality bar for everything we do.\n**The Role**\nWe are looking for a senior quality engineer to architect and drive validation strategies for modern data center systems: PCIe and CXL devices, GPUs, high-speed networking and AI inference infrastructure. AI tooling is a core part of how you'll do that work.\nYou'll design test methods from scratch for technologies that don't have mature validation playbooks yet, and you'll build and own the automation frameworks. You'll use agentic AI tools (LLM coding assistants, autonomous agents, MCP-connected tooling) to multiply your own output: generating test harnesses, triaging failures, mining logs at scale and building validation pipelines that improve over time, so you aren't hand-writing every check.\nYou'll work with significant autonomy. You'll define what “validated” means for systems the industry is still defining, build the tooling to prove it, and mentor others on both the hardware domain and the AI-assisted practices that make the team faster.\nIn your first 90 days you'll stand up an automated testing/benchmark harness with a documented method and baseline and add agent-driven failure triage to a regression suite.\n**Key Responsibilities**\n• Build agentic test automation (Python, pytest and LLM-driven tooling) across system, solution and hardware qualification: agents that generate test cases from specs, keep tests current as the product changes and triage failures through log analysis. This includes creating, evaluating and maintaining agent skills.\n• Own the performance and benchmark harness: repeatable, automated measurement of inference performance and efficiency across GPU, memory and configuration combinations, with methods sound enough to publish and defend.\n• Validate the appliance end to end, from hardware qualification through the inference endpoint, including behavior under load, failure and recovery.\n• Put quality gates in CI so qualification, regression and performance checks run on every build.\n• Turn field and lab failures into automated coverage. Track code coverage and test escapes, and work with engineering, product and manufacturing partners to close the gaps.\n• Test, evaluate and tune leading AI models: explore emerging open-source and open-weight models, assess their capabilities and limitations, and help decide which fit our internal quality engineering work.\nRaise the bar (about 10% of your time)\n• Work with our engineering teams on using agents for test generation, failure triage and lab automation.\n• Publish reusable test agents, prompts, playbooks and harness components for the whole team.\n• Set the standard for verifying AI-generated tests. A test that passes for the wrong reason is worse than no test.\n**Requirements**\n**What You Bring**\n• 8+ years of experience in hardware/systems validation, test engineering, or a closely related discipline.\n• Fluency with AI-assisted development, using LLM coding agents and automation and orchestration tools every day to build test infrastructure.\n• Strong Python engineering skills, including building and maintaining production-quality test frameworks (pytest or equivalent), and CI/CD experience.\n• Deep Linux systems expertise: kernel-level diagnostics, lspci, dmidecode, numactl, dmesg, performance and tracing tools, and system-level root-cause analysis.\n• Benchmarking experience: designing experiments, controlling variables, and explaining results to engineers and executives.\n• Experience advising other engineers on how to use AI.\n**Nice to Have**\n• GPU, PCIe or CXL systems; datacenter hardware qualification; Linux and BMC tooling.\n• Inference benchmarking (vLLM or similar, MLPerf-style methodology) and power measurement.\n• LLM evaluation methods (LLM-as-judge, regression testing on model or prompt changes).\n**Benefits**\n**Join Us**\nIf you want to define what “Quality” means for AI inference systems, and build the automation that proves it, we'd like to talk.\n**Compensation and Benefits**\n• Base compensation: $140k - $160k + equity, depending on experience\n• Generous Medical/Dental/Vision/Life/Disability benefits package\n• 401K\n• Flexible PTO\n• Paid Company Holidays\n• Cell phone stipend\n• Flexible, casual work environment\n**Application deadline:** Applications are accepted on an ongoing basis until the position is filled.\n• Liqid is committed to a diverse and inclusive workplace. Liqid provides equal employment opportunities to all employees and applicants for employment and prohibits discrimination and harassment of any type without regard to race, color, religion, age, sex, national origin, disability status, genetics, protected veteran status, sexual orientation, gender identity or expression, or any other characteristic protected by federal, state, or local laws.*\n• This policy applies to all terms and conditions of employment, including recruiting, hiring, placement, promotion, termination, layoff, recall, transfer, leaves of absence, compensation, and training.*",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-31T02:21:54.834Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-31T02:21:54.834Z",
+   "note": "does not fit your background: Hardware appliance validation, kernel-level Linux expertise required. (\"8+ years of experi"
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Hardware appliance validation, kernel-level Linux expertise required. (\"8+ years of experience in hardware/systems validation, test engineering, or a closely related discipline.\")",
+  "at": "2026-12-31T02:21:54.834Z",
+  "v": 2
+ }
+}
