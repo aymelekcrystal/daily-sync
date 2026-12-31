@@ -1,6 +1,6 @@
 {
  "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Berkeley-Heights-New-Jersey/Senior-Software-Engineer_R-10399525",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:fiserv.wd5.myworkdayjobs.com/job/Berkeley-Heights-New-Jersey/Senior-Software-Engineer_R-10399525",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-31T02:22:53.094Z",
    "note": "fixed resume, 1 model call, covers 92%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-31T02:23:04.863Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -72,5 +77,13 @@
     "Triage and remediate open-source vulnerabilities and critical production bugs in Django and React applications"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://fiserv.wd5.myworkdayjobs.com/ext/job/Berkeley-Heights-New-Jersey/Senior-Software-Engineer_R-10399525",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

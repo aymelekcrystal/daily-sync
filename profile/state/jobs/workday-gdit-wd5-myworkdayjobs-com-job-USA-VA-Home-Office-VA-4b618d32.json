@@ -1,6 +1,6 @@
 {
  "id": "workday:gdit.wd5.myworkdayjobs.com/job/USA-VA-Home-Office-VAHOME/Software-Developer-Software-Engineer-in-Test_RQ226850",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:gdit.wd5.myworkdayjobs.com/job/USA-VA-Home-Office-VAHOME/Software-Developer-Software-Engineer-in-Test_RQ226850",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-31T02:23:03.247Z",
    "note": "fixed resume, 1 model call, covers 93%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-31T02:23:04.863Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Develop and maintain datasets for automated and manual/exploratory data-driven tests, with setup and teardown by script or SQL"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://gdit.wd5.myworkdayjobs.com/external_career_site/job/USA-VA-Home-Office-VAHOME/Software-Developer-Software-Engineer-in-Test_RQ226850-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }

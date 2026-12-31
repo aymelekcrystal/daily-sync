@@ -1,6 +1,6 @@
 {
  "id": "talentbrew:www.kaiserpermanentejobs.org:105228126096",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "talentbrew:www.kaiserpermanentejobs.org:105228126096",
   "ats": "talentbrew",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-31T02:22:52.055Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-31T02:23:04.863Z",
+   "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
   }
  ],
  "fit": {
@@ -73,5 +78,13 @@
     "Defining entry and exit criteria"
    ]
   }
+ },
+ "form": {
+  "ats": "talentbrew",
+  "url": "https://www.kaiserpermanentejobs.org/job/pleasanton/sqa-consultant-iv-performance-testing/641/105228126096",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
  }
 }

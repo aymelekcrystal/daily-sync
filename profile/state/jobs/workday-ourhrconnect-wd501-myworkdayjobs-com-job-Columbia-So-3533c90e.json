@@ -1,6 +1,6 @@
 {
  "id": "workday:ourhrconnect.wd501.myworkdayjobs.com/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "workday:ourhrconnect.wd501.myworkdayjobs.com/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339",
   "ats": "workday",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2026-12-31T02:22:46.008Z",
    "note": "fixed resume, 1 model call, covers 83%"
+  },
+  {
+   "state": "prepared",
+   "at": "2026-12-31T02:23:04.863Z",
+   "note": "manual: this site needs an account first"
   }
  ],
  "fit": {
@@ -75,5 +80,13 @@
     "Microsoft Office"
    ]
   }
+ },
+ "form": {
+  "ats": "workday",
+  "url": "https://ourhrconnect.wd501.myworkdayjobs.com/scblues/job/Columbia-South-Carolina/Business-Test-Analyst-II_R1053339-1",
+  "fieldsHash": "",
+  "questions": [],
+  "items": [],
+  "manual": "this site needs an account first"
  }
 }
