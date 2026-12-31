@@ -1,9 +1,94 @@
 {
- "updated": "2026-12-31T14:22:00.094Z",
+ "updated": "2026-12-31T14:22:02.586Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "jazzhr:cyclopsio:tqlJ0x6pzn",
+   "state": "posted",
+   "company": "Cyclops",
+   "title": "Senior QA Engineer (Remote)",
+   "url": "https://cyclopsio.applytojob.com/apply/tqlJ0x6pzn/Senior-QA-Engineer-Remote",
+   "salary": "",
+   "resume": "profile/state/pdf/jazzhr_cyclopsio_tqlJ0x6pzn/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://cyclopsio.applytojob.com/apply/tqlJ0x6pzn/Senior-QA-Engineer-Remote#ds=jazzhr%3Acyclopsio%3AtqlJ0x6pzn",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "State/Province",
+     "type": "text",
+     "required": false,
+     "answer": "NC"
+    },
+    {
+     "n": 8,
+     "label": "Postal",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 9,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 10,
+     "label": "LinkedIn Profile URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    }
+   ]
+  },
   {
    "id": "workday:empower|wd12|empower:Senior-Automation-Quality-Engineer_R0064373",
    "state": "posted",
