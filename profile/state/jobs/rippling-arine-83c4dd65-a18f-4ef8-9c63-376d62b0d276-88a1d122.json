@@ -1,0 +1,42 @@
+{
+ "id": "rippling:arine:83c4dd65-a18f-4ef8-9c63-376d62b0d276",
+ "state": "skipped",
+ "job": {
+  "id": "rippling:arine:83c4dd65-a18f-4ef8-9c63-376d62b0d276",
+  "ats": "rippling",
+  "board": "rippling/arine",
+  "title": "QA Manager",
+  "company": "Arine",
+  "location": "San Francisco, CA",
+  "url": "https://ats.rippling.com/arine/jobs/83c4dd65-a18f-4ef8-9c63-376d62b0d276",
+  "posted": "2026-12-28T17:54:12+00:00",
+  "first_seen": "2026-12-31T12:30:01+00:00",
+  "salary": "$170,000 – $190,000",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco, CA",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "Pronunciation: a:rine [uh-reen]. Noun: Arine is a name of Basque origin meaning \"light.\" Arine illuminates the possibilities with medication management to deliver comprehensive economic and health outcomes.\nBased in San Francisco, Arine is a rapidly growing healthcare technology and clinical services company with a mission to ensure individuals receive the safest and most effective treatments for their unique and evolving healthcare needs.\nFrequently, medications cause more harm than good. Incorrect drugs and doses costs the US healthcare system over $528 billion in waste, avoidable harm, and hospitalizations each year. Arine is redefining what excellent healthcare looks like by solving these issues through our software platform (SaaS). We combine cutting edge data science, machine learning, AI, and deep clinical expertise to introduce a patient-centric view to medication management, and develop and deliver personalized care plans on a massive scale for patients and their care teams.\nArine is committed to improving the lives and health of complex patients that have an outsized impact on healthcare costs and have traditionally been difficult to identify and address. These patients face numerous challenges including complicated prescribing issues across multiple medications and providers, medication challenges with many chronic diseases, and patient issues with access to care. Backed by leading healthcare investors and collaborating with top healthcare organizations and providers, we deliver recommendations and facilitate clinical interventions that lead to significant, measurable health improvements for patients and cost savings for customers.\nWhy is Arine a Great Place to Work?:\nOutstanding Team and Culture - Our shared mission unites and motivates us to do our best work. We have a relentless passion and commitment to the innovation required to be the market leader in medication intelligence.\nMaking a Proven Difference in Healthcare - We are saving patient lives, and enabling individuals to experience improved health outcomes, including significant reductions in hospitalizations and cost of care.\nMarket Opportunity - Arine is backed by leading healthcare investors and was founded to tackle one of the largest healthcare problems today. Non-optimized medications therapies which cost the US 275,000 lives and $528 billion annually.\nMomentum That Matters - In just over eight years, Arine has grown into one of the fastest-growing healthcare AI companies, serving more than 45 million members through partnerships with leading health plans nationwide. Recognized on the Inc. 5000 list for two consecutive years, we're combining rapid growth with meaningful impact on the quality, cost, and outcomes of care.\nThe Role:\nWe are seeking a QA Manager to lead and scale our Quality Assurance function, ensuring that every release meets our high standards for reliability, performance, and compliance. This role is critical to the success of our B2B SaaS platform, which operates in a cloud-native AWS environment and serves customers in regulated healthcare settings.\nWe are rebuilding how quality work gets done. Our goal is a fully agentic AI Development Lifecycle (ADLC), where AI agents generate, run, maintain, and triage tests alongside our engineers, and where people focus on test strategy, risk judgment, and oversight. We are looking for a leader who has already led a QA team through this kind of change and can show the results.\nThe ideal candidate brings deep expertise in software quality engineering, experience managing distributed QA teams, and a collaborative mindset when partnering with engineering, product, and release teams. You will own both people leadership and technical delivery, ensuring that software exit criteria are consistently met.\nWhat You’ll be Doing:\n• Manage and grow a distributed team of QA Engineers, Senior QA Engineers, and Lead QA Engineers (onshore, nearshore, and offshore).\n• Lead the transformation of the QA function into an agentic ADLC: define the target operating model, decide which testing activities agents own and where humans stay in the loop, and roll it out across teams.\n• Design, deploy, and operate AI agents for test case generation, test automation authoring and self-healing, regression selection, defect triage and deduplication, and test data generation.\n• Integrate agentic workflows into CI/CD pipelines so that agents run as part of every build and release, with clear guardrails, review gates, and audit trails.\n• Coach and upskill the QA team in AI-assisted and agentic ways of working, including prompt and context engineering, agent configuration, and reviewing agent output.\n• Collaborate closely with the Director of Release Engineering, Product Management, and Engineering leadership to ensure QA activities align with release governance, automation strategy, and software exit criteria.\n• Oversee planning and execution of functional, System Integration Testing (SIT), User Acceptance Testing (UAT), backend/API validation, and database/ETL testing.\n• Ensure defect management processes are followed, bug tickets meet established quality standards, and issues are prioritized effectively for resolution.\n• Partner with QA leadership and engineers to enhance QA frameworks and test data strategies.\n• Monitor and report on quality metrics and KPIs, including the impact of AI on cycle time, coverage, and escaped defects, and use the data to drive continuous improvement.\n• Foster a culture of quality ownership across the QA team and broader engineering organization.\n• Coordinate resource allocation and testing efforts across multiple projects and functional areas.\n• Stay informed on emerging QA and AI trends, tools, and best practices, and work with leadership to evaluate and adopt improvements.\nWho You Are and What You Bring:\n• 8+ years of software testing experience, with at least 3+ years in a QA leadership role.\n• Experience managing QA teams in a SaaS or cloud-based environment.\n• Strong background in automation strategy, frameworks (Playwright, Cypress, Selenium, Appium), and integration into CI/CD pipelines.\n• Proficient in backend/API testing and SQL for data validation; familiarity with AWS and databases like DynamoDB is a plus.\n• Skilled in defect management best practices, quality metrics, and release readiness assessment.\n• Strong leadership, communication, and collaboration skills across cross-functional teams.\n• Ability to balance strategic priorities with hands-on oversight of testing execution.\nNice-to-Haves:\nThis role requires real, production experience with AI in QA. Tool familiarity, side projects, or certifications alone will not meet the bar, so be ready to walk through specific examples and measured outcomes.\n• Demonstrable track record of leading a QA team through a transformation to agentic or AI-driven testing, with agents running in production workflows (not pilots) and measurable results such as shorter regression cycles, higher cove",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2026-12-31T14:21:14.928Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2026-12-31T14:21:14.928Z",
+   "note": "does not fit your background: Manager role requiring years of QA leadership and team management. (\"8+ years of software "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Manager role requiring years of QA leadership and team management. (\"8+ years of software testing experience, with at least 3+ years in a QA leadership role.\")",
+  "at": "2026-12-31T14:21:14.928Z",
+  "v": 2
+ }
+}
