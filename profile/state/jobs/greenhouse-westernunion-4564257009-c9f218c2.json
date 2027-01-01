@@ -1,0 +1,37 @@
+{
+ "id": "greenhouse:westernunion:4564257009",
+ "state": "picked",
+ "job": {
+  "id": "greenhouse:westernunion:4564257009",
+  "ats": "greenhouse",
+  "board": "greenhouse/westernunion",
+  "title": "Senior QA Automation Engineer",
+  "company": "Western Union",
+  "location": "USA - GA - Atlanta (+1 more)",
+  "url": "https://job-boards.greenhouse.io/westernunion/jobs/4564257009",
+  "posted": "2026-12-31T20:09:24+00:00",
+  "first_seen": "2026-12-31T20:15:01+00:00",
+  "salary": "",
+  "kind": "move",
+  "why": "Relocation: office in USA - GA - Atlanta (+1 more)",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## Overview\nAt Western Union, we're more than a trusted name in global payments. We’re moving beyond remittances, beyond cash, and beyond the expectations of our customers.\nOur talented teams enable us to transform into a digital-first company, built on the strength of our retail foundation and powered by next-generation payments. All this with the goal of helping people prosper.\nOur customers inspire us to push boundaries and create services that make life easier and communities stronger. Wherever you are in the world, we’re committed to shaping the next generation of financial experiences.\nJoin us as we go beyond and be part of a team that’s redefining what’s possible.\nIn this role you will own the test strategy and automation infrastructure for the stablecoin platform. You will build and maintain the E2E and integration test frameworks that the rest of the team writes tests against. Will define release quality gates and integrates automated testing into CI/CD pipelines. This role focuses on the cross-service and cross-integration testing.\nApplicants must be currently authorized to work in the United States on a full-time basis. Western Union will not sponsor applicants for work visas for this position.\n## Role Responsibilities\n• Build and maintain the E2E and integration test framework for the stablecoin platform\n• Design test scenarios for high-risk flows: mint and burn operations, policy-based approvals, reconciliation, and partner integrations\n• Integrate automated tests into CI/CD pipelines; define and enforce quality gates\n• Track and report quality metrics: coverage, test flakiness, mean time to resolution, defect leakage\n• Partner with engineers on defect triage, root cause analysis, and release sign-off\n• Continuously improve test reliability, speed, and parity with production environments\n• Participate in release processes and post-incident reviews\n## Role Requirements\n• 5+ years in QA automation or software engineering roles with significant test automation focus\n• Strong experience with modern test automation frameworks (Playwright, Cypress, or Selenium)\n• Proficiency with JavaScript or TypeScript; Python a plus\n• CI/CD integration experience (GitHub Actions, Jenkins, or equivalent)\n• Experience defining and enforcing quality gates, coverage metrics, and release readiness criteria\n• Experience testing API-heavy and integration-heavy systems\nPreferred Skills\n• Experience testing financial systems, payment flows, or reconciliation scenarios\n• Contract testing experience (Pact or similar)\n• Performance and resilience testing (load, stress, chaos engineering)\n• Security testing integration (SAST, DAST, dependency scanning)\n• Test data management for regulated environments\n• Familiarity with containers and Kubernetes for test environment provisioning\nWorkplace Option\nHYBRID - Western Union values in-person collaboration, problem solving, and ideation whenever possible. We believe this fosters common ways of working and supports how we execute initiatives for our customers. The expectation is to work from the office a minimum of three days a week.\nWestern Union is committed to fair and equitable pay practices. The annual base salary range for this role is shown below. Actual compensation will be determined based on factors such as qualifications, skills, competencies, experience, and location, where applicable.\nBenefits include medical, dental and vision coverage, life and disability insurance, retirement benefits, paid time off, and other benefits, subject to applicable eligibility requirements and plan terms.\nWestern Union is committed to providing accommodations for applicants with disabilities throughout the recruitment process. Applicants requiring accommodation at any stage may contact their recruiter or Human Resources to discuss their needs.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2027-01-01T02:20:05.031Z"
+  }
+ ],
+ "fit": {
+  "ok": true,
+  "why": "Senior QA automation with Playwright/Selenium, CI/CD and API testing; Atlanta hybrid.",
+  "at": "2027-01-01T02:20:05.031Z",
+  "v": 2
+ }
+}
