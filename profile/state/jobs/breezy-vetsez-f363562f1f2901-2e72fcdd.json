@@ -1,6 +1,6 @@
 {
  "id": "breezy:vetsez:f363562f1f2901",
- "state": "tailored",
+ "state": "prepared",
  "job": {
   "id": "breezy:vetsez:f363562f1f2901",
   "ats": "breezy",
@@ -31,6 +31,11 @@
    "state": "tailored",
    "at": "2027-01-01T02:20:45.044Z",
    "note": "fixed resume, 1 model call, covers 90%"
+  },
+  {
+   "state": "prepared",
+   "at": "2027-01-01T02:20:52.148Z",
+   "note": "6 questions"
   }
  ],
  "fit": {
@@ -73,5 +78,108 @@
     "Use synthetic test data"
    ]
   }
+ },
+ "form": {
+  "ats": "breezy",
+  "url": "https://vetsez.breezy.hr/p/f363562f1f2901-senior-automation-engineer-remote-opportunity/apply",
+  "fieldsHash": "0b06605a90a76424",
+  "questions": [
+   {
+    "key": "f0",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "type": "file",
+    "required": true
+   },
+   {
+    "key": "f1",
+    "label": "Full Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f2",
+    "label": "Email Address",
+    "type": "email",
+    "required": true
+   },
+   {
+    "key": "f3",
+    "label": "Phone Number",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f4",
+    "label": "Desired Salary",
+    "type": "text",
+    "required": true
+   },
+   {
+    "key": "f5",
+    "label": "Phone country code",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Hourly",
+     "Weekly",
+     "Monthly",
+     "Yearly"
+    ]
+   },
+   {
+    "key": "f6",
+    "label": "By providing your phone number you agree to receive informational text messages from VetsEZ. VetsEZ will send updates about your application via SMS. Message & data rates may apply, reply STOP to opt out at any time.",
+    "type": "checkbox",
+    "required": false
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "type": "file",
+    "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+    "required": true,
+    "answer": "tailored resume (PDF below)"
+   },
+   {
+    "n": 2,
+    "type": "text",
+    "label": "Full Name",
+    "required": true,
+    "answer": "Crystal Aymelek",
+    "standard": false
+   },
+   {
+    "n": 3,
+    "type": "email",
+    "label": "Email Address",
+    "required": true,
+    "answer": "aymelek.crystal@gmail.com",
+    "standard": false
+   },
+   {
+    "n": 4,
+    "type": "text",
+    "label": "Phone Number",
+    "required": true,
+    "answer": "(919) 635-5077",
+    "standard": false
+   },
+   {
+    "n": 5,
+    "type": "text",
+    "label": "Desired Salary",
+    "required": true,
+    "answer": "$95,000 - $115,000",
+    "standard": false
+   },
+   {
+    "n": 6,
+    "type": "select",
+    "label": "Phone country code",
+    "required": true,
+    "need": "no option matches \"United States (+1)\""
+   }
+  ]
  }
 }
