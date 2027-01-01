@@ -1,6 +1,6 @@
 {
  "id": "isolved_hire:candasolutions:1929316",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "isolved_hire:candasolutions:1929316",
   "ats": "isolved_hire",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2027-01-01T02:20:05.031Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2027-01-01T02:20:45.032Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Selenium, Cucumber, Java, SQL QA role; clearance only needs to be obtainable.",
   "at": "2027-01-01T02:20:05.031Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/isolved_hire_candasolutions_1929316/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N1",
+   "T9",
+   "T7",
+   "T4",
+   "T5",
+   "T10",
+   "A1",
+   "A2",
+   "A4",
+   "A3",
+   "A7",
+   "P4",
+   "P5",
+   "P1",
+   "P2",
+   "P10",
+   "F1",
+   "F3",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "Security testing and analytics tools such as Datadog and Splunk"
+   ]
+  }
  }
 }

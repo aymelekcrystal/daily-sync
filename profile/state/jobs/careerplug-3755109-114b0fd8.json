@@ -1,6 +1,6 @@
 {
  "id": "careerplug:3755109",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "careerplug:3755109",
   "ats": "careerplug",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2027-01-01T02:20:05.031Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2027-01-01T02:20:46.816Z",
+   "note": "fixed resume, 1 model call, covers 82%"
   }
  ],
  "fit": {
@@ -33,5 +38,41 @@
   "why": "Manual and automation QA on web apps; hybrid office in VA is fine.",
   "at": "2027-01-01T02:20:05.031Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/careerplug_3755109/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "T3",
+   "T1",
+   "T7",
+   "T6",
+   "T5",
+   "T4",
+   "A6",
+   "A1",
+   "A3",
+   "A7",
+   "A8",
+   "P2",
+   "P10",
+   "P3",
+   "P7",
+   "P1",
+   "F1",
+   "F2",
+   "F6"
+  ],
+  "coverage": {
+   "pct": 82,
+   "missing": [
+    "Section 508 accessibility standards",
+    "Troubleshoot, resolve and document Tier 1 and Tier 2 support requests"
+   ]
+  }
  }
 }
