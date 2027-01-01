@@ -607,5 +607,16 @@
   "limited": 0,
   "minutes": 3,
   "parallel": 10
+ },
+ {
+  "at": "2027-01-01T02:27:48.262Z",
+  "step": "run",
+  "calls": 8,
+  "inputTokens": 53228,
+  "outputTokens": 15006,
+  "costUsd": 0.36,
+  "limited": 0,
+  "minutes": 9,
+  "parallel": 10
  }
 ]
