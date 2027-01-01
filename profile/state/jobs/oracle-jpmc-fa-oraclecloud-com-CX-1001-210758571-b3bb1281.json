@@ -1,6 +1,6 @@
 {
  "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210758571",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210758571",
   "ats": "oracle",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2027-01-01T02:20:52.148Z",
    "note": "manual: this site needs an account first"
+  },
+  {
+   "state": "posted",
+   "at": "2027-01-01T02:21:24.173Z"
   }
  ],
  "fit": {
@@ -87,5 +91,9 @@
   "questions": [],
   "items": [],
   "manual": "this site needs an account first"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798770084.137749"
  }
 }

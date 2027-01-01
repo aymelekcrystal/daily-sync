@@ -1,6 +1,6 @@
 {
  "id": "isolved_hire:candasolutions:1929316",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "isolved_hire:candasolutions:1929316",
   "ats": "isolved_hire",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2027-01-01T02:20:52.148Z",
    "note": "manual: the form did not open by itself (it may want a sign-in or an extra click)"
+  },
+  {
+   "state": "posted",
+   "at": "2027-01-01T02:21:23.873Z"
   }
  ],
  "fit": {
@@ -86,5 +90,9 @@
   "questions": [],
   "items": [],
   "manual": "the form did not open by itself (it may want a sign-in or an extra click)"
+ },
+ "slack": {
+  "channel": "C0D0BPHQ1V1",
+  "ts": "1798770083.838829"
  }
 }

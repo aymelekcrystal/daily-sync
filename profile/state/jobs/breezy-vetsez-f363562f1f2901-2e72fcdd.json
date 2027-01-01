@@ -1,6 +1,6 @@
 {
  "id": "breezy:vetsez:f363562f1f2901",
- "state": "prepared",
+ "state": "posted",
  "job": {
   "id": "breezy:vetsez:f363562f1f2901",
   "ats": "breezy",
@@ -36,6 +36,10 @@
    "state": "prepared",
    "at": "2027-01-01T02:20:52.148Z",
    "note": "6 questions"
+  },
+  {
+   "state": "posted",
+   "at": "2027-01-01T02:21:21.843Z"
   }
  ],
  "fit": {
@@ -181,5 +185,9 @@
     "need": "no option matches \"United States (+1)\""
    }
   ]
+ },
+ "slack": {
+  "channel": "C0CQUED2657",
+  "ts": "1798770081.806659"
  }
 }

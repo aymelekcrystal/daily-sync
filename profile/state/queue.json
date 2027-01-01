@@ -1,9 +1,65 @@
 {
- "updated": "2027-01-01T02:21:20.114Z",
+ "updated": "2027-01-01T02:21:24.470Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
  "jobs": [
+  {
+   "id": "breezy:vetsez:f363562f1f2901",
+   "state": "posted",
+   "company": "VetsEZ",
+   "title": "Senior Automation Engineer (Remote Opportunity)",
+   "url": "https://vetsez.breezy.hr/p/f363562f1f2901-senior-automation-engineer-remote-opportunity/apply",
+   "salary": "",
+   "resume": "profile/state/pdf/breezy_vetsez_f363562f1f2901/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://vetsez.breezy.hr/p/f363562f1f2901-senior-automation-engineer-remote-opportunity/apply#ds=breezy%3Avetsez%3Af363562f1f2901",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload Resume Use My Indeed ResumeApply Using LinkedIn",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email Address",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 5,
+     "label": "Desired Salary",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 6,
+     "label": "Phone country code",
+     "type": "select",
+     "required": true
+    }
+   ]
+  },
   {
    "id": "jazzhr:cyclopsio:tqlJ0x6pzn",
    "state": "posted",
@@ -10455,6 +10511,266 @@
      "required": true
     }
    ]
+  },
+  {
+   "id": "greenhouse:westernunion:4564257009",
+   "state": "posted",
+   "company": "Western Union",
+   "title": "Senior QA Automation Engineer",
+   "url": "https://job-boards.greenhouse.io/westernunion/jobs/4564257009",
+   "salary": "",
+   "resume": "profile/state/pdf/greenhouse_westernunion_4564257009/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://job-boards.greenhouse.io/westernunion/jobs/4564257009#ds=greenhouse%3Awesternunion%3A4564257009",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Email",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 5,
+     "label": "Country",
+     "type": "select",
+     "required": true,
+     "answer": "United States +1"
+    },
+    {
+     "n": 6,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 7,
+     "label": "Location (City)",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Are you legally authorized to work in the country to which you are applying?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "If hired for this position, will you now or in the future require sponsorship for employment visa status?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 11,
+     "label": "Are you currently, or have you ever been, a contractor or employee of Western Union or a subsidiary?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "Western Union requires background checks of all new employees at the appropriate stage of the application procedure, including, in certain countries, drug screening and the investigation of criminal convictions, in accordance with applicable federal, state and local law. Disclosure of a criminal record will not necessarily disqualify you for employment. Any conviction or guilty plea will be evaluated on its own merit with respect to time, nature, circumstances and seriousness, as well as any other factors required pursuant to applicable federal, state and local law, in relation to the job for which you are indicating interest. However, failure to disclose this information when requested, in accordance with applicable federal, state and local law, will generally result in a disqualification of your application or termination of employment.",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "Are you aware of any close connections you may have to a government official who has a business or regulatory relationship involving financial services, Western Union or a Western Union subsidiary?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "Are you aware of any close connections you may have with a vendor, agent or third-party partner of Western Union?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "How did you hear about this opportunity?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Terms and Conditions: By submitting this application, I acknowledge that my data will be processed in accordance with the Western Union Global Job Candidate Privacy Notice (linked below).",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Do you consent to receive SMS messages from Western Union regarding your candidacy, including application updates, interview scheduling, and other recruiting communications?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "Gender",
+     "type": "select",
+     "required": false,
+     "answer": "Female"
+    },
+    {
+     "n": 19,
+     "label": "Are you Hispanic/Latino?",
+     "type": "select",
+     "required": false,
+     "answer": "No"
+    },
+    {
+     "n": 20,
+     "label": "Veteran Status",
+     "type": "select",
+     "required": false,
+     "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "oracle:jpmc.fa.oraclecloud.com|CX_1001:210758571",
+   "state": "posted",
+   "company": "JPMorgan Chase",
+   "title": "Technical Support III - QA Automation",
+   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210758571",
+   "salary": "",
+   "resume": "profile/state/pdf/oracle_jpmc_fa_oraclecloud_com_CX_1001_210758571/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "this site needs an account first",
+   "go": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210758571#ds=oracle%3Ajpmc.fa.oraclecloud.com%7CCX_1001%3A210758571",
+   "items": []
+  },
+  {
+   "id": "careerplug:3755109",
+   "state": "posted",
+   "company": "Stealth Solutions, Inc.",
+   "title": "Automation QA Engineer",
+   "url": "https://stealth-solutions-inc.careerplug.com/jobs/3755109/apps/new",
+   "salary": "$32 – $35 / hour",
+   "resume": "profile/state/pdf/careerplug_3755109/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://stealth-solutions-inc.careerplug.com/jobs/3755109/apps/new#ds=careerplug%3A3755109",
+   "items": [
+    {
+     "n": 1,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 2,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 3,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 4,
+     "label": "Phone",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 5,
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 6,
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 7,
+     "label": "ZIP Code",
+     "type": "text",
+     "required": false,
+     "answer": "27616"
+    },
+    {
+     "n": 8,
+     "label": "Resume/CV",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "Are you willing and able to commute to our office?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Are you legally authorized to work in the United States?",
+     "type": "select",
+     "required": true,
+     "answer": "Yes"
+    }
+   ]
+  },
+  {
+   "id": "isolved_hire:candasolutions:1929316",
+   "state": "posted",
+   "company": "CANDA Solutions, LLC",
+   "title": "QA Test Engineer",
+   "url": "https://candasolutions.isolvedhire.com/jobs/1929316",
+   "salary": "$65,000 – $125,000",
+   "resume": "profile/state/pdf/isolved_hire_candasolutions_1929316/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "manual": "the form did not open by itself (it may want a sign-in or an extra click)",
+   "go": "https://candasolutions.isolvedhire.com/jobs/1929316#ds=isolved_hire%3Acandasolutions%3A1929316",
+   "items": []
   },
   {
    "id": "talentbrew:www.kaiserpermanentejobs.org:105228126096",
