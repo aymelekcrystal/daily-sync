@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:22:32.254Z",
+ "updated": "2027-01-02T02:22:36.259Z",
  "autoOn": false,
  "held": true,
  "resumeStem": "Crystal_Aymelek",
@@ -2216,6 +2216,149 @@
      "type": "radio",
      "required": false,
      "answer": "I am not a protected veteran"
+    }
+   ]
+  },
+  {
+   "id": "ashby:ideasoft:c8412ade-9722-4da1-bf7e-cc784d363849",
+   "state": "posted",
+   "company": "Ideasoft",
+   "title": "Java QA Automation Engineer (Backend/API)",
+   "url": "https://jobs.ashbyhq.com/ideasoft/c8412ade-9722-4da1-bf7e-cc784d363849/application",
+   "salary": "",
+   "resume": "profile/state/pdf/ashby_ideasoft_c8412ade-9722-4da1-bf7e-cc784d363849/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://jobs.ashbyhq.com/ideasoft/c8412ade-9722-4da1-bf7e-cc784d363849/application#ds=ashby%3Aideasoft%3Ac8412ade-9722-4da1-bf7e-cc784d363849",
+   "items": [
+    {
+     "n": 1,
+     "label": "Do you have professional experience in Web3 or blockchain?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 2,
+     "label": "Do you have hands-on commercial experience writing automated tests in Java?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 3,
+     "label": "Autofill from resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 4,
+     "label": "Full Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 6,
+     "label": "Email",
+     "type": "email",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 7,
+     "label": "Phone Number",
+     "type": "phone",
+     "required": true,
+     "answer": "9196355077"
+    },
+    {
+     "n": 8,
+     "label": "Resume",
+     "type": "file",
+     "required": true,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 9,
+     "label": "LinkedIn Profile",
+     "type": "url",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 10,
+     "label": "Location",
+     "type": "select",
+     "required": true,
+     "answer": "Raleigh, NC"
+    },
+    {
+     "n": 11,
+     "label": "How did you hear about IdeaSoft?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 12,
+     "label": "SMS",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 13,
+     "label": "WhatsApp",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "How many years of relevant professional experience do you have?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 15,
+     "label": "Do you have professional experience in Web3 or blockchain?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 16,
+     "label": "Do you have hands-on commercial experience writing automated tests in Java?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 17,
+     "label": "Resume",
+     "type": "file",
+     "required": true
+    },
+    {
+     "n": 18,
+     "label": "SMS",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 19,
+     "label": "WhatsApp",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 20,
+     "label": "How many years of relevant professional experience do you have?",
+     "type": "radio",
+     "required": true
     }
    ]
   },
@@ -14399,6 +14542,266 @@
    "manual": "the site shows a bot check",
    "go": "https://jobs.smartrecruiters.com/oneclick-ui/company/JoveoSandbox/publication/3e3903e4-7820-49d4-af5e-7787ef82db5b?dcr_ci=JoveoSandbox#ds=smartrecruiters%3Ajoveosandbox%3A744000166212959",
    "items": []
+  },
+  {
+   "id": "paylocity:8edbd8e2-c9d9-4b5c-a3f8-051a2155457f:4698328",
+   "state": "posted",
+   "company": "Paylocity employer",
+   "title": "SDET",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4698328",
+   "salary": "",
+   "resume": "profile/state/pdf/paylocity_8edbd8e2-c9d9-4b5c-a3f8-051a2155457f_4698328/Crystal_Aymelek_Resume.pdf",
+   "auto": false,
+   "full": false,
+   "chrome": false,
+   "go": "https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4698328#ds=paylocity%3A8edbd8e2-c9d9-4b5c-a3f8-051a2155457f%3A4698328",
+   "items": [
+    {
+     "n": 1,
+     "label": "Upload your resume and we'll automatically fill out your application",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 2,
+     "label": "Resume",
+     "type": "file",
+     "required": false,
+     "answer": "tailored resume (PDF below)"
+    },
+    {
+     "n": 3,
+     "label": "First Name",
+     "type": "text",
+     "required": true,
+     "answer": "Crystal"
+    },
+    {
+     "n": 4,
+     "label": "Last Name",
+     "type": "text",
+     "required": true,
+     "answer": "Aymelek"
+    },
+    {
+     "n": 5,
+     "label": "Preferred First Name",
+     "type": "text",
+     "required": false,
+     "answer": "Crystal"
+    },
+    {
+     "n": 6,
+     "label": "Email Address",
+     "type": "text",
+     "required": true,
+     "answer": "aymelek.crystal@gmail.com"
+    },
+    {
+     "n": 7,
+     "label": "Mobile Number",
+     "type": "text",
+     "required": true,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 8,
+     "label": "Home Phone Number",
+     "type": "text",
+     "required": false,
+     "answer": "(919) 635-5077"
+    },
+    {
+     "n": 9,
+     "label": "We may use SMS during the hiring process. Do you give us permission to text you?",
+     "type": "select",
+     "required": true
+    },
+    {
+     "n": 10,
+     "label": "Country",
+     "type": "text",
+     "required": true,
+     "answer": "United States"
+    },
+    {
+     "n": 11,
+     "label": "Address Line 1",
+     "type": "select",
+     "required": true,
+     "answer": "Old Coach Road"
+    },
+    {
+     "n": 12,
+     "label": "City",
+     "type": "text",
+     "required": true,
+     "answer": "Raleigh"
+    },
+    {
+     "n": 13,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 14,
+     "label": "State",
+     "type": "text",
+     "required": true,
+     "answer": "NC"
+    },
+    {
+     "n": 15,
+     "label": "Zip Code",
+     "type": "text",
+     "required": true,
+     "answer": "27616"
+    },
+    {
+     "n": 16,
+     "label": "Available to Start",
+     "type": "text",
+     "required": true,
+     "answer": "Within 2 weeks"
+    },
+    {
+     "n": 17,
+     "label": "LinkedIn Profile URL",
+     "type": "text",
+     "required": true,
+     "answer": "https://www.linkedin.com/in/crystal-a-"
+    },
+    {
+     "n": 18,
+     "label": "Desired Salary Type",
+     "type": "select",
+     "required": true,
+     "answer": "Yearly"
+    },
+    {
+     "n": 19,
+     "label": "Salary Range",
+     "type": "text",
+     "required": true,
+     "answer": "$95,000 - $115,000"
+    },
+    {
+     "n": 20,
+     "label": "to",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 21,
+     "label": "Fill out application with my resume",
+     "type": "checkbox",
+     "required": false
+    },
+    {
+     "n": 22,
+     "label": "How did you hear about us?",
+     "type": "radio",
+     "required": true
+    },
+    {
+     "n": 23,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 24,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 25,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 26,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 27,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 28,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 29,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 30,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 31,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 32,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 33,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 34,
+     "label": "Zip Code - Address line 2",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 35,
+     "label": "Country",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 36,
+     "label": "County",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 37,
+     "label": "State",
+     "type": "text",
+     "required": true
+    },
+    {
+     "n": 38,
+     "label": "Zip Code - ZIP",
+     "type": "text",
+     "required": true
+    }
+   ]
   },
   {
    "id": "jazzhr:aitherasllc:BUICYj3j23",
