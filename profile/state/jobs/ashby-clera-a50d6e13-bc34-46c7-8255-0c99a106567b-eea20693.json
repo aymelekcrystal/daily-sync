@@ -1,0 +1,42 @@
+{
+ "id": "ashby:clera:a50d6e13-bc34-46c7-8255-0c99a106567b",
+ "state": "skipped",
+ "job": {
+  "id": "ashby:clera:a50d6e13-bc34-46c7-8255-0c99a106567b",
+  "ats": "ashby",
+  "board": "ashby/clera",
+  "title": "QA Engineer",
+  "company": "Clera",
+  "location": "San Francisco",
+  "url": "https://jobs.ashbyhq.com/Clera/a50d6e13-bc34-46c7-8255-0c99a106567b",
+  "posted": "2027-01-01T17:05:13+00:00",
+  "first_seen": "2027-01-01T17:15:01+00:00",
+  "salary": "$180K - $200K",
+  "kind": "move",
+  "why": "Relocation: office in San Francisco",
+  "ai": false,
+  "via": "direct",
+  "direct_link": false,
+  "link_ats": null,
+  "loc": "move",
+  "stale": false
+ },
+ "description": "## About the Role\nAs the first QA engineer, you will own quality and testing for an AI infrastructure platform that manages GPU fleets. Your work will help ensure conversational and web interfaces take safe, reliable actions on production clusters.\n## What You'll Do\n• Test conversational workflows end to end, including command accuracy and actions taken on clusters.\n• Build evaluations for agent behavior, checking answer quality, action safety, and handling of ambiguous or invalid requests.\n• Create end-to-end tests for the web interface and verify consistent behavior across both interfaces.\n• Write Go integration tests for backend multicluster workflows, including installation, upgrades, and failover.\n• Provision and tear down Kubernetes test clusters to validate controllers, operators, and CRDs across versions.\n• Verify alert delivery across supported channels, gate releases in CI, and turn bugs and incidents into regression tests.\n## What We're Looking For\n• At least 3 years of experience in QA, SDET, or test automation, building or delivering test suites and automation frameworks.\n• Strong Go experience writing integration tests or backend test automation, plus experience with end-to-end web UI testing.\n• Experience with Kubernetes, React, RPC systems such as gRPC, CI/CD systems, and Linux fundamentals.\n• Familiarity with observability tools such as Prometheus, Alertmanager, or Grafana, and with Kubernetes testing or chaos engineering tools.\n• Experience testing LLM-powered or conversational products, building agent evaluations, or working with multicluster tooling is valuable.\n• Experience with Playwright or similar UI test frameworks, Slack apps or bots, or being an early-stage company's first QA hire is a plus.\n## Compensation & Benefits\nBase salary: $180,000 to $200,000 annually.\n## Location\nOn-site in San Francisco, California, United States.",
+ "history": [
+  {
+   "state": "picked",
+   "at": "2027-01-02T02:21:28.858Z"
+  },
+  {
+   "state": "skipped",
+   "at": "2027-01-02T02:21:28.858Z",
+   "note": "does not fit your background: Requires strong Go and Kubernetes experience, which she lacks (\"On-site in San Francisco, "
+  }
+ ],
+ "fit": {
+  "ok": false,
+  "why": "Requires strong Go and Kubernetes experience, which she lacks (\"On-site in San Francisco, California, United States.\")",
+  "at": "2027-01-02T02:21:28.858Z",
+  "v": 2
+ }
+}
