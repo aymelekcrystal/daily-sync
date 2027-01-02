@@ -1,6 +1,6 @@
 {
  "id": "ashby:ideasoft:c8412ade-9722-4da1-bf7e-cc784d363849",
- "state": "picked",
+ "state": "tailored",
  "job": {
   "id": "ashby:ideasoft:c8412ade-9722-4da1-bf7e-cc784d363849",
   "ats": "ashby",
@@ -26,6 +26,11 @@
   {
    "state": "picked",
    "at": "2027-01-02T02:21:28.858Z"
+  },
+  {
+   "state": "tailored",
+   "at": "2027-01-02T02:22:01.769Z",
+   "note": "fixed resume, 1 model call, covers 93%"
   }
  ],
  "fit": {
@@ -33,5 +38,40 @@
   "why": "Java API test automation with TestNG, REST, CI/CD; matches her skills",
   "at": "2027-01-02T02:21:28.858Z",
   "v": 2
+ },
+ "tailor": {
+  "pdfPath": "profile/state/pdf/ashby_ideasoft_c8412ade-9722-4da1-bf7e-cc784d363849/Crystal_Aymelek_Resume.pdf",
+  "fastPath": false,
+  "checksPassed": true,
+  "problems": [],
+  "mode": "pool",
+  "rules": 3,
+  "picks": [
+   "N7",
+   "T3",
+   "T4",
+   "T5",
+   "T2",
+   "T9",
+   "A4",
+   "A3",
+   "A1",
+   "A7",
+   "A2",
+   "P8",
+   "P4",
+   "P10",
+   "P1",
+   "P7",
+   "F6",
+   "F2",
+   "F4"
+  ],
+  "coverage": {
+   "pct": 93,
+   "missing": [
+    "use AI tools to accelerate test development"
+   ]
+  }
  }
 }
